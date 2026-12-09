@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
     <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
   </ItemGroup>
 </Project>

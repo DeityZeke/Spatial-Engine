@@ -1,6 +1,6 @@
 # Ideas and experiments
 
-These entries preserve the concrete cases discussed during the proposal review. They are planned experiments or deferred ideas. Measured results belong in their own reproducible checkpoint reports.
+These entries preserve the concrete cases discussed during the proposal review. They are planned experiments or deferred ideas. Measured results belong in their own reproducible checkpoint reports. R1.2 measured register operations, sequential and random-order reads, clipping, any-hit and first-hit DDA, and the independent dense reference. See the [R1.2 measurements](../docs/R1.2.md#measured-primitive-benchmarks) before promoting local traversal optimizations.
 
 ## Early kernel experiments
 

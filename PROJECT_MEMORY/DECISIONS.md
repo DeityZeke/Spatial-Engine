@@ -21,5 +21,5 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
 - Local bit order, physical branching and node packing, rank versus direct indexing, memory layout, cached versus on-demand summaries, and publication strategy.
-- Exact floating-point boundary and tie rules for rays, work-budget units and driver workloads beyond the voxel trial.
+- Work-budget units and driver workloads beyond the voxel trial. The R1.2 local ray boundary and tie rules are recorded in the [checkpoint review](../docs/R1.2.md#ray-contract).
 - Future cross-domain queries, collision and field contracts, consumer packaging and viewer extension mechanisms. Start with one configured domain and a simple viewer boundary.

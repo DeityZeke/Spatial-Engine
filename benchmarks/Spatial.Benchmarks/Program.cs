@@ -4,6 +4,14 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["r1.2"])
+{
+    PrimitiveRayBenchmarks.Run();
+    return;
+}
+if (args.Length != 0)
+    throw new ArgumentException("Use no arguments for R1.1 or r1.2 for primitive ray benchmarks.");
+
 const int iterations = 250_000;
 const int repetitions = 7;
 const int blockCount = 131_072;

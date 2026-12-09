@@ -1,12 +1,15 @@
 [CmdletBinding()]
 param(
-    [string] $ReportPath = 'artifacts/r1.1-benchmark.json'
+    [ValidateSet('R1.1', 'R1.2')]
+    [string] $Checkpoint = 'R1.1',
+    [string] $ReportPath = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $oldCpu = $env:SPATIALLAB_CPU
 $oldSdk = $env:SPATIALLAB_SDK
+$oldTiering = $env:DOTNET_TieredCompilation
 Push-Location -LiteralPath $root
 try {
     $env:SPATIALLAB_CPU = (Get-CimInstance Win32_Processor | Select-Object -First 1 -ExpandProperty Name)
@@ -16,7 +19,10 @@ try {
     & dotnet build 'benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj' -c Release --nologo
     if ($LASTEXITCODE -ne 0) { throw 'Benchmark build failed.' }
 
-    $json = & dotnet run --project 'benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj' -c Release --no-build
+    if (-not $ReportPath) { $ReportPath = "artifacts/$($Checkpoint.ToLowerInvariant())-benchmark.json" }
+    $benchmarkArguments = if ($Checkpoint -eq 'R1.2') { @('--', 'r1.2') }
+    if ($Checkpoint -eq 'R1.2') { $env:DOTNET_TieredCompilation = '0' }
+    $json = & dotnet run --project 'benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj' -c Release --no-build @benchmarkArguments
     if ($LASTEXITCODE -ne 0) { throw 'Benchmark failed.' }
 
     $report = $json -join [Environment]::NewLine
@@ -28,5 +34,6 @@ try {
 } finally {
     $env:SPATIALLAB_CPU = $oldCpu
     $env:SPATIALLAB_SDK = $oldSdk
+    $env:DOTNET_TieredCompilation = $oldTiering
     Pop-Location
 }

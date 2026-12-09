@@ -9,7 +9,12 @@ var tests = new (string Name, Action Run)[]
     ("Coordinate and index limits", LatticeTests.Limits),
     ("All 64 occupancy indices and edits", BlockTests.AllIndices),
     ("Virtual octant classification", BlockTests.VirtualOctants),
-    ("Deterministic kickoff fixture", BlockTests.Fixture)
+    ("Deterministic kickoff fixture", BlockTests.Fixture),
+    ("Analytical voxel ray ownership and ordering", VoxelRayTests.Analytical),
+    ("Exhaustive discrete ray parity", VoxelRayTests.Exhaustive),
+    ("Seeded randomized ray parity", VoxelRayTests.Randomized),
+    ("Caller-owned ray diagnostics", VoxelRayTests.Diagnostics),
+    ("Invalid and out-of-range ray inputs", VoxelRayTests.InvalidInputs)
 };
 
 int failures = 0;

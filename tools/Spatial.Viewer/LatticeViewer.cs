@@ -13,7 +13,7 @@ public partial class LatticeViewer : Control
     private static readonly Color Accent = new("#74DFCC");
 
     private readonly DomainLattice _lattice = KickoffFixture.CreateLattice();
-    private readonly SpatialBlock64 _block = KickoffFixture.CreateBlock();
+    private SpatialBlock64 _block = KickoffFixture.CreateBlock();
     private readonly Button[] _cells = new Button[16];
     private readonly GridPoint _blockMin = KickoffFixture.BlockMin;
     private SpinBox _depth = null!;
@@ -22,6 +22,9 @@ public partial class LatticeViewer : Control
     private Label _bounds = null!;
     private Label _sample = null!;
     private Label _sliceInfo = null!;
+    private Label _maskSummary = null!;
+    private Button _toggle = null!;
+    private RayLab _rayLab = null!;
     private int _x;
     private int _z;
 
@@ -39,13 +42,13 @@ public partial class LatticeViewer : Control
         page.AddThemeConstantOverride("separation", 14);
         margin.AddChild(page);
         page.AddChild(MakeLabel("SpatialLab", 34, Text));
-        page.AddChild(MakeLabel("Logical lattice and 64-bit occupancy", 17, Muted));
+        page.AddChild(MakeLabel("Local voxel traversal and logical lattice", 17, Muted));
 
         var columns = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         columns.AddThemeConstantOverride("separation", 16);
         page.AddChild(columns);
 
-        var slicePanel = MakePanel(columns, 3);
+        var slicePanel = MakePanel(columns, 2);
         slicePanel.AddChild(MakeLabel("XZ slice", 23, Text));
         var sliceControls = new HBoxContainer();
         sliceControls.AddThemeConstantOverride("separation", 14);
@@ -65,7 +68,7 @@ public partial class LatticeViewer : Control
             int cellZ = z;
             var button = new Button
             {
-                CustomMinimumSize = new Vector2(58, 55),
+                CustomMinimumSize = new Vector2(48, 43),
                 SizeFlagsHorizontal = SizeFlags.ExpandFill,
                 SizeFlagsVertical = SizeFlags.ExpandFill
             };
@@ -80,8 +83,24 @@ public partial class LatticeViewer : Control
             grid.AddChild(button);
         }
 
-        slicePanel.AddChild(MakeLabel("Filled cells have a solid dot. Numbers are bit indices.", 14, Muted));
-        slicePanel.AddChild(MakeLabel($"Occupancy word  0x{_block.Mask:X16}   ·   {_block.Count}/64 occupied", 14, Accent));
+        _maskSummary = MakeLabel("", 14, Accent);
+        _maskSummary.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        slicePanel.AddChild(_maskSummary);
+        var edits = new HBoxContainer();
+        slicePanel.AddChild(edits);
+        _toggle = new Button { Text = "Toggle selected" };
+        _toggle.Pressed += ToggleSelected;
+        edits.AddChild(_toggle);
+        AddEditButton(edits, "Fill", new SpatialBlock64(ulong.MaxValue));
+        AddEditButton(edits, "Clear", default);
+        AddEditButton(edits, "Reset", KickoffFixture.CreateBlock());
+
+        var spatial = MakePanel(columns, 3);
+        spatial.AddChild(MakeLabel("3D traversal", 23, Text));
+        var scene = new VoxelSceneView { SizeFlagsVertical = SizeFlags.ExpandFill };
+        spatial.AddChild(scene);
+        var sceneActions = new HBoxContainer();
+        spatial.AddChild(sceneActions);
 
         var inspector = MakePanel(columns, 2);
         inspector.AddChild(MakeLabel("Cell inspector", 23, Text));
@@ -101,6 +120,10 @@ public partial class LatticeViewer : Control
         inspector.AddChild(MakeLabel("Finest-cell sample", 16, Accent));
         _sample = MakeLabel("", 15, Text);
         inspector.AddChild(_sample);
+        var rayRow = new HBoxContainer();
+        page.AddChild(rayRow);
+        var rayPanel = MakePanel(rayRow, 1);
+        _rayLab = new RayLab(rayPanel, scene, sceneActions);
         _slice.ValueChanged += _ => Refresh();
         _depth.ValueChanged += _ => Refresh();
         Refresh();
@@ -112,6 +135,11 @@ public partial class LatticeViewer : Control
                 VerifyInteraction();
                 return;
             }
+
+            const string stepPrefix = "--replay-step=";
+            if (argument.StartsWith(stepPrefix, StringComparison.Ordinal)
+                && int.TryParse(argument.AsSpan(stepPrefix.Length), out int step))
+                _rayLab.SetStep(step);
 
             const string prefix = "--capture=";
             if (argument.StartsWith(prefix, StringComparison.Ordinal))
@@ -125,7 +153,8 @@ public partial class LatticeViewer : Control
     private void Refresh()
     {
         int y = (int)_slice.Value;
-        _sliceInfo.Text = $"Domain Y  {_blockMin.Y + y} m   ·   X →   Z ↓";
+        _sliceInfo.Text = $"Y {_blockMin.Y + y} m  ·  X → Z ↓";
+        _maskSummary.Text = $"0x{_block.Mask:X16}  ·  {_block.Count}/64 occupied";
         for (int z = 0; z < 4; z++)
         for (int x = 0; x < 4; x++)
         {
@@ -150,19 +179,43 @@ public partial class LatticeViewer : Control
         _address.Text = $"Root   {Format(cell.Root)}\nLocal   {Format(cell.Local)}";
         _bounds.Text = $"Min   {Format(bounds.Min)}\nMax   {Format(bounds.Max)}  (exclusive)\nCenter   {Format(center)}\nSize   {Format(size)}";
         _sample.Text = $"Finest index   {Format(sample)}\nBit   {bit}  ·  {(_block.IsOccupied(bit) ? "Occupied" : "Empty")}";
+        _rayLab.UpdateBlock(_block, new VoxelCell(_x, y, _z));
+    }
+
+    private void AddEditButton(HBoxContainer buttons, string label, SpatialBlock64 value)
+    {
+        var button = new Button { Text = label };
+        button.Pressed += () =>
+        {
+            _block = value;
+            Refresh();
+        };
+        buttons.AddChild(button);
+    }
+
+    private void ToggleSelected()
+    {
+        int bit = SpatialBlock64.Index(_x, (int)_slice.Value, _z);
+        _block = _block.IsOccupied(bit) ? _block.WithoutOccupied(bit) : _block.WithOccupied(bit);
+        Refresh();
     }
 
     private void VerifyInteraction()
     {
         // Use the same signals as interactive slice, depth, and cell changes.
+        bool rayPassed = _rayLab.Verify();
         _slice.Value = 2;
         _depth.Value = 10;
         _cells[15].EmitSignal(BaseButton.SignalName.Pressed);
         bool passed = _address.Text == "Root   (-1, 0, -1)\nLocal   (1023, 0, 1023)"
             && _bounds.Text.StartsWith("Min   (-4, 0, -4)\nMax   (0, 4, 0)", StringComparison.Ordinal)
             && _sample.Text == "Finest index   (-1, 2, -1)\nBit   61  ·  Empty";
+        _toggle.EmitSignal(BaseButton.SignalName.Pressed);
+        bool changed = _sample.Text.EndsWith("Bit   61  ·  Occupied", StringComparison.Ordinal);
+        _toggle.EmitSignal(BaseButton.SignalName.Pressed);
+        passed = passed && changed && rayPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: slice, depth and selection updated from fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: address, slice, editing, ray parity and replay checked on fixture 0x{_block.Mask:X16}.");
         else
             GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text}");
         GetTree().Quit(passed ? 0 : 1);
