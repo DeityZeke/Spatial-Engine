@@ -19,6 +19,10 @@ var tests = new (string Name, Action Run)[]
     ("Editable multi-brick door parity and odd levels", BrickGridTests.DoorTrace),
     ("World query proofs, limits and bounded diagnostics", BrickGridTests.ProofsAndLimits),
     ("World ray seams, ties, clipping and far coordinates", BrickGridTests.WorldSeams),
+    ("Three-backend door trace and retirement", HierarchyTests.DoorAndRetirement),
+    ("Hierarchy bounds, full summaries and unknown space", HierarchyTests.CapsAndUnknown),
+    ("Packed summaries across depths and retained snapshots", HierarchyTests.PackedSummaries),
+    ("Seeded three-backend offline oracle and edit parity", HierarchyTests.SeededComparison),
     ("Seeded multi-brick dense oracle parity", BrickGridTests.Randomized)
 };
 

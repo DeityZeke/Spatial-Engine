@@ -64,18 +64,9 @@ internal static class BrickGridBenchmarks
             cases.Add(PrimitiveRayBenchmarks.Measure("coherent/any-mixed", RayOperations, null,
                 () => Cast(snapshot, rays, RayQuery.Any, RayOperations)));
 
-            var randomRays = new VoxelRay[256];
-            uint state = Seed;
-            for (int i = 0; i < randomRays.Length; i++)
-            {
-                double y = Unit(ref state) * 5 - 0.5;
-                double z = Unit(ref state) * 5 - 0.5;
-                double dy = Unit(ref state) * 0.7 - 0.35;
-                double dz = Unit(ref state) * 0.7 - 0.35;
-                double max = 2 + Unit(ref state) * 20;
-                randomRays[i] = new VoxelRay(new DomainPoint(-1, y, z), new DomainPoint(1, dy, dz), max);
-                Verify(snapshot, dense, default, randomRays[i]);
-            }
+            var randomRays = RandomRays(Seed);
+            foreach (var ray in randomRays)
+                Verify(snapshot, dense, default, ray);
             cases.Add(PrimitiveRayBenchmarks.Measure("randomized/closest", RayOperations, null,
                 () => Cast(snapshot, randomRays, RayQuery.Closest, RayOperations)));
         }
@@ -124,14 +115,13 @@ internal static class BrickGridBenchmarks
     private static (SparseBrickGrid Grid, GridPoint[] Keys) BuildLookupGrid(bool dense)
     {
         var grid = new SparseBrickGrid(KickoffFixture.CreateLattice());
-        var keys = new GridPoint[4096];
+        var keys = LookupKeys();
         for (int i = 0; i < keys.Length; i++)
         {
-            var brick = new GridPoint((i & 63) - 32, ((i >> 6) & 7) - 4, (i >> 9) - 4);
-            keys[i] = brick;
+            var brick = keys[i];
             if (dense)
                 grid.SetBrick(brick, new SpatialBlock64(ulong.MaxValue));
-            else if (((i + (i >> 6) + (i >> 9)) & 7) == 0)
+            else if (SparseLookupMember(i))
                 grid.SetBrick(brick, new SpatialBlock64(1));
         }
 
@@ -141,13 +131,41 @@ internal static class BrickGridBenchmarks
             throw new InvalidOperationException("Unexpected grid density.");
         foreach (var brick in keys)
         {
-            int index = (int)((brick.Z + 4) * 512 + (brick.Y + 4) * 64 + brick.X + 32);
-            bool expectedPoint = dense || ((index + (index >> 6) + (index >> 9)) & 7) == 0;
+            int index = LookupIndex(brick);
+            bool expectedPoint = dense || SparseLookupMember(index);
             if ((snapshot.GetCell(BrickCoordinates.MinCell(brick)) == PointOccupancy.Occupied) != expectedPoint)
                 throw new InvalidOperationException("Point occupancy differs from the lookup fixture.");
         }
 
         return (grid, keys);
+    }
+
+    internal static GridPoint[] LookupKeys()
+    {
+        var keys = new GridPoint[4096];
+        for (int i = 0; i < keys.Length; i++)
+            keys[i] = new GridPoint((i & 63) - 32, ((i >> 6) & 7) - 4, (i >> 9) - 4);
+        return keys;
+    }
+
+    internal static int LookupIndex(GridPoint brick) => (int)((brick.Z + 4) * 512 + (brick.Y + 4) * 64 + brick.X + 32);
+
+    internal static bool SparseLookupMember(int index) => ((index + (index >> 6) + (index >> 9)) & 7) == 0;
+
+    internal static VoxelRay[] RandomRays(uint seed)
+    {
+        var rays = new VoxelRay[256];
+        uint state = seed;
+        for (int i = 0; i < rays.Length; i++)
+        {
+            double y = Unit(ref state) * 5 - 0.5;
+            double z = Unit(ref state) * 5 - 0.5;
+            double dy = Unit(ref state) * 0.7 - 0.35;
+            double dz = Unit(ref state) * 0.7 - 0.35;
+            double max = 2 + Unit(ref state) * 20;
+            rays[i] = new VoxelRay(new DomainPoint(-1, y, z), new DomainPoint(1, dy, dz), max);
+        }
+        return rays;
     }
 
     private static long Lookup(BrickGridSnapshot snapshot, GridPoint[] keys, bool random, bool point)
@@ -186,18 +204,24 @@ internal static class BrickGridBenchmarks
     private static (SparseBrickGrid Grid, DenseVoxelGrid Dense) BuildSpacingGrid(int spacing)
     {
         var grid = new SparseBrickGrid(KickoffFixture.CreateLattice());
+        var dense = LoadSpacingGeometry(grid.SetCell, spacing);
+        grid.Publish();
+        return (grid, dense);
+    }
+
+    internal static DenseVoxelGrid LoadSpacingGeometry(Action<GridPoint, bool> setCell, int spacing)
+    {
         var dense = new DenseVoxelGrid(12 * spacing + 4, 4, 4);
         for (int group = 0; group < 4; group++)
         {
             int x = 4 * group * spacing;
-            grid.SetCell(new GridPoint(x, 0, 0), true);
+            setCell(new GridPoint(x, 0, 0), true);
             dense[x, 0, 0] = true;
         }
         int last = 12 * spacing + 3;
-        grid.SetCell(new GridPoint(last, 1, 1), true);
+        setCell(new GridPoint(last, 1, 1), true);
         dense[last, 1, 1] = true;
-        grid.Publish();
-        return (grid, dense);
+        return dense;
     }
 
     private static void Verify(BrickGridSnapshot snapshot, DenseVoxelGrid dense, GridPoint min, VoxelRay ray)

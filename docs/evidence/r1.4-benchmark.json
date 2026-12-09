@@ -1,0 +1,3126 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-09T03:54:54.6172947+00:00",
+  "seed": "0x64042026",
+  "hardware": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalProcessors": 16,
+    "architecture": "X64"
+  },
+  "runtime": ".NET 11.0.1",
+  "os": "Microsoft Windows 10.0.19045",
+  "sdk": "11.0.101",
+  "configuration": "Release",
+  "tieredCompilation": "0",
+  "warmups": 3,
+  "samples": 7,
+  "cases": [
+    {
+      "name": "BrickGrid/sparse/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        1.9319,
+        1.6493,
+        1.7615,
+        1.6485,
+        1.7359,
+        1.6315,
+        1.6264
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.6493,
+      "medianAmortizedNanoseconds": 25.16632080078125,
+      "medianMillionOperationsPerSecond": 39.73564542533196
+    },
+    {
+      "name": "BrickGrid/sparse/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        1.7676,
+        1.9005,
+        1.8383,
+        1.8146,
+        1.8287,
+        1.7615,
+        2.034
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.8287,
+      "medianAmortizedNanoseconds": 27.90374755859375,
+      "medianMillionOperationsPerSecond": 35.83748017717504
+    },
+    {
+      "name": "BrickGrid/dense/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        3.0668,
+        3.0499,
+        3.0441,
+        3.0183,
+        2.9882,
+        3.0175,
+        3.0058
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.0183,
+      "medianAmortizedNanoseconds": 46.05560302734375,
+      "medianMillionOperationsPerSecond": 21.71288473644104
+    },
+    {
+      "name": "BrickGrid/dense/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        3.7166,
+        3.604,
+        3.9455,
+        3.6164,
+        3.8234,
+        3.6486,
+        3.7337
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.7166,
+      "medianAmortizedNanoseconds": 56.7108154296875,
+      "medianMillionOperationsPerSecond": 17.633320777054298
+    },
+    {
+      "name": "BrickGrid/clustered/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 3600,
+      "milliseconds": [
+        1.3987,
+        1.2471,
+        1.2393,
+        1.2581,
+        1.5415,
+        1.2525,
+        1.2252
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.2525,
+      "medianAmortizedNanoseconds": 19.11163330078125,
+      "medianMillionOperationsPerSecond": 52.32415169660678
+    },
+    {
+      "name": "BrickGrid/clustered/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 3600,
+      "milliseconds": [
+        1.2869,
+        1.2899,
+        1.3352,
+        1.3245,
+        1.2892,
+        1.3375,
+        1.3702
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.3245,
+      "medianAmortizedNanoseconds": 20.21026611328125,
+      "medianMillionOperationsPerSecond": 49.47980369950925
+    },
+    {
+      "name": "BrickGrid/door/closed",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": -9223372036854767616,
+      "milliseconds": [
+        0.9527,
+        0.9474,
+        0.9654,
+        1.0474,
+        0.9645,
+        0.9797,
+        0.9626
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.9645,
+      "medianAmortizedNanoseconds": 117.73681640625,
+      "medianMillionOperationsPerSecond": 8.493519958527735
+    },
+    {
+      "name": "BrickGrid/door/open",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        1.2055,
+        1.2318,
+        1.226,
+        1.2045,
+        1.2061,
+        1.2052,
+        1.1987
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.2055,
+      "medianAmortizedNanoseconds": 147.15576171875,
+      "medianMillionOperationsPerSecond": 6.795520530900041
+    },
+    {
+      "name": "BrickGrid/spacing-1/closest-miss",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        1.8561,
+        1.8317,
+        2.0109,
+        2.015,
+        1.8518,
+        1.8428,
+        1.9687
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.8561,
+      "medianAmortizedNanoseconds": 226.57470703125,
+      "medianMillionOperationsPerSecond": 4.41355530413232
+    },
+    {
+      "name": "BrickGrid/spacing-1/closest-early",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        0.6629,
+        0.6897,
+        0.6584,
+        0.6614,
+        0.6642,
+        0.6611,
+        0.6656
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.6629,
+      "medianAmortizedNanoseconds": 80.92041015625,
+      "medianMillionOperationsPerSecond": 12.357821692562979
+    },
+    {
+      "name": "BrickGrid/spacing-1/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 2097152,
+      "milliseconds": [
+        1.9397,
+        1.9791,
+        1.8343,
+        1.8481,
+        1.8747,
+        2.1746,
+        1.8525
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.8747,
+      "medianAmortizedNanoseconds": 228.84521484375,
+      "medianMillionOperationsPerSecond": 4.369765829199339
+    },
+    {
+      "name": "BrickGrid/coherent/any",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 5462,
+      "milliseconds": [
+        1.45,
+        1.4497,
+        1.4566,
+        1.4359,
+        1.4426,
+        1.4566,
+        1.4458
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.4497,
+      "medianAmortizedNanoseconds": 176.96533203125,
+      "medianMillionOperationsPerSecond": 5.650824308477616
+    },
+    {
+      "name": "BrickGrid/random/closest",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 365657925758598464,
+      "milliseconds": [
+        0.9271,
+        0.8888,
+        0.8591,
+        0.8587,
+        1.1945,
+        0.9113,
+        0.8661
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.8888,
+      "medianAmortizedNanoseconds": 108.49609375,
+      "medianMillionOperationsPerSecond": 9.216921692169215
+    },
+    {
+      "name": "BrickGrid/random/capped",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 11648,
+      "milliseconds": [
+        0.4646,
+        0.4701,
+        0.4693,
+        0.4675,
+        0.4851,
+        0.4643,
+        0.4634
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.4675,
+      "medianAmortizedNanoseconds": 57.06787109375,
+      "medianMillionOperationsPerSecond": 17.522994652406418
+    },
+    {
+      "name": "BrickGrid/spacing-4/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 4611686018434498560,
+      "milliseconds": [
+        2.7889,
+        2.3786,
+        2.5192,
+        2.362,
+        2.4102,
+        2.3792,
+        2.3805
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.3805,
+      "medianAmortizedNanoseconds": 290.58837890625,
+      "medianMillionOperationsPerSecond": 3.4412938458307076
+    },
+    {
+      "name": "BrickGrid/spacing-16/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 1152921504634011648,
+      "milliseconds": [
+        4.2395,
+        4.273,
+        4.4604,
+        4.2089,
+        4.3112,
+        4.2444,
+        4.2915
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 4.273,
+      "medianAmortizedNanoseconds": 521.6064453125,
+      "medianMillionOperationsPerSecond": 1.9171542241984554
+    },
+    {
+      "name": "BrickGrid/spacing-64/closest-miss",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        12.7858,
+        12.5326,
+        11.5694,
+        11.8378,
+        11.8445,
+        11.8142,
+        13.5213
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 11.8445,
+      "medianAmortizedNanoseconds": 1445.86181640625,
+      "medianMillionOperationsPerSecond": 0.6916290261302714
+    },
+    {
+      "name": "BrickGrid/spacing-64/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 288230376259092480,
+      "milliseconds": [
+        11.6504,
+        11.9102,
+        11.6882,
+        11.81,
+        11.7668,
+        11.6682,
+        11.5866
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 11.6882,
+      "medianAmortizedNanoseconds": 1426.7822265625,
+      "medianMillionOperationsPerSecond": 0.7008778083879468
+    },
+    {
+      "name": "Octree/sparse/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        3.0838,
+        3.0818,
+        3.1082,
+        3.1295,
+        3.1116,
+        3.1914,
+        3.2648
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.1116,
+      "medianAmortizedNanoseconds": 47.479248046875,
+      "medianMillionOperationsPerSecond": 21.06183314050649
+    },
+    {
+      "name": "Octree/sparse/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        3.3415,
+        3.353,
+        3.2473,
+        3.2768,
+        3.2539,
+        3.6888,
+        3.3004
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.3004,
+      "medianAmortizedNanoseconds": 50.360107421875,
+      "medianMillionOperationsPerSecond": 19.856987031874926
+    },
+    {
+      "name": "Octree/dense/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        3.2595,
+        3.2806,
+        3.2604,
+        3.3912,
+        3.2747,
+        3.3288,
+        3.3143
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.2806,
+      "medianAmortizedNanoseconds": 50.0579833984375,
+      "medianMillionOperationsPerSecond": 19.97683350606596
+    },
+    {
+      "name": "Octree/dense/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        3.956,
+        4.055,
+        4.1156,
+        3.9172,
+        3.7568,
+        3.6817,
+        3.7606
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.9172,
+      "medianAmortizedNanoseconds": 59.771728515625,
+      "medianMillionOperationsPerSecond": 16.73031757377719
+    },
+    {
+      "name": "Octree/clustered/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 3600,
+      "milliseconds": [
+        2.668,
+        2.7348,
+        2.6324,
+        2.6514,
+        2.6231,
+        2.6162,
+        2.9585
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6514,
+      "medianAmortizedNanoseconds": 40.4571533203125,
+      "medianMillionOperationsPerSecond": 24.71750773176435
+    },
+    {
+      "name": "Octree/clustered/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 3600,
+      "milliseconds": [
+        2.8559,
+        2.7707,
+        2.7721,
+        2.914,
+        2.9012,
+        2.7593,
+        2.7394
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.7721,
+      "medianAmortizedNanoseconds": 42.29888916015625,
+      "medianMillionOperationsPerSecond": 23.64128278200642
+    },
+    {
+      "name": "Octree/door/closed",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": -9223372036854767616,
+      "milliseconds": [
+        10.3681,
+        10.3252,
+        10.119,
+        10.2782,
+        10.0975,
+        10.2022,
+        10.2869
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 10.2782,
+      "medianAmortizedNanoseconds": 1254.6630859375,
+      "medianMillionOperationsPerSecond": 0.7970267167402852
+    },
+    {
+      "name": "Octree/door/open",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        10.8853,
+        10.9237,
+        11.1301,
+        10.7687,
+        10.7744,
+        10.9099,
+        10.7723
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 10.8853,
+      "medianAmortizedNanoseconds": 1328.77197265625,
+      "medianMillionOperationsPerSecond": 0.7525745730480555
+    },
+    {
+      "name": "Octree/spacing-1/closest-miss",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        7.6994,
+        7.621,
+        7.6974,
+        7.5556,
+        8.1323,
+        7.567,
+        7.7284
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 7.6974,
+      "medianAmortizedNanoseconds": 939.6240234375,
+      "medianMillionOperationsPerSecond": 1.0642554628835712
+    },
+    {
+      "name": "Octree/spacing-1/closest-early",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        5.2869,
+        5.1791,
+        5.5429,
+        5.2553,
+        5.2075,
+        5.4663,
+        5.1724
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 5.2553,
+      "medianAmortizedNanoseconds": 641.51611328125,
+      "medianMillionOperationsPerSecond": 1.5588072992978517
+    },
+    {
+      "name": "Octree/spacing-1/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 2097152,
+      "milliseconds": [
+        7.7319,
+        7.7876,
+        9.7491,
+        13.1635,
+        11.1154,
+        8.9997,
+        7.6476
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 8.9997,
+      "medianAmortizedNanoseconds": 1098.59619140625,
+      "medianMillionOperationsPerSecond": 0.9102525639743546
+    },
+    {
+      "name": "Octree/coherent/any",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 5462,
+      "milliseconds": [
+        6.8844,
+        6.728,
+        6.9218,
+        6.8416,
+        6.73,
+        6.9308,
+        6.8453
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 6.8453,
+      "medianAmortizedNanoseconds": 835.60791015625,
+      "medianMillionOperationsPerSecond": 1.1967335251924678
+    },
+    {
+      "name": "Octree/random/closest",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 365657925758598464,
+      "milliseconds": [
+        5.5432,
+        4.7915,
+        4.7533,
+        4.9879,
+        5.0408,
+        5.0399,
+        5.0615
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 5.0399,
+      "medianAmortizedNanoseconds": 615.22216796875,
+      "medianMillionOperationsPerSecond": 1.6254290759737295
+    },
+    {
+      "name": "Octree/random/capped",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 11648,
+      "milliseconds": [
+        4.642,
+        4.3537,
+        4.4363,
+        4.3883,
+        4.4768,
+        4.4117,
+        4.3536
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 4.4117,
+      "medianAmortizedNanoseconds": 538.53759765625,
+      "medianMillionOperationsPerSecond": 1.856880567581658
+    },
+    {
+      "name": "Octree/spacing-4/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 4611686018434498560,
+      "milliseconds": [
+        10.0388,
+        10.0568,
+        10.0349,
+        10.0454,
+        10.5642,
+        10.22,
+        10.1348
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 10.0568,
+      "medianAmortizedNanoseconds": 1227.63671875,
+      "medianMillionOperationsPerSecond": 0.8145732240871847
+    },
+    {
+      "name": "Octree/spacing-16/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 1152921504634011648,
+      "milliseconds": [
+        12.5186,
+        12.6297,
+        12.7896,
+        12.8276,
+        14.0052,
+        12.8867,
+        12.7673
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 12.7896,
+      "medianAmortizedNanoseconds": 1561.23046875,
+      "medianMillionOperationsPerSecond": 0.6405204228435604
+    },
+    {
+      "name": "Octree/spacing-64/closest-miss",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        18.1552,
+        17.2765,
+        15.6909,
+        15.3262,
+        15.6758,
+        15.1992,
+        15.8278
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 15.6909,
+      "medianAmortizedNanoseconds": 1915.39306640625,
+      "medianMillionOperationsPerSecond": 0.5220860498760428
+    },
+    {
+      "name": "Octree/spacing-64/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 288230376259092480,
+      "milliseconds": [
+        18.2229,
+        15.2107,
+        14.9222,
+        15.2948,
+        15.4665,
+        15.0165,
+        15.0516
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 15.2107,
+      "medianAmortizedNanoseconds": 1856.77490234375,
+      "medianMillionOperationsPerSecond": 0.5385682447224651
+    },
+    {
+      "name": "Wide64/sparse/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        2.306,
+        2.786,
+        2.3346,
+        2.3251,
+        2.385,
+        2.3173,
+        2.3146
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.3251,
+      "medianAmortizedNanoseconds": 35.47821044921875,
+      "medianMillionOperationsPerSecond": 28.186314567115392
+    },
+    {
+      "name": "Wide64/sparse/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        2.9294,
+        3.0671,
+        2.8453,
+        3.0306,
+        2.969,
+        2.9067,
+        2.9516
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.9516,
+      "medianAmortizedNanoseconds": 45.037841796875,
+      "medianMillionOperationsPerSecond": 22.203550616614717
+    },
+    {
+      "name": "Wide64/dense/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        2.5205,
+        2.6563,
+        2.5857,
+        2.5049,
+        2.5263,
+        2.4967,
+        2.7487
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.5263,
+      "medianAmortizedNanoseconds": 38.54827880859375,
+      "medianMillionOperationsPerSecond": 25.941495467680003
+    },
+    {
+      "name": "Wide64/dense/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        3.1062,
+        3.3359,
+        3.1056,
+        3.1791,
+        3.1145,
+        3.2048,
+        3.1212
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.1212,
+      "medianAmortizedNanoseconds": 47.625732421875,
+      "medianMillionOperationsPerSecond": 20.99705241573754
+    },
+    {
+      "name": "Wide64/clustered/point-local",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 3600,
+      "milliseconds": [
+        2.1098,
+        2.0923,
+        2.3782,
+        2.1222,
+        2.0945,
+        2.0719,
+        2.1162
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.1098,
+      "medianAmortizedNanoseconds": 32.1929931640625,
+      "medianMillionOperationsPerSecond": 31.06265996776946
+    },
+    {
+      "name": "Wide64/clustered/point-random",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 3600,
+      "milliseconds": [
+        2.6294,
+        2.6625,
+        2.6287,
+        2.6012,
+        2.8758,
+        2.8541,
+        2.6331
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6331,
+      "medianAmortizedNanoseconds": 40.17791748046875,
+      "medianMillionOperationsPerSecond": 24.88929398807489
+    },
+    {
+      "name": "Wide64/door/closed",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": -9223372036854767616,
+      "milliseconds": [
+        5.492,
+        5.4602,
+        6.4207,
+        5.6451,
+        5.5726,
+        5.7045,
+        5.428
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 5.5726,
+      "medianAmortizedNanoseconds": 680.2490234375,
+      "medianMillionOperationsPerSecond": 1.470049886946847
+    },
+    {
+      "name": "Wide64/door/open",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        5.5805,
+        5.9371,
+        5.6731,
+        5.7057,
+        5.5784,
+        5.6464,
+        5.7894
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 5.6731,
+      "medianAmortizedNanoseconds": 692.51708984375,
+      "medianMillionOperationsPerSecond": 1.4440076853924664
+    },
+    {
+      "name": "Wide64/spacing-1/closest-miss",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        4.9566,
+        4.9634,
+        5.0096,
+        5.1643,
+        4.9619,
+        4.9306,
+        5.353
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 4.9634,
+      "medianAmortizedNanoseconds": 605.8837890625,
+      "medianMillionOperationsPerSecond": 1.6504815247612525
+    },
+    {
+      "name": "Wide64/spacing-1/closest-early",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 8192,
+      "milliseconds": [
+        3.1459,
+        3.2843,
+        3.1909,
+        3.0651,
+        3.1858,
+        3.0678,
+        3.0631
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.1459,
+      "medianAmortizedNanoseconds": 384.02099609375,
+      "medianMillionOperationsPerSecond": 2.604024285578054
+    },
+    {
+      "name": "Wide64/spacing-1/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 2097152,
+      "milliseconds": [
+        5.1724,
+        4.9674,
+        4.911,
+        5.5232,
+        4.9078,
+        5.0441,
+        4.9728
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 4.9728,
+      "medianAmortizedNanoseconds": 607.03125,
+      "medianMillionOperationsPerSecond": 1.6473616473616473
+    },
+    {
+      "name": "Wide64/coherent/any",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 5462,
+      "milliseconds": [
+        4.4266,
+        4.3803,
+        4.4559,
+        4.3496,
+        4.9585,
+        4.3759,
+        4.3545
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 4.3803,
+      "medianAmortizedNanoseconds": 534.70458984375,
+      "medianMillionOperationsPerSecond": 1.870191539392279
+    },
+    {
+      "name": "Wide64/random/closest",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 365657925758598464,
+      "milliseconds": [
+        3.0952,
+        3.1969,
+        3.1133,
+        3.0706,
+        3.0606,
+        3.2037,
+        3.1715
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.1133,
+      "medianAmortizedNanoseconds": 380.04150390625,
+      "medianMillionOperationsPerSecond": 2.6312915555841068
+    },
+    {
+      "name": "Wide64/random/capped",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 11648,
+      "milliseconds": [
+        2.674,
+        2.7419,
+        2.6223,
+        2.616,
+        2.6319,
+        2.8723,
+        2.6272
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6319,
+      "medianAmortizedNanoseconds": 321.27685546875,
+      "medianMillionOperationsPerSecond": 3.1125802652076446
+    },
+    {
+      "name": "Wide64/spacing-4/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 4611686018434498560,
+      "milliseconds": [
+        6.1636,
+        6.3324,
+        6.7402,
+        6.3981,
+        6.5149,
+        6.3433,
+        6.5532
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 6.3981,
+      "medianAmortizedNanoseconds": 781.01806640625,
+      "medianMillionOperationsPerSecond": 1.280380112846001
+    },
+    {
+      "name": "Wide64/spacing-16/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 1152921504634011648,
+      "milliseconds": [
+        7.4256,
+        7.3989,
+        7.3604,
+        7.679,
+        7.4777,
+        7.6337,
+        7.4082
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 7.4256,
+      "medianAmortizedNanoseconds": 906.4453125,
+      "medianMillionOperationsPerSecond": 1.1032105149752207
+    },
+    {
+      "name": "Wide64/spacing-64/closest-miss",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        8.8096,
+        9.5441,
+        8.93,
+        9.0338,
+        8.8595,
+        8.8296,
+        8.9713
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 8.93,
+      "medianAmortizedNanoseconds": 1090.087890625,
+      "medianMillionOperationsPerSecond": 0.917357222844345
+    },
+    {
+      "name": "Wide64/spacing-64/closest-late",
+      "operations": 8192,
+      "blockWorkingSetBytes": null,
+      "checksum": 288230376259092480,
+      "milliseconds": [
+        9.0069,
+        8.7097,
+        8.65,
+        8.7868,
+        8.9758,
+        8.7645,
+        9.2867
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 8.7868,
+      "medianAmortizedNanoseconds": 1072.607421875,
+      "medianMillionOperationsPerSecond": 0.9323075522374472
+    }
+  ],
+  "diagnostics": [
+    {
+      "backend": "BrickGrid",
+      "name": "door/closed",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 14,
+            "Exit": 15
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 4,
+        "EmptyBricks": 3,
+        "ResidentBricks": 1,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 1,
+        "LocalSteps": 1
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "door/open",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 6,
+        "EmptyBricks": 5,
+        "ResidentBricks": 1,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 1,
+        "LocalSteps": 4
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-1/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 1,
+        "EmptyBricks": 0,
+        "ResidentBricks": 1,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 1,
+        "LocalSteps": 1
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-1/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 15,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 16,
+            "Exit": 17
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 4,
+        "EmptyBricks": 0,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-1/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 4,
+        "EmptyBricks": 0,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-4/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 1,
+        "EmptyBricks": 0,
+        "ResidentBricks": 1,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 1,
+        "LocalSteps": 1
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-4/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 51,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 52,
+            "Exit": 53
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 13,
+        "EmptyBricks": 9,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-4/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 13,
+        "EmptyBricks": 9,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-16/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 1,
+        "EmptyBricks": 0,
+        "ResidentBricks": 1,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 1,
+        "LocalSteps": 1
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-16/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 195,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 196,
+            "Exit": 197
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 49,
+        "EmptyBricks": 45,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-16/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 49,
+        "EmptyBricks": 45,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-64/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 1,
+        "EmptyBricks": 0,
+        "ResidentBricks": 1,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 1,
+        "LocalSteps": 1
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-64/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 771,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 772,
+            "Exit": 773
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 193,
+        "EmptyBricks": 189,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "BrickGrid",
+      "name": "spacing-64/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "Counters": {
+        "DirectoryProbes": 193,
+        "EmptyBricks": 189,
+        "ResidentBricks": 4,
+        "NonresidentBricks": 0,
+        "OccupancyLoads": 4,
+        "LocalSteps": 16
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "door/closed",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 14,
+            "Exit": 15
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 2,
+        "NodeVisits": 21,
+        "MasksUsed": 22,
+        "ChildTests": 23,
+        "ChildIndices": 20,
+        "Descents": 20,
+        "Ascents": 10,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 12
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "door/open",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 2,
+        "NodeVisits": 22,
+        "MasksUsed": 23,
+        "ChildTests": 26,
+        "ChildIndices": 21,
+        "Descents": 21,
+        "Ascents": 21,
+        "Terminals": 1,
+        "LocalSteps": 4,
+        "Deepest": 12,
+        "EmptyParameter": 20
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-1/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 10,
+        "MasksUsed": 11,
+        "ChildTests": 10,
+        "ChildIndices": 10,
+        "Descents": 10,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-1/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 15,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 16,
+            "Exit": 17
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 11,
+        "MasksUsed": 15,
+        "ChildTests": 14,
+        "ChildIndices": 14,
+        "Descents": 14,
+        "Ascents": 4,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-1/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 11,
+        "MasksUsed": 15,
+        "ChildTests": 14,
+        "ChildIndices": 14,
+        "Descents": 14,
+        "Ascents": 14,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-4/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 10,
+        "MasksUsed": 11,
+        "ChildTests": 10,
+        "ChildIndices": 10,
+        "Descents": 10,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-4/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 51,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 52,
+            "Exit": 53
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 17,
+        "MasksUsed": 21,
+        "ChildTests": 20,
+        "ChildIndices": 20,
+        "Descents": 20,
+        "Ascents": 10,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 36
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-4/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 17,
+        "MasksUsed": 21,
+        "ChildTests": 20,
+        "ChildIndices": 20,
+        "Descents": 20,
+        "Ascents": 20,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 36
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-16/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 10,
+        "MasksUsed": 11,
+        "ChildTests": 10,
+        "ChildIndices": 10,
+        "Descents": 10,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-16/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 195,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 196,
+            "Exit": 197
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 23,
+        "MasksUsed": 27,
+        "ChildTests": 26,
+        "ChildIndices": 26,
+        "Descents": 26,
+        "Ascents": 16,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 180
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-16/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 23,
+        "MasksUsed": 27,
+        "ChildTests": 26,
+        "ChildIndices": 26,
+        "Descents": 26,
+        "Ascents": 26,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 180
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-64/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 10,
+        "MasksUsed": 11,
+        "ChildTests": 10,
+        "ChildIndices": 10,
+        "Descents": 10,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-64/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 771,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 772,
+            "Exit": 773
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 29,
+        "MasksUsed": 33,
+        "ChildTests": 32,
+        "ChildIndices": 32,
+        "Descents": 32,
+        "Ascents": 22,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 756
+      }
+    },
+    {
+      "backend": "Octree",
+      "name": "spacing-64/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 29,
+        "MasksUsed": 33,
+        "ChildTests": 32,
+        "ChildIndices": 32,
+        "Descents": 32,
+        "Ascents": 32,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 756
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "door/closed",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 14,
+            "Exit": 15
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 2,
+        "NodeVisits": 10,
+        "MasksUsed": 11,
+        "ChildTests": 12,
+        "ChildIndices": 9,
+        "Descents": 9,
+        "Ascents": 4,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 12
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "door/open",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 2,
+        "NodeVisits": 10,
+        "MasksUsed": 11,
+        "ChildTests": 14,
+        "ChildIndices": 9,
+        "Descents": 9,
+        "Ascents": 9,
+        "Terminals": 1,
+        "LocalSteps": 4,
+        "Deepest": 12,
+        "EmptyParameter": 20
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-1/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 5,
+        "MasksUsed": 6,
+        "ChildTests": 5,
+        "ChildIndices": 5,
+        "Descents": 5,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-1/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 15,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 16,
+            "Exit": 17
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 5,
+        "MasksUsed": 9,
+        "ChildTests": 8,
+        "ChildIndices": 8,
+        "Descents": 8,
+        "Ascents": 3,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-1/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 5,
+        "MasksUsed": 9,
+        "ChildTests": 8,
+        "ChildIndices": 8,
+        "Descents": 8,
+        "Ascents": 8,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-4/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 5,
+        "MasksUsed": 6,
+        "ChildTests": 5,
+        "ChildIndices": 5,
+        "Descents": 5,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-4/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 51,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 52,
+            "Exit": 53
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 8,
+        "MasksUsed": 12,
+        "ChildTests": 11,
+        "ChildIndices": 11,
+        "Descents": 11,
+        "Ascents": 6,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 36
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-4/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 8,
+        "MasksUsed": 12,
+        "ChildTests": 11,
+        "ChildIndices": 11,
+        "Descents": 11,
+        "Ascents": 11,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 36
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-16/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 5,
+        "MasksUsed": 6,
+        "ChildTests": 5,
+        "ChildIndices": 5,
+        "Descents": 5,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-16/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 195,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 196,
+            "Exit": 197
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 11,
+        "MasksUsed": 15,
+        "ChildTests": 14,
+        "ChildIndices": 14,
+        "Descents": 14,
+        "Ascents": 9,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 180
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-16/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 11,
+        "MasksUsed": 15,
+        "ChildTests": 14,
+        "ChildIndices": 14,
+        "Descents": 14,
+        "Ascents": 14,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 180
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-64/early",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Interval": {
+            "Enter": 1,
+            "Exit": 2
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 5,
+        "MasksUsed": 6,
+        "ChildTests": 5,
+        "ChildIndices": 5,
+        "Descents": 5,
+        "Ascents": 0,
+        "Terminals": 1,
+        "LocalSteps": 1,
+        "Deepest": 12,
+        "EmptyParameter": 0
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-64/late",
+      "result": {
+        "Proof": "Hit",
+        "Stop": "Complete",
+        "Candidate": {
+          "Cell": {
+            "X": 771,
+            "Y": 1,
+            "Z": 1
+          },
+          "Interval": {
+            "Enter": 772,
+            "Exit": 773
+          }
+        },
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 14,
+        "MasksUsed": 18,
+        "ChildTests": 17,
+        "ChildIndices": 17,
+        "Descents": 17,
+        "Ascents": 12,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 756
+      }
+    },
+    {
+      "backend": "Wide64",
+      "name": "spacing-64/miss",
+      "result": {
+        "Proof": "Miss",
+        "Stop": "Complete",
+        "Candidate": null,
+        "EarlierGap": "Complete"
+      },
+      "counters": {
+        "RootProbes": 1,
+        "NodeVisits": 14,
+        "MasksUsed": 18,
+        "ChildTests": 17,
+        "ChildIndices": 17,
+        "Descents": 17,
+        "Ascents": 17,
+        "Terminals": 4,
+        "LocalSteps": 16,
+        "Deepest": 12,
+        "EmptyParameter": 756
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "backend": "BrickGrid",
+      "shape": "sparse",
+      "flat": {
+        "DirectoryEntries": 512,
+        "ResidentBricks": 512,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 512,
+        "DirectoryCapacity": 780,
+        "OccupancyPayloadBytes": 4096,
+        "ReservedKeyAndValueBytes": 31200
+      },
+      "hierarchy": null
+    },
+    {
+      "backend": "BrickGrid",
+      "shape": "dense",
+      "flat": {
+        "DirectoryEntries": 4096,
+        "ResidentBricks": 4096,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 262144,
+        "DirectoryCapacity": 5696,
+        "OccupancyPayloadBytes": 32768,
+        "ReservedKeyAndValueBytes": 227840
+      },
+      "hierarchy": null
+    },
+    {
+      "backend": "BrickGrid",
+      "shape": "clustered",
+      "flat": {
+        "DirectoryEntries": 225,
+        "ResidentBricks": 225,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 14400,
+        "DirectoryCapacity": 363,
+        "OccupancyPayloadBytes": 1800,
+        "ReservedKeyAndValueBytes": 14520
+      },
+      "hierarchy": null
+    },
+    {
+      "backend": "Octree",
+      "shape": "sparse",
+      "flat": null,
+      "hierarchy": {
+        "Roots": 8,
+        "Nodes": 416,
+        "ResidentBricks": 512,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 512,
+        "NodeBytes": 9984,
+        "TerminalBytes": 8192
+      }
+    },
+    {
+      "backend": "Octree",
+      "shape": "dense",
+      "flat": null,
+      "hierarchy": {
+        "Roots": 8,
+        "Nodes": 672,
+        "ResidentBricks": 4096,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 262144,
+        "NodeBytes": 16128,
+        "TerminalBytes": 65536
+      }
+    },
+    {
+      "backend": "Octree",
+      "shape": "clustered",
+      "flat": null,
+      "hierarchy": {
+        "Roots": 8,
+        "Nodes": 128,
+        "ResidentBricks": 225,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 14400,
+        "NodeBytes": 3072,
+        "TerminalBytes": 3600
+      }
+    },
+    {
+      "backend": "Wide64",
+      "shape": "sparse",
+      "flat": null,
+      "hierarchy": {
+        "Roots": 8,
+        "Nodes": 104,
+        "ResidentBricks": 512,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 512,
+        "NodeBytes": 2496,
+        "TerminalBytes": 8192
+      }
+    },
+    {
+      "backend": "Wide64",
+      "shape": "dense",
+      "flat": null,
+      "hierarchy": {
+        "Roots": 8,
+        "Nodes": 104,
+        "ResidentBricks": 4096,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 262144,
+        "NodeBytes": 2496,
+        "TerminalBytes": 65536
+      }
+    },
+    {
+      "backend": "Wide64",
+      "shape": "clustered",
+      "flat": null,
+      "hierarchy": {
+        "Roots": 8,
+        "Nodes": 48,
+        "ResidentBricks": 225,
+        "NonresidentBricks": 0,
+        "OccupiedVoxels": 14400,
+        "NodeBytes": 1152,
+        "TerminalBytes": 3600
+      }
+    }
+  ],
+  "publication": [
+    {
+      "Backend": "BrickGrid",
+      "workload": "single",
+      "cellsPerBatch": 1,
+      "operations": 128,
+      "stage": [
+        1239.84375,
+        1363.28125,
+        1492.96875,
+        1943.75,
+        1164.0625,
+        1153.125,
+        1170.3125
+      ],
+      "publish": [
+        3638.28125,
+        3191.40625,
+        3436.71875,
+        3917.96875,
+        2933.59375,
+        2889.84375,
+        2822.65625
+      ],
+      "allocations": [
+        11176,
+        11176,
+        11176,
+        11176,
+        11176,
+        11176,
+        11176
+      ],
+      "medianStageNs": 1239.84375,
+      "medianPublishNs": 3191.40625,
+      "medianAllocatedBytesPerBatch": 11176,
+      "sampledPeakDelta": 1441792,
+      "treeWork": null
+    },
+    {
+      "Backend": "BrickGrid",
+      "workload": "eight-cell batch",
+      "cellsPerBatch": 8,
+      "operations": 64,
+      "stage": [
+        6601.5625,
+        6645.3125,
+        8690.625,
+        8962.5,
+        6657.8125,
+        6801.5625,
+        7081.25
+      ],
+      "publish": [
+        6295.3125,
+        6492.1875,
+        6692.1875,
+        6923.4375,
+        6321.875,
+        6221.875,
+        6800
+      ],
+      "allocations": [
+        30608,
+        30608,
+        30608,
+        30608,
+        30608,
+        30608,
+        30608
+      ],
+      "medianStageNs": 6801.5625,
+      "medianPublishNs": 6492.1875,
+      "medianAllocatedBytesPerBatch": 30608,
+      "sampledPeakDelta": 1966080,
+      "treeWork": null
+    },
+    {
+      "Backend": "Octree",
+      "workload": "single",
+      "cellsPerBatch": 1,
+      "operations": 128,
+      "stage": [
+        10599.21875,
+        12639.0625,
+        9506.25,
+        10333.59375,
+        10653.90625,
+        9743.75,
+        9960.15625
+      ],
+      "publish": [
+        31200,
+        31077.34375,
+        30709.375,
+        31835.15625,
+        31062.5,
+        32253.90625,
+        31734.375
+      ],
+      "allocations": [
+        122704,
+        122704,
+        122704,
+        122704,
+        122704,
+        122704,
+        122704
+      ],
+      "medianStageNs": 10333.59375,
+      "medianPublishNs": 31200,
+      "medianAllocatedBytesPerBatch": 122704,
+      "sampledPeakDelta": 15731744,
+      "treeWork": {
+        "RebuiltRoots": 1,
+        "BricksRebuilt": 512,
+        "NodesBuilt": 84
+      }
+    },
+    {
+      "Backend": "Octree",
+      "workload": "eight-cell batch",
+      "cellsPerBatch": 8,
+      "operations": 64,
+      "stage": [
+        9823.4375,
+        9820.3125,
+        10451.5625,
+        10037.5,
+        11134.375,
+        9385.9375,
+        9706.25
+      ],
+      "publish": [
+        35500,
+        34907.8125,
+        35593.75,
+        35120.3125,
+        35317.1875,
+        35209.375,
+        36182.8125
+      ],
+      "allocations": [
+        122704,
+        122704,
+        122704,
+        122704,
+        122704,
+        122704,
+        122704
+      ],
+      "medianStageNs": 9823.4375,
+      "medianPublishNs": 35317.1875,
+      "medianAllocatedBytesPerBatch": 122704,
+      "sampledPeakDelta": 7869984,
+      "treeWork": {
+        "RebuiltRoots": 1,
+        "BricksRebuilt": 512,
+        "NodesBuilt": 84
+      }
+    },
+    {
+      "Backend": "Wide64",
+      "workload": "single",
+      "cellsPerBatch": 1,
+      "operations": 128,
+      "stage": [
+        9883.59375,
+        10100,
+        9652.34375,
+        8998.4375,
+        10287.5,
+        9628.125,
+        8859.375
+      ],
+      "publish": [
+        26363.28125,
+        25350.78125,
+        26894.53125,
+        24995.3125,
+        27775,
+        26610.9375,
+        25153.90625
+      ],
+      "allocations": [
+        115552,
+        115552,
+        115552,
+        115552,
+        115552,
+        115552,
+        115552
+      ],
+      "medianStageNs": 9652.34375,
+      "medianPublishNs": 26363.28125,
+      "medianAllocatedBytesPerBatch": 115552,
+      "sampledPeakDelta": 14817528,
+      "treeWork": {
+        "RebuiltRoots": 1,
+        "BricksRebuilt": 512,
+        "NodesBuilt": 13
+      }
+    },
+    {
+      "Backend": "Wide64",
+      "workload": "eight-cell batch",
+      "cellsPerBatch": 8,
+      "operations": 64,
+      "stage": [
+        10165.625,
+        9790.625,
+        9162.5,
+        9270.3125,
+        9932.8125,
+        9848.4375,
+        9579.6875
+      ],
+      "publish": [
+        29926.5625,
+        31843.75,
+        29175,
+        29335.9375,
+        30331.25,
+        29965.625,
+        29078.125
+      ],
+      "allocations": [
+        115552,
+        115552,
+        115552,
+        115552,
+        115552,
+        115552,
+        115552
+      ],
+      "medianStageNs": 9790.625,
+      "medianPublishNs": 29926.5625,
+      "medianAllocatedBytesPerBatch": 115552,
+      "sampledPeakDelta": 7408704,
+      "treeWork": {
+        "RebuiltRoots": 1,
+        "BricksRebuilt": 512,
+        "NodesBuilt": 13
+      }
+    }
+  ],
+  "caps": [
+    {
+      "backend": "BrickGrid",
+      "cap": 9,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "BrickGrid",
+      "cap": 10,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "BrickGrid",
+      "cap": 11,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "BrickGrid",
+      "cap": 12,
+      "budget": 32,
+      "count": 256,
+      "resolved": 256
+    },
+    {
+      "backend": "Octree",
+      "cap": 9,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "Octree",
+      "cap": 10,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "Octree",
+      "cap": 11,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "Octree",
+      "cap": 12,
+      "budget": 32,
+      "count": 256,
+      "resolved": 256
+    },
+    {
+      "backend": "Wide64",
+      "cap": 9,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "Wide64",
+      "cap": 10,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "Wide64",
+      "cap": 11,
+      "budget": 32,
+      "count": 256,
+      "resolved": 74
+    },
+    {
+      "backend": "Wide64",
+      "cap": 12,
+      "budget": 32,
+      "count": 256,
+      "resolved": 256
+    }
+  ],
+  "oddLevels": [
+    {
+      "backend": "BrickGrid",
+      "cap": 9,
+      "Proof": "Unresolved",
+      "Stop": "InspectionDepth"
+    },
+    {
+      "backend": "Octree",
+      "cap": 9,
+      "Proof": "Miss",
+      "Stop": "Complete"
+    },
+    {
+      "backend": "Wide64",
+      "cap": 9,
+      "Proof": "Unresolved",
+      "Stop": "InspectionDepth"
+    }
+  ],
+  "processPeakWorkingSetBytes": 82583552
+}

@@ -7,5 +7,6 @@
     <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
     <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
     <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
+    <Compile Include="../../fixtures/ComparisonWorld.cs" Link="ComparisonWorld.cs" />
   </ItemGroup>
 </Project>

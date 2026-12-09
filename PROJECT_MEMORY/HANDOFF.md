@@ -4,11 +4,11 @@ Updated 2026-12-08.
 
 ## Last completed work
 
-The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.3 was authorized after provisional acceptance of the local traversal checkpoint.
+The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.4 was authorized after provisional acceptance of the sparse brick grid checkpoint.
 
-R1.3 has reached its review boundary. The sparse brick grid, published snapshots, exact and capped two-stage rays, and editable door replay are implemented. The [R1.3 review](../docs/R1.3.md) records parity, allocations, memory, the spacing sweep and visual evidence. The retained single-block lab and primitive baseline remain covered.
+R1.4 has reached its review boundary. The compact octree and 64-tree share the brick grid's terminal blocks, logical coordinates, door trace and dense oracle. The [R1.4 review](../docs/R1.4.md) records all three backends, their cap behavior, publication costs and benchmark captures. Preserve the [R1.3 evidence](../docs/R1.3.md) and single-block baseline.
 
-The next gate is R1.4, comparing the compact octree and 64-tree on the same terminal blocks and fixtures. Preserve the brick grid as an explicit baseline. UltraSim and future consumer integration remain separate.
+The next gate is R1.5, comparative replay and scene assurance. Keep all three backends as measured alternatives. UltraSim and future consumer integration remain separate.
 
 ## Kickoff boundary
 

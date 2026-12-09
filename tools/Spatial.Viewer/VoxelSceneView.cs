@@ -15,7 +15,7 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
     private SubViewport _viewport = null!;
     private BoxMesh _cube = null!;
     private StandardMaterial3D _solid = null!;
-    private BrickGridSnapshot? _rendered;
+    private ComparedSnapshot? _rendered;
     private Vector3 _center = new(2, 1.9f, 2);
     private Vector3 _pan;
     private float _size = 7.4f;
@@ -143,8 +143,77 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         _lines.SurfaceEnd();
     }
 
-    public void ShowDirectory(BrickGridSnapshot snapshot, GridBounds visible, VoxelRay ray,
+    public void ShowDirectory(ComparedSnapshot snapshot, GridBounds visible, VoxelRay ray,
         ReadOnlySpan<BrickStep> bricks, ReadOnlySpan<VoxelVisit> fine, GridPoint? selected, int selectedFineCount, bool boundaries)
+    {
+        BeginWorldTrace(snapshot, visible, ray, boundaries);
+        foreach (var step in bricks)
+        {
+            var start = PositionOf(BrickCoordinates.MinCell(step.Brick));
+            Color coarse = step.Kind == BrickKind.Empty ? new Color("#749DF5") : new Color("#CF9FF0");
+            if (step.Stop != QueryStop.Complete)
+                coarse = new Color("#F09090");
+            Box(start + Vector3.One * 0.06f, 3.88f, coarse);
+            Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)), coarse);
+            int count = step.Brick == selected ? selectedFineCount : step.FineCount;
+            foreach (var visit in fine.Slice(step.FineStart, count))
+            {
+                Box(start + PositionOf(visit.Cell) + Vector3.One * 0.09f, 0.82f, visit.Occupied ? Hit : Visited);
+                if (visit.Occupied)
+                {
+                    _marker.Visible = true;
+                    _marker.Position = ToVector(ray.At(visit.Interval.Enter));
+                }
+            }
+        }
+        if (selected is { } brick)
+            Box(PositionOf(BrickCoordinates.MinCell(brick)), 4, new Color("#BBE6F7"));
+        _lines.SurfaceEnd();
+    }
+
+    public void ShowHierarchy(ComparedSnapshot snapshot, GridBounds visible, VoxelRay ray,
+        ReadOnlySpan<TreeRayStep> steps, ReadOnlySpan<VoxelVisit> fine, int selectedFineCount, bool boundaries)
+    {
+        BeginWorldTrace(snapshot, visible, ray, boundaries);
+        for (int i = 0; i < steps.Length; i++)
+        {
+            var step = steps[i];
+            if (step.Kind is TreeStepKind.Empty or TreeStepKind.EmptySpan)
+                Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)), new Color("#749DF5"));
+            if (step.Kind == TreeStepKind.Limited || step.Kind == TreeStepKind.Nonresident)
+                Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)), new Color("#F09090"));
+            if (step.Kind != TreeStepKind.Terminal)
+                continue;
+
+            var offset = PositionOf(step.Bounds.Min);
+            int count = i == steps.Length - 1 ? selectedFineCount : step.FineCount;
+            foreach (var visit in fine.Slice(step.FineStart, count))
+            {
+                Box(offset + PositionOf(visit.Cell) + Vector3.One * 0.09f, 0.82f, visit.Occupied ? Hit : Visited);
+                if (visit.Occupied)
+                {
+                    _marker.Visible = true;
+                    _marker.Position = ToVector(ray.At(visit.Interval.Enter));
+                }
+            }
+        }
+
+        if (!steps.IsEmpty && steps[^1].Kind != TreeStepKind.EmptySpan)
+        {
+            var step = steps[^1];
+            if (BrickCoordinates.Overlaps(step.Bounds, visible))
+            {
+                Vector3 low = PositionOf(step.Bounds.Min).Max(PositionOf(visible.Min));
+                Vector3 high = PositionOf(step.Bounds.Max).Min(PositionOf(visible.Max));
+                var color = step.Kind == TreeStepKind.Ascend ? new Color("#74DFCC") : new Color("#CF9FF0");
+                Box(low, high - low, color);
+            }
+        }
+
+        _lines.SurfaceEnd();
+    }
+
+    private void BeginWorldTrace(ComparedSnapshot snapshot, GridBounds visible, VoxelRay ray, bool boundaries)
     {
         if (_rendered != snapshot)
         {
@@ -174,31 +243,9 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
         Line(ToVector(ray.Origin), ToVector(ray.At(ray.MaxParameter)), Ray);
         _marker.Visible = false;
-        foreach (var step in bricks)
-        {
-            var start = PositionOf(BrickCoordinates.MinCell(step.Brick));
-            Color coarse = step.Kind == BrickKind.Empty ? new Color("#749DF5") : new Color("#CF9FF0");
-            if (step.Stop != QueryStop.Complete)
-                coarse = new Color("#F09090");
-            Box(start + Vector3.One * 0.06f, 3.88f, coarse);
-            Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)), coarse);
-            int count = step.Brick == selected ? selectedFineCount : step.FineCount;
-            foreach (var visit in fine.Slice(step.FineStart, count))
-            {
-                Box(start + PositionOf(visit.Cell) + Vector3.One * 0.09f, 0.82f, visit.Occupied ? Hit : Visited);
-                if (visit.Occupied)
-                {
-                    _marker.Visible = true;
-                    _marker.Position = ToVector(ray.At(visit.Interval.Enter));
-                }
-            }
-        }
-        if (selected is { } brick)
-            Box(PositionOf(BrickCoordinates.MinCell(brick)), 4, new Color("#BBE6F7"));
-        _lines.SurfaceEnd();
     }
 
-    private void PopulateDirectory(BrickGridSnapshot snapshot, GridBounds visible)
+    private void PopulateDirectory(ComparedSnapshot snapshot, GridBounds visible)
     {
         int used = 0;
         for (long z = visible.Min.Z; z < visible.Max.Z; z += 4)
@@ -260,11 +307,13 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         _camera.LookAt(center);
     }
 
-    private void Box(Vector3 origin, float width, Color color)
+    private void Box(Vector3 origin, float width, Color color) => Box(origin, Vector3.One * width, color);
+
+    private void Box(Vector3 origin, Vector3 size, Color color)
     {
-        Vector3 x = Vector3.Right * width;
-        Vector3 y = Vector3.Up * width;
-        Vector3 z = Vector3.Back * width;
+        Vector3 x = Vector3.Right * size.X;
+        Vector3 y = Vector3.Up * size.Y;
+        Vector3 z = Vector3.Back * size.Z;
         for (int i = 0; i < 4; i++)
         {
             Vector3 a = origin + ((i & 1) == 0 ? Vector3.Zero : y) + ((i & 2) == 0 ? Vector3.Zero : z);

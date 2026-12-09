@@ -9,23 +9,30 @@ internal static class DoorCorridorFixture
     public static SparseBrickGrid Create(bool closed)
     {
         var grid = new SparseBrickGrid(KickoffFixture.CreateLattice());
-        for (long x = -11; x <= 10; x++)
-        for (long y = 0; y <= 2; y++)
-        {
-            grid.SetCell(new GridPoint(x, y, -3), true);
-            grid.SetCell(new GridPoint(x, y, 5), true);
-        }
-        grid.SetCell(new GridPoint(7, 0, 2), true);
-        SetDoor(grid, closed);
+        Populate(grid.SetCell, closed);
         grid.Publish();
         return grid;
     }
 
-    public static void SetDoor(SparseBrickGrid grid, bool closed)
+    public static void Populate(Action<GridPoint, bool> setCell, bool closed)
+    {
+        for (long x = -11; x <= 10; x++)
+        for (long y = 0; y <= 2; y++)
+        {
+            setCell(new GridPoint(x, y, -3), true);
+            setCell(new GridPoint(x, y, 5), true);
+        }
+        setCell(new GridPoint(7, 0, 2), true);
+        SetDoor(setCell, closed);
+    }
+
+    public static void SetDoor(SparseBrickGrid grid, bool closed) => SetDoor(grid.SetCell, closed);
+
+    public static void SetDoor(Action<GridPoint, bool> setCell, bool closed)
     {
         for (long z = -2; z <= 4; z++)
         for (long y = 0; y <= 2; y++)
-            grid.SetCell(new GridPoint(0, y, z), closed);
+            setCell(new GridPoint(0, y, z), closed);
     }
 
     // The dense fixture uses a shape predicate independently of the sparse edit sequence.

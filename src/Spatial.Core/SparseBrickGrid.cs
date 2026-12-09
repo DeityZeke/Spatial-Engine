@@ -181,4 +181,23 @@ internal static class BrickCoordinates
 
     private static bool InRange(GridPoint point, long min, long max) =>
         point.X >= min && point.X < max && point.Y >= min && point.Y < max && point.Z >= min && point.Z < max;
+
+    public static int CountInside(SpatialBlock64 block, GridBounds brick, GridBounds region)
+    {
+        var min = brick.Min;
+        if (region.Min.X <= min.X && region.Min.Y <= min.Y && region.Min.Z <= min.Z
+            && region.Max.X >= brick.Max.X && region.Max.Y >= brick.Max.Y && region.Max.Z >= brick.Max.Z)
+            return block.Count;
+
+        int count = 0;
+        for (long z = Math.Max(min.Z, region.Min.Z); z < Math.Min(brick.Max.Z, region.Max.Z); z++)
+        for (long y = Math.Max(min.Y, region.Min.Y); y < Math.Min(brick.Max.Y, region.Max.Y); y++)
+        for (long x = Math.Max(min.X, region.Min.X); x < Math.Min(brick.Max.X, region.Max.X); x++)
+        {
+            if (block.IsOccupied(LocalIndex(new GridPoint(x, y, z))))
+                count++;
+        }
+
+        return count;
+    }
 }

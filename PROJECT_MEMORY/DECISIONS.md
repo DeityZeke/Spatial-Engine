@@ -23,6 +23,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Use a single writer with staged copy-on-write hash partitions and immutable published read views. The warm query paths allocate zero managed bytes in the measured lab. Per-edit publication of a dense directory allocates and remains an optimization target.
 - Keep the original ray parameter across coarse and fine traversal. Use global integer planes for double-precision plane times. Report proof, stopping reason and any verified candidate independently.
 
+## R1.4 decisions
+
+- Trees pack sibling descriptors and shared terminal masks into per-root arrays. The octree takes one logical step and the 64-tree takes two when the remaining depth allows it. Presence includes nonresident data. Fullness requires known coverage.
+- Ray work units differ between the grid and trees. Quote measured time, phase allocation and proof rates alongside the counters. The same numerical work limit is not a matched cost.
+- Rebuild dirty tree roots at publication and preserve the flat shard-copy baseline. Keep storage tuning and layout selection tied to later comparative results.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

@@ -43,7 +43,7 @@ public partial class LatticeViewer : Control
         page.AddThemeConstantOverride("separation", 14);
         margin.AddChild(page);
         page.AddChild(MakeLabel("SpatialLab", 34, Text));
-        page.AddChild(MakeLabel("Sparse brick grid and voxel traversal", 17, Muted));
+        page.AddChild(MakeLabel("Spatial index comparison and voxel traversal", 17, Muted));
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         page.AddChild(tabs);
         var doorPage = new VBoxContainer { Name = "Door corridor" };
@@ -156,6 +156,10 @@ public partial class LatticeViewer : Control
 
             if (argument == "--door-open")
                 _doorLab.OpenForCapture();
+            if (argument == "--backend=octree")
+                _doorLab.SelectBackend(ComparedBackend.Octree);
+            if (argument == "--backend=wide64")
+                _doorLab.SelectBackend(ComparedBackend.Wide64);
             const string brickPrefix = "--brick-step=";
             if (argument.StartsWith(brickPrefix, StringComparison.Ordinal)
                 && int.TryParse(argument.AsSpan(brickPrefix.Length), out int brickStep))

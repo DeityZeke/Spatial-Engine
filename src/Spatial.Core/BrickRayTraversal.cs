@@ -200,7 +200,7 @@ internal static class BrickRayTraversal
     private static double BrickExit(long brick, int step, double origin, double direction) =>
         step == 0 ? double.PositiveInfinity : (((brick + (step > 0 ? 1 : 0)) << 2) - origin) / direction;
 
-    private static void ValidateRay(VoxelRay ray)
+    internal static void ValidateRay(VoxelRay ray)
     {
         const double limit = DomainLattice.MaxFinestCoordinateExclusive;
         if (!(Math.Abs(ray.Origin.X) <= limit && Math.Abs(ray.Origin.Y) <= limit && Math.Abs(ray.Origin.Z) <= limit)

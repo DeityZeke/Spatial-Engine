@@ -14,8 +14,13 @@ if (args is ["r1.3"])
     BrickGridBenchmarks.Run();
     return;
 }
+if (args is ["r1.4"])
+{
+    TreeComparisonBenchmarks.Run();
+    return;
+}
 if (args.Length != 0)
-    throw new ArgumentException("Use no arguments for R1.1, r1.2 for local rays, or r1.3 for sparse grid benchmarks.");
+    throw new ArgumentException("Use no arguments for R1.1, r1.2 for local rays, or r1.3 for sparse grid, or r1.4 for backend comparison.");
 
 const int iterations = 250_000;
 const int repetitions = 7;
