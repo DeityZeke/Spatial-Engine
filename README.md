@@ -32,7 +32,7 @@ dotnet build tools/Spatial.Viewer/Spatial.Viewer.csproj "-p:RestoreSources=$godo
 & $godot --path tools/Spatial.Viewer
 ```
 
-Choose a local Y slice, select a voxel, and change logical depth to inspect its containing cell. The occupancy panel shows the finest-cell sample while the inspector derives bounds for the requested level. Open `tools/Spatial.Viewer/project.godot` to use the Godot editor.
+Choose a local Y slice, select a voxel, and change logical depth to inspect its containing cell. The occupancy panel shows the finest-cell sample while the inspector derives bounds for the requested level. Open `tools/Spatial.Viewer/project.godot` in Godot 4.7.2 .NET and press F5 to build and run it. The viewer declares `net11.0` in its project file so Godot's project migration uses the same framework as the core.
 
 ```powershell
 & $godot --headless --path tools/Spatial.Viewer --quit-after 60 -- --verify
