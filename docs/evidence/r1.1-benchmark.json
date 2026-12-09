@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-09T02:32:23.5966752+00:00",
+  "fixture": {
+    "seed": "0x51A62026",
+    "occupancyMask": "0x4CBD1164F5BCAE0E"
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+    "logicalProcessors": 16,
+    "architecture": "X64"
+  },
+  "runtime": ".NET 11.0.1",
+  "os": "Microsoft Windows 10.0.19045",
+  "sdk": "11.0.101",
+  "buildConfiguration": "Release",
+  "workload": {
+    "iterationsPerSample": 250000,
+    "repetitions": 7,
+    "warmupPasses": 3,
+    "blocks": 131072
+  },
+  "correctness": "Known fixture mask and repeated result checksums verified. Run Spatial.Tests for independent correctness checks.",
+  "memory": {
+    "blockBytes": 8,
+    "blockArrayPayloadBytes": 1048576,
+    "processWorkingSetBytes": 28979200,
+    "processPeakWorkingSetBytes": 28983296
+  },
+  "cases": [
+    {
+      "name": "resolve-finest-and-read-local-x",
+      "checksum": 511875000,
+      "milliseconds": [
+        0.4414,
+        0.4408,
+        0.447,
+        0.495,
+        0.4426,
+        0.4401,
+        0.4413
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.4414
+    },
+    {
+      "name": "sequential-block-bit-test",
+      "checksum": 125467,
+      "milliseconds": [
+        0.4518,
+        0.4394,
+        0.4332,
+        0.4305,
+        0.4358,
+        0.4197,
+        0.4144
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.4332
+    },
+    {
+      "name": "seeded-block-bit-test",
+      "checksum": 124909,
+      "milliseconds": [
+        1.0845,
+        1.078,
+        1.0787,
+        1.0931,
+        1.0694,
+        1.071,
+        1.0729
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.078
+    }
+  ]
+}

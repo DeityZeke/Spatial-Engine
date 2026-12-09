@@ -1,0 +1,6 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
+  </ItemGroup>
+</Project>

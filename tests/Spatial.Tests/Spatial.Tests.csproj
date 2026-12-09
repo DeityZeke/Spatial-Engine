@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+config_version=5
+
+[application]
+config/name="SpatialLab"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1060
+window/size/viewport_height=700
+window/size/min_width=880
+window/size/min_height=620
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="Spatial.Viewer"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

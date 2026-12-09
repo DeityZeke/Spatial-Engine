@@ -1,0 +1,54 @@
+using SpatialLab;
+
+var tests = new (string Name, Action Run)[]
+{
+    ("Finite position and half-open ownership", LatticeTests.BoundaryOwnership),
+    ("Integer lattice round trips", LatticeTests.RoundTrips),
+    ("Parent and child geometry", LatticeTests.Hierarchy),
+    ("Anisotropic physical size rounding", LatticeTests.PhysicalSize),
+    ("Coordinate and index limits", LatticeTests.Limits),
+    ("All 64 occupancy indices and edits", BlockTests.AllIndices),
+    ("Virtual octant classification", BlockTests.VirtualOctants),
+    ("Deterministic kickoff fixture", BlockTests.Fixture)
+};
+
+int failures = 0;
+foreach (var test in tests)
+{
+    try
+    {
+        test.Run();
+        Console.WriteLine($"PASS {test.Name}");
+    }
+    catch (Exception error)
+    {
+        failures++;
+        Console.Error.WriteLine($"FAIL {test.Name}{Environment.NewLine}{error}");
+    }
+}
+
+Console.WriteLine($"{tests.Length - failures}/{tests.Length} groups passed.");
+return failures == 0 ? 0 : 1;
+
+internal static class Check
+{
+    public static void Equal<T>(T expected, T actual)
+    {
+        if (!EqualityComparer<T>.Default.Equals(expected, actual))
+            throw new InvalidOperationException($"Expected {expected}; got {actual}.");
+    }
+
+    public static void Throws<T>(Action action) where T : Exception
+    {
+        try
+        {
+            action();
+        }
+        catch (T)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException($"Expected {typeof(T).Name}.");
+    }
+}

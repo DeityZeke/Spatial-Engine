@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Spatial.Tests" />
+    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+    <InternalsVisibleTo Include="Spatial.Viewer" />
+  </ItemGroup>
+</Project>

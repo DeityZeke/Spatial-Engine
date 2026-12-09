@@ -1,0 +1,25 @@
+# Design decisions
+
+This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) on 2026-12-08.
+
+## Addresses and query contracts
+
+- **Logical levels are binary and backend-independent.** Each step halves each represented axis. A 4³ physical node spans two logical steps. In a 4,096 m cubic root, levels 7, 8 and 12 represent 32 m, 16 m and 1 m cells. An address resolves within a configured local domain independently of the backend's chunks or storage slots.
+- **Requested footprint and maximum inspection depth are separate.** A depth-7 cell can use depth-12 evidence when permitted. A cap of 7 permits a published depth-7 summary or a coarser proof, including a uniform ancestor. Reading raw depth-8 occupancy to compute a reduction counts as depth-8 inspection even if those bits share the same word. All backends agree on the uncapped classification when the evidence is available. Capped proof rates may differ.
+- **Proof, stopping reason and verified candidates are independent.** If an unresolved interval precedes a verified wall intersection, any-hit can prove a hit while closest-hit remains unresolved. Preserve the wall as a verified candidate. Distinguish depth, work, unavailable data and output capacity so callers can determine their next action.
+- **An unallocated region still has semantics.** Distinguish known defaults and uniform regions, explicit overrides, nonresident data and unknown coverage. An average and an inherited uniform value carry different meanings. Keep solidity, occupancy, child presence and residency distinct.
+
+## Backends and data ownership
+
+- **Voxel occupancy is the first workload representation.** R1 studies a sparse, mutable domain with frequent occupancy, regional classification and obstruction queries. Future geometry, semantic records and fields can remain authoritative in their own indexes or providers.
+- **Use the shared `SpatialBlock64` first as a controlled comparison.** It stores fully known binary occupancy for a local 4³ block. The hashed brick grid with two-stage DDA, compact octree and simple 64-tree share the block first. Then promising candidates can use their own preferred layouts. The dense oracle uses independent code. The initial selection applies to the measured workload. The illustrative branch descriptor is named `SpatialHierarchyDescriptor64` to distinguish it from the eight-byte terminal primitive.
+- **Publish derived facts consistently.** Occupancy summaries can stop propagating when that aggregate is unchanged. A pose, material or geometry edit can still invalidate dependent work. Keep physical handles distinct from stable spatial addresses. Treat a read-only span as a view with an explicit lifetime.
+- **Module dependency direction is explicit.** Core and backends build independently of modules and tools. Modules own their data, algorithms, update cadence and lifetime. Combined scenarios declare dependencies, update order and snapshot requirements. Modules exchange published state or documented provider inputs. Missing providers have explicit semantics, and mutations go through the owning runtime.
+- **Distinguish absence, inactivity and diagnostics.** Omitting a module adds no required per-node state or recurring work. An inactive module can retain intentionally paused state. Hiding an overlay affects display only. The viewer reads published state or bounded exports, labels truncated data and respects read-view lifetimes. Canonical measurements run headlessly.
+
+## Still open at kickoff
+
+- SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
+- Local bit order, physical branching and node packing, rank versus direct indexing, memory layout, cached versus on-demand summaries, and publication strategy.
+- Exact floating-point boundary and tie rules for rays, work-budget units and driver workloads beyond the voxel trial.
+- Future cross-domain queries, collision and field contracts, consumer packaging and viewer extension mechanisms. Start with one configured domain and a simple viewer boundary.

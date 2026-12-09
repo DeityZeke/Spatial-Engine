@@ -1,0 +1,38 @@
+# Ideas and experiments
+
+These entries preserve the concrete cases discussed during the proposal review. They are planned experiments or deferred ideas. Measured results belong in their own reproducible checkpoint reports.
+
+## Early kernel experiments
+
+| Experiment | Setup and evidence to retain |
+|---|---|
+| Primitive reference costs | Compare sequential and randomized reads over different working-set sizes, direct bit tests and single-block DDA. Use the results to interpret the complete query trace. Always record fixture, seed, hardware, build and runtime. |
+| Door replay | Use one editable multi-chunk door fixture across backends. Replay open and closed states, exact and capped rays, odd logical levels before and after edits, and consistent publication. Include an unresolved interval before a verified hit to distinguish any-hit from closest-hit. Reuse later for cache invalidation and lighting. |
+| Excavation | Carve a small hole from uniform implicit solid, verify the inherited and explicit-air values, and then refill it. Track subdivision, allocation growth and recovery of the uniform representation. |
+| Inter-chunk sparsity | Keep populated chunks, their local occupancy and the order of ray intersections fixed while increasing spacing. Use matched long rays and fixed-length local rays as a control. Count directory probes, empty chunks crossed and local visits separately. Test a hierarchy above the brick directory if directory probes dominate. |
+| Rays per edit | Sweep the ratio with identical traces and declared batch sizes. Separate mutation, summary reduction, publication and queries. Keep total elapsed time, edit-to-visible latency, query tails, resident memory and peak publication storage. Find the crossover for cached summaries before optimizing sibling pools. |
+| Controlled and native layouts | First hold the terminal block and semantics fixed. Then compare preferred native layouts for promising backends. Use an independent oracle and preserve correctness checksums for both rounds. |
+
+## Edge cases worth carrying forward
+
+- A straight ray through a 4³ block crosses at most ten distinct cell interiors when edge-only and corner-only contacts are excluded. Compare local DDA against generating a ray mask, including mask setup cost. A set bit in a conservative candidate mask is only a candidate. Bit enumeration order does not establish nearest-hit order.
+- Keep the empty/full quick checks, virtual octant masks, mask intersections, packed-child rank and physical child presence separate. C# masks shift counts, so validate local bit indices and guard operations before shifting or enumerating an empty mask.
+- An object may straddle cells or be indexed above terminals. Parent summaries and exact queries must account for such contributions. Multiple contributors require correct last-contributor removal. Geometry can change while occupancy stays constant.
+- A cached ray can cross regions that were empty at publication time. Later blockers in those regions need to invalidate the cached path. Validate snapshots and cache dependencies across root seams and unavailable coverage.
+- For far-world coordinate tests, check negative positions, half-open boundaries, overflow and precision near root seams. Preserve integer topology and document where conversion to floating-point world coordinates loses usable resolution.
+
+## Deferred consumer experiments
+
+- **Semantic volumes.** Test two nested regions and a third crossing region. Validate tags, deterministic rule precedence, influence composition, and changes after moving or removing one record. Compare coarse candidate indexing with exact shape membership. A single region record should cover many cells without per-cell copies.
+- **Physical containers.** Open a gate between two known-capacity tanks. Check conserved total amount across different resolutions and boundary changes. Keep capacity, quantity, partial fill, permeability and connectivity independently queryable. For a region with positive usable capacity, divide total filled volume by total usable capacity to compute its fill fraction. Compare ray medium segments with a geometric reference.
+- **Construction in a moving domain.** Rotate a populated assembly. Verify unchanged local addresses and compare transformed ray hits against a world-space reference. Then remove a connector and compare connectivity and aggregate mass properties with an independent rebuild. Keep rigid motion separate from edits to the local lattice.
+- **Fields and propagation.** Weather can update provider time or position without mutating topology. For probes, sweep spacing, sample footprint and ray inspection independently. Test light removal, thin-wall leakage and a door edit. Acoustics begins with direct path obstruction and transmission before reflections.
+- **Combined visual laboratory.** Implement and validate individual scenarios first. A moving submarine was proposed as a later combined test for structural edits, sealed compartments, water ingress, lighting, acoustic occlusion and environmental sampling. Keep each constituent benchmark runnable so it can explain a cost in the combined scenario.
+
+## Module comparisons and visual diagnostics
+
+- Run three configurations independently. Use a core-only baseline, an isolated module with declared dependencies and an explicitly composed integration scenario. Share deterministic traces across correctness tests, headless benchmarks and viewer replay. Record the active modules, dependency and diagnostic settings, compatible backends, snapshot consistency and update order. Establish independent correctness evidence and isolated measurements before integrating a module.
+- Show consumer state through the shared renderer and reuse the published domain pose for moving overlays. Label truncated or downsampled displays. Keep display depth, sample footprint, ray inspection cap, simulation activation and overlay visibility independently controlled.
+- Report diagnostic-on and diagnostic-off costs, inclusive and exclusive query timing, peak memory and elapsed time under overlap. Count shared allocations once and keep visualization costs separate.
+
+See the [benchmark campaign](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#12-benchmark-campaign), [deferred module comparisons](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#127-module-scenario-comparisons-deferred-until-relevant-modules-exist) and [future release campaigns](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#15-release-campaigns-and-implementation-checkpoints) for the full plan.

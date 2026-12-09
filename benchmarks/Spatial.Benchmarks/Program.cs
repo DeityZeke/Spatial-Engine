@@ -1,0 +1,138 @@
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using SpatialLab;
+
+const int iterations = 250_000;
+const int repetitions = 7;
+const int blockCount = 131_072;
+
+var lattice = KickoffFixture.CreateLattice();
+var fixtureBlock = KickoffFixture.CreateBlock();
+if (fixtureBlock.Mask != 0x4CBD1164F5BCAE0EUL)
+    throw new InvalidOperationException("The kickoff fixture differs from the checked reference.");
+
+var blocks = new SpatialBlock64[blockCount];
+uint dataState = KickoffFixture.Seed;
+for (int i = 0; i < blocks.Length; i++)
+{
+    dataState = KickoffFixture.Next(dataState);
+    ulong high = dataState;
+    dataState = KickoffFixture.Next(dataState);
+    blocks[i] = new SpatialBlock64((high << 32) | dataState);
+}
+
+var cases = new[]
+{
+    Measure("resolve-finest-and-read-local-x", MeasureAddress),
+    Measure("sequential-block-bit-test", MeasureBlocksSequentially),
+    Measure("seeded-block-bit-test", MeasureBlocksRandomly)
+};
+
+using var process = Process.GetCurrentProcess();
+string configuration = typeof(Program).Assembly
+    .GetCustomAttributes(typeof(System.Reflection.AssemblyConfigurationAttribute), false)
+    .OfType<System.Reflection.AssemblyConfigurationAttribute>().Single().Configuration;
+var report = new
+{
+    schemaVersion = 1,
+    utc = DateTimeOffset.UtcNow,
+    fixture = new { seed = $"0x{KickoffFixture.Seed:X8}", occupancyMask = $"0x{fixtureBlock.Mask:X16}" },
+    hardware = new
+    {
+        cpu = Environment.GetEnvironmentVariable("SPATIALLAB_CPU") ?? Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),
+        logicalProcessors = Environment.ProcessorCount,
+        architecture = RuntimeInformation.ProcessArchitecture.ToString()
+    },
+    runtime = RuntimeInformation.FrameworkDescription,
+    os = RuntimeInformation.OSDescription,
+    sdk = Environment.GetEnvironmentVariable("SPATIALLAB_SDK"),
+    buildConfiguration = configuration,
+    workload = new { iterationsPerSample = iterations, repetitions, warmupPasses = 3, blocks = blockCount },
+    correctness = "Known fixture mask and repeated result checksums verified. Run Spatial.Tests for independent correctness checks.",
+    memory = new
+    {
+        blockBytes = Unsafe.SizeOf<SpatialBlock64>(),
+        blockArrayPayloadBytes = blocks.Length * (long)Unsafe.SizeOf<SpatialBlock64>(),
+        processWorkingSetBytes = process.WorkingSet64,
+        processPeakWorkingSetBytes = process.PeakWorkingSet64
+    },
+    cases
+};
+
+Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+
+object Measure(string name, Func<long> run)
+{
+    long checksum = run();
+    for (int i = 1; i < 3; i++)
+        Verify(run(), checksum, name);
+
+    var milliseconds = new double[repetitions];
+    var allocatedBytes = new long[repetitions];
+    for (int i = 0; i < repetitions; i++)
+    {
+        long startBytes = GC.GetAllocatedBytesForCurrentThread();
+        long start = Stopwatch.GetTimestamp();
+        long actual = run();
+        long end = Stopwatch.GetTimestamp();
+        allocatedBytes[i] = GC.GetAllocatedBytesForCurrentThread() - startBytes;
+        milliseconds[i] = Stopwatch.GetElapsedTime(start, end).TotalMilliseconds;
+        Verify(actual, checksum, name);
+    }
+
+    return new
+    {
+        name,
+        checksum,
+        milliseconds,
+        allocatedBytes,
+        medianMilliseconds = milliseconds.Order().ElementAt(repetitions / 2)
+    };
+}
+
+static void Verify(long actual, long expected, string name)
+{
+    if (actual != expected)
+        throw new InvalidOperationException($"Checksum changed for {name}.");
+}
+
+long MeasureAddress()
+{
+    long sum = 0;
+    for (int i = 0; i < iterations; i++)
+    {
+        long x = i - iterations / 2;
+        sum += lattice.ResolveFinest(new GridPoint(x, x / 3, -x), 12).Local.X;
+    }
+
+    return sum;
+}
+
+long MeasureBlocksSequentially()
+{
+    long sum = 0;
+    for (int i = 0; i < iterations; i++)
+    {
+        if (blocks[i & (blockCount - 1)].IsOccupied((i >> 5) & 63))
+            sum++;
+    }
+
+    return sum;
+}
+
+long MeasureBlocksRandomly()
+{
+    long sum = 0;
+    uint state = KickoffFixture.Seed;
+    for (int i = 0; i < iterations; i++)
+    {
+        state = KickoffFixture.Next(state);
+        int index = (int)(state >> 15);
+        if (blocks[index].IsOccupied((int)(state & 63)))
+            sum++;
+    }
+
+    return sum;
+}
