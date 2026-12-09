@@ -1,10 +1,10 @@
 namespace SpatialLab;
 
-internal enum TreeStepKind { Root, Uniform, Node, Empty, EmptySpan, Terminal, Nonresident, Limited, Ascend }
+internal enum TreeStepKind { Root, Uniform, Node, Empty, EmptySpan, Terminal, Nonresident, Limited, Ascend, Path }
 
 internal readonly record struct TreeRayStep(
     TreeStepKind Kind, GridBounds Bounds, RayInterval Interval, int Depth, ulong Presence = 0, ulong Full = 0,
-    int FineStart = 0, int FineCount = 0);
+    int FineStart = 0, int FineCount = 0, int EndpointDepth = 0);
 
 internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expandUniformAny = true)
 {
@@ -15,12 +15,14 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
     public bool Truncated;
     public bool ExpandUniformAny { get; } = expandUniformAny;
     public int RootProbes, NodeVisits, MasksUsed, ChildTests, ChildIndices, Descents, Ascents, Terminals, TerminalLoads, LocalSteps, Deepest;
+    public int Paths, LogicalPathSteps, ClipTests;
     public double EmptyParameter;
 
     public void Reset()
     {
         Count = FineCount = RootProbes = NodeVisits = MasksUsed = ChildTests = ChildIndices =
             Descents = Ascents = Terminals = TerminalLoads = LocalSteps = Deepest = 0;
+        Paths = LogicalPathSteps = ClipTests = 0;
         EmptyParameter = 0;
         Truncated = false;
     }
@@ -63,6 +65,9 @@ internal static class TreeRayTraversal
         if (snapshot.SiblingRoots is { } siblings)
         {
             var lookup = new FlatRootLookup<SiblingTreeRoot>(siblings);
+            if (snapshot.Compress)
+                return Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, PathCursor, SiblingNode>(
+                    snapshot, lookup, ray, query, cap, maxRegions, trace, range);
             return snapshot.Pages == TreePageMode.None
                 ? Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, SiblingCursor, SiblingNode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range)
                 : Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, PageCursor, PageBranch>(snapshot, lookup, ray, query, cap, maxRegions, trace, range);
@@ -70,6 +75,9 @@ internal static class TreeRayTraversal
         if (snapshot.PartitionedSiblings is { } partitioned)
         {
             var lookup = new PartitionRootLookup<SiblingTreeRoot, SiblingCursor>(partitioned);
+            if (snapshot.Compress)
+                return Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, PathCursor, SiblingNode>(
+                    snapshot, lookup, ray, query, cap, maxRegions, trace, range);
             return snapshot.Pages == TreePageMode.None
                 ? Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, SiblingCursor, SiblingNode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range)
                 : Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, PageCursor, PageBranch>(snapshot, lookup, ray, query, cap, maxRegions, trace, range);
@@ -147,6 +155,8 @@ internal static class TreeRayTraversal
             return false;
         }
 
+        if (TCursor.HasPaths && cursor.TryPath(index, out var prefix, out var endpoint))
+            return VisitPath<TCursor, TBranch>(endpoint, prefix, bounds, depth, interval, ref state);
         var node = cursor.Branch(index);
         if (trace is not null)
         {
@@ -210,6 +220,7 @@ internal static class TreeRayTraversal
         if (trace is not null)
         {
             trace.ChildTests++;
+            trace.ClipTests++;
             trace.Deepest = Math.Max(trace.Deepest, next);
         }
         int key = System.Numerics.BitOperations.TrailingZeroCount(node.Presence);
@@ -246,6 +257,109 @@ internal static class TreeRayTraversal
                 trace.Record(new TreeRayStep(TreeStepKind.EmptySpan, parent, new RayInterval(exit, interval.Exit), next));
         }
         return false;
+    }
+
+    private static bool VisitPath<TCursor, TBranch>(TCursor endpoint, PathPrefix prefix, GridBounds parent,
+        int depth, RayInterval original, ref CastState state)
+        where TCursor : struct, ITreeCursor<TCursor, TBranch>
+        where TBranch : struct, ITreeBranch
+    {
+        int shift = state.MaxDepth - depth;
+        int endDepth = depth + prefix.Length;
+        var end = prefix.Descendant(parent.Min, shift, prefix.Length);
+        int steps = prefix.Steps(state.MaxStep);
+        var trace = state.Trace;
+        if (trace is not null)
+        {
+            trace.Paths++;
+            trace.NodeVisits++;
+            trace.Record(new TreeRayStep(TreeStepKind.Path, parent, original, depth, EndpointDepth: endDepth));
+        }
+
+        var current = original;
+        if (endDepth <= state.Cap && state.CanCharge(steps)
+            && ClipPath(state.Ray, end, shift - prefix.Length, original, trace, out current))
+        {
+            state.Charge(steps);
+            PathWork(trace, steps, endDepth);
+            RecordEmptySpan(trace, parent, original.Enter, current.Enter, endDepth);
+        }
+        else
+        {
+            // Reproduce the original logical stepping order on a miss or when either limit
+            // could stop within the prefix. A skipped branch never supplies finer evidence.
+            current = original;
+            int consumed = 0;
+            var bounds = parent;
+            while (consumed < prefix.Length)
+            {
+                int next = Math.Min(consumed + state.MaxStep, prefix.Length);
+                if (depth + next > state.Cap)
+                {
+                    trace?.Record(new TreeRayStep(TreeStepKind.Limited, bounds, current, depth + consumed));
+                    state.AddGap(QueryStop.InspectionDepth);
+                    RecordEmptySpan(trace, parent, current.Exit, original.Exit, depth);
+                    return false;
+                }
+                if (!state.AllowWork())
+                    return true;
+
+                PathWork(trace, 1, depth + next);
+                var child = prefix.Descendant(parent.Min, shift, next);
+                if (!ClipPath(state.Ray, child, shift - next, current, trace, out var overlap))
+                {
+                    trace?.Record(new TreeRayStep(TreeStepKind.EmptySpan, bounds, current, depth + next));
+                    RecordEmptySpan(trace, parent, current.Exit, original.Exit, depth);
+                    return false;
+                }
+                RecordEmptySpan(trace, bounds, current.Enter, overlap.Enter, depth + next);
+                current = overlap;
+                bounds = TreeCoordinates.Box(child, 1L << (shift - next));
+                consumed = next;
+            }
+        }
+        if (trace is not null)
+        {
+            trace.ChildIndices++;
+            trace.Descents++;
+        }
+        if (Visit<TCursor, TBranch>(endpoint, 0, end, endDepth, prefix.EndpointFull, current, ref state))
+            return true;
+        if (trace is not null)
+        {
+            trace.Ascents++;
+            trace.Record(new TreeRayStep(TreeStepKind.Ascend, parent, current, depth));
+            RecordEmptySpan(trace, parent, current.Exit, original.Exit, depth);
+        }
+        return false;
+    }
+
+    private static bool ClipPath(VoxelRay ray, GridPoint min, int shift, RayInterval range, TreeRayTrace? trace, out RayInterval clipped)
+    {
+        if (trace is not null)
+            trace.ClipTests++;
+        long width = 1L << shift;
+        double enter = range.Enter, exit = range.Exit;
+        bool intersects = CellRayStepper.ClipAxis(min.X, min.X + width, ray.Origin.X, ray.Direction.X, ref enter, ref exit)
+            && CellRayStepper.ClipAxis(min.Y, min.Y + width, ray.Origin.Y, ray.Direction.Y, ref enter, ref exit)
+            && CellRayStepper.ClipAxis(min.Z, min.Z + width, ray.Origin.Z, ray.Direction.Z, ref enter, ref exit);
+        clipped = new RayInterval(enter, exit);
+        return intersects;
+    }
+
+    private static void PathWork(TreeRayTrace? trace, int steps, int depth)
+    {
+        if (trace is null)
+            return;
+        trace.ChildTests += steps;
+        trace.LogicalPathSteps += steps;
+        trace.Deepest = Math.Max(trace.Deepest, depth);
+    }
+
+    private static void RecordEmptySpan(TreeRayTrace? trace, GridBounds bounds, double start, double end, int depth)
+    {
+        if (trace is not null && start < end)
+            trace.Record(new TreeRayStep(TreeStepKind.EmptySpan, bounds, new RayInterval(start, end), depth));
     }
 
     private static bool Terminal(BrickEntry entry, GridPoint min, GridBounds bounds, int depth,
@@ -299,6 +413,9 @@ internal static class TreeRayTraversal
         public readonly TreeRayTrace? Trace = trace;
         public QueryStop Gap;
         public BrickRayResult Result;
+
+        public bool CanCharge(int steps) => _remaining >= steps;
+        public void Charge(int steps) => _remaining -= steps;
 
         public bool AllowWork()
         {

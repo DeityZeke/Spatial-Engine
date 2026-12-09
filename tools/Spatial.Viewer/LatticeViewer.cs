@@ -172,6 +172,11 @@ public partial class LatticeViewer : Control
             }
             if (argument == "--scenario-edit")
                 _scenarioLab.PublishFirstEdit();
+            if (argument == "--compressed-paths")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowCompressedPaths();
+            }
             if (argument == "--virtual")
                 _scenarioLab.ShowVirtualRegions();
             const string displayPrefix = "--display-level=";

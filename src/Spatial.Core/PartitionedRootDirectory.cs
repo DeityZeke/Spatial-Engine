@@ -53,7 +53,10 @@ internal readonly record struct RootDirectorySummary(GridBounds Bounds, TreeMemo
                 (int)((long)current.Pages - before.Pages + after.Pages),
                 (int)((long)current.PageBranches - before.PageBranches + after.PageBranches),
                 (int)((long)current.CompactTerminals - before.CompactTerminals + after.CompactTerminals),
-                (int)((long)current.AvailabilityBytes - before.AvailabilityBytes + after.AvailabilityBytes));
+                (int)((long)current.AvailabilityBytes - before.AvailabilityBytes + after.AvailabilityBytes),
+                (int)((long)current.OmittedNodes - before.OmittedNodes + after.OmittedNodes),
+                (int)((long)current.CompressedPaths - before.CompressedPaths + after.CompressedPaths),
+                (int)((long)current.PathLogicalLevels - before.PathLogicalLevels + after.PathLogicalLevels));
         }
     }
 

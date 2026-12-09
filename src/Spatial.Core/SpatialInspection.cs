@@ -2,11 +2,11 @@ using System.Numerics;
 
 namespace SpatialLab;
 
-internal enum SpatialRegionKind { Branch, Terminal, UniformTerminal, Nonresident, Virtual, ImplicitEmpty }
+internal enum SpatialRegionKind { Branch, Terminal, UniformTerminal, Nonresident, Virtual, ImplicitEmpty, CompressedPath, PathPrefix }
 
 internal readonly record struct SpatialRegion(
     GridBounds Bounds, SpatialRegionKind Kind, int LogicalDepth, int PhysicalDepth, int EvidenceDepth,
-    ulong Presence = 0, ulong Full = 0);
+    ulong Presence = 0, ulong Full = 0, PathPrefix Path = default);
 
 internal readonly record struct InspectionResult(int Count, bool Truncated);
 
@@ -14,15 +14,17 @@ internal ref struct RegionInspection
 {
     private readonly Span<SpatialRegion> _destination;
 
-    public RegionInspection(Span<SpatialRegion> destination, GridBounds visible)
+    public RegionInspection(Span<SpatialRegion> destination, GridBounds visible, bool pathPrefixes = false)
     {
         _destination = destination;
         Visible = visible;
+        PathPrefixes = pathPrefixes;
     }
 
     public int Count { get; private set; }
     public bool Truncated { get; private set; }
     public readonly GridBounds Visible;
+    public readonly bool PathPrefixes;
 
     public void Add(SpatialRegion region)
     {
@@ -87,12 +89,14 @@ internal sealed partial class BrickGridSnapshot
 internal sealed partial class TreeSnapshot
 {
     public InspectionResult Inspect(GridBounds visible, int displayDepth, bool virtuals, bool implicitChildren,
-        Span<SpatialRegion> regions)
+        Span<SpatialRegion> regions, bool pathPrefixes = false)
     {
         ValidateLimits(displayDepth, 0);
-        var report = new RegionInspection(regions, visible);
+        var report = new RegionInspection(regions, visible, pathPrefixes);
         var siblings = PartitionedSiblings?.Entries() ?? SiblingRoots;
-        if (Pages != TreePageMode.None)
+        if (Compress)
+            DescribeRoots<SiblingTreeRoot, PathCursor, SiblingNode>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
+        else if (Pages != TreePageMode.None)
             DescribeRoots<SiblingTreeRoot, PageCursor, PageBranch>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
         else if (siblings is not null)
             DescribeRoots<SiblingTreeRoot, SiblingCursor, SiblingNode>(siblings, visible, displayDepth, virtuals, implicitChildren, ref report);
@@ -128,6 +132,26 @@ internal sealed partial class TreeSnapshot
         if (depth == BrickDepth)
         {
             report.Terminal(bounds, cursor.Terminal(index), depth, physical, Lattice.MaxDepth, limit, virtuals);
+            return;
+        }
+
+        if (TCursor.HasPaths && cursor.TryPath(index, out var prefix, out var endpoint))
+        {
+            int widthShift = Lattice.MaxDepth - depth;
+            int endDepth = depth + prefix.Length;
+            report.Add(new SpatialRegion(bounds, SpatialRegionKind.CompressedPath, depth, physical, endDepth, Path: prefix));
+            if (report.PathPrefixes)
+            {
+                for (int offset = 1; offset < prefix.Length && depth + offset <= limit && !report.Truncated; offset++)
+                {
+                    var child = prefix.Descendant(min, widthShift, offset);
+                    report.Add(new SpatialRegion(TreeCoordinates.Box(child, 1L << (widthShift - offset)),
+                        SpatialRegionKind.PathPrefix, depth + offset, -1, endDepth));
+                }
+            }
+            if (endDepth <= limit && !report.Truncated)
+                Describe<TCursor, TBranch>(endpoint, 0, prefix.Descendant(min, widthShift, prefix.Length), endDepth,
+                    physical + 1, limit, virtuals, implicitChildren, ref report);
             return;
         }
 

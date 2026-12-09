@@ -38,6 +38,9 @@ var tests = new (string Name, Action Run)[]
     ("Partitioned directory signed extrema, ties and backing sharing", RootDirectoryTests.SignedExtremesAndSharing),
     ("Partitioned metadata and proof parity after seeded edits", RootDirectoryTests.SeededRecomputation),
     ("Partitioned publication revisions, reclamation and concurrent readers", RootDirectoryTests.TransactionsAndHistory),
+    ("Compressed path encoding, signed geometry and 84-bit limit", CompressedPathTests.Encoding),
+    ("Compressed path split and recompression at every depth", CompressedPathTests.SplitAndRecompress),
+    ("Compressed path proof oracle and concurrent historical readers", CompressedPathTests.OracleAndHeldReaders),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

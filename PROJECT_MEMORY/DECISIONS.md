@@ -66,6 +66,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep directory lookup cost and empty-root ray stepping distinct. Directory partitions never supply spatial evidence or add logical budget steps. Test R1.7C path compression under fixed physical storage and directory policies.
 - Keep compact page construction savings and costs separate. R1.7B measured lower live memory, a larger worker construction peak, and a persistent 256-local-edit regression. See [R1.7B2](../docs/R1.7B2.md) and [R1.7B](../docs/R1.7B.md).
 
+## R1.7C decisions
+
+- Retain compressed siblings as opt-in modes for both layouts. Use the original 24-byte sibling slot with an impossible regular mask combination as the tag, three 28-bit relative prefixes and an immutable endpoint reference. Keep compact pages, terminal encoding, directory selection and the packed rebuild default as independent choices.
+- Keep intermediate binary levels addressable. Successful whole-prefix clips charge all original logical child tests. Replay eligible physical-step prefixes when a cap, budget or miss determines where evidence stops. Track allocated visits, logical tests and actual box clips individually.
+- Expose only touched path heads to the writer and share unchanged suffix endpoints across revisions. Track temporary slot writes, allocation, resident storage and additional retained bytes separately. Sparse wins and dense point/edit regressions support opt-in use. See the [R1.7C review](../docs/R1.7C.md).
+- The next candidate is an independently measured top-level spatial accelerator. Preserve R1.7B2 publication and R1.7C path controls in matched R1.7D comparisons.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

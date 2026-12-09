@@ -19,11 +19,12 @@ function Read-Evidence($path) {
 
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
+$pathStudy = $evidence.Metadata.Checkpoint -eq 'R1.7C'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
-$pageStudy = $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
+$pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if ($publicationStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
+    $OutputDirectory = if ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -159,6 +160,29 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
             $row[$name] = if ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.$name }) }
         }
     }
+    if ($pathStudy) {
+        $row.PhysicalNodes = $case.Memory.Nodes
+        $row.OmittedNodes = $case.Memory.OmittedNodes
+        $row.CompressedPaths = $case.Memory.CompressedPaths
+        $row.PathLogicalLevels = $case.Memory.PathLogicalLevels
+        $row.PathDescriptorBytes = $case.Memory.PathDescriptorBytes
+        $row.ChainLength = $case.Memory.Chains.LongestLogicalRun
+        $row.UnarySteps = $case.Memory.Chains.UnarySteps
+        $row.CompressibleDescriptors = $case.Memory.Chains.CompressibleDescriptors
+        $row.ChainHistogram = if ($case.Memory.Chains) { $case.Memory.Chains.PathsByLogicalLength -join '|' }
+        $row.RayNodeVisits = $case.Work.Tree.NodeVisits
+        $row.RayLogicalChildTests = $case.Work.Tree.ChildTests
+        $row.RayPathDescriptors = $case.Work.Tree.Paths
+        $row.RayPathSteps = $case.Work.Tree.LogicalPathSteps
+        $row.RayBoxClips = $case.Work.Tree.ClipTests
+        $row.PathSplits = $case.Work.Diagnostic.Incremental.PathSplits
+        $row.PathMerges = $case.Work.Diagnostic.Incremental.PathMerges
+        $row.RemovalNs = if ($case.Work.RemovalNs) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.RemovalNs }) }
+        $row.RestorationNs = if ($case.Work.RestorationNs) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.RestorationNs }) }
+        foreach ($name in @('ManagedReclaimedAfterReleaseBytes','MaxSampledPostPublishManagedIncreaseBytes')) {
+            $row[$name] = if ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.$name }) }
+        }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -190,6 +214,16 @@ if ($directoryStudy) {
     $names.Wide64Page2Hash64 = '64-tree pages, hash 64'
     $names.Wide64Page2Hash256 = '64-tree pages, hash 256'
     $names.Wide64Page2Spatial256 = '64-tree pages, spatial 256'
+}
+
+if ($pathStudy) {
+    $plotBackends = @('OctreeIncremental','OctreeCompressed','Wide64Incremental','Wide64Compressed')
+    $colors.OctreeCompressed = '#a14d57'
+    $colors.Wide64Compressed = '#2c8194'
+    $names.OctreeIncremental = 'Octree siblings'
+    $names.Wide64Incremental = '64-tree siblings'
+    $names.OctreeCompressed = 'Octree compressed'
+    $names.Wide64Compressed = '64-tree compressed'
 }
 
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
@@ -247,6 +281,21 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($pathStudy) {
+    Save-Plot 'chain-nodes' 'Allocated descriptors in one-terminal roots' 'Finest logical depth' 'Physical branch descriptors' (Series L @('chain-hit-point') Axis PhysicalNodes)
+    Save-Plot 'chain-point' 'Point hit through one-terminal roots' 'Finest logical depth' 'Latency (ns/point)' (Series L @('chain-hit-point') Axis MedianNs)
+    Save-Plot 'chain-ray' 'Ray hit through one-terminal roots' 'Finest logical depth' 'Latency (ns/ray)' (Series L @('chain-hit') Axis MedianNs)
+    Save-Plot 'prefix-miss' 'Miss outside the encoded descendant' 'Finest logical depth' 'Latency (ns/ray)' (Series L @('chain-prefix-miss') Axis MedianNs)
+    Save-Plot 'chain-clips' 'Ray box clipping for a single path' 'Finest logical depth' 'Box clips per ray' (Series L @('chain-hit') Axis RayBoxClips)
+    Save-Plot 'scattered-splits' 'Split and recompression across occupied roots' 'Edited roots (log)' 'Edit-to-visible latency (ns, log)' (Series M @('scattered-splits') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'resident-storage' 'Resident storage across working-set sizes' 'Unrelated resident bricks (log)' 'Managed live delta (MiB, log)' (Series B @('local-point') Axis ManagedLiveMiB) -LogX -LogY
+    $plotBackends = @('BrickGrid','Wide64','OctreeIncremental','OctreeCompressed','Wide64Incremental','Wide64Compressed')
+    Save-Plot 'short-mixed' 'Short mixed trace, 16 local edits per publication' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('local-batch16') Axis MedianNs) -LogX -LogY
+    Save-Plot 'long-mixed' 'Long mixed trace, 16 scattered edits per publication' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('long-scattered-batch16') Axis MedianNs) -LogX -LogY
+    Write-Output $outputPath
+    return
 }
 
 if ($directoryStudy) {

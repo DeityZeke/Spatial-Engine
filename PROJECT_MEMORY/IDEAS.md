@@ -9,8 +9,8 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 | Checkpoint | Hypothesis and isolation |
 |---|---|
 | R1.7B2 | Completed. The fixed partition experiment eliminated all-root metadata reduction on stable edits and bounded deletion recomputation. Keep G, J and K to measure any adaptive or multilevel directory candidate against collisions, query overhead and retained storage. |
-| R1.7C | Compress single-descendant paths while preserving intermediate logical proof, branch splits and older snapshots. |
-| R1.7D | Test an upper ray accelerator with extreme sparsity and signed root seams. Keep its traversal work distinct from R1.7B2 publication. |
+| R1.7C | Completed. Opt-in compressed siblings preserve exact and capped proofs and immutable readers. Keep the L depth sweep, K sparse roots, I dense residents and E/M edit regressions when revisiting path selection. |
+| R1.7D | Compare a separate top-level ray accelerator with the current empty-root coordinate stepper under fixed directory, path and terminal policies. Sweep root gaps and clustering and account for construction, publication and pinned readers alongside exact and capped queries. |
 | R1.7E | Test uniform regions, splitting/recompression and sparse authoritative overlays, including explicit removal over a full base. |
 | R1.7F | Compare traversal order, virtual octants and invariant lookup templates in end-to-end queries. Use the R1.7B arithmetic/table screen as a control. |
 | R1.7F2 | Compare eager and demand-driven optional aggregates against the measured incremental baseline. Keep versioned dependency and reader-safety cases explicit. |
@@ -42,7 +42,7 @@ R1.7B measured compact two-level pages at 4.19 million unrelated resident bricks
 ## Controlled optimization candidates
 
 - R1.6 varies world extent, unrelated resident bricks and local complexity independently. Keep matched local and long rays, edits, memory traffic and retained reader snapshots visible in the results.
-- R1.7 candidate: compress chains of one occupied descendant while preserving intermediate logical queries and nonresident coverage. Check insertion splits, branch retirement and capped classification. Compare against the existing one-child empty-span ray skip, which retains all the physical descriptors.
+- The [R1.7C comparison](../docs/R1.7C.md) measured fewer allocated visits on unary paths and a per-branch detection penalty on dense points. If revisiting the reader, measure that cost against local rays and capped prefix replay. Keep any adaptive representation policy separate from the independent upper-root experiment.
 - Keep dirty-root rebuild as an independent reference for incremental dirty-ancestor summaries. Preserve early termination only when the aggregate being propagated is unchanged. Geometry and cache invalidation can still need revisions.
 
 ## Demand-driven aggregate experiment

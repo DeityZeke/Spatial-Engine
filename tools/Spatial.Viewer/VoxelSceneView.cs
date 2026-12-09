@@ -279,6 +279,8 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
             Color color = region.Kind switch
             {
                 SpatialRegionKind.Virtual => new Color("#846DC0"),
+                SpatialRegionKind.CompressedPath => new Color("#D1AB66"),
+                SpatialRegionKind.PathPrefix => new Color("#82644B"),
                 SpatialRegionKind.ImplicitEmpty => new Color("#2D425F"),
                 SpatialRegionKind.UniformTerminal => new Color("#579D89"),
                 SpatialRegionKind.Nonresident => new Color("#F09090"),

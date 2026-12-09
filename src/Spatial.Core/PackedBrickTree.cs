@@ -9,7 +9,8 @@ internal readonly record struct TreeNode(ulong Presence, ulong Full, int ChildBa
 
 internal readonly record struct TreeMemory(
     int Roots, int Nodes, int ResidentBricks, int NonresidentBricks, long OccupiedVoxels,
-    long NodeBytes, long TerminalBytes, int Groups = 0, int Pages = 0, int PageBranches = 0, int CompactTerminals = 0, int AvailabilityBytes = 0);
+    long NodeBytes, long TerminalBytes, int Groups = 0, int Pages = 0, int PageBranches = 0, int CompactTerminals = 0, int AvailabilityBytes = 0,
+    int OmittedNodes = 0, int CompressedPaths = 0, int PathLogicalLevels = 0);
 
 internal sealed class PackedTreeRoot : ITreeRoot<PackedCursor>
 {

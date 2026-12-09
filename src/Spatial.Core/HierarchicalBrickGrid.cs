@@ -21,17 +21,19 @@ internal sealed class HierarchicalBrickGrid
     private TreeSnapshot _published;
 
     public HierarchicalBrickGrid(DomainLattice lattice, TreeLayout layout, bool incremental = false, TreePageMode pages = TreePageMode.None,
-        RootDirectoryMode directory = RootDirectoryMode.Flat)
+        RootDirectoryMode directory = RootDirectoryMode.Flat, bool compress = false)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
-        _incremental = incremental || pages != TreePageMode.None;
+        if (compress && pages != TreePageMode.None)
+            throw new ArgumentException("Path compression uses sibling groups in this experiment.", nameof(compress));
+        _incremental = incremental || compress || pages != TreePageMode.None;
         if (directory == RootDirectoryMode.Flat)
             _published = _incremental
-                ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages)
+                ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages, compress: compress)
                 : new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, PackedTreeRoot>(), 0, default);
         else
             _published = _incremental
-                ? new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>(directory), 0, default, 0, pages)
+                ? new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>(directory), 0, default, 0, pages, compress)
                 : new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<PackedTreeRoot, PackedCursor>(directory), 0, default);
     }
 
@@ -174,7 +176,7 @@ internal sealed class HierarchicalBrickGrid
                 continue;
 
             int oldWritten = work.BranchGroupsWritten + work.TerminalGroupsWritten;
-            var next = SiblingTreeRoot.Update(prior, edits.AsSpan(0, count), rootMin, before.BrickDepth, before.MaxStep, before.Pages, ref work, trace);
+            var next = SiblingTreeRoot.Update(prior, edits.AsSpan(0, count), rootMin, before.BrickDepth, before.MaxStep, before.Pages, before.Compress, ref work, trace);
             if (next is not null)
                 copiedGroupsKept += work.BranchGroupsWritten + work.TerminalGroupsWritten - oldWritten;
             if (trace is not null)
@@ -188,14 +190,14 @@ internal sealed class HierarchicalBrickGrid
             var (next, directoryWork) = partitions.Complete();
             start = trace is null ? 0 : Stopwatch.GetTimestamp();
             var after = new TreeSnapshot(before.Lattice, before.Layout, next, before.Revision + 1,
-                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages);
+                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress);
             if (trace is not null)
                 trace.SnapshotCreateTicks += Stopwatch.GetTimestamp() - start;
             return after;
         }
 
         start = trace is null ? 0 : Stopwatch.GetTimestamp();
-        var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept, before.Pages);
+        var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept, before.Pages, before.Compress);
         if (trace is not null)
         {
             trace.SnapshotScanTicks += Stopwatch.GetTimestamp() - start;

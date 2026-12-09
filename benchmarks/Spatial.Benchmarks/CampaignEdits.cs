@@ -71,10 +71,10 @@ internal sealed partial class Campaign
         return new EditFixture(initial, remove, restore, rays);
     }
 
-    private void MeasureEdits(EditFixture fixture, int axis, int queries, int retained, int publications, string name, bool studyDirections = false)
+    private void MeasureEdits(EditFixture fixture, int axis, int queries, int retained, int publications, string name, bool studyDirections = false, DomainLattice? lattice = null)
     {
         long baseline = GC.GetTotalMemory(true);
-        var world = World();
+        var world = World(lattice);
         Apply(world, fixture.Initial);
         var initial = world.Publish();
         var memory = Memory(initial, baseline);
@@ -202,7 +202,7 @@ internal sealed partial class Campaign
         var ring = new ComparedSnapshot[retained];
         long sampledStage = 0, sampledPublish = 0, finalReserved = 0, removed = 0;
         int copiedShards = 0, rebuildRoots = 0, rebuildBricks = 0, buildNodes = 0;
-        int pagesWritten = 0, pageArraysReused = 0;
+        int pagesWritten = 0, pageArraysReused = 0, pathSplits = 0, pathMerges = 0;
         long pageBytesWritten = 0;
         int rewrittenBranchGroups = 0, rewrittenTerminalGroups = 0, branchSlots = 0, terminalSlots = 0, changedMasks = 0,
             unchangedMasks = 0, paths = 0, terminals = 0, groupsReused = 0, dirtyRoots = 0, boundsNodes = 0,
@@ -240,6 +240,8 @@ internal sealed partial class Campaign
                 sharedPartitions += directory.PartitionsShared;
                 summariesScanned += directory.GlobalPartitionSummariesScanned;
                 var copied = work.Incremental;
+                pathSplits += copied.PathSplits;
+                pathMerges += copied.PathMerges;
                 pagesWritten += copied.PagesWritten;
                 pageBytesWritten += copied.PageBytesWritten;
                 pageArraysReused += copied.PageArraysReused;
@@ -297,6 +299,7 @@ internal sealed partial class Campaign
                 BranchSlotsWritten = (double)branchSlots / iterations, TerminalSlotsWritten = (double)terminalSlots / iterations,
                 ChangedMasks = (double)changedMasks / iterations, UnchangedMasks = (double)unchangedMasks / iterations,
                 BoundsNodesVisited = (double)boundsNodes / iterations,
+                PathSplits = (double)pathSplits / iterations, PathMerges = (double)pathMerges / iterations,
                 PagesWritten = (double)pagesWritten / iterations,
                 PageBytesWritten = (double)pageBytesWritten / iterations,
                 PageArraysReused = (double)pageArraysReused / iterations,

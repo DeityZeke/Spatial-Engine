@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 namespace SpatialLab;
 
 internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
-    RootDirectoryMode directory, bool directoryStudy)
+    RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -16,9 +16,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private readonly List<object> _skips = [];
 
     public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
-        RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false)
+        RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false)
     {
-        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy);
+        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -32,6 +32,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "I": worker.LargeResidency(maxResident); break;
             case "J": worker.DirectoryMutations(); break;
             case "K": worker.DirectoryReads(); break;
+            case "L": worker.PathReads(); break;
+            case "M": worker.PathMutations(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -39,7 +41,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         var json = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new
@@ -55,7 +57,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         }, json));
     }
 
-    private ComparisonWorld World() => new(Lattice, backend, incremental, pages, directory);
+    private ComparisonWorld World(DomainLattice? lattice = null) => new(lattice ?? Lattice, backend, incremental, pages, directory, compress);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
@@ -145,7 +147,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             snapshot.Tree!.Account(accounting);
     }
 
-    private static object Memory(ComparedSnapshot snapshot, long managedBaseline)
+    private object Memory(ComparedSnapshot snapshot, long managedBaseline)
     {
         using var process = Process.GetCurrentProcess();
         long managedLive = GC.GetTotalMemory(true) - managedBaseline;
@@ -160,7 +162,11 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             ResidentBricks = bricks, NonresidentBricks = unavailable, OccupiedVoxels = occupied, Nodes = nodes,
             Roots = snapshot.Tree?.Memory.Roots, DirectoryOccupancy = snapshot.Tree?.DirectoryOccupancy(),
             FlatDirectoryCapacity = snapshot.Flat?.Memory.DirectoryCapacity,
-            DomainAddressableCells = "2^156", RepresentedSlots = 64L * (bricks + unavailable),
+            DomainAddressableCells = "2^156", OmittedNodes = snapshot.Tree?.Memory.OmittedNodes,
+            CompressedPaths = snapshot.Tree?.Memory.CompressedPaths, PathLogicalLevels = snapshot.Tree?.Memory.PathLogicalLevels,
+            PathDescriptorBytes = snapshot.Tree?.Memory.CompressedPaths * 24L,
+            Chains = pathStudy ? snapshot.Tree?.Chains() : null,
+            RepresentedSlots = 64L * (bricks + unavailable),
             TerminalOccupancyPayloadBytes = bricks * 8L, InternalSlots = accounting,
             ReservedBytesPerVoxel = occupied == 0 ? (double?)null : (double)accounting.ReservedBytes / occupied,
             ReservedBytesPerResidentBrick = bricks == 0 ? (double?)null : (double)accounting.ReservedBytes / bricks,
@@ -193,7 +199,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         return new
         {
             Result = hit, Tree = new { tree.RootProbes, tree.NodeVisits, tree.MasksUsed, tree.ChildTests, tree.ChildIndices,
-                tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest }, tree.EmptyParameter
+                tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest, tree.Paths, tree.LogicalPathSteps, tree.ClipTests }, tree.EmptyParameter
         };
     }
 }

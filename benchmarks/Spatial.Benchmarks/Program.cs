@@ -38,7 +38,7 @@ if (args is ["r1.7a-worker", var phase, var implementation, var memoryBudget, va
         incremental, publicationStudy: true);
     return;
 }
-if (args is ["r1.7b-worker" or "r1.7b2-worker", var phaseB, var variant, var memoryB, var residentB])
+if (args is ["r1.7b-worker" or "r1.7b2-worker" or "r1.7c-worker", var phaseB, var variant, var memoryB, var residentB])
 {
     RootDirectoryMode directory = RootDirectoryMode.Flat;
     foreach (var mode in Enum.GetValues<RootDirectoryMode>())
@@ -49,6 +49,9 @@ if (args is ["r1.7b-worker" or "r1.7b2-worker", var phaseB, var variant, var mem
         variant = variant[..^mode.ToString().Length];
         break;
     }
+    bool compress = variant.EndsWith("Compressed", StringComparison.Ordinal);
+    if (compress)
+        variant = variant[..^"Compressed".Length];
     TreePageMode pages = TreePageMode.None;
     var backendB = variant switch
     {
@@ -59,7 +62,8 @@ if (args is ["r1.7b-worker" or "r1.7b2-worker", var phaseB, var variant, var mem
     };
     Campaign.Run(phaseB, backendB, int.Parse(memoryB), int.Parse(residentB),
         variant.EndsWith("Incremental", StringComparison.Ordinal) || pages != TreePageMode.None,
-        publicationStudy: true, pages: pages, directory: directory, directoryStudy: args[0] == "r1.7b2-worker");
+        publicationStudy: true, pages: pages, directory: directory, directoryStudy: args[0] == "r1.7b2-worker",
+        compress: compress, pathStudy: args[0] == "r1.7c-worker");
     return;
 
     ComparedBackend Page(ComparedBackend backend, TreePageMode mode)

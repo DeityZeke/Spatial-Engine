@@ -85,6 +85,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -
 
 The [R1.7B2 review](docs/R1.7B2.md) compares the flat directory with independently published hash partitions and a spatially grouped control. Group G extends the root-count sweep. Groups J and K exercise membership changes, partition collisions and cross-root reads. The Scenarios tab includes a partitioned page mode with copied entries, bounds scan scope and global bounds.
 
+### R1.7C path compression experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17C
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7c-campaign.json
+~~~
+
+The [R1.7C review](docs/R1.7C.md) compares opt-in compressed siblings with the existing one-child shortcut. In **Scenarios**, select a **Compressed paths** backend and toggle **Path prefixes** to display the intermediate logical bounds. The inspector and replay show allocated descriptors and logical tests separately.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

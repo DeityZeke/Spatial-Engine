@@ -6,11 +6,12 @@ internal static class IncrementalTreeTests
     {
         foreach (var layout in Enum.GetValues<TreeLayout>())
         foreach (int depth in new[] { 2, 3, 5, 12 })
-        foreach (var pages in Enum.GetValues<TreePageMode>())
+        foreach (var (pages, compress) in new[] { (TreePageMode.None, false), (TreePageMode.OneLevel, false),
+            (TreePageMode.TwoLevels, false), (TreePageMode.TwoLevelsEntries, false), (TreePageMode.None, true) })
         {
             var lattice = new DomainLattice(depth, depth, depth, depth);
             var rebuilt = new HierarchicalBrickGrid(lattice, layout);
-            var writer = new HierarchicalBrickGrid(lattice, layout, incremental: true, pages: pages);
+            var writer = new HierarchicalBrickGrid(lattice, layout, incremental: true, pages: pages, compress: compress);
             var oracle = new LabReference();
             var random = new Random(0x17A2026 + depth);
             var catalog = Enumerable.Range(0, 48).Select(i =>
@@ -210,7 +211,7 @@ internal static class IncrementalTreeTests
         Check.Equal(a.Revision, b.Revision);
         Check.Equal(a.Bounds, b.Bounds);
         Check.Equal(a.Memory.Roots, b.Memory.Roots);
-        Check.Equal(a.Memory.Nodes, b.Memory.Nodes);
+        Check.Equal(a.Memory.Nodes, b.Memory.Nodes + b.Memory.OmittedNodes);
         Check.Equal(a.Memory.ResidentBricks, b.Memory.ResidentBricks);
         Check.Equal(a.Memory.NonresidentBricks, b.Memory.NonresidentBricks);
         Check.Equal(a.Memory.OccupiedVoxels, b.Memory.OccupiedVoxels);

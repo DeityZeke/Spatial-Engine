@@ -10,6 +10,13 @@ internal interface ITreeBranch
 
 internal interface ITreeCursor<TCursor, TBranch>
 {
+    static virtual bool HasPaths => false;
+    bool TryPath(int index, out PathPrefix prefix, out TCursor endpoint)
+    {
+        prefix = default;
+        endpoint = default!;
+        return false;
+    }
     TBranch Branch(int index);
     BrickEntry Terminal(int index);
     TCursor Child(TBranch branch, int rank, out int index);
@@ -58,6 +65,15 @@ internal static class TreeReadStorage
         int index = 0;
         while (remaining != 0)
         {
+            if (TCursor.HasPaths && cursor.TryPath(index, out var prefix, out var endpoint))
+            {
+                if (!prefix.Contains(brick, remaining))
+                    return default;
+                remaining -= prefix.Length;
+                cursor = endpoint;
+                index = 0;
+                continue;
+            }
             int step = Math.Min(remaining, maxStep);
             remaining -= step;
             var node = cursor.Branch(index);

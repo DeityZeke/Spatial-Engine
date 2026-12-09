@@ -7,9 +7,11 @@ internal sealed class LabSession
     private readonly ComparisonWorld[]? _incremental;
     private readonly ComparisonWorld[]? _paged;
     private readonly ComparisonWorld? _partitioned;
+    private readonly ComparisonWorld? _compressed;
     private LabFrame? _pending;
 
-    public LabSession(LabScenario scenario, bool includeIncremental = false, bool includePages = false, bool includePartitioned = false)
+    public LabSession(LabScenario scenario, bool includeIncremental = false, bool includePages = false, bool includePartitioned = false,
+        bool includeCompressed = false)
     {
         Scenario = scenario;
         _worlds = Enum.GetValues<ComparedBackend>().Select(backend => new ComparisonWorld(scenario.Lattice, backend)).ToArray();
@@ -22,6 +24,8 @@ internal sealed class LabSession
         if (includePartitioned)
             _partitioned = new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels,
                 directory: RootDirectoryMode.Hash256);
+        if (includeCompressed)
+            _compressed = new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, compress: true);
         foreach (var world in Worlds())
         {
             Apply(world, scenario.Initial);
@@ -55,6 +59,9 @@ internal sealed class LabSession
     public ComparedSnapshot PartitionedSnapshot() =>
         (_partitioned ?? throw new InvalidOperationException("Partitioned comparison was not enabled.")).Published;
 
+    public ComparedSnapshot CompressedSnapshot() =>
+        (_compressed ?? throw new InvalidOperationException("Compressed comparison was not enabled.")).Published;
+
     private IEnumerable<ComparisonWorld> Worlds()
     {
         IEnumerable<ComparisonWorld> worlds = _worlds;
@@ -62,7 +69,9 @@ internal sealed class LabSession
             worlds = worlds.Concat(_incremental);
         if (_paged is not null)
             worlds = worlds.Concat(_paged);
-        return _partitioned is null ? worlds : worlds.Append(_partitioned);
+        if (_partitioned is not null)
+            worlds = worlds.Append(_partitioned);
+        return _compressed is null ? worlds : worlds.Append(_compressed);
     }
 
     public void Stage()
