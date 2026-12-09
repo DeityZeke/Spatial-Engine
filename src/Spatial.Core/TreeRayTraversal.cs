@@ -58,6 +58,8 @@ internal static class TreeRayTraversal
         if (snapshot.Memory.Roots == 0 || !CellRayStepper.Clip(ray, snapshot.Bounds, out var range))
             return new BrickRayResult(RayProof.Miss, QueryStop.Complete);
 
+        if (snapshot.Pages != TreePageMode.None)
+            return Query<SiblingTreeRoot, PageCursor, PageBranch>(snapshot, snapshot.SiblingRoots!, ray, query, cap, maxRegions, trace, range);
         return snapshot.SiblingRoots is { } siblings
             ? Query<SiblingTreeRoot, SiblingCursor, SiblingNode>(snapshot, siblings, ray, query, cap, maxRegions, trace, range)
             : Query<PackedTreeRoot, PackedCursor, TreeNode>(snapshot, snapshot.PackedRoots!, ray, query, cap, maxRegions, trace, range);
@@ -95,7 +97,7 @@ internal static class TreeRayTraversal
             }
 
             trace?.Record(new TreeRayStep(TreeStepKind.Root, bounds, interval, 0));
-            if (Visit<TCursor, TBranch>(root.Cursor, origin, 0, root.Full, interval, ref state))
+            if (Visit<TCursor, TBranch>(root.Cursor, 0, origin, 0, root.Full, interval, ref state))
                 return state.Result;
         }
 
@@ -104,7 +106,7 @@ internal static class TreeRayTraversal
             : new BrickRayResult(RayProof.Unresolved, state.Gap);
     }
 
-    private static bool Visit<TCursor, TBranch>(TCursor cursor, GridPoint min, int depth, bool full,
+    private static bool Visit<TCursor, TBranch>(TCursor cursor, int index, GridPoint min, int depth, bool full,
         RayInterval interval, ref CastState state)
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
@@ -121,7 +123,7 @@ internal static class TreeRayTraversal
         }
 
         if (depth == state.BrickDepth)
-            return Terminal(cursor.Terminal, min, bounds, depth, interval, ref state);
+            return Terminal(cursor.Terminal(index), min, bounds, depth, interval, ref state);
 
         int next = depth + Math.Min(state.MaxStep, state.BrickDepth - depth);
         if (next > state.Cap)
@@ -131,7 +133,7 @@ internal static class TreeRayTraversal
             return false;
         }
 
-        var node = cursor.Branch;
+        var node = cursor.Branch(index);
         if (trace is not null)
         {
             trace.NodeVisits++;
@@ -165,13 +167,13 @@ internal static class TreeRayTraversal
                 continue;
             }
 
-            var child = cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit));
+            var child = cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit), out int childIndex);
             if (trace is not null)
             {
                 trace.ChildIndices++;
                 trace.Descents++;
             }
-            if (Visit<TCursor, TBranch>(child, childMin, next, (node.Full & bit) != 0, childInterval, ref state))
+            if (Visit<TCursor, TBranch>(child, childIndex, childMin, next, (node.Full & bit) != 0, childInterval, ref state))
                 return true;
             if (trace is not null)
             {
@@ -218,7 +220,8 @@ internal static class TreeRayTraversal
         }
 
         var span = new RayInterval(enter, exit);
-        if (Visit<TCursor, TBranch>(cursor.Child(node, 0), min, next, node.Full != 0, span, ref state))
+        var child = cursor.Child(node, 0, out int index);
+        if (Visit<TCursor, TBranch>(child, index, min, next, node.Full != 0, span, ref state))
             return true;
 
         if (trace is not null)

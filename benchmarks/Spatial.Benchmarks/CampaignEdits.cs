@@ -191,6 +191,8 @@ internal sealed partial class Campaign
         var ring = new ComparedSnapshot[retained];
         long sampledStage = 0, sampledPublish = 0, finalReserved = 0, removed = 0;
         int copiedShards = 0, rebuildRoots = 0, rebuildBricks = 0, buildNodes = 0;
+        int pagesWritten = 0, pageArraysReused = 0;
+        long pageBytesWritten = 0;
         int rewrittenBranchGroups = 0, rewrittenTerminalGroups = 0, branchSlots = 0, terminalSlots = 0, changedMasks = 0,
             unchangedMasks = 0, paths = 0, terminals = 0, groupsReused = 0, dirtyRoots = 0, boundsNodes = 0,
             earliestStable = int.MaxValue, deepestStable = -1, deepestChanged = -1;
@@ -217,6 +219,9 @@ internal sealed partial class Campaign
                 rebuildBricks += work.BricksRebuilt;
                 buildNodes += work.NodesBuilt;
                 var copied = work.Incremental;
+                pagesWritten += copied.PagesWritten;
+                pageBytesWritten += copied.PageBytesWritten;
+                pageArraysReused += copied.PageArraysReused;
                 rewrittenBranchGroups += copied.BranchGroupsWritten;
                 rewrittenTerminalGroups += copied.TerminalGroupsWritten;
                 branchSlots += copied.BranchSlotsWritten;
@@ -271,6 +276,9 @@ internal sealed partial class Campaign
                 BranchSlotsWritten = (double)branchSlots / iterations, TerminalSlotsWritten = (double)terminalSlots / iterations,
                 ChangedMasks = (double)changedMasks / iterations, UnchangedMasks = (double)unchangedMasks / iterations,
                 BoundsNodesVisited = (double)boundsNodes / iterations,
+                PagesWritten = (double)pagesWritten / iterations,
+                PageBytesWritten = (double)pageBytesWritten / iterations,
+                PageArraysReused = (double)pageArraysReused / iterations,
                 ShallowestStableLevel = earliestStable == int.MaxValue ? (int?)null : earliestStable,
                 DeepestStableLevel = deepestStable < 0 ? (int?)null : deepestStable,
                 DeepestChangedLevel = deepestChanged < 0 ? (int?)null : deepestChanged
@@ -299,9 +307,9 @@ internal sealed partial class Campaign
         // Keep the accounting object's strong references out of the subsequent reclamation sample.
         var unique = new SnapshotAccounting();
         Account(current, unique);
-        long currentBytes = unique.ReservedBytes + unique.GroupHeaderEstimateBytes;
+        long currentBytes = unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes;
         foreach (var snapshot in ring)
             Account(snapshot, unique);
-        return (currentBytes, unique.ReservedBytes + unique.GroupHeaderEstimateBytes - currentBytes);
+        return (currentBytes, unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes - currentBytes);
     }
 }

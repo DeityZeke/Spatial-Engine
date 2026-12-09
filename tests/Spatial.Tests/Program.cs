@@ -33,6 +33,8 @@ var tests = new (string Name, Action Run)[]
     ("Incremental deduplicated paths, exact summaries and shared storage", IncrementalTreeTests.DeduplicatedPathsAndSummaries),
     ("Incremental extrema, availability and rejected writes", IncrementalTreeTests.ExtremaAndRejectedWrites),
     ("Incremental concurrent historical readers", IncrementalTreeTests.ConcurrentHistoricalReaders),
+    ("Paged layout rollover, relocation, retirement and proof parity", PagedTreeTests.RolloverBoundsAndAvailability),
+    ("Paged payload-only copy, immutable sharing and reader release", PagedTreeTests.PayloadOnlyCopyAndRelease),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

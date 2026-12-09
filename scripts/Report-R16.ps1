@@ -19,9 +19,10 @@ function Read-Evidence($path) {
 
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
-$publicationStudy = $evidence.Metadata.Checkpoint -eq 'R1.7A'
+$pageStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B'
+$publicationStudy = $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if ($publicationStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = 'artifacts/r1.7a-report'
+    $OutputDirectory = if ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -100,6 +101,21 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         $row.RemovedKiB = $case.Work.Diagnostic.ReservedBytesRecoveredOnRemoval / 1KB
         $row.RebuiltBricks = $case.Work.Diagnostic.BricksRebuiltPerPublication
     }
+    if ($pageStudy) {
+        $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
+        $row.SampleP90Ns = $samples[[int][Math]::Ceiling($samples.Count * 0.9) - 1]
+        $row.Pages = $case.Memory.Pages
+        $row.PageBranches = $case.Memory.PageBranches
+        $row.CompactTerminals = $case.Memory.CompactTerminals
+        $row.AvailabilityBytes = $case.Memory.AvailabilityBytes
+        $row.PageBackingKiB = $case.Memory.InternalSlots.PageBackingBytes / 1KB
+        $row.PageObjectsKiB = $case.Memory.InternalSlots.PageObjectEstimateBytes / 1KB
+        $row.PagesWritten = $case.Work.Diagnostic.Incremental.PagesWritten
+        $row.PageBytesWritten = $case.Work.Diagnostic.Incremental.PageBytesWritten
+        $row.PageArraysReused = $case.Work.Diagnostic.Incremental.PageArraysReused
+        $row.LookupBytes = $case.Work.LookupBytes
+        $row.SlotBytes = $case.Work.SlotBytes
+    }
     if ($publicationStudy) {
         $row.GroupHeadersKiB = $case.Memory.InternalSlots.GroupHeaderEstimateBytes / 1KB
         $diagnostic = $case.Work.Diagnostic
@@ -132,6 +148,15 @@ $names = @{ BrickGrid = 'Brick grid'; Octree = 'Octree rebuild'; Wide64 = '64-tr
     OctreeIncremental = 'Octree incremental'; Wide64Incremental = '64-tree incremental' }
 $plotBackends = @('BrickGrid', 'Octree', 'Wide64')
 if ($publicationStudy) { $plotBackends += @('OctreeIncremental', 'Wide64Incremental') }
+if ($pageStudy) {
+    $plotBackends = @('BrickGrid', 'Wide64', 'Wide64Incremental', 'Wide64Page1', 'Wide64Page2', 'Wide64Page2Entries')
+    $colors.Wide64Page1 = '#8c5077'
+    $colors.Wide64Page2 = '#c56814'
+    $colors.Wide64Page2Entries = '#555e6c'
+    $names.Wide64Page1 = '64-tree one level'
+    $names.Wide64Page2 = '64-tree two levels'
+    $names.Wide64Page2Entries = '64-tree two levels, entries'
+}
 
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
     if (@($series | Where-Object { $_.Rows.Count -gt 0 }).Count -eq 0) { return }

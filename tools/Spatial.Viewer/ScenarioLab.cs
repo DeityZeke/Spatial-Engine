@@ -71,7 +71,8 @@ internal sealed class ScenarioLab
         var inspector = LatticeViewer.MakePanel(columns, 1.45f);
         inspector.AddThemeConstantOverride("separation", 6);
         AddChoice(inspector, "Backend", _backend, "Brick grid", "Compact octree", "64-tree",
-            "Octree · Incremental", "64-tree · Incremental");
+            "Octree · Incremental", "64-tree · Incremental",
+            "64-tree · One-level pages", "64-tree · Two-level pages", "64-tree · Pages with brick entries");
         _status = LabelIn(inspector, "", 14, Accent);
         _storage = LabelIn(inspector, "", 13, Muted);
         _storage.TooltipText = "Calculated backing slots for this published snapshot, including reserved directory capacity.";
@@ -172,7 +173,7 @@ internal sealed class ScenarioLab
                 && _storage.Text.StartsWith("Reserved slots ", StringComparison.Ordinal);
         }
         published &= _snapshot.Tree?.Publication.Incremental.TerminalsChanged > 0
-            && _storage.Text.Contains("reused", StringComparison.Ordinal);
+            && _storage.Text.Contains("Pages ", StringComparison.Ordinal);
         _capped.ButtonPressed = true;
         _budget.Value = 0;
         bool bounded = _proof.Stop == QueryStop.WorkBudget && _answer.Text.Contains("Capped", StringComparison.Ordinal);
@@ -189,7 +190,7 @@ internal sealed class ScenarioLab
         _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
         _spacing.Editable = _resident.Editable = _detail.Editable = sparse;
         var scenario = LabScenario.Generate(options);
-        _session = new LabSession(scenario, includeIncremental: true);
+        _session = new LabSession(scenario, includeIncremental: true, includePages: true);
         SetVector(_origin, scenario.Ray.Origin);
         SetVector(_direction, scenario.Ray.Direction);
         _maxT.SetValueNoSignal(scenario.Ray.MaxParameter);
@@ -217,9 +218,11 @@ internal sealed class ScenarioLab
 
     private void Refresh(double progress)
     {
-        bool incremental = _backend.Selected >= 3;
-        int backend = incremental ? _backend.Selected - 2 : _backend.Selected;
-        _snapshot = _session.Snapshot((ComparedBackend)backend, incremental);
+        int selection = _backend.Selected;
+        bool incremental = selection >= 3;
+        _snapshot = selection >= 5
+            ? _session.PagedSnapshot((TreePageMode)(selection - 4))
+            : _session.Snapshot((ComparedBackend)(incremental ? selection - 2 : selection), incremental);
         var accounting = new SnapshotAccounting();
         if (_snapshot.Flat is { } flat)
             flat.Account(accounting);
@@ -232,6 +235,9 @@ internal sealed class ScenarioLab
             _storage.Text += $"  ·  Group headers ≈ {Fmt(accounting.GroupHeaderEstimateBytes / 1024d)} KiB"
                 + $"\nLast publish: {work.TerminalsChanged} terminals · {work.PathsVisited} paths"
                 + $"\nMasks changed {work.ChangedMasks} · groups reused {tree.Publication.ReusedGroups}";
+            if (tree.Pages != TreePageMode.None)
+                _storage.Text += $"\nPages {tree.Memory.Pages} · wrote {work.PagesWritten} ({Fmt(work.PageBytesWritten / 1024d)} KiB)"
+                    + $"\nCompact terminals {tree.Memory.CompactTerminals} · shared page arrays {work.PageArraysReused}";
         }
         var solidResult = Describe(_session.Scenario.Lattice.MaxDepth, false, false, _solid);
         _solidCount = solidResult.Count;

@@ -19,12 +19,12 @@ internal sealed class HierarchicalBrickGrid
     private readonly bool _incremental;
     private TreeSnapshot _published;
 
-    public HierarchicalBrickGrid(DomainLattice lattice, TreeLayout layout, bool incremental = false)
+    public HierarchicalBrickGrid(DomainLattice lattice, TreeLayout layout, bool incremental = false, TreePageMode pages = TreePageMode.None)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
-        _incremental = incremental;
-        _published = incremental
-            ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default)
+        _incremental = incremental || pages != TreePageMode.None;
+        _published = _incremental
+            ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages)
             : new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, PackedTreeRoot>(), 0, default);
     }
 
@@ -144,7 +144,7 @@ internal sealed class HierarchicalBrickGrid
             foreach (var (brick, value) in pending)
             {
                 var original = prior is null ? default :
-                    TreeReadStorage.Find<SiblingCursor, SiblingNode>(prior.Cursor, brick, before.BrickDepth, before.MaxStep);
+                    before.FindSiblingBrick(prior, brick);
                 if (original != value)
                     edits[count++] = new BrickChange(PackedTreeRoot.MortonKey(brick, mask), brick, original, value);
             }
@@ -160,7 +160,7 @@ internal sealed class HierarchicalBrickGrid
                 continue;
 
             int oldWritten = work.BranchGroupsWritten + work.TerminalGroupsWritten;
-            var next = SiblingTreeRoot.Update(prior, edits.AsSpan(0, count), rootMin, before.BrickDepth, before.MaxStep, ref work, trace);
+            var next = SiblingTreeRoot.Update(prior, edits.AsSpan(0, count), rootMin, before.BrickDepth, before.MaxStep, before.Pages, ref work, trace);
             if (next is null)
                 roots.Remove(key);
             else
@@ -175,7 +175,7 @@ internal sealed class HierarchicalBrickGrid
         // Both representations currently copy the directory and scan root metadata.
         start = trace is null ? 0 : Stopwatch.GetTimestamp();
         var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots, before.Revision + 1,
-            new TreePublication(0, 0, 0, work, DirtyRoots: _dirty.Count), copiedGroupsKept);
+            new TreePublication(0, 0, 0, work, DirtyRoots: _dirty.Count), copiedGroupsKept, before.Pages);
         if (trace is not null)
         {
             trace.SnapshotScanTicks += Stopwatch.GetTimestamp() - start;

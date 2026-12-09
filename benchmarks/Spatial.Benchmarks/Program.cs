@@ -38,6 +38,27 @@ if (args is ["r1.7a-worker", var phase, var implementation, var memoryBudget, va
         incremental, publicationStudy: true);
     return;
 }
+if (args is ["r1.7b-worker", var phaseB, var variant, var memoryB, var residentB])
+{
+    TreePageMode pages = TreePageMode.None;
+    var backendB = variant switch
+    {
+        "Wide64Page1" => Page(ComparedBackend.Wide64, TreePageMode.OneLevel),
+        "Wide64Page2" => Page(ComparedBackend.Wide64, TreePageMode.TwoLevels),
+        "Wide64Page2Entries" => Page(ComparedBackend.Wide64, TreePageMode.TwoLevelsEntries),
+        _ => Enum.Parse<ComparedBackend>(variant.Replace("Incremental", "", StringComparison.Ordinal))
+    };
+    Campaign.Run(phaseB, backendB, int.Parse(memoryB), int.Parse(residentB),
+        variant.EndsWith("Incremental", StringComparison.Ordinal) || pages != TreePageMode.None,
+        publicationStudy: true, pages: pages);
+    return;
+
+    ComparedBackend Page(ComparedBackend backend, TreePageMode mode)
+    {
+        pages = mode;
+        return backend;
+    }
+}
 if (args is ["replay", .. var replayOptions])
 {
     ScenarioBenchmarks.Replay(replayOptions);

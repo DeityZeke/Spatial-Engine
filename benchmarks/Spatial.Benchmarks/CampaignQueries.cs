@@ -50,6 +50,18 @@ internal sealed partial class Campaign
         }
     }
 
+    private void LargeResidency(int count)
+    {
+        if (!System.Numerics.BitOperations.IsPow2(count))
+            throw new ArgumentOutOfRangeException(nameof(count), "Resident count must be a power of two.");
+        if (32 * 1024 * 1024L + 256L * count > memoryLimit)
+        {
+            _skips.Add(new { Case = "resident-size", Axis = count, Reason = "Estimated construction memory exceeds worker budget" });
+            return;
+        }
+        ResidentStage(count);
+    }
+
     private void ResidentStage(int count)
     {
         long baseline = GC.GetTotalMemory(true);

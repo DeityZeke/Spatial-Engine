@@ -10,9 +10,9 @@ internal interface ITreeBranch
 
 internal interface ITreeCursor<TCursor, TBranch>
 {
-    TBranch Branch { get; }
-    BrickEntry Terminal { get; }
-    TCursor Child(TBranch branch, int rank);
+    TBranch Branch(int index);
+    BrickEntry Terminal(int index);
+    TCursor Child(TBranch branch, int rank, out int index);
 }
 
 internal interface ITreeRoot<TCursor>
@@ -23,20 +23,28 @@ internal interface ITreeRoot<TCursor>
     TCursor Cursor { get; }
 }
 
-internal readonly record struct PackedCursor(PackedTreeRoot Root, int Index = 0) : ITreeCursor<PackedCursor, TreeNode>
+internal readonly record struct PackedCursor(PackedTreeRoot Root) : ITreeCursor<PackedCursor, TreeNode>
 {
-    public TreeNode Branch => Root.Nodes[Index];
-    public BrickEntry Terminal => Root.Terminals[Index];
-    public PackedCursor Child(TreeNode branch, int rank) => new(Root, branch.ChildBase + rank);
+    public TreeNode Branch(int index) => Root.Nodes[index];
+    public BrickEntry Terminal(int index) => Root.Terminals[index];
+    public PackedCursor Child(TreeNode branch, int rank, out int index)
+    {
+        index = branch.ChildBase + rank;
+        return this;
+    }
 }
 
-internal readonly record struct SiblingNode(ulong Presence, ulong Full, Array Children) : ITreeBranch;
+internal readonly record struct SiblingNode(ulong Presence, ulong Full, object Children) : ITreeBranch;
 
-internal readonly record struct SiblingCursor(Array Group, int Index = 0) : ITreeCursor<SiblingCursor, SiblingNode>
+internal readonly record struct SiblingCursor(object Group) : ITreeCursor<SiblingCursor, SiblingNode>
 {
-    public SiblingNode Branch => ((SiblingNode[])Group)[Index];
-    public BrickEntry Terminal => ((BrickEntry[])Group)[Index];
-    public SiblingCursor Child(SiblingNode branch, int rank) => new(branch.Children, rank);
+    public SiblingNode Branch(int index) => ((SiblingNode[])Group)[index];
+    public BrickEntry Terminal(int index) => ((BrickEntry[])Group)[index];
+    public SiblingCursor Child(SiblingNode branch, int rank, out int index)
+    {
+        index = rank;
+        return new SiblingCursor(branch.Children);
+    }
 }
 
 internal static class TreeReadStorage
@@ -47,16 +55,17 @@ internal static class TreeReadStorage
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
     {
+        int index = 0;
         while (remaining != 0)
         {
             int step = Math.Min(remaining, maxStep);
             remaining -= step;
-            var node = cursor.Branch;
+            var node = cursor.Branch(index);
             ulong bit = 1UL << TreeCoordinates.Key(brick, remaining, step);
             if ((node.Presence & bit) == 0)
                 return default;
-            cursor = cursor.Child(node, Rank(node.Presence, bit));
+            cursor = cursor.Child(node, Rank(node.Presence, bit), out index);
         }
-        return cursor.Terminal;
+        return cursor.Terminal(index);
     }
 }

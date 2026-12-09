@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace SpatialLab;
 
-internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy)
+internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -14,9 +14,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private readonly List<Result> _results = [];
     private readonly List<object> _skips = [];
 
-    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false)
+    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None)
     {
-        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy);
+        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -26,6 +26,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "E": worker.Edits(false); break;
             case "F": worker.Edits(true); break;
             case "G": worker.MutationScale(); break;
+            case "H": worker.Precompute(); break;
+            case "I": worker.LargeResidency(maxResident); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -33,14 +35,23 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         var json = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            Group = group, Backend = backend, Incremental = incremental, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
+            DescriptorSizes = group == "H" ? new
+            {
+                PackedNode = System.Runtime.CompilerServices.Unsafe.SizeOf<TreeNode>(),
+                UpperNode = System.Runtime.CompilerServices.Unsafe.SizeOf<SiblingNode>(),
+                PageBranchView = System.Runtime.CompilerServices.Unsafe.SizeOf<PageBranch>(),
+                Entry = System.Runtime.CompilerServices.Unsafe.SizeOf<BrickEntry>(),
+                Occupancy = System.Runtime.CompilerServices.Unsafe.SizeOf<SpatialBlock64>(),
+                LocalOffset = sizeof(ushort)
+            } : null,
             Cases = worker._results, Skips = worker._skips
         }, json));
     }
 
-    private ComparisonWorld World() => new(Lattice, backend, incremental);
+    private ComparisonWorld World() => new(Lattice, backend, incremental, pages);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
@@ -150,6 +161,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             ReservedBytesPerResidentBrick = bricks == 0 ? (double?)null : (double)accounting.ReservedBytes / bricks,
             DescriptorBytesPerNode = nodes == 0 ? (double?)null : (double)accounting.NodeBytes / nodes,
             ManagedLiveDeltaBytes = managedLive, SiblingGroups = snapshot.Tree?.Memory.Groups,
+            Pages = snapshot.Tree?.Memory.Pages, PageBranches = snapshot.Tree?.Memory.PageBranches,
+            CompactTerminals = snapshot.Tree?.Memory.CompactTerminals, AvailabilityBytes = snapshot.Tree?.Memory.AvailabilityBytes,
             WorkingSetBytes = process.WorkingSet64, PrivateBytes = process.PrivateMemorySize64
         };
     }

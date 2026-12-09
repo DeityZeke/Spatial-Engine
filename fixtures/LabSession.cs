@@ -5,15 +5,19 @@ internal sealed class LabSession
 {
     private readonly ComparisonWorld[] _worlds;
     private readonly ComparisonWorld[]? _incremental;
+    private readonly ComparisonWorld[]? _paged;
     private LabFrame? _pending;
 
-    public LabSession(LabScenario scenario, bool includeIncremental = false)
+    public LabSession(LabScenario scenario, bool includeIncremental = false, bool includePages = false)
     {
         Scenario = scenario;
         _worlds = Enum.GetValues<ComparedBackend>().Select(backend => new ComparisonWorld(scenario.Lattice, backend)).ToArray();
         if (includeIncremental)
             _incremental = [new ComparisonWorld(scenario.Lattice, ComparedBackend.Octree, incremental: true),
                 new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, incremental: true)];
+        if (includePages)
+            _paged = [.. Enum.GetValues<TreePageMode>().Where(mode => mode != TreePageMode.None)
+                .Select(mode => new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, pages: mode))];
         foreach (var world in Worlds())
         {
             Apply(world, scenario.Initial);
@@ -37,7 +41,20 @@ internal sealed class LabSession
             ? (_incremental ?? throw new InvalidOperationException("Incremental comparison was not enabled."))[(int)backend - 1].Published
             : _worlds[(int)backend].Published;
 
-    private IEnumerable<ComparisonWorld> Worlds() => _incremental is null ? _worlds : _worlds.Concat(_incremental);
+    public ComparedSnapshot PagedSnapshot(TreePageMode pages)
+    {
+        if (_paged is null || pages == TreePageMode.None)
+            throw new InvalidOperationException("Paged comparison was not enabled.");
+        return _paged[(int)pages - 1].Published;
+    }
+
+    private IEnumerable<ComparisonWorld> Worlds()
+    {
+        IEnumerable<ComparisonWorld> worlds = _worlds;
+        if (_incremental is not null)
+            worlds = worlds.Concat(_incremental);
+        return _paged is null ? worlds : worlds.Concat(_paged);
+    }
 
     public void Stage()
     {

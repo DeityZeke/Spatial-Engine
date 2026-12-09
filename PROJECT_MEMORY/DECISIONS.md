@@ -50,6 +50,14 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep independent logical addresses and selectable consumer resolutions across storage layouts. Spatial Observation and Publication is optional future work with its own correctness oracle, benchmarks and viewer overlays. Object membership is a separate optional channel. The publication kernel can consume spatial results through that boundary.
 - Use measured storage, complete workload and proof parity results to choose among compact references, paged storage, columnar layout and precomputation. The [R1.7A review](../docs/R1.7A.md#decision-and-r17b-scope) records the proposed order and controls.
 
+## R1.7B decisions
+
+- Retain the common proof rules and pass the physical slot separately from the storage reference. The isolated packed reader recovers the A, B and D median gap against frozen R1.6. Keep the frozen and struct-cursor controls available for future measurement.
+- Keep packed rebuild as the default and preserve the unchanged R1.7A reference. Two-level split pages are an opt-in dense-resident experiment. One-level split and two-level entry pages remain comparison modes. Use the measured point-read, dense-local-edit and sparse-root losses when evaluating later promotion.
+- Scope compact indices to immutable page ownership. The experiments use checked 16-bit offsets, eager masks and GC-managed reclamation. Store explicit nonresident coverage separately from compact occupancy words.
+- Keep arithmetic as the shared production baseline. The precomputation archive records table footprint and coherent/shuffled timings. The rank screen motivates capacity comparisons in a later workload.
+- R1.7B2 focuses on localized root-directory publication and global metadata. Independent top-level ray acceleration, compression, overlays and demand-driven aggregation retain separate review gates. See the [R1.7B decision](../docs/R1.7B.md#decision-and-r17b2-scope).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

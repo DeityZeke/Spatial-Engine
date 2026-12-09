@@ -6,10 +6,11 @@ internal static class IncrementalTreeTests
     {
         foreach (var layout in Enum.GetValues<TreeLayout>())
         foreach (int depth in new[] { 2, 3, 5, 12 })
+        foreach (var pages in Enum.GetValues<TreePageMode>())
         {
             var lattice = new DomainLattice(depth, depth, depth, depth);
             var rebuilt = new HierarchicalBrickGrid(lattice, layout);
-            var writer = new HierarchicalBrickGrid(lattice, layout, incremental: true);
+            var writer = new HierarchicalBrickGrid(lattice, layout, incremental: true, pages: pages);
             var oracle = new LabReference();
             var random = new Random(0x17A2026 + depth);
             var catalog = Enumerable.Range(0, 48).Select(i =>
@@ -158,7 +159,13 @@ internal static class IncrementalTreeTests
     public static void ConcurrentHistoricalReaders()
     {
         var lattice = KickoffFixture.CreateLattice();
-        var writer = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, incremental: true);
+        foreach (var pages in Enum.GetValues<TreePageMode>())
+            CheckReaders(lattice, pages);
+    }
+
+    private static void CheckReaders(DomainLattice lattice, TreePageMode pages)
+    {
+        var writer = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, incremental: true, pages: pages);
         var far = new GridPoint(4097, 0, 0);
         writer.SetCell(default, true);
         var near = writer.Publish();
@@ -202,7 +209,11 @@ internal static class IncrementalTreeTests
     {
         Check.Equal(a.Revision, b.Revision);
         Check.Equal(a.Bounds, b.Bounds);
-        Check.Equal(a.Memory with { Groups = b.Memory.Groups }, b.Memory);
+        Check.Equal(a.Memory.Roots, b.Memory.Roots);
+        Check.Equal(a.Memory.Nodes, b.Memory.Nodes);
+        Check.Equal(a.Memory.ResidentBricks, b.Memory.ResidentBricks);
+        Check.Equal(a.Memory.NonresidentBricks, b.Memory.NonresidentBricks);
+        Check.Equal(a.Memory.OccupiedVoxels, b.Memory.OccupiedVoxels);
         foreach (var brick in catalog)
             Check.Equal(a.GetBrick(brick), b.GetBrick(brick));
         var point = new GridPoint(-1, -1, 0);

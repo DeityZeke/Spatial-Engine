@@ -67,6 +67,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -
 
 The [R1.7A review](docs/R1.7A.md) compares the packed rebuild writers with opt-in immutable sibling-range updates across the R1.6 query controls, edit batches and root-size sweeps. The incremental tree choices in the Scenarios tab display publication work at the same scenario revision.
 
+### R1.7B physical storage experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17B
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7b-campaign.json
+~~~
+
+The [R1.7B review](docs/R1.7B.md) includes the isolated reader comparison, page layouts, resident scaling and bounded table screening. The Godot Scenarios tab shows page counts, compact terminal counts, copied bytes and shared page arrays.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

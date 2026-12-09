@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -9,6 +9,8 @@ param(
     [ValidateRange(1, 86400)] [int] $TotalSeconds = 720,
     [string] $ReportPath = 'artifacts/r1.6-campaign.json',
     [switch] $R17A,
+    [switch] $R17B,
+    [string[]] $Variants,
     [switch] $NoBuild
 )
 
@@ -17,15 +19,27 @@ $root = Split-Path -Parent $PSScriptRoot
 $checkpoint = 'R1.6'
 $workerCommand = 'r1.6-worker'
 $backends = @('BrickGrid', 'Octree', 'Wide64')
-if ($R17A) {
+if ($R17A -or $R17B) {
     $checkpoint = 'R1.7A'
     $workerCommand = 'r1.7a-worker'
     $backends += @('OctreeIncremental', 'Wide64Incremental')
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups += 'G' }
     if (!$PSBoundParameters.ContainsKey('MaxResidentBricks')) { $MaxResidentBricks = 131072 }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7a-campaign.json' }
+    if ($R17B) {
+        $checkpoint = 'R1.7B'
+        $workerCommand = 'r1.7b-worker'
+        $backends += @('Wide64Page1', 'Wide64Page2', 'Wide64Page2Entries')
+        if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7b-campaign.json' }
+    }
 } elseif ('G' -in $Groups) {
     throw 'Root-count and dirty-root sweeps require -R17A.'
+}
+if ($Variants) {
+    foreach ($variant in $Variants) {
+        if ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
+    }
+    $backends = $Variants
 }
 $records = [Collections.Generic.List[object]]::new()
 $report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReportPath)
@@ -113,7 +127,7 @@ try {
                         } else {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
-                                $sourceBackend = if ($group -eq 'D') { $backend -replace 'Incremental$' } else { 'shared' }
+                                $sourceBackend = if ($group -eq 'D') { $backend -replace '(Incremental|Page1|Page2|Page2Entries)$' } else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
                                 if ($seen.ContainsKey($key) -and $seen[$key] -ne $case.Checksum) {
                                     $record.Status = 'Failed'

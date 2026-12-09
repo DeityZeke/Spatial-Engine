@@ -30,10 +30,21 @@ internal sealed class SnapshotAccounting
     public void Shards(BrickDirectoryShard[] shards) => ShardSlotsBytes += Array(shards);
     public long GroupHeaderEstimateBytes { get; private set; }
 
-    public void Group(Array group)
+    public int Pages { get; private set; }
+    public long PageObjectEstimateBytes { get; private set; }
+    public long PageBackingBytes { get; private set; }
+
+    public void Group(object group)
     {
         if (!_seen.Add(group))
             return;
+        if (group is TreePage page)
+        {
+            Pages++;
+            PageObjectEstimateBytes += 48; // x64 object header and four reference fields.
+            page.Account(this);
+            return;
+        }
         GroupHeaderEstimateBytes += 24; // x64 CLR array header before per-element storage.
         if (group is BrickEntry[] terminals)
         {
@@ -44,6 +55,30 @@ internal sealed class SnapshotAccounting
         NodeBytes += nodes.LongLength * Unsafe.SizeOf<SiblingNode>();
         foreach (var node in nodes)
             Group(node.Children);
+    }
+
+    public void PageBranches(ulong[] masks, ushort[] offsets)
+    {
+        long bytes = PageArray(masks) + PageArray(offsets);
+        NodeBytes += bytes;
+        PageBackingBytes += bytes;
+    }
+
+    public void PageTerminals(Array values, ulong[]? unavailable)
+    {
+        long bytes = values is ulong[] words ? PageArray(words) : PageArray((BrickEntry[])values);
+        if (unavailable is not null)
+            bytes += PageArray(unavailable);
+        TerminalBytes += bytes;
+        PageBackingBytes += bytes;
+    }
+
+    private long PageArray<T>(T[] values)
+    {
+        if (values.Length == 0 || !_seen.Add(values))
+            return 0;
+        GroupHeaderEstimateBytes += 24;
+        return (long)values.Length * Unsafe.SizeOf<T>();
     }
 
     public void Root(PackedTreeRoot root)

@@ -8,18 +8,20 @@ internal readonly record struct BrickChange(UInt128 Key, GridPoint Brick, BrickE
 
 // Publishable arrays are owned by one sibling range and never changed after publication.
 internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory memory, bool full)
-    : ITreeRoot<SiblingCursor>
+    : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>
 {
     public Array Group { get; } = group;
     public GridBounds Bounds { get; } = bounds;
     public TreeMemory Memory { get; } = memory;
     public bool Full { get; } = full;
     public SiblingCursor Cursor => new(Group);
+    PageCursor ITreeRoot<PageCursor>.Cursor => new(Group);
 
     public static SiblingTreeRoot? Update(SiblingTreeRoot? before, ReadOnlySpan<BrickChange> edits,
-        GridPoint rootMin, int depth, int maxStep, ref TreeUpdateWork work, TreePublicationTrace? trace)
+        GridPoint rootMin, int depth, int maxStep, TreePageMode pages, ref TreeUpdateWork work, TreePublicationTrace? trace)
     {
         var previous = before?.Memory ?? default;
+        var pageCounts = (work.PageCountDelta, work.PageBranchDelta, work.CompactTerminalDelta, work.AvailabilityByteDelta);
         int resident = previous.ResidentBricks, unavailable = previous.NonresidentBricks;
         long occupied = previous.OccupiedVoxels;
         var bounds = before?.Bounds ?? BrickCoordinates.EmptyBounds;
@@ -59,10 +61,10 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         }
         else
         {
-            var oldRoot = before is null ? default : before.Cursor.Branch;
+            var oldRoot = before is null ? default : before.Cursor.Branch(0);
             int oldCreated = work.NodesCreated, oldRetired = work.NodesRetired;
             int groupDelta = 0;
-            var root = UpdateBranch(oldRoot, edits, depth, maxStep, 0, ref groupDelta, ref work, trace, out _);
+            var root = UpdateBranch(oldRoot, edits, depth, maxStep, pages, 0, ref groupDelta, ref work, trace, out _);
             group = new[] { root };
             work.BranchGroupsWritten++;
             work.BranchSlotsWritten++;
@@ -80,18 +82,24 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         if (rescan)
         {
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            bounds = FindBounds(new SiblingCursor(group), rootMin, depth, maxStep, ref work);
+            bounds = FindBounds(new PageCursor(group), rootMin, depth, maxStep, ref work);
             if (trace is not null)
                 trace.RootBoundsTicks += Stopwatch.GetTimestamp() - start;
         }
 
+        int pageCount = previous.Pages + work.PageCountDelta - pageCounts.PageCountDelta;
+        int pageBranches = previous.PageBranches + work.PageBranchDelta - pageCounts.PageBranchDelta;
+        int compactCount = previous.CompactTerminals + work.CompactTerminalDelta - pageCounts.CompactTerminalDelta;
+        int availability = previous.AvailabilityBytes + work.AvailabilityByteDelta - pageCounts.AvailabilityByteDelta;
         var memory = new TreeMemory(1, nodes, resident, unavailable, occupied,
-            (long)nodes * Unsafe.SizeOf<SiblingNode>(), (long)terminals * Unsafe.SizeOf<BrickEntry>(), groups);
+            (long)(nodes - pageBranches) * Unsafe.SizeOf<SiblingNode>() + 18L * pageBranches,
+            (long)(terminals - compactCount) * Unsafe.SizeOf<BrickEntry>() + compactCount * 8L + availability,
+            groups, pageCount, pageBranches, compactCount, availability);
         return new SiblingTreeRoot(group, bounds, memory, full);
     }
 
     private static SiblingNode UpdateBranch(SiblingNode previous, ReadOnlySpan<BrickChange> edits,
-        int remaining, int maxStep, int level, ref int groupDelta, ref TreeUpdateWork work,
+        int remaining, int maxStep, TreePageMode pages, int level, ref int groupDelta, ref TreeUpdateWork work,
         TreePublicationTrace? trace, out bool fullChanged)
     {
         int step = Math.Min(remaining, maxStep);
@@ -99,6 +107,31 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         int keyCount = 1 << (3 * step);
         uint keyMask = (uint)(keyCount - 1);
         ulong fullMask = FanoutMask(step);
+        int pageLevels = pages switch { TreePageMode.None => 0, TreePageMode.OneLevel => 1, _ => 2 };
+        if (remaining <= pageLevels * maxStep)
+        {
+            var prior = previous.Children as TreePage;
+            var updated = TreePage.Update(previous, edits, remaining, maxStep, pages != TreePageMode.TwoLevelsEntries,
+                level, ref work);
+            var page = updated.Children as TreePage;
+            int oldBranches = prior?.Branches ?? 0;
+            int newBranches = page?.Branches ?? 0;
+            int oldPages = prior is null ? 0 : 1;
+            int newPages = page is null ? 0 : 1;
+            groupDelta += newBranches + newPages - oldBranches - oldPages;
+            work.PageCountDelta += newPages - oldPages;
+            work.PageBranchDelta += newBranches - oldBranches;
+            work.CompactTerminalDelta += (page?.CompactTerminals ?? 0) - (prior?.CompactTerminals ?? 0);
+            work.AvailabilityByteDelta += (page?.AvailabilityBytes ?? 0) - (prior?.AvailabilityBytes ?? 0);
+            if (page is not null)
+            {
+                work.TerminalGroupsWritten += Math.Max(1, newBranches);
+                if (newBranches > 0)
+                    work.BranchGroupsWritten++;
+            }
+            fullChanged = FullChanged(previous.Full, updated.Full, fullMask);
+            return updated;
+        }
         work.PathsVisited++;
         if (shift == 0)
         {
@@ -158,7 +191,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
 
             if (end != first)
             {
-                var updated = UpdateBranch(child, edits[first..end], shift, maxStep, level + step, ref groupDelta, ref work,
+                var updated = UpdateBranch(child, edits[first..end], shift, maxStep, pages, level + step, ref groupDelta, ref work,
                     trace, out bool childFullChanged);
                 long start = trace is null ? 0 : Stopwatch.GetTimestamp();
                 bool exists = updated.Presence != 0;
@@ -207,7 +240,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
             delta--;
     }
 
-    private static void RecordSummary(SiblingNode before, ulong presence, ulong full, int level, ref TreeUpdateWork work)
+    internal static void RecordSummary(SiblingNode before, ulong presence, ulong full, int level, ref TreeUpdateWork work)
     {
         if (presence != before.Presence || full != before.Full)
         {
@@ -226,12 +259,12 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         before != after && (before == mask) != (after == mask);
 
     private static int KeyAt(UInt128 key, int shift, uint mask) => (int)(key >> (shift * 3) & mask);
-    private static ulong FanoutMask(int step) => ulong.MaxValue >> (64 - (1 << (step * 3)));
+    internal static ulong FanoutMask(int step) => ulong.MaxValue >> (64 - (1 << (step * 3)));
     private static int Resident(BrickEntry entry) => entry.Kind == BrickKind.Resident ? 1 : 0;
     private static int Unavailable(BrickEntry entry) => entry.Nonresident ? 1 : 0;
     private static bool IsFull(BrickEntry entry) => entry.Kind == BrickKind.Resident && entry.Block.IsFull;
 
-    private static void UpdateBit(ref ulong mask, ulong bit, bool set)
+    internal static void UpdateBit(ref ulong mask, ulong bit, bool set)
     {
         if (set)
             mask |= bit;
@@ -243,15 +276,15 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         brick.Min.X == root.Min.X || brick.Min.Y == root.Min.Y || brick.Min.Z == root.Min.Z
         || brick.Max.X == root.Max.X || brick.Max.Y == root.Max.Y || brick.Max.Z == root.Max.Z;
 
-    private static GridBounds FindBounds(SiblingCursor cursor, GridPoint min, int depth, int maxStep, ref TreeUpdateWork work) =>
-        new(new GridPoint(FindEdge(cursor, min, depth, maxStep, 0, false, long.MaxValue, ref work) * 4,
-                FindEdge(cursor, min, depth, maxStep, 1, false, long.MaxValue, ref work) * 4,
-                FindEdge(cursor, min, depth, maxStep, 2, false, long.MaxValue, ref work) * 4),
-            new GridPoint((FindEdge(cursor, min, depth, maxStep, 0, true, long.MinValue, ref work) + 1) * 4,
-                (FindEdge(cursor, min, depth, maxStep, 1, true, long.MinValue, ref work) + 1) * 4,
-                (FindEdge(cursor, min, depth, maxStep, 2, true, long.MinValue, ref work) + 1) * 4));
+    private static GridBounds FindBounds(PageCursor cursor, GridPoint min, int depth, int maxStep, ref TreeUpdateWork work) =>
+        new(new GridPoint(FindEdge(cursor, 0, min, depth, maxStep, 0, false, long.MaxValue, ref work) * 4,
+                FindEdge(cursor, 0, min, depth, maxStep, 1, false, long.MaxValue, ref work) * 4,
+                FindEdge(cursor, 0, min, depth, maxStep, 2, false, long.MaxValue, ref work) * 4),
+            new GridPoint((FindEdge(cursor, 0, min, depth, maxStep, 0, true, long.MinValue, ref work) + 1) * 4,
+                (FindEdge(cursor, 0, min, depth, maxStep, 1, true, long.MinValue, ref work) + 1) * 4,
+                (FindEdge(cursor, 0, min, depth, maxStep, 2, true, long.MinValue, ref work) + 1) * 4));
 
-    private static long FindEdge(SiblingCursor cursor, GridPoint min, int remaining, int maxStep,
+    private static long FindEdge(PageCursor cursor, int index, GridPoint min, int remaining, int maxStep,
         int axis, bool high, long best, ref TreeUpdateWork work)
     {
         long start = axis switch { 0 => min.X, 1 => min.Y, _ => min.Z };
@@ -263,13 +296,14 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
 
         work.BoundsNodesVisited++;
         int shift = remaining - Math.Min(remaining, maxStep);
-        var node = cursor.Branch;
+        var node = cursor.Branch(index);
         ulong bits = node.Presence;
         while (bits != 0 && best != edge)
         {
             int key = high ? BitOperations.Log2(bits) : BitOperations.TrailingZeroCount(bits);
             ulong bit = 1UL << key;
-            best = FindEdge(cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit)),
+            var child = cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit), out int childIndex);
+            best = FindEdge(child, childIndex,
                 TreeCoordinates.ChildMin(min, key, shift), shift, maxStep, axis, high, best, ref work);
             bits &= ~bit;
         }
@@ -281,5 +315,7 @@ internal struct TreeUpdateWork
 {
     public int TerminalsChanged, PathsVisited, BranchGroupsWritten, TerminalGroupsWritten, BranchSlotsWritten,
         TerminalSlotsWritten, ChangedMasks, UnchangedMasks, NodesCreated, NodesRetired, BoundsNodesVisited,
-        FirstUnchangedLevel, DeepestUnchangedLevel, DeepestChangedLevel;
+        FirstUnchangedLevel, DeepestUnchangedLevel, DeepestChangedLevel,
+        PagesWritten, PageArraysReused, PageCountDelta, PageBranchDelta, CompactTerminalDelta, AvailabilityByteDelta;
+    public long PageBytesWritten;
 }

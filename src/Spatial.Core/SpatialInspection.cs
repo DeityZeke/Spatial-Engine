@@ -91,7 +91,9 @@ internal sealed partial class TreeSnapshot
     {
         ValidateLimits(displayDepth, 0);
         var report = new RegionInspection(regions, visible);
-        if (SiblingRoots is { } siblings)
+        if (Pages != TreePageMode.None)
+            DescribeRoots<SiblingTreeRoot, PageCursor, PageBranch>(SiblingRoots!, visible, displayDepth, virtuals, implicitChildren, ref report);
+        else if (SiblingRoots is { } siblings)
             DescribeRoots<SiblingTreeRoot, SiblingCursor, SiblingNode>(siblings, visible, displayDepth, virtuals, implicitChildren, ref report);
         else
             DescribeRoots<PackedTreeRoot, PackedCursor, TreeNode>(PackedRoots!, visible, displayDepth, virtuals, implicitChildren, ref report);
@@ -108,13 +110,13 @@ internal sealed partial class TreeSnapshot
         {
             var min = TreeCoordinates.RootMin(rootKey, Lattice.MaxDepth);
             if (BrickCoordinates.Overlaps(visible, TreeCoordinates.Box(min, 1L << Lattice.MaxDepth)))
-                Describe<TCursor, TBranch>(root.Cursor, min, 0, 0, displayDepth, virtuals, implicitChildren, ref report);
+                Describe<TCursor, TBranch>(root.Cursor, 0, min, 0, 0, displayDepth, virtuals, implicitChildren, ref report);
             if (report.Truncated)
                 break;
         }
     }
 
-    private void Describe<TCursor, TBranch>(TCursor cursor, GridPoint min, int depth, int physical, int limit,
+    private void Describe<TCursor, TBranch>(TCursor cursor, int index, GridPoint min, int depth, int physical, int limit,
         bool virtuals, bool implicitChildren, ref RegionInspection report)
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
@@ -124,14 +126,14 @@ internal sealed partial class TreeSnapshot
             return;
         if (depth == BrickDepth)
         {
-            report.Terminal(bounds, cursor.Terminal, depth, physical, Lattice.MaxDepth, limit, virtuals);
+            report.Terminal(bounds, cursor.Terminal(index), depth, physical, Lattice.MaxDepth, limit, virtuals);
             return;
         }
 
         int step = Math.Min(MaxStep, BrickDepth - depth);
         int next = depth + step;
         int shift = Lattice.MaxDepth - next;
-        var node = cursor.Branch;
+        var node = cursor.Branch(index);
         report.Add(new SpatialRegion(bounds, SpatialRegionKind.Branch, depth, physical, next, node.Presence, node.Full));
         if (step == 2 && virtuals && depth + 1 <= limit)
         {
@@ -154,8 +156,11 @@ internal sealed partial class TreeSnapshot
             ulong bit = 1UL << key;
             var child = TreeCoordinates.ChildMin(min, key, shift);
             if ((node.Presence & bit) != 0)
-                Describe<TCursor, TBranch>(cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit)), child, next, physical + 1, limit,
+            {
+                var storage = cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit), out int childIndex);
+                Describe<TCursor, TBranch>(storage, childIndex, child, next, physical + 1, limit,
                     virtuals, implicitChildren, ref report);
+            }
             else
                 report.Add(new SpatialRegion(TreeCoordinates.Box(child, 1L << shift), SpatialRegionKind.ImplicitEmpty, next, -1, next));
             bits &= bits - 1;

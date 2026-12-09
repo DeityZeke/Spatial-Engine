@@ -4,6 +4,20 @@ These entries preserve the concrete cases discussed during the proposal review. 
 
 The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental root maintenance, then parent-grouped SoA and sibling-range trade-offs. In a follow-up mixed trace, add intermediate query rates inside the measured 1–16 queries/edit bracket before citing a finer break-even. Extend the empty-root sweep only when evaluating a root index, and pair it with fixed local rays and root-spanning edit checks.
 
+## Remaining R1.7 experiments
+
+| Checkpoint | Hypothesis and isolation |
+|---|---|
+| R1.7B2 | Immutable directory partitions and per-partition bounds/counters can reduce full dictionary copying and metadata scans. Use Group G's fixed local change and growing distant root count. Add extreme-bound deletion, root insertion/retirement, retained readers and mixed batches. |
+| R1.7C | Compress single-descendant paths while preserving intermediate logical proof, branch splits and older snapshots. |
+| R1.7D | Test an upper ray accelerator with extreme sparsity and signed root seams. Keep its traversal work distinct from R1.7B2 publication. |
+| R1.7E | Test uniform regions, splitting/recompression and sparse authoritative overlays, including explicit removal over a full base. |
+| R1.7F | Compare traversal order, virtual octants and invariant lookup templates in end-to-end queries. Use the R1.7B arithmetic/table screen as a control. |
+| R1.7F2 | Compare eager and demand-driven optional aggregates against the measured incremental baseline. Keep versioned dependency and reader-safety cases explicit. |
+| R1.7G | Rerun the full mixed, read, storage and correctness campaign on the retained experiments. |
+
+The page experiment shows why placement belongs in every storage comparison. Dense resident strips amortize two-level page headers well. A world of one-brick roots pays the wrappers repeatedly. Use both workloads when changing page capacities or adding dense ranges.
+
 ## Early kernel experiments
 
 | Experiment | Setup and evidence to retain |
