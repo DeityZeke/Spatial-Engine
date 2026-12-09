@@ -23,7 +23,11 @@ var tests = new (string Name, Action Run)[]
     ("Hierarchy bounds, full summaries and unknown space", HierarchyTests.CapsAndUnknown),
     ("Packed summaries across depths and retained snapshots", HierarchyTests.PackedSummaries),
     ("Seeded three-backend offline oracle and edit parity", HierarchyTests.SeededComparison),
-    ("Seeded multi-brick dense oracle parity", BrickGridTests.Randomized)
+    ("Seeded multi-brick dense oracle parity", BrickGridTests.Randomized),
+    ("Scenario operation traces and publication lifetimes", ScenarioTests.ReplayAndPublish),
+    ("Scenario ray parity with independent voxel geometry", ScenarioTests.SeededScenarioParity),
+    ("Independent scenario scaling controls", ScenarioTests.IndependentScenarioControls),
+    ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 
 int failures = 0;

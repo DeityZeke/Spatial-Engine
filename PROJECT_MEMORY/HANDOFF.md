@@ -4,11 +4,11 @@ Updated 2026-12-08.
 
 ## Last completed work
 
-The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.4 was authorized after provisional acceptance of the sparse brick grid checkpoint.
+The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
 
-R1.4 has reached its review boundary. The compact octree and 64-tree share the brick grid's terminal blocks, logical coordinates, door trace and dense oracle. The [R1.4 review](../docs/R1.4.md) records all three backends, their cap behavior, publication costs and benchmark captures. Preserve the [R1.3 evidence](../docs/R1.3.md) and single-block baseline.
+R1.5 has reached its review boundary. Four deterministic scenario presets share the same headless and viewer replay, backend revisions and independent reference. The [R1.5 review](../docs/R1.5.md) records configurable replay, measurements, inspection caps and capture commands. The spacing reruns reproduced 1.41–1.45 µs on both historical commits. The reason for the original 2.84 µs sample remains unresolved.
 
-The next gate is R1.5, comparative replay and scene assurance. Keep all three backends as measured alternatives. UltraSim and future consumer integration remain separate.
+The next gate is R1.6. Vary extent, unrelated residents and local complexity independently. Measure edit batching and retained snapshots against the matched workloads. Preserve all three backends, the dirty-root rebuild reference, and the R1.3–R1.4 raw results.
 
 ## Kickoff boundary
 

@@ -1,0 +1,150 @@
+using System.Numerics;
+
+namespace SpatialLab;
+
+internal enum SpatialRegionKind { Branch, Terminal, UniformTerminal, Nonresident, Virtual, ImplicitEmpty }
+
+internal readonly record struct SpatialRegion(
+    GridBounds Bounds, SpatialRegionKind Kind, int LogicalDepth, int PhysicalDepth, int EvidenceDepth,
+    ulong Presence = 0, ulong Full = 0);
+
+internal readonly record struct InspectionResult(int Count, bool Truncated);
+
+internal ref struct RegionInspection
+{
+    private readonly Span<SpatialRegion> _destination;
+
+    public RegionInspection(Span<SpatialRegion> destination, GridBounds visible)
+    {
+        _destination = destination;
+        Visible = visible;
+    }
+
+    public int Count { get; private set; }
+    public bool Truncated { get; private set; }
+    public readonly GridBounds Visible;
+
+    public void Add(SpatialRegion region)
+    {
+        if (!BrickCoordinates.Overlaps(region.Bounds, Visible))
+            return;
+        if (Count == _destination.Length)
+        {
+            Truncated = true;
+            return;
+        }
+        _destination[Count++] = region;
+    }
+
+    public void Terminal(GridBounds bounds, BrickEntry entry, int depth, int physical, int finest, int display, bool virtuals)
+    {
+        var kind = entry.Nonresident ? SpatialRegionKind.Nonresident :
+            entry.Block.IsFull ? SpatialRegionKind.UniformTerminal : SpatialRegionKind.Terminal;
+        Add(new SpatialRegion(bounds, kind, depth, physical, entry.Nonresident ? depth : finest,
+            entry.Block.Mask, entry.Block.IsFull && !entry.Nonresident ? ulong.MaxValue : 0));
+        if (Truncated || !virtuals || entry.Nonresident || display < finest - 1)
+            return;
+
+        for (int octant = 0; octant < 8 && !Truncated; octant++)
+        {
+            ulong mask = SpatialBlock64.OctantMask(octant);
+            var sub = TreeCoordinates.Box(TreeCoordinates.ChildMin(bounds.Min, octant, 1), 2);
+            Add(new SpatialRegion(sub, SpatialRegionKind.Virtual, finest - 1, -1, finest, entry.Block.Mask & mask,
+                entry.Block.Mask & mask));
+        }
+    }
+}
+
+internal sealed partial class BrickGridSnapshot
+{
+    public InspectionResult Inspect(GridBounds visible, int displayDepth, bool virtuals, Span<SpatialRegion> regions)
+    {
+        ValidateLimits(displayDepth, 0);
+        var report = new RegionInspection(regions, visible);
+        int depth = Lattice.MaxDepth - 2;
+        if (displayDepth >= depth)
+        {
+            foreach (var shard in _shards)
+            {
+                if (shard.Entries is null || !BrickCoordinates.Overlaps(visible, shard.Bounds))
+                    continue;
+
+                foreach (var (key, entry) in shard.Entries)
+                {
+                    var bounds = BrickCoordinates.BoundsOf(key);
+                    if (!BrickCoordinates.Overlaps(visible, bounds))
+                        continue;
+                    report.Terminal(bounds, entry, depth, 0, Lattice.MaxDepth, displayDepth, virtuals);
+                    if (report.Truncated)
+                        return new InspectionResult(report.Count, true);
+                }
+            }
+        }
+        return new InspectionResult(report.Count, false);
+    }
+}
+
+internal sealed partial class TreeSnapshot
+{
+    public InspectionResult Inspect(GridBounds visible, int displayDepth, bool virtuals, bool implicitChildren,
+        Span<SpatialRegion> regions)
+    {
+        ValidateLimits(displayDepth, 0);
+        var report = new RegionInspection(regions, visible);
+        foreach (var (rootKey, root) in _roots)
+        {
+            var min = TreeCoordinates.RootMin(rootKey, Lattice.MaxDepth);
+            if (BrickCoordinates.Overlaps(visible, TreeCoordinates.Box(min, 1L << Lattice.MaxDepth)))
+                Describe(root, min, 0, 0, 0, displayDepth, virtuals, implicitChildren, ref report);
+            if (report.Truncated)
+                break;
+        }
+        return new InspectionResult(report.Count, report.Truncated);
+    }
+
+    private void Describe(PackedTreeRoot root, GridPoint min, int depth, int physical, int index, int limit,
+        bool virtuals, bool implicitChildren, ref RegionInspection report)
+    {
+        var bounds = TreeCoordinates.Box(min, 1L << (Lattice.MaxDepth - depth));
+        if (!BrickCoordinates.Overlaps(report.Visible, bounds))
+            return;
+        if (depth == BrickDepth)
+        {
+            report.Terminal(bounds, root.Terminals[index], depth, physical, Lattice.MaxDepth, limit, virtuals);
+            return;
+        }
+
+        int step = Math.Min(MaxStep, BrickDepth - depth);
+        int next = depth + step;
+        int shift = Lattice.MaxDepth - next;
+        var node = root.Nodes[index];
+        report.Add(new SpatialRegion(bounds, SpatialRegionKind.Branch, depth, physical, next, node.Presence, node.Full));
+        if (step == 2 && virtuals && depth + 1 <= limit)
+        {
+            for (int octant = 0; octant < 8 && !report.Truncated; octant++)
+            {
+                ulong mask = 0xFFUL << (octant * 8);
+                var box = TreeCoordinates.Box(TreeCoordinates.ChildMin(min, octant, shift + 1), 1L << (shift + 1));
+                report.Add(new SpatialRegion(box, SpatialRegionKind.Virtual, depth + 1, -1, next,
+                    node.Presence & mask, node.Full & mask));
+            }
+        }
+        if (next > limit || report.Truncated)
+            return;
+
+        int fanout = 1 << (step * 3);
+        ulong bits = implicitChildren ? ulong.MaxValue >> (64 - fanout) : node.Presence;
+        while (bits != 0 && !report.Truncated)
+        {
+            int key = BitOperations.TrailingZeroCount(bits);
+            ulong bit = 1UL << key;
+            var child = TreeCoordinates.ChildMin(min, key, shift);
+            if ((node.Presence & bit) != 0)
+                Describe(root, child, next, physical + 1, TreeCoordinates.ChildIndex(node, bit), limit,
+                    virtuals, implicitChildren, ref report);
+            else
+                report.Add(new SpatialRegion(TreeCoordinates.Box(child, 1L << shift), SpatialRegionKind.ImplicitEmpty, next, -1, next));
+            bits &= bits - 1;
+        }
+    }
+}

@@ -21,6 +21,12 @@ These entries preserve the concrete cases discussed during the proposal review. 
 - A cached ray can cross regions that were empty at publication time. Later blockers in those regions need to invalidate the cached path. Validate snapshots and cache dependencies across root seams and unavailable coverage.
 - For far-world coordinate tests, check negative positions, half-open boundaries, overflow and precision near root seams. Preserve integer topology and document where conversion to floating-point world coordinates loses usable resolution.
 
+## Controlled optimization candidates
+
+- R1.6 varies world extent, unrelated resident bricks and local complexity independently. Keep matched local and long rays, edits, memory traffic and retained reader snapshots visible in the results.
+- R1.7 candidate: compress chains of one occupied descendant while preserving intermediate logical queries and nonresident coverage. Check insertion splits, branch retirement and capped classification. Compare against the existing one-child empty-span ray skip, which retains all the physical descriptors.
+- Keep dirty-root rebuild as an independent reference for incremental dirty-ancestor summaries. Preserve early termination only when the aggregate being propagated is unchanged. Geometry and cache invalidation can still need revisions.
+
 ## Deferred consumer experiments
 
 - **Semantic volumes.** Test two nested regions and a third crossing region. Validate tags, deterministic rule precedence, influence composition, and changes after moving or removing one record. Compare coarse candidate indexing with exact shape membership. A single region record should cover many cells without per-cell copies.

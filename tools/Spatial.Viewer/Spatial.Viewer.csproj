@@ -9,5 +9,7 @@
     <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
     <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
     <Compile Include="../../fixtures/ComparisonWorld.cs" Link="ComparisonWorld.cs" />
+    <Compile Include="../../fixtures/LabScenario.cs" Link="LabScenario.cs" />
+    <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
   </ItemGroup>
 </Project>

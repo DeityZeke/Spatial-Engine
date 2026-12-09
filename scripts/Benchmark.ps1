@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('R1.1', 'R1.2', 'R1.3', 'R1.4')]
+    [ValidateSet('R1.1', 'R1.2', 'R1.3', 'R1.4', 'R1.5')]
     [string] $Checkpoint = 'R1.1',
     [string] $ReportPath = ''
 )

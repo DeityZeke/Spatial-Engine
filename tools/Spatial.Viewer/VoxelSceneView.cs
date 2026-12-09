@@ -16,6 +16,9 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
     private BoxMesh _cube = null!;
     private StandardMaterial3D _solid = null!;
     private ComparedSnapshot? _rendered;
+    private MultiMeshInstance3D? _scenarioMesh;
+    private ComparedSnapshot? _scenarioSnapshot;
+    private GridBounds? _scenarioBounds;
     private Vector3 _center = new(2, 1.9f, 2);
     private Vector3 _pan;
     private float _size = 7.4f;
@@ -243,6 +246,116 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
         Line(ToVector(ray.Origin), ToVector(ray.At(ray.MaxParameter)), Ray);
         _marker.Visible = false;
+    }
+
+    public void ShowScenario(ComparedSnapshot snapshot, GridBounds visible, VoxelRay ray,
+        ReadOnlySpan<SpatialRegion> occupancy, ReadOnlySpan<SpatialRegion> overlays, int selected,
+        ReadOnlySpan<ScenarioRayStep> replay, ReadOnlySpan<VoxelVisit> fine, WorldVoxelHit? candidate)
+    {
+        if (_scenarioBounds != visible)
+        {
+            _center = (PositionOf(visible.Min) + PositionOf(visible.Max)) * 0.5f;
+            _size = Math.Max(visible.Max.X - visible.Min.X, visible.Max.Z - visible.Min.Z) * 0.69f;
+            _zoom = 1;
+            _pan = Vector3.Zero;
+            AimCamera();
+            _scenarioBounds = visible;
+            _scenarioSnapshot = null;
+        }
+
+        if (_scenarioSnapshot != snapshot)
+        {
+            LoadScenarioVoxels(occupancy, visible);
+            _scenarioSnapshot = snapshot;
+        }
+
+        _lines.ClearSurfaces();
+        _lines.SurfaceBegin(Mesh.PrimitiveType.Lines);
+        Box(PositionOf(visible.Min), PositionOf(visible.Max) - PositionOf(visible.Min), Outline);
+        Line(ToVector(ray.Origin), ToVector(ray.At(ray.MaxParameter)), Ray);
+        for (int i = 0; i < overlays.Length; i++)
+        {
+            var region = overlays[i];
+            Color color = region.Kind switch
+            {
+                SpatialRegionKind.Virtual => new Color("#846DC0"),
+                SpatialRegionKind.ImplicitEmpty => new Color("#2D425F"),
+                SpatialRegionKind.UniformTerminal => new Color("#579D89"),
+                SpatialRegionKind.Nonresident => new Color("#F09090"),
+                SpatialRegionKind.Branch => new Color("#7A93B6"),
+                _ => new Color("#49687D")
+            };
+            DrawClipped(region.Bounds, visible, i == selected ? new Color("#E5B6FF") : color);
+        }
+
+        foreach (var step in replay)
+        {
+            if (step.Kind == ScenarioRayKind.Empty || step.Kind == ScenarioRayKind.Gap)
+                Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)),
+                    step.Kind == ScenarioRayKind.Empty ? new Color("#749DF5") : new Color("#F09090"));
+            foreach (var visit in fine.Slice(step.FineStart, step.FineCount))
+            {
+                var position = PositionOf(step.Bounds.Min) + PositionOf(visit.Cell) + Vector3.One * 0.1f;
+                Box(position, 0.8f, visit.Occupied ? Hit : Visited);
+            }
+        }
+        if (!replay.IsEmpty && replay[^1].Kind != ScenarioRayKind.Empty)
+            DrawClipped(replay[^1].Bounds, visible, new Color("#CF9FF0"));
+
+        _marker.Visible = candidate.HasValue;
+        if (candidate is { } verified)
+            _marker.Position = ToVector(ray.At(verified.Interval.Enter));
+        _lines.SurfaceEnd();
+    }
+
+    private void LoadScenarioVoxels(ReadOnlySpan<SpatialRegion> regions, GridBounds visible)
+    {
+        if (_scenarioMesh is null)
+        {
+            _scenarioMesh = new MultiMeshInstance3D { MaterialOverride = _solid };
+            _scenarioMesh.Multimesh = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = _cube };
+            _viewport.AddChild(_scenarioMesh);
+        }
+
+        var instances = _scenarioMesh.Multimesh;
+        int count = 0;
+        foreach (var region in regions)
+            if (region.Kind is SpatialRegionKind.Terminal or SpatialRegionKind.UniformTerminal)
+                count += System.Numerics.BitOperations.PopCount(region.Presence);
+        instances.InstanceCount = Math.Min(LabScenario.MaxInitialVoxels, count);
+
+        int used = 0;
+        foreach (var region in regions)
+        {
+            if (region.Kind is not (SpatialRegionKind.Terminal or SpatialRegionKind.UniformTerminal))
+                continue;
+
+            var min = region.Bounds.Min;
+            for (int z = 0; z < 4; z++)
+            for (int y = 0; y < 4; y++)
+            for (int x = 0; x < 4; x++)
+            {
+                if (used == instances.InstanceCount)
+                    break;
+                var cell = new GridPoint(min.X + x, min.Y + y, min.Z + z);
+                if ((region.Presence & (1UL << SpatialBlock64.Index(x, y, z))) == 0 ||
+                    cell.X < visible.Min.X || cell.Y < visible.Min.Y || cell.Z < visible.Min.Z ||
+                    cell.X >= visible.Max.X || cell.Y >= visible.Max.Y || cell.Z >= visible.Max.Z)
+                    continue;
+                instances.SetInstanceTransform(used++, new Transform3D(Basis.Identity, PositionOf(cell) + Vector3.One * 0.5f));
+            }
+        }
+        instances.VisibleInstanceCount = used;
+    }
+
+    private void DrawClipped(GridBounds bounds, GridBounds visible, Color color)
+    {
+        if (!BrickCoordinates.Overlaps(bounds, visible))
+            return;
+
+        Vector3 low = PositionOf(bounds.Min).Max(PositionOf(visible.Min));
+        Vector3 high = PositionOf(bounds.Max).Min(PositionOf(visible.Max));
+        Box(low, high - low, color);
     }
 
     private void PopulateDirectory(ComparedSnapshot snapshot, GridBounds visible)

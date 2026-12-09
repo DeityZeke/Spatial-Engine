@@ -29,6 +29,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Ray work units differ between the grid and trees. Quote measured time, phase allocation and proof rates alongside the counters. The same numerical work limit is not a matched cost.
 - Rebuild dirty tree roots at publication and preserve the flat shard-copy baseline. Keep storage tuning and layout selection tied to later comparative results.
 
+## R1.5 decisions
+
+- A backend-independent scenario manifest supplies bounded occupancy, deterministic settings, named operations, canonical queries and expected results. Rendering reads published snapshots and independently capped diagnostic buffers.
+- View depth only controls visible hierarchy. Footprint selection, inspection limits, work limits and finest world resolution are separate. A terminal's logical extent and finest payload evidence have different levels.
+- The controlled history rerun found the same large-spacing brick-grid work and roughly the same latency in both revisions. Preserve the original sample as evidence of unexplained variability.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

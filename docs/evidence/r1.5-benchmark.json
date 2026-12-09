@@ -1,0 +1,3793 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-09T04:17:00.9250071+00:00",
+  "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+  "runtime": ".NET 11.0.1",
+  "sdk": "11.0.101",
+  "os": "Microsoft Windows 10.0.19045",
+  "tieredCompilation": "0",
+  "configuration": "Release",
+  "warmups": 3,
+  "samples": 7,
+  "processPeakWorkingSetBytes": 29286400,
+  "scenarios": [
+    {
+      "profile": "Building",
+      "options": {
+        "Scene": "Building",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 16,
+        "RemoteBricks": 0,
+        "Detail": 1,
+        "Seed": 1511333926
+      },
+      "fingerprint": "ABA76120566F20F3",
+      "Visible": {
+        "Min": {
+          "X": -16,
+          "Y": 0,
+          "Z": -8
+        },
+        "Max": {
+          "X": 16,
+          "Y": 8,
+          "Z": 8
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -18,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 36
+      },
+      "initialEdits": 1582,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 0,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 18,
+                "Exit": 19
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1582,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1582,
+            "DirectoryCapacity": 115,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4600
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 0,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 18,
+                "Exit": 19
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1582,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1582,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 0,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 18,
+                "Exit": 19
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1582,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1582,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 0,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 18,
+                "Exit": 19
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1582,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1582,
+            "DirectoryCapacity": 115,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4600
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 0,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 18,
+                "Exit": 19
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1582,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1582,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 0,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 18,
+                "Exit": 19
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1582,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1582,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1578,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1578,
+            "DirectoryCapacity": 109,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4360
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1578,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1578,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1578,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 1578,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Sparse",
+      "options": {
+        "Scene": "Sparse",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 16,
+        "RemoteBricks": 0,
+        "Detail": 1,
+        "Seed": 1511333926
+      },
+      "fingerprint": "518E4709C13B7375",
+      "Visible": {
+        "Min": {
+          "X": -4,
+          "Y": 0,
+          "Z": 0
+        },
+        "Max": {
+          "X": 68,
+          "Y": 8,
+          "Z": 12
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -2,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 72
+      },
+      "initialEdits": 2,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 16,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 14,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 336,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 168,
+            "TerminalBytes": 32
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 16,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 14,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 336,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 168,
+            "TerminalBytes": 32
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 8,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 14,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "NodeBytes": 336,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "NodeBytes": 168,
+            "TerminalBytes": 32
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Excavation",
+      "options": {
+        "Scene": "Excavation",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 16,
+        "RemoteBricks": 0,
+        "Detail": 1,
+        "Seed": 1511333926
+      },
+      "fingerprint": "9B8E2F0BBFC294C9",
+      "Visible": {
+        "Min": {
+          "X": -16,
+          "Y": 0,
+          "Z": -8
+        },
+        "Max": {
+          "X": 16,
+          "Y": 8,
+          "Z": 8
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -18,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 36
+      },
+      "initialEdits": 4096,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Full",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 4096,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 4096,
+            "DirectoryCapacity": 115,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4600
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Full",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 4096,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 4096,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Full",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 4096,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 4096,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Full",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 4096,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 4096,
+            "DirectoryCapacity": 115,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4600
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Full",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 4096,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 4096,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Full",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 4096,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 4096,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 3968,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 3968,
+            "DirectoryCapacity": 109,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4360
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 3968,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 3968,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 3968,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 3968,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Fragmented",
+      "options": {
+        "Scene": "Fragmented",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 16,
+        "RemoteBricks": 0,
+        "Detail": 1,
+        "Seed": 1511333926
+      },
+      "fingerprint": "7A4463C9D28482BA",
+      "Visible": {
+        "Min": {
+          "X": -16,
+          "Y": 0,
+          "Z": -8
+        },
+        "Max": {
+          "X": 16,
+          "Y": 8,
+          "Z": 8
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -18,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 36
+      },
+      "initialEdits": 2033,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2033,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2033,
+            "DirectoryCapacity": 115,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4600
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2033,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2033,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2033,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2033,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2033,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2033,
+            "DirectoryCapacity": 115,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4600
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2033,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2033,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": -16,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 2,
+                "Exit": 3
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2033,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2033,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2032,
+          "ResidentBricks": 64,
+          "directory": {
+            "DirectoryEntries": 64,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2032,
+            "DirectoryCapacity": 109,
+            "OccupancyPayloadBytes": 512,
+            "ReservedKeyAndValueBytes": 4360
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2032,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 44,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2032,
+            "NodeBytes": 1056,
+            "TerminalBytes": 1024
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Miss",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2032,
+          "ResidentBricks": 64,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 4,
+            "Nodes": 20,
+            "ResidentBricks": 64,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2032,
+            "NodeBytes": 480,
+            "TerminalBytes": 1024
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Extent",
+      "options": {
+        "Scene": "Sparse",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 64,
+        "RemoteBricks": 0,
+        "Detail": 1,
+        "Seed": 1511333926
+      },
+      "fingerprint": "4A45AC0250323BEA",
+      "Visible": {
+        "Min": {
+          "X": -4,
+          "Y": 0,
+          "Z": 0
+        },
+        "Max": {
+          "X": 260,
+          "Y": 8,
+          "Z": 12
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -2,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 264
+      },
+      "initialEdits": 2,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 16,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 16,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 384,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 8,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 192,
+            "TerminalBytes": 32
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 16,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 16,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 384,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 2,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 8,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 2,
+            "NodeBytes": 192,
+            "TerminalBytes": 32
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 8,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 16,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "NodeBytes": 384,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 257,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 259,
+                "Exit": 260
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 8,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "NodeBytes": 192,
+            "TerminalBytes": 32
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Resident",
+      "options": {
+        "Scene": "Sparse",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 16,
+        "RemoteBricks": 8,
+        "Detail": 1,
+        "Seed": 1511333926
+      },
+      "fingerprint": "8AB60B012B73294D",
+      "Visible": {
+        "Min": {
+          "X": -4,
+          "Y": 0,
+          "Z": 0
+        },
+        "Max": {
+          "X": 68,
+          "Y": 8,
+          "Z": 12
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -2,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 72
+      },
+      "initialEdits": 10,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 10,
+          "ResidentBricks": 10,
+          "directory": {
+            "DirectoryEntries": 10,
+            "ResidentBricks": 10,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 10,
+            "DirectoryCapacity": 30,
+            "OccupancyPayloadBytes": 80,
+            "ReservedKeyAndValueBytes": 1200
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 10,
+          "ResidentBricks": 10,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 16,
+            "ResidentBricks": 10,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 10,
+            "NodeBytes": 384,
+            "TerminalBytes": 160
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 10,
+          "ResidentBricks": 10,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 10,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 10,
+            "NodeBytes": 168,
+            "TerminalBytes": 160
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 10,
+          "ResidentBricks": 10,
+          "directory": {
+            "DirectoryEntries": 10,
+            "ResidentBricks": 10,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 10,
+            "DirectoryCapacity": 30,
+            "OccupancyPayloadBytes": 80,
+            "ReservedKeyAndValueBytes": 1200
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 10,
+          "ResidentBricks": 10,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 16,
+            "ResidentBricks": 10,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 10,
+            "NodeBytes": 384,
+            "TerminalBytes": 160
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 10,
+          "ResidentBricks": 10,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 10,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 10,
+            "NodeBytes": 168,
+            "TerminalBytes": 160
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 9,
+          "directory": {
+            "DirectoryEntries": 10,
+            "ResidentBricks": 9,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 9,
+            "DirectoryCapacity": 30,
+            "OccupancyPayloadBytes": 72,
+            "ReservedKeyAndValueBytes": 1200
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 9,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 16,
+            "ResidentBricks": 9,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 9,
+            "NodeBytes": 384,
+            "TerminalBytes": 160
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 9,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 9,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 9,
+            "NodeBytes": 168,
+            "TerminalBytes": 160
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Complexity",
+      "options": {
+        "Scene": "Sparse",
+        "Width": 32,
+        "Height": 8,
+        "FinestDepth": 12,
+        "Density": 50,
+        "Spacing": 16,
+        "RemoteBricks": 0,
+        "Detail": 8,
+        "Seed": 1511333926
+      },
+      "fingerprint": "9EAD08D1F5381AAB",
+      "Visible": {
+        "Min": {
+          "X": -4,
+          "Y": 0,
+          "Z": 0
+        },
+        "Max": {
+          "X": 68,
+          "Y": 8,
+          "Z": 12
+        }
+      },
+      "Ray": {
+        "Origin": {
+          "X": -2,
+          "Y": 1.5,
+          "Z": 1.5
+        },
+        "Direction": {
+          "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "MaxParameter": 72
+      },
+      "initialEdits": 9,
+      "initial": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 2,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 9,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 16,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 14,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 9,
+            "NodeBytes": 336,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 9,
+            "NodeBytes": 168,
+            "TerminalBytes": 32
+          }
+        }
+      ],
+      "staged": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 2,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 9,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 16,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 14,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 9,
+            "NodeBytes": 336,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 1,
+          "closest": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 9,
+          "ResidentBricks": 2,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 2,
+            "NonresidentBricks": 0,
+            "OccupiedVoxels": 9,
+            "NodeBytes": 168,
+            "TerminalBytes": 32
+          }
+        }
+      ],
+      "edited": [
+        {
+          "backend": "BrickGrid",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": {
+            "DirectoryEntries": 2,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "DirectoryCapacity": 6,
+            "OccupancyPayloadBytes": 8,
+            "ReservedKeyAndValueBytes": 240
+          },
+          "hierarchy": null
+        },
+        {
+          "backend": "Octree",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 14,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "NodeBytes": 336,
+            "TerminalBytes": 32
+          }
+        },
+        {
+          "backend": "Wide64",
+          "Revision": 2,
+          "closest": {
+            "Proof": "Unresolved",
+            "Stop": "Nonresident",
+            "Candidate": {
+              "Cell": {
+                "X": 65,
+                "Y": 1,
+                "Z": 1
+              },
+              "Interval": {
+                "Enter": 67,
+                "Exit": 68
+              }
+            },
+            "EarlierGap": "Complete"
+          },
+          "anyHit": {
+            "Proof": "Hit",
+            "Stop": "Complete",
+            "Candidate": null,
+            "EarlierGap": "Complete"
+          },
+          "region": {
+            "Occupancy": "Mixed",
+            "Stop": "Complete"
+          },
+          "OccupiedVoxels": 1,
+          "ResidentBricks": 1,
+          "directory": null,
+          "hierarchy": {
+            "Roots": 1,
+            "Nodes": 7,
+            "ResidentBricks": 1,
+            "NonresidentBricks": 1,
+            "OccupiedVoxels": 1,
+            "NodeBytes": 168,
+            "TerminalBytes": 32
+          }
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "BrickGrid/Building/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 2305843009213698048,
+      "milliseconds": [
+        1.257,
+        1.2904,
+        1.2958,
+        1.1393,
+        1.1199,
+        1.1136,
+        1.1077
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.1393,
+      "medianAmortizedNanoseconds": 278.1494140625,
+      "medianMillionOperationsPerSecond": 3.5951900289651544
+    },
+    {
+      "name": "Octree/Building/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 2305843009213698048,
+      "milliseconds": [
+        6.1635,
+        6.1156,
+        6.1525,
+        6.2991,
+        6.3543,
+        6.492,
+        6.2522
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 6.2522,
+      "medianAmortizedNanoseconds": 1526.416015625,
+      "medianMillionOperationsPerSecond": 0.6551293944531525
+    },
+    {
+      "name": "Wide64/Building/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 2305843009213698048,
+      "milliseconds": [
+        3.9191,
+        3.7769,
+        3.8342,
+        3.8145,
+        3.7846,
+        3.8055,
+        3.8506
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.8145,
+      "medianAmortizedNanoseconds": 931.2744140625,
+      "medianMillionOperationsPerSecond": 1.0737973522086774
+    },
+    {
+      "name": "BrickGrid/Sparse/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        0.9969,
+        0.9433,
+        0.9429,
+        0.9302,
+        0.9334,
+        0.9391,
+        0.9348
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.9391,
+      "medianAmortizedNanoseconds": 229.2724609375,
+      "medianMillionOperationsPerSecond": 4.361622830369503
+    },
+    {
+      "name": "BrickGrid/Sparse/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        0.3269,
+        0.3296,
+        0.3318,
+        0.3347,
+        0.3321,
+        0.333,
+        0.332
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.332,
+      "medianAmortizedNanoseconds": 81.0546875,
+      "medianMillionOperationsPerSecond": 12.337349397590362
+    },
+    {
+      "name": "Octree/Sparse/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        3.7997,
+        3.8168,
+        3.7836,
+        3.8966,
+        3.7901,
+        3.8151,
+        3.7714
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.7997,
+      "medianAmortizedNanoseconds": 927.6611328125,
+      "medianMillionOperationsPerSecond": 1.0779798405137246
+    },
+    {
+      "name": "Octree/Sparse/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        2.6061,
+        2.6099,
+        2.6215,
+        2.5918,
+        2.5934,
+        2.7158,
+        2.6143
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6099,
+      "medianAmortizedNanoseconds": 637.1826171875,
+      "medianMillionOperationsPerSecond": 1.5694087896087972
+    },
+    {
+      "name": "Wide64/Sparse/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        2.3314,
+        2.2839,
+        2.305,
+        2.2614,
+        2.3115,
+        2.2962,
+        2.2556
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.2962,
+      "medianAmortizedNanoseconds": 560.595703125,
+      "medianMillionOperationsPerSecond": 1.7838167407020296
+    },
+    {
+      "name": "Wide64/Sparse/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        1.5557,
+        1.5588,
+        1.5634,
+        1.5407,
+        1.6807,
+        1.5723,
+        1.5528
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.5588,
+      "medianAmortizedNanoseconds": 380.56640625,
+      "medianMillionOperationsPerSecond": 2.627662304336669
+    },
+    {
+      "name": "BrickGrid/Excavation/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": -1110016,
+      "milliseconds": [
+        0.3778,
+        0.3422,
+        0.3453,
+        0.3515,
+        0.3485,
+        0.3532,
+        0.3423
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.3485,
+      "medianAmortizedNanoseconds": 85.0830078125,
+      "medianMillionOperationsPerSecond": 11.7532281205165
+    },
+    {
+      "name": "Octree/Excavation/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": -1110016,
+      "milliseconds": [
+        2.6505,
+        2.6446,
+        2.7286,
+        2.6487,
+        2.6098,
+        2.6533,
+        2.6063
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6487,
+      "medianAmortizedNanoseconds": 646.6552734375,
+      "medianMillionOperationsPerSecond": 1.5464189979990184
+    },
+    {
+      "name": "Wide64/Excavation/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": -1110016,
+      "milliseconds": [
+        1.5495,
+        1.5366,
+        1.5443,
+        1.5431,
+        1.5357,
+        1.5323,
+        1.539
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.539,
+      "medianAmortizedNanoseconds": 375.732421875,
+      "medianMillionOperationsPerSecond": 2.6614684860298894
+    },
+    {
+      "name": "BrickGrid/Fragmented/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": -1110016,
+      "milliseconds": [
+        0.3538,
+        0.351,
+        0.3502,
+        0.3535,
+        0.3512,
+        0.3475,
+        0.3463
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.351,
+      "medianAmortizedNanoseconds": 85.693359375,
+      "medianMillionOperationsPerSecond": 11.66951566951567
+    },
+    {
+      "name": "Octree/Fragmented/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": -1110016,
+      "milliseconds": [
+        2.6165,
+        2.619,
+        2.6401,
+        2.6047,
+        2.6002,
+        2.5901,
+        2.6086
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6086,
+      "medianAmortizedNanoseconds": 636.865234375,
+      "medianMillionOperationsPerSecond": 1.5701909069999234
+    },
+    {
+      "name": "Wide64/Fragmented/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": -1110016,
+      "milliseconds": [
+        1.55,
+        1.5456,
+        1.5408,
+        1.5543,
+        1.623,
+        1.5686,
+        1.5534
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.5534,
+      "medianAmortizedNanoseconds": 379.248046875,
+      "medianMillionOperationsPerSecond": 2.6367967040041203
+    },
+    {
+      "name": "BrickGrid/Extent/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 216172782131683328,
+      "milliseconds": [
+        2.1311,
+        2.1582,
+        2.2079,
+        2.1237,
+        2.1642,
+        2.397,
+        2.1453
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.1582,
+      "medianAmortizedNanoseconds": 526.904296875,
+      "medianMillionOperationsPerSecond": 1.8978778611806135
+    },
+    {
+      "name": "BrickGrid/Extent/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        0.3286,
+        0.3375,
+        0.3471,
+        0.3319,
+        0.3325,
+        0.3335,
+        0.3321
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.3325,
+      "medianAmortizedNanoseconds": 81.1767578125,
+      "medianMillionOperationsPerSecond": 12.318796992481204
+    },
+    {
+      "name": "Octree/Extent/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 216172782131683328,
+      "milliseconds": [
+        4.2539,
+        4.3154,
+        4.1668,
+        4.1404,
+        4.2869,
+        4.1551,
+        4.1697
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 4.1697,
+      "medianAmortizedNanoseconds": 1017.9931640624999,
+      "medianMillionOperationsPerSecond": 0.9823248674964626
+    },
+    {
+      "name": "Octree/Extent/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        2.5927,
+        2.5985,
+        2.6294,
+        2.5761,
+        2.83,
+        2.5985,
+        2.7311
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.5985,
+      "medianAmortizedNanoseconds": 634.3994140625,
+      "medianMillionOperationsPerSecond": 1.5762940157783336
+    },
+    {
+      "name": "Wide64/Extent/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 216172782131683328,
+      "milliseconds": [
+        2.5038,
+        2.4639,
+        2.4939,
+        2.4608,
+        2.5417,
+        2.4617,
+        2.4574
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.4639,
+      "medianAmortizedNanoseconds": 601.5380859375,
+      "medianMillionOperationsPerSecond": 1.6624051300783311
+    },
+    {
+      "name": "Wide64/Extent/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        1.5296,
+        1.5274,
+        1.5758,
+        1.542,
+        1.5334,
+        1.5192,
+        1.5294
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.5296,
+      "medianAmortizedNanoseconds": 373.4375,
+      "medianMillionOperationsPerSecond": 2.6778242677824267
+    },
+    {
+      "name": "BrickGrid/Resident/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        0.9969,
+        0.9793,
+        0.9797,
+        0.9821,
+        1.0055,
+        0.9976,
+        0.9897
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.9897,
+      "medianAmortizedNanoseconds": 241.6259765625,
+      "medianMillionOperationsPerSecond": 4.138627867030413
+    },
+    {
+      "name": "BrickGrid/Resident/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        0.3257,
+        0.3303,
+        0.3337,
+        0.3268,
+        0.3354,
+        0.3303,
+        0.3304
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.3303,
+      "medianAmortizedNanoseconds": 80.6396484375,
+      "medianMillionOperationsPerSecond": 12.400847714199214
+    },
+    {
+      "name": "Octree/Resident/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        3.9356,
+        3.8161,
+        3.8896,
+        3.8157,
+        3.8342,
+        3.784,
+        3.8114
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.8161,
+      "medianAmortizedNanoseconds": 931.6650390625,
+      "medianMillionOperationsPerSecond": 1.0733471345090537
+    },
+    {
+      "name": "Octree/Resident/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        2.581,
+        2.6917,
+        2.7322,
+        2.6373,
+        2.7977,
+        2.7124,
+        2.6249
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.6917,
+      "medianAmortizedNanoseconds": 657.1533203125,
+      "medianMillionOperationsPerSecond": 1.5217149013634508
+    },
+    {
+      "name": "Wide64/Resident/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        2.3438,
+        2.3533,
+        2.3807,
+        2.3298,
+        2.3312,
+        2.3612,
+        2.5387
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.3533,
+      "medianAmortizedNanoseconds": 574.5361328125,
+      "medianMillionOperationsPerSecond": 1.7405345684783073
+    },
+    {
+      "name": "Wide64/Resident/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        1.5231,
+        1.5381,
+        1.5398,
+        1.5272,
+        1.5443,
+        1.5353,
+        1.5355
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.5355,
+      "medianAmortizedNanoseconds": 374.8779296875,
+      "medianMillionOperationsPerSecond": 2.6675350048844026
+    },
+    {
+      "name": "BrickGrid/Complexity/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        0.9369,
+        0.9303,
+        0.9252,
+        0.9488,
+        0.9387,
+        0.9745,
+        0.939
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.9387,
+      "medianAmortizedNanoseconds": 229.1748046875,
+      "medianMillionOperationsPerSecond": 4.363481410461277
+    },
+    {
+      "name": "BrickGrid/Complexity/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        0.3269,
+        0.3419,
+        0.33,
+        0.3222,
+        0.3338,
+        0.3338,
+        0.3285
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.33,
+      "medianAmortizedNanoseconds": 80.56640625,
+      "medianMillionOperationsPerSecond": 12.412121212121212
+    },
+    {
+      "name": "Octree/Complexity/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        3.76,
+        3.8592,
+        3.8245,
+        3.7489,
+        3.837,
+        3.7456,
+        3.8725
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.8245,
+      "medianAmortizedNanoseconds": 933.7158203125,
+      "medianMillionOperationsPerSecond": 1.0709896718525298
+    },
+    {
+      "name": "Octree/Complexity/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        2.5734,
+        2.6045,
+        2.6109,
+        2.5908,
+        2.6814,
+        2.576,
+        2.5793
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.5908,
+      "medianAmortizedNanoseconds": 632.51953125,
+      "medianMillionOperationsPerSecond": 1.5809788482322062
+    },
+    {
+      "name": "Wide64/Complexity/default",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 864691128459665408,
+      "milliseconds": [
+        2.3203,
+        2.2343,
+        2.247,
+        2.3809,
+        2.2432,
+        2.2479,
+        2.3252
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.2479,
+      "medianAmortizedNanoseconds": 548.8037109375,
+      "medianMillionOperationsPerSecond": 1.82214511321678
+    },
+    {
+      "name": "Wide64/Complexity/local-control",
+      "operations": 4096,
+      "blockWorkingSetBytes": null,
+      "checksum": 4096,
+      "milliseconds": [
+        1.5423,
+        1.5341,
+        1.5247,
+        1.5279,
+        1.6387,
+        1.5742,
+        1.5367
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.5367,
+      "medianAmortizedNanoseconds": 375.1708984375,
+      "medianMillionOperationsPerSecond": 2.665451942474133
+    }
+  ]
+}

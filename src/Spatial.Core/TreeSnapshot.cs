@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace SpatialLab;
 
-internal sealed class TreeSnapshot
+internal sealed partial class TreeSnapshot
 {
     private readonly Dictionary<GridPoint, PackedTreeRoot> _roots;
 

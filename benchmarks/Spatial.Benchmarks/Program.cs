@@ -19,8 +19,18 @@ if (args is ["r1.4"])
     TreeComparisonBenchmarks.Run();
     return;
 }
+if (args is ["r1.5"])
+{
+    ScenarioBenchmarks.Run();
+    return;
+}
+if (args is ["replay", .. var replayOptions])
+{
+    ScenarioBenchmarks.Replay(replayOptions);
+    return;
+}
 if (args.Length != 0)
-    throw new ArgumentException("Use no arguments for R1.1, r1.2 for local rays, or r1.3 for sparse grid, or r1.4 for backend comparison.");
+    throw new ArgumentException("Use no arguments for R1.1, r1.2 for local rays, or r1.3 through r1.5 for world benchmarks, or replay for deterministic scenarios.");
 
 const int iterations = 250_000;
 const int repetitions = 7;

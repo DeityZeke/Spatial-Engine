@@ -1,0 +1,454 @@
+using System.Globalization;
+using Godot;
+using SpatialLab;
+
+internal enum ScenarioRayKind { Region, Empty, Gap, Return, Terminal }
+internal readonly record struct ScenarioRayStep(
+    ScenarioRayKind Kind, string Label, GridBounds Bounds, RayInterval Interval, int Depth, int EvidenceDepth,
+    int FineStart, int FineCount);
+
+internal sealed class ScenarioLab
+{
+    private static readonly Color Text = new("#F0F4FC"), Muted = new("#ACB9D1"), Accent = new("#74DFCC");
+    private readonly OptionButton _kind = new(), _backend = new(), _query = new();
+    private readonly CheckBox _capped = new() { Text = "Cap query" };
+    private readonly CheckBox _hierarchy = new() { Text = "Hierarchy", ButtonPressed = true };
+    private readonly CheckBox _virtual = new() { Text = "Virtual" };
+    private readonly CheckBox _implicit = new() { Text = "Implicit" };
+    private readonly CheckBox _traceVisible = new() { Text = "Trace", ButtonPressed = true };
+    private readonly Button _stage = new(), _publish = new() { Text = "Publish" };
+    private readonly VoxelSceneView _view;
+    private readonly Label _config, _status, _answer, _region, _selection, _event, _work;
+    private readonly SpinBox _width, _height, _finest, _density, _spacing, _resident, _detail, _seed;
+    private readonly SpinBox _display, _footprint, _cap, _budget, _maxT;
+    private readonly SpinBox[] _origin, _direction;
+    private readonly HSlider _replay = new() { Step = 1, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+    private readonly HSlider _selected = new() { Step = 1, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+    private readonly SpatialRegion[] _solid = new SpatialRegion[2048], _overlay = new SpatialRegion[2048];
+    private readonly BrickStep[] _bricks = new BrickStep[512];
+    private readonly VoxelVisit[] _fine = new VoxelVisit[1024];
+    private readonly TreeRayTrace _tree = new(512, 1024);
+    private readonly ScenarioRayStep[] _steps = new ScenarioRayStep[512];
+    private LabSession _session = null!;
+    private ComparedSnapshot _snapshot;
+    private VoxelRay _ray;
+    private BrickRayResult _proof;
+    private int _stepCount, _solidCount, _overlayCount;
+    private bool _loading, _traceCut, _geometryCut, _overlayCut;
+
+    public ScenarioLab(VBoxContainer page)
+    {
+        var settings = Row(page);
+        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented");
+        _width = Number(settings, "Width", 16, 48, 32, 8);
+        _height = Number(settings, "Height", 4, 12, 8, 4);
+        _finest = Number(settings, "Finest L", 8, 16, 12);
+        _seed = Number(settings, "Seed", 0, uint.MaxValue, 0x5A152026, controlWidth: 126);
+        ButtonIn(settings, "Generate", Regenerate);
+
+        var distribution = Row(page);
+        _density = Number(distribution, "Density %", 0, 100, 50);
+        _spacing = Number(distribution, "Gap (bricks)", 1, 64, 16);
+        _resident = Number(distribution, "Remote bricks", 0, 8, 0);
+        _detail = Number(distribution, "Anchor voxels", 1, 8, 1);
+        _config = LabelIn(distribution, "", 14, Muted);
+
+        var columns = Row(page);
+        columns.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        var render = LatticeViewer.MakePanel(columns, 3);
+        render.AddThemeConstantOverride("separation", 7);
+        var viewTools = Row(render);
+        viewTools.AddChild(_hierarchy);
+        viewTools.AddChild(_virtual);
+        viewTools.AddChild(_implicit);
+        viewTools.AddChild(_traceVisible);
+        _display = Number(viewTools, "Display L", 0, 16, 11);
+        _view = new VoxelSceneView { DirectoryMode = true, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        ButtonIn(viewTools, "Orbit 90°", _view.RotateCamera);
+        render.AddChild(_view);
+        LabelIn(render, "Steel allocated  ·  mint uniform  ·  violet virtual  ·  red unavailable  ·  gold voxel visits", 13, Muted);
+
+        var inspector = LatticeViewer.MakePanel(columns, 1.45f);
+        inspector.AddThemeConstantOverride("separation", 6);
+        AddChoice(inspector, "Backend", _backend, "Brick grid", "Compact octree", "64-tree");
+        _status = LabelIn(inspector, "", 14, Accent);
+        var edits = Row(inspector);
+        _stage.Pressed += Stage;
+        _publish.Pressed += Publish;
+        edits.AddChild(_stage);
+        edits.AddChild(_publish);
+        _answer = LabelIn(inspector, "", 15, Text);
+        _work = LabelIn(inspector, "", 14, Muted);
+        _region = LabelIn(inspector, "", 14, Muted);
+        LabelIn(inspector, "Selected region", 17, Text);
+        _selection = LabelIn(inspector, "", 14, Accent);
+
+        var footer = LatticeViewer.MakePanel(Row(page), 1);
+        footer.AddThemeConstantOverride("separation", 6);
+        var inputs = Row(footer);
+        _origin = ReadVector(inputs, "Origin");
+        _direction = ReadVector(inputs, "Direction");
+        _maxT = Number(inputs, "Max t", 0, 512, 48, 0.25);
+        AddChoice(inputs, "Ray", _query, "Closest", "Any hit");
+        var limits = Row(footer);
+        limits.AddChild(_capped);
+        _cap = Number(limits, "Inspection L", 0, 16, 12);
+        _budget = Number(limits, "Work limit", 0, 4096, 128);
+        _budget.TooltipText = "Ray work uses the units at right. Region work counts examined directory entries or tree regions.";
+        _footprint = Number(limits, "Footprint L", 0, 16, 11);
+        LabelIn(limits, "Grid: probes  ·  Trees: root probes + child tests", 13, Muted);
+        AddSlider(footer, "Ray replay", _replay);
+        AddSlider(footer, "Region index", _selected);
+        _event = LabelIn(footer, "", 14, Text);
+
+        _kind.ItemSelected += _ => Regenerate();
+        _backend.ItemSelected += _ => SelectBackend((ComparedBackend)_backend.Selected);
+        _query.ItemSelected += _ => RunQuery();
+        _capped.Toggled += _ => RunQuery();
+        _hierarchy.Toggled += _ => Draw();
+        _virtual.Toggled += _ => Inspect();
+        _implicit.Toggled += _ => Inspect();
+        _traceVisible.Toggled += _ => Draw();
+        _display.ValueChanged += _ => Inspect();
+        _footprint.ValueChanged += _ => ShowFootprint();
+        _cap.ValueChanged += _ => RunQuery();
+        _budget.ValueChanged += _ => RunQuery();
+        _maxT.ValueChanged += _ => RunQuery();
+        _replay.ValueChanged += _ => Draw();
+        _selected.ValueChanged += _ => Draw();
+        foreach (var control in _origin.Concat(_direction))
+            control.ValueChanged += _ => RunQuery();
+        Regenerate();
+    }
+
+    public void SelectScene(LabScene scene)
+    {
+        _kind.Select((int)scene);
+        Regenerate();
+    }
+
+    public void SelectBackend(ComparedBackend backend)
+    {
+        double progress = _replay.MaxValue == 0 ? 1 : _replay.Value / _replay.MaxValue;
+        _backend.Select((int)backend);
+        Refresh(progress);
+    }
+
+    public void PublishFirstEdit()
+    {
+        Stage();
+        Publish();
+    }
+
+    public void SetDisplayDepth(int depth) => _display.Value = depth;
+
+    public void ShowVirtualRegions() => _virtual.ButtonPressed = true;
+
+    public bool Verify()
+    {
+        SelectScene(LabScene.Sparse);
+        var initial = _proof;
+        long revision = _snapshot.Revision;
+        var ray = _ray;
+        _display.Value = 3;
+        _implicit.ButtonPressed = true;
+        bool displayStable = _proof == initial && _snapshot.Revision == revision;
+        _stage.EmitSignal(BaseButton.SignalName.Pressed);
+        bool staged = _proof == initial && _snapshot.Revision == revision;
+        _publish.EmitSignal(BaseButton.SignalName.Pressed);
+        bool published = _proof.Proof == RayProof.Unresolved && _proof.Candidate.HasValue && _snapshot.Revision == revision + 1;
+        foreach (var backend in Enum.GetValues<ComparedBackend>())
+        {
+            SelectBackend(backend);
+            published &= _proof.Proof == RayProof.Unresolved && _proof.Stop == QueryStop.Nonresident
+                && _ray == ray && _snapshot.Revision == revision + 1 && _stepCount > 0
+                && _answer.Text.Contains("Reference agrees", StringComparison.Ordinal);
+        }
+        _capped.ButtonPressed = true;
+        _budget.Value = 0;
+        bool bounded = _proof.Stop == QueryStop.WorkBudget && _answer.Text.Contains("Capped", StringComparison.Ordinal);
+        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded;
+    }
+
+    private void Regenerate()
+    {
+        _loading = true;
+        var options = new LabOptions((LabScene)_kind.Selected, (int)_width.Value, (int)_height.Value, (int)_finest.Value,
+            (int)_density.Value, (int)_spacing.Value, (int)_resident.Value, (int)_detail.Value, (uint)_seed.Value);
+        bool sparse = options.Scene == LabScene.Sparse;
+        _width.Editable = _height.Editable = !sparse;
+        _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
+        _spacing.Editable = _resident.Editable = _detail.Editable = sparse;
+        var scenario = LabScenario.Generate(options);
+        _session = new LabSession(scenario);
+        SetVector(_origin, scenario.Ray.Origin);
+        SetVector(_direction, scenario.Ray.Direction);
+        _maxT.SetValueNoSignal(scenario.Ray.MaxParameter);
+        foreach (var input in new[] { _display, _footprint, _cap })
+            input.MaxValue = options.FinestDepth;
+        _display.SetValueNoSignal(options.FinestDepth - 1);
+        _footprint.SetValueNoSignal(options.FinestDepth - 1);
+        _cap.SetValueNoSignal(options.FinestDepth);
+        _config.Text = $"{scenario.Fingerprint()}   ·   Finest {Fmt(scenario.Lattice.GetCellSize(options.FinestDepth).X)} m";
+        _loading = false;
+        Refresh(1);
+    }
+
+    private void Stage()
+    {
+        _session.Stage();
+        ShowState();
+    }
+
+    private void Publish()
+    {
+        _session.Publish();
+        Refresh(1);
+    }
+
+    private void Refresh(double progress)
+    {
+        _snapshot = _session.Snapshot((ComparedBackend)_backend.Selected);
+        var solidResult = Describe(_session.Scenario.Lattice.MaxDepth, false, false, _solid);
+        _solidCount = solidResult.Count;
+        _geometryCut = solidResult.Truncated;
+        Inspect(draw: false);
+        ShowState();
+        RunQuery(progress);
+    }
+
+    private void ShowState()
+    {
+        _status.Text = $"Revision {_snapshot.Revision}  ·  {_snapshot.ResidentBricks} bricks  ·  {_snapshot.OccupiedVoxels} voxels"
+            + (_session.HasPending ? "\nEdit staged" : "");
+        _stage.Text = _session.NextName;
+        _stage.Disabled = _session.HasPending;
+        _publish.Disabled = !_session.HasPending;
+    }
+
+    private void Inspect(bool draw = true)
+    {
+        if (_loading)
+            return;
+        var report = Describe((int)_display.Value, _virtual.ButtonPressed, _implicit.ButtonPressed, _overlay);
+        _overlayCount = report.Count;
+        _overlayCut = report.Truncated;
+        SetSlider(_selected, _overlayCount, _overlayCount == 0 ? 0 : 1);
+        if (draw)
+            Draw();
+    }
+
+    private InspectionResult Describe(int depth, bool virtuals, bool implicitRegions, Span<SpatialRegion> buffer)
+    {
+        var visible = _session.Scenario.Visible;
+        return _snapshot.Flat is { } flat ? flat.Inspect(visible, depth, virtuals, buffer)
+            : _snapshot.Tree!.Inspect(visible, depth, virtuals, implicitRegions, buffer);
+    }
+
+    private void RunQuery(double replayProgress = 1)
+    {
+        if (_loading)
+            return;
+        _ray = new VoxelRay(Read(_origin), Read(_direction), _maxT.Value);
+        int? cap = _capped.ButtonPressed ? (int)_cap.Value : null;
+        int work = cap.HasValue ? (int)_budget.Value : int.MaxValue;
+        _cap.Editable = _budget.Editable = cap.HasValue;
+        _stepCount = 0;
+        _traceCut = false;
+        _work.Text = "";
+        if (_ray.Direction == default)
+        {
+            _proof = default;
+            _answer.Text = "Direction must be nonzero.";
+        }
+        else
+        {
+            var query = _query.Selected == 0 ? RayQuery.Closest : RayQuery.Any;
+            if (_snapshot.Flat is { } flat)
+                RecordFlat(flat, query, cap, work);
+            else
+                RecordTree(_snapshot.Tree!, query, cap, work);
+
+            var expected = _session.Reference.Query(_ray, query);
+            bool valid = _proof.Proof != RayProof.Unresolved ? _proof == expected :
+                _proof.Candidate is null || _proof.Candidate == expected.Candidate;
+            string verification = !valid ? "Reference mismatch" : _proof == expected ? "Reference agrees" : $"Uncapped reference: {expected.Proof}";
+            string mode = cap.HasValue ? "Capped" : "Exact";
+            string candidate = _proof.Candidate is { } hit ? $"\nVerified {Point(hit.Cell)} at t={Fmt(hit.Interval.Enter)}" : "";
+            _answer.Text = $"{mode} · {_proof.Proof} · {_proof.Stop}{candidate}\n{verification}";
+        }
+
+        SetSlider(_replay, _stepCount, (int)Math.Round(_stepCount * replayProgress));
+        ShowFootprint();
+        Draw();
+    }
+
+    private void RecordFlat(BrickGridSnapshot flat, RayQuery query, int? cap, int work)
+    {
+        var trace = new BrickRayTrace(_bricks, _fine);
+        _proof = BrickRayTraversal.Query(flat, _ray, query, ref trace, cap, work);
+        _stepCount = trace.BrickCount;
+        _traceCut = trace.Truncated;
+        var counts = trace.Counters;
+        _work.Text = $"Probes {counts.DirectoryProbes} · Empty bricks {counts.EmptyBricks} · Fine visits {counts.LocalSteps}";
+        for (int i = 0; i < _stepCount; i++)
+        {
+            var step = _bricks[i];
+            var kind = step.Stop != QueryStop.Complete ? ScenarioRayKind.Gap : step.Kind == BrickKind.Empty
+                ? ScenarioRayKind.Empty : ScenarioRayKind.Terminal;
+            int depth = flat.Lattice.MaxDepth - 2;
+            _steps[i] = new ScenarioRayStep(kind, step.Stop == QueryStop.Complete ? step.Kind.ToString() : step.Stop.ToString(),
+                BrickCoordinates.BoundsOf(step.Brick), step.Interval, depth,
+                step.FineCount > 0 ? flat.Lattice.MaxDepth : depth, step.FineStart, step.FineCount);
+        }
+    }
+
+    private void RecordTree(TreeSnapshot tree, RayQuery query, int? cap, int work)
+    {
+        _proof = TreeRayTraversal.Query(tree, _ray, query, cap, work, _tree);
+        _stepCount = _tree.Count;
+        _traceCut = _tree.Truncated;
+        _work.Text = $"Roots {_tree.RootProbes} · Nodes {_tree.NodeVisits} · Child tests {_tree.ChildTests}\n" +
+            $"Down/up {_tree.Descents}/{_tree.Ascents} · Fine visits {_tree.LocalSteps} · Empty t={Fmt(_tree.EmptyParameter)}";
+        for (int i = 0; i < _stepCount; i++)
+        {
+            var step = _tree.Steps[i];
+            var kind = step.Kind switch
+            {
+                TreeStepKind.Empty or TreeStepKind.EmptySpan => ScenarioRayKind.Empty,
+                TreeStepKind.Limited or TreeStepKind.Nonresident => ScenarioRayKind.Gap,
+                TreeStepKind.Ascend => ScenarioRayKind.Return,
+                TreeStepKind.Terminal => ScenarioRayKind.Terminal,
+                _ => ScenarioRayKind.Region
+            };
+            _steps[i] = new ScenarioRayStep(kind, step.Kind.ToString(), step.Bounds, step.Interval,
+                step.Kind == TreeStepKind.Terminal ? tree.BrickDepth : step.Depth,
+                step.Kind == TreeStepKind.Node ? step.Depth + Math.Min(tree.MaxStep, tree.BrickDepth - step.Depth) : step.Depth,
+                step.FineStart, step.FineCount);
+        }
+    }
+
+    private void ShowFootprint()
+    {
+        if (_loading)
+            return;
+        var scenario = _session.Scenario;
+        int depth = (int)_footprint.Value;
+        var address = scenario.Lattice.ResolveFinest(scenario.Sample, depth);
+        var result = _snapshot.Classify(address, _capped.ButtonPressed ? (int)_cap.Value : null,
+            _capped.ButtonPressed ? (int)_budget.Value : int.MaxValue);
+        var expected = _session.Reference.Classify(scenario.Lattice.GetFinestBounds(address));
+        _region.Text = $"Footprint L{depth} · {Fmt(scenario.Lattice.GetCellSize(depth).X)} m · {result.Occupancy}" +
+            (result.Occupancy == RegionOccupancy.Unresolved ? $" ({result.Stop}) · Reference {expected}" :
+            result.Occupancy != expected ? " · Reference mismatch" : "");
+    }
+
+    private void Draw()
+    {
+        if (_loading)
+            return;
+        int selected = (int)_selected.Value - 1;
+        if (selected >= 0)
+        {
+            var item = _overlay[selected];
+            string physical = item.PhysicalDepth < 0 ? "unallocated" : $"physical {item.PhysicalDepth}";
+            long width = item.Bounds.Max.X - item.Bounds.Min.X;
+            _selection.Text = $"{item.Kind} · {physical}\n{Point(item.Bounds.Min)} · extent {width} cells / L{item.LogicalDepth}" +
+                $"\nEvidence L{item.EvidenceDepth} · mask 0x{item.Presence:X}";
+            if (item.Kind is SpatialRegionKind.Branch or SpatialRegionKind.Virtual)
+                _selection.Text += $"\nFull mask 0x{item.Full:X}";
+        }
+        else
+            _selection.Text = "No region selected at this display depth.";
+
+        int progress = (int)_replay.Value;
+        if (progress > 0)
+        {
+            var step = _steps[progress - 1];
+            _event.Text = $"{progress}/{_stepCount} · {step.Label} · extent L{step.Depth} · evidence L{step.EvidenceDepth}" +
+                $" · t={Fmt(step.Interval.Enter)}…{Fmt(step.Interval.Exit)}";
+        }
+        else
+            _event.Text = "Before traversal";
+        if (_traceCut || _overlayCut || _geometryCut)
+            _event.Text += " · Display buffer truncated";
+
+        WorldVoxelHit? candidate = _traceVisible.ButtonPressed && progress == _stepCount ? _proof.Candidate : null;
+        _view.ShowScenario(_snapshot, _session.Scenario.Visible, _ray, _solid.AsSpan(0, _solidCount),
+            _overlay.AsSpan(0, _hierarchy.ButtonPressed ? _overlayCount : 0), selected,
+            _steps.AsSpan(0, _traceVisible.ButtonPressed ? progress : 0), _snapshot.Flat is not null ? _fine : _tree.Fine, candidate);
+    }
+
+    private static HBoxContainer Row(Container parent)
+    {
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 8);
+        parent.AddChild(row);
+        return row;
+    }
+
+    private static Label LabelIn(Container parent, string text, int size, Color color)
+    {
+        var label = LatticeViewer.MakeLabel(text, size, color);
+        if (parent is VBoxContainer)
+            label.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        parent.AddChild(label);
+        return label;
+    }
+
+    private static void ButtonIn(Container parent, string text, Action action)
+    {
+        var button = new Button { Text = text };
+        button.Pressed += action;
+        parent.AddChild(button);
+    }
+
+    private static void AddChoice(Container parent, string text, OptionButton choice, params string[] choices)
+    {
+        LabelIn(parent, text, 14, Muted);
+        foreach (var value in choices)
+            choice.AddItem(value);
+        choice.Select(0);
+        parent.AddChild(choice);
+    }
+
+    private static SpinBox Number(Container parent, string text, double min, double max, double value, double step = 1, int controlWidth = 68)
+    {
+        LabelIn(parent, text, 14, Muted);
+        var input = new SpinBox { MinValue = min, MaxValue = max, Value = value, Step = step, CustomMinimumSize = new Vector2(controlWidth, 0) };
+        parent.AddChild(input);
+        return input;
+    }
+
+    private static SpinBox[] ReadVector(Container parent, string label) =>
+        [Number(parent, label + " X", -512, 512, 0, 0.25), Number(parent, "Y", -512, 512, 0, 0.25), Number(parent, "Z", -512, 512, 0, 0.25)];
+
+    private static void SetVector(SpinBox[] controls, DomainPoint point)
+    {
+        controls[0].SetValueNoSignal(point.X);
+        controls[1].SetValueNoSignal(point.Y);
+        controls[2].SetValueNoSignal(point.Z);
+    }
+
+    private static DomainPoint Read(SpinBox[] controls) => new(controls[0].Value, controls[1].Value, controls[2].Value);
+
+    private static void AddSlider(Container parent, string name, HSlider slider)
+    {
+        var row = Row(parent);
+        var label = LabelIn(row, name, 14, Muted);
+        label.CustomMinimumSize = new Vector2(98, 0);
+        ButtonIn(row, "Prev", () => slider.Value--);
+        row.AddChild(slider);
+        ButtonIn(row, "Next", () => slider.Value++);
+    }
+
+    private static void SetSlider(HSlider slider, int length, int selection)
+    {
+        slider.SetValueNoSignal(0);
+        slider.MaxValue = length;
+        slider.SetValueNoSignal(selection);
+    }
+
+    private static string Fmt(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
+    private static string Point(GridPoint point) => $"({point.X}, {point.Y}, {point.Z})";
+}

@@ -26,6 +26,7 @@ public partial class LatticeViewer : Control
     private Button _toggle = null!;
     private RayLab _rayLab = null!;
     private DoorLab _doorLab = null!;
+    private ScenarioLab _scenarioLab = null!;
     private int _x;
     private int _z;
 
@@ -138,6 +139,11 @@ public partial class LatticeViewer : Control
         _depth.ValueChanged += _ => Refresh();
         Refresh();
 
+        var scenarioPage = new VBoxContainer { Name = "Scenarios" };
+        scenarioPage.AddThemeConstantOverride("separation", 8);
+        tabs.AddChild(scenarioPage);
+        _scenarioLab = new ScenarioLab(scenarioPage);
+
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
@@ -156,10 +162,30 @@ public partial class LatticeViewer : Control
 
             if (argument == "--door-open")
                 _doorLab.OpenForCapture();
-            if (argument == "--backend=octree")
-                _doorLab.SelectBackend(ComparedBackend.Octree);
-            if (argument == "--backend=wide64")
-                _doorLab.SelectBackend(ComparedBackend.Wide64);
+            const string scenarioPrefix = "--scenario=";
+            if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)
+                && Enum.TryParse<LabScene>(argument.AsSpan(scenarioPrefix.Length), true, out var scenario)
+                && Enum.IsDefined(scenario))
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.SelectScene(scenario);
+            }
+            if (argument == "--scenario-edit")
+                _scenarioLab.PublishFirstEdit();
+            if (argument == "--virtual")
+                _scenarioLab.ShowVirtualRegions();
+            const string displayPrefix = "--display-level=";
+            if (argument.StartsWith(displayPrefix, StringComparison.Ordinal)
+                && int.TryParse(argument.AsSpan(displayPrefix.Length), out int displayDepth))
+                _scenarioLab.SetDisplayDepth(displayDepth);
+            if (argument is "--backend=octree" or "--backend=wide64")
+            {
+                var backend = argument == "--backend=octree" ? ComparedBackend.Octree : ComparedBackend.Wide64;
+                if (tabs.CurrentTab == 2)
+                    _scenarioLab.SelectBackend(backend);
+                else
+                    _doorLab.SelectBackend(backend);
+            }
             const string brickPrefix = "--brick-step=";
             if (argument.StartsWith(brickPrefix, StringComparison.Ordinal)
                 && int.TryParse(argument.AsSpan(brickPrefix.Length), out int brickStep))
@@ -238,9 +264,10 @@ public partial class LatticeViewer : Control
         bool changed = _sample.Text.EndsWith("Bit   61  ·  Occupied", StringComparison.Ordinal);
         _toggle.EmitSignal(BaseButton.SignalName.Pressed);
         bool doorPassed = _doorLab.Verify();
-        passed = passed && changed && rayPassed && doorPassed && _block == KickoffFixture.CreateBlock();
+        bool scenariosPassed = _scenarioLab.Verify();
+        passed = passed && changed && rayPassed && doorPassed && scenariosPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block and door editing, publication, bounds, caps, reference parity and replay checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door and shared scenarios checked across backends on fixture 0x{_block.Mask:X16}.");
         else
             GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text}");
         GetTree().Quit(passed ? 0 : 1);

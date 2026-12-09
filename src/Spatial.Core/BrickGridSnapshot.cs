@@ -4,7 +4,7 @@ internal enum QueryStop : byte { Complete, InspectionDepth, WorkBudget, Nonresid
 internal enum RegionOccupancy { Empty, Full, Mixed, Unresolved }
 internal readonly record struct RegionResult(RegionOccupancy Occupancy, QueryStop Stop);
 
-internal sealed class BrickGridSnapshot
+internal sealed partial class BrickGridSnapshot
 {
     private readonly BrickDirectoryShard[] _shards;
 

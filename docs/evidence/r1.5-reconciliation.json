@@ -1,0 +1,273 @@
+{
+    "cpu":  "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "runtime":  ".NET 11.0.1",
+    "sdk":  "11.0.101",
+    "os":  "Microsoft Windows 10.0.19045",
+    "configuration":  "Release",
+    "tieredCompilation":  "0",
+    "warmups":  3,
+    "samples":  7,
+    "results":  [
+                    {
+                        "revision":  "9371430",
+                        "harness":  "R1.3",
+                        "round":  1,
+                        "ns":  1409.80224609375,
+                        "medianMs":  11.5491,
+                        "samplesMs":  [
+                                          11.5243,
+                                          11.5545,
+                                          11.5448,
+                                          11.7536,
+                                          11.5491,
+                                          11.6266,
+                                          11.5287
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "dd780da",
+                        "harness":  "R1.3",
+                        "round":  1,
+                        "ns":  1412.60986328125,
+                        "medianMs":  11.5721,
+                        "samplesMs":  [
+                                          11.6102,
+                                          11.57,
+                                          11.7655,
+                                          11.5721,
+                                          11.6232,
+                                          11.5608,
+                                          11.5541
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "dd780da",
+                        "harness":  "R1.4",
+                        "round":  1,
+                        "ns":  1432.3486328125,
+                        "medianMs":  11.7338,
+                        "samplesMs":  [
+                                          11.7338,
+                                          11.6723,
+                                          11.6833,
+                                          11.9382,
+                                          12.4504,
+                                          12.1835,
+                                          11.609
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "dd780da",
+                        "harness":  "R1.4",
+                        "round":  2,
+                        "ns":  1414.0869140625,
+                        "medianMs":  11.5842,
+                        "samplesMs":  [
+                                          11.5842,
+                                          11.6052,
+                                          12.0825,
+                                          11.4845,
+                                          11.5595,
+                                          11.8462,
+                                          11.5596
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "dd780da",
+                        "harness":  "R1.3",
+                        "round":  2,
+                        "ns":  1417.85888671875,
+                        "medianMs":  11.6151,
+                        "samplesMs":  [
+                                          11.5557,
+                                          11.7843,
+                                          11.7619,
+                                          11.6151,
+                                          11.5139,
+                                          11.8027,
+                                          11.5831
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "9371430",
+                        "harness":  "R1.3",
+                        "round":  2,
+                        "ns":  1437.82958984375,
+                        "medianMs":  11.7787,
+                        "samplesMs":  [
+                                          11.5989,
+                                          12.0889,
+                                          11.6408,
+                                          11.7787,
+                                          11.9489,
+                                          11.7978,
+                                          11.7694
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "9371430",
+                        "harness":  "R1.3",
+                        "round":  3,
+                        "ns":  1445.71533203125,
+                        "medianMs":  11.8433,
+                        "samplesMs":  [
+                                          11.7363,
+                                          12.0462,
+                                          11.8217,
+                                          11.8433,
+                                          11.8636,
+                                          11.8038,
+                                          11.9939
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "dd780da",
+                        "harness":  "R1.3",
+                        "round":  3,
+                        "ns":  1433.77685546875,
+                        "medianMs":  11.7455,
+                        "samplesMs":  [
+                                          12.3832,
+                                          11.7455,
+                                          11.5992,
+                                          11.7285,
+                                          11.8005,
+                                          11.7257,
+                                          11.7897
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    },
+                    {
+                        "revision":  "dd780da",
+                        "harness":  "R1.4",
+                        "round":  3,
+                        "ns":  1414.17236328125,
+                        "medianMs":  11.5849,
+                        "samplesMs":  [
+                                          11.8503,
+                                          11.5508,
+                                          11.6541,
+                                          11.5782,
+                                          11.5849,
+                                          11.6475,
+                                          11.5775
+                                      ],
+                        "operations":  8192,
+                        "checksum":  288230376259092480,
+                        "probes":  193,
+                        "fine":  16,
+                        "allocatedBytes":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ]
+                    }
+                ]
+}

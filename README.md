@@ -1,6 +1,6 @@
 # SpatialLab
 
-SpatialLab is a headless spatial-kernel experiment with a separate Godot viewer. R1.4 compares the brick grid, compact octree and 64-tree using the same terminal occupancy and the same editable door corridor. See the [current proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md), [R1.4 review](docs/R1.4.md) and [project memory](PROJECT_MEMORY/README.md).
+SpatialLab is a headless spatial-kernel experiment with a separate Godot viewer. R1.5 adds a configurable scenario lab above the brick grid, compact octree and 64-tree, with backend-independent edits and read-only hierarchy inspection. See the [current proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md), [R1.5 review](docs/R1.5.md) and [project memory](PROJECT_MEMORY/README.md).
 
 ## Build and test
 
@@ -37,7 +37,15 @@ This writes `artifacts/r1.3-benchmark.json`. To compare all three backends, run 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Benchmark.ps1 -Checkpoint R1.4
 ~~~
 
-This writes `artifacts/r1.4-benchmark.json`. The script records hardware and SDK metadata and disables tiered compilation for R1.2 and later runs.
+This writes `artifacts/r1.4-benchmark.json`. The script records hardware and SDK metadata and disables tiered compilation for R1.2 and later runs. Use the following commands for bounded scenario screening, configurable headless replay and the historical timing reconciliation.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Benchmark.ps1 -Checkpoint R1.5
+dotnet run --project benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj -c Release -- replay --scene=Sparse --spacing=48 --resident=8 --seed=0x5A152026
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ReconcileSpacing.ps1
+~~~
+
+Replay accepts `--scene`, `--width`, `--height`, `--finest`, `--density`, `--spacing`, `--resident`, `--detail` and `--seed`. It emits JSON for the initial state and each staged and published edit, checked against an independent oracle. The reconciliation script accepts `-GitPath` if Git is outside PATH and writes `artifacts/r1.5-reconciliation.json`.
 
 ## Viewer
 
@@ -52,13 +60,15 @@ dotnet build tools/Spatial.Viewer/Spatial.Viewer.csproj "-p:RestoreSources=$godo
 
 The viewer opens on **Door corridor**. Select **Brick grid**, **Compact octree** or **64-tree** to replay the same ray and published scene. Use **Stage open** and **Publish edit** to change all three snapshots. The index and voxel sliders step through actual traversal, and the limits control work and permitted voxel evidence. The hierarchy inspector displays logical depth, the child presence and full masks, or the terminal occupancy word. Hierarchy work counts root probes and child-region tests. Grid work counts directory probes. Use the wheel to zoom, middle drag to pan and **Orbit 90°** to rotate.
 
+On **Scenarios**, choose Building, Sparse regions, Excavation or Fragmented, adjust the active generation controls and press **Generate**. The backend selector keeps the published scenario, camera and ray. **Display L** limits the hierarchy overlay. **Footprint L** selects the queried region, and **Cap query** enables the independent inspection and work limits. **Region index** selects an actual or virtual region, and **Ray replay** shows recorded index and fine traversal. The camera uses wheel zoom, middle drag and quarter-turn orbit.
+
 On the **Single block** tab, choose a local Y slice, select a voxel, and change logical depth to inspect its containing cell. The occupancy panel shows the finest-cell sample while the inspector derives bounds for the requested level. Use Toggle selected, Fill, Clear and Reset to edit the block. The ray controls change the local origin, direction and parameter limit. The replay slider steps through real DDA visits, and the result is checked against the dense reference. Open `tools/Spatial.Viewer/project.godot` in Godot 4.7.2 .NET and press F5 to build and run it. The viewer declares `net11.0` in its project file so Godot's project migration uses the same framework as the core.
 
 ```powershell
 & $godot --headless --path tools/Spatial.Viewer --quit-after 60 -- --verify
 ```
 
-The headless smoke run exercises both labs, including door publication, capped results, and replay. The following commands capture the open door, the second single-block replay step and a selected 64-tree branch.
+The headless smoke run exercises both labs, including door publication, capped results, and replay. The following commands capture an open door, a single-block replay step, a selected 64-tree branch and a sparse scenario with a nonresident brick.
 
 ~~~powershell
 $capture = Join-Path (Get-Location).Path 'artifacts/r1.2-replay-step-2.png'
@@ -68,4 +78,6 @@ $doorCapture = Join-Path (Get-Location).Path 'artifacts/r1.3-door-open.png'
 & $godot --path tools/Spatial.Viewer --audio-driver Dummy -- --replay-step=2 "--capture=$capture"
 $treeCapture = Join-Path (Get-Location).Path 'artifacts/r1.4-wide64.png'
 & $godot --path tools/Spatial.Viewer --audio-driver Dummy -- --backend=wide64 --brick-step=2 "--capture=$treeCapture"
+$scenarioCapture = Join-Path (Get-Location).Path 'artifacts/r1.5-sparse.png'
+& $godot --path tools/Spatial.Viewer --audio-driver Dummy -- --scenario=sparse --backend=wide64 --scenario-edit --virtual "--capture=$scenarioCapture"
 ~~~
