@@ -29,7 +29,32 @@ public sealed class DenseVoxelGrid
     public bool TryFirstHit(VoxelRay ray, out VoxelHit hit)
     {
         Validate(ray);
+        if (FindFirst(ray, default, out var cell, out var interval))
+        {
+            hit = new VoxelHit(new VoxelCell((int)cell.X, (int)cell.Y, (int)cell.Z), interval);
+            return true;
+        }
+
         hit = default;
+        return false;
+    }
+
+    public bool TryFirstHitWorld(VoxelRay ray, GridPoint min, out GridPoint cell, out RayInterval interval)
+    {
+        const long limit = 1L << 51;
+        Validate(ray, limit);
+        if (min.X < -limit || min.X > limit - Width ||
+            min.Y < -limit || min.Y > limit - Height ||
+            min.Z < -limit || min.Z > limit - Depth)
+            throw new ArgumentOutOfRangeException(nameof(min));
+
+        return FindFirst(ray, min, out cell, out interval);
+    }
+
+    private bool FindFirst(VoxelRay ray, GridPoint min, out GridPoint cell, out RayInterval interval)
+    {
+        cell = default;
+        interval = default;
         double earliest = ray.MaxParameter;
         for (int z = 0; z < Depth; z++)
         for (int y = 0; y < Height; y++)
@@ -38,11 +63,12 @@ public sealed class DenseVoxelGrid
             if (!this[x, y, z])
                 continue;
 
-            var cell = new VoxelCell(x, y, z);
-            if (Intersect(cell, ray, out var interval) && interval.Enter < earliest)
+            var position = new GridPoint(min.X + x, min.Y + y, min.Z + z);
+            if (Intersect(position, ray, out var candidate) && candidate.Enter < earliest)
             {
-                earliest = interval.Enter;
-                hit = new VoxelHit(cell, interval);
+                earliest = candidate.Enter;
+                cell = position;
+                interval = candidate;
             }
         }
 
@@ -52,10 +78,10 @@ public sealed class DenseVoxelGrid
     public static bool TryIntersectCell(VoxelCell cell, VoxelRay ray, out RayInterval interval)
     {
         Validate(ray);
-        return Intersect(cell, ray, out interval);
+        return Intersect(new GridPoint(cell.X, cell.Y, cell.Z), ray, out interval);
     }
 
-    private static bool Intersect(VoxelCell cell, VoxelRay ray, out RayInterval interval)
+    private static bool Intersect(GridPoint cell, VoxelRay ray, out RayInterval interval)
     {
         var x = Slab(cell.X, ray.Origin.X, ray.Direction.X);
         var y = Slab(cell.Y, ray.Origin.Y, ray.Direction.Y);
@@ -66,7 +92,7 @@ public sealed class DenseVoxelGrid
         return begin < end;
     }
 
-    private static RayInterval Slab(int index, double origin, double direction)
+    private static RayInterval Slab(long index, double origin, double direction)
     {
         double min = index;
         double max = min + 1;
@@ -88,13 +114,13 @@ public sealed class DenseVoxelGrid
         return (z * Height + y) * Width + x;
     }
 
-    private static void Validate(VoxelRay ray)
+    private static void Validate(VoxelRay ray, double originLimit = VoxelRay.MaxOriginMagnitude)
     {
         var origin = ray.Origin;
         var direction = ray.Direction;
-        if (!(Math.Abs(origin.X) <= VoxelRay.MaxOriginMagnitude
-            && Math.Abs(origin.Y) <= VoxelRay.MaxOriginMagnitude
-            && Math.Abs(origin.Z) <= VoxelRay.MaxOriginMagnitude
+        if (!(Math.Abs(origin.X) <= originLimit
+            && Math.Abs(origin.Y) <= originLimit
+            && Math.Abs(origin.Z) <= originLimit
             && double.IsFinite(direction.X) && double.IsFinite(direction.Y) && double.IsFinite(direction.Z)
             && (direction.X != 0 || direction.Y != 0 || direction.Z != 0)
             && ray.MaxParameter >= 0 && double.IsFinite(ray.MaxParameter)))

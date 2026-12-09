@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('R1.1', 'R1.2')]
+    [ValidateSet('R1.1', 'R1.2', 'R1.3')]
     [string] $Checkpoint = 'R1.1',
     [string] $ReportPath = ''
 )
@@ -20,8 +20,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Benchmark build failed.' }
 
     if (-not $ReportPath) { $ReportPath = "artifacts/$($Checkpoint.ToLowerInvariant())-benchmark.json" }
-    $benchmarkArguments = if ($Checkpoint -eq 'R1.2') { @('--', 'r1.2') }
-    if ($Checkpoint -eq 'R1.2') { $env:DOTNET_TieredCompilation = '0' }
+    $benchmarkArguments = if ($Checkpoint -ne 'R1.1') { @('--', $Checkpoint.ToLowerInvariant()) }
+    if ($Checkpoint -ne 'R1.1') { $env:DOTNET_TieredCompilation = '0' }
     $json = & dotnet run --project 'benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj' -c Release --no-build @benchmarkArguments
     if ($LASTEXITCODE -ne 0) { throw 'Benchmark failed.' }
 

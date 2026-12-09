@@ -9,8 +9,13 @@ if (args is ["r1.2"])
     PrimitiveRayBenchmarks.Run();
     return;
 }
+if (args is ["r1.3"])
+{
+    BrickGridBenchmarks.Run();
+    return;
+}
 if (args.Length != 0)
-    throw new ArgumentException("Use no arguments for R1.1 or r1.2 for primitive ray benchmarks.");
+    throw new ArgumentException("Use no arguments for R1.1, r1.2 for local rays, or r1.3 for sparse grid benchmarks.");
 
 const int iterations = 250_000;
 const int repetitions = 7;

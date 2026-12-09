@@ -1,0 +1,975 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-09T03:17:35.9662449+00:00",
+  "seed": "0xDAA12026",
+  "hardware": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalProcessors": 16,
+    "architecture": "X64"
+  },
+  "runtime": ".NET 11.0.1",
+  "os": "Microsoft Windows 10.0.19045",
+  "sdk": "11.0.101",
+  "buildConfiguration": "Release",
+  "tieredCompilation": "0",
+  "warmupPasses": 3,
+  "samplesPerCase": 7,
+  "verification": [
+    {
+      "workload": "Empty",
+      "hits": 0,
+      "rays": 2048
+    },
+    {
+      "workload": "Full",
+      "hits": 2048,
+      "rays": 2048
+    },
+    {
+      "workload": "Early",
+      "hits": 2048,
+      "rays": 2048
+    },
+    {
+      "workload": "Late",
+      "hits": 2048,
+      "rays": 2048
+    },
+    {
+      "workload": "Miss",
+      "hits": 0,
+      "rays": 2048
+    },
+    {
+      "workload": "RandomMixed",
+      "hits": 1157,
+      "rays": 2048
+    }
+  ],
+  "memory": {
+    "blockBytes": 8,
+    "maxBenchmarkArrayPayloadBytes": 134217728,
+    "processWorkingSetBytes": 163160064,
+    "processPeakWorkingSetBytes": 163164160
+  },
+  "cases": [
+    {
+      "name": "register-bit-test",
+      "operations": 1048576,
+      "blockWorkingSetBytes": 8,
+      "checksum": 557056,
+      "milliseconds": [
+        0.2194,
+        0.2151,
+        0.2784,
+        0.4302,
+        0.3963,
+        0.2293,
+        0.401
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.2784,
+      "medianAmortizedNanoseconds": 0.2655029296875,
+      "medianMillionOperationsPerSecond": 3766.436781609196
+    },
+    {
+      "name": "register-octant-mask-count",
+      "operations": 1048576,
+      "blockWorkingSetBytes": 8,
+      "checksum": 4456448,
+      "milliseconds": [
+        0.7102,
+        0.6312,
+        0.5444,
+        0.6357,
+        0.534,
+        0.6355,
+        0.4819
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.6312,
+      "medianAmortizedNanoseconds": 0.601959228515625,
+      "medianMillionOperationsPerSecond": 1661.2420785804818
+    },
+    {
+      "name": "sequential-block-bit-test",
+      "operations": 262144,
+      "blockWorkingSetBytes": 4096,
+      "checksum": 132096,
+      "milliseconds": [
+        0.1125,
+        0.1087,
+        0.1087,
+        0.1087,
+        0.1088,
+        0.1087,
+        0.1087
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.1087,
+      "medianAmortizedNanoseconds": 0.4146575927734375,
+      "medianMillionOperationsPerSecond": 2411.628334866605
+    },
+    {
+      "name": "random-order-block-bit-test",
+      "operations": 262144,
+      "blockWorkingSetBytes": 4096,
+      "checksum": 131238,
+      "milliseconds": [
+        0.2825,
+        0.2853,
+        0.2921,
+        0.2882,
+        0.2923,
+        0.2878,
+        0.2934
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.2882,
+      "medianAmortizedNanoseconds": 1.099395751953125,
+      "medianMillionOperationsPerSecond": 909.5905621096462
+    },
+    {
+      "name": "sequential-block-bit-test",
+      "operations": 262144,
+      "blockWorkingSetBytes": 524288,
+      "checksum": 129636,
+      "milliseconds": [
+        0.1692,
+        0.1706,
+        0.1674,
+        0.167,
+        0.1682,
+        0.1707,
+        0.1681
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.1682,
+      "medianAmortizedNanoseconds": 0.641632080078125,
+      "medianMillionOperationsPerSecond": 1558.525564803805
+    },
+    {
+      "name": "random-order-block-bit-test",
+      "operations": 262144,
+      "blockWorkingSetBytes": 524288,
+      "checksum": 130722,
+      "milliseconds": [
+        0.3169,
+        0.3133,
+        0.3144,
+        0.3166,
+        0.3119,
+        0.4272,
+        0.3377
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.3166,
+      "medianAmortizedNanoseconds": 1.207733154296875,
+      "medianMillionOperationsPerSecond": 827.9974731522427
+    },
+    {
+      "name": "sequential-block-bit-test",
+      "operations": 1048576,
+      "blockWorkingSetBytes": 8388608,
+      "checksum": 519948,
+      "milliseconds": [
+        0.4577,
+        0.4515,
+        0.4548,
+        0.4577,
+        0.4565,
+        0.4584,
+        0.4511
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 0.4565,
+      "medianAmortizedNanoseconds": 0.4353523254394531,
+      "medianMillionOperationsPerSecond": 2296.9901423877327
+    },
+    {
+      "name": "random-order-block-bit-test",
+      "operations": 1048576,
+      "blockWorkingSetBytes": 8388608,
+      "checksum": 523864,
+      "milliseconds": [
+        1.8662,
+        1.8608,
+        1.8567,
+        1.8924,
+        1.8595,
+        1.8251,
+        1.8146
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.8595,
+      "medianAmortizedNanoseconds": 1.7733573913574219,
+      "medianMillionOperationsPerSecond": 563.9021242269428
+    },
+    {
+      "name": "sequential-block-bit-test",
+      "operations": 16777216,
+      "blockWorkingSetBytes": 134217728,
+      "checksum": 8323965,
+      "milliseconds": [
+        7.0541,
+        7.047,
+        7.0329,
+        7.0876,
+        7.0231,
+        7.1001,
+        7.0472
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 7.0472,
+      "medianAmortizedNanoseconds": 0.4200458526611328,
+      "medianMillionOperationsPerSecond": 2380.692473606539
+    },
+    {
+      "name": "random-order-block-bit-test",
+      "operations": 16777216,
+      "blockWorkingSetBytes": 134217728,
+      "checksum": 8392207,
+      "milliseconds": [
+        84.1763,
+        78.3677,
+        77.9114,
+        78.1606,
+        78.5984,
+        77.8469,
+        78.3173
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 78.3173,
+      "medianAmortizedNanoseconds": 4.6680748462677,
+      "medianMillionOperationsPerSecond": 214.22107248334657
+    },
+    {
+      "name": "Empty/clip",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252332118016,
+      "milliseconds": [
+        1.3255,
+        1.3341,
+        1.3363,
+        1.3139,
+        1.3669,
+        1.3354,
+        1.3214
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.3341,
+      "medianAmortizedNanoseconds": 20.35675048828125,
+      "medianMillionOperationsPerSecond": 49.12375384154111
+    },
+    {
+      "name": "Empty/any-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        1.2497,
+        1.2356,
+        1.2326,
+        1.166,
+        1.1738,
+        1.2138,
+        1.1873
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.2138,
+      "medianAmortizedNanoseconds": 18.5211181640625,
+      "medianMillionOperationsPerSecond": 53.99242049761081
+    },
+    {
+      "name": "Empty/first-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        1.2046,
+        1.2275,
+        1.2156,
+        1.2376,
+        1.2156,
+        1.23,
+        1.2209
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.2209,
+      "medianAmortizedNanoseconds": 18.62945556640625,
+      "medianMillionOperationsPerSecond": 53.678433942173804
+    },
+    {
+      "name": "Empty/dense-reference",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        10.8186,
+        10.8457,
+        11.2295,
+        11.1135,
+        10.8011,
+        10.8385,
+        10.8307
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 10.8385,
+      "medianAmortizedNanoseconds": 165.38238525390625,
+      "medianMillionOperationsPerSecond": 6.0465931632605985
+    },
+    {
+      "name": "Full/clip",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252332118016,
+      "milliseconds": [
+        1.3168,
+        1.3133,
+        1.2926,
+        1.3027,
+        1.3,
+        1.2949,
+        1.3069
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.3027,
+      "medianAmortizedNanoseconds": 19.87762451171875,
+      "medianMillionOperationsPerSecond": 50.30782221539879
+    },
+    {
+      "name": "Full/any-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        1.6246,
+        1.6265,
+        1.6167,
+        1.6191,
+        1.6328,
+        1.6434,
+        1.6375
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.6265,
+      "medianAmortizedNanoseconds": 24.81842041015625,
+      "medianMillionOperationsPerSecond": 40.29265293575161
+    },
+    {
+      "name": "Full/first-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252334053760,
+      "milliseconds": [
+        2.8345,
+        2.8301,
+        2.8581,
+        2.8698,
+        2.8675,
+        2.9285,
+        2.9284
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.8675,
+      "medianAmortizedNanoseconds": 43.75457763671875,
+      "medianMillionOperationsPerSecond": 22.85475152571927
+    },
+    {
+      "name": "Full/dense-reference",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252334053760,
+      "milliseconds": [
+        52.8424,
+        52.8019,
+        53.1311,
+        52.8169,
+        52.8133,
+        52.8027,
+        52.7944
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 52.8133,
+      "medianAmortizedNanoseconds": 805.8670043945312,
+      "medianMillionOperationsPerSecond": 1.2408995461370527
+    },
+    {
+      "name": "Early/clip",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252332118016,
+      "milliseconds": [
+        1.2982,
+        1.3126,
+        1.3135,
+        1.3077,
+        1.2931,
+        1.2918,
+        1.292
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.2982,
+      "medianAmortizedNanoseconds": 19.8089599609375,
+      "medianMillionOperationsPerSecond": 50.482206131566784
+    },
+    {
+      "name": "Early/any-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        2.8097,
+        2.8035,
+        2.7872,
+        2.7773,
+        2.8398,
+        2.9056,
+        2.8749
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.8097,
+      "medianAmortizedNanoseconds": 42.87261962890625,
+      "medianMillionOperationsPerSecond": 23.32491013275439
+    },
+    {
+      "name": "Early/first-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252334053760,
+      "milliseconds": [
+        2.8364,
+        2.8596,
+        2.8657,
+        2.8462,
+        2.9467,
+        2.8538,
+        2.8464
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 2.8538,
+      "medianAmortizedNanoseconds": 43.5455322265625,
+      "medianMillionOperationsPerSecond": 22.96446842806083
+    },
+    {
+      "name": "Early/dense-reference",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252334053760,
+      "milliseconds": [
+        35.03,
+        35.0914,
+        35.2917,
+        34.935,
+        34.9059,
+        35.0672,
+        35.8584
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 35.0672,
+      "medianAmortizedNanoseconds": 535.0830078125,
+      "medianMillionOperationsPerSecond": 1.8688689145412238
+    },
+    {
+      "name": "Late/clip",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252332118016,
+      "milliseconds": [
+        1.3268,
+        1.3469,
+        1.3329,
+        1.3334,
+        1.3293,
+        1.3331,
+        1.3422
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.3331,
+      "medianAmortizedNanoseconds": 20.34149169921875,
+      "medianMillionOperationsPerSecond": 49.16060310554347
+    },
+    {
+      "name": "Late/any-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 65536,
+      "milliseconds": [
+        3.6338,
+        3.6666,
+        3.6339,
+        3.6046,
+        3.5549,
+        3.5606,
+        3.5185
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.6046,
+      "medianAmortizedNanoseconds": 55.0018310546875,
+      "medianMillionOperationsPerSecond": 18.181212894634633
+    },
+    {
+      "name": "Late/first-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 543117813085211008,
+      "milliseconds": [
+        3.5639,
+        3.5341,
+        3.5508,
+        3.582,
+        3.5521,
+        3.5444,
+        3.5756
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.5521,
+      "medianAmortizedNanoseconds": 54.20074462890625,
+      "medianMillionOperationsPerSecond": 18.44993102671659
+    },
+    {
+      "name": "Late/dense-reference",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 543117813085211008,
+      "milliseconds": [
+        35.0873,
+        34.6131,
+        34.5848,
+        34.4544,
+        34.4986,
+        34.824,
+        34.7079
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 34.6131,
+      "medianAmortizedNanoseconds": 528.1539916992188,
+      "medianMillionOperationsPerSecond": 1.8933871857764832
+    },
+    {
+      "name": "Miss/clip",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 2172471252332118016,
+      "milliseconds": [
+        1.3182,
+        1.3081,
+        1.3015,
+        1.3033,
+        1.2939,
+        1.3074,
+        1.3112
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.3074,
+      "medianAmortizedNanoseconds": 19.9493408203125,
+      "medianMillionOperationsPerSecond": 50.126969557901184
+    },
+    {
+      "name": "Miss/any-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        3.4651,
+        3.4778,
+        3.5386,
+        3.51,
+        3.543,
+        3.5144,
+        3.5877
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.5144,
+      "medianAmortizedNanoseconds": 53.62548828125,
+      "medianMillionOperationsPerSecond": 18.64784885044389
+    },
+    {
+      "name": "Miss/first-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        3.5887,
+        3.5641,
+        3.6039,
+        3.5936,
+        3.6141,
+        3.5526,
+        3.5683
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.5887,
+      "medianAmortizedNanoseconds": 54.75921630859375,
+      "medianMillionOperationsPerSecond": 18.261766099144538
+    },
+    {
+      "name": "Miss/dense-reference",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 0,
+      "milliseconds": [
+        33.7153,
+        33.5898,
+        34.0172,
+        33.7779,
+        33.9396,
+        33.8123,
+        33.7552
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 33.7779,
+      "medianAmortizedNanoseconds": 515.4098510742188,
+      "medianMillionOperationsPerSecond": 1.9402035058425775
+    },
+    {
+      "name": "RandomMixed/clip",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 4497214908122267200,
+      "milliseconds": [
+        1.3421,
+        1.3594,
+        1.3732,
+        1.3452,
+        1.3499,
+        1.3439,
+        1.3429
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 1.3452,
+      "medianAmortizedNanoseconds": 20.526123046875,
+      "medianMillionOperationsPerSecond": 48.718406184953906
+    },
+    {
+      "name": "RandomMixed/any-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": 37024,
+      "milliseconds": [
+        3.0354,
+        2.9954,
+        2.989,
+        2.9967,
+        3.0522,
+        3.0797,
+        3.0188
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.0188,
+      "medianAmortizedNanoseconds": 46.063232421875,
+      "medianMillionOperationsPerSecond": 21.709288458990326
+    },
+    {
+      "name": "RandomMixed/first-hit",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": -4372786153616894112,
+      "milliseconds": [
+        3.1846,
+        3.0597,
+        3.0475,
+        3.0661,
+        3.0416,
+        3.0703,
+        3.1013
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 3.0661,
+      "medianAmortizedNanoseconds": 46.78497314453125,
+      "medianMillionOperationsPerSecond": 21.37438439711686
+    },
+    {
+      "name": "RandomMixed/dense-reference",
+      "operations": 65536,
+      "blockWorkingSetBytes": null,
+      "checksum": -4372786153616894112,
+      "milliseconds": [
+        36.1079,
+        36.1157,
+        36.5454,
+        35.4124,
+        36.0562,
+        35.8337,
+        36.0898
+      ],
+      "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianMilliseconds": 36.0898,
+      "medianAmortizedNanoseconds": 550.6866455078125,
+      "medianMillionOperationsPerSecond": 1.8159147459947134
+    }
+  ]
+}

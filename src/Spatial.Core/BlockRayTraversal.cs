@@ -13,7 +13,7 @@ internal static class BlockRayTraversal
         if (block.IsEmpty || !Clip(ray, out var interval))
             return false;
 
-        return block.IsFull || Walk(block.Mask, ray, interval, default, out _, out _);
+        return block.IsFull || Walk(block.Mask, ray, default, interval, default, out _, out _);
     }
 
     public static bool TryFirstHit(SpatialBlock64 block, VoxelRay ray, out VoxelHit hit)
@@ -21,7 +21,7 @@ internal static class BlockRayTraversal
         Validate(ray);
         hit = default;
         return !block.IsEmpty && Clip(ray, out var interval)
-            && Walk(block.Mask, ray, interval, default, out hit, out _);
+            && Walk(block.Mask, ray, default, interval, default, out hit, out _);
     }
 
     public static bool TryClip(VoxelRay ray, out RayInterval interval)
@@ -40,11 +40,12 @@ internal static class BlockRayTraversal
         visitCount = 0;
         hit = default;
         return Clip(ray, out blockInterval)
-            && Walk(block.Mask, ray, blockInterval, visits, out hit, out visitCount);
+            && Walk(block.Mask, ray, default, blockInterval, visits, out hit, out visitCount);
     }
 
-    private static bool Walk(
-        ulong occupancy, VoxelRay ray, RayInterval interval, Span<VoxelVisit> visits,
+    // Use domain plane coordinates directly. Translating the origin and restarting t can round a seam differently.
+    internal static bool Walk(
+        ulong occupancy, VoxelRay ray, GridPoint brickMin, RayInterval interval, Span<VoxelVisit> visits,
         out VoxelHit hit, out int visitCount)
     {
         var origin = ray.Origin;
@@ -53,26 +54,29 @@ internal static class BlockRayTraversal
         int stepY = Math.Sign(direction.Y);
         int stepZ = Math.Sign(direction.Z);
         double enter = interval.Enter;
-        int x = InitialCell(origin.X, direction.X, enter);
-        int y = InitialCell(origin.Y, direction.Y, enter);
-        int z = InitialCell(origin.Z, direction.Z, enter);
-        double nextX = ExitTime(x, stepX, origin.X, direction.X);
-        double nextY = ExitTime(y, stepY, origin.Y, direction.Y);
-        double nextZ = ExitTime(z, stepZ, origin.Z, direction.Z);
+        int x = InitialCell(origin.X, direction.X, enter, brickMin.X);
+        int y = InitialCell(origin.Y, direction.Y, enter, brickMin.Y);
+        int z = InitialCell(origin.Z, direction.Z, enter, brickMin.Z);
+        double nextX = ExitTime(x, stepX, origin.X, direction.X, brickMin.X);
+        double nextY = ExitTime(y, stepY, origin.Y, direction.Y, brickMin.Y);
+        double nextZ = ExitTime(z, stepZ, origin.Z, direction.Z, brickMin.Z);
         visitCount = 0;
 
         while (true)
         {
             double next = Math.Min(nextX, Math.Min(nextY, nextZ));
             double exit = Math.Min(next, interval.Exit);
-            bool occupied = (occupancy & (1UL << SpatialBlock64.Index(x, y, z))) != 0;
-            if (!visits.IsEmpty)
-                visits[visitCount++] = new VoxelVisit(new VoxelCell(x, y, z), new RayInterval(enter, exit), occupied);
-
-            if (occupied)
+            if (enter < exit)
             {
-                hit = new VoxelHit(new VoxelCell(x, y, z), new RayInterval(enter, exit));
-                return true;
+                bool occupied = (occupancy & (1UL << SpatialBlock64.Index(x, y, z))) != 0;
+                if (!visits.IsEmpty)
+                    visits[visitCount++] = new VoxelVisit(new VoxelCell(x, y, z), new RayInterval(enter, exit), occupied);
+
+                if (occupied)
+                {
+                    hit = new VoxelHit(new VoxelCell(x, y, z), new RayInterval(enter, exit));
+                    return true;
+                }
             }
 
             if (exit == interval.Exit)
@@ -82,17 +86,17 @@ internal static class BlockRayTraversal
             if (nextX == next)
             {
                 x += stepX;
-                nextX = ExitTime(x, stepX, origin.X, direction.X);
+                nextX = ExitTime(x, stepX, origin.X, direction.X, brickMin.X);
             }
             if (nextY == next)
             {
                 y += stepY;
-                nextY = ExitTime(y, stepY, origin.Y, direction.Y);
+                nextY = ExitTime(y, stepY, origin.Y, direction.Y, brickMin.Y);
             }
             if (nextZ == next)
             {
                 z += stepZ;
-                nextZ = ExitTime(z, stepZ, origin.Z, direction.Z);
+                nextZ = ExitTime(z, stepZ, origin.Z, direction.Z, brickMin.Z);
             }
             enter = next;
         }
@@ -125,30 +129,30 @@ internal static class BlockRayTraversal
         return enter < exit;
     }
 
-    private static int InitialCell(double origin, double direction, double entry)
+    private static int InitialCell(double origin, double direction, double entry, long min)
     {
         // Compare plane parameters directly so setup and stepping use the same rounding.
         if (direction > 0)
         {
-            if ((2 - origin) / direction <= entry)
-                return (3 - origin) / direction <= entry ? 3 : 2;
+            if ((min + 2 - origin) / direction <= entry)
+                return (min + 3 - origin) / direction <= entry ? 3 : 2;
 
-            return (1 - origin) / direction <= entry ? 1 : 0;
+            return (min + 1 - origin) / direction <= entry ? 1 : 0;
         }
 
         if (direction < 0)
         {
-            if ((2 - origin) / direction <= entry)
-                return (1 - origin) / direction <= entry ? 0 : 1;
+            if ((min + 2 - origin) / direction <= entry)
+                return (min + 1 - origin) / direction <= entry ? 0 : 1;
 
-            return (3 - origin) / direction <= entry ? 2 : 3;
+            return (min + 3 - origin) / direction <= entry ? 2 : 3;
         }
 
-        return (int)origin;
+        return (int)(origin - min);
     }
 
-    private static double ExitTime(int index, int step, double origin, double direction) =>
-        step == 0 ? double.PositiveInfinity : (index + (step > 0 ? 1 : 0) - origin) / direction;
+    private static double ExitTime(int index, int step, double origin, double direction, long min) =>
+        step == 0 ? double.PositiveInfinity : (min + index + (step > 0 ? 1 : 0) - origin) / direction;
 
     private static void Validate(VoxelRay ray)
     {

@@ -1,6 +1,6 @@
 namespace SpatialLab;
 
-/// <summary>Block-local ray evaluated as Origin + Direction * t over [0, MaxParameter).</summary>
+/// <summary>Voxel ray in the query coordinate frame, evaluated as Origin + Direction * t over [0, MaxParameter).</summary>
 public readonly record struct VoxelRay(DomainPoint Origin, DomainPoint Direction, double MaxParameter)
 {
     public const double MaxOriginMagnitude = 1 << 20;

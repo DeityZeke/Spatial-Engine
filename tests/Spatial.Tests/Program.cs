@@ -14,7 +14,12 @@ var tests = new (string Name, Action Run)[]
     ("Exhaustive discrete ray parity", VoxelRayTests.Exhaustive),
     ("Seeded randomized ray parity", VoxelRayTests.Randomized),
     ("Caller-owned ray diagnostics", VoxelRayTests.Diagnostics),
-    ("Invalid and out-of-range ray inputs", VoxelRayTests.InvalidInputs)
+    ("Invalid and out-of-range ray inputs", VoxelRayTests.InvalidInputs),
+    ("Brick mutation, retirement and snapshot publication", BrickGridTests.Publication),
+    ("Editable multi-brick door parity and odd levels", BrickGridTests.DoorTrace),
+    ("World query proofs, limits and bounded diagnostics", BrickGridTests.ProofsAndLimits),
+    ("World ray seams, ties, clipping and far coordinates", BrickGridTests.WorldSeams),
+    ("Seeded multi-brick dense oracle parity", BrickGridTests.Randomized)
 };
 
 int failures = 0;

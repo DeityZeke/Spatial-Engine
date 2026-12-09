@@ -104,7 +104,7 @@ internal static class PrimitiveRayBenchmarks
         Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
     }
 
-    private static object Measure(string name, int operations, int? blockWorkingSetBytes, Func<long> run)
+    internal static object Measure(string name, int operations, int? blockWorkingSetBytes, Func<long> run)
     {
         long checksum = run();
         Verify(run(), checksum);

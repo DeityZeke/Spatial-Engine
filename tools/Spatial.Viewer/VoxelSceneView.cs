@@ -11,20 +11,32 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
     private readonly MeshInstance3D[] _cubes = new MeshInstance3D[64];
     private readonly ImmediateMesh _lines = new();
+    private readonly List<MeshInstance3D> _worldCells = [];
+    private SubViewport _viewport = null!;
+    private BoxMesh _cube = null!;
+    private StandardMaterial3D _solid = null!;
+    private BrickGridSnapshot? _rendered;
+    private Vector3 _center = new(2, 1.9f, 2);
+    private Vector3 _pan;
+    private float _size = 7.4f;
+    private float _zoom = 1;
     private MeshInstance3D _marker = null!;
     private Camera3D _camera = null!;
     private int _quarterTurn;
 
+    public bool DirectoryMode { get; init; }
+
     public override void _Ready()
     {
         Stretch = true;
-        MouseFilter = MouseFilterEnum.Ignore;
+        MouseFilter = MouseFilterEnum.Stop;
         var viewport = new SubViewport
         {
             OwnWorld3D = true,
             RenderTargetUpdateMode = SubViewport.UpdateMode.Always
         };
         AddChild(viewport);
+        _viewport = viewport;
         viewport.AddChild(new WorldEnvironment
         {
             Environment = new Godot.Environment
@@ -38,22 +50,23 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         viewport.AddChild(_camera);
         AimCamera();
 
-        var cube = new BoxMesh { Size = Vector3.One * 0.89f };
-        var solid = new StandardMaterial3D
+        _cube = new BoxMesh { Size = Vector3.One * 0.89f };
+        _solid = new StandardMaterial3D
         {
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
             AlbedoColor = new Color(0.19f, 0.55f, 0.59f, 0.63f),
             Transparency = BaseMaterial3D.TransparencyEnum.Alpha
         };
+        if (!DirectoryMode)
         for (int z = 0; z < 4; z++)
         for (int y = 0; y < 4; y++)
         for (int x = 0; x < 4; x++)
         {
             var instance = new MeshInstance3D
             {
-                Mesh = cube,
+                Mesh = _cube,
                 Position = new Vector3(x + 0.5f, y + 0.5f, z + 0.5f),
-                MaterialOverride = solid
+                MaterialOverride = _solid
             };
             _cubes[SpatialBlock64.Index(x, y, z)] = instance;
             viewport.AddChild(instance);
@@ -130,10 +143,119 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         _lines.SurfaceEnd();
     }
 
+    public void ShowDirectory(BrickGridSnapshot snapshot, GridBounds visible, VoxelRay ray,
+        ReadOnlySpan<BrickStep> bricks, ReadOnlySpan<VoxelVisit> fine, GridPoint? selected, int selectedFineCount, bool boundaries)
+    {
+        if (_rendered != snapshot)
+        {
+            if (_rendered is null)
+            {
+                _center = (PositionOf(visible.Min) + PositionOf(visible.Max)) * 0.5f;
+                _size = Math.Max(visible.Max.X - visible.Min.X, visible.Max.Z - visible.Min.Z) * 0.72f;
+                AimCamera();
+            }
+            PopulateDirectory(snapshot, visible);
+            _rendered = snapshot;
+        }
+
+        _lines.ClearSurfaces();
+        _lines.SurfaceBegin(Mesh.PrimitiveType.Lines);
+        if (boundaries)
+        {
+            for (long z = visible.Min.Z; z < visible.Max.Z; z += 4)
+            for (long y = visible.Min.Y; y < visible.Max.Y; y += 4)
+            for (long x = visible.Min.X; x < visible.Max.X; x += 4)
+            {
+                var min = new GridPoint(x, y, z);
+                var entry = snapshot.GetBrick(BrickCoordinates.OfCell(min));
+                Box(PositionOf(min), 4, entry.Kind == BrickKind.Resident ? Outline : new Color("#26384D"));
+            }
+        }
+
+        Line(ToVector(ray.Origin), ToVector(ray.At(ray.MaxParameter)), Ray);
+        _marker.Visible = false;
+        foreach (var step in bricks)
+        {
+            var start = PositionOf(BrickCoordinates.MinCell(step.Brick));
+            Color coarse = step.Kind == BrickKind.Empty ? new Color("#749DF5") : new Color("#CF9FF0");
+            if (step.Stop != QueryStop.Complete)
+                coarse = new Color("#F09090");
+            Box(start + Vector3.One * 0.06f, 3.88f, coarse);
+            Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)), coarse);
+            int count = step.Brick == selected ? selectedFineCount : step.FineCount;
+            foreach (var visit in fine.Slice(step.FineStart, count))
+            {
+                Box(start + PositionOf(visit.Cell) + Vector3.One * 0.09f, 0.82f, visit.Occupied ? Hit : Visited);
+                if (visit.Occupied)
+                {
+                    _marker.Visible = true;
+                    _marker.Position = ToVector(ray.At(visit.Interval.Enter));
+                }
+            }
+        }
+        if (selected is { } brick)
+            Box(PositionOf(BrickCoordinates.MinCell(brick)), 4, new Color("#BBE6F7"));
+        _lines.SurfaceEnd();
+    }
+
+    private void PopulateDirectory(BrickGridSnapshot snapshot, GridBounds visible)
+    {
+        int used = 0;
+        for (long z = visible.Min.Z; z < visible.Max.Z; z += 4)
+        for (long y = visible.Min.Y; y < visible.Max.Y; y += 4)
+        for (long x = visible.Min.X; x < visible.Max.X; x += 4)
+        {
+            var entry = snapshot.GetBrick(BrickCoordinates.OfCell(new GridPoint(x, y, z)));
+            if (entry.Kind != BrickKind.Resident)
+                continue;
+
+            for (int iz = 0; iz < 4; iz++)
+            for (int iy = 0; iy < 4; iy++)
+            for (int ix = 0; ix < 4; ix++)
+            {
+                if (!entry.Block.IsOccupied(SpatialBlock64.Index(ix, iy, iz)))
+                    continue;
+
+                if (used == _worldCells.Count)
+                {
+                    var mesh = new MeshInstance3D { Mesh = _cube, MaterialOverride = _solid };
+                    _worldCells.Add(mesh);
+                    _viewport.AddChild(mesh);
+                }
+
+                var instance = _worldCells[used++];
+                instance.Position = new Vector3(x + ix + 0.5f, y + iy + 0.5f, z + iz + 0.5f);
+                instance.Visible = true;
+            }
+        }
+        for (int i = used; i < _worldCells.Count; i++)
+            _worldCells[i].Visible = false;
+    }
+
+    public override void _GuiInput(InputEvent input)
+    {
+        if (input is InputEventMouseButton { Pressed: true } button
+            && button.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
+        {
+            _zoom = Mathf.Clamp(_zoom * (button.ButtonIndex == MouseButton.WheelUp ? 0.9f : 1.1f), 0.4f, 3);
+            AimCamera();
+            AcceptEvent();
+        }
+        else if (input is InputEventMouseMotion motion && (motion.ButtonMask & MouseButtonMask.Middle) != 0)
+        {
+            var basis = _camera.GlobalTransform.Basis;
+            _pan += (basis.Y * motion.Relative.Y - basis.X * motion.Relative.X) * (0.0025f * _camera.Size);
+            AimCamera();
+            AcceptEvent();
+        }
+    }
+
     private void AimCamera()
     {
-        Vector3 center = new(2, 1.9f, 2);
-        var offset = new Vector3(6.8f, 4.9f, 8).Rotated(Vector3.Up, _quarterTurn * Mathf.Pi / 2);
+        Vector3 center = _center + _pan;
+        var direction = (DirectoryMode ? new Vector3(7, 9, 16) : new Vector3(6.8f, 4.9f, 8)).Normalized();
+        var offset = (direction * _size * 2).Rotated(Vector3.Up, _quarterTurn * Mathf.Pi / 2);
+        _camera.Size = _size * _zoom;
         _camera.Position = center + offset;
         _camera.LookAt(center);
     }
@@ -168,6 +290,8 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         _lines.SurfaceSetColor(color);
         _lines.SurfaceAddVertex(end);
     }
+
+    private static Vector3 PositionOf(GridPoint cell) => new(cell.X, cell.Y, cell.Z);
 
     private static Vector3 PositionOf(VoxelCell cell) => new(cell.X, cell.Y, cell.Z);
 

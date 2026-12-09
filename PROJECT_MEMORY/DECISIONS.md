@@ -17,7 +17,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - **Module dependency direction is explicit.** Core and backends build independently of modules and tools. Modules own their data, algorithms, update cadence and lifetime. Combined scenarios declare dependencies, update order and snapshot requirements. Modules exchange published state or documented provider inputs. Missing providers have explicit semantics, and mutations go through the owning runtime.
 - **Distinguish absence, inactivity and diagnostics.** Omitting a module adds no required per-node state or recurring work. An inactive module can retain intentionally paused state. Hiding an overlay affects display only. The viewer reads published state or bounded exports, labels truncated data and respects read-view lifetimes. Canonical measurements run headlessly.
 
-## Still open at kickoff
+## R1.3 decisions
+
+- Signed 4³ brick keys are independent of physical directory slots and Morton-order payload bits. Implicit absence is known empty. Explicit nonresident entries produce gaps until loaded.
+- Use a single writer with staged copy-on-write hash partitions and immutable published read views. The warm query paths allocate zero managed bytes in the measured lab. Per-edit publication of a dense directory allocates and remains an optimization target.
+- Keep the original ray parameter across coarse and fine traversal. Use global integer planes for double-precision plane times. Report proof, stopping reason and any verified candidate independently.
+
+## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
 - Local bit order, physical branching and node packing, rank versus direct indexing, memory layout, cached versus on-demand summaries, and publication strategy.

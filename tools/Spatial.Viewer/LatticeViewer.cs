@@ -25,6 +25,7 @@ public partial class LatticeViewer : Control
     private Label _maskSummary = null!;
     private Button _toggle = null!;
     private RayLab _rayLab = null!;
+    private DoorLab _doorLab = null!;
     private int _x;
     private int _z;
 
@@ -42,11 +43,20 @@ public partial class LatticeViewer : Control
         page.AddThemeConstantOverride("separation", 14);
         margin.AddChild(page);
         page.AddChild(MakeLabel("SpatialLab", 34, Text));
-        page.AddChild(MakeLabel("Local voxel traversal and logical lattice", 17, Muted));
+        page.AddChild(MakeLabel("Sparse brick grid and voxel traversal", 17, Muted));
+        var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        page.AddChild(tabs);
+        var doorPage = new VBoxContainer { Name = "Door corridor" };
+        doorPage.AddThemeConstantOverride("separation", 14);
+        tabs.AddChild(doorPage);
+        _doorLab = new DoorLab(doorPage);
+        var singlePage = new VBoxContainer { Name = "Single block" };
+        singlePage.AddThemeConstantOverride("separation", 14);
+        tabs.AddChild(singlePage);
 
         var columns = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         columns.AddThemeConstantOverride("separation", 16);
-        page.AddChild(columns);
+        singlePage.AddChild(columns);
 
         var slicePanel = MakePanel(columns, 2);
         slicePanel.AddChild(MakeLabel("XZ slice", 23, Text));
@@ -121,7 +131,7 @@ public partial class LatticeViewer : Control
         _sample = MakeLabel("", 15, Text);
         inspector.AddChild(_sample);
         var rayRow = new HBoxContainer();
-        page.AddChild(rayRow);
+        singlePage.AddChild(rayRow);
         var rayPanel = MakePanel(rayRow, 1);
         _rayLab = new RayLab(rayPanel, scene, sceneActions);
         _slice.ValueChanged += _ => Refresh();
@@ -139,7 +149,17 @@ public partial class LatticeViewer : Control
             const string stepPrefix = "--replay-step=";
             if (argument.StartsWith(stepPrefix, StringComparison.Ordinal)
                 && int.TryParse(argument.AsSpan(stepPrefix.Length), out int step))
+            {
+                tabs.CurrentTab = 1;
                 _rayLab.SetStep(step);
+            }
+
+            if (argument == "--door-open")
+                _doorLab.OpenForCapture();
+            const string brickPrefix = "--brick-step=";
+            if (argument.StartsWith(brickPrefix, StringComparison.Ordinal)
+                && int.TryParse(argument.AsSpan(brickPrefix.Length), out int brickStep))
+                _doorLab.SetBrickStep(brickStep);
 
             const string prefix = "--capture=";
             if (argument.StartsWith(prefix, StringComparison.Ordinal))
@@ -213,9 +233,10 @@ public partial class LatticeViewer : Control
         _toggle.EmitSignal(BaseButton.SignalName.Pressed);
         bool changed = _sample.Text.EndsWith("Bit   61  ·  Occupied", StringComparison.Ordinal);
         _toggle.EmitSignal(BaseButton.SignalName.Pressed);
-        passed = passed && changed && rayPassed && _block == KickoffFixture.CreateBlock();
+        bool doorPassed = _doorLab.Verify();
+        passed = passed && changed && rayPassed && doorPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: address, slice, editing, ray parity and replay checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block and door editing, publication, bounds, caps, reference parity and replay checked on fixture 0x{_block.Mask:X16}.");
         else
             GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text}");
         GetTree().Quit(passed ? 0 : 1);
@@ -232,7 +253,7 @@ public partial class LatticeViewer : Control
         GetTree().Quit(error == Error.Ok ? 0 : 1);
     }
 
-    private static VBoxContainer MakePanel(HBoxContainer parent, float ratio)
+    internal static VBoxContainer MakePanel(HBoxContainer parent, float ratio)
     {
         var card = new PanelContainer
         {
@@ -250,7 +271,7 @@ public partial class LatticeViewer : Control
         return content;
     }
 
-    private static SpinBox AddSpinBox(HBoxContainer parent, string label, int max, int initial)
+    internal static SpinBox AddSpinBox(HBoxContainer parent, string label, int max, int initial)
     {
         parent.AddChild(MakeLabel(label, 15, Muted));
         var spin = new SpinBox { MinValue = 0, MaxValue = max, Step = 1, Value = initial };
@@ -258,7 +279,7 @@ public partial class LatticeViewer : Control
         return spin;
     }
 
-    private static Label MakeLabel(string value, int size, Color color)
+    internal static Label MakeLabel(string value, int size, Color color)
     {
         var label = new Label { Text = value };
         label.AddThemeFontSizeOverride("font_size", size);
