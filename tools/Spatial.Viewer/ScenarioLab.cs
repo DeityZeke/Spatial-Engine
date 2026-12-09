@@ -70,7 +70,8 @@ internal sealed class ScenarioLab
 
         var inspector = LatticeViewer.MakePanel(columns, 1.45f);
         inspector.AddThemeConstantOverride("separation", 6);
-        AddChoice(inspector, "Backend", _backend, "Brick grid", "Compact octree", "64-tree");
+        AddChoice(inspector, "Backend", _backend, "Brick grid", "Compact octree", "64-tree",
+            "Octree · Incremental", "64-tree · Incremental");
         _status = LabelIn(inspector, "", 14, Accent);
         _storage = LabelIn(inspector, "", 13, Muted);
         _storage.TooltipText = "Calculated backing slots for this published snapshot, including reserved directory capacity.";
@@ -104,7 +105,7 @@ internal sealed class ScenarioLab
         _event = LabelIn(footer, "", 14, Text);
 
         _kind.ItemSelected += _ => Regenerate();
-        _backend.ItemSelected += _ => SelectBackend((ComparedBackend)_backend.Selected);
+        _backend.ItemSelected += index => SelectRepresentation((int)index);
         _query.ItemSelected += _ => RunQuery();
         _capped.Toggled += _ => RunQuery();
         _hierarchy.Toggled += _ => Draw();
@@ -129,10 +130,12 @@ internal sealed class ScenarioLab
         Regenerate();
     }
 
-    public void SelectBackend(ComparedBackend backend)
+    public void SelectBackend(ComparedBackend backend) => SelectRepresentation((int)backend);
+
+    private void SelectRepresentation(int index)
     {
         double progress = _replay.MaxValue == 0 ? 1 : _replay.Value / _replay.MaxValue;
-        _backend.Select((int)backend);
+        _backend.Select(index);
         Refresh(progress);
     }
 
@@ -160,14 +163,16 @@ internal sealed class ScenarioLab
         bool staged = _proof == initial && _snapshot.Revision == revision && _storage.Text == initialStorage;
         _publish.EmitSignal(BaseButton.SignalName.Pressed);
         bool published = _proof.Proof == RayProof.Unresolved && _proof.Candidate.HasValue && _snapshot.Revision == revision + 1;
-        foreach (var backend in Enum.GetValues<ComparedBackend>())
+        for (int i = 0; i < _backend.ItemCount; i++)
         {
-            SelectBackend(backend);
+            SelectRepresentation(i);
             published &= _proof.Proof == RayProof.Unresolved && _proof.Stop == QueryStop.Nonresident
                 && _ray == ray && _snapshot.Revision == revision + 1 && _stepCount > 0
                 && _answer.Text.Contains("Reference agrees", StringComparison.Ordinal)
                 && _storage.Text.StartsWith("Reserved slots ", StringComparison.Ordinal);
         }
+        published &= _snapshot.Tree?.Publication.Incremental.TerminalsChanged > 0
+            && _storage.Text.Contains("reused", StringComparison.Ordinal);
         _capped.ButtonPressed = true;
         _budget.Value = 0;
         bool bounded = _proof.Stop == QueryStop.WorkBudget && _answer.Text.Contains("Capped", StringComparison.Ordinal);
@@ -184,7 +189,7 @@ internal sealed class ScenarioLab
         _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
         _spacing.Editable = _resident.Editable = _detail.Editable = sparse;
         var scenario = LabScenario.Generate(options);
-        _session = new LabSession(scenario);
+        _session = new LabSession(scenario, includeIncremental: true);
         SetVector(_origin, scenario.Ray.Origin);
         SetVector(_direction, scenario.Ray.Direction);
         _maxT.SetValueNoSignal(scenario.Ray.MaxParameter);
@@ -212,13 +217,22 @@ internal sealed class ScenarioLab
 
     private void Refresh(double progress)
     {
-        _snapshot = _session.Snapshot((ComparedBackend)_backend.Selected);
+        bool incremental = _backend.Selected >= 3;
+        int backend = incremental ? _backend.Selected - 2 : _backend.Selected;
+        _snapshot = _session.Snapshot((ComparedBackend)backend, incremental);
         var accounting = new SnapshotAccounting();
         if (_snapshot.Flat is { } flat)
             flat.Account(accounting);
         else
             _snapshot.Tree!.Account(accounting);
         _storage.Text = $"Reserved slots {Fmt(accounting.ReservedBytes / 1024d)} KiB";
+        if (incremental && _snapshot.Tree is { } tree)
+        {
+            var work = tree.Publication.Incremental;
+            _storage.Text += $"  ·  Group headers ≈ {Fmt(accounting.GroupHeaderEstimateBytes / 1024d)} KiB"
+                + $"\nLast publish: {work.TerminalsChanged} terminals · {work.PathsVisited} paths"
+                + $"\nMasks changed {work.ChangedMasks} · groups reused {tree.Publication.ReusedGroups}";
+        }
         var solidResult = Describe(_session.Scenario.Lattice.MaxDepth, false, false, _solid);
         _solidCount = solidResult.Count;
         _geometryCut = solidResult.Truncated;

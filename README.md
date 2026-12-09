@@ -58,6 +58,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1
 
 The full campaign took about ten minutes on the recorded machine. For a short check, set one group and one run. For example, use `-Groups D -Runs 1` for proof limits. The [campaign review](docs/R1.6.md) records the tested limits, archived measurements and instructions for regenerating the checked-in plots.
 
+### R1.7A publication experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17A
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7a-campaign.json
+~~~
+
+The [R1.7A review](docs/R1.7A.md) compares the packed rebuild writers with opt-in immutable sibling-range updates across the R1.6 query controls, edit batches and root-size sweeps. The incremental tree choices in the Scenarios tab display publication work at the same scenario revision.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

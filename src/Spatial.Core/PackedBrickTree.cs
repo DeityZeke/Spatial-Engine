@@ -5,19 +5,20 @@ namespace SpatialLab;
 
 internal enum TreeLayout { Octree, Wide64 }
 
-internal readonly record struct TreeNode(ulong Presence, ulong Full, int ChildBase);
+internal readonly record struct TreeNode(ulong Presence, ulong Full, int ChildBase) : ITreeBranch;
 
 internal readonly record struct TreeMemory(
     int Roots, int Nodes, int ResidentBricks, int NonresidentBricks, long OccupiedVoxels,
-    long NodeBytes, long TerminalBytes);
+    long NodeBytes, long TerminalBytes, int Groups = 0);
 
-internal sealed class PackedTreeRoot
+internal sealed class PackedTreeRoot : ITreeRoot<PackedCursor>
 {
     public readonly TreeNode[] Nodes;
     public readonly BrickEntry[] Terminals;
-    public readonly GridBounds Bounds;
-    public readonly bool Full;
-    public readonly TreeMemory Memory;
+    public GridBounds Bounds { get; }
+    public bool Full { get; }
+    public TreeMemory Memory { get; }
+    public PackedCursor Cursor => new(this);
 
     private PackedTreeRoot(TreeNode[] nodes, BrickEntry[] terminals, GridBounds bounds, bool full,
         int resident, long occupied)
@@ -142,7 +143,7 @@ internal sealed class PackedTreeRoot
     private static int KeyAt(UInt128 key, int shift, int fanout) =>
         (int)(key >> (shift * 3) & (uint)(fanout - 1));
 
-    private static UInt128 MortonKey(GridPoint brick, long mask)
+    internal static UInt128 MortonKey(GridPoint brick, long mask)
     {
         UInt128 key = 0;
         long x = brick.X & mask, y = brick.Y & mask, z = brick.Z & mask;

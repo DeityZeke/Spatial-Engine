@@ -7,17 +7,23 @@ internal sealed class ComparisonWorld
     private readonly SparseBrickGrid? _flat;
     private readonly HierarchicalBrickGrid? _tree;
 
-    public ComparisonWorld(DomainLattice lattice, ComparedBackend backend)
+    public ComparisonWorld(DomainLattice lattice, ComparedBackend backend, bool incremental = false)
     {
         Backend = backend;
         if (backend == ComparedBackend.BrickGrid)
             _flat = new SparseBrickGrid(lattice);
         else
-            _tree = new HierarchicalBrickGrid(lattice, backend == ComparedBackend.Octree ? TreeLayout.Octree : TreeLayout.Wide64);
+            _tree = new HierarchicalBrickGrid(lattice, backend == ComparedBackend.Octree ? TreeLayout.Octree : TreeLayout.Wide64, incremental);
     }
 
     public ComparedBackend Backend { get; }
     public ComparedSnapshot Published => new(_flat?.Published, _tree?.Published);
+
+    public void TracePublication(TreePublicationTrace? trace)
+    {
+        if (_tree is { } tree)
+            tree.Trace = trace;
+    }
 
     public ComparedSnapshot Publish() => new(_flat?.Publish(), _tree?.Publish());
 

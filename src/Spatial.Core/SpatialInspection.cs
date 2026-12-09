@@ -91,33 +91,47 @@ internal sealed partial class TreeSnapshot
     {
         ValidateLimits(displayDepth, 0);
         var report = new RegionInspection(regions, visible);
-        foreach (var (rootKey, root) in _roots)
-        {
-            var min = TreeCoordinates.RootMin(rootKey, Lattice.MaxDepth);
-            if (BrickCoordinates.Overlaps(visible, TreeCoordinates.Box(min, 1L << Lattice.MaxDepth)))
-                Describe(root, min, 0, 0, 0, displayDepth, virtuals, implicitChildren, ref report);
-            if (report.Truncated)
-                break;
-        }
+        if (SiblingRoots is { } siblings)
+            DescribeRoots<SiblingTreeRoot, SiblingCursor, SiblingNode>(siblings, visible, displayDepth, virtuals, implicitChildren, ref report);
+        else
+            DescribeRoots<PackedTreeRoot, PackedCursor, TreeNode>(PackedRoots!, visible, displayDepth, virtuals, implicitChildren, ref report);
         return new InspectionResult(report.Count, report.Truncated);
     }
 
-    private void Describe(PackedTreeRoot root, GridPoint min, int depth, int physical, int index, int limit,
+    private void DescribeRoots<TRoot, TCursor, TBranch>(Dictionary<GridPoint, TRoot> roots, GridBounds visible,
+        int displayDepth, bool virtuals, bool implicitChildren, ref RegionInspection report)
+        where TRoot : class, ITreeRoot<TCursor>
+        where TCursor : struct, ITreeCursor<TCursor, TBranch>
+        where TBranch : struct, ITreeBranch
+    {
+        foreach (var (rootKey, root) in roots)
+        {
+            var min = TreeCoordinates.RootMin(rootKey, Lattice.MaxDepth);
+            if (BrickCoordinates.Overlaps(visible, TreeCoordinates.Box(min, 1L << Lattice.MaxDepth)))
+                Describe<TCursor, TBranch>(root.Cursor, min, 0, 0, displayDepth, virtuals, implicitChildren, ref report);
+            if (report.Truncated)
+                break;
+        }
+    }
+
+    private void Describe<TCursor, TBranch>(TCursor cursor, GridPoint min, int depth, int physical, int limit,
         bool virtuals, bool implicitChildren, ref RegionInspection report)
+        where TCursor : struct, ITreeCursor<TCursor, TBranch>
+        where TBranch : struct, ITreeBranch
     {
         var bounds = TreeCoordinates.Box(min, 1L << (Lattice.MaxDepth - depth));
         if (!BrickCoordinates.Overlaps(report.Visible, bounds))
             return;
         if (depth == BrickDepth)
         {
-            report.Terminal(bounds, root.Terminals[index], depth, physical, Lattice.MaxDepth, limit, virtuals);
+            report.Terminal(bounds, cursor.Terminal, depth, physical, Lattice.MaxDepth, limit, virtuals);
             return;
         }
 
         int step = Math.Min(MaxStep, BrickDepth - depth);
         int next = depth + step;
         int shift = Lattice.MaxDepth - next;
-        var node = root.Nodes[index];
+        var node = cursor.Branch;
         report.Add(new SpatialRegion(bounds, SpatialRegionKind.Branch, depth, physical, next, node.Presence, node.Full));
         if (step == 2 && virtuals && depth + 1 <= limit)
         {
@@ -140,7 +154,7 @@ internal sealed partial class TreeSnapshot
             ulong bit = 1UL << key;
             var child = TreeCoordinates.ChildMin(min, key, shift);
             if ((node.Presence & bit) != 0)
-                Describe(root, child, next, physical + 1, TreeCoordinates.ChildIndex(node, bit), limit,
+                Describe<TCursor, TBranch>(cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit)), child, next, physical + 1, limit,
                     virtuals, implicitChildren, ref report);
             else
                 report.Add(new SpatialRegion(TreeCoordinates.Box(child, 1L << shift), SpatialRegionKind.ImplicitEmpty, next, -1, next));

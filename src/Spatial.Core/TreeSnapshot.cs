@@ -4,19 +4,37 @@ namespace SpatialLab;
 
 internal sealed partial class TreeSnapshot
 {
-    private readonly Dictionary<GridPoint, PackedTreeRoot> _roots;
+    internal Dictionary<GridPoint, PackedTreeRoot>? PackedRoots { get; }
+    internal Dictionary<GridPoint, SiblingTreeRoot>? SiblingRoots { get; }
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, PackedTreeRoot> roots,
         long revision, TreePublication publication)
     {
         Lattice = lattice;
         Layout = layout;
-        _roots = roots;
+        PackedRoots = roots;
         Revision = revision;
         Publication = publication;
+        (Bounds, Memory) = Summarize<PackedTreeRoot, PackedCursor>(roots);
+    }
+
+    internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, SiblingTreeRoot> roots,
+        long revision, TreePublication publication, int writtenGroups = 0)
+    {
+        Lattice = lattice;
+        Layout = layout;
+        SiblingRoots = roots;
+        Revision = revision;
+        (Bounds, Memory) = Summarize<SiblingTreeRoot, SiblingCursor>(roots);
+        Publication = publication with { ReusedGroups = Memory.Groups - writtenGroups };
+    }
+
+    private static (GridBounds Bounds, TreeMemory Memory) Summarize<TRoot, TCursor>(Dictionary<GridPoint, TRoot> roots)
+        where TRoot : class, ITreeRoot<TCursor>
+    {
         var bounds = BrickCoordinates.EmptyBounds;
         long voxels = 0, nodeBytes = 0, terminalBytes = 0;
-        int nodes = 0, resident = 0, unavailable = 0;
+        int nodes = 0, resident = 0, unavailable = 0, groups = 0;
         foreach (var root in roots.Values)
         {
             bounds = BrickCoordinates.Union(bounds, root.Bounds);
@@ -27,9 +45,9 @@ internal sealed partial class TreeSnapshot
             voxels += memory.OccupiedVoxels;
             nodeBytes += memory.NodeBytes;
             terminalBytes += memory.TerminalBytes;
+            groups += memory.Groups;
         }
-        Memory = new TreeMemory(roots.Count, nodes, resident, unavailable, voxels, nodeBytes, terminalBytes);
-        Bounds = bounds;
+        return (bounds, new TreeMemory(roots.Count, nodes, resident, unavailable, voxels, nodeBytes, terminalBytes, groups));
     }
 
     public DomainLattice Lattice { get; }
@@ -40,10 +58,6 @@ internal sealed partial class TreeSnapshot
     public TreePublication Publication { get; }
     public int BrickDepth => Lattice.MaxDepth - 2;
     public int MaxStep => Layout == TreeLayout.Octree ? 1 : 2;
-
-    public bool TryGetRoot(GridPoint key, out PackedTreeRoot root) => _roots.TryGetValue(key, out root!);
-
-    internal Dictionary<GridPoint, PackedTreeRoot> CopyRoots() => new(_roots);
 
     public PointOccupancy GetCell(GridPoint cell)
     {
@@ -62,22 +76,14 @@ internal sealed partial class TreeSnapshot
 
     internal BrickEntry FindBrick(GridPoint brick)
     {
-        if (!TryGetRoot(TreeCoordinates.RootOf(brick, BrickDepth), out var root))
-            return default;
-
-        int remaining = BrickDepth;
-        int index = 0;
-        while (remaining != 0)
-        {
-            int step = Math.Min(remaining, MaxStep);
-            remaining -= step;
-            var node = root.Nodes[index];
-            ulong bit = 1UL << TreeCoordinates.Key(brick, remaining, step);
-            if ((node.Presence & bit) == 0)
-                return default;
-            index = TreeCoordinates.ChildIndex(node, bit);
-        }
-        return root.Terminals[index];
+        var key = TreeCoordinates.RootOf(brick, BrickDepth);
+        if (SiblingRoots is { } siblings)
+            return siblings.TryGetValue(key, out var sibling)
+                ? TreeReadStorage.Find<SiblingCursor, SiblingNode>(sibling.Cursor, brick, BrickDepth, MaxStep)
+                : default;
+        return PackedRoots!.TryGetValue(key, out var packed)
+            ? TreeReadStorage.Find<PackedCursor, TreeNode>(packed.Cursor, brick, BrickDepth, MaxStep)
+            : default;
     }
 
     public RegionResult Classify(CellAddress address, int? maxInspectionDepth = null, int maxRegions = int.MaxValue)
@@ -89,12 +95,23 @@ internal sealed partial class TreeSnapshot
             return new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
         if (maxRegions-- == 0)
             return new RegionResult(RegionOccupancy.Unresolved, QueryStop.WorkBudget);
-        if (!TryGetRoot(address.Root, out var root) || !BrickCoordinates.Overlaps(footprint, root.Bounds))
+        return SiblingRoots is { } siblings
+            ? Classify<SiblingTreeRoot, SiblingCursor, SiblingNode>(siblings, address.Root, footprint, cap, maxRegions)
+            : Classify<PackedTreeRoot, PackedCursor, TreeNode>(PackedRoots!, address.Root, footprint, cap, maxRegions);
+    }
+
+    private RegionResult Classify<TRoot, TCursor, TBranch>(Dictionary<GridPoint, TRoot> roots,
+        GridPoint key, GridBounds footprint, int cap, int work)
+        where TRoot : class, ITreeRoot<TCursor>
+        where TCursor : struct, ITreeCursor<TCursor, TBranch>
+        where TBranch : struct, ITreeBranch
+    {
+        if (!roots.TryGetValue(key, out var root) || !BrickCoordinates.Overlaps(footprint, root.Bounds))
             return new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
 
-        var min = TreeCoordinates.RootMin(address.Root, Lattice.MaxDepth);
+        var min = TreeCoordinates.RootMin(key, Lattice.MaxDepth);
         UInt128 count = 0;
-        var stop = Count(root, footprint, min, 0, 0, root.Full, cap, ref maxRegions, ref count);
+        var stop = Count<TCursor, TBranch>(root.Cursor, footprint, min, 0, root.Full, cap, ref work, ref count);
         if (stop != QueryStop.Complete)
             return new RegionResult(RegionOccupancy.Unresolved, stop);
 
@@ -110,8 +127,10 @@ internal sealed partial class TreeSnapshot
         ArgumentOutOfRangeException.ThrowIfNegative(work);
     }
 
-    private QueryStop Count(PackedTreeRoot root, GridBounds footprint, GridPoint min, int depth, int index,
+    private QueryStop Count<TCursor, TBranch>(TCursor cursor, GridBounds footprint, GridPoint min, int depth,
         bool full, int cap, ref int work, ref UInt128 count)
+        where TCursor : struct, ITreeCursor<TCursor, TBranch>
+        where TBranch : struct, ITreeBranch
     {
         int shift = Lattice.MaxDepth - depth;
         if (full)
@@ -126,7 +145,7 @@ internal sealed partial class TreeSnapshot
 
         if (depth == BrickDepth)
         {
-            var terminal = root.Terminals[index];
+            var terminal = cursor.Terminal;
             if (terminal.Nonresident)
                 return QueryStop.Nonresident;
             if (cap < Lattice.MaxDepth)
@@ -140,9 +159,9 @@ internal sealed partial class TreeSnapshot
         if (next > cap)
             return QueryStop.InspectionDepth;
         int childShift = Lattice.MaxDepth - next;
-        var node = root.Nodes[index];
+        var node = cursor.Branch;
         ulong bits = node.Presence;
-        int child = node.ChildBase;
+        int child = 0;
         while (bits != 0)
         {
             int key = BitOperations.TrailingZeroCount(bits);
@@ -152,7 +171,7 @@ internal sealed partial class TreeSnapshot
                 if (work-- == 0)
                     return QueryStop.WorkBudget;
 
-                var stop = Count(root, footprint, childMin, next, child, (node.Full & (1UL << key)) != 0, cap, ref work, ref count);
+                var stop = Count<TCursor, TBranch>(cursor.Child(node, child), footprint, childMin, next, (node.Full & (1UL << key)) != 0, cap, ref work, ref count);
                 if (stop != QueryStop.Complete)
                     return stop;
             }

@@ -19,6 +19,10 @@ function Read-Evidence($path) {
 
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
+$publicationStudy = $evidence.Metadata.Checkpoint -eq 'R1.7A'
+if ($publicationStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
+    $OutputDirectory = 'artifacts/r1.7a-report'
+}
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
     $expected = @($workers | Where-Object Group -in @('E', 'F'))
@@ -96,6 +100,25 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         $row.RemovedKiB = $case.Work.Diagnostic.ReservedBytesRecoveredOnRemoval / 1KB
         $row.RebuiltBricks = $case.Work.Diagnostic.BricksRebuiltPerPublication
     }
+    if ($publicationStudy) {
+        $row.GroupHeadersKiB = $case.Memory.InternalSlots.GroupHeaderEstimateBytes / 1KB
+        $diagnostic = $case.Work.Diagnostic
+        foreach ($name in @('TerminalsChanged', 'PathsVisited', 'BranchGroupsWritten', 'TerminalGroupsWritten', 'BranchSlotsWritten',
+            'TerminalSlotsWritten', 'ChangedMasks', 'UnchangedMasks', 'GroupsReused', 'BoundsNodesVisited')) {
+            $row[$name] = $diagnostic.Incremental.$name
+        }
+        if ($diagnostic.Instrumented) {
+            foreach ($name in $diagnostic.Instrumented.PSObject.Properties.Name) {
+                $row[$name] = Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.Instrumented.$name })
+            }
+        } else {
+            foreach ($name in @('StageLookupNs', 'StageTerminalNs', 'StagePendingNs', 'StageRootCopyNs', 'StageBricksCopied',
+                'EditOrderingNs', 'LocalUpdateNs', 'SummaryNs', 'RootBoundsNs', 'DirectoryCopyNs', 'SnapshotScanNs',
+                'DirectoryRootsCopied', 'GlobalRootsScanned')) {
+                $row[$name] = $null
+            }
+        }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -103,7 +126,12 @@ $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInf
 # Windows PowerShell's .NET Framework chart control provides repeatable local PNGs without extra packages.
 Add-Type -AssemblyName System.Windows.Forms.DataVisualization
 Add-Type -AssemblyName System.Drawing
-$colors = @{ BrickGrid = '#2662a8'; Octree = '#b95319'; Wide64 = '#13866a' }
+$colors = @{ BrickGrid = '#2662a8'; Octree = '#b95319'; Wide64 = '#13866a'
+    OctreeIncremental = '#d3830e'; Wide64Incremental = '#6550ad' }
+$names = @{ BrickGrid = 'Brick grid'; Octree = 'Octree rebuild'; Wide64 = '64-tree rebuild'
+    OctreeIncremental = 'Octree incremental'; Wide64Incremental = '64-tree incremental' }
+$plotBackends = @('BrickGrid', 'Octree', 'Wide64')
+if ($publicationStudy) { $plotBackends += @('OctreeIncremental', 'Wide64Incremental') }
 
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
     if (@($series | Where-Object { $_.Rows.Count -gt 0 }).Count -eq 0) { return }
@@ -151,16 +179,29 @@ function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [swi
 }
 
 function Series($group, $cases, $x, $y) {
-    foreach ($backend in @('BrickGrid', 'Octree', 'Wide64')) {
+    foreach ($backend in $plotBackends) {
         for ($i = 0; $i -lt $cases.Count; $i++) {
             $case = $cases[$i]
-            $label = if ($cases.Count -eq 1) { $backend } else { "$backend $case" }
+            $name = if ($publicationStudy) { $names[$backend] } else { $backend }
+            $label = if ($cases.Count -eq 1) { $name } else { "$name $case" }
             @{ Backend = $backend; Label = $label; Dashed = $i -gt 0; X = $x; Y = $y
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
 }
 
+if ($publicationStudy) {
+    Save-Plot 'dirty-root' 'One edit as the dirty root grows' 'Occupied bricks in the edited root (log)' 'Edit-to-visible latency (ns, log)' (Series G @('same-root-bricks') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'root-directory' 'One edit as the root directory grows' 'Populated roots (log)' 'Edit-to-visible latency (ns, log)' (Series G @('populated-roots') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'local-batch' 'Local edit batch size' 'Edits per publication (log)' 'Edit-to-visible latency (ns, log)' (Series E @('local') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'scattered-batch' 'Scattered edit batch size' 'Edits per publication (log)' 'Edit-to-visible latency (ns, log)' (Series E @('scattered') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'read-regression' 'Late-hit ray as the distance grows' 'Inter-marker separation (bricks, log)' 'Latency (ns/ray, log)' (Series A @('late-Closest') Axis MedianNs) -LogX -LogY
+    Save-Plot 'live-storage' 'Managed live heap versus resident data' 'Unrelated resident bricks (log)' 'Managed live delta (MiB, log)' (Series B @('local-point') Axis ManagedLiveMiB) -LogX -LogY
+    Save-Plot 'short-mixed' 'Short mixed trace, 16 local edits per publication' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('local-batch16') Axis MedianNs) -LogX -LogY
+    Save-Plot 'long-mixed' 'Long mixed trace, 16 local edits per publication' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('long-local-batch16') Axis MedianNs) -LogX -LogY
+    Write-Output $outputPath
+    return
+}
 Save-Plot 'spacing' 'Late hits and misses across empty space' 'Inter-marker separation (four-cell bricks, log)' 'Latency (ns/ray, log)' (Series A @('late-Closest', 'miss-Closest') Axis MedianNs) -LogX -LogY
 Save-Plot 'resident-latency' 'Fixed local room and full-dataset shuffled rays' 'Unrelated resident bricks (log)' 'Latency (ns/ray, log)' (Series B @('local-ray', 'shuffled-ray') Axis MedianNs) -LogX -LogY
 Save-Plot 'resident-storage' 'Published storage versus occupied voxels' 'Occupied voxels (log)' 'Calculated reserved backing slots (MiB, log)' (Series B @('local-point') OccupiedVoxels ReservedMiB) -LogX -LogY

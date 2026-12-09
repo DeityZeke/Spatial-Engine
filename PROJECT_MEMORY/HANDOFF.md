@@ -6,11 +6,13 @@ Updated 2026-12-08.
 
 The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
 
-R1.6 has reached its review boundary. The [R1.6 review](../docs/R1.6.md) records the six-group campaign, exact and capped proof coverage, mutation phase timings, memory accounting and the prioritized R1.7 experiments. The first 54 workers and the final 18 E/F workers passed. The Scenarios tab shows calculated backing slots for the selected published snapshot. Kernel correctness passed 28 groups, and the Godot editor and viewer smoke passed.
+R1.7A reached its review boundary. [R1.7A](../docs/R1.7A.md) adds opt-in sibling-range path copying with immutable readers and eager traversal summaries. The Release build passed 32 test groups. The 105 campaign workers, 27 frozen R1.6 control workers and the Godot editor and viewer smoke passed. The viewer can compare both publication modes at the same scenario revision.
 
-The grid scales with empty brick probes. Both trees reduce that work substantially and still probe each empty root on the ray. Fixed local ray time stayed close across 1,024 to 4,194,304 unrelated bricks. The octree and 64-tree rebuild about 514 bricks for an unchanged mixed-parent toggle in the populated root. On the long mixed trace with 16-edit batches the crossover lies between 1 and 16 queries per edit. The short trace favors the grid throughout its measured range.
+One mixed-parent edit took 82.03 → 0.54 µs on the octree and 61.42 → 0.41 µs on the 64-tree. The incremental variants had higher cost for the 256-edit local batch, larger live memory for sparse roots, and similar reader cost to current rebuilds. The current shared traversal was 3–7% slower against frozen R1.6 group medians. At 16,384 roots, directory copying and global bounds/count scanning dominate. Both incremental trees overtake the grid on the long-ray mixed trace at one query per edit, the lowest sampled rate.
 
-The next review gate is R1.7 authorization. Start with isolated incremental maintenance and dirty-path experiments if authorized, using all three R1.6 baselines and keeping proof and historical-snapshot parity. Keep the R1.3 2.84 µs sample and R1.5 reproduction at 1.41–1.45 µs in the [R1.5 reconciliation](../docs/R1.5.md). The discrepancy remains unexplained.
+R1.7B requires separate authorization. Use packed rebuild and sibling path copying as baselines for independent SoA/AoSoA, page-granularity, compact-reference and arithmetic-versus-table trials. Keep demand-driven aggregates separate from the eager baseline. [Ideas](IDEAS.md) preserves the supplementary compact-publication, cache and future Spatial Observation and Publication module scope.
+
+The accepted [R1.6 baseline](../docs/R1.6.md) covers the wider resident sweep and spatial proofs. Keep the original R1.3 2.84 µs sample and the R1.5 reproduction at 1.41–1.45 µs in the [R1.5 reconciliation](../docs/R1.5.md). The discrepancy remains unexplained.
 
 ## Kickoff boundary
 

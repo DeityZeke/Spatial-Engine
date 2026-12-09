@@ -4,13 +4,17 @@ namespace SpatialLab;
 internal sealed class LabSession
 {
     private readonly ComparisonWorld[] _worlds;
+    private readonly ComparisonWorld[]? _incremental;
     private LabFrame? _pending;
 
-    public LabSession(LabScenario scenario)
+    public LabSession(LabScenario scenario, bool includeIncremental = false)
     {
         Scenario = scenario;
         _worlds = Enum.GetValues<ComparedBackend>().Select(backend => new ComparisonWorld(scenario.Lattice, backend)).ToArray();
-        foreach (var world in _worlds)
+        if (includeIncremental)
+            _incremental = [new ComparisonWorld(scenario.Lattice, ComparedBackend.Octree, incremental: true),
+                new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, incremental: true)];
+        foreach (var world in Worlds())
         {
             Apply(world, scenario.Initial);
             world.Publish();
@@ -26,7 +30,14 @@ internal sealed class LabSession
     public bool HasPending => _pending.HasValue;
     public string NextName => Scenario.Frames[NextFrame].Name;
 
-    public ComparedSnapshot Snapshot(ComparedBackend backend) => _worlds[(int)backend].Published;
+    public ComparedSnapshot Snapshot(ComparedBackend backend) => Snapshot(backend, incremental: false);
+
+    public ComparedSnapshot Snapshot(ComparedBackend backend, bool incremental) =>
+        incremental && backend != ComparedBackend.BrickGrid
+            ? (_incremental ?? throw new InvalidOperationException("Incremental comparison was not enabled."))[(int)backend - 1].Published
+            : _worlds[(int)backend].Published;
+
+    private IEnumerable<ComparisonWorld> Worlds() => _incremental is null ? _worlds : _worlds.Concat(_incremental);
 
     public void Stage()
     {
@@ -34,7 +45,7 @@ internal sealed class LabSession
             return;
 
         var frame = Scenario.Frames[NextFrame];
-        foreach (var world in _worlds)
+        foreach (var world in Worlds())
             Apply(world, frame.Edits);
         _pending = frame;
     }
@@ -44,7 +55,7 @@ internal sealed class LabSession
         if (_pending is not { } pending)
             return;
 
-        foreach (var world in _worlds)
+        foreach (var world in Worlds())
             world.Publish();
         Reference.Apply(pending.Edits);
         PublishedFrames++;

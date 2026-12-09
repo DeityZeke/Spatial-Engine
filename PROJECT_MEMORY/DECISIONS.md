@@ -42,6 +42,14 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Compare work caps through proof coverage and elapsed time at each backend's own units. Preserve exact any-hit versus closest-hit semantics and report a verified candidate separately from an unresolved proof.
 - Keep the shard-copy and dirty-root publication baselines for R1.7 experiments. Use both mixed ray lengths and the measured crossover bracket. The [campaign review](../docs/R1.6.md#r17-experiment-order) records retention criteria.
 
+## R1.7A decisions
+
+- Keep both immutable path-copy writers opt-in and retain the brick grid and packed dirty-root rebuild controls. Presence and full masks remain eager. Stable aggregate signals avoid bit changes while the physical publication path still shares or replaces references.
+- Count dirty-root rebuild work separately from root-directory copying and the all-roots metadata scan. Keep directory optimization separate from root traversal acceleration.
+- Treat demand-driven aggregates as a separate experiment after the eager baseline. Use dependency identity and safe historical readers to evaluate cache validity and reclamation.
+- Keep independent logical addresses and selectable consumer resolutions across storage layouts. Spatial Observation and Publication is optional future work with its own correctness oracle, benchmarks and viewer overlays. Object membership is a separate optional channel. The publication kernel can consume spatial results through that boundary.
+- Use measured storage, complete workload and proof parity results to choose among compact references, paged storage, columnar layout and precomputation. The [R1.7A review](../docs/R1.7A.md#decision-and-r17b-scope) records the proposed order and controls.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

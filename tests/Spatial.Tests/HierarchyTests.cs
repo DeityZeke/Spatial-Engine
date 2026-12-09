@@ -118,9 +118,10 @@ internal static class HierarchyTests
     {
         for (int maxDepth = 2; maxDepth <= 6; maxDepth++)
         foreach (var layout in new[] { TreeLayout.Octree, TreeLayout.Wide64 })
+        foreach (bool incremental in new[] { false, true })
         {
             var lattice = new DomainLattice(maxDepth, maxDepth, maxDepth, maxDepth);
-            var tree = new HierarchicalBrickGrid(lattice, layout);
+            var tree = new HierarchicalBrickGrid(lattice, layout, incremental);
             int width = 1 << (maxDepth - 2);
             for (int z = 0; z < width; z++)
             for (int y = 0; y < width; y++)

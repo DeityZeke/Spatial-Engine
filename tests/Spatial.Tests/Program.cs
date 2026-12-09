@@ -29,6 +29,10 @@ var tests = new (string Name, Action Run)[]
     ("Independent scenario scaling controls", ScenarioTests.IndependentScenarioControls),
     ("Shared backing storage across snapshots", CampaignDiagnosticsTests.SnapshotAccounting),
     ("Uniform any-hit diagnostic modes", CampaignDiagnosticsTests.UniformAnyTrace),
+    ("Incremental randomized publications and capped proof parity", IncrementalTreeTests.RandomizedPublications),
+    ("Incremental deduplicated paths, exact summaries and shared storage", IncrementalTreeTests.DeduplicatedPathsAndSummaries),
+    ("Incremental extrema, availability and rejected writes", IncrementalTreeTests.ExtremaAndRejectedWrites),
+    ("Incremental concurrent historical readers", IncrementalTreeTests.ConcurrentHistoricalReaders),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

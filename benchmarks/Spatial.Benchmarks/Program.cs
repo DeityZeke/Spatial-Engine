@@ -29,6 +29,15 @@ if (args is ["r1.6-worker", var group, var backend, var memoryMiB, var maxReside
     Campaign.Run(group, Enum.Parse<ComparedBackend>(backend), int.Parse(memoryMiB), int.Parse(maxResident));
     return;
 }
+if (args is ["r1.7a-worker", var phase, var implementation, var memoryBudget, var maximumResident])
+{
+    const string suffix = "Incremental";
+    bool incremental = implementation.EndsWith(suffix, StringComparison.Ordinal);
+    string name = incremental ? implementation[..^suffix.Length] : implementation;
+    Campaign.Run(phase, Enum.Parse<ComparedBackend>(name), int.Parse(memoryBudget), int.Parse(maximumResident),
+        incremental, publicationStudy: true);
+    return;
+}
 if (args is ["replay", .. var replayOptions])
 {
     ScenarioBenchmarks.Replay(replayOptions);

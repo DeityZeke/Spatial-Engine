@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace SpatialLab;
 
-internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit)
+internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -14,9 +14,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private readonly List<Result> _results = [];
     private readonly List<object> _skips = [];
 
-    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident)
+    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false)
     {
-        var worker = new Campaign(backend, memoryMiB * 1024L * 1024);
+        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -25,6 +25,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "D": worker.Resolution(); break;
             case "E": worker.Edits(false); break;
             case "F": worker.Edits(true); break;
+            case "G": worker.MutationScale(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -32,14 +33,14 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         var json = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            Group = group, Backend = backend, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Group = group, Backend = backend, Incremental = incremental, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             Cases = worker._results, Skips = worker._skips
         }, json));
     }
 
-    private ComparisonWorld World() => new(Lattice, backend);
+    private ComparisonWorld World() => new(Lattice, backend, incremental);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
@@ -132,6 +133,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private static object Memory(ComparedSnapshot snapshot, long managedBaseline)
     {
         using var process = Process.GetCurrentProcess();
+        long managedLive = GC.GetTotalMemory(true) - managedBaseline;
         var accounting = new SnapshotAccounting();
         Account(snapshot, accounting);
         int unavailable = snapshot.Flat?.Memory.NonresidentBricks ?? snapshot.Tree!.Memory.NonresidentBricks;
@@ -147,7 +149,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             ReservedBytesPerVoxel = occupied == 0 ? (double?)null : (double)accounting.ReservedBytes / occupied,
             ReservedBytesPerResidentBrick = bricks == 0 ? (double?)null : (double)accounting.ReservedBytes / bricks,
             DescriptorBytesPerNode = nodes == 0 ? (double?)null : (double)accounting.NodeBytes / nodes,
-            ManagedLiveDeltaBytes = GC.GetTotalMemory(true) - managedBaseline,
+            ManagedLiveDeltaBytes = managedLive, SiblingGroups = snapshot.Tree?.Memory.Groups,
             WorkingSetBytes = process.WorkingSet64, PrivateBytes = process.PrivateMemorySize64
         };
     }

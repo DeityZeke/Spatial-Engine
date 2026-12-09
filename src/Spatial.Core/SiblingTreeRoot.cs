@@ -1,0 +1,285 @@
+using System.Diagnostics;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+
+namespace SpatialLab;
+
+internal readonly record struct BrickChange(UInt128 Key, GridPoint Brick, BrickEntry Before, BrickEntry After);
+
+// Publishable arrays are owned by one sibling range and never changed after publication.
+internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory memory, bool full)
+    : ITreeRoot<SiblingCursor>
+{
+    public Array Group { get; } = group;
+    public GridBounds Bounds { get; } = bounds;
+    public TreeMemory Memory { get; } = memory;
+    public bool Full { get; } = full;
+    public SiblingCursor Cursor => new(Group);
+
+    public static SiblingTreeRoot? Update(SiblingTreeRoot? before, ReadOnlySpan<BrickChange> edits,
+        GridPoint rootMin, int depth, int maxStep, ref TreeUpdateWork work, TreePublicationTrace? trace)
+    {
+        var previous = before?.Memory ?? default;
+        int resident = previous.ResidentBricks, unavailable = previous.NonresidentBricks;
+        long occupied = previous.OccupiedVoxels;
+        var bounds = before?.Bounds ?? BrickCoordinates.EmptyBounds;
+        bool rescan = false;
+        foreach (var edit in edits)
+        {
+            resident += Resident(edit.After) - Resident(edit.Before);
+            unavailable += Unavailable(edit.After) - Unavailable(edit.Before);
+            occupied += edit.After.Block.Count - edit.Before.Block.Count;
+            var brickBounds = BrickCoordinates.BoundsOf(edit.Brick);
+            if (edit.After.Kind != BrickKind.Empty)
+                bounds = BrickCoordinates.Union(bounds, brickBounds);
+            else if (!rescan)
+                rescan = TouchesFace(brickBounds, bounds);
+        }
+
+        int terminals = resident + unavailable;
+        int oldTerminals = previous.ResidentBricks + previous.NonresidentBricks;
+        work.TerminalsChanged += edits.Length;
+        if (terminals == 0)
+        {
+            work.NodesRetired += previous.Nodes;
+            return null;
+        }
+
+        Array group;
+        bool full;
+        int nodes = previous.Nodes;
+        int groups = previous.Groups;
+        if (depth == 0)
+        {
+            group = new[] { edits[0].After };
+            full = IsFull(edits[0].After);
+            work.TerminalGroupsWritten++;
+            work.TerminalSlotsWritten++;
+            groups = 1;
+        }
+        else
+        {
+            var oldRoot = before is null ? default : before.Cursor.Branch;
+            int oldCreated = work.NodesCreated, oldRetired = work.NodesRetired;
+            int groupDelta = 0;
+            var root = UpdateBranch(oldRoot, edits, depth, maxStep, 0, ref groupDelta, ref work, trace, out _);
+            group = new[] { root };
+            work.BranchGroupsWritten++;
+            work.BranchSlotsWritten++;
+            nodes += work.NodesCreated - oldCreated - (work.NodesRetired - oldRetired);
+            groups += groupDelta;
+            if (oldTerminals == 0)
+            {
+                nodes++;
+                groups++;
+                work.NodesCreated++;
+            }
+            full = root.Full == FanoutMask(Math.Min(depth, maxStep));
+        }
+
+        if (rescan)
+        {
+            long start = trace is null ? 0 : Stopwatch.GetTimestamp();
+            bounds = FindBounds(new SiblingCursor(group), rootMin, depth, maxStep, ref work);
+            if (trace is not null)
+                trace.RootBoundsTicks += Stopwatch.GetTimestamp() - start;
+        }
+
+        var memory = new TreeMemory(1, nodes, resident, unavailable, occupied,
+            (long)nodes * Unsafe.SizeOf<SiblingNode>(), (long)terminals * Unsafe.SizeOf<BrickEntry>(), groups);
+        return new SiblingTreeRoot(group, bounds, memory, full);
+    }
+
+    private static SiblingNode UpdateBranch(SiblingNode previous, ReadOnlySpan<BrickChange> edits,
+        int remaining, int maxStep, int level, ref int groupDelta, ref TreeUpdateWork work,
+        TreePublicationTrace? trace, out bool fullChanged)
+    {
+        int step = Math.Min(remaining, maxStep);
+        int shift = remaining - step;
+        int keyCount = 1 << (3 * step);
+        uint keyMask = (uint)(keyCount - 1);
+        ulong fullMask = FanoutMask(step);
+        work.PathsVisited++;
+        if (shift == 0)
+        {
+            long start = trace is null ? 0 : Stopwatch.GetTimestamp();
+            ulong nextPresence = previous.Presence;
+            ulong nextFull = previous.Full;
+            foreach (var edit in edits)
+            {
+                ulong bit = 1UL << KeyAt(edit.Key, shift, keyMask);
+                UpdateBit(ref nextPresence, bit, edit.After.Kind != BrickKind.Empty);
+                UpdateBit(ref nextFull, bit, IsFull(edit.After));
+            }
+            fullChanged = FullChanged(previous.Full, nextFull, fullMask);
+            RecordSummary(previous, nextPresence, nextFull, level, ref work);
+            if (trace is not null)
+                trace.SummaryTicks += Stopwatch.GetTimestamp() - start;
+
+            var entries = new BrickEntry[BitOperations.PopCount(nextPresence)];
+            var oldEntries = previous.Children as BrickEntry[];
+            int editIndex = 0, index = 0;
+            for (ulong bits = nextPresence; bits != 0; bits &= bits - 1)
+            {
+                int key = BitOperations.TrailingZeroCount(bits);
+                ulong bit = 1UL << key;
+                while (editIndex < edits.Length && KeyAt(edits[editIndex].Key, shift, keyMask) < key)
+                    editIndex++;
+                entries[index++] = editIndex < edits.Length && KeyAt(edits[editIndex].Key, shift, keyMask) == key
+                    ? edits[editIndex].After
+                    : oldEntries![TreeReadStorage.Rank(previous.Presence, bit)];
+            }
+
+            if (entries.Length != 0)
+            {
+                work.TerminalGroupsWritten++;
+                work.TerminalSlotsWritten += entries.Length;
+            }
+            AdjustGroups(previous.Presence, nextPresence, ref groupDelta);
+            return new SiblingNode(nextPresence, nextFull, entries);
+        }
+
+        ulong possible = previous.Presence;
+        foreach (var edit in edits)
+            possible |= 1UL << KeyAt(edit.Key, shift, keyMask);
+        var children = new SiblingNode[BitOperations.PopCount(possible)];
+        var oldChildren = previous.Children as SiblingNode[];
+        ulong presence = previous.Presence, full = previous.Full;
+        int first = 0, written = 0;
+        for (ulong bits = possible; bits != 0; bits &= bits - 1)
+        {
+            int key = BitOperations.TrailingZeroCount(bits);
+            ulong bit = 1UL << key;
+            bool existed = (previous.Presence & bit) != 0;
+            var child = existed ? oldChildren![TreeReadStorage.Rank(previous.Presence, bit)] : default;
+            int end = first;
+            while (end < edits.Length && KeyAt(edits[end].Key, shift, keyMask) == key)
+                end++;
+
+            if (end != first)
+            {
+                var updated = UpdateBranch(child, edits[first..end], shift, maxStep, level + step, ref groupDelta, ref work,
+                    trace, out bool childFullChanged);
+                long start = trace is null ? 0 : Stopwatch.GetTimestamp();
+                bool exists = updated.Presence != 0;
+                if (exists != existed)
+                {
+                    if (exists)
+                        work.NodesCreated++;
+                    else
+                        work.NodesRetired++;
+                    UpdateBit(ref presence, bit, exists);
+                }
+                if (childFullChanged)
+                    full ^= bit;
+                if (trace is not null)
+                    trace.SummaryTicks += Stopwatch.GetTimestamp() - start;
+                child = updated;
+            }
+
+            if (child.Presence != 0)
+                children[written++] = child;
+            first = end;
+        }
+
+        work.BranchSlotsWritten += written;
+        if (written != children.Length)
+        {
+            Array.Resize(ref children, written);
+            work.BranchSlotsWritten += written;
+        }
+        if (written != 0)
+            work.BranchGroupsWritten++;
+        AdjustGroups(previous.Presence, presence, ref groupDelta);
+        long summaryStart = trace is null ? 0 : Stopwatch.GetTimestamp();
+        fullChanged = FullChanged(previous.Full, full, fullMask);
+        RecordSummary(previous, presence, full, level, ref work);
+        if (trace is not null)
+            trace.SummaryTicks += Stopwatch.GetTimestamp() - summaryStart;
+        return new SiblingNode(presence, full, children);
+    }
+
+    private static void AdjustGroups(ulong before, ulong after, ref int delta)
+    {
+        if (before == 0 && after != 0)
+            delta++;
+        else if (before != 0 && after == 0)
+            delta--;
+    }
+
+    private static void RecordSummary(SiblingNode before, ulong presence, ulong full, int level, ref TreeUpdateWork work)
+    {
+        if (presence != before.Presence || full != before.Full)
+        {
+            work.ChangedMasks++;
+            work.DeepestChangedLevel = Math.Max(work.DeepestChangedLevel, level);
+        }
+        else
+        {
+            work.UnchangedMasks++;
+            work.FirstUnchangedLevel = Math.Min(work.FirstUnchangedLevel, level);
+            work.DeepestUnchangedLevel = Math.Max(work.DeepestUnchangedLevel, level);
+        }
+    }
+
+    private static bool FullChanged(ulong before, ulong after, ulong mask) =>
+        before != after && (before == mask) != (after == mask);
+
+    private static int KeyAt(UInt128 key, int shift, uint mask) => (int)(key >> (shift * 3) & mask);
+    private static ulong FanoutMask(int step) => ulong.MaxValue >> (64 - (1 << (step * 3)));
+    private static int Resident(BrickEntry entry) => entry.Kind == BrickKind.Resident ? 1 : 0;
+    private static int Unavailable(BrickEntry entry) => entry.Nonresident ? 1 : 0;
+    private static bool IsFull(BrickEntry entry) => entry.Kind == BrickKind.Resident && entry.Block.IsFull;
+
+    private static void UpdateBit(ref ulong mask, ulong bit, bool set)
+    {
+        if (set)
+            mask |= bit;
+        else
+            mask &= ~bit;
+    }
+
+    private static bool TouchesFace(GridBounds brick, GridBounds root) =>
+        brick.Min.X == root.Min.X || brick.Min.Y == root.Min.Y || brick.Min.Z == root.Min.Z
+        || brick.Max.X == root.Max.X || brick.Max.Y == root.Max.Y || brick.Max.Z == root.Max.Z;
+
+    private static GridBounds FindBounds(SiblingCursor cursor, GridPoint min, int depth, int maxStep, ref TreeUpdateWork work) =>
+        new(new GridPoint(FindEdge(cursor, min, depth, maxStep, 0, false, long.MaxValue, ref work) * 4,
+                FindEdge(cursor, min, depth, maxStep, 1, false, long.MaxValue, ref work) * 4,
+                FindEdge(cursor, min, depth, maxStep, 2, false, long.MaxValue, ref work) * 4),
+            new GridPoint((FindEdge(cursor, min, depth, maxStep, 0, true, long.MinValue, ref work) + 1) * 4,
+                (FindEdge(cursor, min, depth, maxStep, 1, true, long.MinValue, ref work) + 1) * 4,
+                (FindEdge(cursor, min, depth, maxStep, 2, true, long.MinValue, ref work) + 1) * 4));
+
+    private static long FindEdge(SiblingCursor cursor, GridPoint min, int remaining, int maxStep,
+        int axis, bool high, long best, ref TreeUpdateWork work)
+    {
+        long start = axis switch { 0 => min.X, 1 => min.Y, _ => min.Z };
+        long edge = high ? start + (1L << remaining) - 1 : start;
+        if (high ? edge <= best : edge >= best)
+            return best;
+        if (remaining == 0)
+            return edge;
+
+        work.BoundsNodesVisited++;
+        int shift = remaining - Math.Min(remaining, maxStep);
+        var node = cursor.Branch;
+        ulong bits = node.Presence;
+        while (bits != 0 && best != edge)
+        {
+            int key = high ? BitOperations.Log2(bits) : BitOperations.TrailingZeroCount(bits);
+            ulong bit = 1UL << key;
+            best = FindEdge(cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit)),
+                TreeCoordinates.ChildMin(min, key, shift), shift, maxStep, axis, high, best, ref work);
+            bits &= ~bit;
+        }
+        return best;
+    }
+}
+
+internal struct TreeUpdateWork
+{
+    public int TerminalsChanged, PathsVisited, BranchGroupsWritten, TerminalGroupsWritten, BranchSlotsWritten,
+        TerminalSlotsWritten, ChangedMasks, UnchangedMasks, NodesCreated, NodesRetired, BoundsNodesVisited,
+        FirstUnchangedLevel, DeepestUnchangedLevel, DeepestChangedLevel;
+}

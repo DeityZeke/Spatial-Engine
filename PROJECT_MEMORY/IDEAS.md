@@ -29,6 +29,32 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 - R1.7 candidate: compress chains of one occupied descendant while preserving intermediate logical queries and nonresident coverage. Check insertion splits, branch retirement and capped classification. Compare against the existing one-child empty-span ray skip, which retains all the physical descriptors.
 - Keep dirty-root rebuild as an independent reference for incremental dirty-ancestor summaries. Preserve early termination only when the aggregate being propagated is unchanged. Geometry and cache invalidation can still need revisions.
 
+## Demand-driven aggregate experiment
+
+Complete the eager R1.7A baseline before introducing cache population on reads. Compare immediate eager, batched eager, lazy cached and hybrid policies under matched operation traces. Keep traversal presence/full summaries eager in the first experiment. Stale occupancy can only be treated as requiring inspection if a later experiment uses it for traversal.
+
+Cache optional aggregate results at the logical depths requested. Test compact child-validity masks and immutable sibling group identity as alternatives to global revision invalidation. An unchanged backing group can share a cached result across snapshots. Resolution must reuse valid descendant values and resolve only missing or invalid contributions. Define separate states for absent cache, obsolete cache, spatial empty and nonresident data. A dirty-ancestor early stop is sound when all higher dependent caches were already invalidated under the same contract.
+
+Vary mutation/request ratio, publication batch size, locality, logical depth, cold and warm requests and edits in never-requested regions. Record first-request cost, hit rate, invalidation, reconstruction, version checks, memory, old-reader behavior and complete elapsed time. Authoritative bits and topology remain immutable. Any cache populated by concurrent readers is derived from the exact immutable group it represents. Defer optional consumer channels and reusable cache infrastructure until an isolated kernel fixture demonstrates a benefit.
+
+## Compact publication and spatial observation
+
+Related design research from the Spatial Publication and Distribution Kernel v3.0 addendum. The full separate proposal was unavailable for direct review. Keep SpatialLab independently usable. The publication kernel is a potential downstream consumer.
+
+| Candidate | Controlled next step |
+|---|---|
+| Reusable masks and topology | Compare shared Morton, virtual-octant, face, child-offset and depth lookup data with direct arithmetic. Reuse invariant neighborhood templates by configuration, including observers at the same logical resolution. Measure lookup footprint and cost with coherent and shuffled workloads. |
+| Implicit identity and compact storage | Derive slot, bounds, depth and child identity from address, traversal state and parent presence masks. Compare AoS, SoA/AoSoA and immutable pages with compact page-relative references. Probe page overflow, rollover, reference relocation, reuse with generation-qualified handles, and reclamation after the last reader releases a snapshot. |
+| Cache dependency identity | Use immutable group identity or a generation-qualified handle plus aggregate type, logical footprint and policy. A changed contribution needs new identity. Keep explicit dependency vectors for resources that cross independently changing groups. Validate cold and warm hits without walking the unchanged subtree. |
+| Prebuilt immutable regions | Compile canonical occupancy and acceleration data offline. Represent sparse authoritative additions, replacements and explicit removals over that base. An absent override inherits the base. Validate traversal and summaries across edits, especially carved space inside a formerly full region. |
+| Representation boundaries | Measure mutable edit storage, published kernel state, prepared consumer resources and serialized bytes separately. Reuse backing storage when the formats and lifetimes permit it. Evaluate compression in its intended access path. |
+
+**Spatial Observation and Publication** is a future optional consumer with its own runtime, independent correctness oracle, benchmarks, scenario inspector and shared renderer overlays. Keep object membership separate from solid voxel occupancy. Choose source chunks, observer footprints, rendering regions and simulation partitions by logical address and resolution. They can span, subdivide or cross physical storage nodes as needed.
+
+An initial offline demo can move entities between source regions, compare shared stationary observer membership with a brute-force oracle, and vary logical neighborhood resolution, observation cadence and change density. Show versioned regional state, subscriptions, migration, dirty sources, compatible prepared results and residency selection. Compare independently prepared results with shared queries. Measure observer reuse and demand-driven preparation without transport. A future publication adapter owns recipients, policy, encoding and delivery.
+
+Track residency, activity, observation, preparation and consumption independently. Prepared resources can be requested, produced, leased, retired and reclaimed according to their dependencies and reader lifetimes. Test this first in bounded workloads. An optional replay history and generalized scheduling are distinct follow-up decisions.
+
 ## Deferred consumer experiments
 
 - **Semantic volumes.** Test two nested regions and a third crossing region. Validate tags, deterministic rule precedence, influence composition, and changes after moving or removing one record. Compare coarse candidate indexing with exact shape membership. A single region record should cover many cells without per-cell copies.

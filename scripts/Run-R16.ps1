@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -8,12 +8,25 @@ param(
     [ValidateRange(1, 3600)] [int] $WorkerSeconds = 180,
     [ValidateRange(1, 86400)] [int] $TotalSeconds = 720,
     [string] $ReportPath = 'artifacts/r1.6-campaign.json',
+    [switch] $R17A,
     [switch] $NoBuild
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+$checkpoint = 'R1.6'
+$workerCommand = 'r1.6-worker'
 $backends = @('BrickGrid', 'Octree', 'Wide64')
+if ($R17A) {
+    $checkpoint = 'R1.7A'
+    $workerCommand = 'r1.7a-worker'
+    $backends += @('OctreeIncremental', 'Wide64Incremental')
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups += 'G' }
+    if (!$PSBoundParameters.ContainsKey('MaxResidentBricks')) { $MaxResidentBricks = 131072 }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7a-campaign.json' }
+} elseif ('G' -in $Groups) {
+    throw 'Root-count and dirty-root sweeps require -R17A.'
+}
 $records = [Collections.Generic.List[object]]::new()
 $report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReportPath)
 [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($report)) | Out-Null
@@ -34,7 +47,7 @@ try {
             Sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash }
     }
     $metadata = [ordered]@{
-        Schema = 1; Checkpoint = 'R1.6'; StartedUtc = [DateTime]::UtcNow.ToString('o')
+        Schema = 2; Checkpoint = $checkpoint; StartedUtc = [DateTime]::UtcNow.ToString('o')
         CommitAtRun = (& git rev-parse HEAD); SourceSha256 = @($source)
         Configuration = 'Release'; TieredCompilation = $false; Sdk = (& dotnet --version)
         Cpu = $cpu.Name; L2KiB = $cpu.L2CacheSize; L3KiB = $cpu.L3CacheSize
@@ -57,7 +70,7 @@ try {
                 }
                 $start = [Diagnostics.ProcessStartInfo]::new()
                 $start.FileName = (Get-Command dotnet -CommandType Application).Source
-                $start.Arguments = ('"{0}" r1.6-worker {1} {2} {3} {4}' -f $dll, $group, $backend, $MemoryMiB, $MaxResidentBricks)
+                $start.Arguments = ('"{0}" {1} {2} {3} {4} {5}' -f $dll, $workerCommand, $group, $backend, $MemoryMiB, $MaxResidentBricks)
                 $start.WorkingDirectory = $root
                 $start.UseShellExecute = $false
                 $start.CreateNoWindow = $true
@@ -100,7 +113,7 @@ try {
                         } else {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
-                                $sourceBackend = if ($group -eq 'D') { $backend } else { 'shared' }
+                                $sourceBackend = if ($group -eq 'D') { $backend -replace 'Incremental$' } else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
                                 if ($seen.ContainsKey($key) -and $seen[$key] -ne $case.Checksum) {
                                     $record.Status = 'Failed'

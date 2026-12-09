@@ -28,6 +28,24 @@ internal sealed class SnapshotAccounting
 
     public long Array<T>(T[] array) => _seen.Add(array) ? (long)array.Length * Unsafe.SizeOf<T>() : 0;
     public void Shards(BrickDirectoryShard[] shards) => ShardSlotsBytes += Array(shards);
+    public long GroupHeaderEstimateBytes { get; private set; }
+
+    public void Group(Array group)
+    {
+        if (!_seen.Add(group))
+            return;
+        GroupHeaderEstimateBytes += 24; // x64 CLR array header before per-element storage.
+        if (group is BrickEntry[] terminals)
+        {
+            TerminalBytes += terminals.LongLength * Unsafe.SizeOf<BrickEntry>();
+            return;
+        }
+        var nodes = (SiblingNode[])group;
+        NodeBytes += nodes.LongLength * Unsafe.SizeOf<SiblingNode>();
+        foreach (var node in nodes)
+            Group(node.Children);
+    }
+
     public void Root(PackedTreeRoot root)
     {
         NodeBytes += Array(root.Nodes);
@@ -59,8 +77,15 @@ internal sealed partial class TreeSnapshot
 {
     public void Account(SnapshotAccounting accounting)
     {
-        accounting.Directory(_roots);
-        foreach (var root in _roots.Values)
+        if (SiblingRoots is { } siblings)
+        {
+            accounting.Directory(siblings);
+            foreach (var root in siblings.Values)
+                accounting.Group(root.Group);
+            return;
+        }
+        accounting.Directory(PackedRoots!);
+        foreach (var root in PackedRoots!.Values)
             accounting.Root(root);
     }
 }
