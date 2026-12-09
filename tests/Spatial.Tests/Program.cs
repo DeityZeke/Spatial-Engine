@@ -41,6 +41,9 @@ var tests = new (string Name, Action Run)[]
     ("Compressed path encoding, signed geometry and 84-bit limit", CompressedPathTests.Encoding),
     ("Compressed path split and recompression at every depth", CompressedPathTests.SplitAndRecompress),
     ("Compressed path proof oracle and concurrent historical readers", CompressedPathTests.OracleAndHeldReaders),
+    ("Root index completeness, candidate order and capped DDA parity", RootAccelerationTests.CompletenessAndOrdering),
+    ("Root index signed extremes, finite work budgets and sparse proof parity", RootAccelerationTests.ExtremeBudgetsAndProofs),
+    ("Root index immutable membership, rejected edits and historical readers", RootAccelerationTests.PublicationAndReaders),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

@@ -94,6 +94,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -
 
 The [R1.7C review](docs/R1.7C.md) compares opt-in compressed siblings with the existing one-child shortcut. In **Scenarios**, select a **Compressed paths** backend and toggle **Path prefixes** to display the intermediate logical bounds. The inspector and replay show allocated descriptors and logical tests separately.
 
+### R1.7D top-level ray experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17D
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7d-campaign.json
+~~~
+
+The [R1.7D review](docs/R1.7D.md) compares optional root indexes with the default root stepper. In **Scenarios**, choose **Root spacing** and **64-tree · Root index**. Toggle **Root index** to see candidate order and skipped spans. Toggle **Coverage** to see each root's tighter published bounds.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

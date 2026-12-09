@@ -20,11 +20,12 @@ function Read-Evidence($path) {
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
 $pathStudy = $evidence.Metadata.Checkpoint -eq 'R1.7C'
+$rootStudy = $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
-$publicationStudy = $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
+$publicationStudy = $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if ($publicationStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
+    $OutputDirectory = if ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -183,6 +184,32 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
             $row[$name] = if ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.$name }) }
         }
     }
+    if ($rootStudy) {
+        $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
+        $row.SampleP90Ns = $samples[[int][Math]::Ceiling($samples.Count * 0.9) - 1]
+        $row.Roots = $case.Memory.Roots
+        $row.IndexBytes = $case.Memory.InternalSlots.RootIndexBytes
+        $row.IndexHeaders = $case.Memory.InternalSlots.RootIndexHeaders
+        $row.TerminalBytes = $case.Memory.InternalSlots.TerminalBytes
+        $row.IndexHistoryKiB = if ($case.Work.Diagnostic) { $case.Work.Diagnostic.HistoricalIndexBytes / 1KB }
+        $row.QueriesPerPublication = $case.Work.QueriesPerPublication
+        $row.RemovalNs = if ($case.Work.RemovalNs) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.RemovalNs }) }
+        $row.RestorationNs = if ($case.Work.RestorationNs) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.RestorationNs }) }
+        foreach ($name in @('RootIndexNs','RootIndexAllocatedBytes','RootIndexNodesBuilt','RootMembershipChanges')) {
+            $row[$name] = if ($case.Work.Construction) { Median ($group.Group | ForEach-Object { $_.Case.Work.Construction.$name }) }
+                elseif ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.Instrumented.$name }) }
+        }
+        foreach ($name in @('RootTests','RootProbes','MissingRoots','IndexVisits','IndexCandidates','SkippedRoots',
+            'SkippedParameter','UsedRootIndex','NodeVisits','ChildTests','TerminalLoads','LocalSteps')) { $row[$name] = $case.Work.Tree.$name }
+        $row.RootLookupDiagnosticNs = if ($case.Work.Tree) { Median ($group.Group | ForEach-Object { $_.Case.Work.Tree.RootLookupDiagnosticNs }) }
+        $row.EmptyParameter = $case.Work.EmptyParameter
+        $row.Proof = $case.Work.Result.Proof
+        $row.Stop = $case.Work.Result.Stop
+        $row.EarlierGap = $case.Work.Result.EarlierGap
+        foreach ($name in @('ManagedReclaimedAfterReleaseBytes','MaxSampledStageManagedIncreaseBytes','MaxSampledPostPublishManagedIncreaseBytes')) {
+            $row[$name] = if ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.$name }) }
+        }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -224,6 +251,15 @@ if ($pathStudy) {
     $names.Wide64Incremental = '64-tree siblings'
     $names.OctreeCompressed = 'Octree compressed'
     $names.Wide64Compressed = '64-tree compressed'
+}
+
+if ($rootStudy) {
+    $plotBackends = @($workers | Select-Object -ExpandProperty Backend -Unique | Sort-Object)
+    foreach ($backend in $plotBackends) {
+        $mode = if ($backend.EndsWith('Bvh')) { 'Median BVH' } elseif ($backend.EndsWith('Upper')) { 'Spatial midpoint' } else { 'Root DDA' }
+        $names[$backend] = $mode
+        $colors[$backend] = @{ 'Root DDA' = '#2662a8'; 'Median BVH' = '#a14d57'; 'Spatial midpoint' = '#13866a' }[$mode]
+    }
 }
 
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
@@ -281,6 +317,20 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($rootStudy) {
+    Save-Plot 'root-gap' 'Axis-aligned sparse late-hit rays' 'Distance in nominal root widths (log)' 'Latency (ns/ray, log)' (Series N @('late-hit') Axis MedianNs) -LogX -LogY
+    Save-Plot 'root-probes' 'Directory probes on sparse late-hit rays' 'Distance in nominal root widths (log)' 'Actual directory probes (log)' (Series N @('late-hit') Axis RootProbes) -LogX -LogY
+    Save-Plot 'root-local' 'Same-root ray fast path' 'Distance to an unrelated root (root widths, log)' 'Latency (ns/ray)' (Series N @('same-root-local') Axis MedianNs) -LogX
+    Save-Plot 'root-population' 'Late-hit rays as membership grows' 'Populated roots (log)' 'Latency (ns/ray, log)' (Series O @('dense-row-late','off-axis-late') Axis MedianNs) -LogX -LogY
+    Save-Plot 'root-build' 'Initial publication of a populated root cluster' 'Populated roots (log)' 'Latency (ns/publication, log)' (Series O @('clustered-initial-build') Axis MedianNs) -LogX -LogY
+    Save-Plot 'root-membership' 'Publication after adding or removing one root' 'Background roots (log)' 'Edit-to-visible latency (ns, log)' (Series P @('single-membership') Axis EditToVisibleNs) -LogX -LogY
+    $mixed = @(Series P @('membership-mixed-\d+') QueriesPerPublication MedianNs)
+    foreach ($series in $mixed) { $series.Rows = @($series.Rows | Where-Object Axis -eq 4096) }
+    Save-Plot 'root-mixed' 'Complete mixed trace with 4,096 background roots' 'Queries per membership edit (log)' 'Latency (ns/publication, log)' $mixed -LogX -LogY
+    Write-Output $outputPath
+    return
 }
 
 if ($pathStudy) {

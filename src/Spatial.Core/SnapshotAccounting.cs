@@ -15,7 +15,17 @@ internal sealed class SnapshotAccounting
     public long TerminalBytes { get; private set; }
     public long DirectoryTableBytes { get; private set; }
     public long DirectoryPartitionEstimateBytes { get; private set; }
-    public long ReservedBytes => DirectoryReservedBytes + DirectoryTableBytes + ShardSlotsBytes + NodeBytes + TerminalBytes;
+    public long ReservedBytes => DirectoryReservedBytes + DirectoryTableBytes + ShardSlotsBytes + NodeBytes + TerminalBytes + RootIndexBytes;
+    public long RootIndexBytes { get; private set; }
+    public long RootIndexHeaders { get; private set; }
+
+    public void RootIndex(RootIndexNode[] nodes)
+    {
+        if (!_seen.Add(nodes))
+            return;
+        RootIndexBytes += (long)nodes.Length * RootAcceleration.DescriptorBytes;
+        RootIndexHeaders += 56; // Estimated x64 wrapper (32 B) and array header (24 B).
+    }
 
     public void DirectoryTable<T>(T[] table)
     {
@@ -128,6 +138,7 @@ internal sealed partial class TreeSnapshot
 {
     public void Account(SnapshotAccounting accounting)
     {
+        Accelerator?.Account(accounting);
         if (PartitionedSiblings is { } partitioned)
         {
             partitioned.Account(accounting, root => accounting.Group(root.Group));

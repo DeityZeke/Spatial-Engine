@@ -10,6 +10,8 @@ internal sealed class TreePublicationTrace
     public long StageLookupTicks, StageTerminalTicks, StagePendingTicks, StageRootCopyTicks,
         DirectoryCopyTicks, EditOrderingTicks, LocalUpdateTicks, SnapshotScanTicks, SummaryTicks, RootBoundsTicks;
     public long RootLookupTicks, RootReplaceTicks, DirectorySummaryTicks, SnapshotCreateTicks;
+    public long RootIndexTicks, RootIndexAllocatedBytes;
+    public int RootIndexNodesBuilt, RootMembershipChanges;
     public int StageBricksCopied, GlobalRootsScanned, DirectoryRootsCopied;
 }
 
@@ -18,15 +20,19 @@ internal sealed class HierarchicalBrickGrid
 {
     private readonly Dictionary<GridPoint, Dictionary<GridPoint, BrickEntry>> _dirty = [];
     private readonly bool _incremental;
+    private readonly RootAccelerationMode _acceleration;
     private TreeSnapshot _published;
 
     public HierarchicalBrickGrid(DomainLattice lattice, TreeLayout layout, bool incremental = false, TreePageMode pages = TreePageMode.None,
-        RootDirectoryMode directory = RootDirectoryMode.Flat, bool compress = false)
+        RootDirectoryMode directory = RootDirectoryMode.Flat, bool compress = false,
+        RootAccelerationMode acceleration = RootAccelerationMode.None)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         if (compress && pages != TreePageMode.None)
             throw new ArgumentException("Path compression uses sibling groups in this experiment.", nameof(compress));
         _incremental = incremental || compress || pages != TreePageMode.None;
+        ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)acceleration, (uint)RootAccelerationMode.SpatialMidpoint);
+        _acceleration = acceleration;
         if (directory == RootDirectoryMode.Flat)
             _published = _incremental
                 ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages, compress: compress)
@@ -92,13 +98,14 @@ internal sealed class HierarchicalBrickGrid
         var trace = Trace;
         var partitions = before.PartitionedPacked is { } directory ? new PartitionedRootDirectory<PackedTreeRoot, PackedCursor>.Edit(directory, trace) : null;
         var roots = partitions is null ? CopyDirectory(before.PackedRoots!, trace) : null;
+        List<RootMembershipChange>? membership = null;
 
         int bricks = 0, nodes = 0;
         foreach (var (key, changed) in _dirty)
         {
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
             PackedTreeRoot? prior = null;
-            if (partitions is not null)
+            if (partitions is not null || _acceleration != RootAccelerationMode.None)
                 before.TryGetPacked(key, out prior!);
             if (trace is not null)
             {
@@ -114,21 +121,23 @@ internal sealed class HierarchicalBrickGrid
             }
             if (trace is not null)
                 trace.LocalUpdateTicks += Stopwatch.GetTimestamp() - start;
+            RecordMembership(ref membership, key, prior is not null, root is not null);
             ReplaceRoot<PackedTreeRoot, PackedCursor>(roots, partitions, key, prior, root, trace);
         }
 
+        var accelerator = RootAcceleration.Update(_acceleration, before.Accelerator, membership, before.Lattice.MaxDepth, before.Revision + 1, trace);
         var work = new TreePublication(_dirty.Count, bricks, nodes, DirtyRoots: _dirty.Count);
         if (partitions is not null)
         {
             var (next, directoryWork) = partitions.Complete();
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            var after = new TreeSnapshot(before.Lattice, before.Layout, next, before.Revision + 1, work with { Directory = directoryWork });
+            var after = new TreeSnapshot(before.Lattice, before.Layout, next, before.Revision + 1, work with { Directory = directoryWork }, accelerator);
             if (trace is not null)
                 trace.SnapshotCreateTicks += Stopwatch.GetTimestamp() - start;
             return after;
         }
         long scan = trace is null ? 0 : Stopwatch.GetTimestamp();
-        var rebuilt = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, work);
+        var rebuilt = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, work, accelerator);
         if (trace is not null)
         {
             trace.SnapshotScanTicks += Stopwatch.GetTimestamp() - scan;
@@ -142,6 +151,7 @@ internal sealed class HierarchicalBrickGrid
         var trace = Trace;
         var partitions = before.PartitionedSiblings is { } directory ? new PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>.Edit(directory, trace) : null;
         var roots = partitions is null ? CopyDirectory(before.SiblingRoots!, trace) : null;
+        List<RootMembershipChange>? membership = null;
         long start;
 
         int copiedGroupsKept = 0;
@@ -181,29 +191,37 @@ internal sealed class HierarchicalBrickGrid
                 copiedGroupsKept += work.BranchGroupsWritten + work.TerminalGroupsWritten - oldWritten;
             if (trace is not null)
                 trace.LocalUpdateTicks += Stopwatch.GetTimestamp() - start;
+            RecordMembership(ref membership, key, prior is not null, next is not null);
             ReplaceRoot<SiblingTreeRoot, SiblingCursor>(roots, partitions, key, prior, next, trace);
         }
 
+        var accelerator = RootAcceleration.Update(_acceleration, before.Accelerator, membership, before.Lattice.MaxDepth, before.Revision + 1, trace);
         var publication = new TreePublication(0, 0, 0, work, DirtyRoots: _dirty.Count);
         if (partitions is not null)
         {
             var (next, directoryWork) = partitions.Complete();
             start = trace is null ? 0 : Stopwatch.GetTimestamp();
             var after = new TreeSnapshot(before.Lattice, before.Layout, next, before.Revision + 1,
-                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress);
+                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress, accelerator);
             if (trace is not null)
                 trace.SnapshotCreateTicks += Stopwatch.GetTimestamp() - start;
             return after;
         }
 
         start = trace is null ? 0 : Stopwatch.GetTimestamp();
-        var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept, before.Pages, before.Compress);
+        var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept, before.Pages, before.Compress, accelerator);
         if (trace is not null)
         {
             trace.SnapshotScanTicks += Stopwatch.GetTimestamp() - start;
             trace.GlobalRootsScanned += roots!.Count;
         }
         return snapshot;
+    }
+
+    private void RecordMembership(ref List<RootMembershipChange>? membership, GridPoint key, bool prior, bool next)
+    {
+        if (_acceleration != RootAccelerationMode.None && prior != next)
+            (membership ??= []).Add(new RootMembershipChange(key, next));
     }
 
     private static Dictionary<GridPoint, T> CopyDirectory<T>(Dictionary<GridPoint, T> roots, TreePublicationTrace? trace)

@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -12,6 +12,7 @@ param(
     [switch] $R17B,
     [switch] $R17B2,
     [switch] $R17C,
+    [switch] $R17D,
     [string[]] $Variants,
     [switch] $NoBuild
 )
@@ -21,14 +22,14 @@ $root = Split-Path -Parent $PSScriptRoot
 $checkpoint = 'R1.6'
 $workerCommand = 'r1.6-worker'
 $backends = @('BrickGrid', 'Octree', 'Wide64')
-if ($R17A -or $R17B -or $R17B2 -or $R17C) {
+if ($R17A -or $R17B -or $R17B2 -or $R17C -or $R17D) {
     $checkpoint = 'R1.7A'
     $workerCommand = 'r1.7a-worker'
     $backends += @('OctreeIncremental', 'Wide64Incremental')
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups += 'G' }
     if (!$PSBoundParameters.ContainsKey('MaxResidentBricks')) { $MaxResidentBricks = 131072 }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7a-campaign.json' }
-    if ($R17B -or $R17B2 -or $R17C) {
+    if ($R17B -or $R17B2 -or $R17C -or $R17D) {
         $checkpoint = 'R1.7B'
         $workerCommand = 'r1.7b-worker'
         $backends += @('Wide64Page1', 'Wide64Page2', 'Wide64Page2Entries')
@@ -52,6 +53,16 @@ if ($R17C) {
     if (!$Variants) { $backends = @('BrickGrid','Wide64','OctreeIncremental','OctreeCompressed','Wide64Incremental','Wide64Compressed') }
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('A','B','C','D','E','F','K','L','M') }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7c-campaign.json' }
+}
+if ($R17D) {
+    $checkpoint = 'R1.7D'
+    $workerCommand = 'r1.7d-worker'
+    $matched = @('Wide64Incremental','Wide64IncrementalBvh','Wide64IncrementalUpper')
+    $backends = $matched + @('Wide64IncrementalHash256','Wide64IncrementalHash256Bvh','Wide64IncrementalHash256Upper',
+        'Wide64Compressed','Wide64CompressedBvh','Wide64CompressedUpper')
+    if (!$Variants) { $backends = $matched }
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('A','D','N','O','P') }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7d-campaign.json' }
 }
 if ($Variants) {
     foreach ($variant in $Variants) {
@@ -145,7 +156,9 @@ try {
                         } else {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
-                                $sourceBackend = if ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' } else { 'shared' }
+                                $sourceBackend = if ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
+                                    elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
+                                    else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
                                 if ($seen.ContainsKey($key) -and $seen[$key] -ne $case.Checksum) {
                                     $record.Status = 'Failed'

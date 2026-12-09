@@ -73,6 +73,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Expose only touched path heads to the writer and share unchanged suffix endpoints across revisions. Track temporary slot writes, allocation, resident storage and additional retained bytes separately. Sparse wins and dense point/edit regressions support opt-in use. See the [R1.7C review](../docs/R1.7C.md).
 - The next candidate is an independently measured top-level spatial accelerator. Preserve R1.7B2 publication and R1.7C path controls in matched R1.7D comparisons.
 
+## R1.7D decisions
+
+- Keep root-coordinate DDA as the default and as the fallback for short and multi-axis rays. The optional nominal-root index skips empty spans on eligible axis-aligned rays and charges the same finite root-coordinate budget. Track index inspections, candidates, actual probes and logical tests separately.
+- Publish the immutable index with the authoritative directory and hierarchy. Stable root membership shares the index and its revision. Insertion or retirement triggers construction of a new index array. Keep tighter directory coverage bounds available for diagnostics and global clipping.
+- Retain the spatial midpoint index for sparse, stable-membership workloads and the median BVH as the comparison. Carry dense, early-hit, diagonal and high-membership-edit traces forward. See the [R1.7D review](../docs/R1.7D.md).
+- Reserve R1.7E for coarse uniform coverage, sparse authoritative modifications and their effect on proof, write cost and retained readers. Hold root routing, directory and local storage policies fixed within matched cases.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

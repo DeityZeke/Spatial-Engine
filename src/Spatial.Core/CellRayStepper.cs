@@ -86,7 +86,7 @@ internal struct CellRayStepper
         return enter < exit;
     }
 
-    private static long Initial(long min, long max, double origin, double direction, int shift, double enter)
+    internal static long Initial(long min, long max, double origin, double direction, int shift, double enter)
     {
         long first = min >> shift;
         long last = (max >> shift) - 1;

@@ -172,6 +172,11 @@ public partial class LatticeViewer : Control
             }
             if (argument == "--scenario-edit")
                 _scenarioLab.PublishFirstEdit();
+            if (argument == "--root-index")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowRootAcceleration();
+            }
             if (argument == "--compressed-paths")
             {
                 tabs.CurrentTab = 2;

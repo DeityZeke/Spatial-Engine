@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 namespace SpatialLab;
 
 internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
-    RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy)
+    RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy, RootAccelerationMode acceleration, bool rootStudy)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -16,9 +16,11 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private readonly List<object> _skips = [];
 
     public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
-        RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false)
+        RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false,
+        RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false)
     {
-        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy);
+        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy,
+            acceleration, rootStudy);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -34,6 +36,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "K": worker.DirectoryReads(); break;
             case "L": worker.PathReads(); break;
             case "M": worker.PathMutations(); break;
+            case "N": worker.RootSpacing(); break;
+            case "O": worker.RootPopulations(); break;
+            case "P": worker.RootMembershipEdits(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -41,7 +46,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         var json = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress,
+            Acceleration = acceleration, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new
@@ -57,7 +63,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         }, json));
     }
 
-    private ComparisonWorld World(DomainLattice? lattice = null) => new(lattice ?? Lattice, backend, incremental, pages, directory, compress);
+    private ComparisonWorld World(DomainLattice? lattice = null) => new(lattice ?? Lattice, backend, incremental, pages, directory, compress, acceleration);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
@@ -178,7 +184,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         };
     }
 
-    private static object Trace(ComparedSnapshot snapshot, VoxelRay ray, RayQuery mode,
+    private object Trace(ComparedSnapshot snapshot, VoxelRay ray, RayQuery mode,
         int? cap = null, int budget = int.MaxValue, bool captureEmptyDistance = false)
     {
         if (snapshot.Flat is { } flat)
@@ -194,12 +200,14 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             return new { Result = result, Grid = trace.Counters, EmptyParameter = captureEmptyDistance ? empty : (double?)null };
         }
 
-        var tree = new TreeRayTrace(0, 0, expandUniformAny: false);
+        var tree = new TreeRayTrace(0, 0, expandUniformAny: false, measureRootLookup: rootStudy);
         var hit = TreeRayTraversal.Query(snapshot.Tree!, ray, mode, cap, budget, tree);
         return new
         {
             Result = hit, Tree = new { tree.RootProbes, tree.NodeVisits, tree.MasksUsed, tree.ChildTests, tree.ChildIndices,
-                tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest, tree.Paths, tree.LogicalPathSteps, tree.ClipTests }, tree.EmptyParameter
+                tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest, tree.Paths, tree.LogicalPathSteps, tree.ClipTests,
+                tree.RootTests, tree.MissingRoots, tree.IndexVisits, tree.IndexCandidates, tree.SkippedRoots, tree.SkippedParameter, tree.UsedRootIndex,
+                RootLookupDiagnosticNs = rootStudy ? (double?)ToNs(tree.RootLookupTicks) : null }, tree.EmptyParameter
         };
     }
 }

@@ -172,7 +172,9 @@ internal sealed partial class Campaign
             Check(snapshot.Revision == prior.Revision + 1, "publication revision");
             foreach (var edit in edits)
             {
-                Check(snapshot.GetCell(edit.Position) == reference.GetCell(edit.Position), $"published {edit}");
+                var sample = edit.Kind is LabEditKind.NonresidentBrick or LabEditKind.EmptyBrick
+                    ? BrickCoordinates.MinCell(edit.Position) : edit.Position;
+                Check(snapshot.GetCell(sample) == reference.GetCell(sample), $"published {edit}");
                 hash = Mix(hash, (ulong)edit.Kind);
                 hash = Mix(hash, (ulong)edit.Position.X);
                 hash = Mix(hash, (ulong)edit.Position.Y);
@@ -187,7 +189,12 @@ internal sealed partial class Campaign
         {
             Check(snapshot.Revision == revision, "historical revision");
             foreach (var edit in fixture.Restore)
-                Check(snapshot.GetCell(edit.Position) == (occupied ? PointOccupancy.Occupied : PointOccupancy.Empty), "historical point");
+            {
+                var point = edit.Kind == LabEditKind.NonresidentBrick ? BrickCoordinates.MinCell(edit.Position) : edit.Position;
+                var target = !occupied ? PointOccupancy.Empty : edit.Kind == LabEditKind.NonresidentBrick
+                    ? PointOccupancy.Nonresident : PointOccupancy.Occupied;
+                Check(snapshot.GetCell(point) == target, "historical point");
+            }
             for (int i = 0; i < expected.Length; i++)
             {
                 CheckRay(expected[i], snapshot.Query(fixture.Rays[i], RayQuery.Closest), RayQuery.Closest, "historical ray");
@@ -275,7 +282,7 @@ internal sealed partial class Campaign
         }
 
         world.TracePublication(null);
-        var (current, historical) = RetainedStorage(world.Published, ring);
+        var (current, historical, indexHistorical) = RetainedStorage(world.Published, ring);
         long held = GC.GetTotalMemory(true);
         Array.Clear(ring);
         long released = GC.GetTotalMemory(true);
@@ -283,6 +290,7 @@ internal sealed partial class Campaign
         return new
         {
             CurrentReservedBytes = current, HistoricalExtraReservedBytes = historical,
+            HistoricalIndexBytes = indexHistorical,
             RemovedStateReservedBytes = removed, RefilledStateReservedBytes = finalReserved,
             ReservedBytesRecoveredOnRemoval = finalReserved - removed, ManagedReclaimedAfterReleaseBytes = held - released,
             MaxSampledStageManagedIncreaseBytes = sampledStage, MaxSampledPostPublishManagedIncreaseBytes = sampledPublish,
@@ -329,6 +337,10 @@ internal sealed partial class Campaign
                 SummaryNs = ToNs(trace.SummaryTicks) / iterations,
                 RootBoundsNs = ToNs(trace.RootBoundsTicks) / iterations,
                 RootLookupNs = ToNs(trace.RootLookupTicks) / iterations,
+                RootIndexNs = ToNs(trace.RootIndexTicks) / iterations,
+                RootIndexAllocatedBytes = (double)trace.RootIndexAllocatedBytes / iterations,
+                RootIndexNodesBuilt = (double)trace.RootIndexNodesBuilt / iterations,
+                RootMembershipChanges = (double)trace.RootMembershipChanges / iterations,
                 RootReplaceNs = ToNs(trace.RootReplaceTicks) / iterations,
                 DirectorySummaryNs = ToNs(trace.DirectorySummaryTicks) / iterations,
                 SnapshotCreateNs = ToNs(trace.SnapshotCreateTicks) / iterations,
@@ -340,14 +352,18 @@ internal sealed partial class Campaign
         };
     }
 
-    private static (long Current, long Historical) RetainedStorage(ComparedSnapshot current, ComparedSnapshot[] ring)
+    private static (long Current, long Historical, long IndexHistorical) RetainedStorage(ComparedSnapshot current, ComparedSnapshot[] ring)
     {
         // Keep the accounting object's strong references out of the subsequent reclamation sample.
         var unique = new SnapshotAccounting();
         Account(current, unique);
-        long currentBytes = unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes + unique.DirectoryPartitionEstimateBytes;
+        long currentBytes = TrackedBytes(unique);
+        long currentIndex = unique.RootIndexBytes + unique.RootIndexHeaders;
         foreach (var snapshot in ring)
             Account(snapshot, unique);
-        return (currentBytes, unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes + unique.DirectoryPartitionEstimateBytes - currentBytes);
+        return (currentBytes, TrackedBytes(unique) - currentBytes, unique.RootIndexBytes + unique.RootIndexHeaders - currentIndex);
     }
+
+    private static long TrackedBytes(SnapshotAccounting accounting) => accounting.ReservedBytes + accounting.GroupHeaderEstimateBytes
+        + accounting.PageObjectEstimateBytes + accounting.DirectoryPartitionEstimateBytes + accounting.RootIndexHeaders;
 }

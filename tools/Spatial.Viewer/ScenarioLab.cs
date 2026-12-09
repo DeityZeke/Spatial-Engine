@@ -2,7 +2,7 @@ using System.Globalization;
 using Godot;
 using SpatialLab;
 
-internal enum ScenarioRayKind { Region, Empty, Gap, Return, Terminal }
+internal enum ScenarioRayKind { Region, Empty, Gap, Return, Terminal, IndexNode, IndexRejected, IndexCandidate, RootSkip }
 internal readonly record struct ScenarioRayStep(
     ScenarioRayKind Kind, string Label, GridBounds Bounds, RayInterval Interval, int Depth, int EvidenceDepth,
     int FineStart, int FineCount);
@@ -14,6 +14,8 @@ internal sealed class ScenarioLab
     private readonly CheckBox _capped = new() { Text = "Cap query" };
     private readonly CheckBox _hierarchy = new() { Text = "Hierarchy", ButtonPressed = true };
     private readonly CheckBox _pathPrefixes = new() { Text = "Path prefixes" };
+    private readonly CheckBox _rootIndex = new() { Text = "Root index" };
+    private readonly CheckBox _rootCoverage = new() { Text = "Coverage" };
     private readonly CheckBox _virtual = new() { Text = "Virtual" };
     private readonly CheckBox _implicit = new() { Text = "Implicit" };
     private readonly CheckBox _traceVisible = new() { Text = "Trace", ButtonPressed = true };
@@ -26,6 +28,7 @@ internal sealed class ScenarioLab
     private readonly HSlider _replay = new() { Step = 1, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
     private readonly HSlider _selected = new() { Step = 1, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
     private readonly SpatialRegion[] _solid = new SpatialRegion[2048], _overlay = new SpatialRegion[2048];
+    private readonly GridBounds[] _coverage = new GridBounds[2048];
     private readonly BrickStep[] _bricks = new BrickStep[512];
     private readonly VoxelVisit[] _fine = new VoxelVisit[1024];
     private readonly TreeRayTrace _tree = new(512, 1024);
@@ -35,12 +38,14 @@ internal sealed class ScenarioLab
     private VoxelRay _ray;
     private BrickRayResult _proof;
     private int _stepCount, _solidCount, _overlayCount;
+    private int _normalDepth = 12;
+    private bool _rootPreset;
     private bool _loading, _traceCut, _geometryCut, _overlayCut;
 
     public ScenarioLab(VBoxContainer page)
     {
         var settings = Row(page);
-        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented");
+        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing");
         _width = Number(settings, "Width", 16, 48, 32, 8);
         _height = Number(settings, "Height", 4, 12, 8, 4);
         _finest = Number(settings, "Finest L", 8, 16, 12);
@@ -62,6 +67,8 @@ internal sealed class ScenarioLab
         viewTools.AddChild(_hierarchy);
         viewTools.AddChild(_virtual);
         viewTools.AddChild(_pathPrefixes);
+        viewTools.AddChild(_rootIndex);
+        viewTools.AddChild(_rootCoverage);
         viewTools.AddChild(_implicit);
         viewTools.AddChild(_traceVisible);
         _display = Number(viewTools, "Display L", 0, 16, 11);
@@ -74,7 +81,8 @@ internal sealed class ScenarioLab
         inspector.AddThemeConstantOverride("separation", 6);
         AddChoice(inspector, "Backend", _backend, "Brick grid", "Compact octree", "64-tree",
             "Octree · Incremental", "64-tree · Incremental",
-            "64-tree · One-level pages", "64-tree · Two-level pages", "64-tree · Pages with brick entries", "64-tree · Partitioned pages", "64-tree · Compressed paths");
+            "64-tree · One-level pages", "64-tree · Two-level pages", "64-tree · Pages with brick entries", "64-tree · Partitioned pages",
+            "64-tree · Compressed paths", "64-tree · Root index");
         _status = LabelIn(inspector, "", 14, Accent);
         _storage = LabelIn(inspector, "", 13, Muted);
         _storage.TooltipText = "Calculated backing slots for this published snapshot, including reserved directory capacity.";
@@ -102,7 +110,7 @@ internal sealed class ScenarioLab
         _budget = Number(limits, "Work limit", 0, 4096, 128);
         _budget.TooltipText = "Ray work uses the units at right. Region work counts examined directory entries or tree regions.";
         _footprint = Number(limits, "Footprint L", 0, 16, 11);
-        LabelIn(limits, "Grid: probes  ·  Trees: root probes + child tests", 13, Muted);
+        LabelIn(limits, "Grid probes · Tree root tests + child tests", 13, Muted);
         AddSlider(footer, "Ray replay", _replay);
         AddSlider(footer, "Region index", _selected);
         _event = LabelIn(footer, "", 14, Text);
@@ -114,6 +122,8 @@ internal sealed class ScenarioLab
         _hierarchy.Toggled += _ => Draw();
         _virtual.Toggled += _ => Inspect();
         _pathPrefixes.Toggled += _ => Inspect();
+        _rootIndex.Toggled += _ => RunQuery();
+        _rootCoverage.Toggled += _ => Draw();
         _implicit.Toggled += _ => Inspect();
         _traceVisible.Toggled += _ => Draw();
         _display.ValueChanged += _ => Inspect();
@@ -165,6 +175,14 @@ internal sealed class ScenarioLab
             }
     }
 
+    public void ShowRootAcceleration()
+    {
+        _kind.Select(4);
+        Regenerate();
+        SelectRepresentation(10);
+        _rootIndex.ButtonPressed = true;
+    }
+
     public bool Verify()
     {
         SelectScene(LabScene.Sparse);
@@ -187,6 +205,7 @@ internal sealed class ScenarioLab
                 && _answer.Text.Contains("Reference agrees", StringComparison.Ordinal)
                 && _storage.Text.StartsWith("Reserved slots ", StringComparison.Ordinal);
         }
+        SelectRepresentation(9);
         _pathPrefixes.ButtonPressed = true;
         published &= _snapshot.Tree?.Memory.CompressedPaths > 0
             && _tree.Paths > 0 && _tree.LogicalPathSteps > _tree.Paths
@@ -198,22 +217,46 @@ internal sealed class ScenarioLab
         _capped.ButtonPressed = true;
         _budget.Value = 0;
         bool bounded = _proof.Stop == QueryStop.WorkBudget && _answer.Text.Contains("Capped", StringComparison.Ordinal);
-        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded;
+        _capped.ButtonPressed = false;
+        ShowRootAcceleration();
+        var original = _snapshot.Tree!.Accelerator;
+        bool indexed = original?.Roots == 5 && _tree.UsedRootIndex && _tree.SkippedRoots > 0 && _tree.IndexCandidates == 2
+            && _tree.IndexVisits > _tree.IndexCandidates && _proof.Stop == QueryStop.Nonresident && _proof.Candidate.HasValue;
+        _rootIndex.ButtonPressed = false;
+        indexed &= _tree.UsedRootIndex && !_steps.AsSpan(0, _stepCount).ToArray().Any(step => step.Kind == ScenarioRayKind.IndexCandidate);
+        _rootIndex.ButtonPressed = true;
+        PublishFirstEdit();
+        indexed &= _snapshot.Tree!.Accelerator?.Roots == 4 && original?.Roots == 5 && _proof.Proof == RayProof.Hit;
+        PublishFirstEdit();
+        indexed &= _snapshot.Tree!.Accelerator?.Roots == 5 && _proof.Stop == QueryStop.Nonresident;
+        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed;
     }
 
     private void Regenerate()
     {
         _loading = true;
-        var options = new LabOptions((LabScene)_kind.Selected, (int)_width.Value, (int)_height.Value, (int)_finest.Value,
+        bool roots = _kind.Selected == 4;
+        if (roots && !_rootPreset)
+        {
+            _normalDepth = (int)_finest.Value;
+            _finest.SetValueNoSignal(8);
+        }
+        else if (!roots && _rootPreset)
+            _finest.SetValueNoSignal(_normalDepth);
+        _rootPreset = roots;
+        var options = new LabOptions(roots ? LabScene.Sparse : (LabScene)_kind.Selected, (int)_width.Value, (int)_height.Value, (int)_finest.Value,
             (int)_density.Value, (int)_spacing.Value, (int)_resident.Value, (int)_detail.Value, (uint)_seed.Value);
         bool sparse = options.Scene == LabScene.Sparse;
         _width.Editable = _height.Editable = !sparse;
         _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
-        _spacing.Editable = _resident.Editable = _detail.Editable = sparse;
-        var scenario = LabScenario.Generate(options);
-        _session = new LabSession(scenario, includeIncremental: true, includePages: true, includePartitioned: true, includeCompressed: true);
+        _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !roots;
+        _finest.Editable = !roots;
+        var scenario = roots ? RootSpacingScene(options) : LabScenario.Generate(options);
+        options = scenario.Options;
+        _session = new LabSession(scenario, includeIncremental: true, includePages: true, includePartitioned: true, includeCompressed: true, includeAcceleration: true);
         SetVector(_origin, scenario.Ray.Origin);
         SetVector(_direction, scenario.Ray.Direction);
+        _maxT.MaxValue = Math.Max(512, scenario.Ray.MaxParameter);
         _maxT.SetValueNoSignal(scenario.Ray.MaxParameter);
         foreach (var input in new[] { _display, _footprint, _cap })
             input.MaxValue = options.FinestDepth;
@@ -223,6 +266,23 @@ internal sealed class ScenarioLab
         _config.Text = $"{scenario.Fingerprint()}   ·   Finest {Fmt(scenario.Lattice.GetCellSize(options.FinestDepth).X)} m";
         _loading = false;
         Refresh(1);
+    }
+
+    private static LabScenario RootSpacingScene(LabOptions options)
+    {
+        const int depth = 8, width = 1 << depth, far = 12 * width;
+        GridPoint hit = new(far + 1, 0, 0);
+        var ray = new VoxelRay(new(-2, .5, .5), new(1, 0, 0), far + 5);
+        var candidate = new WorldVoxelHit(hit, new RayInterval(far + 3, far + 4));
+        var unresolved = new BrickRayResult(RayProof.Unresolved, QueryStop.Nonresident, candidate);
+        var complete = new BrickRayResult(RayProof.Hit, QueryStop.Complete, candidate);
+        var gap = new LabEdit(LabEditKind.NonresidentBrick, default);
+        return new LabScenario(options with { FinestDepth = depth }, new DomainLattice(depth, depth, depth, depth),
+            new GridBounds(new(-width, 0, 0), new(far + width, width * 2, width)), hit, ray,
+            [gap, new(LabEditKind.Occupy, new(0, width + 5, 2)), new(LabEditKind.Occupy, new(4 * width, width + 3, 5)),
+                new(LabEditKind.Occupy, new(8 * width, width + 9, 3)), new(LabEditKind.Occupy, hit)], unresolved,
+            [new LabFrame("Remove unavailable root", [new(LabEditKind.EmptyBrick, default)], complete),
+                new LabFrame("Restore unavailable root", [gap], unresolved)]);
     }
 
     private void Stage()
@@ -243,13 +303,16 @@ internal sealed class ScenarioLab
         bool incremental = selection >= 3;
         _snapshot = selection switch
         {
+            10 => _session.AcceleratedSnapshot(),
             9 => _session.CompressedSnapshot(),
             8 => _session.PartitionedSnapshot(),
             >= 5 => _session.PagedSnapshot((TreePageMode)(selection - 4)),
             _ => _session.Snapshot((ComparedBackend)(incremental ? selection - 2 : selection), incremental)
         };
         _pathPrefixes.Visible = _snapshot.Tree?.Compress == true;
-        _legend.Text = _pathPrefixes.Visible
+        _rootIndex.Visible = selection == 10;
+        _rootCoverage.Visible = _rootIndex.Visible;
+        _legend.Text = _rootIndex.Visible && _rootIndex.ButtonPressed ? RootIndexLegend : _pathPrefixes.Visible
             ? "Amber paths  ·  brown implicit prefixes  ·  violet virtual  ·  red unavailable"
             : "Steel allocated  ·  mint uniform  ·  violet virtual  ·  red unavailable  ·  gold voxel visits";
         var accounting = new SnapshotAccounting();
@@ -262,7 +325,11 @@ internal sealed class ScenarioLab
         {
             var work = tree.Publication.Incremental;
             _storage.Text += $"  ·  Group headers ≈ {Fmt(accounting.GroupHeaderEstimateBytes / 1024d)} KiB";
-            if (tree.Compress)
+            if (selection == 10)
+                _storage.Text += tree.Accelerator is { } index
+                    ? $"\nIndex r{index.Revision} · {index.Nodes.Length} nodes · {index.Roots} member roots"
+                    : "\nIndex empty";
+            else if (tree.Compress)
                 _storage.Text += $"\nPaths {tree.Memory.CompressedPaths} · omitted nodes {tree.Memory.OmittedNodes}"
                     + $"\nLast publish: {work.TerminalsChanged} terminals · {work.PathSplits} head splits · {work.PathMerges} merges";
             else
@@ -328,6 +395,11 @@ internal sealed class ScenarioLab
         _stepCount = 0;
         _traceCut = false;
         _work.Text = "";
+        if (_rootIndex.Visible)
+        {
+            _legend.Text = _rootIndex.ButtonPressed ? RootIndexLegend : "Steel allocated · red unavailable · gold voxel visits";
+            _rootCoverage.Disabled = !_rootIndex.ButtonPressed;
+        }
         if (_ray.Direction == default)
         {
             _proof = default;
@@ -355,6 +427,8 @@ internal sealed class ScenarioLab
         Draw();
     }
 
+    private const string RootIndexLegend = "Teal index · blue nominal roots · gray rejected · amber candidates · blue ray skips";
+
     private void RecordFlat(BrickGridSnapshot flat, RayQuery query, int? cap, int work)
     {
         var trace = new BrickRayTrace(_bricks, _fine);
@@ -378,13 +452,18 @@ internal sealed class ScenarioLab
     private void RecordTree(TreeSnapshot tree, RayQuery query, int? cap, int work)
     {
         _proof = TreeRayTraversal.Query(tree, _ray, query, cap, work, _tree);
-        _stepCount = _tree.Count;
         _traceCut = _tree.Truncated;
-        _work.Text = $"Roots {_tree.RootProbes} · Nodes {_tree.NodeVisits} · Child tests {_tree.ChildTests}\n"
+        _work.Text = $"Root probes {_tree.RootProbes} · Nodes {_tree.NodeVisits} · Child tests {_tree.ChildTests}\n"
             + (tree.Compress
                 ? $"Paths {_tree.Paths} · prefix tests {_tree.LogicalPathSteps} · clips {_tree.ClipTests} · fine {_tree.LocalSteps}"
                 : $"Down/up {_tree.Descents}/{_tree.Ascents} · Fine visits {_tree.LocalSteps} · Empty t={Fmt(_tree.EmptyParameter)}");
-        for (int i = 0; i < _stepCount; i++)
+        bool showIndex = _rootIndex.Visible && _rootIndex.ButtonPressed;
+        if (_rootIndex.Visible)
+            _work.Text = $"Root tests {_tree.RootTests} · Probes {_tree.RootProbes} · Fine {_tree.LocalSteps}\n"
+                + (_tree.UsedRootIndex ? $"Index visits {_tree.IndexVisits} · Candidates {_tree.IndexCandidates} · Skipped {_tree.SkippedRoots}\n"
+                    : "Root DDA · local or multi-axis query\n")
+                + $"Local nodes {_tree.NodeVisits} · Child tests {_tree.ChildTests}";
+        for (int i = 0; i < _tree.Count; i++)
         {
             var step = _tree.Steps[i];
             var kind = step.Kind switch
@@ -393,10 +472,25 @@ internal sealed class ScenarioLab
                 TreeStepKind.Limited or TreeStepKind.Nonresident => ScenarioRayKind.Gap,
                 TreeStepKind.Ascend => ScenarioRayKind.Return,
                 TreeStepKind.Terminal => ScenarioRayKind.Terminal,
+                TreeStepKind.RootIndexNode => ScenarioRayKind.IndexNode,
+                TreeStepKind.RootIndexRejected => ScenarioRayKind.IndexRejected,
+                TreeStepKind.RootIndexCandidate => ScenarioRayKind.IndexCandidate,
+                TreeStepKind.RootSkip => ScenarioRayKind.RootSkip,
                 _ => ScenarioRayKind.Region
             };
-            string label = step.Kind == TreeStepKind.Path ? $"Path to L{step.EndpointDepth}" : step.Kind.ToString();
-            _steps[i] = new ScenarioRayStep(kind, label, step.Bounds, step.Interval,
+            if (!showIndex && kind is ScenarioRayKind.IndexNode or ScenarioRayKind.IndexRejected or ScenarioRayKind.IndexCandidate or ScenarioRayKind.RootSkip)
+                continue;
+            string label = step.Kind switch
+            {
+                TreeStepKind.Path => $"Path to L{step.EndpointDepth}",
+                TreeStepKind.RootIndexNode => "Intersected index node",
+                TreeStepKind.RootIndexRejected => "Rejected index node",
+                TreeStepKind.RootIndexCandidate => "Nominal root candidate",
+                TreeStepKind.RootSkip => "Skipped empty roots",
+                TreeStepKind.Root => "Root directory probe",
+                _ => step.Kind.ToString()
+            };
+            _steps[_stepCount++] = new ScenarioRayStep(kind, label, step.Bounds, step.Interval,
                 step.Kind == TreeStepKind.Terminal ? tree.BrickDepth : step.Depth,
                 step.Kind == TreeStepKind.Node ? step.Depth + Math.Min(tree.MaxStep, tree.BrickDepth - step.Depth) : step.Depth,
                 step.FineStart, step.FineCount);
@@ -439,6 +533,8 @@ internal sealed class ScenarioLab
             }
             if (item.Kind is SpatialRegionKind.Branch or SpatialRegionKind.Virtual)
                 _selection.Text += $"\nFull mask 0x{item.Full:X}";
+            if (_rootPreset && item.LogicalDepth == 0)
+                _selection.Text = $"{item.Kind} · nominal root\n{Point(item.Bounds.Min)} · extent {width} cells";
         }
         else
             _selection.Text = "No region selected at this display depth.";
@@ -447,8 +543,9 @@ internal sealed class ScenarioLab
         if (progress > 0)
         {
             var step = _steps[progress - 1];
-            _event.Text = $"{progress}/{_stepCount} · {step.Label} · extent L{step.Depth} · evidence L{step.EvidenceDepth}" +
-                $" · t={Fmt(step.Interval.Enter)}…{Fmt(step.Interval.Exit)}";
+            _event.Text = $"{progress}/{_stepCount} · {step.Label}"
+                + (step.Kind >= ScenarioRayKind.IndexNode ? "" : $" · extent L{step.Depth} · evidence L{step.EvidenceDepth}")
+                + (step.Kind == ScenarioRayKind.IndexRejected ? "" : $" · t={Fmt(step.Interval.Enter)}…{Fmt(step.Interval.Exit)}");
         }
         else
             _event.Text = "Before traversal";
@@ -456,9 +553,27 @@ internal sealed class ScenarioLab
             _event.Text += " · Display buffer truncated";
 
         WorldVoxelHit? candidate = _traceVisible.ButtonPressed && progress == _stepCount ? _proof.Candidate : null;
+        ReadOnlySpan<RootIndexNode> index = _rootIndex.Visible && _rootIndex.ButtonPressed && _snapshot.Tree?.Accelerator is { } accelerator
+            ? accelerator.Nodes : default;
+        int coverageCount = 0;
+        if (_rootCoverage.ButtonPressed && !index.IsEmpty)
+        {
+            var tree = _snapshot.Tree!;
+            foreach (var node in index)
+            {
+                if (coverageCount == _coverage.Length)
+                {
+                    _event.Text += " · Coverage display truncated";
+                    break;
+                }
+                if (node.Leaf && tree.TryGetSibling(RootAcceleration.Key(node.Bounds.Min, tree.Lattice.MaxDepth), out var root))
+                    _coverage[coverageCount++] = root.Bounds;
+            }
+        }
         _view.ShowScenario(_snapshot, _session.Scenario.Visible, _ray, _solid.AsSpan(0, _solidCount),
             _overlay.AsSpan(0, _hierarchy.ButtonPressed ? _overlayCount : 0), selected,
-            _steps.AsSpan(0, _traceVisible.ButtonPressed ? progress : 0), _snapshot.Flat is not null ? _fine : _tree.Fine, candidate);
+            _steps.AsSpan(0, _traceVisible.ButtonPressed ? progress : 0), _snapshot.Flat is not null ? _fine : _tree.Fine,
+            candidate, index, _coverage.AsSpan(0, coverageCount));
     }
 
     private static HBoxContainer Row(Container parent)

@@ -10,7 +10,7 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 |---|---|
 | R1.7B2 | Completed. The fixed partition experiment eliminated all-root metadata reduction on stable edits and bounded deletion recomputation. Keep G, J and K to measure any adaptive or multilevel directory candidate against collisions, query overhead and retained storage. |
 | R1.7C | Completed. Opt-in compressed siblings preserve exact and capped proofs and immutable readers. Keep the L depth sweep, K sparse roots, I dense residents and E/M edit regressions when revisiting path selection. |
-| R1.7D | Compare a separate top-level ray accelerator with the current empty-root coordinate stepper under fixed directory, path and terminal policies. Sweep root gaps and clustering and account for construction, publication and pinned readers alongside exact and capped queries. |
+| R1.7D | Completed. The midpoint index is opt-in for sparse axis-aligned rays over stable root membership. Preserve DDA for dense, short and multi-axis cases and the median control for future membership or spatial-pruning experiments. |
 | R1.7E | Test uniform regions, splitting/recompression and sparse authoritative overlays, including explicit removal over a full base. |
 | R1.7F | Compare traversal order, virtual octants and invariant lookup templates in end-to-end queries. Use the R1.7B arithmetic/table screen as a control. |
 | R1.7F2 | Compare eager and demand-driven optional aggregates against the measured incremental baseline. Keep versioned dependency and reader-safety cases explicit. |
@@ -19,6 +19,8 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 The page experiment shows why placement belongs in every storage comparison. Dense resident strips amortize two-level page headers well. A world of one-brick roots pays the wrappers repeatedly. Use both workloads when changing page capacities or adding dense ranges.
 
 R1.7B measured compact two-level pages at 4.19 million unrelated resident bricks. Live managed storage fell from 65.53 to 33.28 MiB and peak worker memory rose from 678 to 830 MiB. The 256-local-edit latency regression persisted despite relatively small actual page writes. Keep construction staging, reusable mutation scratch and offline-built pages separate from directory and path compression work.
+
+R1.7D leaves localized immutable membership updates, equivalent multi-axis budget arithmetic, tighter index coverage, heterogeneous root-level representation and specialized readers as separate candidates. Retain the off-axis, dense row, long early-hit and sparse-diagonal controls alongside the favorable gap sweep. A root-specific policy would need to compare ordinary occupancy mutations with actual membership changes and verify historical sharing.
 
 ## Early kernel experiments
 

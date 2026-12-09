@@ -10,24 +10,26 @@ internal sealed partial class TreeSnapshot
     internal PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>? PartitionedSiblings { get; }
     public TreePageMode Pages { get; }
     public bool Compress { get; }
+    public RootAcceleration? Accelerator { get; }
     public RootDirectoryMode DirectoryMode => PartitionedSiblings?.Mode ?? PartitionedPacked?.Mode ?? RootDirectoryMode.Flat;
 
     public RootDirectoryOccupancy DirectoryOccupancy() => PartitionedSiblings?.Occupancy() ?? PartitionedPacked?.Occupancy()
         ?? new RootDirectoryOccupancy(1, Memory.Roots == 0 ? 0 : 1, Memory.Roots, Memory.Roots);
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, PartitionedRootDirectory<PackedTreeRoot, PackedCursor> directory,
-        long revision, TreePublication publication)
+        long revision, TreePublication publication, RootAcceleration? accelerator = null)
     {
         Lattice = lattice;
         Layout = layout;
         PartitionedPacked = directory;
         Revision = revision;
+        Accelerator = accelerator;
         Publication = publication;
         (Bounds, Memory) = directory.Summary;
     }
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor> directory,
-        long revision, TreePublication publication, int writtenGroups, TreePageMode pages, bool compress = false)
+        long revision, TreePublication publication, int writtenGroups, TreePageMode pages, bool compress = false, RootAcceleration? accelerator = null)
     {
         Lattice = lattice;
         Layout = layout;
@@ -35,23 +37,26 @@ internal sealed partial class TreeSnapshot
         Pages = pages;
         Compress = compress;
         Revision = revision;
+        Accelerator = accelerator;
         (Bounds, Memory) = directory.Summary;
         Publication = publication with { ReusedGroups = Memory.Groups - writtenGroups };
     }
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, PackedTreeRoot> roots,
-        long revision, TreePublication publication)
+        long revision, TreePublication publication, RootAcceleration? accelerator = null)
     {
         Lattice = lattice;
         Layout = layout;
         PackedRoots = roots;
         Revision = revision;
+        Accelerator = accelerator;
         Publication = publication;
         (Bounds, Memory) = Summarize<PackedTreeRoot, PackedCursor>(roots);
     }
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, SiblingTreeRoot> roots,
-        long revision, TreePublication publication, int writtenGroups = 0, TreePageMode pages = TreePageMode.None, bool compress = false)
+        long revision, TreePublication publication, int writtenGroups = 0, TreePageMode pages = TreePageMode.None, bool compress = false,
+        RootAcceleration? accelerator = null)
     {
         Lattice = lattice;
         Layout = layout;
@@ -59,6 +64,7 @@ internal sealed partial class TreeSnapshot
         Pages = pages;
         Compress = compress;
         Revision = revision;
+        Accelerator = accelerator;
         (Bounds, Memory) = Summarize<SiblingTreeRoot, SiblingCursor>(roots);
         Publication = publication with { ReusedGroups = Memory.Groups - writtenGroups };
     }

@@ -250,7 +250,8 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
     public void ShowScenario(ComparedSnapshot snapshot, GridBounds visible, VoxelRay ray,
         ReadOnlySpan<SpatialRegion> occupancy, ReadOnlySpan<SpatialRegion> overlays, int selected,
-        ReadOnlySpan<ScenarioRayStep> replay, ReadOnlySpan<VoxelVisit> fine, WorldVoxelHit? candidate)
+        ReadOnlySpan<ScenarioRayStep> replay, ReadOnlySpan<VoxelVisit> fine, WorldVoxelHit? candidate,
+        ReadOnlySpan<RootIndexNode> index, ReadOnlySpan<GridBounds> coverage)
     {
         if (_scenarioBounds != visible)
         {
@@ -273,6 +274,10 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         _lines.SurfaceBegin(Mesh.PrimitiveType.Lines);
         Box(PositionOf(visible.Min), PositionOf(visible.Max) - PositionOf(visible.Min), Outline);
         Line(ToVector(ray.Origin), ToVector(ray.At(ray.MaxParameter)), Ray);
+        foreach (var node in index)
+            DrawClipped(node.Bounds, visible, node.Leaf ? new Color("#547FB6") : new Color("#4B958E"));
+        foreach (var bounds in coverage)
+            DrawClipped(bounds, visible, new Color("#80D5B7"));
         for (int i = 0; i < overlays.Length; i++)
         {
             var region = overlays[i];
@@ -292,9 +297,11 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
         foreach (var step in replay)
         {
-            if (step.Kind == ScenarioRayKind.Empty || step.Kind == ScenarioRayKind.Gap)
+            if (step.Kind is ScenarioRayKind.Empty or ScenarioRayKind.Gap or ScenarioRayKind.RootSkip)
                 Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)),
-                    step.Kind == ScenarioRayKind.Empty ? new Color("#749DF5") : new Color("#F09090"));
+                    step.Kind == ScenarioRayKind.Gap ? new Color("#F09090") : new Color("#749DF5"));
+            if (step.Kind is ScenarioRayKind.IndexRejected or ScenarioRayKind.IndexCandidate)
+                DrawClipped(step.Bounds, visible, step.Kind == ScenarioRayKind.IndexCandidate ? new Color("#E2B86E") : new Color("#667489"));
             foreach (var visit in fine.Slice(step.FineStart, step.FineCount))
             {
                 var position = PositionOf(step.Bounds.Min) + PositionOf(visit.Cell) + Vector3.One * 0.1f;
@@ -306,7 +313,10 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
         _marker.Visible = candidate.HasValue;
         if (candidate is { } verified)
+        {
             _marker.Position = ToVector(ray.At(verified.Interval.Enter));
+            _marker.Scale = Vector3.One * Math.Max(1, _camera.Size / 18);
+        }
         _lines.SurfaceEnd();
     }
 
@@ -418,6 +428,7 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         var direction = (DirectoryMode ? new Vector3(7, 9, 16) : new Vector3(6.8f, 4.9f, 8)).Normalized();
         var offset = (direction * _size * 2).Rotated(Vector3.Up, _quarterTurn * Mathf.Pi / 2);
         _camera.Size = _size * _zoom;
+        _camera.Far = Math.Max(4000, _size * 6);
         _camera.Position = center + offset;
         _camera.LookAt(center);
     }
