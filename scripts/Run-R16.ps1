@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -10,6 +10,7 @@ param(
     [string] $ReportPath = 'artifacts/r1.6-campaign.json',
     [switch] $R17A,
     [switch] $R17B,
+    [switch] $R17B2,
     [string[]] $Variants,
     [switch] $NoBuild
 )
@@ -19,14 +20,14 @@ $root = Split-Path -Parent $PSScriptRoot
 $checkpoint = 'R1.6'
 $workerCommand = 'r1.6-worker'
 $backends = @('BrickGrid', 'Octree', 'Wide64')
-if ($R17A -or $R17B) {
+if ($R17A -or $R17B -or $R17B2) {
     $checkpoint = 'R1.7A'
     $workerCommand = 'r1.7a-worker'
     $backends += @('OctreeIncremental', 'Wide64Incremental')
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups += 'G' }
     if (!$PSBoundParameters.ContainsKey('MaxResidentBricks')) { $MaxResidentBricks = 131072 }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7a-campaign.json' }
-    if ($R17B) {
+    if ($R17B -or $R17B2) {
         $checkpoint = 'R1.7B'
         $workerCommand = 'r1.7b-worker'
         $backends += @('Wide64Page1', 'Wide64Page2', 'Wide64Page2Entries')
@@ -34,6 +35,14 @@ if ($R17A -or $R17B) {
     }
 } elseif ('G' -in $Groups) {
     throw 'Root-count and dirty-root sweeps require -R17A.'
+}
+if ($R17B2) {
+    $checkpoint = 'R1.7B2'
+    $workerCommand = 'r1.7b2-worker'
+    $backends += @('Wide64Hash256', 'Wide64IncrementalHash256', 'Wide64Page2Hash64', 'Wide64Page2Hash256', 'Wide64Page2Spatial256')
+    if (!$Variants) { $backends = @('BrickGrid', 'Wide64', 'Wide64Incremental', 'Wide64Page2', 'Wide64Page2Hash64', 'Wide64Page2Hash256', 'Wide64Page2Spatial256') }
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('A', 'B', 'C', 'D', 'F', 'G', 'J', 'K') }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7b2-campaign.json' }
 }
 if ($Variants) {
     foreach ($variant in $Variants) {
@@ -127,7 +136,7 @@ try {
                         } else {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
-                                $sourceBackend = if ($group -eq 'D') { $backend -replace '(Incremental|Page1|Page2|Page2Entries)$' } else { 'shared' }
+                                $sourceBackend = if ($group -eq 'D') { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Page1|Page2|Page2Entries)$' } else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
                                 if ($seen.ContainsKey($key) -and $seen[$key] -ne $case.Checksum) {
                                     $record.Status = 'Failed'

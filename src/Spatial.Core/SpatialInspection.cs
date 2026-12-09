@@ -91,16 +91,17 @@ internal sealed partial class TreeSnapshot
     {
         ValidateLimits(displayDepth, 0);
         var report = new RegionInspection(regions, visible);
+        var siblings = PartitionedSiblings?.Entries() ?? SiblingRoots;
         if (Pages != TreePageMode.None)
-            DescribeRoots<SiblingTreeRoot, PageCursor, PageBranch>(SiblingRoots!, visible, displayDepth, virtuals, implicitChildren, ref report);
-        else if (SiblingRoots is { } siblings)
+            DescribeRoots<SiblingTreeRoot, PageCursor, PageBranch>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
+        else if (siblings is not null)
             DescribeRoots<SiblingTreeRoot, SiblingCursor, SiblingNode>(siblings, visible, displayDepth, virtuals, implicitChildren, ref report);
         else
-            DescribeRoots<PackedTreeRoot, PackedCursor, TreeNode>(PackedRoots!, visible, displayDepth, virtuals, implicitChildren, ref report);
+            DescribeRoots<PackedTreeRoot, PackedCursor, TreeNode>(PartitionedPacked?.Entries() ?? PackedRoots!, visible, displayDepth, virtuals, implicitChildren, ref report);
         return new InspectionResult(report.Count, report.Truncated);
     }
 
-    private void DescribeRoots<TRoot, TCursor, TBranch>(Dictionary<GridPoint, TRoot> roots, GridBounds visible,
+    private void DescribeRoots<TRoot, TCursor, TBranch>(IEnumerable<KeyValuePair<GridPoint, TRoot>> roots, GridBounds visible,
         int displayDepth, bool virtuals, bool implicitChildren, ref RegionInspection report)
         where TRoot : class, ITreeRoot<TCursor>
         where TCursor : struct, ITreeCursor<TCursor, TBranch>

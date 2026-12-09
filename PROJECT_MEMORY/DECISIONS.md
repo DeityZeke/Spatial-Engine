@@ -58,6 +58,14 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep arithmetic as the shared production baseline. The precomputation archive records table footprint and coherent/shuffled timings. The rank screen motivates capacity comparisons in a later workload.
 - R1.7B2 focuses on localized root-directory publication and global metadata. Independent top-level ray acceleration, compression, overlays and demand-driven aggregation retain separate review gates. See the [R1.7B decision](../docs/R1.7B.md#decision-and-r17b2-scope).
 
+## R1.7B2 decisions
+
+- Publish an immutable table and metadata with the hierarchy roots in one snapshot. Hash 256 is the leading opt-in balanced directory. Hash 64 and 8³-root-tile spatial 256 remain comparative controls. The flat directory remains the default.
+- Maintain additive counts by checked deltas. Recompute bounds in a dirty partition only when a contributing extreme can contract, then reduce cached partition summaries only if the global extreme may contract. Nonresident-only roots contribute exactly like other allocated roots to bounds and directory membership.
+- A fixed partition can grow with world population. Report copied entry and reference slots, actual bounds rescan scope, and reference-deduplicated history separately from resident GC deltas and allocated bytes.
+- Keep directory lookup cost and empty-root ray stepping distinct. Directory partitions never supply spatial evidence or add logical budget steps. Test R1.7C path compression under fixed physical storage and directory policies.
+- Keep compact page construction savings and costs separate. R1.7B measured lower live memory, a larger worker construction peak, and a persistent 256-local-edit regression. See [R1.7B2](../docs/R1.7B2.md) and [R1.7B](../docs/R1.7B.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

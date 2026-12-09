@@ -35,6 +35,9 @@ var tests = new (string Name, Action Run)[]
     ("Incremental concurrent historical readers", IncrementalTreeTests.ConcurrentHistoricalReaders),
     ("Paged layout rollover, relocation, retirement and proof parity", PagedTreeTests.RolloverBoundsAndAvailability),
     ("Paged payload-only copy, immutable sharing and reader release", PagedTreeTests.PayloadOnlyCopyAndRelease),
+    ("Partitioned directory signed extrema, ties and backing sharing", RootDirectoryTests.SignedExtremesAndSharing),
+    ("Partitioned metadata and proof parity after seeded edits", RootDirectoryTests.SeededRecomputation),
+    ("Partitioned publication revisions, reclamation and concurrent readers", RootDirectoryTests.TransactionsAndHistory),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

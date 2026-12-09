@@ -19,10 +19,11 @@ function Read-Evidence($path) {
 
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
-$pageStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B'
+$directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
+$pageStudy = $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if ($publicationStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
+    $OutputDirectory = if ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -135,6 +136,29 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
             }
         }
     }
+    if ($directoryStudy) {
+        $occupancy = $case.Memory.DirectoryOccupancy
+        $row.Roots = $case.Memory.Roots
+        $row.PartitionSlots = $occupancy.Slots
+        $row.NonemptyPartitions = $occupancy.Nonempty
+        $row.SmallestPartition = $occupancy.Smallest
+        $row.LargestPartition = $occupancy.Largest
+        $row.DirectoryTableBytes = $case.Memory.InternalSlots.DirectoryTableBytes
+        $row.PartitionEstimateBytes = $case.Memory.InternalSlots.DirectoryPartitionEstimateBytes
+        foreach ($name in @('EntriesCopied', 'EntrySlotBytesCopied', 'ReferencesCopied', 'PartitionsChanged',
+            'PartitionsShared', 'PartitionRootsScanned', 'GlobalPartitionSummariesScanned')) {
+            $row[$name] = $case.Work.Diagnostic.Directory.$name
+        }
+        foreach ($name in @('RootLookupNs', 'RootReplaceNs', 'DirectorySummaryNs', 'SnapshotCreateNs')) {
+            if (!$row.Contains($name)) { $row[$name] = $null }
+        }
+        $row.RemovalNs = if ($case.Work.RemovalNs) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.RemovalNs }) }
+        $row.RestorationNs = if ($case.Work.RestorationNs) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.RestorationNs }) }
+        foreach ($name in @('ManagedReclaimedAfterReleaseBytes', 'MaxSampledStageManagedIncreaseBytes',
+            'MaxSampledPostPublishManagedIncreaseBytes')) {
+            $row[$name] = if ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.$name }) }
+        }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -156,6 +180,16 @@ if ($pageStudy) {
     $names.Wide64Page1 = '64-tree one level'
     $names.Wide64Page2 = '64-tree two levels'
     $names.Wide64Page2Entries = '64-tree two levels, entries'
+}
+
+if ($directoryStudy) {
+    $plotBackends = @('BrickGrid','Wide64','Wide64Page2','Wide64Page2Hash64','Wide64Page2Hash256','Wide64Page2Spatial256')
+    $colors.Wide64Page2Hash64 = '#7b58a2'
+    $colors.Wide64Page2Hash256 = '#c04658'
+    $colors.Wide64Page2Spatial256 = '#2b89a2'
+    $names.Wide64Page2Hash64 = '64-tree pages, hash 64'
+    $names.Wide64Page2Hash256 = '64-tree pages, hash 256'
+    $names.Wide64Page2Spatial256 = '64-tree pages, spatial 256'
 }
 
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
@@ -213,6 +247,23 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($directoryStudy) {
+    Save-Plot 'root-count' 'One fixed edit as the directory grows' 'Populated roots (log)' 'Edit-to-visible latency (ns, log)' (Series G @('populated-roots') Axis EditToVisibleNs) -LogX -LogY
+    $plotBackends = @('Wide64Page2','Wide64Page2Hash64','Wide64Page2Hash256','Wide64Page2Spatial256')
+    Save-Plot 'entries-copied' 'Root entries copied per fixed edit' 'Populated roots (log)' 'Transferred entries (log)' (Series G @('populated-roots') Axis EntriesCopied) -LogX -LogY
+    Save-Plot 'hash-collisions' 'Forced hash partition imbalance' 'Populated roots (log)' 'Edit-to-visible latency (ns, log)' (Series J @('hash-collision') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'spatial-collisions' 'Forced spatial partition imbalance' 'Populated roots (log)' 'Edit-to-visible latency (ns, log)' (Series J @('tile-collision') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'extreme-deletion' 'Deletion of the root setting the maximum bound' 'Background roots (log)' 'Edit-to-visible latency (ns, log)' (Series J @('extreme-retire') Axis RemovalNs) -LogX -LogY
+    Save-Plot 'insertion' 'Insertion of the root setting the maximum bound' 'Background roots (log)' 'Edit-to-visible latency (ns, log)' (Series J @('extreme-retire') Axis RestorationNs) -LogX -LogY
+    Save-Plot 'missing-root' 'Shuffled points in absent roots' 'Populated roots (log)' 'Point lookup (ns)' (Series K @('missing-root-point') Axis MedianNs) -LogX
+    Save-Plot 'shuffled-root' 'Shuffled points in populated roots' 'Populated roots (log)' 'Point lookup (ns)' (Series K @('shuffled-root-point') Axis MedianNs) -LogX
+    $plotBackends = @('BrickGrid','Wide64Page2','Wide64Page2Hash64','Wide64Page2Hash256','Wide64Page2Spatial256')
+    Save-Plot 'short-mixed' 'Short mixed trace, 16 local edits per publication' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('local-batch16') Axis MedianNs) -LogX -LogY
+    Save-Plot 'long-mixed' 'Long mixed trace, 16 scattered edits per publication' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('long-scattered-batch16') Axis MedianNs) -LogX -LogY
+    Write-Output $outputPath
+    return
 }
 
 if ($publicationStudy) {

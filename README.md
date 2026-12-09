@@ -76,6 +76,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -
 
 The [R1.7B review](docs/R1.7B.md) includes the isolated reader comparison, page layouts, resident scaling and bounded table screening. The Godot Scenarios tab shows page counts, compact terminal counts, copied bytes and shared page arrays.
 
+### R1.7B2 directory experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17B2
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7b2-campaign.json
+~~~
+
+The [R1.7B2 review](docs/R1.7B2.md) compares the flat directory with independently published hash partitions and a spatially grouped control. Group G extends the root-count sweep. Groups J and K exercise membership changes, partition collisions and cross-root reads. The Scenarios tab includes a partitioned page mode with copied entries, bounds scan scope and global bounds.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

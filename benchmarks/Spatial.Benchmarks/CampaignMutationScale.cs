@@ -6,7 +6,7 @@ internal sealed partial class Campaign
     {
         foreach (int count in new[] { 16, 512, 4096, 16384 })
             Toggle("same-root-bricks", count, count, 0);
-        foreach (int count in new[] { 1, 64, 1024, 16384 })
+        foreach (int count in directoryStudy ? new[] { 1, 64, 1024, 16384, 65536 } : new[] { 1, 64, 1024, 16384 })
             Toggle("populated-roots", count, 128, count - 1);
 
         void Toggle(string name, int axis, int local, int other)

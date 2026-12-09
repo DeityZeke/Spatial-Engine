@@ -6,7 +6,36 @@ internal sealed partial class TreeSnapshot
 {
     internal Dictionary<GridPoint, PackedTreeRoot>? PackedRoots { get; }
     internal Dictionary<GridPoint, SiblingTreeRoot>? SiblingRoots { get; }
+    internal PartitionedRootDirectory<PackedTreeRoot, PackedCursor>? PartitionedPacked { get; }
+    internal PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>? PartitionedSiblings { get; }
     public TreePageMode Pages { get; }
+    public RootDirectoryMode DirectoryMode => PartitionedSiblings?.Mode ?? PartitionedPacked?.Mode ?? RootDirectoryMode.Flat;
+
+    public RootDirectoryOccupancy DirectoryOccupancy() => PartitionedSiblings?.Occupancy() ?? PartitionedPacked?.Occupancy()
+        ?? new RootDirectoryOccupancy(1, Memory.Roots == 0 ? 0 : 1, Memory.Roots, Memory.Roots);
+
+    internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, PartitionedRootDirectory<PackedTreeRoot, PackedCursor> directory,
+        long revision, TreePublication publication)
+    {
+        Lattice = lattice;
+        Layout = layout;
+        PartitionedPacked = directory;
+        Revision = revision;
+        Publication = publication;
+        (Bounds, Memory) = directory.Summary;
+    }
+
+    internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor> directory,
+        long revision, TreePublication publication, int writtenGroups, TreePageMode pages)
+    {
+        Lattice = lattice;
+        Layout = layout;
+        PartitionedSiblings = directory;
+        Pages = pages;
+        Revision = revision;
+        (Bounds, Memory) = directory.Summary;
+        Publication = publication with { ReusedGroups = Memory.Groups - writtenGroups };
+    }
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, PackedTreeRoot> roots,
         long revision, TreePublication publication)
@@ -84,14 +113,26 @@ internal sealed partial class TreeSnapshot
     internal BrickEntry FindBrick(GridPoint brick)
     {
         var key = TreeCoordinates.RootOf(brick, BrickDepth);
+        if (PackedRoots is { } flat)
+            return flat.TryGetValue(key, out var entry)
+                ? TreeReadStorage.Find<PackedCursor, TreeNode>(entry.Cursor, brick, BrickDepth, MaxStep)
+                : default;
         if (SiblingRoots is { } siblings)
             return siblings.TryGetValue(key, out var sibling)
                 ? FindSiblingBrick(sibling, brick)
                 : default;
-        return PackedRoots!.TryGetValue(key, out var packed)
+        if (PartitionedSiblings is { } partitioned)
+            return partitioned.TryGet(key, out var sibling) ? FindSiblingBrick(sibling, brick) : default;
+        return TryGetPacked(key, out var packed)
             ? TreeReadStorage.Find<PackedCursor, TreeNode>(packed.Cursor, brick, BrickDepth, MaxStep)
             : default;
     }
+
+    internal bool TryGetPacked(GridPoint key, out PackedTreeRoot root) => PackedRoots is { } packed
+        ? packed.TryGetValue(key, out root!) : PartitionedPacked!.TryGet(key, out root);
+
+    internal bool TryGetSibling(GridPoint key, out SiblingTreeRoot root) => SiblingRoots is { } siblings
+        ? siblings.TryGetValue(key, out root!) : PartitionedSiblings!.TryGet(key, out root);
 
     internal BrickEntry FindSiblingBrick(SiblingTreeRoot root, GridPoint brick) =>
         Pages == TreePageMode.None
@@ -107,25 +148,31 @@ internal sealed partial class TreeSnapshot
             return new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
         if (maxRegions-- == 0)
             return new RegionResult(RegionOccupancy.Unresolved, QueryStop.WorkBudget);
-        if (Pages != TreePageMode.None)
-            return Classify<SiblingTreeRoot, PageCursor, PageBranch>(SiblingRoots!, address.Root, footprint, cap, maxRegions);
-        return SiblingRoots is { } siblings
-            ? Classify<SiblingTreeRoot, SiblingCursor, SiblingNode>(siblings, address.Root, footprint, cap, maxRegions)
-            : Classify<PackedTreeRoot, PackedCursor, TreeNode>(PackedRoots!, address.Root, footprint, cap, maxRegions);
+        var key = address.Root;
+        if (SiblingRoots is not null || PartitionedSiblings is not null)
+        {
+            if (!TryGetSibling(key, out var root))
+                return new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
+            return Pages == TreePageMode.None
+                ? Classify<SiblingCursor, SiblingNode>(root.Cursor, root.Bounds, root.Full, key, footprint, cap, maxRegions)
+                : Classify<PageCursor, PageBranch>(new PageCursor(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions);
+        }
+        return TryGetPacked(key, out var packed)
+            ? Classify<PackedCursor, TreeNode>(packed.Cursor, packed.Bounds, packed.Full, key, footprint, cap, maxRegions)
+            : new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
     }
 
-    private RegionResult Classify<TRoot, TCursor, TBranch>(Dictionary<GridPoint, TRoot> roots,
+    private RegionResult Classify<TCursor, TBranch>(TCursor cursor, GridBounds rootBounds, bool full,
         GridPoint key, GridBounds footprint, int cap, int work)
-        where TRoot : class, ITreeRoot<TCursor>
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
     {
-        if (!roots.TryGetValue(key, out var root) || !BrickCoordinates.Overlaps(footprint, root.Bounds))
+        if (!BrickCoordinates.Overlaps(footprint, rootBounds))
             return new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
 
         var min = TreeCoordinates.RootMin(key, Lattice.MaxDepth);
         UInt128 count = 0;
-        var stop = Count<TCursor, TBranch>(root.Cursor, 0, footprint, min, 0, root.Full, cap, ref work, ref count);
+        var stop = Count<TCursor, TBranch>(cursor, 0, footprint, min, 0, full, cap, ref work, ref count);
         if (stop != QueryStop.Complete)
             return new RegionResult(RegionOccupancy.Unresolved, stop);
 

@@ -13,7 +13,23 @@ internal sealed class SnapshotAccounting
     public long ShardSlotsBytes { get; private set; }
     public long NodeBytes { get; private set; }
     public long TerminalBytes { get; private set; }
-    public long ReservedBytes => DirectoryReservedBytes + ShardSlotsBytes + NodeBytes + TerminalBytes;
+    public long DirectoryTableBytes { get; private set; }
+    public long DirectoryPartitionEstimateBytes { get; private set; }
+    public long ReservedBytes => DirectoryReservedBytes + DirectoryTableBytes + ShardSlotsBytes + NodeBytes + TerminalBytes;
+
+    public void DirectoryTable<T>(T[] table)
+    {
+        if (_seen.Add(table))
+            DirectoryTableBytes += (long)table.Length * Unsafe.SizeOf<T>();
+    }
+
+    public bool DirectoryPartition(object partition)
+    {
+        if (!_seen.Add(partition))
+            return false;
+        DirectoryPartitionEstimateBytes += 24 + Unsafe.SizeOf<RootDirectorySummary>();
+        return true;
+    }
 
     public void Directory<T>(Dictionary<GridPoint, T> dictionary)
     {
@@ -112,6 +128,16 @@ internal sealed partial class TreeSnapshot
 {
     public void Account(SnapshotAccounting accounting)
     {
+        if (PartitionedSiblings is { } partitioned)
+        {
+            partitioned.Account(accounting, root => accounting.Group(root.Group));
+            return;
+        }
+        if (PartitionedPacked is { } packed)
+        {
+            packed.Account(accounting, accounting.Root);
+            return;
+        }
         if (SiblingRoots is { } siblings)
         {
             accounting.Directory(siblings);

@@ -6,9 +6,10 @@ internal sealed class LabSession
     private readonly ComparisonWorld[] _worlds;
     private readonly ComparisonWorld[]? _incremental;
     private readonly ComparisonWorld[]? _paged;
+    private readonly ComparisonWorld? _partitioned;
     private LabFrame? _pending;
 
-    public LabSession(LabScenario scenario, bool includeIncremental = false, bool includePages = false)
+    public LabSession(LabScenario scenario, bool includeIncremental = false, bool includePages = false, bool includePartitioned = false)
     {
         Scenario = scenario;
         _worlds = Enum.GetValues<ComparedBackend>().Select(backend => new ComparisonWorld(scenario.Lattice, backend)).ToArray();
@@ -18,6 +19,9 @@ internal sealed class LabSession
         if (includePages)
             _paged = [.. Enum.GetValues<TreePageMode>().Where(mode => mode != TreePageMode.None)
                 .Select(mode => new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, pages: mode))];
+        if (includePartitioned)
+            _partitioned = new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels,
+                directory: RootDirectoryMode.Hash256);
         foreach (var world in Worlds())
         {
             Apply(world, scenario.Initial);
@@ -48,12 +52,17 @@ internal sealed class LabSession
         return _paged[(int)pages - 1].Published;
     }
 
+    public ComparedSnapshot PartitionedSnapshot() =>
+        (_partitioned ?? throw new InvalidOperationException("Partitioned comparison was not enabled.")).Published;
+
     private IEnumerable<ComparisonWorld> Worlds()
     {
         IEnumerable<ComparisonWorld> worlds = _worlds;
         if (_incremental is not null)
             worlds = worlds.Concat(_incremental);
-        return _paged is null ? worlds : worlds.Concat(_paged);
+        if (_paged is not null)
+            worlds = worlds.Concat(_paged);
+        return _partitioned is null ? worlds : worlds.Append(_partitioned);
     }
 
     public void Stage()

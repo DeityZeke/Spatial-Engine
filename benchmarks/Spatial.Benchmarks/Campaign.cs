@@ -6,7 +6,8 @@ using System.Text.Json.Serialization;
 
 namespace SpatialLab;
 
-internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages)
+internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
+    RootDirectoryMode directory, bool directoryStudy)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -14,9 +15,10 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private readonly List<Result> _results = [];
     private readonly List<object> _skips = [];
 
-    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None)
+    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
+        RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false)
     {
-        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages);
+        var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -28,6 +30,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "G": worker.MutationScale(); break;
             case "H": worker.Precompute(); break;
             case "I": worker.LargeResidency(maxResident); break;
+            case "J": worker.DirectoryMutations(); break;
+            case "K": worker.DirectoryReads(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -35,7 +39,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         var json = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new
@@ -51,7 +55,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         }, json));
     }
 
-    private ComparisonWorld World() => new(Lattice, backend, incremental, pages);
+    private ComparisonWorld World() => new(Lattice, backend, incremental, pages, directory);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
@@ -154,7 +158,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         return new
         {
             ResidentBricks = bricks, NonresidentBricks = unavailable, OccupiedVoxels = occupied, Nodes = nodes,
-            Roots = snapshot.Tree?.Memory.Roots, FlatDirectoryCapacity = snapshot.Flat?.Memory.DirectoryCapacity,
+            Roots = snapshot.Tree?.Memory.Roots, DirectoryOccupancy = snapshot.Tree?.DirectoryOccupancy(),
+            FlatDirectoryCapacity = snapshot.Flat?.Memory.DirectoryCapacity,
             DomainAddressableCells = "2^156", RepresentedSlots = 64L * (bricks + unavailable),
             TerminalOccupancyPayloadBytes = bricks * 8L, InternalSlots = accounting,
             ReservedBytesPerVoxel = occupied == 0 ? (double?)null : (double)accounting.ReservedBytes / occupied,

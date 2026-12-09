@@ -38,8 +38,17 @@ if (args is ["r1.7a-worker", var phase, var implementation, var memoryBudget, va
         incremental, publicationStudy: true);
     return;
 }
-if (args is ["r1.7b-worker", var phaseB, var variant, var memoryB, var residentB])
+if (args is ["r1.7b-worker" or "r1.7b2-worker", var phaseB, var variant, var memoryB, var residentB])
 {
+    RootDirectoryMode directory = RootDirectoryMode.Flat;
+    foreach (var mode in Enum.GetValues<RootDirectoryMode>())
+    {
+        if (mode == RootDirectoryMode.Flat || !variant.EndsWith(mode.ToString(), StringComparison.Ordinal))
+            continue;
+        directory = mode;
+        variant = variant[..^mode.ToString().Length];
+        break;
+    }
     TreePageMode pages = TreePageMode.None;
     var backendB = variant switch
     {
@@ -50,7 +59,7 @@ if (args is ["r1.7b-worker", var phaseB, var variant, var memoryB, var residentB
     };
     Campaign.Run(phaseB, backendB, int.Parse(memoryB), int.Parse(residentB),
         variant.EndsWith("Incremental", StringComparison.Ordinal) || pages != TreePageMode.None,
-        publicationStudy: true, pages: pages);
+        publicationStudy: true, pages: pages, directory: directory, directoryStudy: args[0] == "r1.7b2-worker");
     return;
 
     ComparedBackend Page(ComparedBackend backend, TreePageMode mode)

@@ -8,7 +8,7 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 
 | Checkpoint | Hypothesis and isolation |
 |---|---|
-| R1.7B2 | Immutable directory partitions and per-partition bounds/counters can reduce full dictionary copying and metadata scans. Use Group G's fixed local change and growing distant root count. Add extreme-bound deletion, root insertion/retirement, retained readers and mixed batches. |
+| R1.7B2 | Completed. The fixed partition experiment eliminated all-root metadata reduction on stable edits and bounded deletion recomputation. Keep G, J and K to measure any adaptive or multilevel directory candidate against collisions, query overhead and retained storage. |
 | R1.7C | Compress single-descendant paths while preserving intermediate logical proof, branch splits and older snapshots. |
 | R1.7D | Test an upper ray accelerator with extreme sparsity and signed root seams. Keep its traversal work distinct from R1.7B2 publication. |
 | R1.7E | Test uniform regions, splitting/recompression and sparse authoritative overlays, including explicit removal over a full base. |
@@ -17,6 +17,8 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 | R1.7G | Rerun the full mixed, read, storage and correctness campaign on the retained experiments. |
 
 The page experiment shows why placement belongs in every storage comparison. Dense resident strips amortize two-level page headers well. A world of one-brick roots pays the wrappers repeatedly. Use both workloads when changing page capacities or adding dense ranges.
+
+R1.7B measured compact two-level pages at 4.19 million unrelated resident bricks. Live managed storage fell from 65.53 to 33.28 MiB and peak worker memory rose from 678 to 830 MiB. The 256-local-edit latency regression persisted despite relatively small actual page writes. Keep construction staging, reusable mutation scratch and offline-built pages separate from directory and path compression work.
 
 ## Early kernel experiments
 

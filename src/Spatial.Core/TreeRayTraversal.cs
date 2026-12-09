@@ -58,15 +58,29 @@ internal static class TreeRayTraversal
         if (snapshot.Memory.Roots == 0 || !CellRayStepper.Clip(ray, snapshot.Bounds, out var range))
             return new BrickRayResult(RayProof.Miss, QueryStop.Complete);
 
-        if (snapshot.Pages != TreePageMode.None)
-            return Query<SiblingTreeRoot, PageCursor, PageBranch>(snapshot, snapshot.SiblingRoots!, ray, query, cap, maxRegions, trace, range);
-        return snapshot.SiblingRoots is { } siblings
-            ? Query<SiblingTreeRoot, SiblingCursor, SiblingNode>(snapshot, siblings, ray, query, cap, maxRegions, trace, range)
-            : Query<PackedTreeRoot, PackedCursor, TreeNode>(snapshot, snapshot.PackedRoots!, ray, query, cap, maxRegions, trace, range);
+        if (snapshot.PackedRoots is { } packed)
+            return Query<FlatRootLookup<PackedTreeRoot>, PackedTreeRoot, PackedCursor, TreeNode>(snapshot, new(packed), ray, query, cap, maxRegions, trace, range);
+        if (snapshot.SiblingRoots is { } siblings)
+        {
+            var lookup = new FlatRootLookup<SiblingTreeRoot>(siblings);
+            return snapshot.Pages == TreePageMode.None
+                ? Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, SiblingCursor, SiblingNode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range)
+                : Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, PageCursor, PageBranch>(snapshot, lookup, ray, query, cap, maxRegions, trace, range);
+        }
+        if (snapshot.PartitionedSiblings is { } partitioned)
+        {
+            var lookup = new PartitionRootLookup<SiblingTreeRoot, SiblingCursor>(partitioned);
+            return snapshot.Pages == TreePageMode.None
+                ? Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, SiblingCursor, SiblingNode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range)
+                : Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, PageCursor, PageBranch>(snapshot, lookup, ray, query, cap, maxRegions, trace, range);
+        }
+        return Query<PartitionRootLookup<PackedTreeRoot, PackedCursor>, PackedTreeRoot, PackedCursor, TreeNode>(
+            snapshot, new(snapshot.PartitionedPacked!), ray, query, cap, maxRegions, trace, range);
     }
 
-    private static BrickRayResult Query<TRoot, TCursor, TBranch>(TreeSnapshot snapshot, Dictionary<GridPoint, TRoot> roots,
+    private static BrickRayResult Query<TDirectory, TRoot, TCursor, TBranch>(TreeSnapshot snapshot, TDirectory roots,
         VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range)
+        where TDirectory : struct, IRootLookup<TRoot>
         where TRoot : class, ITreeRoot<TCursor>
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
@@ -90,7 +104,7 @@ internal static class TreeRayTraversal
                 trace.RootProbes++;
             var origin = TreeCoordinates.RootMin(key, shift);
             var bounds = TreeCoordinates.Box(origin, width);
-            if (!roots.TryGetValue(key, out var root))
+            if (!roots.TryGet(key, out var root))
             {
                 trace?.Record(new TreeRayStep(TreeStepKind.Empty, bounds, interval, 0));
                 continue;

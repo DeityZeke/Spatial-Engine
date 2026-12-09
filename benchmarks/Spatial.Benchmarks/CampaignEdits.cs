@@ -71,7 +71,7 @@ internal sealed partial class Campaign
         return new EditFixture(initial, remove, restore, rays);
     }
 
-    private void MeasureEdits(EditFixture fixture, int axis, int queries, int retained, int publications, string name)
+    private void MeasureEdits(EditFixture fixture, int axis, int queries, int retained, int publications, string name, bool studyDirections = false)
     {
         long baseline = GC.GetTotalMemory(true);
         var world = World();
@@ -86,11 +86,14 @@ internal sealed partial class Campaign
         var bytes = new double[Samples];
         var phases = new PhaseSamples(new double[Samples], new double[Samples], new double[Samples],
             new double[Samples], new double[Samples], new double[Samples], new double[Samples], new double[Samples]);
+        var removalNs = studyDirections ? new double[Samples] : null;
+        var restorationNs = studyDirections ? new double[Samples] : null;
         ulong checksum = 0;
         for (int sample = -Warmups; sample < Samples; sample++)
         {
             Array.Clear(ring);
             ulong hash = 14695981039346656037UL;
+            long removalTicks = 0;
             long stage = 0, publish = 0, query = 0, stageBytes = 0, publishBytes = 0, queryBytes = 0;
             long before = GC.GetAllocatedBytesForCurrentThread();
             long start = Stopwatch.GetTimestamp();
@@ -112,6 +115,8 @@ internal sealed partial class Campaign
                 long a3 = GC.GetAllocatedBytesForCurrentThread();
                 hash = Mix(hash, (ulong)snapshot.OccupiedVoxels);
 
+                if (studyDirections && (i & 1) == 0)
+                    removalTicks += t2 - t0;
                 stage += t1 - t0;
                 publish += t2 - t1;
                 query += t3 - t2;
@@ -130,6 +135,11 @@ internal sealed partial class Campaign
                 continue;
             ns[sample] = ToNs(elapsed) / publications;
             bytes[sample] = (double)allocated / publications;
+            if (studyDirections)
+            {
+                removalNs![sample] = ToNs(removalTicks) / (publications / 2);
+                restorationNs![sample] = ToNs(stage + publish - removalTicks) / (publications / 2);
+            }
             phases.StageNs[sample] = ToNs(stage) / publications;
             phases.PublishNs[sample] = ToNs(publish) / publications;
             phases.QueryNs[sample] = queries == 0 ? 0 : ToNs(query) / publications;
@@ -140,7 +150,8 @@ internal sealed partial class Campaign
             phases.QueryBytes[sample] = (double)queryBytes / publications;
         }
         _results.Add(new Result(name, axis, publications, Hex(Mix(checksum, parity)), ns, bytes,
-            new { Edits = fixture.Remove.Length, QueriesPerPublication = queries, Retained = retained, Phases = phases, Diagnostic = diagnostic }, memory));
+            new { Edits = fixture.Remove.Length, QueriesPerPublication = queries, Retained = retained, Phases = phases, RemovalNs = removalNs,
+                RestorationNs = restorationNs, Diagnostic = diagnostic }, memory));
     }
 
     private static ulong ValidateEdits(ComparisonWorld world, EditFixture fixture, int publications)
@@ -196,6 +207,8 @@ internal sealed partial class Campaign
         int rewrittenBranchGroups = 0, rewrittenTerminalGroups = 0, branchSlots = 0, terminalSlots = 0, changedMasks = 0,
             unchangedMasks = 0, paths = 0, terminals = 0, groupsReused = 0, dirtyRoots = 0, boundsNodes = 0,
             earliestStable = int.MaxValue, deepestStable = -1, deepestChanged = -1;
+        long directoryEntries = 0, directoryBytes = 0, copiedReferences = 0, directoryRootsScanned = 0;
+        int changedPartitions = 0, sharedPartitions = 0, summariesScanned = 0;
         var trace = publicationStudy ? new TreePublicationTrace() : null;
         long initialManaged = GC.GetTotalMemory(true);
         world.TracePublication(trace);
@@ -218,6 +231,14 @@ internal sealed partial class Campaign
                 rebuildRoots += work.RebuiltRoots;
                 rebuildBricks += work.BricksRebuilt;
                 buildNodes += work.NodesBuilt;
+                var directory = work.Directory;
+                directoryEntries += directory.EntriesCopied;
+                directoryBytes += directory.EntrySlotBytesCopied;
+                copiedReferences += directory.ReferencesCopied;
+                directoryRootsScanned += directory.PartitionRootsScanned;
+                changedPartitions += directory.PartitionsChanged;
+                sharedPartitions += directory.PartitionsShared;
+                summariesScanned += directory.GlobalPartitionSummariesScanned;
                 var copied = work.Incremental;
                 pagesWritten += copied.PagesWritten;
                 pageBytesWritten += copied.PageBytesWritten;
@@ -283,6 +304,16 @@ internal sealed partial class Campaign
                 DeepestStableLevel = deepestStable < 0 ? (int?)null : deepestStable,
                 DeepestChangedLevel = deepestChanged < 0 ? (int?)null : deepestChanged
             },
+            Directory = new
+            {
+                EntriesCopied = (directoryEntries + (trace?.DirectoryRootsCopied ?? 0)) / (double)iterations,
+                EntrySlotBytesCopied = (directoryBytes + (trace?.DirectoryRootsCopied ?? 0) * 40L) / (double)iterations,
+                ReferencesCopied = copiedReferences / (double)iterations,
+                PartitionsChanged = (double)changedPartitions / iterations,
+                PartitionsShared = (double)sharedPartitions / iterations,
+                PartitionRootsScanned = directoryRootsScanned / (double)iterations,
+                GlobalPartitionSummariesScanned = (double)summariesScanned / iterations
+            },
             Instrumented = trace is null ? null : new
             {
                 StageLookupNs = ToNs(trace.StageLookupTicks) / iterations,
@@ -294,6 +325,10 @@ internal sealed partial class Campaign
                 LocalUpdateNs = ToNs(trace.LocalUpdateTicks) / iterations,
                 SummaryNs = ToNs(trace.SummaryTicks) / iterations,
                 RootBoundsNs = ToNs(trace.RootBoundsTicks) / iterations,
+                RootLookupNs = ToNs(trace.RootLookupTicks) / iterations,
+                RootReplaceNs = ToNs(trace.RootReplaceTicks) / iterations,
+                DirectorySummaryNs = ToNs(trace.DirectorySummaryTicks) / iterations,
+                SnapshotCreateNs = ToNs(trace.SnapshotCreateTicks) / iterations,
                 DirectoryCopyNs = ToNs(trace.DirectoryCopyTicks) / iterations,
                 SnapshotScanNs = ToNs(trace.SnapshotScanTicks) / iterations,
                 DirectoryRootsCopied = (double)trace.DirectoryRootsCopied / iterations,
@@ -307,9 +342,9 @@ internal sealed partial class Campaign
         // Keep the accounting object's strong references out of the subsequent reclamation sample.
         var unique = new SnapshotAccounting();
         Account(current, unique);
-        long currentBytes = unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes;
+        long currentBytes = unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes + unique.DirectoryPartitionEstimateBytes;
         foreach (var snapshot in ring)
             Account(snapshot, unique);
-        return (currentBytes, unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes - currentBytes);
+        return (currentBytes, unique.ReservedBytes + unique.GroupHeaderEstimateBytes + unique.PageObjectEstimateBytes + unique.DirectoryPartitionEstimateBytes - currentBytes);
     }
 }
