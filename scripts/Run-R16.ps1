@@ -1,0 +1,132 @@
+[CmdletBinding()]
+param(
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F')]
+    [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
+    [ValidateRange(1, 12)] [int] $Runs = 3,
+    [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
+    [ValidateRange(1024, 4194304)] [int] $MaxResidentBricks = 4194304,
+    [ValidateRange(1, 3600)] [int] $WorkerSeconds = 180,
+    [ValidateRange(1, 86400)] [int] $TotalSeconds = 720,
+    [string] $ReportPath = 'artifacts/r1.6-campaign.json',
+    [switch] $NoBuild
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$backends = @('BrickGrid', 'Octree', 'Wide64')
+$records = [Collections.Generic.List[object]]::new()
+$report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReportPath)
+[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($report)) | Out-Null
+Push-Location -LiteralPath $root
+try {
+    if (!$NoBuild) {
+        & dotnet build benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj -c Release --nologo
+        if ($LASTEXITCODE -ne 0) { throw 'Benchmark build failed.' }
+    }
+    $dll = (Resolve-Path 'benchmarks/Spatial.Benchmarks/bin/Release/net11.0/Spatial.Benchmarks.dll').Path
+    $files = @(Get-ChildItem -Path src/Spatial.Core, fixtures, benchmarks/Spatial.Benchmarks -File -Recurse -Filter '*.cs' |
+        Where-Object FullName -NotMatch '[\\/]obj[\\/]' | Sort-Object FullName)
+    $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+    $hardware = Get-CimInstance Win32_ComputerSystem
+    $os = Get-CimInstance Win32_OperatingSystem
+    $source = foreach ($file in $files) {
+        [ordered]@{ Path = $file.FullName.Substring($root.Length + 1).Replace('\', '/')
+            Sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash }
+    }
+    $metadata = [ordered]@{
+        Schema = 1; Checkpoint = 'R1.6'; StartedUtc = [DateTime]::UtcNow.ToString('o')
+        CommitAtRun = (& git rev-parse HEAD); SourceSha256 = @($source)
+        Configuration = 'Release'; TieredCompilation = $false; Sdk = (& dotnet --version)
+        Cpu = $cpu.Name; L2KiB = $cpu.L2CacheSize; L3KiB = $cpu.L3CacheSize
+        PhysicalMemoryBytes = $hardware.TotalPhysicalMemory; OS = $os.Caption; OSBuild = $os.BuildNumber
+        RepeatCount = $Runs; Groups = $Groups
+        Bounds = @{ MemoryMiB = $MemoryMiB; MaxResidentBricks = $MaxResidentBricks
+            WorkerSeconds = $WorkerSeconds; TotalSeconds = $TotalSeconds }
+    }
+    $campaign = [Diagnostics.Stopwatch]::StartNew()
+    $seen = @{}
+    $hasFailure = $false
+    for ($run = 1; $run -le $Runs; $run++) {
+        foreach ($group in $Groups) {
+            # Rotate ordering between runs to avoid consistently putting one backend first.
+            for ($offset = 0; $offset -lt $backends.Count; $offset++) {
+                $backend = $backends[($run - 1 + $offset) % $backends.Count]
+                if ($campaign.Elapsed.TotalSeconds -ge $TotalSeconds) {
+                    $records.Add([ordered]@{ Run = $run; Group = $group; Backend = $backend; Status = 'SkippedTotalTimeLimit' })
+                    continue
+                }
+                $start = [Diagnostics.ProcessStartInfo]::new()
+                $start.FileName = (Get-Command dotnet -CommandType Application).Source
+                $start.Arguments = ('"{0}" r1.6-worker {1} {2} {3} {4}' -f $dll, $group, $backend, $MemoryMiB, $MaxResidentBricks)
+                $start.WorkingDirectory = $root
+                $start.UseShellExecute = $false
+                $start.CreateNoWindow = $true
+                $start.RedirectStandardOutput = $true
+                $start.RedirectStandardError = $true
+                $start.EnvironmentVariables['DOTNET_TieredCompilation'] = '0'
+                $worker = [Diagnostics.Process]::Start($start)
+                $watch = [Diagnostics.Stopwatch]::StartNew()
+                $stop = $null
+                try {
+                    $stdout = $worker.StandardOutput.ReadToEndAsync()
+                    $stderr = $worker.StandardError.ReadToEndAsync()
+                    while (!$worker.WaitForExit(100)) {
+                        try {
+                            $worker.Refresh()
+                            if ($worker.WorkingSet64 -gt $MemoryMiB * 1MB) { $stop = 'CappedWorkingSet' }
+                        } catch [InvalidOperationException] {
+                            if (!$worker.HasExited) { throw }
+                        }
+                        if ($watch.Elapsed.TotalSeconds -ge $WorkerSeconds) { $stop = 'CappedWorkerTime' }
+                        if ($campaign.Elapsed.TotalSeconds -ge $TotalSeconds) { $stop = 'CappedTotalTime' }
+                        if ($stop) {
+                            try { $worker.Kill() } catch [InvalidOperationException] { if (!$worker.HasExited) { throw } }
+                            break
+                        }
+                    }
+                    $worker.WaitForExit()
+                    $record = [ordered]@{ Run = $run; Group = $group; Backend = $backend; Status = 'Passed'
+                        Seconds = [Math]::Round($watch.Elapsed.TotalSeconds, 3) }
+                    if ($stop) {
+                        $record.Status = $stop
+                    } elseif ($worker.ExitCode -ne 0) {
+                        $record.Status = 'Failed'
+                        $record.Error = $stderr.Result
+                        $hasFailure = $true
+                    } else {
+                        $record.Data = $stdout.Result | ConvertFrom-Json
+                        if ($record.Data.ProcessPeakWorkingSetBytes -gt $MemoryMiB * 1MB) {
+                            $record.Status = 'ExceededPeakWorkingSet'
+                        } else {
+                            foreach ($case in $record.Data.Cases) {
+                                # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
+                                $sourceBackend = if ($group -eq 'D') { $backend } else { 'shared' }
+                                $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
+                                if ($seen.ContainsKey($key) -and $seen[$key] -ne $case.Checksum) {
+                                    $record.Status = 'Failed'
+                                    $record.Error = "Checksum mismatch at $key"
+                                    $hasFailure = $true
+                                    break
+                                }
+                                $seen[$key] = $case.Checksum
+                            }
+                        }
+                    }
+                    $records.Add($record)
+                    Write-Host "Run $run | $group | $backend | $($record.Status) | $($record.Seconds) s"
+                    if ($record.Error) { Write-Host $record.Error }
+                } finally {
+                    if (!$worker.HasExited) { $worker.Kill() }
+                    $worker.Dispose()
+                }
+            }
+        }
+    }
+
+    $output = [ordered]@{ Metadata = $metadata; Seconds = [Math]::Round($campaign.Elapsed.TotalSeconds, 3); Workers = $records }
+    [IO.File]::WriteAllText($report, ($output | ConvertTo-Json -Depth 40 -Compress) + [char]10, [Text.UTF8Encoding]::new($false))
+    Write-Output $report
+    if ($hasFailure) { throw 'Campaign correctness or execution failure. See worker records in the report.' }
+} finally {
+    Pop-Location
+}

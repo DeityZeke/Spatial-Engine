@@ -24,6 +24,11 @@ if (args is ["r1.5"])
     ScenarioBenchmarks.Run();
     return;
 }
+if (args is ["r1.6-worker", var group, var backend, var memoryMiB, var maxResident])
+{
+    Campaign.Run(group, Enum.Parse<ComparedBackend>(backend), int.Parse(memoryMiB), int.Parse(maxResident));
+    return;
+}
 if (args is ["replay", .. var replayOptions])
 {
     ScenarioBenchmarks.Replay(replayOptions);

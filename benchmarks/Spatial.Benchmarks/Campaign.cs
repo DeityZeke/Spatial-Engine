@@ -1,0 +1,179 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace SpatialLab;
+
+internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit)
+{
+    private const int Samples = 5;
+    private const int Warmups = 2;
+    private static readonly DomainLattice Lattice = KickoffFixture.CreateLattice();
+    private readonly List<Result> _results = [];
+    private readonly List<object> _skips = [];
+
+    public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident)
+    {
+        var worker = new Campaign(backend, memoryMiB * 1024L * 1024);
+        switch (group)
+        {
+            case "A": worker.Spacing(); break;
+            case "B": worker.Residency(maxResident); break;
+            case "C": worker.Density(); break;
+            case "D": worker.Resolution(); break;
+            case "E": worker.Edits(false); break;
+            case "F": worker.Edits(true); break;
+            default: throw new ArgumentException("Unknown campaign group.", nameof(group));
+        }
+
+        using var process = Process.GetCurrentProcess();
+        var json = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
+        Console.WriteLine(JsonSerializer.Serialize(new
+        {
+            Group = group, Backend = backend, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
+            ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
+            Cases = worker._results, Skips = worker._skips
+        }, json));
+    }
+
+    private ComparisonWorld World() => new(Lattice, backend);
+
+    private sealed record Result(string Case, int Axis, int Operations, string Checksum,
+        double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
+
+    private void Measure(string name, int axis, int operations, Func<int, ulong> operation,
+        object? work = null, object? memory = null)
+    {
+        ulong checksum = 0;
+        var ns = new double[Samples];
+        var bytes = new double[Samples];
+        for (int sample = -Warmups; sample < Samples; sample++)
+        {
+            var allocated = GC.GetAllocatedBytesForCurrentThread();
+            var start = Stopwatch.GetTimestamp();
+            ulong hash = 14695981039346656037UL;
+            for (int i = 0; i < operations; i++)
+                hash = Mix(hash, operation(i));
+            var elapsed = Stopwatch.GetTimestamp() - start;
+            var delta = GC.GetAllocatedBytesForCurrentThread() - allocated;
+
+            if (sample == -Warmups)
+                checksum = hash;
+            else if (hash != checksum)
+                throw new InvalidOperationException($"Unstable query checksum for {name}/{axis}.");
+
+            if (sample >= 0)
+            {
+                ns[sample] = ToNs(elapsed) / operations;
+                bytes[sample] = (double)delta / operations;
+            }
+        }
+
+        _results.Add(new Result(name, axis, operations, Hex(checksum), ns, bytes, work, memory));
+    }
+
+    private static double ToNs(long ticks) => ticks * (1_000_000_000.0 / Stopwatch.Frequency);
+    private static ulong Mix(ulong hash, ulong value) => unchecked((hash ^ value) * 1099511628211UL);
+    private static string Hex(ulong hash) => hash.ToString("X16", CultureInfo.InvariantCulture);
+
+    private static ulong Hash(BrickRayResult result)
+    {
+        ulong hash = Mix((ulong)result.Proof, (ulong)result.Stop);
+        hash = Mix(hash, (ulong)result.EarlierGap);
+        if (result.Candidate is not { } hit)
+            return hash;
+
+        hash = Mix(hash, unchecked((ulong)hit.Cell.X));
+        hash = Mix(hash, unchecked((ulong)hit.Cell.Y));
+        hash = Mix(hash, unchecked((ulong)hit.Cell.Z));
+        hash = Mix(hash, BitConverter.DoubleToUInt64Bits(hit.Interval.Enter));
+        return Mix(hash, BitConverter.DoubleToUInt64Bits(hit.Interval.Exit));
+    }
+
+    private static VoxelRay Ray(double x, double y, double z, double end) =>
+        new(new DomainPoint(x, y, z), new DomainPoint(1, 0, 0), end);
+
+    private static LabEdit Occupy(long x, long y, long z) => new(LabEditKind.Occupy, new GridPoint(x, y, z));
+
+    private static void Apply(ComparisonWorld world, ReadOnlySpan<LabEdit> edits)
+    {
+        foreach (var edit in edits)
+            if (edit.Kind == LabEditKind.NonresidentBrick)
+                world.SetNonresident(edit.Position);
+            else if (edit.Kind == LabEditKind.EmptyBrick)
+                world.SetBrick(edit.Position, default);
+            else
+                world.SetCell(edit.Position, edit.Kind == LabEditKind.Occupy);
+    }
+
+    private static void Check(bool condition, string context)
+    {
+        if (!condition)
+            throw new InvalidOperationException($"Independent reference mismatch: {context}");
+    }
+
+    private static void CheckRay(BrickRayResult expected, BrickRayResult actual, RayQuery mode, string context)
+    {
+        Check(expected.Proof == actual.Proof && expected.Stop == actual.Stop
+            && (mode == RayQuery.Any || expected.Candidate == actual.Candidate), $"{context}, {mode}, {expected} vs {actual}");
+    }
+
+    private static void Account(ComparedSnapshot snapshot, SnapshotAccounting accounting)
+    {
+        if (snapshot.Flat is { } flat)
+            flat.Account(accounting);
+        else
+            snapshot.Tree!.Account(accounting);
+    }
+
+    private static object Memory(ComparedSnapshot snapshot, long managedBaseline)
+    {
+        using var process = Process.GetCurrentProcess();
+        var accounting = new SnapshotAccounting();
+        Account(snapshot, accounting);
+        int unavailable = snapshot.Flat?.Memory.NonresidentBricks ?? snapshot.Tree!.Memory.NonresidentBricks;
+        int nodes = snapshot.Tree?.Memory.Nodes ?? 0;
+        int bricks = snapshot.ResidentBricks;
+        long occupied = snapshot.OccupiedVoxels;
+        return new
+        {
+            ResidentBricks = bricks, NonresidentBricks = unavailable, OccupiedVoxels = occupied, Nodes = nodes,
+            Roots = snapshot.Tree?.Memory.Roots, FlatDirectoryCapacity = snapshot.Flat?.Memory.DirectoryCapacity,
+            DomainAddressableCells = "2^156", RepresentedSlots = 64L * (bricks + unavailable),
+            TerminalOccupancyPayloadBytes = bricks * 8L, InternalSlots = accounting,
+            ReservedBytesPerVoxel = occupied == 0 ? (double?)null : (double)accounting.ReservedBytes / occupied,
+            ReservedBytesPerResidentBrick = bricks == 0 ? (double?)null : (double)accounting.ReservedBytes / bricks,
+            DescriptorBytesPerNode = nodes == 0 ? (double?)null : (double)accounting.NodeBytes / nodes,
+            ManagedLiveDeltaBytes = GC.GetTotalMemory(true) - managedBaseline,
+            WorkingSetBytes = process.WorkingSet64, PrivateBytes = process.PrivateMemorySize64
+        };
+    }
+
+    private static object Trace(ComparedSnapshot snapshot, VoxelRay ray, RayQuery mode,
+        int? cap = null, int budget = int.MaxValue, bool captureEmptyDistance = false)
+    {
+        if (snapshot.Flat is { } flat)
+        {
+            var steps = captureEmptyDistance ? new BrickStep[65_536] : [];
+            var trace = new BrickRayTrace(steps, []);
+            var result = BrickRayTraversal.Query(flat, ray, mode, ref trace, cap, budget);
+            double empty = 0;
+            for (int i = 0; i < trace.BrickCount; i++)
+                if (steps[i].Kind == BrickKind.Empty)
+                    empty += steps[i].Interval.Exit - steps[i].Interval.Enter;
+            Check(!captureEmptyDistance || trace.BrickCount == trace.Counters.DirectoryProbes, "empty interval trace truncation");
+            return new { Result = result, Grid = trace.Counters, EmptyParameter = captureEmptyDistance ? empty : (double?)null };
+        }
+
+        var tree = new TreeRayTrace(0, 0, expandUniformAny: false);
+        var hit = TreeRayTraversal.Query(snapshot.Tree!, ray, mode, cap, budget, tree);
+        return new
+        {
+            Result = hit, Tree = new { tree.RootProbes, tree.NodeVisits, tree.MasksUsed, tree.ChildTests, tree.ChildIndices,
+                tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest }, tree.EmptyParameter
+        };
+    }
+}

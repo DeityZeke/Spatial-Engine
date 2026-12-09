@@ -6,9 +6,11 @@ Updated 2026-12-08.
 
 The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
 
-R1.5 has reached its review boundary. Four deterministic scenario presets share the same headless and viewer replay, backend revisions and independent reference. The [R1.5 review](../docs/R1.5.md) records configurable replay, measurements, inspection caps and capture commands. The spacing reruns reproduced 1.41–1.45 µs on both historical commits. The reason for the original 2.84 µs sample remains unresolved.
+R1.6 has reached its review boundary. The [R1.6 review](../docs/R1.6.md) records the six-group campaign, exact and capped proof coverage, mutation phase timings, memory accounting and the prioritized R1.7 experiments. The first 54 workers and the final 18 E/F workers passed. The Scenarios tab shows calculated backing slots for the selected published snapshot. Kernel correctness passed 28 groups, and the Godot editor and viewer smoke passed.
 
-The next gate is R1.6. Vary extent, unrelated residents and local complexity independently. Measure edit batching and retained snapshots against the matched workloads. Preserve all three backends, the dirty-root rebuild reference, and the R1.3–R1.4 raw results.
+The grid scales with empty brick probes. Both trees reduce that work substantially and still probe each empty root on the ray. Fixed local ray time stayed close across 1,024 to 4,194,304 unrelated bricks. The octree and 64-tree rebuild about 514 bricks for an unchanged mixed-parent toggle in the populated root. On the long mixed trace with 16-edit batches the crossover lies between 1 and 16 queries per edit. The short trace favors the grid throughout its measured range.
+
+The next review gate is R1.7 authorization. Start with isolated incremental maintenance and dirty-path experiments if authorized, using all three R1.6 baselines and keeping proof and historical-snapshot parity. Keep the R1.3 2.84 µs sample and R1.5 reproduction at 1.41–1.45 µs in the [R1.5 reconciliation](../docs/R1.5.md). The discrepancy remains unexplained.
 
 ## Kickoff boundary
 

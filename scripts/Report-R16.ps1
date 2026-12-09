@@ -1,0 +1,174 @@
+[CmdletBinding()]
+param(
+    [string] $InputPath = 'artifacts/r1.6-campaign.json',
+    [string] $EditRecheckPath,
+    [string] $OutputDirectory = 'artifacts/r1.6-report'
+)
+
+$ErrorActionPreference = 'Stop'
+function Read-Evidence($path) {
+    $inputFile = (Resolve-Path -LiteralPath $path).Path
+    if (!$inputFile.EndsWith('.gz', [StringComparison]::OrdinalIgnoreCase)) {
+        return Get-Content -LiteralPath $inputFile -Raw | ConvertFrom-Json
+    }
+    $file = [IO.File]::OpenRead($inputFile)
+    $stream = [IO.Compression.GZipStream]::new($file, [IO.Compression.CompressionMode]::Decompress)
+    $reader = [IO.StreamReader]::new($stream)
+    try { return $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+}
+
+$evidence = Read-Evidence $InputPath
+$workers = $evidence.Workers
+if ($EditRecheckPath) {
+    $edit = Read-Evidence $EditRecheckPath
+    $expected = @($workers | Where-Object Group -in @('E', 'F'))
+    if ($edit.Workers.Count -ne $expected.Count) { throw 'Edit recheck worker count mismatch.' }
+    foreach ($worker in $edit.Workers) {
+        $matching = @($expected | Where-Object { $_.Run -eq $worker.Run -and $_.Group -eq $worker.Group -and $_.Backend -eq $worker.Backend })
+        if ($matching.Count -ne 1 -or $worker.Status -ne 'Passed') { throw 'Unexpected edit recheck worker.' }
+        if ($worker.Group -eq 'E') {
+            $original = $matching[0]
+            if ($original.Data.Cases.Count -ne $worker.Data.Cases.Count) { throw 'Edit recheck case count mismatch.' }
+            for ($i = 0; $i -lt $original.Data.Cases.Count; $i++) {
+                $a = $original.Data.Cases[$i]
+                $b = $worker.Data.Cases[$i]
+                if ($a.Case -ne $b.Case -or $a.Axis -ne $b.Axis -or $a.Checksum -ne $b.Checksum) {
+                    throw "Edit recheck fixture or checksum mismatch at $($a.Case)/$($a.Axis)."
+                }
+            }
+        }
+        # The F follow-up adds long rays and cycles the same ray mix at every query rate.
+    }
+    $workers = @($workers | Where-Object Group -notin @('E', 'F')) + @($edit.Workers)
+}
+$outputPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+[IO.Directory]::CreateDirectory($outputPath) | Out-Null
+
+function Median($values) {
+    $sorted = @($values | Sort-Object)
+    $middle = [int][Math]::Floor($sorted.Count / 2)
+    if ($sorted.Count % 2) { return $sorted[$middle] }
+    return ($sorted[$middle - 1] + $sorted[$middle]) / 2.0
+}
+
+$points = foreach ($worker in $workers | Where-Object Status -eq 'Passed') {
+    foreach ($case in $worker.Data.Cases) {
+        [pscustomobject]@{ Group = $worker.Group; Backend = $worker.Backend; Run = $worker.Run; Case = $case }
+    }
+}
+$rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$($_.Case.Case)/$($_.Case.Axis)" }) {
+    $first = $group.Group[0]
+    $case = $first.Case
+    $runMedians = @($group.Group | ForEach-Object { Median $_.Case.NsPerOp } | Sort-Object)
+    $withinRunRange = $group.Group | ForEach-Object {
+        $sample = $_.Case.NsPerOp | Measure-Object -Minimum -Maximum
+        [Math]::Round(100 * ($sample.Maximum - $sample.Minimum) / (Median $_.Case.NsPerOp), 3)
+    }
+    $row = [ordered]@{
+        Group = $first.Group; Backend = $first.Backend; Case = $case.Case; Axis = $case.Axis
+        Runs = $runMedians.Count; Operations = $case.Operations; Checksum = $case.Checksum
+        MedianNs = Median $runMedians; RunMinNs = $runMedians[0]; RunMaxNs = $runMedians[-1]
+        MedianWithinRunRangePercent = Median $withinRunRange
+        AllocatedBytesPerOp = Median ($group.Group | ForEach-Object { Median $_.Case.AllocatedBytesPerOp })
+        ResidentBricks = $case.Memory.ResidentBricks; OccupiedVoxels = $case.Memory.OccupiedVoxels
+        ReservedMiB = $case.Memory.InternalSlots.ReservedBytes / 1MB
+        WorkingSetMiB = Median ($group.Group | ForEach-Object { $_.Case.Memory.WorkingSetBytes / 1MB })
+        ManagedLiveMiB = Median ($group.Group | ForEach-Object { $_.Case.Memory.ManagedLiveDeltaBytes / 1MB })
+        BytesPerVoxel = $case.Memory.ReservedBytesPerVoxel
+        ProofPercent = $null; VerifiedCandidates = $null; StageNs = $null; PublishNs = $null
+        EditToVisibleNs = $null; QueryNsPerRay = $null; StageBytes = $null; PublishBytes = $null
+        HistoricKiB = $null; RemovedKiB = $null; RebuiltBricks = $null
+    }
+    if ($case.Work.Outcomes) {
+        $outcomes = $case.Work.Outcomes
+        $row.ProofPercent = 100 * @($outcomes | Where-Object Proof -ne 'Unresolved').Count / $outcomes.Count
+        $row.VerifiedCandidates = @($outcomes | Where-Object { $_.Proof -eq 'Unresolved' -and $_.Candidate }).Count
+    }
+    if ($case.Work.Results) {
+        $results = $case.Work.Results
+        $row.ProofPercent = 100 * @($results | Where-Object Occupancy -ne 'Unresolved').Count / $results.Count
+    }
+    if ($case.Work.Phases) {
+        foreach ($name in @('StageNs', 'PublishNs', 'EditToVisibleNs', 'QueryNsPerRay', 'StageBytes', 'PublishBytes')) {
+            $row[$name] = Median ($group.Group | ForEach-Object { Median $_.Case.Work.Phases.$name })
+        }
+        $row.HistoricKiB = $case.Work.Diagnostic.HistoricalExtraReservedBytes / 1KB
+        $row.RemovedKiB = $case.Work.Diagnostic.ReservedBytesRecoveredOnRemoval / 1KB
+        $row.RebuiltBricks = $case.Work.Diagnostic.BricksRebuiltPerPublication
+    }
+    [pscustomobject]$row
+}
+$rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
+
+# Windows PowerShell's .NET Framework chart control provides repeatable local PNGs without extra packages.
+Add-Type -AssemblyName System.Windows.Forms.DataVisualization
+Add-Type -AssemblyName System.Drawing
+$colors = @{ BrickGrid = '#2662a8'; Octree = '#b95319'; Wide64 = '#13866a' }
+
+function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
+    if (@($series | Where-Object { $_.Rows.Count -gt 0 }).Count -eq 0) { return }
+    $chart = [Windows.Forms.DataVisualization.Charting.Chart]::new()
+    try {
+        $chart.Width = 1080
+        $chart.Height = 600
+        $chart.AntiAliasing = 'All'
+        $chart.TextAntiAliasingQuality = 'High'
+        $chart.BackColor = [Drawing.Color]::White
+        $area = $chart.ChartAreas.Add('data')
+        $area.AxisX.Title = $xTitle
+        $area.AxisY.Title = $yTitle
+        $area.AxisX.IsLogarithmic = $LogX.IsPresent
+        $area.AxisY.IsLogarithmic = $LogY.IsPresent
+        $area.AxisX.MajorGrid.Enabled = $false
+        $area.AxisY.MajorGrid.LineColor = [Drawing.Color]::Gainsboro
+        foreach ($axis in @($area.AxisX, $area.AxisY)) {
+            $axis.TitleFont = [Drawing.Font]::new('Segoe UI', 12)
+            $axis.LabelStyle.Font = [Drawing.Font]::new('Segoe UI', 10)
+            $axis.LabelStyle.Format = '0.###'
+        }
+        if ($Percent) { $area.AxisY.Minimum = 0; $area.AxisY.Maximum = 100 }
+        $chart.Titles.Add($title).Font = [Drawing.Font]::new('Segoe UI', 18, [Drawing.FontStyle]::Bold)
+        $legend = $chart.Legends.Add('series')
+        $legend.Docking = 'Bottom'
+        $legend.Font = [Drawing.Font]::new('Segoe UI', 11)
+        foreach ($item in $series) {
+            if (!$item.Rows.Count) { continue }
+            $line = $chart.Series.Add($item.Label)
+            $line.ChartType = 'Line'
+            $line.BorderWidth = 3
+            $line.BorderDashStyle = if ($item.Dashed) { 'Dash' } else { 'Solid' }
+            $line.MarkerStyle = 'Circle'
+            $line.MarkerSize = 7
+            $line.Color = [Drawing.ColorTranslator]::FromHtml($colors[$item.Backend])
+            foreach ($point in $item.Rows | Sort-Object -Property $item.X) {
+                $null = $line.Points.AddXY([double]$point.($item.X), [double]$point.($item.Y))
+            }
+        }
+        $chart.SaveImage((Join-Path $outputPath "$name.png"), 'Png')
+    } finally {
+        $chart.Dispose()
+    }
+}
+
+function Series($group, $cases, $x, $y) {
+    foreach ($backend in @('BrickGrid', 'Octree', 'Wide64')) {
+        for ($i = 0; $i -lt $cases.Count; $i++) {
+            $case = $cases[$i]
+            $label = if ($cases.Count -eq 1) { $backend } else { "$backend $case" }
+            @{ Backend = $backend; Label = $label; Dashed = $i -gt 0; X = $x; Y = $y
+                Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
+        }
+    }
+}
+
+Save-Plot 'spacing' 'Late hits and misses across empty space' 'Inter-marker separation (four-cell bricks, log)' 'Latency (ns/ray, log)' (Series A @('late-Closest', 'miss-Closest') Axis MedianNs) -LogX -LogY
+Save-Plot 'resident-latency' 'Fixed local room and full-dataset shuffled rays' 'Unrelated resident bricks (log)' 'Latency (ns/ray, log)' (Series B @('local-ray', 'shuffled-ray') Axis MedianNs) -LogX -LogY
+Save-Plot 'resident-storage' 'Published storage versus occupied voxels' 'Occupied voxels (log)' 'Calculated reserved backing slots (MiB, log)' (Series B @('local-point') OccupiedVoxels ReservedMiB) -LogX -LogY
+Save-Plot 'density' 'Fixed 256-brick occupancy sweep' 'Occupied voxels (log)' 'Calculated reserved bytes per occupied voxel (log)' (Series C @('single-Closest|random-5pct-Closest|checker-Closest|full-Closest') OccupiedVoxels BytesPerVoxel) -LogX -LogY
+Save-Plot 'inspection' 'Closest-hit cost by inspection cap' 'Maximum logical inspection depth' 'Latency (ns/ray)' (Series D @('ray-cap-Closest') Axis MedianNs)
+Save-Plot 'budget' 'Closest-hit proof coverage by work cap' 'Backend-specific work cap' 'Proven hit or miss (%)' (Series D @('ray-budget-Closest') Axis ProofPercent) -Percent
+Save-Plot 'publication' 'Publication phase by batch size and locality' 'Edits per publication (log)' 'Publication-only latency (ns/publication, log)' (Series E @('local', 'scattered') Axis PublishNs) -LogX -LogY
+Save-Plot 'mixed-local' 'Mixed workload with local 16-edit batches' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('local-batch16') Axis MedianNs) -LogX -LogY
+Save-Plot 'mixed-scattered' 'Mixed workload with scattered 16-edit batches' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('scattered-batch16') Axis MedianNs) -LogX -LogY
+Save-Plot 'mixed-long' 'Mixed workload with long rays and local 16-edit batches' 'Queries per edit (log)' 'Complete latency (ns/publication, log)' (Series F @('long-local-batch16') Axis MedianNs) -LogX -LogY
+Write-Output $outputPath

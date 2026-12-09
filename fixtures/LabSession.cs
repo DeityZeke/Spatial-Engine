@@ -70,6 +70,16 @@ internal sealed class LabReference
     private readonly HashSet<GridPoint> _voxels = [];
     private readonly HashSet<GridPoint> _nonresident = [];
 
+    public long OccupiedVoxels => _voxels.Count;
+
+    public PointOccupancy GetCell(GridPoint cell)
+    {
+        var brick = new GridPoint(cell.X >> 2, cell.Y >> 2, cell.Z >> 2);
+        if (_nonresident.Contains(brick))
+            return PointOccupancy.Nonresident;
+        return _voxels.Contains(cell) ? PointOccupancy.Occupied : PointOccupancy.Empty;
+    }
+
     public void Apply(ReadOnlySpan<LabEdit> edits)
     {
         foreach (var edit in edits)

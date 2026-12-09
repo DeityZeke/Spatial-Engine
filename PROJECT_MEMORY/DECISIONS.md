@@ -35,6 +35,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - View depth only controls visible hierarchy. Footprint selection, inspection limits, work limits and finest world resolution are separate. A terminal's logical extent and finest payload evidence have different levels.
 - The controlled history rerun found the same large-spacing brick-grid work and roughly the same latency in both revisions. Preserve the original sample as evidence of unexplained variability.
 
+## R1.6 decisions
+
+- Compare three separate processes over independent repetitions using matched authoritative inputs, and report ranges alongside medians. Keep diagnostic passes and viewer allocations outside baseline timing.
+- Count the eight-byte occupancy words, structural backing slots, managed allocation traffic, managed live heap, and process memory as separate measurements. Deduplicate shared backing storage in retained snapshots.
+- Compare work caps through proof coverage and elapsed time at each backend's own units. Preserve exact any-hit versus closest-hit semantics and report a verified candidate separately from an unresolved proof.
+- Keep the shard-copy and dirty-root publication baselines for R1.7 experiments. Use both mixed ray lengths and the measured crossover bracket. The [campaign review](../docs/R1.6.md#r17-experiment-order) records retention criteria.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

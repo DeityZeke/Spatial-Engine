@@ -1,6 +1,6 @@
 # SpatialLab
 
-SpatialLab is a headless spatial-kernel experiment with a separate Godot viewer. R1.5 adds a configurable scenario lab above the brick grid, compact octree and 64-tree, with backend-independent edits and read-only hierarchy inspection. See the [current proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md), [R1.5 review](docs/R1.5.md) and [project memory](PROJECT_MEMORY/README.md).
+SpatialLab is a headless spatial-kernel experiment with a separate Godot viewer. R1.6 measures query scaling, storage, proof coverage and publication on the brick grid, compact octree and 64-tree. The Godot scenario lab exposes shared edits and read-only hierarchy inspection. See the [current proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md), [R1.6 review](docs/R1.6.md) and [project memory](PROJECT_MEMORY/README.md).
 
 ## Build and test
 
@@ -47,6 +47,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ReconcileSpacing
 
 Replay accepts `--scene`, `--width`, `--height`, `--finest`, `--density`, `--spacing`, `--resident`, `--detail` and `--seed`. It emits JSON for the initial state and each staged and published edit, checked against an independent oracle. The reconciliation script accepts `-GitPath` if Git is outside PATH and writes `artifacts/r1.5-reconciliation.json`.
 
+### R1.6 campaign
+
+Run the six-group campaign and generate plots and a summary CSV from its raw evidence.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1
+~~~
+
+The full campaign took about ten minutes on the recorded machine. For a short check, set one group and one run. For example, use `-Groups D -Runs 1` for proof limits. The [campaign review](docs/R1.6.md) records the tested limits, archived measurements and instructions for regenerating the checked-in plots.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.
@@ -60,7 +71,7 @@ dotnet build tools/Spatial.Viewer/Spatial.Viewer.csproj "-p:RestoreSources=$godo
 
 The viewer opens on **Door corridor**. Select **Brick grid**, **Compact octree** or **64-tree** to replay the same ray and published scene. Use **Stage open** and **Publish edit** to change all three snapshots. The index and voxel sliders step through actual traversal, and the limits control work and permitted voxel evidence. The hierarchy inspector displays logical depth, the child presence and full masks, or the terminal occupancy word. Hierarchy work counts root probes and child-region tests. Grid work counts directory probes. Use the wheel to zoom, middle drag to pan and **Orbit 90°** to rotate.
 
-On **Scenarios**, choose Building, Sparse regions, Excavation or Fragmented, adjust the active generation controls and press **Generate**. The backend selector keeps the published scenario, camera and ray. **Display L** limits the hierarchy overlay. **Footprint L** selects the queried region, and **Cap query** enables the independent inspection and work limits. **Region index** selects an actual or virtual region, and **Ray replay** shows recorded index and fine traversal. The camera uses wheel zoom, middle drag and quarter-turn orbit.
+On **Scenarios**, choose Building, Sparse regions, Excavation or Fragmented, adjust the active generation controls and press **Generate**. The backend selector keeps the published scenario, camera and ray. The status shows calculated reserved backing slots for the selected backend. **Display L** limits the hierarchy overlay. **Footprint L** selects the queried region, and **Cap query** enables the independent inspection and work limits. **Region index** selects an actual or virtual region, and **Ray replay** shows recorded index and fine traversal. The camera uses wheel zoom, middle drag and quarter-turn orbit.
 
 On the **Single block** tab, choose a local Y slice, select a voxel, and change logical depth to inspect its containing cell. The occupancy panel shows the finest-cell sample while the inspector derives bounds for the requested level. Use Toggle selected, Fill, Clear and Reset to edit the block. The ray controls change the local origin, direction and parameter limit. The replay slider steps through real DDA visits, and the result is checked against the dense reference. Open `tools/Spatial.Viewer/project.godot` in Godot 4.7.2 .NET and press F5 to build and run it. The viewer declares `net11.0` in its project file so Godot's project migration uses the same framework as the core.
 

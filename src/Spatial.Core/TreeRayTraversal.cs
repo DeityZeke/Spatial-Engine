@@ -6,20 +6,21 @@ internal readonly record struct TreeRayStep(
     TreeStepKind Kind, GridBounds Bounds, RayInterval Interval, int Depth, ulong Presence = 0, ulong Full = 0,
     int FineStart = 0, int FineCount = 0);
 
-internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity)
+internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expandUniformAny = true)
 {
     public readonly TreeRayStep[] Steps = new TreeRayStep[stepCapacity];
     public readonly VoxelVisit[] Fine = new VoxelVisit[fineCapacity];
     public int Count;
     public int FineCount;
     public bool Truncated;
-    public int RootProbes, NodeVisits, MasksUsed, ChildTests, ChildIndices, Descents, Ascents, Terminals, LocalSteps, Deepest;
+    public bool ExpandUniformAny { get; } = expandUniformAny;
+    public int RootProbes, NodeVisits, MasksUsed, ChildTests, ChildIndices, Descents, Ascents, Terminals, TerminalLoads, LocalSteps, Deepest;
     public double EmptyParameter;
 
     public void Reset()
     {
         Count = FineCount = RootProbes = NodeVisits = MasksUsed = ChildTests = ChildIndices =
-            Descents = Ascents = Terminals = LocalSteps = Deepest = 0;
+            Descents = Ascents = Terminals = TerminalLoads = LocalSteps = Deepest = 0;
         EmptyParameter = 0;
         Truncated = false;
     }
@@ -99,7 +100,7 @@ internal static class TreeRayTraversal
         var bounds = TreeCoordinates.Box(min, 1L << shift);
         var trace = state.Trace;
 
-        if (full && state.Query == RayQuery.Any && (trace is null || state.Cap < state.MaxDepth))
+        if (full && state.Query == RayQuery.Any && (trace is null || !trace.ExpandUniformAny || state.Cap < state.MaxDepth))
         {
             trace?.Record(new TreeRayStep(TreeStepKind.Uniform, bounds, interval, depth));
             state.Result = new BrickRayResult(RayProof.Hit, QueryStop.Complete);
@@ -239,6 +240,7 @@ internal static class TreeRayTraversal
         if (trace is not null)
         {
             trace.MasksUsed++;
+            trace.TerminalLoads++;
             trace.Record(new TreeRayStep(TreeStepKind.Terminal, bounds, interval, state.MaxDepth, entry.Block.Mask), fine[..steps]);
         }
         if (!found)

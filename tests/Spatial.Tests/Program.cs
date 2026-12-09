@@ -27,6 +27,8 @@ var tests = new (string Name, Action Run)[]
     ("Scenario operation traces and publication lifetimes", ScenarioTests.ReplayAndPublish),
     ("Scenario ray parity with independent voxel geometry", ScenarioTests.SeededScenarioParity),
     ("Independent scenario scaling controls", ScenarioTests.IndependentScenarioControls),
+    ("Shared backing storage across snapshots", CampaignDiagnosticsTests.SnapshotAccounting),
+    ("Uniform any-hit diagnostic modes", CampaignDiagnosticsTests.UniformAnyTrace),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

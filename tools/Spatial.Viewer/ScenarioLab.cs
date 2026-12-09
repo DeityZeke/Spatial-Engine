@@ -18,7 +18,7 @@ internal sealed class ScenarioLab
     private readonly CheckBox _traceVisible = new() { Text = "Trace", ButtonPressed = true };
     private readonly Button _stage = new(), _publish = new() { Text = "Publish" };
     private readonly VoxelSceneView _view;
-    private readonly Label _config, _status, _answer, _region, _selection, _event, _work;
+    private readonly Label _config, _status, _storage, _answer, _region, _selection, _event, _work;
     private readonly SpinBox _width, _height, _finest, _density, _spacing, _resident, _detail, _seed;
     private readonly SpinBox _display, _footprint, _cap, _budget, _maxT;
     private readonly SpinBox[] _origin, _direction;
@@ -72,6 +72,8 @@ internal sealed class ScenarioLab
         inspector.AddThemeConstantOverride("separation", 6);
         AddChoice(inspector, "Backend", _backend, "Brick grid", "Compact octree", "64-tree");
         _status = LabelIn(inspector, "", 14, Accent);
+        _storage = LabelIn(inspector, "", 13, Muted);
+        _storage.TooltipText = "Calculated backing slots for this published snapshot, including reserved directory capacity.";
         var edits = Row(inspector);
         _stage.Pressed += Stage;
         _publish.Pressed += Publish;
@@ -148,13 +150,14 @@ internal sealed class ScenarioLab
     {
         SelectScene(LabScene.Sparse);
         var initial = _proof;
+        string initialStorage = _storage.Text;
         long revision = _snapshot.Revision;
         var ray = _ray;
         _display.Value = 3;
         _implicit.ButtonPressed = true;
         bool displayStable = _proof == initial && _snapshot.Revision == revision;
         _stage.EmitSignal(BaseButton.SignalName.Pressed);
-        bool staged = _proof == initial && _snapshot.Revision == revision;
+        bool staged = _proof == initial && _snapshot.Revision == revision && _storage.Text == initialStorage;
         _publish.EmitSignal(BaseButton.SignalName.Pressed);
         bool published = _proof.Proof == RayProof.Unresolved && _proof.Candidate.HasValue && _snapshot.Revision == revision + 1;
         foreach (var backend in Enum.GetValues<ComparedBackend>())
@@ -162,7 +165,8 @@ internal sealed class ScenarioLab
             SelectBackend(backend);
             published &= _proof.Proof == RayProof.Unresolved && _proof.Stop == QueryStop.Nonresident
                 && _ray == ray && _snapshot.Revision == revision + 1 && _stepCount > 0
-                && _answer.Text.Contains("Reference agrees", StringComparison.Ordinal);
+                && _answer.Text.Contains("Reference agrees", StringComparison.Ordinal)
+                && _storage.Text.StartsWith("Reserved slots ", StringComparison.Ordinal);
         }
         _capped.ButtonPressed = true;
         _budget.Value = 0;
@@ -209,6 +213,12 @@ internal sealed class ScenarioLab
     private void Refresh(double progress)
     {
         _snapshot = _session.Snapshot((ComparedBackend)_backend.Selected);
+        var accounting = new SnapshotAccounting();
+        if (_snapshot.Flat is { } flat)
+            flat.Account(accounting);
+        else
+            _snapshot.Tree!.Account(accounting);
+        _storage.Text = $"Reserved slots {Fmt(accounting.ReservedBytes / 1024d)} KiB";
         var solidResult = Describe(_session.Scenario.Lattice.MaxDepth, false, false, _solid);
         _solidCount = solidResult.Count;
         _geometryCut = solidResult.Truncated;

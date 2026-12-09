@@ -2,6 +2,8 @@
 
 These entries preserve the concrete cases discussed during the proposal review. They are planned experiments or deferred ideas. Measured results belong in their own reproducible checkpoint reports. R1.2 measured register operations, sequential and random-order reads, clipping, any-hit and first-hit DDA, and the independent dense reference. See the [R1.2 measurements](../docs/R1.2.md#measured-primitive-benchmarks) before promoting local traversal optimizations. The [R1.3 spacing sweep](../docs/R1.3.md#measured-baseline) confirms that increasing separation grows directory probes while holding the four resident masks and sixteen fine steps constant. The [R1.4 comparison](../docs/R1.4.md#measured-comparison) shows the 64-tree reducing the far late-hit time while the grid leads short door rays and individual edits. Carry these contrasting workloads into the later rays-per-edit sweep. Retain snapshots and vary batch size before demoting a backend.
 
+The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental root maintenance, then parent-grouped SoA and sibling-range trade-offs. In a follow-up mixed trace, add intermediate query rates inside the measured 1–16 queries/edit bracket before citing a finer break-even. Extend the empty-root sweep only when evaluating a root index, and pair it with fixed local rays and root-spanning edit checks.
+
 ## Early kernel experiments
 
 | Experiment | Setup and evidence to retain |
