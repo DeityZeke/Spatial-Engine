@@ -1,0 +1,1856 @@
+; Assembly listing for method SpatialLab.TreeRayTraversal:Query(SpatialLab.TreeSnapshot,SpatialLab.VoxelRay,int,System.Nullable`1[int],int,SpatialLab.TreeRayTrace,int):SpatialLab.BrickRayResult (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX + EVEX on Windows
+; FullOpts code
+; optimized code
+; rbp based frame
+; partially interruptible
+; No PGO data
+; 2 inlinees with PGO data; 34 single block inlinees; 3 inlinees without PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       push     r15
+       push     r14
+       push     r13
+       push     r12
+       push     rdi
+       push     rsi
+       push     rbx
+       sub      rsp, 664
+       vmovaps  xmmword ptr [rsp+0x280], xmm6
+       vmovaps  xmmword ptr [rsp+0x270], xmm7
+       lea      rbp, [rsp+0x2D0]
+       xor      eax, eax
+       mov      qword ptr [rbp-0x70], rax
+       mov      qword ptr [rbp-0x68], rax
+       mov      r13, rcx
+       mov      rbx, rdx
+       mov      rsi, r8
+       mov      edi, r9d
+       mov      r15d, dword ptr [rbp+0x38]
+       mov      r14, gword ptr [rbp+0x40]
+       mov      r12d, dword ptr [rbp+0x48]
+
+G_M000_IG02:                ;; offset=0x004D
+       movzx    rcx, byte  ptr [rbp+0x30]
+       mov      eax, dword ptr [rbp+0x34]
+       test     ecx, ecx
+       je       SHORT G_M000_IG04
+
+G_M000_IG03:                ;; offset=0x0058
+       jmp      SHORT G_M000_IG05
+
+G_M000_IG04:                ;; offset=0x005A
+       mov      rax, gword ptr [rbx+0x30]
+       mov      eax, dword ptr [rax+0x28]
+
+G_M000_IG05:                ;; offset=0x0061
+       mov      rcx, rbx
+       mov      dword ptr [rbp-0x74], eax
+       mov      edx, eax
+       mov      r8d, r15d
+       cmp      dword ptr [rcx], ecx
+       call     [SpatialLab.TreeSnapshot:ValidateLimits(int,int):this]
+       vmovdqu  ymm0, ymmword ptr [rsi]
+       vmovdqu32 ymmword ptr [rbp-0x220], ymm0
+       vmovdqu  ymm0, ymmword ptr [rsi+0x18]
+       vmovdqu  ymmword ptr [rbp-0x208], ymm0
+       lea      rcx, [rbp-0x220]
+       call     [SpatialLab.BrickRayTraversal:ValidateRay(SpatialLab.VoxelRay)]
+       test     edi, edi
+       jne      G_M000_IG32
+
+G_M000_IG06:                ;; offset=0x00A1
+       test     r14, r14
+       je       SHORT G_M000_IG08
+
+G_M000_IG07:                ;; offset=0x00A6
+       mov      rcx, r14
+       call     [SpatialLab.TreeRayTrace:Reset():this]
+
+G_M000_IG08:                ;; offset=0x00AF
+       cmp      dword ptr [rbx+0x80], 0
+       je       G_M000_IG29
+
+G_M000_IG09:                ;; offset=0x00BC
+       vmovdqu  ymm0, ymmword ptr [rsi]
+       vmovdqu32 ymmword ptr [rbp-0x220], ymm0
+       vmovdqu  ymm0, ymmword ptr [rsi+0x18]
+       vmovdqu  ymmword ptr [rbp-0x208], ymm0
+       vmovdqu  ymm0, ymmword ptr [rbx+0x50]
+       vmovdqu  ymmword ptr [rbp-0x250], ymm0
+       vmovdqu  xmm0, xmmword ptr [rbx+0x70]
+       vmovdqu32 xmmword ptr [rbp-0x230], xmm0
+       lea      rcx, [rbp-0x220]
+       lea      rdx, [rbp-0x250]
+       lea      r8, [rbp-0x70]
+       call     [SpatialLab.CellRayStepper:Clip(SpatialLab.VoxelRay,SpatialLab.GridBounds,byref):bool]
+       test     eax, eax
+       je       G_M000_IG29
+       test     r12d, r12d
+       jne      G_M000_IG18
+       vmovdqu  ymm0, ymmword ptr [rsi]
+       vmovdqu  ymmword ptr [rbp-0xF0], ymm0
+       vmovdqu  ymm0, ymmword ptr [rsi+0x18]
+       vmovdqu  ymmword ptr [rbp-0xD8], ymm0
+       vmovsd   xmm6, qword ptr [rbp-0x70]
+       vmovsd   xmm7, qword ptr [rbp-0x68]
+       xor      eax, eax
+       mov      r9, gword ptr [rbx+0x08]
+       test     r9, r9
+       jne      G_M000_IG16
+       mov      r9, gword ptr [rbx+0x10]
+       test     r9, r9
+       jne      G_M000_IG13
+       mov      r9, gword ptr [rbx+0x20]
+       test     r9, r9
+       jne      SHORT G_M000_IG10
+       mov      r9, gword ptr [rbx+0x18]
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ED500
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.PackedCursor],System.__Canon,SpatialLab.PackedCursor,SpatialLab.TreeNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.PackedCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG17
+
+G_M000_IG10:                ;; offset=0x01C2
+       cmp      byte  ptr [rbx+0x48], 0
+       jne      G_M000_IG12
+       cmp      dword ptr [rbx+0x40], 0
+       jne      SHORT G_M000_IG11
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ED398
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],System.__Canon,SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG17
+
+G_M000_IG11:                ;; offset=0x0232
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ED230
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],System.__Canon,SpatialLab.PageCursor,SpatialLab.PageBranch,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG17
+
+G_M000_IG12:                ;; offset=0x0292
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ED0C8
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],System.__Canon,SpatialLab.PathCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG17
+
+G_M000_IG13:                ;; offset=0x02F2
+       cmp      byte  ptr [rbx+0x48], 0
+       jne      G_M000_IG15
+       cmp      dword ptr [rbx+0x40], 0
+       jne      SHORT G_M000_IG14
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ECF60
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG17
+
+G_M000_IG14:                ;; offset=0x0362
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ECDF8
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.PageCursor,SpatialLab.PageBranch,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG17
+
+G_M000_IG15:                ;; offset=0x03C2
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ECC90
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.PathCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+       jmp      SHORT G_M000_IG17
+
+G_M000_IG16:                ;; offset=0x041F
+       lea      rcx, [rbp-0xF0]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       mov      dword ptr [rsp+0x50], eax
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x1E8]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9ECB28
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.PackedCursor,SpatialLab.TreeNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult]
+
+G_M000_IG17:                ;; offset=0x047A
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x1E8]
+       vmovdqu32 zmmword ptr [r13], zmm0
+       jmp      G_M000_IG30
+
+G_M000_IG18:                ;; offset=0x0490
+       vmovdqu  ymm0, ymmword ptr [rsi]
+       vmovdqu  ymmword ptr [rbp-0x128], ymm0
+       vmovdqu  ymm0, ymmword ptr [rsi+0x18]
+       vmovdqu  ymmword ptr [rbp-0x110], ymm0
+       vmovsd   xmm6, qword ptr [rbp-0x70]
+       vmovsd   xmm7, qword ptr [rbp-0x68]
+       vmovsd   xmm0, qword ptr [rsi+0x18]
+       vmovsd   xmm1, qword ptr [rsi+0x20]
+       vmovsd   xmm2, qword ptr [rsi+0x28]
+       test     r12b, 7
+       je       SHORT G_M000_IG19
+       vmovsd   qword ptr [rbp-0x278], xmm0
+       vmovsd   qword ptr [rbp-0x270], xmm1
+       vmovsd   qword ptr [rbp-0x268], xmm2
+       lea      rdx, [rbp-0x278]
+       lea      rcx, [rbp-0x150]
+       call     [SpatialLab.RaySigns:From(SpatialLab.DomainPoint):SpatialLab.RaySigns]
+       jmp      SHORT G_M000_IG20
+
+G_M000_IG19:                ;; offset=0x04F3
+       vxorps   xmm0, xmm0, xmm0
+       vmovups  xmmword ptr [rbp-0x150], xmm0
+
+G_M000_IG20:                ;; offset=0x04FE
+       vmovups  xmm0, xmmword ptr [rbp-0x150]
+       vmovups  xmmword ptr [rbp-0x13C], xmm0
+       mov      dword ptr [rbp-0x1A8], r12d
+       vmovups  xmm0, xmmword ptr [rbp-0x13C]
+       vmovups  xmmword ptr [rbp-0x1A4], xmm0
+       mov      r9, gword ptr [rbx+0x08]
+       test     r9, r9
+       jne      G_M000_IG27
+       mov      r9, gword ptr [rbx+0x10]
+       test     r9, r9
+       jne      G_M000_IG24
+       mov      r9, gword ptr [rbx+0x20]
+       test     r9, r9
+       jne      SHORT G_M000_IG21
+       mov      r9, gword ptr [rbx+0x18]
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EBE80
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.PackedCursor],System.__Canon,SpatialLab.PackedCursor,SpatialLab.TreeNode,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.PackedCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG28
+
+G_M000_IG21:                ;; offset=0x05B3
+       cmp      byte  ptr [rbx+0x48], 0
+       jne      G_M000_IG23
+       cmp      dword ptr [rbx+0x40], 0
+       jne      SHORT G_M000_IG22
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EB798
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],System.__Canon,SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG28
+
+G_M000_IG22:                ;; offset=0x062B
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EB630
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],System.__Canon,SpatialLab.PageCursor,SpatialLab.PageBranch,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG28
+
+G_M000_IG23:                ;; offset=0x0693
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EB4C8
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],System.__Canon,SpatialLab.PathCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.PartitionRootLookup`2[System.__Canon,SpatialLab.SiblingCursor],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG28
+
+G_M000_IG24:                ;; offset=0x06FB
+       cmp      byte  ptr [rbx+0x48], 0
+       jne      G_M000_IG26
+       cmp      dword ptr [rbx+0x40], 0
+       jne      SHORT G_M000_IG25
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EB360
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG28
+
+G_M000_IG25:                ;; offset=0x0773
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EB1F8
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.PageCursor,SpatialLab.PageBranch,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      G_M000_IG28
+
+G_M000_IG26:                ;; offset=0x07DB
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EB090
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.PathCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+       jmp      SHORT G_M000_IG28
+
+G_M000_IG27:                ;; offset=0x0840
+       lea      rcx, [rbp-0x128]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      dword ptr [rsp+0x28], edi
+       mov      r12d, dword ptr [rbp-0x74]
+       mov      dword ptr [rsp+0x30], r12d
+       mov      dword ptr [rsp+0x38], r15d
+       mov      gword ptr [rsp+0x40], r14
+       vmovsd   qword ptr [rbp-0x260], xmm6
+       vmovsd   qword ptr [rbp-0x258], xmm7
+       lea      rcx, [rbp-0x1A8]
+       mov      qword ptr [rsp+0x50], rcx
+       lea      rcx, [rbp-0x260]
+       mov      qword ptr [rsp+0x48], rcx
+       lea      rcx, [rbp-0x190]
+       mov      r8, rbx
+       mov      rdx, 0x7FF9AC9EAF28
+       call     [SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.PackedCursor,SpatialLab.TreeNode,SpatialLab.TreeRayTraversal+OptionalTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+OptionalTreeRay):SpatialLab.BrickRayResult]
+
+G_M000_IG28:                ;; offset=0x08A3
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x190]
+       vmovdqu32 zmmword ptr [r13], zmm0
+       jmp      SHORT G_M000_IG30
+
+G_M000_IG29:                ;; offset=0x08B6
+       vxorps   ymm0, ymm0, ymm0
+       vmovdqu  ymmword ptr [rbp-0xB0], ymm0
+       vmovdqu32 xmmword ptr [rbp-0x90], xmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0xB8]
+       vmovdqu32 zmmword ptr [r13], zmm0
+       mov      word  ptr [r13], 0
+       mov      byte  ptr [r13+0x38], 0
+
+G_M000_IG30:                ;; offset=0x08E6
+       mov      rax, r13
+
+G_M000_IG31:                ;; offset=0x08E9
+       vzeroupper
+       vmovaps  xmm6, xmmword ptr [rsp+0x280]
+       vmovaps  xmm7, xmmword ptr [rsp+0x270]
+       add      rsp, 664
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret
+
+G_M000_IG32:                ;; offset=0x0910
+       cmp      edi, 1
+       jbe      G_M000_IG06
+
+G_M000_IG33:                ;; offset=0x0919
+       mov      ecx, edi
+       mov      edx, 1
+       mov      r8, 0x23177977060
+       call     [System.ArgumentOutOfRangeException:ThrowGreater[uint](uint,uint,System.String)]
+       int3
+
+; Total bytes of code 2353
+
+; Assembly listing for method SpatialLab.TreeRayTraversal:Query[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.TreeSnapshot,SpatialLab.FlatRootLookup`1[System.__Canon],SpatialLab.VoxelRay,int,int,int,SpatialLab.TreeRayTrace,SpatialLab.RayInterval,SpatialLab.TreeRayTraversal+ScalarTreeRay):SpatialLab.BrickRayResult (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX + EVEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 0 inlinees with PGO data; 38 single block inlinees; 4 inlinees without PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+       push     r15
+       push     r14
+       push     r13
+       push     r12
+       push     rdi
+       push     rsi
+       push     rbp
+       push     rbx
+       sub      rsp, 0x4F8
+       vxorps   xmm4, xmm4, xmm4
+       mov      rax, -0x4B0
+
+G_M000_IG45:                ;; offset=0x0021
+       vmovdqa32 xmmword ptr [rsp+rax+0x4F0], xmm4
+       vmovdqa32 xmmword ptr [rsp+rax+0x500], xmm4
+       vmovdqa32 xmmword ptr [rsp+rax+0x510], xmm4
+       add      rax, 48
+       jne      SHORT G_M000_IG45
+       mov      qword ptr [rsp+0x4F0], rdx
+       mov      gword ptr [rsp+0x558], r9
+       mov      rdi, rcx
+       mov      rsi, rdx
+       mov      rbp, bword ptr [rsp+0x560]
+       mov      rbx, gword ptr [rsp+0x580]
+
+G_M000_IG02:                ;; offset=0x0065
+       mov      rcx, gword ptr [r8+0x30]
+       mov      ecx, dword ptr [rcx+0x28]
+       mov      r15d, ecx
+       mov      r13d, r15d
+       and      r13d, 63
+       mov      edx, 1
+       shlx     r12, rdx, r13
+       lea      rdx, bword ptr [r8+0x50]
+       mov      r9, qword ptr [rdx]
+       mov      rax, qword ptr [rdx+0x08]
+       mov      rdx, qword ptr [rdx+0x10]
+       lea      r10, bword ptr [r8+0x50]
+       mov      r11, qword ptr [r10+0x18]
+       mov      r14, qword ptr [r10+0x20]
+       mov      r10, qword ptr [r10+0x28]
+       sarx     r9, r9, r13
+       shlx     r9, r9, r13
+       sarx     rax, rax, r13
+       shlx     rax, rax, r13
+       sarx     rdx, rdx, r13
+       shlx     rdx, rdx, r13
+       dec      r11
+       sarx     r11, r11, r13
+       shlx     r11, r11, r13
+       add      r11, r12
+       dec      r14
+       sarx     r14, r14, r13
+       shlx     r14, r14, r13
+       add      r14, r12
+       dec      r10
+       sarx     r10, r10, r13
+       shlx     r10, r10, r13
+       add      r10, r12
+       mov      qword ptr [rsp+0x4C0], r9
+       mov      qword ptr [rsp+0x4C8], rax
+       mov      qword ptr [rsp+0x4D0], rdx
+       mov      qword ptr [rsp+0x4D8], r11
+       mov      qword ptr [rsp+0x4E0], r14
+       mov      qword ptr [rsp+0x4E8], r10
+       add      ecx, -2
+       mov      edx, 1
+       mov      r9d, 2
+       cmp      dword ptr [r8+0x44], 0
+       cmovne   edx, r9d
+       mov      byte  ptr [rsp+0x438], 0
+       vxorps   ymm0, ymm0, ymm0
+       vmovdqu32 zmmword ptr [rsp+0x480], zmm0
+       mov      r9d, dword ptr [rsp+0x578]
+       mov      dword ptr [rsp+0x420], r9d
+       vmovdqu  ymm0, ymmword ptr [rbp]
+       vmovdqu32 ymmword ptr [rsp+0x440], ymm0
+       vmovdqu  ymm0, ymmword ptr [rbp+0x18]
+       vmovdqu  ymmword ptr [rsp+0x458], ymm0
+       mov      r9d, dword ptr [rsp+0x590]
+       mov      byte  ptr [rsp+0x478], r9b
+       mov      r9d, dword ptr [rsp+0x568]
+       mov      dword ptr [rsp+0x424], r9d
+       mov      r9d, dword ptr [rsp+0x570]
+       mov      dword ptr [rsp+0x428], r9d
+       mov      dword ptr [rsp+0x42C], r15d
+       mov      dword ptr [rsp+0x430], ecx
+       mov      dword ptr [rsp+0x434], edx
+       mov      gword ptr [rsp+0x418], rbx
+
+G_M000_IG03:                ;; offset=0x01C1
+       mov      r14, gword ptr [r8+0x28]
+       test     r14, r14
+       je       G_M000_IG05
+
+G_M000_IG04:                ;; offset=0x01CE
+       vmovdqu  ymm0, ymmword ptr [rbp]
+       vmovdqu  ymmword ptr [rsp+0xB8], ymm0
+       vmovdqu  ymm0, ymmword ptr [rbp+0x18]
+       vmovdqu  ymmword ptr [rsp+0xD0], ymm0
+       vmovdqu32 ymm0, ymmword ptr [rsp+0x4C0]
+       vmovdqu  ymmword ptr [rsp+0x88], ymm0
+       vmovdqu32 xmm0, xmmword ptr [rsp+0x4E0]
+       vmovdqu  xmmword ptr [rsp+0xA8], xmm0
+       mov      rax, bword ptr [rsp+0x588]
+       vmovups  xmm0, xmmword ptr [rax]
+       vmovups  xmmword ptr [rsp+0x78], xmm0
+       lea      rcx, [rsp+0x3C0]
+       mov      qword ptr [rsp+0x20], rcx
+       lea      rcx, [rsp+0xB8]
+       lea      rdx, [rsp+0x88]
+       lea      r9, [rsp+0x78]
+       mov      r8d, r15d
+       call     [SpatialLab.TreeRayTraversal+RootLine:TryCreate(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval,byref):bool]
+       test     eax, eax
+       jne      G_M000_IG34
+
+G_M000_IG05:                ;; offset=0x0251
+       mov      r14, bword ptr [rsp+0x588]
+       mov      bword ptr [rsp+0x20], r14
+       lea      rcx, [rsp+0x338]
+       lea      r8, [rsp+0x4C0]
+       mov      rdx, rbp
+       mov      r9d, r15d
+       call     [SpatialLab.CellRayStepper:.ctor(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval):this]
+       jmp      G_M000_IG20
+
+G_M000_IG06:                ;; offset=0x027F
+       xor      ebp, ebp
+
+G_M000_IG07:                ;; offset=0x0281
+       mov      rbx, gword ptr [rsp+0x580]
+
+G_M000_IG08:                ;; offset=0x0289
+       mov      rdx, qword ptr [rsp+0x320]
+       mov      rcx, qword ptr [rsp+0x328]
+       mov      r8, qword ptr [rsp+0x330]
+       shlx     r14, rdx, r13
+       shlx     r15, rcx, r13
+       shlx     rax, r8, r13
+       mov      qword ptr [rsp+0x100], rax
+       mov      qword ptr [rsp+0x60], r14
+       mov      qword ptr [rsp+0x68], r15
+       mov      qword ptr [rsp+0x70], rax
+       lea      rdx, [rsp+0x60]
+       lea      rcx, [rsp+0x2E0]
+       mov      r8, r12
+       call     [SpatialLab.TreeCoordinates:Box(SpatialLab.GridPoint,long):SpatialLab.GridBounds]
+       mov      rcx, qword ptr [rsi+0x18]
+       mov      rax, qword ptr [rcx+0x30]
+       test     rax, rax
+       je       G_M000_IG23
+
+G_M000_IG09:                ;; offset=0x02EE
+       vmovdqu32 xmm0, xmmword ptr [rsp+0x320]
+       vmovdqu  xmmword ptr [rsp+0x60], xmm0
+       mov      rdx, qword ptr [rsp+0x330]
+       mov      qword ptr [rsp+0x70], rdx
+       lea      rdx, [rsp+0x60]
+       lea      rcx, [rsp+0x558]
+       lea      r8, [rsp+0x2D8]
+       call     rax
+       mov      dword ptr [rsp+0x2D4], eax
+       test     rbx, rbx
+       je       SHORT G_M000_IG12
+
+G_M000_IG10:                ;; offset=0x032C
+       cmp      byte  ptr [rbx+0x8C], 0
+       je       SHORT G_M000_IG12
+       mov      gword ptr [rsp+0x580], rbx
+       mov      rdx, qword ptr [rbx+0x20]
+       mov      qword ptr [rsp+0xF8], rdx
+       lea      rcx, [rsp+0xF0]
+       mov      r8, 0x7FFA95945F50
+
+G_M000_IG11:                ;; offset=0x035B
+       vzeroupper
+       call     r8 ; Interop+Kernel32:QueryPerformanceCounter(ptr):int
+       mov      rax, qword ptr [rsp+0xF0]
+       sub      rax, rbp
+       add      rax, qword ptr [rsp+0xF8]
+       mov      rbx, gword ptr [rsp+0x580]
+       mov      qword ptr [rbx+0x20], rax
+       cmp      dword ptr [(reloc 0x7ffa0c5dfa78)], 0
+       jne      G_M000_IG44
+
+G_M000_IG12:                ;; offset=0x038D
+       cmp      dword ptr [rsp+0x2D4], 0
+       jne      G_M000_IG24
+
+G_M000_IG13:                ;; offset=0x039B
+       test     rbx, rbx
+       je       G_M000_IG20
+       inc      dword ptr [rbx+0x7C]
+       vmovsd   xmm0, qword ptr [rsp+0x310]
+       vmovsd   xmm1, qword ptr [rsp+0x318]
+       vmovdqu32 ymm2, ymmword ptr [rsp+0x2E0]
+       vmovdqu  ymmword ptr [rsp+0x188], ymm2
+       vmovdqu32 xmm2, xmmword ptr [rsp+0x300]
+       vmovdqu  xmmword ptr [rsp+0x1A8], xmm2
+       vmovdqu32 zmm2, zmmword ptr [rsp+0x180]
+       vmovdqu32 zmmword ptr [rsp+0x110], zmm2
+       vmovdqu32 zmm2, zmmword ptr [rsp+0x1B0]
+       vmovdqu32 zmmword ptr [rsp+0x140], zmm2
+       mov      dword ptr [rsp+0x110], 3
+       vmovsd   qword ptr [rsp+0x148], xmm0
+       vmovsd   qword ptr [rsp+0x150], xmm1
+       xor      r8d, r8d
+       mov      dword ptr [rsp+0x158], r8d
+
+G_M000_IG14:                ;; offset=0x0425
+       mov      qword ptr [rsp+0x160], r8
+
+G_M000_IG15:                ;; offset=0x042D
+       mov      qword ptr [rsp+0x168], r8
+
+G_M000_IG16:                ;; offset=0x0435
+       mov      qword ptr [rsp+0x170], r8
+
+G_M000_IG17:                ;; offset=0x043D
+       mov      dword ptr [rsp+0x178], r8d
+
+G_M000_IG18:                ;; offset=0x0445
+       mov      bword ptr [rsp+0x50], r8
+
+G_M000_IG19:                ;; offset=0x044A
+       mov      dword ptr [rsp+0x58], r8d
+       lea      r8, [rsp+0x50]
+       lea      rdx, [rsp+0x110]
+       mov      rcx, rbx
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG20:                ;; offset=0x0465
+       lea      rcx, [rsp+0x338]
+       lea      rdx, [rsp+0x320]
+       lea      r8, [rsp+0x310]
+       call     [SpatialLab.CellRayStepper:MoveNext(byref,byref):bool:this]
+       test     eax, eax
+       je       G_M000_IG39
+       lea      rcx, [rsp+0x418]
+       call     [SpatialLab.TreeRayTraversal+CastState`1[SpatialLab.TreeRayTraversal+ScalarTreeRay]:AllowWork():bool:this]
+       test     eax, eax
+       je       G_M000_IG33
+       xor      ebp, ebp
+       test     rbx, rbx
+       je       G_M000_IG08
+
+G_M000_IG21:                ;; offset=0x04AC
+       inc      dword ptr [rbx+0x40]
+       inc      dword ptr [rbx+0x78]
+       mov      gword ptr [rsp+0x580], rbx
+       cmp      byte  ptr [rbx+0x8C], 0
+       je       G_M000_IG06
+       lea      rcx, [rsp+0x108]
+       mov      rax, 0x7FFA95945F50
+
+G_M000_IG22:                ;; offset=0x04D9
+       vzeroupper
+       call     rax ; Interop+Kernel32:QueryPerformanceCounter(ptr):int
+       mov      rbp, qword ptr [rsp+0x108]
+       cmp      dword ptr [(reloc 0x7ffa0c5dfa78)], 0
+       je       G_M000_IG07
+       jmp      G_M000_IG43
+
+G_M000_IG23:                ;; offset=0x04F8
+       mov      rcx, rsi
+       mov      rdx, 0x7FF9AC9F2870
+       call     CORINFO_HELP_RUNTIMEHANDLE_METHOD
+       jmp      G_M000_IG09
+
+G_M000_IG24:                ;; offset=0x050F
+       test     rbx, rbx
+       je       G_M000_IG32
+       vmovsd   xmm0, qword ptr [rsp+0x310]
+       vmovsd   xmm1, qword ptr [rsp+0x318]
+       vmovdqu32 ymm2, ymmword ptr [rsp+0x2E0]
+       vmovdqu  ymmword ptr [rsp+0x268], ymm2
+       vmovdqu32 xmm2, xmmword ptr [rsp+0x300]
+       vmovdqu  xmmword ptr [rsp+0x288], xmm2
+       vmovdqu32 zmm2, zmmword ptr [rsp+0x260]
+       vmovdqu32 zmmword ptr [rsp+0x1F0], zmm2
+       vmovdqu32 zmm2, zmmword ptr [rsp+0x290]
+       vmovdqu32 zmmword ptr [rsp+0x220], zmm2
+       xor      r8d, r8d
+       mov      dword ptr [rsp+0x1F0], r8d
+       vmovsd   qword ptr [rsp+0x228], xmm0
+       vmovsd   qword ptr [rsp+0x230], xmm1
+
+G_M000_IG25:                ;; offset=0x0591
+       mov      dword ptr [rsp+0x238], r8d
+
+G_M000_IG26:                ;; offset=0x0599
+       mov      qword ptr [rsp+0x240], r8
+
+G_M000_IG27:                ;; offset=0x05A1
+       mov      qword ptr [rsp+0x248], r8
+
+G_M000_IG28:                ;; offset=0x05A9
+       mov      qword ptr [rsp+0x250], r8
+
+G_M000_IG29:                ;; offset=0x05B1
+       mov      dword ptr [rsp+0x258], r8d
+
+G_M000_IG30:                ;; offset=0x05B9
+       mov      bword ptr [rsp+0x50], r8
+
+G_M000_IG31:                ;; offset=0x05BE
+       mov      dword ptr [rsp+0x58], r8d
+       lea      r8, [rsp+0x50]
+       lea      rdx, [rsp+0x1F0]
+       mov      rcx, rbx
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG32:                ;; offset=0x05D9
+       mov      rcx, gword ptr [rsp+0x2D8]
+       mov      r11, 0x7FF9AC5F0110
+       call     [r11]SpatialLab.ITreeRoot`1[SpatialLab.SiblingCursor]:get_Cursor():SpatialLab.SiblingCursor:this
+       mov      rbp, rax
+       mov      qword ptr [rsp+0x60], r14
+       mov      qword ptr [rsp+0x68], r15
+       mov      r14, qword ptr [rsp+0x100]
+       mov      qword ptr [rsp+0x70], r14
+       mov      rcx, gword ptr [rsp+0x2D8]
+       mov      r11, 0x7FF9AC5F0118
+       call     [r11]SpatialLab.ITreeRoot`1[SpatialLab.SiblingCursor]:get_Full():bool:this
+       vmovups  xmm0, xmmword ptr [rsp+0x310]
+       vmovups  xmmword ptr [rsp+0x78], xmm0
+       lea      r8, [rsp+0x418]
+       mov      qword ptr [rsp+0x30], r8
+       mov      dword ptr [rsp+0x20], eax
+       lea      r8, [rsp+0x78]
+       mov      qword ptr [rsp+0x28], r8
+       lea      r8, [rsp+0x60]
+       mov      rcx, rbp
+       xor      edx, edx
+       xor      r9d, r9d
+       call     [SpatialLab.TreeRayTraversal:Visit[SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.SiblingCursor,int,SpatialLab.GridPoint,int,bool,SpatialLab.RayInterval,byref):bool]
+       test     eax, eax
+       je       G_M000_IG20
+
+G_M000_IG33:                ;; offset=0x0661
+       vmovdqu32 zmm0, zmmword ptr [rsp+0x480]
+       vmovdqu32 zmmword ptr [rdi], zmm0
+       jmp      G_M000_IG40
+
+G_M000_IG34:                ;; offset=0x0674
+       test     rbx, rbx
+       je       SHORT G_M000_IG35
+       mov      byte  ptr [rbx+0x8F], 1
+
+G_M000_IG35:                ;; offset=0x0680
+       mov      rcx, gword ptr [r14+0x08]
+       test     rcx, rcx
+       je       SHORT G_M000_IG36
+       lea      rbx, bword ptr [rcx+0x10]
+       mov      ebp, dword ptr [rcx+0x08]
+       jmp      SHORT G_M000_IG37
+
+G_M000_IG36:                ;; offset=0x0692
+       xor      rbx, rbx
+       xor      ebp, ebp
+
+G_M000_IG37:                ;; offset=0x0696
+       mov      rcx, qword ptr [rsi+0x18]
+       mov      rcx, qword ptr [rcx+0x38]
+       test     rcx, rcx
+       je       G_M000_IG42
+
+G_M000_IG38:                ;; offset=0x06A7
+       mov      bword ptr [rsp+0x40], rbx
+       mov      dword ptr [rsp+0x48], ebp
+       lea      rdx, [rsp+0x3C0]
+       mov      qword ptr [rsp+0x20], rdx
+       lea      rdx, [rsp+0x418]
+       mov      qword ptr [rsp+0x28], rdx
+       lea      rdx, [rsp+0x40]
+       mov      r9, gword ptr [rsp+0x558]
+       xor      r8d, r8d
+       call     [SpatialLab.TreeRayTraversal:VisitRootIndex[SpatialLab.FlatRootLookup`1[System.__Canon],System.__Canon,SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](System.ReadOnlySpan`1[SpatialLab.RootIndexNode],int,SpatialLab.FlatRootLookup`1[System.__Canon],byref,byref):bool]
+       test     eax, eax
+       jne      G_M000_IG33
+       lea      r8, [rsp+0x418]
+       lea      rdx, [rsp+0x3C0]
+       mov      rcx, qword ptr [rsp+0x408]
+       call     [SpatialLab.TreeRayTraversal:SkipRoots[SpatialLab.TreeRayTraversal+ScalarTreeRay](long,byref,byref):bool]
+       test     eax, eax
+       jne      G_M000_IG33
+
+G_M000_IG39:                ;; offset=0x070E
+       mov      rcx, rdi
+       movzx    rdx, byte  ptr [rsp+0x438]
+       call     [SpatialLab.TreeRayTraversal:Finish(byte):SpatialLab.BrickRayResult]
+
+G_M000_IG40:                ;; offset=0x071F
+       mov      rax, rdi
+
+G_M000_IG41:                ;; offset=0x0722
+       vzeroupper
+       add      rsp, 0x4F8
+       pop      rbx
+       pop      rbp
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       ret
+
+G_M000_IG42:                ;; offset=0x0739
+       mov      rcx, rsi
+       mov      rdx, 0x7FF9AC9F2B60
+       call     CORINFO_HELP_RUNTIMEHANDLE_METHOD
+       mov      rcx, rax
+       jmp      G_M000_IG38
+
+G_M000_IG43:                ;; offset=0x0753
+       call     CORINFO_HELP_POLL_GC
+       jmp      G_M000_IG07
+
+G_M000_IG44:                ;; offset=0x075D
+       call     CORINFO_HELP_POLL_GC
+       jmp      G_M000_IG12
+
+; Total bytes of code 1895
+
+; Assembly listing for method SpatialLab.TreeRayTraversal:Visit[SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.SiblingCursor,int,SpatialLab.GridPoint,int,bool,SpatialLab.RayInterval,byref):bool (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX + EVEX on Windows
+; FullOpts code
+; optimized code
+; rbp based frame
+; partially interruptible
+; No PGO data
+; 2 inlinees with PGO data; 42 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       push     r15
+       push     r14
+       push     r13
+       push     r12
+       push     rdi
+       push     rsi
+       push     rbx
+       sub      rsp, 0x6F8
+       vmovaps  xmmword ptr [rsp+0x6E0], xmm6
+       vmovaps  xmmword ptr [rsp+0x6D0], xmm7
+       lea      rbp, [rsp+0x730]
+       xor      eax, eax
+       mov      qword ptr [rbp-0x6D8], rax
+       vxorps   xmm4, xmm4, xmm4
+       vmovdqa32 xmmword ptr [rbp-0x6D0], xmm4
+       mov      rax, -0x660
+
+G_M000_IG59:                ;; offset=0x0049
+       vmovdqa  xmmword ptr [rbp+rax-0x60], xmm4
+       vmovdqa  xmmword ptr [rbp+rax-0x50], xmm4
+       vmovdqa  xmmword ptr [rbp+rax-0x40], xmm4
+       add      rax, 48
+       jne      SHORT G_M000_IG59
+       mov      r15, rcx
+       mov      r14d, edx
+       mov      rdi, r8
+       mov      esi, r9d
+       mov      rdx, bword ptr [rbp+0x38]
+       mov      rbx, bword ptr [rbp+0x40]
+
+G_M000_IG02:                ;; offset=0x0075
+       vmovsd   xmm6, qword ptr [rdx]
+       vmovsd   xmm7, qword ptr [rdx+0x08]
+       vmovdqu  xmm0, xmmword ptr [rdi]
+       vmovdqu  xmmword ptr [rbp-0x638], xmm0
+       mov      rdx, qword ptr [rdi+0x10]
+       mov      qword ptr [rbp-0x628], rdx
+       lea      rdx, [rbp-0x638]
+       mov      r8d, dword ptr [rbx+0x14]
+       sub      r8d, esi
+       mov      ecx, 1
+       shlx     r8, rcx, r8
+       lea      rcx, [rbp-0x90]
+       call     [SpatialLab.TreeCoordinates:Box(SpatialLab.GridPoint,long):SpatialLab.GridBounds]
+       mov      r13, gword ptr [rbx]
+       cmp      byte  ptr [rbp+0x30], 0
+       je       SHORT G_M000_IG04
+
+G_M000_IG03:                ;; offset=0x00C3
+       cmp      dword ptr [rbx+0x0C], 0
+       jne      SHORT G_M000_IG04
+       test     r13, r13
+       je       G_M000_IG55
+       cmp      byte  ptr [r13+0x8E], 0
+       je       G_M000_IG49
+       mov      edx, dword ptr [rbx+0x10]
+       cmp      edx, dword ptr [rbx+0x14]
+       jl       G_M000_IG49
+
+G_M000_IG04:                ;; offset=0x00EC
+       mov      edx, dword ptr [rbx+0x18]
+       cmp      esi, edx
+       je       G_M000_IG43
+       mov      edi, dword ptr [rbx+0x1C]
+       sub      edx, esi
+       cmp      edi, edx
+       cmovg    edi, edx
+       add      edi, esi
+       cmp      edi, dword ptr [rbx+0x10]
+       jg       G_M000_IG36
+       mov      rdx, r15
+       test     rdx, rdx
+       je       SHORT G_M000_IG07
+
+G_M000_IG05:                ;; offset=0x0114
+       mov      rcx, 0x7FF9AC9D86F0
+       cmp      qword ptr [rdx], rcx
+       je       SHORT G_M000_IG07
+
+G_M000_IG06:                ;; offset=0x0123
+       mov      rdx, r15
+       call     CORINFO_HELP_CHKCASTARRAY
+
+G_M000_IG07:                ;; offset=0x012B
+       cmp      r14d, dword ptr [r15+0x08]
+       jae      G_M000_IG58
+       mov      r8d, r14d
+       lea      r8, [r8+2*r8]
+       lea      r8, bword ptr [r15+8*r8+0x10]
+       mov      r14, gword ptr [r8]
+       mov      r12, qword ptr [r8+0x08]
+       mov      rax, qword ptr [r8+0x10]
+       mov      qword ptr [rbp-0x620], rax
+       test     r13, r13
+       jne      SHORT G_M000_IG09
+
+G_M000_IG08:                ;; offset=0x0158
+       jmp      G_M000_IG13
+
+G_M000_IG09:                ;; offset=0x015D
+       inc      dword ptr [r13+0x44]
+       inc      dword ptr [r13+0x48]
+       vmovdqu  ymm0, ymmword ptr [rbp-0x90]
+       vmovdqu32 ymmword ptr [rbp-0x3A0], ymm0
+       vmovdqu  xmm0, xmmword ptr [rbp-0x70]
+       vmovdqu32 xmmword ptr [rbp-0x380], xmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x3A8]
+       vmovdqu32 zmmword ptr [rbp-0x418], zmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x378]
+       vmovdqu32 zmmword ptr [rbp-0x3E8], zmm0
+       mov      dword ptr [rbp-0x418], 2
+       vmovsd   qword ptr [rbp-0x3E0], xmm6
+       vmovsd   qword ptr [rbp-0x3D8], xmm7
+       mov      dword ptr [rbp-0x3D0], esi
+       mov      qword ptr [rbp-0x3C8], r12
+       mov      qword ptr [rbp-0x3C0], rax
+       xor      r8d, r8d
+       mov      qword ptr [rbp-0x3B8], r8
+
+G_M000_IG10:                ;; offset=0x01DE
+       mov      dword ptr [rbp-0x3B0], r8d
+
+G_M000_IG11:                ;; offset=0x01E5
+       mov      bword ptr [rbp-0x648], r8
+
+G_M000_IG12:                ;; offset=0x01EC
+       mov      dword ptr [rbp-0x640], r8d
+       lea      r8, [rbp-0x648]
+       lea      rdx, [rbp-0x418]
+       mov      rcx, r13
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG13:                ;; offset=0x020A
+       mov      eax, dword ptr [rbx+0x14]
+       sub      eax, edi
+       mov      dword ptr [rbp-0x94], eax
+       blsr     rdx, r12
+       je       G_M000_IG35
+       mov      r15d, edi
+       sub      r15d, esi
+       vmovdqu  ymm0, ymmword ptr [rbx+0x28]
+       vmovdqu32 ymmword ptr [rbp-0x680], ymm0
+       vmovdqu  ymm0, ymmword ptr [rbx+0x40]
+       vmovdqu  ymmword ptr [rbp-0x668], ymm0
+       vmovdqu  ymm0, ymmword ptr [rbp-0x90]
+       vmovdqu  ymmword ptr [rbp-0x6B0], ymm0
+       vmovdqu  xmm0, xmmword ptr [rbp-0x70]
+       vmovdqu32 xmmword ptr [rbp-0x690], xmm0
+       vmovsd   qword ptr [rbp-0x6C0], xmm6
+       vmovsd   qword ptr [rbp-0x6B8], xmm7
+       lea      rdx, [rbp-0x680]
+       lea      r8, [rbp-0x6B0]
+       lea      rcx, [rbp-0x6C0]
+       mov      qword ptr [rsp+0x20], rcx
+       lea      rcx, [rbp-0x120]
+       mov      r9d, eax
+       call     [SpatialLab.CellRayStepper:.ctor(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval):this]
+       lea      rcx, [rbp-0x120]
+       lea      rdx, [rbp-0x138]
+       lea      r8, [rbp-0x148]
+       call     [SpatialLab.CellRayStepper:MoveNext(byref,byref):bool:this]
+       test     eax, eax
+       je       G_M000_IG33
+
+G_M000_IG14:                ;; offset=0x02B8
+       mov      rcx, rbx
+       call     [SpatialLab.TreeRayTraversal+CastState`1[SpatialLab.TreeRayTraversal+ScalarTreeRay]:AllowWork():bool:this]
+       test     eax, eax
+       je       G_M000_IG56
+       mov      r8d, 1
+       shlx     r8d, r8d, r15d
+       dec      r8d
+       mov      ecx, r8d
+       and      ecx, dword ptr [rbp-0x138]
+       mov      r9d, r8d
+       and      r9d, dword ptr [rbp-0x130]
+       and      r8d, dword ptr [rbp-0x128]
+       mov      edx, ecx
+       and      edx, 1
+       mov      eax, r9d
+       and      eax, 1
+       add      eax, eax
+       or       edx, eax
+       mov      eax, r8d
+       and      eax, 1
+       shl      eax, 2
+       or       edx, eax
+       and      ecx, 2
+       shl      ecx, 2
+       or       ecx, edx
+       and      r9d, 2
+       shl      r9d, 3
+       or       ecx, r9d
+       and      r8d, 2
+       shl      r8d, 4
+       or       r8d, ecx
+       mov      ecx, 1
+       shlx     r8, rcx, r8
+       mov      rcx, qword ptr [rbp-0x138]
+       mov      r9, qword ptr [rbp-0x130]
+       mov      rdx, qword ptr [rbp-0x128]
+       mov      eax, dword ptr [rbp-0x94]
+       mov      r10d, eax
+       and      r10d, 63
+       shlx     r11, rcx, r10
+       shlx     r9, r9, r10
+       shlx     rdx, rdx, r10
+       test     r13, r13
+       je       SHORT G_M000_IG17
+
+G_M000_IG15:                ;; offset=0x0369
+       inc      dword ptr [r13+0x4C]
+       mov      ecx, dword ptr [r13+0x68]
+       cmp      ecx, edi
+       jl       G_M000_IG24
+
+G_M000_IG16:                ;; offset=0x0379
+       mov      dword ptr [r13+0x68], ecx
+
+G_M000_IG17:                ;; offset=0x037D
+       test     r12, r8
+       jne      G_M000_IG25
+
+G_M000_IG18:                ;; offset=0x0386
+       test     r13, r13
+       je       G_M000_IG32
+       mov      qword ptr [rbp-0x638], r11
+       mov      qword ptr [rbp-0x630], r9
+       mov      qword ptr [rbp-0x628], rdx
+       lea      rdx, [rbp-0x638]
+       mov      r8d, 1
+       shlx     r8, r8, r10
+       lea      rcx, [rbp-0x2C8]
+       call     [SpatialLab.TreeCoordinates:Box(SpatialLab.GridPoint,long):SpatialLab.GridBounds]
+       vmovsd   xmm0, qword ptr [rbp-0x148]
+       vmovsd   xmm1, qword ptr [rbp-0x140]
+       vmovdqu  ymm2, ymmword ptr [rbp-0x2C8]
+       vmovdqu  ymmword ptr [rbp-0x290], ymm2
+       vmovdqu  xmm2, xmmword ptr [rbp-0x2A8]
+       vmovdqu32 xmmword ptr [rbp-0x270], xmm2
+       vmovdqu32 zmm2, zmmword ptr [rbp-0x298]
+       vmovdqu32 zmmword ptr [rbp-0x338], zmm2
+       vmovdqu32 zmm2, zmmword ptr [rbp-0x268]
+       vmovdqu32 zmmword ptr [rbp-0x308], zmm2
+       mov      dword ptr [rbp-0x338], 3
+       vmovsd   qword ptr [rbp-0x300], xmm0
+       vmovsd   qword ptr [rbp-0x2F8], xmm1
+       mov      dword ptr [rbp-0x2F0], edi
+       xor      r8d, r8d
+       mov      qword ptr [rbp-0x2E8], r8
+
+G_M000_IG19:                ;; offset=0x0440
+       mov      qword ptr [rbp-0x2E0], r8
+
+G_M000_IG20:                ;; offset=0x0447
+       mov      qword ptr [rbp-0x2D8], r8
+
+G_M000_IG21:                ;; offset=0x044E
+       mov      dword ptr [rbp-0x2D0], r8d
+
+G_M000_IG22:                ;; offset=0x0455
+       mov      bword ptr [rbp-0x648], r8
+
+G_M000_IG23:                ;; offset=0x045C
+       mov      dword ptr [rbp-0x640], r8d
+       lea      r8, [rbp-0x648]
+       lea      rdx, [rbp-0x338]
+       mov      rcx, r13
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+       jmp      G_M000_IG32
+
+G_M000_IG24:                ;; offset=0x047F
+       mov      ecx, edi
+       jmp      G_M000_IG16
+
+G_M000_IG25:                ;; offset=0x0486
+       lea      rcx, [r8-0x01]
+       and      rcx, r12
+       popcnt   rcx, rcx
+       mov      r10d, ecx
+       test     r13, r13
+       je       SHORT G_M000_IG26
+       inc      dword ptr [r13+0x50]
+       inc      dword ptr [r13+0x54]
+
+G_M000_IG26:                ;; offset=0x04A2
+       mov      qword ptr [rbp-0x638], r11
+       mov      qword ptr [rbp-0x630], r9
+       mov      qword ptr [rbp-0x628], rdx
+       test     qword ptr [rbp-0x620], r8
+       setne    r8b
+       movzx    r8, r8b
+       mov      dword ptr [rsp+0x20], r8d
+       vmovups  xmm0, xmmword ptr [rbp-0x148]
+       vmovups  xmmword ptr [rbp-0x6C0], xmm0
+       mov      bword ptr [rsp+0x30], rbx
+       lea      r8, [rbp-0x638]
+       lea      r9, [rbp-0x6C0]
+       mov      qword ptr [rsp+0x28], r9
+       mov      rcx, r14
+       mov      r9d, edi
+       mov      edx, r10d
+       call     [SpatialLab.TreeRayTraversal:Visit[SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.SiblingCursor,int,SpatialLab.GridPoint,int,bool,SpatialLab.RayInterval,byref):bool]
+       test     eax, eax
+       jne      G_M000_IG56
+       test     r13, r13
+       je       G_M000_IG32
+       inc      dword ptr [r13+0x58]
+       vmovsd   xmm0, qword ptr [rbp-0x148]
+       vmovsd   xmm1, qword ptr [rbp-0x140]
+       vmovdqu  ymm2, ymmword ptr [rbp-0x90]
+       vmovdqu  ymmword ptr [rbp-0x1B0], ymm2
+       vmovdqu  xmm2, xmmword ptr [rbp-0x70]
+       vmovdqu32 xmmword ptr [rbp-0x190], xmm2
+       vmovdqu32 zmm2, zmmword ptr [rbp-0x1B8]
+       vmovdqu32 zmmword ptr [rbp-0x228], zmm2
+       vmovdqu32 zmm2, zmmword ptr [rbp-0x188]
+       vmovdqu32 zmmword ptr [rbp-0x1F8], zmm2
+       mov      dword ptr [rbp-0x228], 8
+       vmovsd   qword ptr [rbp-0x1F0], xmm0
+       vmovsd   qword ptr [rbp-0x1E8], xmm1
+       mov      dword ptr [rbp-0x1E0], esi
+       xor      r8d, r8d
+       mov      qword ptr [rbp-0x1D8], r8
+
+G_M000_IG27:                ;; offset=0x0590
+       mov      qword ptr [rbp-0x1D0], r8
+
+G_M000_IG28:                ;; offset=0x0597
+       mov      qword ptr [rbp-0x1C8], r8
+
+G_M000_IG29:                ;; offset=0x059E
+       mov      dword ptr [rbp-0x1C0], r8d
+
+G_M000_IG30:                ;; offset=0x05A5
+       mov      bword ptr [rbp-0x648], r8
+
+G_M000_IG31:                ;; offset=0x05AC
+       mov      dword ptr [rbp-0x640], r8d
+       lea      r8, [rbp-0x648]
+       lea      rdx, [rbp-0x228]
+       mov      rcx, r13
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG32:                ;; offset=0x05CA
+       lea      rcx, [rbp-0x120]
+       lea      rdx, [rbp-0x138]
+       lea      r8, [rbp-0x148]
+       call     [SpatialLab.CellRayStepper:MoveNext(byref,byref):bool:this]
+       test     eax, eax
+       jne      G_M000_IG14
+
+G_M000_IG33:                ;; offset=0x05ED
+       xor      eax, eax
+
+G_M000_IG34:                ;; offset=0x05EF
+       vzeroupper
+       vmovaps  xmm6, xmmword ptr [rsp+0x6E0]
+       vmovaps  xmm7, xmmword ptr [rsp+0x6D0]
+       add      rsp, 0x6F8
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret
+
+G_M000_IG35:                ;; offset=0x0616
+       mov      gword ptr [rbp-0x6D8], r14
+       mov      qword ptr [rbp-0x6D0], r12
+       mov      r13, qword ptr [rbp-0x620]
+       mov      qword ptr [rbp-0x6C8], r13
+       mov      dword ptr [rsp+0x20], edi
+       mov      dword ptr [rsp+0x28], eax
+       vmovsd   qword ptr [rbp-0x6C0], xmm6
+       vmovsd   qword ptr [rbp-0x6B8], xmm7
+       mov      bword ptr [rsp+0x38], rbx
+       lea      r8, [rbp-0x6D8]
+       lea      rdx, [rbp-0x6C0]
+       mov      qword ptr [rsp+0x30], rdx
+       lea      rdx, [rbp-0x90]
+       mov      rcx, r15
+       mov      r9d, esi
+       call     [SpatialLab.TreeRayTraversal:VisitOnlyChild[SpatialLab.SiblingCursor,SpatialLab.SiblingNode,SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.SiblingCursor,SpatialLab.GridBounds,SpatialLab.SiblingNode,int,int,int,SpatialLab.RayInterval,byref):bool]
+       jmp      G_M000_IG47
+
+G_M000_IG36:                ;; offset=0x067A
+       test     r13, r13
+       je       G_M000_IG42
+       vmovdqu  ymm0, ymmword ptr [rbp-0x90]
+       vmovdqu32 ymmword ptr [rbp-0x480], ymm0
+       vmovdqu  xmm0, xmmword ptr [rbp-0x70]
+       vmovdqu32 xmmword ptr [rbp-0x460], xmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x488]
+       vmovdqu32 zmmword ptr [rbp-0x4F8], zmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x458]
+       vmovdqu32 zmmword ptr [rbp-0x4C8], zmm0
+       mov      dword ptr [rbp-0x4F8], 7
+       vmovsd   qword ptr [rbp-0x4C0], xmm6
+       vmovsd   qword ptr [rbp-0x4B8], xmm7
+       mov      dword ptr [rbp-0x4B0], esi
+       xor      r8d, r8d
+       mov      qword ptr [rbp-0x4A8], r8
+
+G_M000_IG37:                ;; offset=0x06F0
+       mov      qword ptr [rbp-0x4A0], r8
+
+G_M000_IG38:                ;; offset=0x06F7
+       mov      qword ptr [rbp-0x498], r8
+
+G_M000_IG39:                ;; offset=0x06FE
+       mov      dword ptr [rbp-0x490], r8d
+
+G_M000_IG40:                ;; offset=0x0705
+       mov      bword ptr [rbp-0x648], r8
+
+G_M000_IG41:                ;; offset=0x070C
+       mov      dword ptr [rbp-0x640], r8d
+       lea      r8, [rbp-0x648]
+       lea      rdx, [rbp-0x4F8]
+       mov      rcx, r13
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG42:                ;; offset=0x072A
+       cmp      byte  ptr [rbx+0x20], 0
+       jne      G_M000_IG33
+       mov      byte  ptr [rbx+0x20], 1
+       jmp      G_M000_IG33
+
+G_M000_IG43:                ;; offset=0x073D
+       mov      r13, r15
+       test     r13, r13
+       je       SHORT G_M000_IG46
+
+G_M000_IG44:                ;; offset=0x0745
+       mov      rcx, 0x7FF9AC9C1C50
+       cmp      qword ptr [r13], rcx
+       je       SHORT G_M000_IG46
+
+G_M000_IG45:                ;; offset=0x0755
+       mov      rdx, r15
+       call     CORINFO_HELP_CHKCASTARRAY
+       mov      r13, rax
+
+G_M000_IG46:                ;; offset=0x0760
+       cmp      r14d, dword ptr [r13+0x08]
+       jae      G_M000_IG58
+       mov      ecx, r14d
+       shl      rcx, 4
+       vmovups  xmm0, xmmword ptr [r13+rcx+0x10]
+       vmovups  xmmword ptr [rbp-0x6E8], xmm0
+       vmovsd   qword ptr [rbp-0x6C0], xmm6
+       vmovsd   qword ptr [rbp-0x6B8], xmm7
+       mov      bword ptr [rsp+0x28], rbx
+       lea      rcx, [rbp-0x6E8]
+       lea      r8, [rbp-0x6C0]
+       mov      qword ptr [rsp+0x20], r8
+       lea      r8, [rbp-0x90]
+       mov      r9d, esi
+       mov      rdx, rdi
+       call     [SpatialLab.TreeRayTraversal:Terminal[SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.BrickEntry,SpatialLab.GridPoint,SpatialLab.GridBounds,int,SpatialLab.RayInterval,byref):bool]
+
+G_M000_IG47:                ;; offset=0x07BB
+       movzx    rax, al
+
+G_M000_IG48:                ;; offset=0x07BE
+       vzeroupper
+       vmovaps  xmm6, xmmword ptr [rsp+0x6E0]
+       vmovaps  xmm7, xmmword ptr [rsp+0x6D0]
+       add      rsp, 0x6F8
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret
+
+G_M000_IG49:                ;; offset=0x07E5
+       vmovdqu  ymm0, ymmword ptr [rbp-0x90]
+       vmovdqu32 ymmword ptr [rbp-0x5A0], ymm0
+       vmovdqu  xmm0, xmmword ptr [rbp-0x70]
+       vmovdqu32 xmmword ptr [rbp-0x580], xmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x5A8]
+       vmovdqu32 zmmword ptr [rbp-0x618], zmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x578]
+       vmovdqu32 zmmword ptr [rbp-0x5E8], zmm0
+       mov      dword ptr [rbp-0x618], 1
+       vmovsd   qword ptr [rbp-0x5E0], xmm6
+       vmovsd   qword ptr [rbp-0x5D8], xmm7
+       mov      dword ptr [rbp-0x5D0], esi
+       xor      r8d, r8d
+       mov      qword ptr [rbp-0x5C8], r8
+
+G_M000_IG50:                ;; offset=0x0852
+       mov      qword ptr [rbp-0x5C0], r8
+
+G_M000_IG51:                ;; offset=0x0859
+       mov      qword ptr [rbp-0x5B8], r8
+
+G_M000_IG52:                ;; offset=0x0860
+       mov      dword ptr [rbp-0x5B0], r8d
+
+G_M000_IG53:                ;; offset=0x0867
+       mov      bword ptr [rbp-0x648], r8
+
+G_M000_IG54:                ;; offset=0x086E
+       mov      dword ptr [rbp-0x640], r8d
+       lea      r8, [rbp-0x648]
+       lea      rdx, [rbp-0x618]
+       mov      rcx, r13
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG55:                ;; offset=0x088C
+       vxorps   ymm0, ymm0, ymm0
+       vmovdqu  ymmword ptr [rbp-0x530], ymm0
+       vmovdqu32 xmmword ptr [rbp-0x510], xmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp-0x538]
+       vmovdqu32 zmmword ptr [rbx+0x68], zmm0
+       mov      word  ptr [rbx+0x68], 1
+       mov      byte  ptr [rbx+0xA0], 0
+
+G_M000_IG56:                ;; offset=0x08C0
+       mov      eax, 1
+
+G_M000_IG57:                ;; offset=0x08C5
+       vzeroupper
+       vmovaps  xmm6, xmmword ptr [rsp+0x6E0]
+       vmovaps  xmm7, xmmword ptr [rsp+0x6D0]
+       add      rsp, 0x6F8
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret
+
+G_M000_IG58:                ;; offset=0x08EC
+       call     CORINFO_HELP_RNGCHKFAIL
+       int3
+
+; Total bytes of code 2290
+
+; Assembly listing for method SpatialLab.TreeRayTraversal:Terminal[SpatialLab.TreeRayTraversal+ScalarTreeRay](SpatialLab.BrickEntry,SpatialLab.GridPoint,SpatialLab.GridBounds,int,SpatialLab.RayInterval,byref):bool (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX + EVEX on Windows
+; FullOpts code
+; optimized code
+; rbp based frame
+; partially interruptible
+; No PGO data
+; 0 inlinees with PGO data; 40 single block inlinees; 4 inlinees without PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       push     r15
+       push     r14
+       push     r13
+       push     r12
+       push     rdi
+       push     rsi
+       push     rbx
+       sub      rsp, 0x3E8
+       lea      rbp, [rsp+0x40]
+       xor      eax, eax
+       mov      qword ptr [rbp+0x08], rax
+       vxorps   xmm4, xmm4, xmm4
+       vmovdqa  xmmword ptr [rbp+0x10], xmm4
+       vmovdqa  xmmword ptr [rbp+0x20], xmm4
+       mov      rax, -864
+
+G_M000_IG36:                ;; offset=0x0036
+       vmovdqa32 xmmword ptr [rbp+rax+0x390], xmm4
+       vmovdqa32 xmmword ptr [rbp+rax+0x3A0], xmm4
+       vmovdqa32 xmmword ptr [rbp+rax+0x3B0], xmm4
+       add      rax, 48
+       jne      SHORT G_M000_IG36
+       mov      qword ptr [rbp+0x390], rax
+       mov      rax, 0x802BEB749AC4
+       mov      qword ptr [rbp+0x3A0], rax
+       mov      rbx, bword ptr [rbp+0x410]
+
+G_M000_IG02:                ;; offset=0x0073
+       mov      rsi, bword ptr [rbp+0x418]
+       mov      rdi, r8
+       mov      r14, rdx
+       mov      r15, gword ptr [rsi]
+       mov      r13, qword ptr [rcx+0x08]
+       test     r15, r15
+       je       SHORT G_M000_IG04
+
+G_M000_IG03:                ;; offset=0x008C
+       inc      dword ptr [r15+0x5C]
+
+G_M000_IG04:                ;; offset=0x0090
+       cmp      dword ptr [rcx], 2
+       je       G_M000_IG25
+
+G_M000_IG05:                ;; offset=0x0099
+       mov      edx, dword ptr [rsi+0x10]
+       cmp      edx, dword ptr [rsi+0x14]
+       jl       G_M000_IG18
+       test     r15, r15
+       je       SHORT G_M000_IG06
+       test     dword ptr [rsp], esp
+       sub      rsp, 400
+       lea      rdx, [rsp+0x40]
+       vxorps   ymm0, ymm0, ymm0
+       vmovdqu32 zmmword ptr [rdx], zmm0
+       vmovdqu32 zmmword ptr [rdx+0x40], zmm0
+       vmovdqu32 zmmword ptr [rdx+0x80], zmm0
+       vmovdqu32 zmmword ptr [rdx+0xC0], zmm0
+       vmovdqu32 zmmword ptr [rdx+0x100], zmm0
+       vmovdqu32 zmmword ptr [rdx+0x140], zmm0
+       vmovdqu32 xmmword ptr [rdx+0x180], xmm0
+       mov      r12, rdx
+       mov      eax, 10
+       jmp      SHORT G_M000_IG07
+
+G_M000_IG06:                ;; offset=0x00F7
+       xor      r12, r12
+       xor      eax, eax
+
+G_M000_IG07:                ;; offset=0x00FC
+       vmovdqu  ymm0, ymmword ptr [rsi+0x28]
+       vmovdqu  ymmword ptr [rbp+0x50], ymm0
+       vmovdqu  ymm0, ymmword ptr [rsi+0x40]
+       vmovdqu  ymmword ptr [rbp+0x68], ymm0
+       vmovdqu  xmm0, xmmword ptr [r14]
+       vmovdqu  xmmword ptr [rbp+0x38], xmm0
+       mov      rdx, qword ptr [r14+0x10]
+       mov      qword ptr [rbp+0x48], rdx
+       vmovups  xmm0, xmmword ptr [rbx]
+       vmovups  xmmword ptr [rbp+0x28], xmm0
+       mov      bword ptr [rbp+0x18], r12
+       mov      dword ptr [rbp+0x8C], eax
+       mov      dword ptr [rbp+0x20], eax
+       lea      rdx, [rbp+0x378]
+       mov      qword ptr [rsp+0x28], rdx
+       lea      rdx, [rbp+0x370]
+       mov      qword ptr [rsp+0x30], rdx
+       lea      rdx, [rbp+0x50]
+       lea      r8, [rbp+0x38]
+       lea      r9, [rbp+0x28]
+       lea      rcx, [rbp+0x18]
+       mov      qword ptr [rsp+0x20], rcx
+       mov      rcx, r13
+       call     [SpatialLab.BlockRayTraversal:Walk(ulong,SpatialLab.VoxelRay,SpatialLab.GridPoint,SpatialLab.RayInterval,System.Span`1[SpatialLab.VoxelVisit],byref,byref):bool]
+       mov      dword ptr [rbp+0x39C], eax
+       test     r15, r15
+       je       G_M000_IG11
+       mov      r8, gword ptr [r15+0x18]
+       test     r8, r8
+       je       SHORT G_M000_IG08
+       inc      dword ptr [r8+0x2C]
+       mov      edx, dword ptr [rbp+0x370]
+       add      dword ptr [r8+0x30], edx
+
+G_M000_IG08:                ;; offset=0x0194
+       inc      dword ptr [r15+0x48]
+       inc      dword ptr [r15+0x60]
+       mov      r8d, dword ptr [rsi+0x14]
+       vxorps   ymm0, ymm0, ymm0
+       vmovups  zmmword ptr [rbp+0x2C8], zmm0
+       vmovdqu  ymm0, ymmword ptr [rdi]
+       vmovdqu  ymmword ptr [rbp+0x2C8], ymm0
+       vmovdqu  xmm0, xmmword ptr [rdi+0x20]
+       vmovdqu  xmmword ptr [rbp+0x2E8], xmm0
+       vmovups  xmm0, xmmword ptr [rbx]
+       vmovups  xmmword ptr [rbp+0x2F8], xmm0
+       mov      dword ptr [rbp+0x250], 5
+       mov      dword ptr [rbp+0x298], r8d
+       mov      qword ptr [rbp+0x2A0], r13
+       xor      r8d, r8d
+       mov      qword ptr [rbp+0x2A8], r8
+
+G_M000_IG09:                ;; offset=0x01F5
+       mov      qword ptr [rbp+0x2B0], r8
+
+G_M000_IG10:                ;; offset=0x01FC
+       mov      dword ptr [rbp+0x2B8], r8d
+       vmovups  zmm0, zmmword ptr [rbp+0x2C8]
+       vmovups  zmmword ptr [rbp+0x258], zmm0
+       mov      r8d, dword ptr [rbp+0x370]
+       cmp      r8d, dword ptr [rbp+0x8C]
+       ja       G_M000_IG35
+       mov      bword ptr [rbp+0x08], r12
+       mov      dword ptr [rbp+0x10], r8d
+       lea      r8, [rbp+0x08]
+       lea      rdx, [rbp+0x250]
+       mov      rcx, r15
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG11:                ;; offset=0x0247
+       cmp      dword ptr [rbp+0x39C], 0
+       je       G_M000_IG32
+       cmp      dword ptr [rsi+0x0C], 0
+       je       G_M000_IG14
+       mov      rax, qword ptr [r14]
+       mov      r9d, dword ptr [rbp+0x378]
+       movsxd   r9, r9d
+       add      rax, r9
+       mov      r9, qword ptr [r14+0x08]
+       mov      ecx, dword ptr [rbp+0x37C]
+       movsxd   rcx, ecx
+       add      r9, rcx
+       mov      rcx, qword ptr [r14+0x10]
+       mov      edx, dword ptr [rbp+0x380]
+       movsxd   rdx, edx
+       add      rcx, rdx
+       vmovsd   xmm0, qword ptr [rbp+0x388]
+       vmovsd   xmm1, qword ptr [rbp+0x390]
+       movzx    rdx, byte  ptr [rsi+0x20]
+       test     edx, edx
+       jne      SHORT G_M000_IG12
+       mov      r8d, 1
+       xor      r10d, r10d
+       jmp      SHORT G_M000_IG13
+
+G_M000_IG12:                ;; offset=0x02AF
+       mov      r10d, edx
+       mov      r8d, 2
+
+G_M000_IG13:                ;; offset=0x02B8
+       mov      byte  ptr [rsi+0x68], r8b
+       mov      byte  ptr [rsi+0x69], r10b
+       mov      byte  ptr [rsi+0x70], 1
+       mov      qword ptr [rsi+0x78], rax
+       mov      qword ptr [rsi+0x80], r9
+       mov      qword ptr [rsi+0x88], rcx
+       vmovsd   qword ptr [rsi+0x90], xmm0
+       vmovsd   qword ptr [rsi+0x98], xmm1
+       mov      byte  ptr [rsi+0xA0], 0
+       jmp      SHORT G_M000_IG15
+
+G_M000_IG14:                ;; offset=0x02ED
+       vxorps   ymm0, ymm0, ymm0
+       vmovdqu  ymmword ptr [rbp+0x338], ymm0
+       vmovdqu  xmmword ptr [rbp+0x358], xmm0
+       vmovdqu32 zmm0, zmmword ptr [rbp+0x330]
+       vmovdqu32 zmmword ptr [rsi+0x68], zmm0
+       mov      word  ptr [rsi+0x68], 1
+       mov      byte  ptr [rsi+0xA0], 0
+
+G_M000_IG15:                ;; offset=0x0322
+       mov      eax, 1
+       mov      r9, 0x802BEB749AC4
+       cmp      qword ptr [rbp+0x3A0], r9
+       je       SHORT G_M000_IG16
+       call     CORINFO_HELP_FAIL_FAST
+
+G_M000_IG16:                ;; offset=0x033F
+       nop
+
+G_M000_IG17:                ;; offset=0x0340
+       vzeroupper
+       lea      rsp, [rbp+0x3A8]
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret
+
+G_M000_IG18:                ;; offset=0x0357
+       test     r15, r15
+       je       G_M000_IG24
+       vxorps   ymm0, ymm0, ymm0
+       vmovups  zmmword ptr [rbp+0x1E8], zmm0
+       vmovdqu  ymm0, ymmword ptr [rdi]
+       vmovdqu  ymmword ptr [rbp+0x1E8], ymm0
+       vmovdqu  xmm0, xmmword ptr [rdi+0x20]
+       vmovdqu  xmmword ptr [rbp+0x208], xmm0
+       vmovups  xmm0, xmmword ptr [rbx]
+       vmovups  xmmword ptr [rbp+0x218], xmm0
+       mov      dword ptr [rbp+0x170], 7
+       mov      dword ptr [rbp+0x1B8], r9d
+       xor      r8d, r8d
+       mov      qword ptr [rbp+0x1C0], r8
+
+G_M000_IG19:                ;; offset=0x03AE
+       mov      qword ptr [rbp+0x1C8], r8
+
+G_M000_IG20:                ;; offset=0x03B5
+       mov      qword ptr [rbp+0x1D0], r8
+
+G_M000_IG21:                ;; offset=0x03BC
+       mov      dword ptr [rbp+0x1D8], r8d
+       vmovups  zmm0, zmmword ptr [rbp+0x1E8]
+       vmovups  zmmword ptr [rbp+0x178], zmm0
+
+G_M000_IG22:                ;; offset=0x03D7
+       mov      bword ptr [rbp+0x08], r8
+
+G_M000_IG23:                ;; offset=0x03DB
+       mov      dword ptr [rbp+0x10], r8d
+       lea      r8, [rbp+0x08]
+       lea      rdx, [rbp+0x170]
+       mov      rcx, r15
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG24:                ;; offset=0x03F3
+       cmp      byte  ptr [rsi+0x20], 0
+       jne      G_M000_IG32
+       mov      byte  ptr [rsi+0x20], 1
+       jmp      G_M000_IG32
+
+G_M000_IG25:                ;; offset=0x0406
+       test     r15, r15
+       je       G_M000_IG31
+       vxorps   ymm0, ymm0, ymm0
+       vmovups  zmmword ptr [rbp+0x108], zmm0
+       vmovdqu  ymm0, ymmword ptr [rdi]
+       vmovdqu  ymmword ptr [rbp+0x108], ymm0
+       vmovdqu  xmm0, xmmword ptr [rdi+0x20]
+       vmovdqu  xmmword ptr [rbp+0x128], xmm0
+       vmovups  xmm0, xmmword ptr [rbx]
+       vmovups  xmmword ptr [rbp+0x138], xmm0
+       mov      dword ptr [rbp+0x90], 6
+       mov      dword ptr [rbp+0xD8], r9d
+       xor      r8d, r8d
+       mov      qword ptr [rbp+0xE0], r8
+
+G_M000_IG26:                ;; offset=0x045D
+       mov      qword ptr [rbp+0xE8], r8
+
+G_M000_IG27:                ;; offset=0x0464
+       mov      qword ptr [rbp+0xF0], r8
+
+G_M000_IG28:                ;; offset=0x046B
+       mov      dword ptr [rbp+0xF8], r8d
+       vmovups  zmm0, zmmword ptr [rbp+0x108]
+       vmovups  zmmword ptr [rbp+0x98], zmm0
+
+G_M000_IG29:                ;; offset=0x0486
+       mov      bword ptr [rbp+0x08], r8
+
+G_M000_IG30:                ;; offset=0x048A
+       mov      dword ptr [rbp+0x10], r8d
+       lea      r8, [rbp+0x08]
+       lea      rdx, [rbp+0x90]
+       mov      rcx, r15
+       call     [SpatialLab.TreeRayTrace:Record(SpatialLab.TreeRayStep,System.ReadOnlySpan`1[SpatialLab.VoxelVisit]):this]
+
+G_M000_IG31:                ;; offset=0x04A2
+       cmp      byte  ptr [rsi+0x20], 0
+       jne      SHORT G_M000_IG32
+       mov      byte  ptr [rsi+0x20], 3
+
+G_M000_IG32:                ;; offset=0x04AC
+       xor      eax, eax
+       mov      r9, 0x802BEB749AC4
+       cmp      qword ptr [rbp+0x3A0], r9
+       je       SHORT G_M000_IG33
+       call     CORINFO_HELP_FAIL_FAST
+
+G_M000_IG33:                ;; offset=0x04C6
+       nop
+
+G_M000_IG34:                ;; offset=0x04C7
+       vzeroupper
+       lea      rsp, [rbp+0x3A8]
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret
+
+G_M000_IG35:                ;; offset=0x04DE
+       call     [System.ThrowHelper:ThrowArgumentOutOfRangeException()]
+       int3
+
+; Total bytes of code 1253

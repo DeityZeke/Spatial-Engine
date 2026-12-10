@@ -112,6 +112,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -
 
 The [R1.7E review](docs/R1.7E.md) compares explicit occupancy, split uniform coverage and inherited overrides. Open **Uniform regions** for the 1,024³ lab or select **Native excavation** from the existing Excavation scenario. The inspector reports represented cells and physical storage independently.
 
+### R1.7F traversal experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17F
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7f-campaign.json
+~~~
+
+The [R1.7F review](docs/R1.7F.md) compares prepared signs, moving Morton indices, axis rows, virtual-octant rejection and compact child tables on matched layouts. In **Single block**, choose a traversal strategy and enable **Candidate mask** to inspect the shortcut and its actual fine traversal.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

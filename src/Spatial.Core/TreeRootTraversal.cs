@@ -2,12 +2,13 @@ namespace SpatialLab;
 
 internal static partial class TreeRayTraversal
 {
-    private static bool VisitRootIndex<TDirectory, TRoot, TCursor, TBranch>(ReadOnlySpan<RootIndexNode> nodes,
-        int index, TDirectory roots, ref RootLine line, ref CastState state)
+    private static bool VisitRootIndex<TDirectory, TRoot, TCursor, TBranch, TMode>(ReadOnlySpan<RootIndexNode> nodes,
+        int index, TDirectory roots, ref RootLine line, ref CastState<TMode> state)
         where TDirectory : struct, IRootLookup<TRoot>
         where TRoot : class, ITreeRoot<TCursor>
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
+        where TMode : struct, ITreeRayMode
     {
         ref readonly var node = ref nodes[index];
         var trace = state.Trace;
@@ -39,7 +40,7 @@ internal static partial class TreeRayTraversal
             if (SkipRoots(coordinate, ref line, ref state))
                 return true;
             line.Next = coordinate + line.Step;
-            return ProbeRoot<TDirectory, TRoot, TCursor, TBranch>(roots, key, interval, ref state);
+            return ProbeRoot<TDirectory, TRoot, TCursor, TBranch, TMode>(roots, key, interval, ref state);
         }
 
         trace?.Record(new TreeRayStep(TreeStepKind.RootIndexNode, node.Bounds, interval, 0));
@@ -47,11 +48,11 @@ internal static partial class TreeRayTraversal
         // Subtree envelopes are separated on the split axis, even when many roots have the same coordinate.
         if (node.SplitAxis == line.Axis && line.Step < 0)
             (first, second) = (second, first);
-        return VisitRootIndex<TDirectory, TRoot, TCursor, TBranch>(nodes, first, roots, ref line, ref state)
-            || VisitRootIndex<TDirectory, TRoot, TCursor, TBranch>(nodes, second, roots, ref line, ref state);
+        return VisitRootIndex<TDirectory, TRoot, TCursor, TBranch, TMode>(nodes, first, roots, ref line, ref state)
+            || VisitRootIndex<TDirectory, TRoot, TCursor, TBranch, TMode>(nodes, second, roots, ref line, ref state);
     }
 
-    private static bool SkipRoots(long until, ref RootLine line, ref CastState state)
+    private static bool SkipRoots<TMode>(long until, ref RootLine line, ref CastState<TMode> state) where TMode : struct, ITreeRayMode
     {
         long count = (until - line.Next) * line.Step;
         if (count == 0)

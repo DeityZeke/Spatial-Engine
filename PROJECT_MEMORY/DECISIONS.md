@@ -87,6 +87,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep logical represented, occupied and unavailable totals separate from physical descriptor slots and allocated mixed terminals. Use `UInt128` inside a root and `BigInteger` for world totals. Account for shared backing by reference.
 - Retain both native layouts as opt-in experimental controls. Keep generalized component inheritance, relative value storage and aggregate rebasing in the [R2/R3 roadmap](COMPONENT_COMPOSITION.md). Use the [R1.7E review](../docs/R1.7E.md) to carry per-cell staging and fragmented cases into later composition measurements.
 
+## R1.7F decisions
+
+- Keep scalar traversal as the default. Select the optional tree specialization at query entry so the JIT can erase experiment flags in the scalar reader. Use the frozen R1.7E control when evaluating dispatch, code size and register pressure.
+- Keep direct division for clipping and plane parameters. The numerical screen shows that a raw reciprocal and incremental addition can change rounded parameters and tied crossings. The optional paths preserve original root and child work charges and nonresident proof semantics.
+- Keep the independent prepared signs, moving Morton, axis rows, octant rejection and child tables switches and measured blend for R1.7G. The blend uses signs, moving Morton, axis rows and child tables. Interpret the virtual octant test as conservative rejection. The row test checks the exact candidate interval after direction-specific bit ordering.
+- Keep R1.7E2 batched native mutation and R1.7F2 demand-driven aggregation as separate experiments. Preserve the fine-tunnel and aligned-cavity controls, and track inherited authority in cache dependencies. See the [R1.7F review](../docs/R1.7F.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

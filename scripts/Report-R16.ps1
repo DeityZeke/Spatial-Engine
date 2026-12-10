@@ -22,11 +22,12 @@ $workers = $evidence.Workers
 $pathStudy = $evidence.Metadata.Checkpoint -eq 'R1.7C'
 $rootStudy = $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
+$traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
-$publicationStudy = $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
+$publicationStudy = $traversalStudy -or $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
+    $OutputDirectory = if ($traversalStudy) { 'artifacts/r1.7f-report' } elseif ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -237,6 +238,26 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         $row.Stop = if ($case.Work.Result) { $case.Work.Result.Stop } else { $case.Work.Stop }
         $row.CandidatePresent = if ($case.Work.Result) { $null -ne $case.Work.Result.Candidate }
     }
+    if ($traversalStudy) {
+        $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
+        $row.SampleP90Ns = $samples[[int][Math]::Ceiling($samples.Count * .9) - 1]
+        $row.RaysPerBatch = $case.Work.RaysPerBatch
+        $row.BatchNsPerRay = if ($row.RaysPerBatch) { $row.MedianNs / $row.RaysPerBatch }
+        $row.BatchMraysPerSecond = if ($row.BatchNsPerRay -gt 0) { 1000 / $row.BatchNsPerRay }
+        $row.WorkingBytes = $case.Work.WorkingBytes
+        foreach ($name in @('Strategy','RootTests','RootProbes','IndexVisits','ChildTests','ClipTests','NodeVisits','TerminalLoads','Paths',
+            'ActualFine','ScalarFine','OccupancyTests','OctantRejects','OctantsTested','PlaneSteps','AxisCalls','MovingCalls',
+            'CandidateMask','RejectedOctants','DirectoryProbes','OccupancyLoads','TableBytes','LookupBytes','SlotBytes',
+            'ReciprocalDifferences','IncrementDifferences','EqualDividedTies','LostTies','SignsBytes','PreparedBytes','StepperBytes','RowBytes','ChildBytes')) {
+            $row[$name] = $case.Work.$name
+        }
+        $row.LookupInstrumentedNs = if ($null -ne $case.Work.LookupInstrumentedNs) { Median ($group.Group | ForEach-Object { $_.Case.Work.LookupInstrumentedNs }) }
+        $row.Proof = $case.Work.Result.Proof
+        $row.Stop = $case.Work.Result.Stop
+        $row.CaseIndex = @{ 'axis-first' = 1; 'axis-last' = 2; 'axis-row-miss' = 3; 'diagonal-last' = 4; 'diagonal-octant-miss' = 5 }[$case.Case]
+        $row.CaseLabel = @{ 'axis-first' = 'Axis first'; 'axis-last' = 'Axis late'; 'axis-row-miss' = 'Axis miss';
+            'diagonal-last' = 'Diagonal late'; 'diagonal-octant-miss' = 'Octant miss' }[$case.Case]
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -298,6 +319,17 @@ if ($uniformStudy) {
     $colors.UniformOverlay = '#13866a'
 }
 
+if ($traversalStudy) {
+    $plotBackends = @($workers | Select-Object -ExpandProperty Backend -Unique | Sort-Object)
+    $paints = @{ Scalar = '#2662a8'; Signs = '#aa8627'; Bits = '#8053a5'; Rows = '#168671'; Octants = '#a74d58'; Tables = '#625e73'; Combined = '#ce6a2e' }
+    $labels = @{ Scalar = 'Scalar'; Signs = 'Prepared signs'; Bits = 'Moving Morton'; Rows = 'Axis rows'; Octants = 'Octant rejection'; Tables = 'Child tables'; Combined = 'Combined' }
+    foreach ($variant in $plotBackends) {
+        $mode = ($variant -split '\+')[1]
+        $names[$variant] = $labels[$mode]
+        $colors[$variant] = $paints[$mode]
+    }
+}
+
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
     if (@($series | Where-Object { $_.Rows.Count -gt 0 }).Count -eq 0) { return }
     $chart = [Windows.Forms.DataVisualization.Charting.Chart]::new()
@@ -334,7 +366,11 @@ function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [swi
             $line.MarkerSize = 7
             $line.Color = [Drawing.ColorTranslator]::FromHtml($colors[$item.Backend])
             foreach ($point in $item.Rows | Sort-Object -Property $item.X) {
-                $null = $line.Points.AddXY([double]$point.($item.X), [double]$point.($item.Y))
+                $pos = $line.Points.AddXY([double]$point.($item.X), [double]$point.($item.Y))
+                if ($item.LabelField) {
+                    $line.Points[$pos].AxisLabel = $point.($item.LabelField)
+                    $area.AxisX.Interval = 1
+                }
             }
         }
         $chart.SaveImage((Join-Path $outputPath "$name.png"), 'Png')
@@ -353,6 +389,17 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($traversalStudy) {
+    $caseSeries = @(Series U @('axis-first|axis-last|axis-row-miss|diagonal-last|diagonal-octant-miss') CaseIndex MedianNs)
+    foreach ($item in $caseSeries) { $item.LabelField = 'CaseLabel' }
+    Save-Plot 'terminal-cases' 'Terminal ray costs by input' 'Authored terminal fixture' 'Latency (ns/ray)' $caseSeries
+    Save-Plot 'terminal-batch' 'Serial throughput for preformed ray batches' 'Rays per batch (log)' 'Million rays/s' (Series U @('preformed-batch') Axis BatchMraysPerSecond) -LogX
+    Save-Plot 'short-mixed' 'Complete short trace with 16 local edits' 'Queries per edit (log)' 'Latency (ns/publication, log)' (Series F @('local-batch16') Axis MedianNs) -LogX -LogY
+    Save-Plot 'long-mixed' 'Complete long trace with 16 scattered edits' 'Queries per edit (log)' 'Latency (ns/publication, log)' (Series F @('long-scattered-batch16') Axis MedianNs) -LogX -LogY
+    Write-Output $outputPath
+    return
 }
 
 if ($uniformStudy) {

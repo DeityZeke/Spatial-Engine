@@ -77,4 +77,8 @@ internal readonly record struct ComparedSnapshot(BrickGridSnapshot? Flat, TreeSn
     public BrickRayResult Query(VoxelRay ray, RayQuery query, int? cap = null, int budget = int.MaxValue) =>
         Flat is { } flat ? BrickRayTraversal.Query(flat, ray, query, cap, budget)
             : TreeRayTraversal.Query(Tree!, ray, query, cap, budget);
+
+    public BrickRayResult Query(VoxelRay ray, RayQuery query, RayOptions options, int? cap = null, int budget = int.MaxValue) =>
+        Flat is { } flat ? BrickRayTraversal.Query(flat, ray, query, cap, budget, options)
+            : TreeRayTraversal.Query(Tree!, ray, query, cap, budget, options: options);
 }

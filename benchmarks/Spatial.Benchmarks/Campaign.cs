@@ -8,7 +8,7 @@ namespace SpatialLab;
 
 internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
     RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy, RootAccelerationMode acceleration, bool rootStudy,
-    UniformLayout? uniform)
+    UniformLayout? uniform, RayOptions rayOptions)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -18,10 +18,11 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
 
     public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false,
-        RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false, UniformLayout? uniform = null)
+        RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false, UniformLayout? uniform = null,
+        RayOptions rayOptions = RayOptions.Scalar)
     {
         var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy,
-            acceleration, rootStudy, uniform);
+            acceleration, rootStudy, uniform, rayOptions);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -43,6 +44,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "Q": worker.UniformReads(); break;
             case "R": worker.UniformEdits(); break;
             case "S": worker.UniformExtreme(); break;
+            case "U": worker.TraversalBlocks(); break;
+            case "V": worker.TraversalWorlds(); break;
+            case "X": worker.TraversalPhases(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -51,7 +55,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress,
-            Acceleration = acceleration, UniformLayout = uniform, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Acceleration = acceleration, UniformLayout = uniform, RayOptions = rayOptions, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new
@@ -195,7 +199,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         {
             var steps = captureEmptyDistance ? new BrickStep[65_536] : [];
             var trace = new BrickRayTrace(steps, []);
-            var result = BrickRayTraversal.Query(flat, ray, mode, ref trace, cap, budget);
+            var result = BrickRayTraversal.Query(flat, ray, mode, ref trace, cap, budget, rayOptions);
             double empty = 0;
             for (int i = 0; i < trace.BrickCount; i++)
                 if (steps[i].Kind == BrickKind.Empty)
@@ -205,7 +209,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         }
 
         var tree = new TreeRayTrace(0, 0, expandUniformAny: false, measureRootLookup: rootStudy);
-        var hit = TreeRayTraversal.Query(snapshot.Tree!, ray, mode, cap, budget, tree);
+        var hit = TreeRayTraversal.Query(snapshot.Tree!, ray, mode, cap, budget, tree, rayOptions);
         return new
         {
             Result = hit, Tree = new { tree.RootProbes, tree.NodeVisits, tree.MasksUsed, tree.ChildTests, tree.ChildIndices,

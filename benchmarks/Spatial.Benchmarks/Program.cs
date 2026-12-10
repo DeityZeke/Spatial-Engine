@@ -50,6 +50,30 @@ if (args is ["r1.7e-worker", var phaseE, var uniformVariant, var memoryE, var re
     Campaign.Run(phaseE, ComparedBackend.Octree, int.Parse(memoryE), int.Parse(residentE), incremental: true, uniform: layout);
     return;
 }
+if (args is ["r1.7f-worker", var phaseF, var traversalVariant, var memoryF, var residentF])
+{
+    var policy = traversalVariant.Split('+');
+    var mode = policy is [_, var code] ? code : "Scalar";
+    var options = mode switch
+    {
+        "Scalar" => RayOptions.Scalar,
+        "Signs" => RayOptions.PreparedSigns,
+        "Bits" => RayOptions.MovingMorton,
+        "Rows" => RayOptions.AxisRows,
+        "Octants" => RayOptions.OctantCull,
+        "Tables" => RayOptions.ChildTables,
+        "Combined" => RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables,
+        _ => throw new ArgumentException("Unknown traversal candidate.")
+    };
+    string layout = policy[0];
+    Campaign.Run(phaseF, layout switch { "BrickGrid" => ComparedBackend.BrickGrid, "OctreeIncremental" => ComparedBackend.Octree, _ => ComparedBackend.Wide64 },
+        int.Parse(memoryF), int.Parse(residentF), incremental: true, publicationStudy: true,
+        pages: layout == "Wide64PageHash256" ? TreePageMode.TwoLevels : TreePageMode.None,
+        directory: layout == "Wide64PageHash256" ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat,
+        compress: layout == "Wide64CompressedUpper", acceleration: layout == "Wide64CompressedUpper" ? RootAccelerationMode.SpatialMidpoint : RootAccelerationMode.None,
+        uniform: layout == "UniformOverlay" ? UniformLayout.Overlay : null, rayOptions: options);
+    return;
+}
 if (args is ["r1.7b-worker" or "r1.7b2-worker" or "r1.7c-worker" or "r1.7d-worker", var phaseB, var variant, var memoryB, var residentB])
 {
     RootAccelerationMode acceleration = RootAccelerationMode.None;

@@ -71,7 +71,8 @@ internal sealed partial class UniformSnapshot
         return QueryStop.Complete;
     }
 
-    public BrickRayResult Query(VoxelRay ray, RayQuery query, int? maxInspectionDepth = null, int maxRegions = int.MaxValue, TreeRayTrace? trace = null)
+    public BrickRayResult Query(VoxelRay ray, RayQuery query, int? maxInspectionDepth = null, int maxRegions = int.MaxValue,
+        TreeRayTrace? trace = null, RayOptions options = RayOptions.Scalar)
     {
         int depth = Lattice.MaxDepth, cap = maxInspectionDepth ?? depth;
         ValidateLimits(cap, maxRegions);
@@ -85,8 +86,8 @@ internal sealed partial class UniformSnapshot
         var last = TreeCoordinates.RootMin(TreeCoordinates.RootOf(new GridPoint(Bounds.Max.X - 1, Bounds.Max.Y - 1, Bounds.Max.Z - 1), depth), depth);
         long width = 1L << depth;
         var aligned = new GridBounds(min, new GridPoint(last.X + width, last.Y + width, last.Z + width));
-        var roots = new CellRayStepper(ray, aligned, depth, range);
-        var state = new UniformCast(ray, query, depth, cap, maxRegions, trace);
+        var state = new UniformCast(ray, query, depth, cap, maxRegions, trace, options);
+        var roots = state.Preparation.Stepper(ray, aligned, depth, range);
         while (roots.MoveNext(out var key, out var interval))
         {
             if (!state.AllowWork())
@@ -131,7 +132,7 @@ internal sealed partial class UniformSnapshot
                     return state.Hit(default);
                 if (state.Cap != state.Depth)
                     return Limited(bounds, interval, depth, ref state);
-                var cells = new CellRayStepper(state.Ray, bounds, 0, interval);
+                var cells = state.Preparation.Stepper(state.Ray, bounds, 0, interval);
                 while (cells.MoveNext(out var cell, out var hit))
                 {
                     if (hit.Enter >= hit.Exit)
@@ -164,7 +165,8 @@ internal sealed partial class UniformSnapshot
                 trace.ClipTests++;
             }
             int key = BitOperations.TrailingZeroCount((uint)branch.Covered);
-            var childMin = TreeCoordinates.ChildMin(min, key, childShift);
+            var childMin = (state.Preparation.Options & RayOptions.ChildTables) != 0
+                ? RayChildTables.Min(min, key, childShift) : TreeCoordinates.ChildMin(min, key, childShift);
             var childBounds = TreeCoordinates.Box(childMin, 1L << childShift);
             double enter = interval.Enter, exit = interval.Exit;
             if (CellRayStepper.ClipAxis(childBounds.Min.X, childBounds.Max.X, state.Ray.Origin.X, state.Ray.Direction.X, ref enter, ref exit)
@@ -181,14 +183,16 @@ internal sealed partial class UniformSnapshot
             return false;
         }
 
-        var children = new CellRayStepper(state.Ray, bounds, childShift, interval);
+        var children = state.Preparation.Stepper(state.Ray, bounds, childShift, interval);
+        bool table = (state.Preparation.Options & RayOptions.ChildTables) != 0;
         while (children.MoveNext(out var key, out var span))
         {
             if (!state.AllowWork())
                 return true;
             if (trace is not null)
                 trace.ChildTests++;
-            int child = TreeCoordinates.Morton((int)key.X & 1, (int)key.Y & 1, (int)key.Z & 1);
+            int x = (int)key.X & 1, y = (int)key.Y & 1, z = (int)key.Z & 1;
+            int child = table ? RayChildTables.Key(x, y, z) : TreeCoordinates.Morton(x, y, z);
             if (Visit(branch.Child(child), TreeCoordinates.RootMin(key, childShift), childShift, span, ref state))
                 return true;
         }
@@ -208,13 +212,15 @@ internal sealed partial class UniformSnapshot
         if (terminal.Unavailable == 0)
         {
             Span<VoxelVisit> fine = trace is null ? default : stackalloc VoxelVisit[BlockRayTraversal.MaxVisits];
-            bool found = BlockRayTraversal.Walk(terminal.Occupied, state.Ray, bounds.Min, interval, fine, out var hit, out int steps);
+            bool found = state.Preparation.TerminalExperiment || trace?.TerminalStudy is not null
+                ? BlockRayExperiment.Walk(terminal.Occupied, state.Ray, bounds.Min, interval, in state.Preparation, fine, out var hit, out int steps, trace?.TerminalStudy)
+                : BlockRayTraversal.Walk(terminal.Occupied, state.Ray, bounds.Min, interval, fine, out hit, out steps);
             trace?.Record(new TreeRayStep(TreeStepKind.Terminal, bounds, interval, state.Depth, terminal.Occupied), fine[..steps]);
             return found && state.Hit(new WorldVoxelHit(new GridPoint(bounds.Min.X + hit.Cell.X, bounds.Min.Y + hit.Cell.Y,
                 bounds.Min.Z + hit.Cell.Z), hit.Interval));
         }
 
-        var stepper = new CellRayStepper(state.Ray, bounds, 0, interval);
+        var stepper = state.Preparation.Stepper(state.Ray, bounds, 0, interval);
         while (stepper.MoveNext(out var cell, out var span))
         {
             if (span.Enter >= span.Exit)
@@ -266,10 +272,11 @@ internal sealed partial class UniformSnapshot
         ArgumentOutOfRangeException.ThrowIfNegative(work);
     }
 
-    private struct UniformCast(VoxelRay ray, RayQuery query, int depth, int cap, int remaining, TreeRayTrace? trace)
+    private struct UniformCast(VoxelRay ray, RayQuery query, int depth, int cap, int remaining, TreeRayTrace? trace, RayOptions options)
     {
         private int _remaining = remaining;
         public readonly VoxelRay Ray = ray;
+        public readonly RayPreparation Preparation = new(options, ray.Direction);
         public readonly RayQuery Query = query;
         public readonly int Depth = depth, Cap = cap;
         public readonly TreeRayTrace? Trace = trace;

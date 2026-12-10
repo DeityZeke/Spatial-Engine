@@ -47,6 +47,9 @@ var tests = new (string Name, Action Run)[]
     ("Native uniform authority, wide volume and repeated collapse", UniformCoverageTests.AuthorityAndBounds),
     ("Split and inherited coverage against explicit trees and the oracle", UniformCoverageTests.BoundedOracle),
     ("Uniform seams, partial nonresidency, budgets and retained readers", UniformCoverageTests.SeamsPartialUnknownAndReaders),
+    ("Traversal lookup tables and signed axis rays across every local cell", TraversalExperimentTests.TablesAndAxisRows),
+    ("Incremental Morton and octant rejection against independent tied and grazing rays", TraversalExperimentTests.MultiAxisAndTies),
+    ("Traversal candidates preserve world proofs, work budgets and storage modes", TraversalExperimentTests.WorldProofsAndBudgets),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

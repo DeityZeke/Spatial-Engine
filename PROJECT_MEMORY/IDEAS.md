@@ -12,7 +12,8 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 | R1.7C | Completed. Opt-in compressed siblings preserve exact and capped proofs and immutable readers. Keep the L depth sweep, K sparse roots, I dense residents and E/M edit regressions when revisiting path selection. |
 | R1.7D | Completed. The midpoint index is opt-in for sparse axis-aligned rays over stable root membership. Preserve DDA for dense, short and multi-axis cases and the median control for future membership or spatial-pruning experiments. |
 | R1.7E | Completed. Native solid regions and sparse exceptions use exact logical occupancy and immutable updates. Keep explicit occupancy, split and collapse, and inherited override controls for aligned shapes, fragmented data and per-cell edits. |
-| R1.7F | Compare traversal order, virtual octants and invariant lookup templates in end-to-end queries. Use the R1.7B arithmetic/table screen as a control. Coherent traversal and reusable parent-derived computations are relevant [research candidates](FUTURE_RESEARCH.md#kernel-and-execution-research). |
+| R1.7E2 | Proposed before R1.7G composition assurance. Group native terminal edits, deduplicate dirty paths, defer condensation and reconstruct each affected group once. |
+| R1.7F | Completed. Keep scalar and the independent traversal switches for composition. Carry early hits, diagonal rays, 256-terminal misses, the large input set and both complete mixes forward. Coherent traversal and reusable parent-derived computations remain [research candidates](FUTURE_RESEARCH.md#kernel-and-execution-research). |
 | R1.7F2 | Compare eager and demand-driven optional aggregates against the measured incremental baseline. Keep versioned dependency and reader-safety cases explicit. |
 | R1.7G | Rerun the full mixed, read, storage and correctness campaign on the retained experiments. Apply the [evaluation amendment](R1.7G_EVALUATION.md) to absolute costs, amortization, measured crossovers and ablations of combined configurations. |
 
@@ -23,6 +24,12 @@ R1.7B measured compact two-level pages at 4.19 million unrelated resident bricks
 R1.7D leaves localized immutable membership updates, equivalent multi-axis budget arithmetic, tighter index coverage, heterogeneous root-level representation and specialized readers as separate candidates. Retain the off-axis, dense row, long early-hit and sparse-diagonal controls alongside the favorable gap sweep. A root-specific policy would need to compare ordinary occupancy mutations with actual membership changes and verify historical sharing.
 
 R1.7E stages each edited path eagerly. A localized dirty-terminal or dirty-subtree batching experiment could reuse common paths across edits. Carry the current point-painted and brick-fed checkerboards, aligned cavities, fine tunnels and held snapshots forward as separate controls. Evaluate composed path compression using effective child coverage, including any solid or unavailable inherited state.
+
+## Batched native uniform mutation (R1.7E2)
+
+Compare the eager R1.7E writer with a staged edit stream that groups terminal changes, deduplicates dirty ancestors and reconstructs each touched mixed group once from the bottom up. Normalize redundant overrides and collapse uniform paths after resolving the batch. Preserve authoring order for overlapping coarse assignments and fine overrides, including unavailable coverage, canceled edits and complete retirement. Keep published backing immutable and reuse untouched groups across revisions.
+
+Reuse the 64-cell tunnel, 128 scattered excavations, point-painted and brick-fed checkerboards, aligned cavities, and two and eight retained versions. Add a batch with repeated edits to the same terminal and a depth-30 single edit to expose setup cost when little work can be deduplicated. Measure staging and publication, transient slot writes, unique history, allocation and reclamation, query parity and complete workloads. Hold directory, terminal and traversal choices fixed. Compare against the existing explicit octree and both native layouts before R1.7G composition assurance. This is a separate write experiment.
 
 ## Early kernel experiments
 

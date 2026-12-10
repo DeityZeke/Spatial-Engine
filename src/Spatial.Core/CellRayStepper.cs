@@ -29,6 +29,23 @@ internal struct CellRayStepper
         _tz = Exit(_z, _sz, _shift, ray.Origin.Z, ray.Direction.Z);
     }
 
+    public CellRayStepper(VoxelRay ray, GridBounds alignedBounds, int shift, RayInterval interval, int sx, int sy, int sz)
+    {
+        _ray = ray;
+        _shift = shift;
+        _enter = interval.Enter;
+        _exit = interval.Exit;
+        _sx = sx;
+        _sy = sy;
+        _sz = sz;
+        _x = Initial(alignedBounds.Min.X, alignedBounds.Max.X, ray.Origin.X, ray.Direction.X, shift, _enter);
+        _y = Initial(alignedBounds.Min.Y, alignedBounds.Max.Y, ray.Origin.Y, ray.Direction.Y, shift, _enter);
+        _z = Initial(alignedBounds.Min.Z, alignedBounds.Max.Z, ray.Origin.Z, ray.Direction.Z, shift, _enter);
+        _tx = Exit(_x, _sx, _shift, ray.Origin.X, ray.Direction.X);
+        _ty = Exit(_y, _sy, _shift, ray.Origin.Y, ray.Direction.Y);
+        _tz = Exit(_z, _sz, _shift, ray.Origin.Z, ray.Direction.Z);
+    }
+
     public bool MoveNext(out GridPoint key, out RayInterval interval)
     {
         if (_enter >= _exit)

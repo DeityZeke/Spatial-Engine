@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -14,6 +14,7 @@ param(
     [switch] $R17C,
     [switch] $R17D,
     [switch] $R17E,
+    [switch] $R17F,
     [string[]] $Variants,
     [switch] $NoBuild
 )
@@ -72,6 +73,17 @@ if ($R17E) {
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('Q','R') }
     if (!$Variants -and 'S' -in $Groups) { $backends = @('UniformSplit','UniformOverlay') }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7e-campaign.json' }
+}
+if ($R17F) {
+    $checkpoint = 'R1.7F'
+    $workerCommand = 'r1.7f-worker'
+    $modes = @('Scalar','Signs','Bits','Rows','Octants','Tables','Combined')
+    $leaders = @($modes | ForEach-Object { "Wide64Incremental+$_" })
+    $backends = @('Wide64Incremental','OctreeIncremental','BrickGrid','Wide64CompressedUpper','Wide64PageHash256','UniformOverlay')
+    $backends = @(foreach ($layout in $backends) { foreach ($mode in $modes) { "$layout+$mode" } })
+    if (!$Variants) { $backends = $leaders }
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('U','V','F') }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7f-campaign.json' }
 }
 if ($Variants) {
     foreach ($variant in $Variants) {
@@ -166,6 +178,7 @@ try {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
                                 $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
+                                    elseif ($R17F) { ($backend -split '\+')[0] }
                                     elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }

@@ -129,7 +129,7 @@ internal static class BlockRayTraversal
         return enter < exit;
     }
 
-    private static int InitialCell(double origin, double direction, double entry, long min)
+    internal static int InitialCell(double origin, double direction, double entry, long min)
     {
         // Compare plane parameters directly so setup and stepping use the same rounding.
         if (direction > 0)
@@ -151,10 +151,10 @@ internal static class BlockRayTraversal
         return (int)(origin - min);
     }
 
-    private static double ExitTime(int index, int step, double origin, double direction, long min) =>
+    internal static double ExitTime(int index, int step, double origin, double direction, long min) =>
         step == 0 ? double.PositiveInfinity : (min + index + (step > 0 ? 1 : 0) - origin) / direction;
 
-    private static void Validate(VoxelRay ray)
+    internal static void Validate(VoxelRay ray)
     {
         if (!IsLocal(ray.Origin.X) || !IsLocal(ray.Origin.Y) || !IsLocal(ray.Origin.Z)
             || !double.IsFinite(ray.Direction.X) || !double.IsFinite(ray.Direction.Y) || !double.IsFinite(ray.Direction.Z)

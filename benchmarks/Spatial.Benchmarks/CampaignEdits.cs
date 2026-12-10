@@ -110,7 +110,7 @@ internal sealed partial class Campaign
                 long t2 = Stopwatch.GetTimestamp();
                 long a2 = GC.GetAllocatedBytesForCurrentThread();
                 for (int j = 0; j < queries; j++)
-                    hash = Mix(hash, Hash(snapshot.Query(fixture.Rays[(i * queries + j) & 3], RayQuery.Closest)));
+                    hash = Mix(hash, Hash(snapshot.Query(fixture.Rays[(i * queries + j) & 3], RayQuery.Closest, options: rayOptions)));
                 long t3 = Stopwatch.GetTimestamp();
                 long a3 = GC.GetAllocatedBytesForCurrentThread();
                 hash = Mix(hash, (ulong)snapshot.OccupiedVoxels);
@@ -154,7 +154,7 @@ internal sealed partial class Campaign
                 RestorationNs = restorationNs, Diagnostic = diagnostic }, memory));
     }
 
-    private static ulong ValidateEdits(ComparisonWorld world, EditFixture fixture, int publications)
+    private ulong ValidateEdits(ComparisonWorld world, EditFixture fixture, int publications)
     {
         var reference = new LabReference();
         reference.Apply(fixture.Initial);
@@ -197,7 +197,7 @@ internal sealed partial class Campaign
             }
             for (int i = 0; i < expected.Length; i++)
             {
-                CheckRay(expected[i], snapshot.Query(fixture.Rays[i], RayQuery.Closest), RayQuery.Closest, "historical ray");
+                CheckRay(expected[i], snapshot.Query(fixture.Rays[i], RayQuery.Closest, options: rayOptions), RayQuery.Closest, "historical ray");
                 hash = Mix(hash, Hash(expected[i]));
             }
         }

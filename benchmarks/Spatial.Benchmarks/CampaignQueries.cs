@@ -26,8 +26,10 @@ internal sealed partial class Campaign
             foreach (var mode in new[] { RayQuery.Closest, RayQuery.Any })
             {
                 string label = $"{name}-{mode}";
-                CheckRay(reference.Query(ray, mode), snapshot.Query(ray, mode), mode, label);
-                Measure(label, separation, ops, _ => Hash(snapshot.Query(ray, mode)),
+                CheckRay(reference.Query(ray, mode), snapshot.Query(ray, mode, options: rayOptions), mode, label);
+                Func<int, ulong> run = rayOptions == RayOptions.Scalar ? _ => Hash(snapshot.Query(ray, mode))
+                    : _ => Hash(snapshot.Query(ray, mode, rayOptions));
+                Measure(label, separation, ops, run,
                     Trace(snapshot, ray, mode, captureEmptyDistance: true));
             }
         }
@@ -253,7 +255,7 @@ internal sealed partial class Campaign
                 for (int i = 0; i < rays.Length; i++)
                 {
                     var expected = reference.Query(rays[i], mode);
-                    var actual = snapshot.Query(rays[i], mode, cap, budget);
+                    var actual = snapshot.Query(rays[i], mode, rayOptions, cap, budget);
                     if (cap == 12 && budget == int.MaxValue || actual.Proof != RayProof.Unresolved)
                         CheckRay(expected, actual, mode, $"{name}/{axis}/{i}");
                     if (actual.Proof == RayProof.Unresolved)
@@ -267,7 +269,9 @@ internal sealed partial class Campaign
                     outcomes[i] = actual;
                     traces[i] = Trace(snapshot, rays[i], mode, cap, budget);
                 }
-                Measure($"{name}-{mode}", axis, 4096, i => Hash(snapshot.Query(rays[i % rays.Length], mode, cap, budget)),
+                Func<int, ulong> run = rayOptions == RayOptions.Scalar ? i => Hash(snapshot.Query(rays[i % rays.Length], mode, cap, budget))
+                    : i => Hash(snapshot.Query(rays[i % rays.Length], mode, rayOptions, cap, budget));
+                Measure($"{name}-{mode}", axis, 4096, run,
                     new { Cap = cap, Outcomes = outcomes, Traces = traces });
             }
         }

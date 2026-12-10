@@ -15,11 +15,16 @@ internal sealed class RayLab
     private readonly Label _summary = new();
     private readonly Label _detail = new();
     private readonly CheckBox _octants = new() { Text = "Virtual octants" };
+    private readonly CheckBox _candidate = new() { Text = "Candidate mask" };
+    private readonly OptionButton _strategy = new();
+    private readonly BlockStudy _study = new();
+    private readonly VoxelVisit[] _scalarVisits = new VoxelVisit[BlockRayTraversal.MaxVisits];
     private SpatialBlock64 _block;
     private VoxelCell _selection;
     private VoxelRay? _ray;
     private RayInterval _blockInterval;
     private int _visitCount;
+    private int _scalarCount;
     private bool _initialized;
 
     public RayLab(VBoxContainer panel, VoxelSceneView scene, HBoxContainer sceneActions)
@@ -58,6 +63,13 @@ internal sealed class RayLab
 
         sceneActions.AddChild(_octants);
         _octants.Toggled += _ => Show();
+        foreach (string option in new[] { "Scalar DDA", "Moving Morton", "Axis rows", "Octant rejection" })
+            _strategy.AddItem(option);
+        _strategy.Select(0);
+        sceneActions.AddChild(_strategy);
+        sceneActions.AddChild(_candidate);
+        _candidate.Toggled += _ => Show();
+        _strategy.ItemSelected += _ => Run();
         var rotate = new Button { Text = "Rotate view" };
         rotate.Pressed += _scene.RotateCamera;
         sceneActions.AddChild(rotate);
@@ -83,6 +95,18 @@ internal sealed class RayLab
 
     public void SetStep(int step) => _step.Value = step;
 
+    public void SelectExperiment(bool octants)
+    {
+        _strategy.Select(octants ? 3 : 2);
+        if (octants)
+        {
+            _origin[1].SetValueNoSignal(3.5);
+            _origin[2].SetValueNoSignal(3.5);
+        }
+        _candidate.ButtonPressed = true;
+        Run();
+    }
+
     public bool Verify()
     {
         if (_visitCount != 4 || !_summary.Text.Contains("DDA hit (3, 0, 1)", StringComparison.Ordinal)
@@ -94,12 +118,21 @@ internal sealed class RayLab
         _direction[0].Value = 0;
         bool invalidHandled = _summary.Text == "Enter a nonzero direction.";
         _direction[0].Value = 1;
-        return replaySelected && invalidHandled && _visitCount == 4;
+        bool scalarPassed = _visitCount == 4;
+        SelectExperiment(octants: false);
+        bool rowsPassed = _visitCount == 1 && _study.Strategy == BlockStrategy.AxisRows && _study.CandidateMask != 0
+            && _scalarCount == 4 && _summary.Text.Contains("Reference agrees", StringComparison.Ordinal);
+        SelectExperiment(octants: true);
+        bool octantsPassed = _study.OctantsTested > 0 && _study.RejectedOctants != 0
+            && _summary.Text.Contains("Reference agrees", StringComparison.Ordinal);
+        return replaySelected && invalidHandled && scalarPassed && rowsPassed && octantsPassed;
     }
 
     private void Run()
     {
         var ray = new VoxelRay(Read(_origin), Read(_direction), _max.Value);
+        _study.Reset();
+        _scalarCount = 0;
         if (ray.Direction == default)
         {
             _ray = null;
@@ -110,10 +143,37 @@ internal sealed class RayLab
         else
         {
             _ray = ray;
-            bool hit = BlockRayTraversal.Trace(_block, ray, _visits, out _visitCount, out _blockInterval, out var first);
+            var options = _strategy.Selected switch
+            {
+                1 => RayOptions.MovingMorton,
+                2 => RayOptions.AxisRows,
+                3 => RayOptions.OctantCull,
+                _ => RayOptions.Scalar
+            };
+            bool hit;
+            VoxelHit first;
+            if (options == RayOptions.Scalar)
+                hit = BlockRayTraversal.Trace(_block, ray, _visits, out _visitCount, out _blockInterval, out first);
+            else
+            {
+                _visitCount = 0;
+                first = default;
+                var setup = new RayPreparation(options, ray.Direction);
+                hit = BlockRayTraversal.TryClip(ray, out _blockInterval)
+                    && BlockRayExperiment.Walk(_block.Mask, ray, default, _blockInterval, in setup, _visits, out first, out _visitCount, _study);
+                if (_blockInterval.Enter < _blockInterval.Exit)
+                    BlockRayTraversal.Walk(_block.Mask, ray, default, _blockInterval, _scalarVisits, out _, out _scalarCount);
+            }
             bool expected = _oracle.TryFirstHit(ray, out var reference);
             bool parity = hit == expected && (!hit || first == reference);
-            string ddaResult = hit ? $"DDA hit {Cell(first.Cell)} at t={Number(first.Interval.Enter)}" : "DDA miss";
+            string method = _study.Strategy switch
+            {
+                BlockStrategy.AxisRows => "Axis row table",
+                BlockStrategy.MovingMorton => "Moving Morton",
+                BlockStrategy.OctantRejection => "Octant rejection",
+                _ => "DDA"
+            };
+            string ddaResult = hit ? $"{method} hit {Cell(first.Cell)} at t={Number(first.Interval.Enter)}" : $"{method} miss";
             string oracleResult = parity ? "Reference agrees" :
                 expected ? $"Reference hit {Cell(reference.Cell)} at t={Number(reference.Interval.Enter)}" : "Reference miss";
             string clipping = _blockInterval.Exit > _blockInterval.Enter
@@ -140,7 +200,13 @@ internal sealed class RayLab
                 $"t={Number(visit.Interval.Enter)}…{Number(visit.Interval.Exit)}  ·  {(visit.Occupied ? "Occupied" : "Empty")}";
         }
 
-        _scene.Show(_block, _ray, _blockInterval, _visits.AsSpan(0, step), _selection, _octants.ButtonPressed);
+        if (_strategy.Selected > 0 && _ray.HasValue)
+            _detail.Text += $"\nFine events {_visitCount} · Scalar fine visits {_scalarCount} · Mask tests {_study.OccupancyTests}"
+                + (_study.OctantsTested > 0 ? $" · Octants clipped {_study.OctantsTested}" : "")
+                + (_candidate.ButtonPressed ? $" · Candidates 0x{_study.CandidateMask:X16}" : "");
+
+        _scene.Show(_block, _ray, _blockInterval, _visits.AsSpan(0, step), _selection, _octants.ButtonPressed,
+            _candidate.ButtonPressed ? _study.CandidateMask : 0, _candidate.ButtonPressed ? _study.RejectedOctants : 0);
     }
 
     private SpinBox[] AddVector(HBoxContainer rows, string label, DomainPoint initial)

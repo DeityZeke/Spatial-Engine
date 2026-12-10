@@ -188,6 +188,11 @@ public partial class LatticeViewer : Control
             }
             if (argument == "--uniform-carve")
                 _uniformLab.CarveForCapture();
+            if (argument is "--ray-rows" or "--ray-octants")
+            {
+                tabs.CurrentTab = 1;
+                _rayLab.SelectExperiment(argument == "--ray-octants");
+            }
             if (argument == "--root-index")
             {
                 tabs.CurrentTab = 2;

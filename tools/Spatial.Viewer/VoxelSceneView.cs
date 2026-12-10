@@ -105,7 +105,7 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
 
     public void Show(
         SpatialBlock64 block, VoxelRay? ray, RayInterval blockInterval,
-        ReadOnlySpan<VoxelVisit> visits, VoxelCell selection, bool octants)
+        ReadOnlySpan<VoxelVisit> visits, VoxelCell selection, bool octants, ulong candidates = 0, ulong rejected = 0)
     {
         for (int i = 0; i < _cubes.Length; i++)
             _cubes[i].Visible = block.IsOccupied(i);
@@ -118,6 +118,14 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         {
             for (int octant = 0; octant < 8; octant++)
                 Box(new Vector3(2 * (octant & 1), 2 * ((octant >> 1) & 1), 2 * (octant >> 2)), 2, Octant);
+        }
+        for (int key = 0; key < 8; key++)
+            if ((rejected & (1UL << key)) != 0)
+                Box(PositionOf(TreeCoordinates.ChildMin(default, key, 1)), 2, new Color("#C67589"));
+        for (ulong bits = candidates; bits != 0; bits &= bits - 1)
+        {
+            int key = System.Numerics.BitOperations.TrailingZeroCount(bits);
+            Box(PositionOf(TreeCoordinates.ChildMin(default, key, 0)) + Vector3.One * .025f, .95f, new Color("#5E9FE7"));
         }
 
         _marker.Visible = false;

@@ -58,14 +58,14 @@ internal ref struct BrickRayTrace
 internal static class BrickRayTraversal
 {
     public static BrickRayResult Query(BrickGridSnapshot snapshot, VoxelRay ray, RayQuery query,
-        int? maxInspectionDepth = null, int maxProbes = int.MaxValue)
+        int? maxInspectionDepth = null, int maxProbes = int.MaxValue, RayOptions options = RayOptions.Scalar)
     {
         BrickRayTrace trace = default;
-        return Query(snapshot, ray, query, ref trace, maxInspectionDepth, maxProbes);
+        return Query(snapshot, ray, query, ref trace, maxInspectionDepth, maxProbes, options);
     }
 
     public static BrickRayResult Query(BrickGridSnapshot snapshot, VoxelRay ray, RayQuery query,
-        ref BrickRayTrace trace, int? maxInspectionDepth = null, int maxProbes = int.MaxValue)
+        ref BrickRayTrace trace, int? maxInspectionDepth = null, int maxProbes = int.MaxValue, RayOptions options = RayOptions.Scalar)
     {
         int depth = maxInspectionDepth ?? snapshot.Lattice.MaxDepth;
         snapshot.ValidateLimits(depth, maxProbes);
@@ -88,7 +88,11 @@ internal static class BrickRayTraversal
         long x = InitialBrick(bounds.Min.X, bounds.Max.X, origin.X, direction.X, enter);
         long y = InitialBrick(bounds.Min.Y, bounds.Max.Y, origin.Y, direction.Y, enter);
         long z = InitialBrick(bounds.Min.Z, bounds.Max.Z, origin.Z, direction.Z, enter);
-        int sx = Math.Sign(direction.X), sy = Math.Sign(direction.Y), sz = Math.Sign(direction.Z);
+        var preparation = new RayPreparation(options, direction);
+        bool prepared = (options & RayOptions.PreparedSigns) != 0;
+        int sx = prepared ? preparation.Signs.X : Math.Sign(direction.X);
+        int sy = prepared ? preparation.Signs.Y : Math.Sign(direction.Y);
+        int sz = prepared ? preparation.Signs.Z : Math.Sign(direction.Z);
         double tx = BrickExit(x, sx, origin.X, direction.X);
         double ty = BrickExit(y, sy, origin.Y, direction.Y);
         double tz = BrickExit(z, sz, origin.Z, direction.Z);
@@ -121,7 +125,10 @@ internal static class BrickRayTraversal
                     var min = BrickCoordinates.MinCell(brick);
                     if (query == RayQuery.Any && entry.Block.IsFull && !trace.Enabled)
                         return new BrickRayResult(RayProof.Hit, QueryStop.Complete);
-                    if (BlockRayTraversal.Walk(entry.Block.Mask, ray, min, interval, local, out var hit, out steps))
+                    bool found = preparation.TerminalExperiment
+                        ? BlockRayExperiment.Walk(entry.Block.Mask, ray, min, interval, in preparation, local, out var hit, out steps)
+                        : BlockRayTraversal.Walk(entry.Block.Mask, ray, min, interval, local, out hit, out steps);
+                    if (found)
                         candidate = new WorldVoxelHit(new GridPoint(min.X + hit.Cell.X, min.Y + hit.Cell.Y, min.Z + hit.Cell.Z), hit.Interval);
                 }
             }
