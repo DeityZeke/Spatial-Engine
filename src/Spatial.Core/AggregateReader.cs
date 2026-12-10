@@ -171,8 +171,11 @@ internal sealed class AggregateReader
         int shift = view.Lattice.MaxDepth;
         if (view.Native is { } native)
             return Native(native.Root(key), min, shift, requested, kind, ref work, false);
-        return view.Explicit!.TryGetSibling(key, out var root)
-            ? Explicit(root.Cursor, 0, min, shift, requested, kind, ref work, false) : default;
+        if (!view.Explicit!.TryGetSibling(key, out var root))
+            return default;
+        return ParentColumnWriter.Enabled(view.Explicit.Pages)
+            ? Explicit(new ParentColumnCursor(root.Group), root.Group, 0, min, shift, requested, kind, ref work, false)
+            : Explicit(root.Cursor, root.Group, 0, min, shift, requested, kind, ref work, false);
     }
 
     private bool TryRead(object owner, AggregateSlot key, ref AggregateWork work, out RegionAggregate value)
@@ -230,12 +233,12 @@ internal sealed class AggregateReader
         return result;
     }
 
-    private RegionAggregate Explicit(SiblingCursor cursor, int index, GridPoint min, int shift, int requested, AggregateKind kind,
-        ref AggregateWork work, bool child)
+    private RegionAggregate Explicit<TCursor>(TCursor cursor, object group, int index, GridPoint min, int shift, int requested,
+        AggregateKind kind, ref AggregateWork work, bool child) where TCursor : struct, ITreeCursor<TCursor, SiblingNode>
     {
         bool retain = child && shift == requested && ChildCache;
         var key = new AggregateSlot(default, shift, index, kind);
-        if (retain && TryRead(cursor.Group, key, ref work, out var cached))
+        if (retain && TryRead(group, key, ref work, out var cached))
         {
             work.ChildHits++;
             return cached;
@@ -256,7 +259,7 @@ internal sealed class AggregateReader
             {
                 ulong bit = 1UL << TreeCoordinates.Key(min, next, 1);
                 return (branch.Presence & bit) == 0 ? default
-                    : Explicit(cursor.Child(branch, TreeReadStorage.Rank(branch.Presence, bit), out int slot), slot,
+                    : Explicit(cursor.Child(branch, TreeReadStorage.Rank(branch.Presence, bit), out int slot), branch.Children, slot,
                         min, next, requested, kind, ref work, true);
             }
             result = default;
@@ -266,11 +269,11 @@ internal sealed class AggregateReader
                 int id = System.Numerics.BitOperations.TrailingZeroCount(bits);
                 var offset = TreeCoordinates.ChildMin(default, id, next);
                 var nextCursor = cursor.Child(branch, TreeReadStorage.Rank(branch.Presence, 1UL << id), out int slot);
-                result += Explicit(nextCursor, slot, default, next, next, kind, ref work, true).Translate(offset, kind);
+                result += Explicit(nextCursor, branch.Children, slot, default, next, next, kind, ref work, true).Translate(offset, kind);
             }
         }
         if (retain)
-            _cache!.Store(cursor.Group, key, result, ref work);
+            _cache!.Store(group, key, result, ref work);
         return result;
     }
 

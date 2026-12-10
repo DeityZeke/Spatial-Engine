@@ -108,6 +108,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep scratch lifetime and exact mask-plane summary reduction separate from path deduplication. Measure independent roots, one-tile runs, initial scratch, and the grouped publication bottleneck alongside coherent edits.
 - Support uncached, batched and backing-keyed optional aggregates on grouped publication. Per-edit eager aggregates retain the immediate path. See the [R1.7E2 results](../docs/R1.7E2.md).
 
+## R1.7B3 decisions
+
+- Keep packed rebuild and scalar traversal as defaults. Recursive column variants reuse logical addresses, physical fanout, immutable publication and the explicit directory. The sparse hybrid and compact pages remain meaningful controls for wrapper overhead.
+- Keep managed references in typed managed storage. Parent-local numeric packing can share immutable mask columns and avoid leaf objects. A reduction over packed columns and a scalar traversal through full records require separate benchmarks.
+- Expose borrowed dense data through read-only spans and materialize sparse, uniform or inherited values into consumer scratch on demand. A selected-column identity and applicable semantic context can retain stable destination slots across unrelated edits. With packed destinations, relocating a slot can force a suffix copy.
+- Keep the synthetic numeric lab separate from authoritative occupancy. Native columnar publication and compressed columnar paths need their own designs. See the [R1.7B3 review](../docs/R1.7B3.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

@@ -60,6 +60,16 @@ if (args is ["r1.7e2-worker", var phaseE2, var mutationVariant, _, _])
     CampaignUniformBatch.Run(phaseE2, mutationVariant);
     return;
 }
+if (args is ["r1.7b3-worker", var phaseB3, var columnVariant, var memoryB3, var residentB3])
+{
+    var parts = columnVariant.Split('+');
+    var selected = parts[0] == "Consumer" ? ComparedBackend.Octree : Enum.Parse<ComparedBackend>(parts[0]);
+    var storage = parts.Length > 1 && Enum.TryParse<TreePageMode>(parts[1], out var pageMode) ? pageMode : TreePageMode.None;
+    Campaign.Run(phaseB3, selected, int.Parse(memoryB3), int.Parse(residentB3),
+        incremental: parts.Length > 1 && parts[1] != "Packed", publicationStudy: true, pages: storage,
+        compress: parts.Length > 1 && parts[1] == "Compressed");
+    return;
+}
 if (args is ["r1.7f-worker", var phaseF, var traversalVariant, var memoryF, var residentF])
 {
     var policy = traversalVariant.Split('+');

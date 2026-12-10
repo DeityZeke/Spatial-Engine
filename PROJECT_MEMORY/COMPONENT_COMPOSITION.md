@@ -25,6 +25,14 @@ Keep these writes distinct.
 
 Evaluate zero-elision, promotion of common differences, rebasing to a predominant value, sparse difference masks, dense relative blocks and compact signed encodings with wider or absolute fallbacks. Compare eager, batched, deferred and adaptive detection using deduplicated dirty component groups. Test hysteresis where frequent edits cause promotion and demotion to alternate. Declare quantization or approximation and measure fidelity separately from exact rewrites.
 
+## Parent-owned records and prepared consumption
+
+A logical spatial child can keep its unique address without an independently allocated component container. Its parent can own child-specific numeric columns, masks, sparse exceptions, inherited authority, or immutable references to independently identifiable blocks. Preserve independent lattice, component, query and processing resolutions. The writing authority and the prepared consumer representation have separate lifetimes.
+
+Borrow dense numeric spans while their immutable backing remains alive. Expose the actual sparse, uniform or absent mode and materialize it only when a consumer needs dense values. Consumers can process independent blocks as segments, copy selected columns into scratch, gather several blocks, or refresh only changed blocks. Stable destination slots can avoid moving a whole suffix after a packed source edit. Match validation to source identity, semantic context and destination placement. Relative data can remain prepared while an inherited base changes under exact additive semantics.
+
+R1.7B3 demonstrates these mechanisms with recursive occupancy masks and a small signed-value laboratory. The synthetic channels validate publication, aliasing, packed-rank changes and backing-based refresh. Treat generalized components, provider scheduling, domain transfers and independent observation/publication adapters as separate later designs. An observation adapter could reuse immutable prepared records without requiring any renderer, transport or consumer dependency in the kernel. See the [R1.7B3 review](../docs/R1.7B3.md) and [spatial publication research](IDEAS.md#compact-publication-and-spatial-observation).
+
 ## Bulk operations and aggregate caches
 
 Compare explicit dense SoA, SIMD, sparse processing and direct uniform transformations. A shared value allows one bulk operation only when every covered element has equivalent update behavior. Check differences in material, exposure, sources, boundaries and other dependencies. Preserve explicit single-writer ownership of published transitions and immutable historical views. For parallel experiments, partition independent regions, exchange required boundary state and publish coherently.

@@ -2,6 +2,8 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Recursive parent columns preserve occupancy, proofs, and immutable backing", ParentColumnTests.Kernel),
+    ("Prepared numeric leaves preserve layout, chronology, and dependency identity", ParentColumnTests.Prepared),
     ("Finite position and half-open ownership", LatticeTests.BoundaryOwnership),
     ("Integer lattice round trips", LatticeTests.RoundTrips),
     ("Parent and child geometry", LatticeTests.Hierarchy),

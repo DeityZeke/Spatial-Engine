@@ -162,12 +162,22 @@ public partial class LatticeViewer : Control
             if (tab == 4)
                 GetAggregateLab();
         };
+        var recordsPage = new VBoxContainer { Name = "Parent records" };
+        recordsPage.AddThemeConstantOverride("separation", 8);
+        tabs.AddChild(recordsPage);
+        RecordLayoutLab? recordLab = null;
+        RecordLayoutLab GetRecordLab() => recordLab ??= new RecordLayoutLab(recordsPage);
+        tabs.TabChanged += tab =>
+        {
+            if (tab == 5)
+                GetRecordLab();
+        };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab());
                 return;
             }
 
@@ -207,6 +217,11 @@ public partial class LatticeViewer : Control
             {
                 tabs.CurrentTab = 4;
                 GetAggregateLab().Demonstrate(argument == "--aggregate-context");
+            }
+            if (argument is "--parent-records" or "--prepared-relative" or "--prepared-relocate")
+            {
+                tabs.CurrentTab = 5;
+                GetRecordLab().Demonstrate(argument);
             }
             if (argument is "--ray-rows" or "--ray-octants")
             {
@@ -301,7 +316,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -318,11 +333,13 @@ public partial class LatticeViewer : Control
         bool scenariosPassed = _scenarioLab.Verify();
         bool uniformPassed = _uniformLab.Verify();
         bool aggregatePassed = aggregateLab.Verify();
-        passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && _block == KickoffFixture.CreateBlock();
+        bool recordPassed = recordLab.Verify();
+        passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
+            && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, shared scenarios, native excavation, grouped mutation and aggregate history checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, native mutation, aggregates and prepared records checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | native uniform {uniformPassed} | aggregates {aggregatePassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

@@ -59,6 +59,22 @@ internal sealed class SnapshotAccounting
     public int Pages { get; private set; }
     public long PageObjectEstimateBytes { get; private set; }
     public long PageBackingBytes { get; private set; }
+    public long ParentRecordBytes { get; private set; }
+    public long ParentNumericBytes { get; private set; }
+    public long ParentReferenceBytes { get; private set; }
+    public int ParentRecords { get; private set; }
+
+    public void ParentColumns(ulong[] presence, ulong[]? full, object[] children)
+    {
+        ParentRecords++;
+        ParentRecordBytes += 48;
+        GroupHeaderEstimateBytes += 48;
+        long numeric = PageArray(presence) + (full is null ? 0 : PageArray(full));
+        long references = PageArray(children);
+        ParentNumericBytes += numeric;
+        ParentReferenceBytes += references;
+        NodeBytes += numeric + references;
+    }
 
     public void Group(object group)
     {
@@ -71,7 +87,17 @@ internal sealed class SnapshotAccounting
             page.Account(this);
             return;
         }
+        if (group is ParentColumns columns)
+        {
+            columns.Account(this);
+            return;
+        }
         GroupHeaderEstimateBytes += 24; // x64 CLR array header before per-element storage.
+        if (group is ulong[] compact)
+        {
+            TerminalBytes += compact.LongLength * sizeof(ulong);
+            return;
+        }
         if (group is BrickEntry[] terminals)
         {
             TerminalBytes += terminals.LongLength * Unsafe.SizeOf<BrickEntry>();

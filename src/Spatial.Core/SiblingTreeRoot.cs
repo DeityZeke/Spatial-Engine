@@ -8,7 +8,7 @@ internal readonly record struct BrickChange(UInt128 Key, GridPoint Brick, BrickE
 
 // Publishable arrays are owned by one sibling range and never changed after publication.
 internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory memory, bool full)
-    : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>, ITreeRoot<PathCursor>
+    : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>, ITreeRoot<PathCursor>, ITreeRoot<ParentColumnCursor>
 {
     public Array Group { get; } = group;
     public GridBounds Bounds { get; } = bounds;
@@ -17,6 +17,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
     public SiblingCursor Cursor => new(Group);
     PageCursor ITreeRoot<PageCursor>.Cursor => new(Group);
     PathCursor ITreeRoot<PathCursor>.Cursor => new(Group);
+    ParentColumnCursor ITreeRoot<ParentColumnCursor>.Cursor => new(Group);
 
     public static SiblingTreeRoot? Update(SiblingTreeRoot? before, ReadOnlySpan<BrickChange> edits,
         GridPoint rootMin, int depth, int maxStep, TreePageMode pages, bool compress, ref TreeUpdateWork work, TreePublicationTrace? trace)
@@ -66,7 +67,9 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
             var oldRoot = before is null ? default : before.Cursor.Branch(0);
             int oldCreated = work.NodesCreated, oldRetired = work.NodesRetired;
             int groupDelta = 0;
-            var root = UpdateBranch(oldRoot, edits, depth, maxStep, pages, compress, 0, ref groupDelta, ref work, trace, out _);
+            var root = ParentColumnWriter.Enabled(pages)
+                ? ParentColumnWriter.Update(oldRoot, edits, depth, maxStep, pages, 0, ref groupDelta, ref work)
+                : UpdateBranch(oldRoot, edits, depth, maxStep, pages, compress, 0, ref groupDelta, ref work, trace, out _);
             group = new[] { root };
             work.BranchGroupsWritten++;
             work.BranchSlotsWritten++;
@@ -84,7 +87,11 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         if (rescan)
         {
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            bounds = FindBounds(new PageCursor(group), rootMin, depth, maxStep, compress, ref work);
+            bounds = ParentColumnWriter.Enabled(pages)
+                ? FindBounds<ParentColumnCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work)
+                : compress
+                    ? FindBounds<PathCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work)
+                    : FindBounds<PageCursor, PageBranch>(new(group), rootMin, depth, maxStep, ref work);
             if (trace is not null)
                 trace.RootBoundsTicks += Stopwatch.GetTimestamp() - start;
         }
@@ -326,16 +333,18 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         brick.Min.X == root.Min.X || brick.Min.Y == root.Min.Y || brick.Min.Z == root.Min.Z
         || brick.Max.X == root.Max.X || brick.Max.Y == root.Max.Y || brick.Max.Z == root.Max.Z;
 
-    private static GridBounds FindBounds(PageCursor cursor, GridPoint min, int depth, int maxStep, bool compress, ref TreeUpdateWork work) =>
-        new(new GridPoint(FindEdge(cursor, 0, min, depth, maxStep, compress, 0, false, long.MaxValue, ref work) * 4,
-                FindEdge(cursor, 0, min, depth, maxStep, compress, 1, false, long.MaxValue, ref work) * 4,
-                FindEdge(cursor, 0, min, depth, maxStep, compress, 2, false, long.MaxValue, ref work) * 4),
-            new GridPoint((FindEdge(cursor, 0, min, depth, maxStep, compress, 0, true, long.MinValue, ref work) + 1) * 4,
-                (FindEdge(cursor, 0, min, depth, maxStep, compress, 1, true, long.MinValue, ref work) + 1) * 4,
-                (FindEdge(cursor, 0, min, depth, maxStep, compress, 2, true, long.MinValue, ref work) + 1) * 4));
+    private static GridBounds FindBounds<TCursor, TBranch>(TCursor cursor, GridPoint min, int depth, int maxStep, ref TreeUpdateWork work)
+        where TCursor : struct, ITreeCursor<TCursor, TBranch> where TBranch : struct, ITreeBranch =>
+        new(new GridPoint(FindEdge<TCursor, TBranch>(cursor, 0, min, depth, maxStep, 0, false, long.MaxValue, ref work) * 4,
+                FindEdge<TCursor, TBranch>(cursor, 0, min, depth, maxStep, 1, false, long.MaxValue, ref work) * 4,
+                FindEdge<TCursor, TBranch>(cursor, 0, min, depth, maxStep, 2, false, long.MaxValue, ref work) * 4),
+            new GridPoint((FindEdge<TCursor, TBranch>(cursor, 0, min, depth, maxStep, 0, true, long.MinValue, ref work) + 1) * 4,
+                (FindEdge<TCursor, TBranch>(cursor, 0, min, depth, maxStep, 1, true, long.MinValue, ref work) + 1) * 4,
+                (FindEdge<TCursor, TBranch>(cursor, 0, min, depth, maxStep, 2, true, long.MinValue, ref work) + 1) * 4));
 
-    private static long FindEdge(PageCursor cursor, int index, GridPoint min, int remaining, int maxStep, bool compress,
+    private static long FindEdge<TCursor, TBranch>(TCursor cursor, int index, GridPoint min, int remaining, int maxStep,
         int axis, bool high, long best, ref TreeUpdateWork work)
+        where TCursor : struct, ITreeCursor<TCursor, TBranch> where TBranch : struct, ITreeBranch
     {
         long start = axis switch { 0 => min.X, 1 => min.Y, _ => min.Z };
         long edge = high ? start + (1L << remaining) - 1 : start;
@@ -346,12 +355,9 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
 
         work.BoundsNodesVisited++;
         int shift = remaining - Math.Min(remaining, maxStep);
-        if (compress && cursor.Group is SiblingNode[] nodes && PathPrefix.IsEncoded(nodes[index]))
-        {
-            var prefix = PathPrefix.Decode(nodes[index]);
-            return FindEdge(new PageCursor(nodes[index].Children), 0, prefix.Descendant(min, remaining, prefix.Length),
-                remaining - prefix.Length, maxStep, compress, axis, high, best, ref work);
-        }
+        if (TCursor.HasPaths && cursor.TryPath(index, out var prefix, out var endpoint))
+            return FindEdge<TCursor, TBranch>(endpoint, 0, prefix.Descendant(min, remaining, prefix.Length),
+                remaining - prefix.Length, maxStep, axis, high, best, ref work);
         var node = cursor.Branch(index);
         ulong bits = node.Presence;
         while (bits != 0 && best != edge)
@@ -359,8 +365,8 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
             int key = high ? BitOperations.Log2(bits) : BitOperations.TrailingZeroCount(bits);
             ulong bit = 1UL << key;
             var child = cursor.Child(node, TreeReadStorage.Rank(node.Presence, bit), out int childIndex);
-            best = FindEdge(child, childIndex,
-                TreeCoordinates.ChildMin(min, key, shift), shift, maxStep, compress, axis, high, best, ref work);
+            best = FindEdge<TCursor, TBranch>(child, childIndex,
+                TreeCoordinates.ChildMin(min, key, shift), shift, maxStep, axis, high, best, ref work);
             bits &= ~bit;
         }
         return best;

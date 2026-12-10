@@ -152,7 +152,9 @@ internal sealed partial class TreeSnapshot
             return TreeReadStorage.Find<PathCursor, SiblingNode>(new PathCursor(root.Group), brick, BrickDepth, MaxStep);
         return Pages == TreePageMode.None
             ? TreeReadStorage.Find<SiblingCursor, SiblingNode>(root.Cursor, brick, BrickDepth, MaxStep)
-            : TreeReadStorage.Find<PageCursor, PageBranch>(new PageCursor(root.Group), brick, BrickDepth, MaxStep);
+            : ParentColumnWriter.Enabled(Pages)
+                ? TreeReadStorage.Find<ParentColumnCursor, SiblingNode>(new(root.Group), brick, BrickDepth, MaxStep)
+                : TreeReadStorage.Find<PageCursor, PageBranch>(new PageCursor(root.Group), brick, BrickDepth, MaxStep);
     }
 
     public RegionResult Classify(CellAddress address, int? maxInspectionDepth = null, int maxRegions = int.MaxValue)
@@ -173,7 +175,9 @@ internal sealed partial class TreeSnapshot
                 return Classify<PathCursor, SiblingNode>(new PathCursor(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions);
             return Pages == TreePageMode.None
                 ? Classify<SiblingCursor, SiblingNode>(root.Cursor, root.Bounds, root.Full, key, footprint, cap, maxRegions)
-                : Classify<PageCursor, PageBranch>(new PageCursor(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions);
+                : ParentColumnWriter.Enabled(Pages)
+                    ? Classify<ParentColumnCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions)
+                    : Classify<PageCursor, PageBranch>(new PageCursor(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions);
         }
         return TryGetPacked(key, out var packed)
             ? Classify<PackedCursor, TreeNode>(packed.Cursor, packed.Bounds, packed.Full, key, footprint, cap, maxRegions)

@@ -83,7 +83,8 @@ internal readonly record struct AggregateView
 
     public AggregateView(TreeSnapshot tree)
     {
-        if (tree.SiblingRoots is null || tree.Layout != TreeLayout.Octree || tree.Compress || tree.Pages != TreePageMode.None)
+        if (tree.SiblingRoots is null || tree.Layout != TreeLayout.Octree || tree.Compress
+            || (tree.Pages != TreePageMode.None && !ParentColumnWriter.Enabled(tree.Pages)))
             throw new ArgumentException("The aggregate experiment requires flat, uncompressed incremental octree backing.", nameof(tree));
         Explicit = tree;
     }

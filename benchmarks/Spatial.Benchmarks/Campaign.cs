@@ -47,6 +47,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "U": worker.TraversalBlocks(); break;
             case "V": worker.TraversalWorlds(); break;
             case "X": worker.TraversalPhases(); break;
+            case "AC": worker.ParentRecordScans(); break;
+            case "AD": worker.PreparedBlocks(); break;
+            case "AE": worker.ParentRecordWorkloads(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 

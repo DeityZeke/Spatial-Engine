@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -18,7 +18,8 @@ param(
     [string[]] $Variants,
     [switch] $NoBuild,
     [switch] $R17F2,
-    [switch] $R17E2
+    [switch] $R17E2,
+    [switch] $R17B3
 )
 
 $ErrorActionPreference = 'Stop'
@@ -114,12 +115,32 @@ if ($R17E2) {
         $ReportPath = if ('AB' -in $Groups) { 'artifacts/r1.7e2-aggregate.json' } else { 'artifacts/r1.7e2-campaign.json' }
     }
 }
+if ($R17B3) {
+    $checkpoint = 'R1.7B3'
+    $workerCommand = 'r1.7b3-worker'
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AC','AE') }
+    $backends = if ($Groups -contains 'AD') {
+        if ($Groups.Count -ne 1) { throw 'Run the prepared consumer fixture separately with -Groups AD.' }
+        @('Consumer')
+    } else {
+        @(foreach ($layout in 'Octree','Wide64') {
+            foreach ($storage in 'Packed','Sibling','OneLevel','TwoLevels','ParentSeparate','ParentPacked','ParentTiled','ParentHybrid','Compressed') {
+                "$layout+$storage"
+            }
+        })
+    }
+    if (!$Variants -and $Groups -notcontains 'AD') { $backends = @($backends | Where-Object { $_ -notlike '*+Compressed' }) }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) {
+        $ReportPath = if ($Groups -contains 'AD') { 'artifacts/r1.7b3-consumer.json' } else { 'artifacts/r1.7b3-campaign.json' }
+    }
+}
 if ($Variants) {
     foreach ($variant in $Variants) {
         if ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
     }
     $backends = $Variants
 }
+$backends = @($backends)
 $records = [Collections.Generic.List[object]]::new()
 $report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReportPath)
 [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($report)) | Out-Null
@@ -207,7 +228,7 @@ try {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
                                 $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
-                                    elseif ($R17F -or $R17F2) { ($backend -split '\+')[0] }
+                                    elseif ($R17F -or $R17F2 -or ($R17B3 -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }
                                     elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }

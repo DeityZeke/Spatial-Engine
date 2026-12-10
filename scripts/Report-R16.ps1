@@ -26,14 +26,16 @@ $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
 $batchStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E2'
+$columnStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B3'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
-$pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
+$pageStudy = $pathStudy -or $directoryStudy -or $columnStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $traversalStudy -or $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
     $OutputDirectory = if ($traversalStudy) { 'artifacts/r1.7f-report' } elseif ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
 if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7e2-report' }
+if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7b3-report' }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
     $expected = @($workers | Where-Object Group -in @('E', 'F'))
@@ -381,6 +383,29 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         $row.CaseLabel = @{ 'axis-first' = 'Axis first'; 'axis-last' = 'Axis late'; 'axis-row-miss' = 'Axis miss';
             'diagonal-last' = 'Diagonal late'; 'diagonal-octant-miss' = 'Octant miss' }[$case.Case]
     }
+    if ($columnStudy) {
+        $record = $case.Memory.InternalSlots
+        foreach ($field in 'ParentRecords','ParentRecordBytes','ParentNumericBytes','ParentReferenceBytes','NodeBytes','TerminalBytes',
+            'GroupHeaderEstimateBytes','PageObjectEstimateBytes','ReservedBytes') {
+            $row[$field] = $record.$field
+        }
+        foreach ($field in 'PrimaryPayloadBytes','ScratchBytes','MandatoryBytes','DescriptorBytesPerNode','ReservedBytesPerResidentBrick') {
+            $row[$field] = $case.Memory.$field
+        }
+        foreach ($field in 'Roots','Children','Possible','Checked','Refreshed','Reused','CopiedBytes','BytesCopied','BytesRead',
+            'NumericBytes','Blocks','ChildHits','Computations','Checks','Evictions','RootsCopied','ChildSlotsCopied','ColumnBytes') {
+            $row[$field] = $case.Work.$field
+        }
+        $row.EstimatedGBPerSecond = if ($case.Work.BytesCopied) { $case.Work.BytesCopied / $row.MedianNs }
+            elseif ($case.Work.CopiedBytes) { $case.Work.CopiedBytes / $row.MedianNs }
+        $row.ColumnsReused = $case.Work.Diagnostic.Incremental.PageArraysReused
+        $row.BackingBytesWritten = $case.Work.Diagnostic.Incremental.PageBytesWritten
+        $row.CurrentTrackedBytes = $case.Work.Diagnostic.CurrentReservedBytes
+        $row.HistoricalTrackedBytes = $case.Work.Diagnostic.HistoricalExtraReservedBytes
+        $row.SampledStagingBytes = $case.Work.Diagnostic.MaxSampledStageManagedIncreaseBytes
+        $row.SampledPublishingBytes = $case.Work.Diagnostic.MaxSampledPostPublishManagedIncreaseBytes
+        $row.ManagedReclaimedBytes = $case.Work.Diagnostic.ManagedReclaimedAfterReleaseBytes
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -516,6 +541,48 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($columnStudy) {
+    $colors.ColumnsSibling = '#526580'
+    $colors.ColumnsSeparate = '#b95319'
+    $colors.ColumnsCombined = '#13866a'
+    $colors.ColumnsTiled = '#8053a5'
+    $colors.ColumnsPage = '#2662a8'
+    $colors.ColumnsHybrid = '#b74953'
+    $backing = [ordered]@{ Sibling = @('Sibling arrays','ColumnsSibling'); ParentSeparate = @('Separate SoA','ColumnsSeparate');
+        ParentPacked = @('Packed SoA','ColumnsCombined'); ParentTiled = @('AoSoA','ColumnsTiled');
+        TwoLevels = @('Two-level pages','ColumnsPage'); ParentHybrid = @('Sparse hybrid','ColumnsHybrid') }
+    if ($workers[0].Group -eq 'AD') {
+        $methods = [ordered]@{ addresses = @('Address resolution','ColumnsSibling'); indexed = @('Parent-local indexed','ColumnsSeparate');
+            segmented = @('Direct segmented','ColumnsCombined'); 'copy-one' = @('Copy one block','ColumnsTiled');
+            'gather-process' = @('Gather and process','ColumnsPage') }
+        $consumers = foreach ($method in $methods.Keys) {
+            @{ Backend = $methods[$method][1]; Label = $methods[$method][0]; X = 'Axis'; Y = 'MedianNs'
+                Rows = @($rows | Where-Object Case -eq "dense64-$method") }
+        }
+        Save-Plot 'prepared-processing' 'Complete numeric consumption' 'Prepared 64-sample blocks (log)' 'Latency (ns per pass, log)' $consumers -LogX -LogY
+        $refresh = [ordered]@{ 'Snapshot-Stable' = @('Snapshot identity','ColumnsSibling'); 'Parent-Stable' = @('Parent identity','ColumnsSeparate');
+            'Child-Stable' = @('Child identity','ColumnsTiled'); 'Column-Stable' = @('Column identity','ColumnsCombined');
+            segmented = @('Direct segmented','ColumnsPage') }
+        $strategies = foreach ($policy in $refresh.Keys) {
+            @{ Backend = $refresh[$policy][1]; Label = $refresh[$policy][0]; X = 'Axis'; Y = 'MedianNs'
+                Rows = @($rows | Where-Object Case -eq "refresh-one-$policy") }
+        }
+        Save-Plot 'selective-refresh' 'One changed column plus reduction' 'Prepared blocks (log)' 'Latency (ns per pass, log)' $strategies -LogX -LogY
+    } else {
+        function ColumnSeries($match, $metric) {
+            foreach ($mode in $backing.Keys) {
+                @{ Backend = $backing[$mode][1]; Label = $backing[$mode][0]; X = 'Axis'; Y = $metric
+                    Rows = @($rows | Where-Object { $_.Backend -eq "Wide64+$mode" -and $_.Case -eq $match }) }
+            }
+        }
+        Save-Plot 'parent-mask-scan' '64-tree presence-column scan' 'Populated child branches (log)' 'Latency (ns per parent)' (ColumnSeries 'mask-one-r256' MedianNs) -LogX
+        Save-Plot 'parent-terminal-reads' '64-tree terminal probes across 256 roots' 'Populated child branches (log)' 'Latency (ns per query)' (ColumnSeries 'terminal-random-r256' MedianNs) -LogX
+        Save-Plot 'column-mixed-edits' '64-tree short mixed trace' 'Rays per edit (log)' 'Latency (ns per publication, log)' (ColumnSeries 'local-batch16' MedianNs) -LogX -LogY
+    }
+    Write-Output $outputPath
+    return
 }
 
 if ($batchStudy) {

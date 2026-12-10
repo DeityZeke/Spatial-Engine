@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SpatialLab;
 
-internal enum TreePageMode { None, OneLevel, TwoLevels, TwoLevelsEntries }
+internal enum TreePageMode { None, OneLevel, TwoLevels, TwoLevelsEntries, ParentSeparate, ParentPacked, ParentTiled, ParentHybrid }
 
 internal readonly record struct PageBranch(ulong Presence, ulong Full, object Backing, int ChildBase) : ITreeBranch;
 
@@ -27,6 +27,8 @@ internal sealed class TreePage
     public int Terminals => _terminals.Length;
     public int CompactTerminals => _terminals is ulong[] ? _terminals.Length : 0;
     public int AvailabilityBytes => (_unavailable?.Length ?? 0) * sizeof(ulong);
+    internal ReadOnlySpan<ulong> BranchPresence => _masks.AsSpan(0, Branches);
+    internal ReadOnlySpan<ulong> BranchFull => _masks.AsSpan(Branches, Branches);
     public int SlotBytes => _masks.Length * sizeof(ulong) + _offsets.Length * sizeof(ushort)
         + Terminals * (_terminals is ulong[] ? sizeof(ulong) : Unsafe.SizeOf<BrickEntry>()) + AvailabilityBytes;
 

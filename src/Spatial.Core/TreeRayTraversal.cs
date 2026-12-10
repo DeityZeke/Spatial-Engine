@@ -97,7 +97,9 @@ internal static partial class TreeRayTraversal
                     snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
             return snapshot.Pages == TreePageMode.None
                 ? Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, SiblingCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                : Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
+                : ParentColumnWriter.Enabled(snapshot.Pages)
+                    ? Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+                    : Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
         }
         if (snapshot.PartitionedSiblings is { } partitioned)
         {
@@ -107,7 +109,9 @@ internal static partial class TreeRayTraversal
                     snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
             return snapshot.Pages == TreePageMode.None
                 ? Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, SiblingCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                : Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
+                : ParentColumnWriter.Enabled(snapshot.Pages)
+                    ? Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+                    : Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
         }
         return Query<PartitionRootLookup<PackedTreeRoot, PackedCursor>, PackedTreeRoot, PackedCursor, TreeNode, TMode>(
             snapshot, new(snapshot.PartitionedPacked!), ray, query, cap, maxRegions, trace, range, mode);
