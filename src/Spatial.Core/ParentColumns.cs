@@ -53,6 +53,42 @@ internal sealed class ParentColumns
         return new(_presence[position], _presence[position + stride], child);
     }
 
+    internal ulong ReadPresence(int rank) => _presence[_tiled ? rank + (rank & ~3) : rank];
+
+    internal ulong ReadFull(int rank)
+    {
+        if (_full is { } separate)
+            return separate[rank];
+        int offset = NumericOffset(rank, Count, _tiled, out int stride);
+        return _presence[offset + stride];
+    }
+
+    internal object ReadLink(int rank) => _children[rank];
+
+    public int CountPreparedMasks(bool both)
+    {
+        int total = 0;
+        if (_tiled)
+        {
+            int offset = 0;
+            for (int remaining = Count; remaining != 0;)
+            {
+                int width = Math.Min(remaining, 4);
+                foreach (ulong mask in _presence.AsSpan(offset, both ? width * 2 : width))
+                    total += BitOperations.PopCount(mask);
+                offset += width * 2;
+                remaining -= width;
+            }
+            return total;
+        }
+        foreach (ulong mask in Presence)
+            total += BitOperations.PopCount(mask);
+        if (both)
+            foreach (ulong mask in Full)
+                total += BitOperations.PopCount(mask);
+        return total;
+    }
+
     private static int NumericOffset(int rank, int count, bool tiled, out int stride)
     {
         if (!tiled)
@@ -131,9 +167,85 @@ internal readonly record struct ParentColumnCursor(object Group) : ITreeCursor<P
     }
 }
 
+// Optional hybrid leaf group with one present resident brick. Its parent's presence fixes rank zero.
+internal sealed class SingleResidentTerminal(SpatialBlock64 block)
+{
+    public SpatialBlock64 Block { get; } = block;
+}
+
+internal readonly record struct ParentFieldBranch(ulong Presence, object Backing, int Index) : ITreeBranch
+{
+    public ulong Full => Backing is ParentColumns columns ? columns.ReadFull(Index) : ((SiblingNode[])Backing)[Index].Full;
+    internal object Link => Backing is ParentColumns columns ? columns.ReadLink(Index) : ((SiblingNode[])Backing)[Index].Children;
+}
+
+// The ordinary traversals still decide proofs and charge work. This cursor defers the
+// full mask and the link until the traversal has evidence that it needs those fields.
+internal readonly record struct ParentFieldCursor(object Group) : ITreeCursor<ParentFieldCursor, ParentFieldBranch>
+{
+    public static bool UsesDirectFields => true;
+
+    internal static ulong Presence(object group, int index) => group is SiblingNode[] rows
+        ? rows[index].Presence : ((ParentColumns)group).ReadPresence(index);
+
+    public ParentFieldBranch Branch(int index) => new(Presence(Group, index), Group, index);
+    public BrickEntry Terminal(int index)
+    {
+        if (Group is not SingleResidentTerminal single)
+            return new ParentColumnCursor(Group).Terminal(index);
+        ArgumentOutOfRangeException.ThrowIfNotEqual(index, 0);
+        return new BrickEntry(BrickKind.Resident, single.Block);
+    }
+    public ParentFieldCursor Child(ParentFieldBranch branch, int rank, out int index)
+    {
+        index = rank;
+        return new ParentFieldCursor(branch.Link);
+    }
+
+    public static BrickEntry Find(object group, GridPoint brick, int remaining, int maxStep)
+    {
+        int index = 0;
+        while (remaining != 0)
+        {
+            int step = Math.Min(remaining, maxStep);
+            remaining -= step;
+            ulong bit = 1UL << TreeCoordinates.Key(brick, remaining, step);
+            ulong present;
+            if (group is SiblingNode[] rows)
+            {
+                ref readonly var row = ref rows[index];
+                present = row.Presence;
+                if ((present & bit) == 0)
+                    return default;
+                group = row.Children;
+            }
+            else
+            {
+                var columns = (ParentColumns)group;
+                present = columns.ReadPresence(index);
+                if ((present & bit) == 0)
+                    return default;
+                group = columns.ReadLink(index);
+            }
+            index = TreeReadStorage.Rank(present, bit);
+        }
+        return new ParentFieldCursor(group).Terminal(index);
+    }
+}
+
 internal static class ParentColumnWriter
 {
     public static bool Enabled(TreePageMode mode) => mode >= TreePageMode.ParentSeparate;
+    public static bool UsesFieldTraversal(TreePageMode mode) => mode is >= TreePageMode.ParentPackedFields and <= TreePageMode.ParentHybridSingle;
+    public static bool UsesDirectPoints(TreePageMode mode) => mode >= TreePageMode.ParentPackedFields;
+
+    public static TreePageMode Layout(TreePageMode mode) => mode switch
+    {
+        TreePageMode.ParentPackedFields or TreePageMode.ParentPackedPoints => TreePageMode.ParentPacked,
+        TreePageMode.ParentTiledFields => TreePageMode.ParentTiled,
+        TreePageMode.ParentHybridFields or TreePageMode.ParentHybridSingle => TreePageMode.ParentHybrid,
+        _ => mode
+    };
 
     public static SiblingNode Update(SiblingNode previous, ReadOnlySpan<BrickChange> edits, int remaining, int maxStep,
         TreePageMode mode, int level, ref int groups, ref TreeUpdateWork work)
@@ -142,7 +254,7 @@ internal static class ParentColumnWriter
         uint mask = (uint)((1 << (3 * step)) - 1);
         work.PathsVisited++;
         if (shift == 0)
-            return UpdateTerminal(previous, edits, mask, level, ref groups, ref work);
+            return UpdateTerminal(previous, edits, mask, mode == TreePageMode.ParentHybridSingle, level, ref groups, ref work);
 
         ulong possible = previous.Presence;
         foreach (var edit in edits)
@@ -183,17 +295,18 @@ internal static class ParentColumnWriter
         work.BranchGroupsWritten++;
         work.BranchSlotsWritten += written;
         object backing;
-        if (mode == TreePageMode.ParentHybrid && written <= 2)
+        var layout = Layout(mode);
+        if (layout == TreePageMode.ParentHybrid && written <= 2)
         {
             backing = written == slots.Length ? slots : slots.AsSpan(0, written).ToArray();
             work.PageBytesWritten += written * 24L;
         }
         else
-            backing = ParentColumns.Create(slots.AsSpan(0, written), mode, previous.Children as ParentColumns, ref work);
+            backing = ParentColumns.Create(slots.AsSpan(0, written), layout, previous.Children as ParentColumns, ref work);
         return new SiblingNode(presence, full, backing);
     }
 
-    private static SiblingNode UpdateTerminal(SiblingNode prior, ReadOnlySpan<BrickChange> edits, uint mask,
+    private static SiblingNode UpdateTerminal(SiblingNode prior, ReadOnlySpan<BrickChange> edits, uint mask, bool singleResident,
         int level, ref int groups, ref TreeUpdateWork work)
     {
         ulong presence = prior.Presence, full = prior.Full;
@@ -206,11 +319,29 @@ internal static class ParentColumnWriter
         Adjust(prior.Presence, presence, level, ref groups, ref work, prior, full);
         int count = BitOperations.PopCount(presence), oldCount = BitOperations.PopCount(prior.Presence);
         work.CompactTerminalDelta += count - oldCount;
-        work.AvailabilityByteDelta += (count == 0 ? 0 : 8) - (oldCount == 0 ? 0 : 8);
+        if (prior.Children is ulong[])
+            work.AvailabilityByteDelta -= 8;
         if (count == 0)
             return default;
+        var old = new ParentFieldCursor(prior.Children);
+        if (singleResident && count == 1)
+        {
+            int key = BitOperations.TrailingZeroCount(presence);
+            int next = 0;
+            while (next < edits.Length && Key(edits[next], 0, mask) < key)
+                next++;
+            var entry = next < edits.Length && Key(edits[next], 0, mask) == key
+                ? edits[next].After : old.Terminal(TreeReadStorage.Rank(prior.Presence, presence));
+            if (!entry.Nonresident)
+            {
+                work.TerminalGroupsWritten++;
+                work.TerminalSlotsWritten++;
+                work.PageBytesWritten += 8;
+                return new SiblingNode(presence, full, new SingleResidentTerminal(entry.Block));
+            }
+        }
+        work.AvailabilityByteDelta += 8;
         var values = new ulong[count + 1];
-        var old = new ParentColumnCursor(prior.Children);
         int change = 0, rank = 0;
         for (ulong bits = presence; bits != 0; bits &= bits - 1)
         {

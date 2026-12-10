@@ -2,6 +2,76 @@ namespace SpatialLab;
 
 internal static class ParentColumnTests
 {
+    public static void Refinements()
+    {
+        var slots = new SiblingNode[64];
+        for (int i = 0; i < slots.Length; i++)
+            slots[i] = new(0xFFFFUL >> (i & 15), 1UL << (i & 3), new object());
+        foreach (var mode in new[] { TreePageMode.ParentPacked, TreePageMode.ParentTiled })
+        for (int count = 1; count <= 64; count++)
+        {
+            var work = new TreeUpdateWork();
+            var record = ParentColumns.Create(slots.AsSpan(0, count), mode, null, ref work);
+            int presence = 0, full = 0;
+            for (int i = 0; i < count; i++)
+            {
+                Check.Equal(slots[i].Presence, record.ReadPresence(i));
+                Check.Equal(slots[i].Full, record.ReadFull(i));
+                Check.Equal(slots[i].Children, record.ReadLink(i));
+                presence += System.Numerics.BitOperations.PopCount(slots[i].Presence);
+                full += System.Numerics.BitOperations.PopCount(slots[i].Full);
+            }
+            Check.Equal(presence, record.CountPreparedMasks(false));
+            Check.Equal(presence + full, record.CountPreparedMasks(true));
+        }
+
+        var lattice = new DomainLattice(6, 6, 6, 6);
+        var row = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, pages: TreePageMode.ParentHybridFields);
+        var single = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, pages: TreePageMode.ParentHybridSingle);
+        var ray = new VoxelRay(new(-1, .5, .5), new(1, 0, 0), 48);
+        var referenceTrace = new TreeRayTrace(128, 64, expandUniformAny: true);
+        var candidateTrace = new TreeRayTrace(128, 64, expandUniformAny: true);
+        var variants = RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables;
+        var address = lattice.ResolveFinest(default, 1);
+        TreeSnapshot? held = null;
+        for (int phase = 0; phase < 4; phase++)
+        {
+            foreach (var world in new[] { row, single })
+                switch (phase)
+                {
+                    case 0: world.SetBrick(default, new(1)); break;
+                    case 1: world.SetNonresident(default); world.SetBrick(new GridPoint(1, 0, 0), new(1)); break;
+                    case 2: world.SetBrick(default, default); break;
+                    case 3: world.SetBrick(new GridPoint(1, 0, 0), default); break;
+                }
+            var control = row.Publish();
+            var actual = single.Publish();
+            var a = new SnapshotAccounting();
+            var b = new SnapshotAccounting();
+            control.Account(a);
+            actual.Account(b);
+            Check.Equal(phase is 0 or 2 ? 16L : 0L,
+                a.ReservedBytes + a.GroupHeaderEstimateBytes - b.ReservedBytes - b.GroupHeaderEstimateBytes);
+            if (phase == 0)
+                held = actual;
+            Check.Equal(PointOccupancy.Occupied, held!.GetCell(default));
+            foreach (var option in new[] { RayOptions.Scalar, variants })
+            foreach (var query in Enum.GetValues<RayQuery>())
+            foreach (int cap in new[] { 0, 3, 5, 6 })
+            foreach (int budget in new[] { 0, 1, 4, int.MaxValue })
+            {
+                Check.Equal(control.Classify(address, cap, budget), actual.Classify(address, cap, budget));
+                Check.Equal(TreeRayTraversal.Query(control, ray, query, cap, budget, referenceTrace, option),
+                    TreeRayTraversal.Query(actual, ray, query, cap, budget, candidateTrace, option));
+                Check.Equal(referenceTrace.ChildTests, candidateTrace.ChildTests);
+                Check.Equal(referenceTrace.LocalSteps, candidateTrace.LocalSteps);
+                Check.Equal(true, referenceTrace.Steps.SequenceEqual(candidateTrace.Steps));
+            }
+        }
+        Check.Equal(0, single.Published.Memory.Roots);
+        Check.Throws<ArgumentOutOfRangeException>(() => new ParentFieldCursor(new SingleResidentTerminal(new(1))).Terminal(1));
+    }
+
     public static void Kernel()
     {
         foreach (var mode in Enum.GetValues<TreePageMode>().Where(ParentColumnWriter.Enabled))
@@ -109,7 +179,7 @@ internal static class ParentColumnTests
         var views = new AggregateReader(AggregateIdentity.Backing, 1024);
         var footprint = new CellAddress(default, default, 0);
         var initial = views.Read(new AggregateView(before), footprint, AggregateKind.Moments, out _);
-        if (mode == TreePageMode.ParentTiled)
+        if (ParentColumnWriter.Layout(mode) == TreePageMode.ParentTiled)
             Check.Equal(true, parent.Presence.IsEmpty);
         else
             Check.Equal(8, parent.Presence.Length);

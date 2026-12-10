@@ -97,9 +97,7 @@ internal static partial class TreeRayTraversal
                     snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
             return snapshot.Pages == TreePageMode.None
                 ? Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, SiblingCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                : ParentColumnWriter.Enabled(snapshot.Pages)
-                    ? Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                    : Query<FlatRootLookup<SiblingTreeRoot>, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
+                : QueryPageLayout(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
         }
         if (snapshot.PartitionedSiblings is { } partitioned)
         {
@@ -109,13 +107,23 @@ internal static partial class TreeRayTraversal
                     snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
             return snapshot.Pages == TreePageMode.None
                 ? Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, SiblingCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                : ParentColumnWriter.Enabled(snapshot.Pages)
-                    ? Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                    : Query<PartitionRootLookup<SiblingTreeRoot, SiblingCursor>, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
+                : QueryPageLayout(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
         }
         return Query<PartitionRootLookup<PackedTreeRoot, PackedCursor>, PackedTreeRoot, PackedCursor, TreeNode, TMode>(
             snapshot, new(snapshot.PartitionedPacked!), ray, query, cap, maxRegions, trace, range, mode);
     }
+
+    // Only the existing opt-in page edge reaches this dispatcher.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static BrickRayResult QueryPageLayout<TDirectory, TMode>(TreeSnapshot snapshot, TDirectory lookup,
+        VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range, TMode mode)
+        where TDirectory : struct, IRootLookup<SiblingTreeRoot>
+        where TMode : struct, ITreeRayMode =>
+        ParentColumnWriter.UsesFieldTraversal(snapshot.Pages)
+            ? Query<TDirectory, SiblingTreeRoot, ParentFieldCursor, ParentFieldBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+            : ParentColumnWriter.Enabled(snapshot.Pages)
+                ? Query<TDirectory, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+                : Query<TDirectory, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
 
     private static BrickRayResult Query<TDirectory, TRoot, TCursor, TBranch, TMode>(TreeSnapshot snapshot, TDirectory roots,
         VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range, TMode mode)
@@ -304,7 +312,8 @@ internal static partial class TreeRayTraversal
                 trace.ChildIndices++;
                 trace.Descents++;
             }
-            if (Visit<TCursor, TBranch, TMode>(child, childIndex, childMin, next, (node.Full & bit) != 0, childInterval, ref state))
+            bool childFull = (!TCursor.UsesDirectFields || state.Query == RayQuery.Any) && (node.Full & bit) != 0;
+            if (Visit<TCursor, TBranch, TMode>(child, childIndex, childMin, next, childFull, childInterval, ref state))
                 return true;
             if (trace is not null)
             {
@@ -355,7 +364,8 @@ internal static partial class TreeRayTraversal
 
         var span = new RayInterval(enter, exit);
         var child = cursor.Child(node, 0, out int index);
-        if (Visit<TCursor, TBranch, TMode>(child, index, min, next, node.Full != 0, span, ref state))
+        bool childFull = (!TCursor.UsesDirectFields || state.Query == RayQuery.Any) && node.Full != 0;
+        if (Visit<TCursor, TBranch, TMode>(child, index, min, next, childFull, span, ref state))
             return true;
 
         if (trace is not null)

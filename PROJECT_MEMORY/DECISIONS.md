@@ -115,6 +115,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Expose borrowed dense data through read-only spans and materialize sparse, uniform or inherited values into consumer scratch on demand. A selected-column identity and applicable semantic context can retain stable destination slots across unrelated edits. With packed destinations, relocating a slot can force a suffix copy.
 - Keep the synthetic numeric lab separate from authoritative occupancy. Native columnar publication and compressed columnar paths need their own designs. See the [R1.7B3 review](../docs/R1.7B3.md).
 
+## R1.7G0 decisions
+
+- Isolate page and column layout selection behind the existing optional branch. Keep packed rebuild and scalar traversal as defaults. Track generated code and process-paired timing when deciding whether a later dispatch change pays for itself.
+- Carry the direct packed point reader into G1. Compare it with sibling AoS, compact pages and packed rows. The field-aware ray and classification strategy preserved proofs and slowed ray-heavy traces, so keep it as a measured control.
+- Keep the sparse single-resident terminal and direct tiled field scans opt-in. The singleton's fixed saving depends on eligible groups. A future compressed column layout can remove higher wrappers. Packed SoA remains the faster field scan at full fanout on this host.
+- Preserve the provisional kernel and wind-first roadmap. Keep consumer granularity independent from authoritative storage and provider representation. See the [G0 review](../docs/R1.7G0.md) and [future roadmap](FUTURE_RESEARCH.md#provisional-foundation-and-the-first-consumer).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

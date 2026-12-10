@@ -247,7 +247,7 @@ internal sealed class AggregateReader
         RegionAggregate result;
         if (shift == 2)
         {
-            var brick = cursor.Terminal(index);
+            var brick = group is SingleResidentTerminal single ? new BrickEntry(BrickKind.Resident, single.Block) : cursor.Terminal(index);
             work.Computations++;
             result = RegionAggregate.Terminal(brick.Block.Mask, brick.Nonresident ? ulong.MaxValue : 0, min, requested, kind);
         }

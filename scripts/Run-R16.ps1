@@ -19,7 +19,8 @@ param(
     [switch] $NoBuild,
     [switch] $R17F2,
     [switch] $R17E2,
-    [switch] $R17B3
+    [switch] $R17B3,
+    [switch] $R17G0
 )
 
 $ErrorActionPreference = 'Stop'
@@ -134,6 +135,22 @@ if ($R17B3) {
         $ReportPath = if ($Groups -contains 'AD') { 'artifacts/r1.7b3-consumer.json' } else { 'artifacts/r1.7b3-campaign.json' }
     }
 }
+if ($R17G0) {
+    $checkpoint = 'R1.7G0'
+    $workerCommand = 'r1.7b3-worker'
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AC','AE') }
+    $backends = if ($Groups -contains 'AD') {
+        if ($Groups.Count -ne 1) { throw 'Run prepared consumer checks separately with -Groups AD.' }
+        @('Consumer')
+    } else {
+        @('Octree+Sibling','Octree+ParentPacked','Octree+ParentPackedFields',
+            'Wide64+Sibling','Wide64+TwoLevels','Wide64+ParentSeparate','Wide64+ParentPacked','Wide64+ParentPackedFields','Wide64+ParentPackedPoints',
+            'Wide64+ParentTiled','Wide64+ParentTiledFields','Wide64+ParentHybrid','Wide64+ParentHybridFields','Wide64+ParentHybridSingle')
+    }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) {
+        $ReportPath = if ('AD' -in $Groups) { 'artifacts/r1.7g0-consumer.json' } else { 'artifacts/r1.7g0-campaign.json' }
+    }
+}
 if ($Variants) {
     foreach ($variant in $Variants) {
         if ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
@@ -228,7 +245,7 @@ try {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
                                 $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
-                                    elseif ($R17F -or $R17F2 -or ($R17B3 -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }
+                                    elseif ($R17F -or $R17F2 -or (($R17B3 -or $R17G0) -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }
                                     elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }

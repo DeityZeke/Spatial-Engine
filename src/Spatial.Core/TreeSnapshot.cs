@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 namespace SpatialLab;
 
@@ -152,10 +153,15 @@ internal sealed partial class TreeSnapshot
             return TreeReadStorage.Find<PathCursor, SiblingNode>(new PathCursor(root.Group), brick, BrickDepth, MaxStep);
         return Pages == TreePageMode.None
             ? TreeReadStorage.Find<SiblingCursor, SiblingNode>(root.Cursor, brick, BrickDepth, MaxStep)
-            : ParentColumnWriter.Enabled(Pages)
-                ? TreeReadStorage.Find<ParentColumnCursor, SiblingNode>(new(root.Group), brick, BrickDepth, MaxStep)
-                : TreeReadStorage.Find<PageCursor, PageBranch>(new PageCursor(root.Group), brick, BrickDepth, MaxStep);
+            : FindPageBrick(root.Group, brick);
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private BrickEntry FindPageBrick(Array group, GridPoint brick) => ParentColumnWriter.UsesDirectPoints(Pages)
+        ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
+        : ParentColumnWriter.Enabled(Pages)
+            ? TreeReadStorage.Find<ParentColumnCursor, SiblingNode>(new(group), brick, BrickDepth, MaxStep)
+            : TreeReadStorage.Find<PageCursor, PageBranch>(new(group), brick, BrickDepth, MaxStep);
 
     public RegionResult Classify(CellAddress address, int? maxInspectionDepth = null, int maxRegions = int.MaxValue)
     {
@@ -175,14 +181,20 @@ internal sealed partial class TreeSnapshot
                 return Classify<PathCursor, SiblingNode>(new PathCursor(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions);
             return Pages == TreePageMode.None
                 ? Classify<SiblingCursor, SiblingNode>(root.Cursor, root.Bounds, root.Full, key, footprint, cap, maxRegions)
-                : ParentColumnWriter.Enabled(Pages)
-                    ? Classify<ParentColumnCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions)
-                    : Classify<PageCursor, PageBranch>(new PageCursor(root.Group), root.Bounds, root.Full, key, footprint, cap, maxRegions);
+                : ClassifyPage(root, key, footprint, cap, maxRegions);
         }
         return TryGetPacked(key, out var packed)
             ? Classify<PackedCursor, TreeNode>(packed.Cursor, packed.Bounds, packed.Full, key, footprint, cap, maxRegions)
             : new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private RegionResult ClassifyPage(SiblingTreeRoot root, GridPoint key, GridBounds footprint, int cap, int work) =>
+        ParentColumnWriter.UsesFieldTraversal(Pages)
+            ? Classify<ParentFieldCursor, ParentFieldBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+            : ParentColumnWriter.Enabled(Pages)
+                ? Classify<ParentColumnCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+                : Classify<PageCursor, PageBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work);
 
     private RegionResult Classify<TCursor, TBranch>(TCursor cursor, GridBounds rootBounds, bool full,
         GridPoint key, GridBounds footprint, int cap, int work)
@@ -246,6 +258,19 @@ internal sealed partial class TreeSnapshot
         int childShift = Lattice.MaxDepth - next;
         var node = cursor.Branch(index);
         ulong bits = node.Presence;
+        if (TCursor.UsesDirectFields && footprint.Max.X - footprint.Min.X <= (1L << childShift))
+        {
+            // Aligned lattice footprints of this size can overlap only one child.
+            int key = TreeCoordinates.Key(footprint.Min, childShift, next - depth);
+            ulong bit = 1UL << key;
+            if ((bits & bit) == 0)
+                return QueryStop.Complete;
+            if (work-- == 0)
+                return QueryStop.WorkBudget;
+            var storage = cursor.Child(node, TreeReadStorage.Rank(bits, bit), out int childIndex);
+            return Count<TCursor, TBranch>(storage, childIndex, footprint, TreeCoordinates.ChildMin(min, key, childShift),
+                next, (node.Full & bit) != 0, cap, ref work, ref count);
+        }
         int child = 0;
         while (bits != 0)
         {

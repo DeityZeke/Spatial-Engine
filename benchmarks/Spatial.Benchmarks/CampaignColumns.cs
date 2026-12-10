@@ -15,10 +15,15 @@ internal sealed partial class Campaign
             _ => throw new InvalidOperationException("Missing mask group.")
         };
 
+        public (ulong Presence, ulong Full) ReadFields(int rank) => Backing is ParentColumns columns
+            ? (columns.ReadPresence(rank), columns.ReadFull(rank)) : Read(rank);
+
         private static (ulong, ulong) Pair(SiblingNode node) => (node.Presence, node.Full);
 
-        public int Scan(int count, bool both)
+        public int Scan(int count, bool both, bool direct = false)
         {
+            if (direct && Backing is ParentColumns prepared)
+                return prepared.CountPreparedMasks(both);
             ReadOnlySpan<ulong> presence = Backing switch
             {
                 ParentColumns column => column.Presence,
@@ -53,6 +58,7 @@ internal sealed partial class Campaign
     {
         int step = backend == ComparedBackend.Octree ? 1 : 2;
         int fanout = 1 << (3 * step), depth = 2 + 2 * step, width = 1 << depth;
+        bool fields = ParentColumnWriter.UsesFieldTraversal(pages);
         var lattice = new DomainLattice(depth, depth, depth, depth);
         foreach (int roots in new[] { 1, 256 })
         foreach (int count in new[] { 1, 2, fanout / 2, fanout }.Distinct())
@@ -85,15 +91,17 @@ internal sealed partial class Campaign
             int last = roots - 1;
             int[] slots = Enumerable.Range(0, count).Select(slot => slot * 13 % fanout).Order().ToArray();
             for (int i = 0; i < roots; i++)
-                Check(rows[i].Scan(count, true) == 3 * count, "mask columns");
+                Check(rows[i].Scan(count, true, fields) == 3 * count, "mask columns");
             Measure($"branch-random-r{roots}", count, 32768, i =>
             {
-                var item = rows[(int)((uint)i * 2654435761u) & last].Read((int)((uint)i * 37u % (uint)count));
+                var group = rows[(int)((uint)i * 2654435761u) & last];
+                int rank = (int)((uint)i * 37u % (uint)count);
+                var item = fields ? group.ReadFields(rank) : group.Read(rank);
                 return item.Presence ^ item.Full;
             }, new { Roots = roots, Children = count, Possible = fanout }, memory);
-            Measure($"mask-one-r{roots}", count, 8192, i => (ulong)rows[i & last].Scan(count, both: false),
+            Measure($"mask-one-r{roots}", count, 8192, i => (ulong)rows[i & last].Scan(count, both: false, fields),
                 new { Roots = roots, Children = count, Possible = fanout });
-            Measure($"mask-two-r{roots}", count, 8192, i => (ulong)rows[i & last].Scan(count, both: true),
+            Measure($"mask-two-r{roots}", count, 8192, i => (ulong)rows[i & last].Scan(count, both: true, fields),
                 new { Roots = roots, Children = count, Possible = fanout });
             foreach (bool shuffled in new[] { false, true })
                 Measure($"terminal-{(shuffled ? "random" : "sequence")}-r{roots}", count, 32768, i =>

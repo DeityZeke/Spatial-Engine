@@ -26,7 +26,8 @@ $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
 $batchStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E2'
-$columnStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B3'
+$g0Study = $evidence.Metadata.Checkpoint -eq 'R1.7G0'
+$columnStudy = $g0Study -or $evidence.Metadata.Checkpoint -eq 'R1.7B3'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $columnStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $traversalStudy -or $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
@@ -35,7 +36,9 @@ if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('
 }
 if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
 if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7e2-report' }
-if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7b3-report' }
+if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
+    $OutputDirectory = if ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
+}
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
     $expected = @($workers | Where-Object Group -in @('E', 'F'))
@@ -98,7 +101,7 @@ if ($FrozenPath) {
         $new = Median ($group.Group | Select-Object -ExpandProperty CurrentNs)
         [pscustomobject]@{ Group = $first.Group; Backend = $first.Backend; Case = $first.Case; Axis = $first.Axis
             Runs = $group.Count; Checksum = $first.Checksum; FrozenNs = $old; CurrentNs = $new; DeltaNs = $new - $old
-            DeltaPercent = 100 * ($new - $old) / $old }
+            DeltaPercent = if ($old -ne 0) { 100 * ($new - $old) / $old } }
     }
     $summary | Export-Csv -LiteralPath (Join-Path $outputPath 'frozen-comparison.csv') -NoTypeInformation -Encoding UTF8
     Write-Output "$pairsMatched frozen checksums matched across $($summary.Count) distinct case rows."
@@ -580,6 +583,14 @@ if ($columnStudy) {
         Save-Plot 'parent-mask-scan' '64-tree presence-column scan' 'Populated child branches (log)' 'Latency (ns per parent)' (ColumnSeries 'mask-one-r256' MedianNs) -LogX
         Save-Plot 'parent-terminal-reads' '64-tree terminal probes across 256 roots' 'Populated child branches (log)' 'Latency (ns per query)' (ColumnSeries 'terminal-random-r256' MedianNs) -LogX
         Save-Plot 'column-mixed-edits' '64-tree short mixed trace' 'Rays per edit (log)' 'Latency (ns per publication, log)' (ColumnSeries 'local-batch16' MedianNs) -LogX -LogY
+        if ($g0Study) {
+            $backing = [ordered]@{ Sibling = @('Sibling arrays','ColumnsSibling'); ParentPacked = @('Packed rows','ColumnsCombined');
+                ParentPackedFields = @('Packed field reader','ColumnsPage'); ParentPackedPoints = @('Direct points only','ColumnsSeparate');
+                ParentTiled = @('Tiled scalar rows','ColumnsTiled'); ParentTiledFields = @('Direct tiled fields','ColumnsHybrid') }
+            Save-Plot 'prepared-field-scan' 'Presence masks by reader and layout' 'Populated child branches (log)' 'Latency (ns per parent, log)' (ColumnSeries 'mask-one-r256' MedianNs) -LogX -LogY
+            Save-Plot 'direct-point-lookup' 'Terminal probes by reader and layout' 'Populated child branches (log)' 'Latency (ns per probe)' (ColumnSeries 'terminal-random-r256' MedianNs) -LogX
+            Save-Plot 'reader-mixed-workload' '64-tree long scattered edit and ray trace' 'Rays per edit (log)' 'Latency (ns per publication, log)' (ColumnSeries 'long-scattered-batch16' MedianNs) -LogX -LogY
+        }
     }
     Write-Output $outputPath
     return

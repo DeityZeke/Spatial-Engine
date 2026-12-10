@@ -8,7 +8,7 @@ internal readonly record struct BrickChange(UInt128 Key, GridPoint Brick, BrickE
 
 // Publishable arrays are owned by one sibling range and never changed after publication.
 internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory memory, bool full)
-    : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>, ITreeRoot<PathCursor>, ITreeRoot<ParentColumnCursor>
+    : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>, ITreeRoot<PathCursor>, ITreeRoot<ParentColumnCursor>, ITreeRoot<ParentFieldCursor>
 {
     public Array Group { get; } = group;
     public GridBounds Bounds { get; } = bounds;
@@ -18,6 +18,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
     PageCursor ITreeRoot<PageCursor>.Cursor => new(Group);
     PathCursor ITreeRoot<PathCursor>.Cursor => new(Group);
     ParentColumnCursor ITreeRoot<ParentColumnCursor>.Cursor => new(Group);
+    ParentFieldCursor ITreeRoot<ParentFieldCursor>.Cursor => new(Group);
 
     public static SiblingTreeRoot? Update(SiblingTreeRoot? before, ReadOnlySpan<BrickChange> edits,
         GridPoint rootMin, int depth, int maxStep, TreePageMode pages, bool compress, ref TreeUpdateWork work, TreePublicationTrace? trace)

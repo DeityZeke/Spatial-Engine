@@ -92,6 +92,12 @@ internal sealed class SnapshotAccounting
             columns.Account(this);
             return;
         }
+        if (group is SingleResidentTerminal)
+        {
+            TerminalBytes += sizeof(ulong);
+            GroupHeaderEstimateBytes += 16;
+            return;
+        }
         GroupHeaderEstimateBytes += 24; // x64 CLR array header before per-element storage.
         if (group is ulong[] compact)
         {

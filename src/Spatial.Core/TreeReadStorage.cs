@@ -11,6 +11,7 @@ internal interface ITreeBranch
 internal interface ITreeCursor<TCursor, TBranch>
 {
     static virtual bool HasPaths => false;
+    static virtual bool UsesDirectFields => false;
     bool TryPath(int index, out PathPrefix prefix, out TCursor endpoint)
     {
         prefix = default;

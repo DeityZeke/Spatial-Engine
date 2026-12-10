@@ -818,7 +818,11 @@ The first release validates a mutable multiresolution voxel kernel. Later campai
 | R1.5 | Proof, limits and edit publication assurance | Replay the door trace across backends. Verify odd-level queries before and after publication, an unresolved prefix before a verified hit, bounded work and stable read views. |
 | R1.6 | Excavation, inter-chunk sparsity and rays-per-edit experiments | Save reference-checked traces and measure memory, directory traversal, publication and end-to-end query costs. |
 | R1.7 | Targeted comparison with native terminal layouts | Give promising backends room to use their preferred layouts. Evaluate optimizations one at a time where the measured workload warrants them. |
-| R1.8 | Standalone kernel release | Reproducible Release runs, viewer replay, documented limitations and a provisional backend decision for the measured workload. |
+| R1.8 | Provisional standalone kernel foundation | Independently usable build, reproducible correctness and performance evidence, viewer replay, documented limitations and provisional backend choices for measured workloads. |
+
+#### Provisional release and consumer feedback
+
+Preserve spatial addresses, coverage, proof and publication semantics as the foundation for consumers. Keep physical layout, access paths and provisional interfaces open to changes informed by the first real consumers. Use R1.7G composition evidence to select supported R1.8 configurations and document their workload limits.
 
 #### Initial implementation assignment (R1.0–R1.1)
 
@@ -834,7 +838,11 @@ Compare arbitrary geometry and exact intersections with a BVH reference. Add obj
 
 ### 15.3 R3 — Simulation demonstrators
 
+Wind is the preferred first consumer experiment. Start with a procedural field or evolving horizontal vector texture that owns its own resolution. The lattice supplies implicit sample positions at the consumer's preferred logical depth. Advance a sampling transform where possible, and measure evolving field data separately. Develop a small optional sampling contract alongside the module. Obstacle attenuation, diversion, permeability and localized flow corrections are subsequent experiments.
+
 Use the standalone kernel in limited weather, adaptive voxel lighting, light probe and acoustic experiments. Keep probe spacing, field footprint and ray inspection policy independently adjustable. Report accuracy, unresolved coverage, update cost and invalidation behavior against reference cases. Building, connectivity and further simulation experiments can grow from the same fixtures when they expose additional kernel requirements. The volume, container and moving-assembly fixtures in §6 and §8 are candidates for later experiments. Their implementation scope and acceptance criteria follow the workloads that justify them.
+
+Let each consumer offer a preferred granularity, usually a logical lattice depth. Lower values select coarser operation and higher values select finer operation. Keep storage, provider and sampling resolution, maximum refinement, cadence and fidelity independently configurable. A primary granularity setting can supply defaults. Measure actual occupied and active work because logical resolution describes potential coverage. Develop each consumer with isolated correctness, performance, viewer and integration evidence before combining it in a cohesive interactive voxel-world laboratory.
 
 ### 15.4 Deferred host integration
 

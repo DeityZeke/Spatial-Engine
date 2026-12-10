@@ -7,10 +7,10 @@ Start with [Current state and handoff](HANDOFF.md) when resuming work. These not
 | [Current state and handoff](HANDOFF.md) | Current checkpoint, verified setup and where to resume |
 | [Design decisions](DECISIONS.md) | Settled decisions, their rationale and issues still open |
 | [Ideas and experiments](IDEAS.md) | Specific fixtures, performance questions and future consumer experiments |
-| [R1.7G evaluation amendment](R1.7G_EVALUATION.md) | Absolute costs, complete workloads, optimization ablations and acceptance criteria |
-| [Future research](FUTURE_RESEARCH.md) | Domain composition, adaptive structural physics and query-driven spatial computing and rendering |
+| [R1.7G evaluation inventory](R1.7G_EVALUATION.md) | Absolute costs, complete workloads, compatibility, planned ablations and acceptance criteria |
+| [Future research](FUTURE_RESEARCH.md) | Provisional release, wind-first consumers, integrated simulation, domain composition, structural physics and rendering |
 | [Hierarchical component composition](COMPONENT_COMPOSITION.md) | R2/R3 component condensation, relative storage, rebasing and aggregate cache dependencies |
 
 Update these notes after a material decision, completed checkpoint, useful experiment or change in local setup. Preserve the rationale and link to the relevant proposal, fixture, report or commit when available. Label estimates and ideas separately from measurements. If a decision changes, record the reason so the next review can recover the history.
 
-Last updated 2026-12-09.
+Last updated 2026-12-10.

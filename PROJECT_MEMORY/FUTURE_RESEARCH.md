@@ -2,6 +2,16 @@
 
 Recorded 2026-12-09. Domain composition is R2/R3 research. Structural physics is R2/R3 or later consumer research. Query-driven spatial computing and hierarchical rendering are longer-term architectural research. See the [moving domains proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#62-construction-in-moving-domains-future-consumer) and the [checkpoint handoff](HANDOFF.md).
 
+## Provisional foundation and the first consumer
+
+R1.8 is an independently usable, documented and validated kernel foundation. Preserve its spatial semantics and correctness contracts while allowing interfaces, access mechanisms and physical choices to evolve as consumer requirements become concrete. Release selection follows the measured R1.7G combinations.
+
+Give each optional consumer a preferred operating granularity, usually a logical lattice depth with lower values coarser and higher values finer. Choose sensible defaults for independent component storage, provider resolution, sampling support, maximum refinement, update cadence and fidelity. Track allocated, active, changed and requested work independently of theoretical addressable volume.
+
+Start consumer research with wind. An independent procedural provider or evolving horizontal vector texture owns wind authority. Spatial nodes supply positions and footprints. The provider resolution and requested sample granularity can vary independently, with motion applied through a sampling transform when appropriate. Test time and revision consistency, filtering, bounds and sample parity. An optional sampling contract should grow from the first module so other consumers can sample wind without coupling to its implementation. Add obstacle attenuation, diversion, permeability and local flow corrections in dedicated later experiments.
+
+Build toward a cohesive interactive voxel-world simulation laboratory for wind, weather, temperature, water, lighting, moisture, materials, construction and structural behavior. Each module needs its own correctness fixtures, performance bounds and interactive diagnostics before integrated experiments measure real interactions, resource usage, isolation and scaling. The laboratory is a showcase for observable simulation and configurable fidelity. The kernel's longer-term API and storage choices should come from those measured interactions. See the [provisional release roadmap](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#15-release-campaigns-and-implementation-checkpoints).
+
 The R2/R3 roadmap also includes independent component resolutions, adaptive condensation, relative values and cache dependencies. [Hierarchical component composition and relative storage](COMPONENT_COMPOSITION.md)
 
 ## Spatial domain composition, merging and separation

@@ -3,7 +3,11 @@ using System.Runtime.CompilerServices;
 
 namespace SpatialLab;
 
-internal enum TreePageMode { None, OneLevel, TwoLevels, TwoLevelsEntries, ParentSeparate, ParentPacked, ParentTiled, ParentHybrid }
+internal enum TreePageMode
+{
+    None, OneLevel, TwoLevels, TwoLevelsEntries, ParentSeparate, ParentPacked, ParentTiled, ParentHybrid,
+    ParentPackedFields, ParentTiledFields, ParentHybridFields, ParentHybridSingle, ParentPackedPoints
+}
 
 internal readonly record struct PageBranch(ulong Presence, ulong Full, object Backing, int ChildBase) : ITreeBranch;
 
