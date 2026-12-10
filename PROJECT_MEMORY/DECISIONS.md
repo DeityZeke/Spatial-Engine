@@ -94,6 +94,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep the independent prepared signs, moving Morton, axis rows, octant rejection and child tables switches and measured blend for R1.7G. The blend uses signs, moving Morton, axis rows and child tables. Interpret the virtual octant test as conservative rejection. The row test checks the exact candidate interval after direction-specific bit ordering.
 - Keep R1.7E2 batched native mutation and R1.7F2 demand-driven aggregation as separate experiments. Preserve the fine-tunnel and aligned-cavity controls, and track inherited authority in cache dependencies. See the [R1.7F review](../docs/R1.7F.md).
 
+## R1.7F2 decisions
+
+- Keep optional aggregate maintenance outside the authoritative scalar kernel. Results over a footprint expose known occupancy, mixed tiles, moments and unavailable coverage with exact wide arithmetic.
+- Retain the bounded weak sidecar as a lab option. Publication identity minimizes child lookup overhead. Backing identity can reuse unchanged descendants when footprint, authority and semantic dependencies match. A cold fill, a capacity collision or contention between independent requests can dominate saved reductions.
+- Cache relative sums across uniform base changes only when exact additive semantics allow it. Include external identity, applicable revisions and mixed absolute overrides in effective validity. Retain immutable provider inputs for historical consumers.
+- Keep the separate grouped native mutation experiment and composition gates. See the [R1.7F2 results](../docs/R1.7F2.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

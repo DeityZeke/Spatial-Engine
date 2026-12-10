@@ -254,7 +254,7 @@ internal sealed class HierarchicalBrickGrid
             trace.RootReplaceTicks += Stopwatch.GetTimestamp() - start;
     }
 
-    private BrickEntry ReadStaged(GridPoint brick)
+    internal BrickEntry ReadStaged(GridPoint brick)
     {
         var before = Published;
         var key = TreeCoordinates.RootOf(brick, before.BrickDepth);

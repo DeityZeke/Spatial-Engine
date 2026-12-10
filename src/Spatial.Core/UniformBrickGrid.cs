@@ -48,7 +48,7 @@ internal sealed class UniformBrickGrid
         Change(address.Root, cell, 0, new Coverage(occupied ? CoverageKind.Full : CoverageKind.Empty));
     }
 
-    private Coverage Staged(GridPoint key) => _pending.TryGetValue(key, out var pending) ? pending : Published.Root(key);
+    internal Coverage Staged(GridPoint key) => _pending.TryGetValue(key, out var pending) ? pending : Published.Root(key);
 
     private void Change(GridPoint key, GridPoint cell, int targetShift, Coverage replacement)
     {

@@ -50,6 +50,10 @@ var tests = new (string Name, Action Run)[]
     ("Traversal lookup tables and signed axis rays across every local cell", TraversalExperimentTests.TablesAndAxisRows),
     ("Incremental Morton and octant rejection against independent tied and grazing rays", TraversalExperimentTests.MultiAxisAndTies),
     ("Traversal candidates preserve world proofs, work budgets and storage modes", TraversalExperimentTests.WorldProofsAndBudgets),
+    ("Optional aggregate policies against independent dense histories", AggregateExperimentTests.RandomizedPolicies),
+    ("Wide aggregate arithmetic, inherited coverage and retirement", AggregateExperimentTests.WideCoverage),
+    ("Aggregate backing reuse, synthetic dependencies and eviction", AggregateExperimentTests.Dependencies),
+    ("Aggregate concurrent readers and weak cache reclamation", AggregateExperimentTests.ConcurrencyAndReclamation),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

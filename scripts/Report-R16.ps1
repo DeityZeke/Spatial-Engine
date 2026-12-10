@@ -2,7 +2,8 @@
 param(
     [string] $InputPath = 'artifacts/r1.6-campaign.json',
     [string] $EditRecheckPath,
-    [string] $OutputDirectory = 'artifacts/r1.6-report'
+    [string] $OutputDirectory = 'artifacts/r1.6-report',
+    [string] $FrozenPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,12 +24,14 @@ $pathStudy = $evidence.Metadata.Checkpoint -eq 'R1.7C'
 $rootStudy = $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
+$aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $traversalStudy -or $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
     $OutputDirectory = if ($traversalStudy) { 'artifacts/r1.7f-report' } elseif ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
+if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
     $expected = @($workers | Where-Object Group -in @('E', 'F'))
@@ -61,6 +64,43 @@ function Median($values) {
     return ($sorted[$middle - 1] + $sorted[$middle]) / 2.0
 }
 
+if ($FrozenPath) {
+    $frozen = Read-Evidence $FrozenPath
+    $prior = @{}
+    foreach ($worker in $frozen.Workers) {
+        if ($worker.Status -ne 'Passed') { throw "Frozen worker $($worker.Backend)/$($worker.Group) did not pass." }
+        foreach ($case in $worker.Data.Cases) {
+            $prior["$($worker.Run)/$($worker.Group)/$($worker.Backend)/$($case.Case)/$($case.Axis)"] = $case
+        }
+    }
+    $pairsMatched = 0
+    $pairs = foreach ($worker in $workers) {
+        if ($worker.Status -ne 'Passed') { throw "Current worker $($worker.Backend)/$($worker.Group) did not pass." }
+        foreach ($case in $worker.Data.Cases) {
+            $key = "$($worker.Run)/$($worker.Group)/$($worker.Backend)/$($case.Case)/$($case.Axis)"
+            $old = $prior[$key]
+            if (!$old -or $old.Checksum -ne $case.Checksum -or $old.Operations -ne $case.Operations) {
+                throw "Frozen fixture mismatch at $key."
+            }
+            $pairsMatched++
+            [pscustomobject]@{ Group = $worker.Group; Backend = $worker.Backend; Case = $case.Case; Axis = $case.Axis
+                Checksum = $case.Checksum; FrozenNs = Median $old.NsPerOp; CurrentNs = Median $case.NsPerOp }
+        }
+    }
+    if ($pairsMatched -ne $prior.Count) { throw 'Frozen fixture count mismatch.' }
+    $summary = foreach ($group in $pairs | Group-Object Group,Backend,Case,Axis) {
+        $first = $group.Group[0]
+        $old = Median ($group.Group | Select-Object -ExpandProperty FrozenNs)
+        $new = Median ($group.Group | Select-Object -ExpandProperty CurrentNs)
+        [pscustomobject]@{ Group = $first.Group; Backend = $first.Backend; Case = $first.Case; Axis = $first.Axis
+            Runs = $group.Count; Checksum = $first.Checksum; FrozenNs = $old; CurrentNs = $new; DeltaNs = $new - $old
+            DeltaPercent = 100 * ($new - $old) / $old }
+    }
+    $summary | Export-Csv -LiteralPath (Join-Path $outputPath 'frozen-comparison.csv') -NoTypeInformation -Encoding UTF8
+    Write-Output "$pairsMatched frozen checksums matched across $($summary.Count) distinct case rows."
+    return
+}
+
 $points = foreach ($worker in $workers | Where-Object Status -eq 'Passed') {
     foreach ($case in $worker.Data.Cases) {
         [pscustomobject]@{ Group = $worker.Group; Backend = $worker.Backend; Run = $worker.Run; Case = $case }
@@ -73,6 +113,46 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
     $withinRunRange = $group.Group | ForEach-Object {
         $sample = $_.Case.NsPerOp | Measure-Object -Minimum -Maximum
         [Math]::Round(100 * ($sample.Maximum - $sample.Minimum) / (Median $_.Case.NsPerOp), 3)
+    }
+    if ($aggregateStudy) {
+        $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
+        $row = [ordered]@{
+            Group = $first.Group; Backend = $first.Backend; Case = $case.Case; Axis = $case.Axis
+            Runs = $runMedians.Count; Operations = $case.Operations; Checksum = $case.Checksum
+            MedianNs = Median $runMedians; RunMinNs = $runMedians[0]; RunMaxNs = $runMedians[-1]
+            SampleP90Ns = $samples[[int][Math]::Ceiling($samples.Count * 0.9) - 1]
+            MedianWithinRunRangePercent = Median $withinRunRange
+            CompleteUs = (Median $runMedians) / 1000
+            AllocatedBytes = Median ($group.Group | ForEach-Object { Median $_.Case.AllocatedBytesPerOp })
+            LifecycleNs = $null; SetupNs = $null; SetupAllocatedBytes = $null; StageNs = $null; PublicationNs = $null
+            OperationP50Ns = $null; OperationP95Ns = $null; OperationP99Ns = $null; CpuNsPerGroupIncludingSetup = $null
+            Roots = $case.Work.Trace.Roots; BricksPerRoot = $case.Work.Trace.Bricks; Depth = $case.Work.Trace.Depth
+            EditsPerPublication = $case.Work.Trace.Edits; Requests = $case.Work.Trace.Requests; CacheCapacity = $case.Work.Trace.Capacity
+        }
+        foreach ($field in @('CacheEntries', 'CacheBytes', 'PayloadBytes', 'IndexBytes', 'ScratchBytes', 'MandatoryAggregateBytes',
+            'BackingBytes', 'HistoricalBytes', 'HeldRevisions')) {
+            $row[$field] = if ($null -ne $case.Memory.$field) { Median ($group.Group | ForEach-Object { $_.Case.Memory.$field }) }
+        }
+        foreach ($field in @('Computations', 'Inspected', 'ChildHits', 'Checks', 'Hits', 'Misses', 'Evictions', 'DirtyWrites',
+            'ComponentComputations', 'RelativeReads')) {
+            $row[$field] = Median ($group.Group | ForEach-Object { $_.Case.Work.Timed.$field })
+            $row["Setup$field"] = if ($first.Group -eq 'Y') { Median ($group.Group | ForEach-Object { $_.Case.Work.Priming.$field }) }
+        }
+        if ($first.Group -eq 'Y') {
+            foreach ($field in @('SetupNs', 'SetupAllocatedBytes', 'StageNs', 'PublicationNs')) {
+                $row[$field] = Median ($group.Group | ForEach-Object { Median $_.Case.Work.$field })
+            }
+            $row.LifecycleNs = Median ($group.Group | ForEach-Object { Median $_.Case.Work.LifetimeNs })
+        } else {
+            foreach ($pct in @('P50', 'P95', 'P99')) {
+                $row["Operation${pct}Ns"] = Median ($group.Group | ForEach-Object { $_.Case.Work.$pct })
+            }
+            if ($case.Case -like 'parallel-*') {
+                $row.CpuNsPerGroupIncludingSetup = Median ($group.Group | ForEach-Object { Median $_.Case.Work.CpuNsPerGroupIncludingSetup })
+            }
+        }
+        [pscustomobject]$row
+        continue
     }
     $row = [ordered]@{
         Group = $first.Group; Backend = $first.Backend; Case = $case.Case; Axis = $case.Axis
@@ -344,6 +424,10 @@ function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [swi
         $area.AxisY.Title = $yTitle
         $area.AxisX.IsLogarithmic = $LogX.IsPresent
         $area.AxisY.IsLogarithmic = $LogY.IsPresent
+        if ($aggregateStudy -and $xTitle -eq 'Aggregate requests per publication') {
+            $area.AxisX.Minimum = 0
+            $area.AxisX.Interval = 4
+        }
         $area.AxisX.MajorGrid.Enabled = $false
         $area.AxisY.MajorGrid.LineColor = [Drawing.Color]::Gainsboro
         foreach ($axis in @($area.AxisX, $area.AxisY)) {
@@ -389,6 +473,36 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($aggregateStudy) {
+    $labels = [ordered]@{ Eager = 'Per-edit eager'; Batched = 'Batched eager'; OnDemand = 'Uncached demand';
+        CachedSnapshot = 'Snapshot cache'; Cached = 'Backing cache'; Hybrid = 'Hybrid' }
+    $paints = @{ Eager = '#b95319'; Batched = '#8053a5'; OnDemand = '#526580'; CachedSnapshot = '#2662a8';
+        Cached = '#13866a'; Hybrid = '#9e5062' }
+    foreach ($layout in @('OctreeIncremental', 'UniformOverlay')) {
+        $caption = if ($layout -eq 'OctreeIncremental') { 'Incremental octree' } else { 'Native overlay' }
+        $preset = if ($layout -eq 'OctreeIncremental') { 'octree' } else { 'overlay' }
+        $series = foreach ($mode in $labels.Keys) {
+            $variant = "$layout+$mode"
+            $colors[$variant] = $paints[$mode]
+            @{ Backend = $variant; Label = $labels[$mode]; X = 'Axis'; Y = 'CompleteUs'
+                Rows = @($rows | Where-Object { $_.Backend -eq $variant -and $_.Case -eq 'request-sweep' }) }
+        }
+        Save-Plot "$preset-request-sweep" "$caption complete workload" 'Aggregate requests per publication' 'Elapsed (microseconds per trace)' $series
+    }
+    $order = @{ first = 1; replace = 2; evict = 3; warm = 4; validate = 5 }
+    $captions = @{ first = 'Cold'; replace = 'Replaced root'; evict = 'Evicted'; warm = 'Warm'; validate = 'Validation' }
+    $phases = foreach ($mode in @('OnDemand', 'CachedSnapshot', 'Cached')) {
+        $variant = "OctreeIncremental+$mode"
+        @{ Backend = $variant; Label = $labels[$mode]; X = 'Order'; Y = 'MedianNs'; LabelField = 'Caption'
+            Rows = @($rows | Where-Object { $_.Backend -eq $variant -and $order.ContainsKey($_.Case) } | ForEach-Object {
+                [pscustomobject]@{ Order = $order[$_.Case]; Caption = $captions[$_.Case]; MedianNs = $_.MedianNs }
+            }) }
+    }
+    Save-Plot 'octree-request-phases' 'Incremental octree aggregate requests' 'Cache state' 'Latency (ns per request, log)' $phases -LogY
+    Write-Output $outputPath
+    return
 }
 
 if ($traversalStudy) {

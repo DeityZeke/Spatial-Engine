@@ -50,6 +50,11 @@ if (args is ["r1.7e-worker", var phaseE, var uniformVariant, var memoryE, var re
     Campaign.Run(phaseE, ComparedBackend.Octree, int.Parse(memoryE), int.Parse(residentE), incremental: true, uniform: layout);
     return;
 }
+if (args is ["r1.7f2-worker", var phaseF2, var aggregationVariant, _, var residentF2])
+{
+    CampaignAggregate.Run(phaseF2, aggregationVariant, int.Parse(residentF2));
+    return;
+}
 if (args is ["r1.7f-worker", var phaseF, var traversalVariant, var memoryF, var residentF])
 {
     var policy = traversalVariant.Split('+');
