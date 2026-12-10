@@ -20,6 +20,8 @@ For the fixed balanced edit, hash 256 at 16,384 roots reduced page-writer edit-t
 
 R1.7E is the next proposed checkpoint and requires separate authorization. Isolate coarse uniform coverage and sparse authoritative overlays with fixed root routing, directory and terminal policies within each pair. Include explicit air over a full base, carving and refill, unavailable seams, odd-depth caps, historical readers and mixed workloads. Persistent root indexing, demand-driven caching and optional observation consumers remain separate experiments.
 
+The [R1.7G evaluation amendment](R1.7G_EVALUATION.md) governs absolute cost accounting, measured crossovers and composition evidence when that campaign is reached. The [future research agenda](FUTURE_RESEARCH.md) records moving-domain composition, adaptive structural physics and query-driven spatial computing and rendering for later research.
+
 Keep the [R1.7B](../docs/R1.7B.md) reader and compact page controls. Compact two-level pages lowered full-size live memory and raised the worker peak from 678 to 830 MiB. The 256-local-edit latency regression persists even with small actual page writes. The [R1.7A](../docs/R1.7A.md) baseline isolates local maintenance and the [R1.6](../docs/R1.6.md) baseline records wider resident and query behavior. Retain the R1.3 2.84 µs sample and R1.5 reproduction at 1.41–1.45 µs in the [historical reconciliation](../docs/R1.5.md).
 
 ## Kickoff boundary

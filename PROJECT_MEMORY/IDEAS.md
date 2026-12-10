@@ -12,9 +12,9 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 | R1.7C | Completed. Opt-in compressed siblings preserve exact and capped proofs and immutable readers. Keep the L depth sweep, K sparse roots, I dense residents and E/M edit regressions when revisiting path selection. |
 | R1.7D | Completed. The midpoint index is opt-in for sparse axis-aligned rays over stable root membership. Preserve DDA for dense, short and multi-axis cases and the median control for future membership or spatial-pruning experiments. |
 | R1.7E | Test uniform regions, splitting/recompression and sparse authoritative overlays, including explicit removal over a full base. |
-| R1.7F | Compare traversal order, virtual octants and invariant lookup templates in end-to-end queries. Use the R1.7B arithmetic/table screen as a control. |
+| R1.7F | Compare traversal order, virtual octants and invariant lookup templates in end-to-end queries. Use the R1.7B arithmetic/table screen as a control. Coherent traversal and reusable parent-derived computations are relevant [research candidates](FUTURE_RESEARCH.md#kernel-and-execution-research). |
 | R1.7F2 | Compare eager and demand-driven optional aggregates against the measured incremental baseline. Keep versioned dependency and reader-safety cases explicit. |
-| R1.7G | Rerun the full mixed, read, storage and correctness campaign on the retained experiments. |
+| R1.7G | Rerun the full mixed, read, storage and correctness campaign on the retained experiments. Apply the [evaluation amendment](R1.7G_EVALUATION.md) to absolute costs, amortization, measured crossovers and ablations of combined configurations. |
 
 The page experiment shows why placement belongs in every storage comparison. Dense resident strips amortize two-level page headers well. A world of one-brick roots pays the wrappers repeatedly. Use both workloads when changing page capacities or adding dense ranges.
 
@@ -80,6 +80,8 @@ Track residency, activity, observation, preparation and consumption independentl
 - **Construction in a moving domain.** Rotate a populated assembly. Verify unchanged local addresses and compare transformed ray hits against a world-space reference. Then remove a connector and compare connectivity and aggregate mass properties with an independent rebuild. Keep rigid motion separate from edits to the local lattice.
 - **Fields and propagation.** Weather can update provider time or position without mutating topology. For probes, sweep spacing, sample footprint and ray inspection independently. Test light removal, thin-wall leakage and a door edit. Acoustics begins with direct path obstruction and transmission before reflections.
 - **Combined visual laboratory.** Implement and validate individual scenarios first. A moving submarine was proposed as a later combined test for structural edits, sealed compartments, water ingress, lighting, acoustic occlusion and environmental sampling. Keep each constituent benchmark runnable so it can explain a cost in the combined scenario.
+
+The [future research agenda](FUTURE_RESEARCH.md) records explicit composition and transfer between moving domains, adaptive structural simulation, and query-driven spatial computing and rendering. These are later experiments with independent acceptance criteria.
 
 ## Module comparisons and visual diagnostics
 
