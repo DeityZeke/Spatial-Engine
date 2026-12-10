@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -17,7 +17,8 @@ param(
     [switch] $R17F,
     [string[]] $Variants,
     [switch] $NoBuild,
-    [switch] $R17F2
+    [switch] $R17F2,
+    [switch] $R17E2
 )
 
 $ErrorActionPreference = 'Stop'
@@ -94,6 +95,24 @@ if ($R17F2) {
     })
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('Y','Z') }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7f2-campaign.json' }
+}
+if ($R17E2) {
+    $checkpoint = 'R1.7E2'
+    $workerCommand = 'r1.7e2-worker'
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AA') }
+    if ($Groups -contains 'AB' -and $Groups.Count -ne 1) { throw 'Run the aggregate interaction matrix separately with -Groups AB.' }
+    if ($Groups -contains 'AB') {
+        $backends = @(foreach ($layout in 'OverlayEager', 'OverlayGrouped') {
+            foreach ($policy in 'None', 'OnDemand', 'Batched', 'Cached', 'Eager') {
+                if ($layout -eq 'OverlayEager' -or $policy -ne 'Eager') { "$layout+$policy" }
+            }
+        })
+    } else {
+        $backends = @('OctreeIncremental','SplitEager','OverlayEager','SplitRuns','OverlayRuns','SplitGrouped','OverlayGrouped','OverlayTransient','OverlayMaskSummary')
+    }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) {
+        $ReportPath = if ('AB' -in $Groups) { 'artifacts/r1.7e2-aggregate.json' } else { 'artifacts/r1.7e2-campaign.json' }
+    }
 }
 if ($Variants) {
     foreach ($variant in $Variants) {

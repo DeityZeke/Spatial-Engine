@@ -101,6 +101,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Cache relative sums across uniform base changes only when exact additive semantics allow it. Include external identity, applicable revisions and mixed absolute overrides in effective validity. Retain immutable provider inputs for historical consumers.
 - Keep the separate grouped native mutation experiment and composition gates. See the [R1.7F2 results](../docs/R1.7F2.md).
 
+## R1.7E2 decisions
+
+- Keep immediate native mutation as the default. Terminal runs and grouped staging are independent opt-in writers that publish the established split or overlay format.
+- Preserve chronological coarse and fine authority. Reuse a terminal with equal occupied and unavailable words. Reuse a branch with identical resolved effective children. A canceled mixed-root batch may keep the original snapshot and revision.
+- Keep scratch lifetime and exact mask-plane summary reduction separate from path deduplication. Measure independent roots, one-tile runs, initial scratch, and the grouped publication bottleneck alongside coherent edits.
+- Support uncached, batched and backing-keyed optional aggregates on grouped publication. Per-edit eager aggregates retain the immediate path. See the [R1.7E2 results](../docs/R1.7E2.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

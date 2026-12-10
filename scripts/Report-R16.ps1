@@ -25,6 +25,7 @@ $rootStudy = $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
+$batchStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E2'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $traversalStudy -or $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
@@ -32,6 +33,7 @@ if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('
     $OutputDirectory = if ($traversalStudy) { 'artifacts/r1.7f-report' } elseif ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
+if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7e2-report' }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
     $expected = @($workers | Where-Object Group -in @('E', 'F'))
@@ -113,6 +115,47 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
     $withinRunRange = $group.Group | ForEach-Object {
         $sample = $_.Case.NsPerOp | Measure-Object -Minimum -Maximum
         [Math]::Round(100 * ($sample.Maximum - $sample.Minimum) / (Median $_.Case.NsPerOp), 3)
+    }
+    if ($batchStudy) {
+        $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
+        $row = [ordered]@{
+            Group = $first.Group; Backend = $first.Backend; Case = $case.Case; Axis = $case.Axis
+            Runs = $runMedians.Count; Operations = $case.Operations; Checksum = $case.Checksum
+            CompleteNs = Median $runMedians; RunMinNs = $runMedians[0]; RunMaxNs = $runMedians[-1]
+            SampleP90Ns = $samples[[int][Math]::Ceiling($samples.Count * 0.9) - 1]
+            MedianWithinRunRangePercent = Median $withinRunRange
+            AllocatedBytes = Median ($group.Group | ForEach-Object { Median $_.Case.AllocatedBytesPerOp })
+            Depth = $case.Work.MaxDepth; Edits = $case.Work.Edits; Rays = $case.Work.Queries
+            HeldRevisions = $case.Work.Retained; Requests = $case.Work.Requests; TerminalRuns = $case.Work.TerminalRuns
+            RetainedIdentity = $case.Work.RetainedIdentity
+        }
+        foreach ($field in 'SetupNs','InitStageNs','SetupBytes','StageBytes','PublishBytes','StageNs','PublishNs','EditToVisibleNs','QueryNsPerRay','AggregateNs') {
+            $row[$field] = Median ($group.Group | ForEach-Object { Median $_.Case.Work.$field })
+        }
+        $row.EditToVisibleUs = $row.EditToVisibleNs / 1000
+        $row.CompleteUs = $row.CompleteNs / 1000
+        foreach ($field in 'P95VisibleNs','P99VisibleNs') {
+            $row[$field] = Median ($group.Group | ForEach-Object { $_.Case.Work.$field })
+        }
+        foreach ($field in 'Descriptors','Terminals','BackingBytes','SharedBytes','HistoricalBytes','StagingPeak','PublishPeak','ReclaimedBytes','CacheBytes') {
+            $row[$field] = Median ($group.Group | ForEach-Object { $_.Case.Memory.$field })
+        }
+        foreach ($field in 'ResolveNs','TerminalNs','CondenseNs','SummaryNs','ReconstructNs','DirectoryNs') {
+            $row["Diagnostic$field"] = if ($case.Work.Profile) { Median ($group.Group | ForEach-Object { $_.Case.Work.Profile.$field }) }
+        }
+        foreach ($field in 'Authored','Redundant','Superseded','RepaintedCells','DirtyBranches','DirtyTerminals','ChangedFootprints',
+            'RestoredTerminals','ReusedChildren','Summaries','StagedNodes','ScratchGrowths','RootsChanged','PeakScratchBytes','RetainedScratchBytes') {
+            $row[$field] = if ($case.Work.Profile) { Median ($group.Group | ForEach-Object { $_.Case.Work.Batch.$field }) }
+        }
+        foreach ($field in 'BranchesWritten','SlotsWritten','TerminalsWritten','Splits','Collapses','RedundantOverridesRemoved','DirectoryEntriesCopied') {
+            $row["Carve$field"] = $case.Work.Carve.$field
+            $row["Refill$field"] = $case.Work.Refill.$field
+        }
+        foreach ($field in 'Computations','Inspected','ChildHits','Checks','Hits','Misses','Evictions','DirtyWrites') {
+            $row["Aggregate$field"] = Median ($group.Group | ForEach-Object { $_.Case.Work.Aggregate.$field })
+        }
+        [pscustomobject]$row
+        continue
     }
     if ($aggregateStudy) {
         $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
@@ -473,6 +516,29 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($batchStudy) {
+    if ($rows[0].Group -eq 'AA') {
+        $variants = [ordered]@{ OctreeIncremental = 'Explicit octree'; OverlayEager = 'Immediate overlay';
+            OverlayRuns = 'Terminal runs'; OverlayGrouped = 'Grouped overlay'; OverlayMaskSummary = 'Grouped plus mask bounds' }
+        $colors.OctreeIncremental = '#525d68'
+        $colors.OverlayEager = '#b95319'
+        $colors.OverlayRuns = '#8053a5'
+        $colors.OverlayGrouped = '#2662a8'
+        $colors.OverlayMaskSummary = '#13866a'
+        function BatchSeries($case, $x, $y) {
+            foreach ($variant in $variants.Keys) {
+                @{ Backend = $variant; Label = $variants[$variant]; X = $x; Y = $y
+                    Rows = @($rows | Where-Object { $_.Backend -eq $variant -and $case -contains $_.Case }) }
+            }
+        }
+        Save-Plot 'neighbor-sweep' 'Neighboring excavation' 'Authored edits per publication (log)' 'Edit to visible (microseconds, log)' (BatchSeries 'neighbor-sweep' Axis EditToVisibleUs) -LogX -LogY
+        Save-Plot 'scatter-sweep' 'Scattered excavation' 'Authored edits per publication (log)' 'Edit to visible (microseconds, log)' (BatchSeries 'scatter-sweep' Axis EditToVisibleUs) -LogX -LogY
+        Save-Plot 'tunnel-rays' 'Fine tunnel with scalar rays' 'Rays per publication (log)' 'Complete latency (microseconds)' (BatchSeries 'tunnel-rays' Axis CompleteUs) -LogX
+    }
+    Write-Output $outputPath
+    return
 }
 
 if ($aggregateStudy) {

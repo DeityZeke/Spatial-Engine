@@ -198,6 +198,11 @@ public partial class LatticeViewer : Control
             }
             if (argument == "--uniform-carve")
                 _uniformLab.CarveForCapture();
+            if (argument is "--mutation-staged" or "--mutation-tunnel" or "--mutation-canceled")
+            {
+                tabs.CurrentTab = 3;
+                _uniformLab.ShowBatch(argument == "--mutation-canceled", argument != "--mutation-staged");
+            }
             if (argument is "--aggregates" or "--aggregate-context")
             {
                 tabs.CurrentTab = 4;
@@ -315,7 +320,7 @@ public partial class LatticeViewer : Control
         bool aggregatePassed = aggregateLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, shared scenarios, native uniform excavation and aggregate history checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, shared scenarios, native excavation, grouped mutation and aggregate history checked on fixture 0x{_block.Mask:X16}.");
         else
             GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | native uniform {uniformPassed} | aggregates {aggregatePassed}");
         GetTree().Quit(passed ? 0 : 1);

@@ -55,6 +55,11 @@ if (args is ["r1.7f2-worker", var phaseF2, var aggregationVariant, _, var reside
     CampaignAggregate.Run(phaseF2, aggregationVariant, int.Parse(residentF2));
     return;
 }
+if (args is ["r1.7e2-worker", var phaseE2, var mutationVariant, _, _])
+{
+    CampaignUniformBatch.Run(phaseE2, mutationVariant);
+    return;
+}
 if (args is ["r1.7f-worker", var phaseF, var traversalVariant, var memoryF, var residentF])
 {
     var policy = traversalVariant.Split('+');

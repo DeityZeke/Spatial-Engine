@@ -6,6 +6,7 @@ internal sealed class AggregateMaintenance
 {
     private readonly HierarchicalBrickGrid? _explicit;
     private readonly UniformBrickGrid? _native;
+    private readonly BatchedUniformBrickGrid? _grouped;
     private readonly Dictionary<GridPoint, (RegionAggregate Coverage, RegionAggregate Moments)>? _perEdit;
     private readonly HashSet<GridPoint>? _dirty;
     private AggregateWork _stage;
@@ -19,6 +20,11 @@ internal sealed class AggregateMaintenance
 
     public AggregateMaintenance(UniformBrickGrid writer, AggregatePolicy policy, AggregateIdentity identity, int capacity)
         : this(policy, identity, capacity) => _native = writer;
+
+    public AggregateMaintenance(BatchedUniformBrickGrid writer, AggregatePolicy policy, AggregateIdentity identity, int capacity)
+        : this(policy == AggregatePolicy.Eager
+            ? throw new ArgumentException("Per-edit eager aggregation requires materialized staged backing.", nameof(policy))
+            : policy, identity, capacity) => _grouped = writer;
 
     private AggregateMaintenance(AggregatePolicy policy, AggregateIdentity identity, int capacity)
     {
@@ -34,7 +40,8 @@ internal sealed class AggregateMaintenance
 
     public AggregatePolicy Policy { get; }
     public AggregateReader Reader { get; }
-    public AggregateView Published => _native is { } native ? new(native.Published) : new(_explicit!.Published);
+    public AggregateView Published => _grouped is { } grouped ? new(grouped.Published)
+        : _native is { } native ? new(native.Published) : new(_explicit!.Published);
     // Reserved entries and buckets. Excludes the fixed x64 collection and array wrappers.
     public long ScratchBytes => 228L * (_perEdit?.Capacity ?? 0) + 36L * (_dirty?.Capacity ?? 0);
 
@@ -55,6 +62,20 @@ internal sealed class AggregateMaintenance
 
     private void SetExplicitOrBrick(GridPoint brick, BrickEntry entry)
     {
+        if (_grouped is { } grouped)
+        {
+            BrickCoordinates.ValidateBrick(brick);
+            var lattice = grouped.Published.Lattice;
+            var address = lattice.ResolveFinest(BrickCoordinates.MinCell(brick), lattice.MaxDepth - 2);
+            if (entry.Nonresident)
+                SetRegion(address, CoverageKind.Unavailable);
+            else
+            {
+                grouped.SetBrick(brick, entry.Block);
+                MarkDirty(address.Root);
+            }
+            return;
+        }
         if (_native is { } native)
         {
             if (entry.Nonresident)
@@ -124,6 +145,12 @@ internal sealed class AggregateMaintenance
 
     public void SetRegion(CellAddress address, CoverageKind authority)
     {
+        if (_grouped is { } grouped)
+        {
+            grouped.SetRegion(address, authority);
+            MarkDirty(address.Root);
+            return;
+        }
         var native = _native ?? throw new InvalidOperationException("Coarse authority requires native coverage.");
         if (_perEdit is null && _dirty is null)
         {
@@ -148,14 +175,21 @@ internal sealed class AggregateMaintenance
                 Reader.ReadStagedNative(next, shift, AggregateKind.Moments, ref _stage));
             _stage.DirtyWrites++;
         }
-        else if (_dirty!.Add(root))
+        else
+            MarkDirty(root);
+    }
+
+    private void MarkDirty(GridPoint root)
+    {
+        if (_dirty?.Add(root) == true)
             _stage.DirtyWrites++;
     }
 
     public AggregateView Publish(out AggregateWork staging, out AggregateWork maintenance)
     {
         var before = Published;
-        AggregateView view = _native is { } native ? new(native.Publish()) : new(_explicit!.Publish());
+        AggregateView view = _grouped is { } grouped ? new(grouped.Publish())
+            : _native is { } native ? new(native.Publish()) : new(_explicit!.Publish());
         maintenance = default;
         staging = _stage;
         _stage = default;

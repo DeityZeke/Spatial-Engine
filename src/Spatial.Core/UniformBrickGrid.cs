@@ -50,6 +50,9 @@ internal sealed class UniformBrickGrid
 
     internal Coverage Staged(GridPoint key) => _pending.TryGetValue(key, out var pending) ? pending : Published.Root(key);
 
+    internal void SetTerminal(GridPoint root, GridPoint min, UniformWords words) =>
+        Change(root, min, 2, MakeTerminal(words.Occupied, words.Unavailable, ref _work));
+
     private void Change(GridPoint key, GridPoint cell, int targetShift, Coverage replacement)
     {
         var before = Published;
@@ -162,7 +165,7 @@ internal sealed class UniformBrickGrid
         return new Coverage(CoverageKind.Mixed, new UniformBranch(basis, explicitChildren, children, summary, covered));
     }
 
-    private static Coverage MakeTerminal(ulong occupied, ulong unavailable, ref UniformEditWork work)
+    internal static Coverage MakeTerminal(ulong occupied, ulong unavailable, ref UniformEditWork work)
     {
         if (occupied == ulong.MaxValue)
             return new Coverage(CoverageKind.Full);

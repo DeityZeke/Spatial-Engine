@@ -1,10 +1,14 @@
 # Current state and handoff
 
-Updated 2026-12-09.
+Updated 2026-12-10.
 
 ## Last completed work
 
 The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
+
+R1.7E2 reached its review boundary. The [R1.7E2 review](../docs/R1.7E2.md) records 57 correctness groups, 98 workers across the primary, aggregate and frozen comparisons, 1,172 matched frozen checksums and a Godot editor/viewer smoke. The opt-in controls include a single active terminal run, grouped trie reconstruction for split and overlay, and independent overlay ablations for scratch retention and exact mask bounds. The Uniform regions tab compares staged authority, reconstructed groups and held publications.
+
+For the 64-cell tunnel, the immediate overlay takes 126.34 µs edit-to-visible, the grouped overlay 10.56 µs, and grouped with mask bounds 6.90 µs. The explicit control takes 7.80 µs. Native overlay backing stays at 3,188 B. At 128 rays the complete trace remains slower than explicit, at 98.34 versus 81.37 µs. The aligned cavity retains its native advantage. Terminal runs win the single-tile and repeat-one-cell controls. Grouping loses on 128 independent roots and retains 95,876 B of scratch on that trace. A fully canceled mixed root can preserve snapshot identity and valid optional aggregate results. Per-edit eager aggregation requires the immediate writer.
 
 R1.7F2 reached its review boundary. The [review and evidence](../docs/R1.7F2.md) record 53 passing correctness groups, 84 aggregate workers, 48 frozen/current scalar and native workers, 966 matched frozen case checksums and the Godot smoke. The optional sidecar compares per-edit eager, batched eager, uncached demand, snapshot cache, backing cache and hybrid policies on the explicit incremental octree and native overlay. Existing authoritative summaries stay in the spatial kernel. Optional results distinguish known occupied, known empty and unavailable coverage. A synthetic signed component tests relative, absolute and provider-dependent authority.
 
@@ -30,7 +34,7 @@ The accepted [R1.7B2 review](../docs/R1.7B2.md) records 37 passing correctness g
 
 For the fixed balanced edit, hash 256 at 16,384 roots reduced page-writer edit-to-visible time from 301.71 to 1.81 µs. At 65,536 roots it reduced 1,440.73 to 4.28 µs and transferred 275 instead of 65,536 root entries. Eight held versions at 16,384 roots added 43.6 instead of 6,024 KiB of shared-aware backing. Forced hash collisions raised the same candidate to 208.63 µs at 16,384 roots. Partition lookup adds cost, especially to missing-root points. Keep hash 256 opt-in, preserve hash 64 and spatial 256 as controls, and retain the flat default.
 
-[R1.7E2](IDEAS.md#batched-native-uniform-mutation-r17e2) is the proposed subsequent checkpoint and requires separate authorization before R1.7G composition assurance. It groups terminal edits, deduplicates dirty ancestor writes and defers condensation. Preserve the fine tunnel, aligned cavity, no-observation and retained-reader controls. A separate opt-in comparison should test how grouped native mutation changes optional aggregate stage and publication costs. Persistent root indexing and optional consumers remain separate experiments.
+R1.7G composition assurance is the proposed subsequent checkpoint and requires separate authorization. Preserve the matched writer and traversal controls, optional aggregate states, fine tunnel, aligned cavity, independent roots and retained-reader cases. Persistent root indexing and optional consumers remain separate experiments.
 
 The [R1.7G evaluation amendment](R1.7G_EVALUATION.md) governs absolute cost accounting, measured crossovers and composition evidence when that campaign is reached. The [future research agenda](FUTURE_RESEARCH.md) records moving-domain composition, adaptive structural physics and query-driven spatial computing and rendering. The [component composition addenda](COMPONENT_COMPOSITION.md) preserve independent resolutions, reversible condensation, relative deltas and aggregate dependencies for R2/R3, with cache cases linked from R1.7F2.
 
