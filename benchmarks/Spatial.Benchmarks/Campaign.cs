@@ -7,7 +7,8 @@ using System.Text.Json.Serialization;
 namespace SpatialLab;
 
 internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
-    RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy, RootAccelerationMode acceleration, bool rootStudy)
+    RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy, RootAccelerationMode acceleration, bool rootStudy,
+    UniformLayout? uniform)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -17,10 +18,10 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
 
     public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false,
-        RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false)
+        RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false, UniformLayout? uniform = null)
     {
         var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy,
-            acceleration, rootStudy);
+            acceleration, rootStudy, uniform);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -39,6 +40,9 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "N": worker.RootSpacing(); break;
             case "O": worker.RootPopulations(); break;
             case "P": worker.RootMembershipEdits(); break;
+            case "Q": worker.UniformReads(); break;
+            case "R": worker.UniformEdits(); break;
+            case "S": worker.UniformExtreme(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -47,7 +51,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress,
-            Acceleration = acceleration, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Acceleration = acceleration, UniformLayout = uniform, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new

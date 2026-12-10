@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -13,6 +13,7 @@ param(
     [switch] $R17B2,
     [switch] $R17C,
     [switch] $R17D,
+    [switch] $R17E,
     [string[]] $Variants,
     [switch] $NoBuild
 )
@@ -63,6 +64,14 @@ if ($R17D) {
     if (!$Variants) { $backends = $matched }
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('A','D','N','O','P') }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7d-campaign.json' }
+}
+if ($R17E) {
+    $checkpoint = 'R1.7E'
+    $workerCommand = 'r1.7e-worker'
+    $backends = @('OctreeIncremental','UniformSplit','UniformOverlay')
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('Q','R') }
+    if (!$Variants -and 'S' -in $Groups) { $backends = @('UniformSplit','UniformOverlay') }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7e-campaign.json' }
 }
 if ($Variants) {
     foreach ($variant in $Variants) {
@@ -156,7 +165,8 @@ try {
                         } else {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
-                                $sourceBackend = if ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
+                                $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
+                                    elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"

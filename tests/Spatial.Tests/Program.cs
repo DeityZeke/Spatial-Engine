@@ -44,6 +44,9 @@ var tests = new (string Name, Action Run)[]
     ("Root index completeness, candidate order and capped DDA parity", RootAccelerationTests.CompletenessAndOrdering),
     ("Root index signed extremes, finite work budgets and sparse proof parity", RootAccelerationTests.ExtremeBudgetsAndProofs),
     ("Root index immutable membership, rejected edits and historical readers", RootAccelerationTests.PublicationAndReaders),
+    ("Native uniform authority, wide volume and repeated collapse", UniformCoverageTests.AuthorityAndBounds),
+    ("Split and inherited coverage against explicit trees and the oracle", UniformCoverageTests.BoundedOracle),
+    ("Uniform seams, partial nonresidency, budgets and retained readers", UniformCoverageTests.SeamsPartialUnknownAndReaders),
     ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
 };
 

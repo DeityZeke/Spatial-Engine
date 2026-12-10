@@ -80,6 +80,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Retain the spatial midpoint index for sparse, stable-membership workloads and the median BVH as the comparison. Carry dense, early-hit, diagonal and high-membership-edit traces forward. See the [R1.7D review](../docs/R1.7D.md).
 - Reserve R1.7E for coarse uniform coverage, sparse authoritative modifications and their effect on proof, write cost and retained readers. Hold root routing, directory and local storage policies fixed within matched cases.
 
+## R1.7E decisions
+
+- Native occupancy uses tagged uniform authority, bounded mixed terminals and immutable replacement paths. The split control stores all eight child slots in a mixed branch. Inherited overrides store only exceptions and preserve explicit air and unavailability under a solid base.
+- The native reader charges actual logical root and child inspections. Reached uniform authority can prove any hit or classification at a coarse level. Closest-hit identity requires a fine inspection cap and uses the existing cell stepper directly inside verified solid coverage.
+- Keep logical represented, occupied and unavailable totals separate from physical descriptor slots and allocated mixed terminals. Use `UInt128` inside a root and `BigInteger` for world totals. Account for shared backing by reference.
+- Retain both native layouts as opt-in experimental controls. Keep generalized component inheritance, relative value storage and aggregate rebasing in the [R2/R3 roadmap](COMPONENT_COMPOSITION.md). Use the [R1.7E review](../docs/R1.7E.md) to carry per-cell staging and fragmented cases into later composition measurements.
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

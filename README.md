@@ -103,6 +103,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -
 
 The [R1.7D review](docs/R1.7D.md) compares optional root indexes with the default root stepper. In **Scenarios**, choose **Root spacing** and **64-tree · Root index**. Toggle **Root index** to see candidate order and skipped spans. Toggle **Coverage** to see each root's tighter published bounds.
 
+### R1.7E uniform-region experiment
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R16.ps1 -R17E
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Report-R16.ps1 -InputPath artifacts/r1.7e-campaign.json
+~~~
+
+The [R1.7E review](docs/R1.7E.md) compares explicit occupancy, split uniform coverage and inherited overrides. Open **Uniform regions** for the 1,024³ lab or select **Native excavation** from the existing Excavation scenario. The inspector reports represented cells and physical storage independently.
+
 ## Viewer
 
 Use Godot 4.7.2 .NET. Set `$godotDir` to the extracted Godot directory. The [local setup note](PROJECT_MEMORY/HANDOFF.md#local-setup) records the verified installation.

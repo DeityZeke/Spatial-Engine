@@ -38,6 +38,18 @@ if (args is ["r1.7a-worker", var phase, var implementation, var memoryBudget, va
         incremental, publicationStudy: true);
     return;
 }
+if (args is ["r1.7e-worker", var phaseE, var uniformVariant, var memoryE, var residentE])
+{
+    UniformLayout? layout = uniformVariant switch
+    {
+        "UniformSplit" => UniformLayout.Split,
+        "UniformOverlay" => UniformLayout.Overlay,
+        "OctreeIncremental" => null,
+        _ => throw new ArgumentException("Unknown uniform coverage variant.")
+    };
+    Campaign.Run(phaseE, ComparedBackend.Octree, int.Parse(memoryE), int.Parse(residentE), incremental: true, uniform: layout);
+    return;
+}
 if (args is ["r1.7b-worker" or "r1.7b2-worker" or "r1.7c-worker" or "r1.7d-worker", var phaseB, var variant, var memoryB, var residentB])
 {
     RootAccelerationMode acceleration = RootAccelerationMode.None;

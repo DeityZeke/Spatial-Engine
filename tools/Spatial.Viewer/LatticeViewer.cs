@@ -27,6 +27,7 @@ public partial class LatticeViewer : Control
     private RayLab _rayLab = null!;
     private DoorLab _doorLab = null!;
     private ScenarioLab _scenarioLab = null!;
+    private UniformLab _uniformLab = null!;
     private int _x;
     private int _z;
 
@@ -142,7 +143,15 @@ public partial class LatticeViewer : Control
         var scenarioPage = new VBoxContainer { Name = "Scenarios" };
         scenarioPage.AddThemeConstantOverride("separation", 8);
         tabs.AddChild(scenarioPage);
-        _scenarioLab = new ScenarioLab(scenarioPage);
+        _scenarioLab = new ScenarioLab(scenarioPage, () =>
+        {
+            tabs.CurrentTab = 3;
+            _uniformLab.ShowExcavation();
+        });
+        var uniformPage = new VBoxContainer { Name = "Uniform regions" };
+        uniformPage.AddThemeConstantOverride("separation", 8);
+        tabs.AddChild(uniformPage);
+        _uniformLab = new UniformLab(uniformPage);
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
@@ -172,6 +181,13 @@ public partial class LatticeViewer : Control
             }
             if (argument == "--scenario-edit")
                 _scenarioLab.PublishFirstEdit();
+            if (argument == "--uniform-region")
+            {
+                tabs.CurrentTab = 3;
+                _uniformLab.ShowLarge();
+            }
+            if (argument == "--uniform-carve")
+                _uniformLab.CarveForCapture();
             if (argument == "--root-index")
             {
                 tabs.CurrentTab = 2;
@@ -275,11 +291,12 @@ public partial class LatticeViewer : Control
         _toggle.EmitSignal(BaseButton.SignalName.Pressed);
         bool doorPassed = _doorLab.Verify();
         bool scenariosPassed = _scenarioLab.Verify();
-        passed = passed && changed && rayPassed && doorPassed && scenariosPassed && _block == KickoffFixture.CreateBlock();
+        bool uniformPassed = _uniformLab.Verify();
+        passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door and shared scenarios checked across backends on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, shared scenarios and native uniform excavation checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | native uniform {uniformPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

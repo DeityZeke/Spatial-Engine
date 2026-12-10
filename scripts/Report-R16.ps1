@@ -21,11 +21,12 @@ $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
 $pathStudy = $evidence.Metadata.Checkpoint -eq 'R1.7C'
 $rootStudy = $evidence.Metadata.Checkpoint -eq 'R1.7D'
+$uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
-if ($publicationStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
+if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
+    $OutputDirectory = if ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -210,6 +211,32 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
             $row[$name] = if ($case.Work.Diagnostic) { Median ($group.Group | ForEach-Object { $_.Case.Work.Diagnostic.$name }) }
         }
     }
+    if ($uniformStudy) {
+        $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
+        $row.SampleP90Ns = $samples[[int][Math]::Ceiling($samples.Count * .9) - 1]
+        foreach ($name in @('OccupiedCells','RepresentedCells','UnavailableCells','Roots','Descriptors','Terminals','UniformSlots',
+                'NonemptyBases','Overrides','PhysicalBytes','TheoreticalAllRootPayloadBytes')) { $row[$name] = $case.Memory.$name }
+        foreach ($name in @('RootTests','NodeVisits','ChildTests','ClipTests','TerminalLoads','LocalSteps','Queries','Edits','Retained','HistoricalBytes','CurrentBytes')) {
+            $row[$name] = $case.Work.$name
+        }
+        foreach ($name in @('Carve','Refill')) {
+            foreach ($counter in @('BranchesWritten','SlotsWritten','TerminalsWritten','Splits','Collapses','RedundantOverridesRemoved','DirectoryEntriesCopied')) {
+                $row["$name$counter"] = $case.Work.$name.$counter
+            }
+        }
+        foreach ($name in @('StagingPeakBytes','PostPublishPeakBytes','ReclaimedBytes','FirstNs')) {
+            $row[$name] = if ($null -ne $case.Work.$name) { Median ($group.Group | ForEach-Object { $_.Case.Work.$name }) }
+        }
+        foreach ($name in @('RemovalNs','RestorationNs')) {
+            $row[$name] = if ($case.Work.$name) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.$name }) }
+        }
+        foreach ($name in @('StageNs','PublishNs')) {
+            if ($case.Work.$name) { $row[$name] = Median ($group.Group | ForEach-Object { Median $_.Case.Work.$name }) }
+        }
+        $row.Proof = if ($case.Work.Result) { $case.Work.Result.Proof } else { $case.Work.Proof }
+        $row.Stop = if ($case.Work.Result) { $case.Work.Result.Stop } else { $case.Work.Stop }
+        $row.CandidatePresent = if ($case.Work.Result) { $null -ne $case.Work.Result.Candidate }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -262,6 +289,15 @@ if ($rootStudy) {
     }
 }
 
+if ($uniformStudy) {
+    $plotBackends = @('OctreeIncremental','UniformSplit','UniformOverlay')
+    $names.OctreeIncremental = 'Explicit octree'
+    $names.UniformSplit = 'Split uniform'
+    $names.UniformOverlay = 'Inherited overrides'
+    $colors.UniformSplit = '#a14d57'
+    $colors.UniformOverlay = '#13866a'
+}
+
 function Save-Plot($name, $title, $xTitle, $yTitle, $series, [switch]$LogX, [switch]$LogY, [switch]$Percent) {
     if (@($series | Where-Object { $_.Rows.Count -gt 0 }).Count -eq 0) { return }
     $chart = [Windows.Forms.DataVisualization.Charting.Chart]::new()
@@ -311,12 +347,24 @@ function Series($group, $cases, $x, $y) {
     foreach ($backend in $plotBackends) {
         for ($i = 0; $i -lt $cases.Count; $i++) {
             $case = $cases[$i]
-            $name = if ($publicationStudy) { $names[$backend] } else { $backend }
+            $name = if ($publicationStudy -or $uniformStudy) { $names[$backend] } else { $backend }
             $label = if ($cases.Count -eq 1) { $name } else { "$name $case" }
             @{ Backend = $backend; Label = $label; Dashed = $i -gt 0; X = $x; Y = $y
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($uniformStudy) {
+    Save-Plot 'solid-construction' 'Solid-region construction and first publication' 'Solid width in finest cells (log)' 'Latency (ns, log)' (Series Q @('solid-build') Axis MedianNs) -LogX -LogY
+    Save-Plot 'solid-storage' 'Tracked storage of a solid region' 'Solid width in finest cells (log)' 'Backed bytes (log)' (Series Q @('solid-build') Axis PhysicalBytes) -LogX -LogY
+    Save-Plot 'solid-ray' 'Exact closest ray into a solid region' 'Solid width in finest cells' 'Latency (ns/ray)' (Series Q @('solid-closest') Axis MedianNs)
+    Save-Plot 'scatter-edits' 'Scattered carve and refill' 'Edited cells (log)' 'Edit-to-visible latency (ns, log)' (Series R @('scattered-excavation') Axis EditToVisibleNs) -LogX -LogY
+    Save-Plot 'tunnel-mixed' 'Complete tunnel carve/refill workloads' 'Queries per publication (log)' 'Latency (ns/publication, log)' (Series R @('tunnel-mixed') Axis MedianNs) -LogX -LogY
+    Save-Plot 'cavity-mixed' 'Complete aligned cavity carve/refill workloads' 'Queries per publication (log)' 'Latency (ns/publication, log)' (Series R @('cavity-mixed') Axis MedianNs) -LogX -LogY
+    Save-Plot 'large-carve' 'Allocated descriptor slots after one excavation' 'Finest logical depth' 'Physical descriptor slots' (Series S @('large-single-carve') Axis Descriptors)
+    Write-Output $outputPath
+    return
 }
 
 if ($rootStudy) {

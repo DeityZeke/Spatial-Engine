@@ -320,6 +320,56 @@ internal sealed partial class VoxelSceneView : SubViewportContainer
         _lines.SurfaceEnd();
     }
 
+    public void ShowUniform(GridBounds visible, VoxelRay ray, ReadOnlySpan<UniformRegion> regions, ReadOnlySpan<TreeRayStep> replay,
+        WorldVoxelHit? candidate)
+    {
+        if (_scenarioBounds != visible)
+        {
+            _center = (PositionOf(visible.Min) + PositionOf(visible.Max)) * .5f;
+            _size = (visible.Max.X - visible.Min.X) * 1.78f;
+            _zoom = 1;
+            _pan = Vector3.Zero;
+            AimCamera();
+            _scenarioBounds = visible;
+        }
+        _lines.ClearSurfaces();
+        _lines.SurfaceBegin(Mesh.PrimitiveType.Lines);
+        DrawClipped(visible, visible, Outline);
+        Line(ToVector(ray.Origin), ToVector(ray.At(ray.MaxParameter)), Ray);
+        foreach (var region in regions)
+            if (region.Role == UniformRegionRole.Inherited)
+                DrawClipped(region.Bounds, visible, region.Kind == CoverageKind.Unavailable ? new Color("#F09090") : new Color("#536F68"));
+        foreach (var region in regions)
+        {
+            if (region.Role == UniformRegionRole.Inherited)
+                continue;
+            Color color = region.Kind == CoverageKind.Unavailable ? new Color("#F09090") : region.Role switch
+            {
+                UniformRegionRole.Branch or UniformRegionRole.Terminal => new Color("#7897C0"),
+                UniformRegionRole.Override when region.Kind == CoverageKind.Empty => new Color("#DBAA70"),
+                UniformRegionRole.Override => new Color("#B0E1A1"),
+                _ => new Color("#5FBFA5")
+            };
+            DrawClipped(region.Bounds, visible, color);
+        }
+        foreach (var step in replay)
+        {
+            if (step.Kind is TreeStepKind.Empty or TreeStepKind.EmptySpan or TreeStepKind.Nonresident)
+                Line(ToVector(ray.At(step.Interval.Enter)), ToVector(ray.At(step.Interval.Exit)),
+                    step.Kind == TreeStepKind.Nonresident ? new Color("#F09090") : new Color("#87B0FA"));
+        }
+        if (!replay.IsEmpty && replay[^1].Kind is not (TreeStepKind.Empty or TreeStepKind.EmptySpan))
+            DrawClipped(replay[^1].Bounds, visible, new Color("#E5B6FF"));
+
+        _marker.Visible = candidate.HasValue;
+        if (candidate is { } hit)
+        {
+            _marker.Position = ToVector(ray.At(hit.Interval.Enter));
+            _marker.Scale = Vector3.One * Math.Max(1, _camera.Size / 18);
+        }
+        _lines.SurfaceEnd();
+    }
+
     private void LoadScenarioVoxels(ReadOnlySpan<SpatialRegion> regions, GridBounds visible)
     {
         if (_scenarioMesh is null)

@@ -20,6 +20,7 @@ internal sealed class ScenarioLab
     private readonly CheckBox _implicit = new() { Text = "Implicit" };
     private readonly CheckBox _traceVisible = new() { Text = "Trace", ButtonPressed = true };
     private readonly Button _stage = new(), _publish = new() { Text = "Publish" };
+    private readonly Button _nativeExcavation = new() { Text = "Native excavation" };
     private readonly VoxelSceneView _view;
     private readonly Label _config, _status, _storage, _answer, _region, _selection, _event, _work, _legend;
     private readonly SpinBox _width, _height, _finest, _density, _spacing, _resident, _detail, _seed;
@@ -42,7 +43,7 @@ internal sealed class ScenarioLab
     private bool _rootPreset;
     private bool _loading, _traceCut, _geometryCut, _overlayCut;
 
-    public ScenarioLab(VBoxContainer page)
+    public ScenarioLab(VBoxContainer page, Action openNativeExcavation)
     {
         var settings = Row(page);
         AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing");
@@ -51,6 +52,8 @@ internal sealed class ScenarioLab
         _finest = Number(settings, "Finest L", 8, 16, 12);
         _seed = Number(settings, "Seed", 0, uint.MaxValue, 0x5A152026, controlWidth: 126);
         ButtonIn(settings, "Generate", Regenerate);
+        _nativeExcavation.Pressed += openNativeExcavation;
+        settings.AddChild(_nativeExcavation);
 
         var distribution = Row(page);
         _density = Number(distribution, "Density %", 0, 100, 50);
@@ -247,6 +250,7 @@ internal sealed class ScenarioLab
         var options = new LabOptions(roots ? LabScene.Sparse : (LabScene)_kind.Selected, (int)_width.Value, (int)_height.Value, (int)_finest.Value,
             (int)_density.Value, (int)_spacing.Value, (int)_resident.Value, (int)_detail.Value, (uint)_seed.Value);
         bool sparse = options.Scene == LabScene.Sparse;
+        _nativeExcavation.Visible = options.Scene == LabScene.Excavation;
         _width.Editable = _height.Editable = !sparse;
         _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
         _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !roots;

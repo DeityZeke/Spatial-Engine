@@ -2,6 +2,8 @@
 
 Recorded 2026-12-09. Domain composition is R2/R3 research. Structural physics is R2/R3 or later consumer research. Query-driven spatial computing and hierarchical rendering are longer-term architectural research. See the [moving domains proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#62-construction-in-moving-domains-future-consumer) and the [checkpoint handoff](HANDOFF.md).
 
+The R2/R3 roadmap also includes independent component resolutions, adaptive condensation, relative values and cache dependencies. [Hierarchical component composition and relative storage](COMPONENT_COMPOSITION.md)
+
 ## Spatial domain composition, merging and separation
 
 Investigate independently configured moving spatial hierarchies that can overlap, form nested coordinate frames, attach, detach, absorb authoritative data, or extract regions into new independently movable domains. Keep spatial overlap, coordinate parenting, storage ownership, object identity, simulation ownership and environmental influence independent. Merging and absorption require explicit application-controlled operations. A domain can enter, traverse and leave another domain with its internal hierarchy intact.
