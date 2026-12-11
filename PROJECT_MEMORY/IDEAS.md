@@ -18,7 +18,8 @@ The [R1.6 matrix](../docs/R1.6.md#r17-experiment-order) prioritizes incremental 
 | R1.7F2 | Completed. Retain uncached demand, publication identity, backing identity and the eager and hybrid controls as opt-in experiments. See the [R1.7F2 review](../docs/R1.7F2.md). |
 | R1.7G0 | Isolate optional dispatch and refine columnar access. Carry point-only packed SoA and sparse singleton storage into later ablations. Keep direct tiled scans and field-aware ray/classification as measured controls. [G0 review](../docs/R1.7G0.md) |
 | R1.7G1 | Matched explicit ablations of directory, backing, routing and traversal. The feasibility review scopes compressed SoA and upper paths above compact pages. [G1 review](../docs/R1.7G1.md) |
-| R1.7G2 | Compare grouped native mutation, mask-plane bounds and observation-driven aggregate reuse. Apply the [evaluation amendment](R1.7G_EVALUATION.md) to absolute costs, amortization, measured crossovers and ablations. |
+| R1.7G2 | Matched native writer, mask bounds, traversal, optional observation and concurrency screens. Carry the measured tunnel, cavity, one-terminal, independent-root and cancellation controls. [G2 review](../docs/R1.7G2.md) |
+| G2A, G2B, G2C | Separately scoped candidates for sparse packed SoA compression, compression above pages and compact native authority. Keep authority, point access, exact proof budgets and historical views in the acceptance fixtures. [Follow-ups](../docs/R1.7G2.md#scoped-follow-ups) |
 
 The page experiment shows why placement belongs in every storage comparison. Dense resident strips amortize two-level page headers well. A world of one-brick roots pays the wrappers repeatedly. Use both workloads when changing page capacities or adding dense ranges.
 

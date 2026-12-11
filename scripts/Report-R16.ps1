@@ -26,7 +26,8 @@ $rootStudy = $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
-$batchStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E2'
+$g2Study = $evidence.Metadata.Checkpoint -eq 'R1.7G2'
+$batchStudy = $g2Study -or $evidence.Metadata.Checkpoint -eq 'R1.7E2'
 $g0Study = $evidence.Metadata.Checkpoint -eq 'R1.7G0'
 $columnStudy = $g0Study -or $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7B3'
 $directoryStudy = $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7B2'
@@ -36,7 +37,9 @@ if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('
     $OutputDirectory = if ($traversalStudy) { 'artifacts/r1.7f-report' } elseif ($uniformStudy) { 'artifacts/r1.7e-report' } elseif ($rootStudy) { 'artifacts/r1.7d-report' } elseif ($pathStudy) { 'artifacts/r1.7c-report' } elseif ($directoryStudy) { 'artifacts/r1.7b2-report' } elseif ($pageStudy) { 'artifacts/r1.7b-report' } else { 'artifacts/r1.7a-report' }
 }
 if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
-if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7e2-report' }
+if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
+    $OutputDirectory = if ($g2Study) { 'artifacts/r1.7g2-report' } else { 'artifacts/r1.7e2-report' }
+}
 if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
     $OutputDirectory = if ($g1Study) { 'artifacts/r1.7g1-report' } elseif ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
 }
@@ -161,6 +164,31 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         }
         foreach ($field in 'Computations','Inspected','ChildHits','Checks','Hits','Misses','Evictions','DirtyWrites') {
             $row["Aggregate$field"] = Median ($group.Group | ForEach-Object { $_.Case.Work.Aggregate.$field })
+        }
+        if ($g2Study) {
+            $row.Writer, $row.Traversal, $row.Policy, $row.Capacity = $first.Backend -split '\+'
+            $row.Points = $case.Work.Points
+            $row.PeakProcessMiB = Median ($group.Group | ForEach-Object { $_.PeakWorkingSetBytes / 1MB })
+            foreach ($name in 'Entries','IndexBytes','PayloadBytes','CoordinatorScratchBytes') {
+                $row[$name] = if ($null -ne $case.Memory.$name) { Median ($group.Group | ForEach-Object { $_.Case.Memory.$name }) }
+            }
+            foreach ($name in 'InitPublishNs','CoordinatorNs','LifetimeNs','QueryNsPerProbe','CpuNsPerGroup') {
+                $row[$name] = if ($null -ne $case.Work.$name) { Median ($group.Group | ForEach-Object { Median $_.Case.Work.$name }) }
+            }
+            foreach ($name in 'GroupP95Ns','RequestP95Ns') {
+                $row[$name] = if ($null -ne $case.Work.$name) { Median ($group.Group | ForEach-Object { $_.Case.Work.$name }) }
+            }
+            $row.ReferencePreserved = $case.Work.ReferencePreserved
+            foreach ($kind in 'Priming','ObservationWork','PublicationMaintenance') {
+                foreach ($name in 'Computations','Inspected','ChildHits','Checks','Hits','Misses','Evictions','RelativeReads','ComponentComputations') {
+                    $row["$kind$name"] = if ($case.Work.$kind) { Median ($group.Group | ForEach-Object { $_.Case.Work.$kind.$name }) }
+                }
+            }
+            foreach ($name in 'Snapshot','Root','SharedChildBacking') { $row["Identity$name"] = $case.Work.Identity.$name }
+            foreach ($name in 'Proof','Stop','EarlierGap','RootTests','RootProbes','ChildTests','NodeVisits','ClipTests',
+                'TerminalLoads','LocalSteps','OccupancyTests','AxisCalls','OctantsTested','OctantRejects') {
+                $row[$name] = $case.Work.RayWork.$name
+            }
         }
         [pscustomobject]$row
         continue
@@ -654,6 +682,68 @@ if ($columnStudy) {
             Save-Plot 'prepared-field-scan' 'Presence masks by reader and layout' 'Populated child branches (log)' 'Latency (ns per parent, log)' (ColumnSeries 'mask-one-r256' MedianNs) -LogX -LogY
             Save-Plot 'direct-point-lookup' 'Terminal probes by reader and layout' 'Populated child branches (log)' 'Latency (ns per probe)' (ColumnSeries 'terminal-random-r256' MedianNs) -LogX
             Save-Plot 'reader-mixed-workload' '64-tree long scattered edit and ray trace' 'Rays per edit (log)' 'Latency (ns per publication, log)' (ColumnSeries 'long-scattered-batch16' MedianNs) -LogX -LogY
+        }
+    }
+    Write-Output $outputPath
+    return
+}
+
+if ($g2Study) {
+    $palette = @('#2662a8','#b95319','#13866a','#8053a5','#ad4553','#65677b','#487a99','#977a21')
+    function Native-Series($variants, $pattern, $x, $y, $match = $null) {
+        for ($i = 0; $i -lt $variants.Count; $i++) {
+            $key = $variants[$i]
+            $colors[$key] = $palette[$i % $palette.Length]
+            $label = (($key -split '\+')[0..2] | Where-Object { $_ -notin 'Scalar','None' }) -join ' + '
+            if ($match) { $label = ($key -split '\+')[2..3] -join ' / ' }
+            @{ Backend = $key; Label = $label; X = $x; Y = $y
+                Rows = @($rows | Where-Object { $_.Backend -eq $key -and $_.Case -match $pattern -and (!$match -or (& $match $_)) }) }
+        }
+    }
+    switch ($rows[0].Group) {
+        'AJ' {
+            $variants = @('OctreeIncremental','OverlayEager','OverlayRuns','OverlayGrouped','OverlayMaskSummary','OverlayTransient' |
+                ForEach-Object { "$_+Scalar+None+1024" })
+            Save-Plot 'neighboring-edit' 'Native mutation with shared ancestry' 'Neighboring edits (log)' 'Edit to visible (µs, log)' (Native-Series $variants '^neighbor-sweep$' Axis EditToVisibleUs) -LogX -LogY
+            Save-Plot 'scattered-edit' 'Native mutation across scattered cells' 'Scattered edits (log)' 'Edit to visible (µs, log)' (Native-Series $variants '^scatter-sweep$' Axis EditToVisibleUs) -LogX -LogY
+            Save-Plot 'native-tunnel' 'Complete native and explicit fine tunnel' 'Rays per publication (log)' 'Complete latency (µs)' (Native-Series $variants '^tunnel-rays$' Axis CompleteUs) -LogX
+        }
+        'AL' {
+            if (@($rows | Where-Object Capacity -eq 8).Count) {
+                $variants = @('Snapshot','Cached' | ForEach-Object { "OverlayMaskSummary+Scalar+$_+128" })
+                $variants += @('Snapshot','Cached' | ForEach-Object { "OverlayMaskSummary+Scalar+$_+1024" })
+                $variants += @('Snapshot','Cached' | ForEach-Object { "OverlayMaskSummary+Scalar+$_+8" })
+                $capacity = @(Native-Series $variants '^broad-roots$' Axis CompleteUs { $true })
+                Save-Plot 'capacity-demand' 'Broad observation on grouped overlay' 'Requests per publication' 'Complete latency (µs)' $capacity
+                $capacity = @(Native-Series $variants '^broad-roots$' Axis CacheBytes { $true })
+                Save-Plot 'capacity-memory' 'Cache storage under broad observation' 'Requests per publication' 'Tracked cache storage (B, log)' $capacity -LogY
+            } else {
+                $variants = @('OnDemand','Snapshot','Cached','Batched','Hybrid' | ForEach-Object { "OverlayMaskSummary+Scalar+$_+1024" })
+                Save-Plot 'changing-demand' 'Moment requests on a changing fine tunnel' 'Requests per publication' 'Complete latency (µs)' (Native-Series $variants '^changing-tunnel$' Axis CompleteUs)
+                Save-Plot 'canceled-demand' 'Moment requests after a canceled batch' 'Requests per publication' 'Complete latency (µs)' (Native-Series $variants '^canceled-root$' Axis CompleteUs)
+            }
+        }
+        'AM' {
+            $variants = @('OnDemand','Snapshot','Cached' | ForEach-Object { "OverlayMaskSummary+Scalar+$_+1024" })
+            $series = @(Native-Series $variants '^parallel-(cold|warm|changed|canceled)-different$' Visit CompleteUs)
+            $state = @{ cold = 1; warm = 2; changed = 3; canceled = 4 }
+            foreach ($item in $series) {
+                $item.LabelField = 'State'
+                $item.Rows = @($item.Rows | ForEach-Object {
+                    $label = ($_.Case -split '-')[1]
+                    [pscustomobject]@{ State = $label; Visit = $state[$label]; CompleteUs = $_.CompleteUs }
+                })
+            }
+            Save-Plot 'concurrent-states' 'Eight reads across four native roots' 'Observation state' 'Elapsed time (µs per group)' $series
+        }
+        'AN' {
+            $variants = @('OctreeIncremental+Scalar+None+1024','WideSoa+Scalar+None+1024','WidePagesHash256+Combined+None+1024',
+                'OverlayMaskSummary+Scalar+None+1024','OverlayMaskSummary+Combined+None+1024','OverlayMaskSummary+Rows+None+1024')
+            $series = @(Native-Series $variants '^tunnel-\d+-rays$' Rays CompleteUs { param($row) $row.Axis -eq 0 -and $row.Rays -gt 0 })
+            foreach ($item in $series) {
+                $item.Label = (($item.Backend -split '\+')[0..1] -join ' / ')
+            }
+            Save-Plot 'composed-tunnel' 'Fine tunnel across native and explicit finalists' 'Rays per publication (log)' 'Complete latency (µs, log)' $series -LogX -LogY
         }
     }
     Write-Output $outputPath

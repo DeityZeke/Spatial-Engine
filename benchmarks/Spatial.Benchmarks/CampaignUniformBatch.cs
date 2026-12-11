@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace SpatialLab;
 
-internal sealed class CampaignUniformBatch(string variant)
+internal sealed partial class CampaignUniformBatch(string variant)
 {
     private const int Samples = 5, Warmups = 2, Rounds = 16;
     private const ulong Seed = 14695981039346656037UL;
@@ -13,10 +13,12 @@ internal sealed class CampaignUniformBatch(string variant)
     private readonly List<string> _skips = [];
     private readonly string _writer = variant.Split('+')[0];
     private readonly string? _policy = variant.Contains('+') ? variant.Split('+')[1] : null;
+    private NativeComposition? _composition;
 
     private readonly record struct Edit(CellAddress Address, CoverageKind Kind, ulong? Brick = null, bool Point = false);
     private sealed record Fixture(string Name, int Axis, DomainLattice Lattice, Edit[] Initial, Edit[] Change, Edit[] Restore,
-        VoxelRay[] Rays, int Queries = 0, int Retained = 0, int Requests = 0, bool NativeOnly = false);
+        VoxelRay[] Rays, int Queries = 0, int Retained = 0, int Requests = 0, bool NativeOnly = false,
+        int Rounds = CampaignUniformBatch.Rounds, int Points = 0, Observation Observation = Observation.Repeated);
 
     public static void Run(string group, string variant)
     {
@@ -25,6 +27,8 @@ internal sealed class CampaignUniformBatch(string variant)
             sweep.Main();
         else if (group == "AB")
             sweep.Interaction();
+        else if (group is "AJ" or "AK" or "AL" or "AM" or "AN")
+            sweep.Compose(group, variant);
         else
             throw new ArgumentException("Unknown grouped mutation campaign.", nameof(group));
         using var process = Process.GetCurrentProcess();
@@ -152,7 +156,7 @@ internal sealed class CampaignUniformBatch(string variant)
 
     private void Measure(Fixture fixture)
     {
-        if (fixture.NativeOnly && _writer == "OctreeIncremental")
+        if (fixture.NativeOnly && IsExplicit(_writer))
         {
             _skips.Add($"{fixture.Name}/{fixture.Axis} requires native authority at this scale or granularity");
             return;
@@ -161,6 +165,8 @@ internal sealed class CampaignUniformBatch(string variant)
         var bytes = new double[Samples];
         var setup = new double[Samples];
         var initStaging = new double[Samples];
+        var initPublication = new double[Samples];
+        var coordinator = new double[Samples];
         var setupAllocations = new double[Samples];
         var stageAllocations = new double[Samples];
         var publishAllocations = new double[Samples];
@@ -169,9 +175,18 @@ internal sealed class CampaignUniformBatch(string variant)
         var visible = new double[Samples];
         var query = new double[Samples];
         var aggregate = new double[Samples];
-        var tails = new long[Samples * Rounds];
+        var lifetime = new double[Samples];
+        int rounds = fixture.Rounds;
+        var tails = new long[Samples * rounds];
         ulong checksum = 0;
         AggregateWork aggregateWork = default;
+        AggregateWork priming = default;
+        AggregateWork verification = default;
+        AggregateWork publicationMaintenance = default;
+        AggregateStorage endingStorage = default;
+        long coordinatorScratch = 0;
+        var roots = fixture.Initial.Select(edit => edit.Address.Root).Distinct().DefaultIfEmpty(default).ToArray();
+        var points = new[] { default(GridPoint), new GridPoint(0, 8, 0), new GridPoint(1, 1, 1), new GridPoint(-1, 0, 0) };
         for (int sample = -Warmups; sample < Samples; sample++)
         {
             var held = new View[fixture.Retained];
@@ -181,13 +196,17 @@ internal sealed class CampaignUniformBatch(string variant)
             world.Apply(fixture.Initial);
             long initialStage = Stopwatch.GetTimestamp();
             world.Publish();
-            world.Attach(_policy);
+            long initialPublished = Stopwatch.GetTimestamp();
+            priming = Attach(world, roots);
+            var provider = fixture.Observation is Observation.Context or Observation.Absolute ? AggregateProvider.Create(3) : default;
             long begin = Stopwatch.GetTimestamp();
             long allocated = GC.GetAllocatedBytesForCurrentThread();
             long stageTicks = 0, publishTicks = 0, queryTicks = 0, aggregateTicks = 0, stageBytes = 0, publishBytes = 0;
             ulong hash = Seed;
             aggregateWork = default;
-            for (int i = 0; i < Rounds; i++)
+            verification = default;
+            publicationMaintenance = default;
+            for (int i = 0; i < rounds; i++)
             {
                 if (held.Length != 0)
                     held[i % held.Length] = world.Current;
@@ -197,9 +216,18 @@ internal sealed class CampaignUniformBatch(string variant)
                 var read = world.Publish();
                 long published = Stopwatch.GetTimestamp(), afterPublishBytes = GC.GetAllocatedBytesForCurrentThread();
                 for (int ray = 0; ray < fixture.Queries; ray++)
-                    hash = Mix(hash, RayHash(read.Query(fixture.Rays[(i * fixture.Queries + ray) & 3])));
+                    hash = Mix(hash, RayHash(read.Query(fixture.Rays[(i * fixture.Queries + ray) & 3], options: Options)));
+                for (int point = 0; point < fixture.Points; point++)
+                    hash = Mix(hash, (ulong)read.GetCell(points[(point + i) & 3]));
                 long queried = Stopwatch.GetTimestamp();
                 aggregateWork.Add(world.AggregateWork);
+                publicationMaintenance.Add(world.PublicationMaintenance);
+                if (_composition is not null && fixture.Requests > 0)
+                {
+                    provider = AdvanceProvider(provider, fixture.Observation, i);
+                    hash = Observe(world.Sidecar!.Reader, fixture, read, held, roots, provider, i, hash, ref verification);
+                }
+                else
                 for (int request = 0; request < fixture.Requests; request++)
                 {
                     var value = world.Sidecar!.Reader.Read(new AggregateView(read.Native!), new CellAddress(default, default, 0),
@@ -215,7 +243,7 @@ internal sealed class CampaignUniformBatch(string variant)
                 stageBytes += beforePublishBytes - beforeStageBytes;
                 publishBytes += afterPublishBytes - beforePublishBytes;
                 if (sample >= 0)
-                    tails[sample * Rounds + i] = published - staged0;
+                    tails[sample * rounds + i] = published - staged0;
             }
             long elapsed = Stopwatch.GetTimestamp() - begin;
             long allocatedAfter = GC.GetAllocatedBytesForCurrentThread();
@@ -226,49 +254,63 @@ internal sealed class CampaignUniformBatch(string variant)
                 throw new InvalidOperationException($"Timed checksum mismatch at {fixture.Name}/{fixture.Axis}.");
             if (sample < 0)
                 continue;
-            ns[sample] = Ns(elapsed) / Rounds;
-            bytes[sample] = (allocatedAfter - allocated) / (double)Rounds;
+            if (sample == Samples - 1 && _composition is not null && world.Sidecar is { } measuredSidecar)
+            {
+                endingStorage = measuredSidecar.Reader.Storage;
+                coordinatorScratch = measuredSidecar.ScratchBytes;
+            }
+            ns[sample] = Ns(elapsed) / rounds;
+            bytes[sample] = (allocatedAfter - allocated) / (double)rounds;
+            lifetime[sample] = Ns(begin - start + elapsed) / rounds;
             setup[sample] = Ns(begin - start);
             initStaging[sample] = Ns(initialStage - constructed);
+            initPublication[sample] = Ns(initialPublished - initialStage);
+            coordinator[sample] = Ns(begin - initialPublished);
             setupAllocations[sample] = allocated - a0;
-            stageAllocations[sample] = (double)stageBytes / Rounds;
-            publishAllocations[sample] = (double)publishBytes / Rounds;
-            stage[sample] = Ns(stageTicks) / Rounds;
-            publish[sample] = Ns(publishTicks) / Rounds;
-            visible[sample] = Ns(stageTicks + publishTicks) / Rounds;
-            query[sample] = fixture.Queries == 0 ? 0 : Ns(queryTicks) / (Rounds * fixture.Queries);
-            aggregate[sample] = Ns(aggregateTicks) / Rounds;
+            stageAllocations[sample] = (double)stageBytes / rounds;
+            publishAllocations[sample] = (double)publishBytes / rounds;
+            stage[sample] = Ns(stageTicks) / rounds;
+            publish[sample] = Ns(publishTicks) / rounds;
+            visible[sample] = Ns(stageTicks + publishTicks) / rounds;
+            query[sample] = fixture.Queries + fixture.Points == 0 ? 0 : Ns(queryTicks) / (rounds * (fixture.Queries + fixture.Points));
+            aggregate[sample] = Ns(aggregateTicks) / rounds;
         }
         var diagnostic = Audit(fixture);
         Array.Sort(tails);
         _results.Add(new
         {
-            Case = fixture.Name, fixture.Axis, Operations = Rounds, Checksum = Mix(checksum, diagnostic.Parity).ToString("X16"),
+            Case = fixture.Name, fixture.Axis, Operations = rounds, Checksum = Mix(checksum, diagnostic.Parity).ToString("X16"),
             NsPerOp = ns, AllocatedBytesPerOp = bytes,
             Work = new
             {
-                fixture.Lattice.MaxDepth, fixture.Queries, fixture.Retained, fixture.Requests, Edits = fixture.Change.Length,
+                fixture.Lattice.MaxDepth, fixture.Queries, fixture.Points, fixture.Retained, fixture.Requests, Edits = fixture.Change.Length,
                 SetupNs = setup, InitStageNs = initStaging, SetupBytes = setupAllocations, StageBytes = stageAllocations, PublishBytes = publishAllocations,
-                StageNs = stage, PublishNs = publish, EditToVisibleNs = visible, QueryNsPerRay = query, AggregateNs = aggregate,
+                InitPublishNs = initPublication, CoordinatorNs = coordinator,
+                StageNs = stage, PublishNs = publish, EditToVisibleNs = visible, QueryNsPerRay = fixture.Points == 0 ? query : null,
+                QueryNsPerProbe = query, AggregateNs = aggregate, LifetimeNs = lifetime,
                 P95VisibleNs = Ns(tails[(int)Math.Ceiling(tails.Length * .95) - 1]), P99VisibleNs = Ns(tails[^1]),
                 Aggregate = aggregateWork, diagnostic.Profile, diagnostic.Batch, diagnostic.Carve, diagnostic.Refill, diagnostic.TerminalRuns,
-                diagnostic.RetainedIdentity
+                diagnostic.RetainedIdentity, Priming = priming, ObservationWork = verification, PublicationMaintenance = publicationMaintenance,
+                diagnostic.Identity, diagnostic.RayWork
             },
             Memory = new { diagnostic.Descriptors, diagnostic.Terminals, diagnostic.BackingBytes, diagnostic.SharedBytes,
-                diagnostic.HistoricalBytes, diagnostic.StagingPeak, diagnostic.PublishPeak, diagnostic.ReclaimedBytes, diagnostic.CacheBytes }
+                diagnostic.HistoricalBytes, diagnostic.StagingPeak, diagnostic.PublishPeak, diagnostic.ReclaimedBytes,
+                CacheBytes = _composition is null ? diagnostic.CacheBytes : endingStorage.Bytes,
+                endingStorage.Entries, endingStorage.IndexBytes, endingStorage.PayloadBytes, CoordinatorScratchBytes = coordinatorScratch }
         });
     }
 
     private sealed record Diagnostic(ulong Parity, object? Profile, UniformBatchWork Batch, UniformEditWork Carve, UniformEditWork Refill,
         long TerminalRuns, bool RetainedIdentity, long Descriptors, long Terminals, long BackingBytes, long SharedBytes,
-        long HistoricalBytes, long StagingPeak, long PublishPeak, long ReclaimedBytes, long CacheBytes);
+        long HistoricalBytes, long StagingPeak, long PublishPeak, long ReclaimedBytes, long CacheBytes,
+        object? Identity, object? RayWork);
 
     private Diagnostic Audit(Fixture fixture)
     {
         var world = new Writer(fixture, _writer);
         world.Apply(fixture.Initial);
         var before = world.Publish();
-        world.Attach(_policy);
+        Attach(world, fixture.Initial.Select(edit => edit.Address.Root).Distinct().DefaultIfEmpty(default).ToArray());
         var recent = new View[fixture.Retained];
         long baseline = GC.GetTotalMemory(true);
         var trace = new UniformResolveTrace();
@@ -309,18 +351,20 @@ internal sealed class CampaignUniformBatch(string variant)
         {
             parity = Mix(Mix(parity, Fold(view.Occupied)), Fold(view.Unavailable));
             foreach (var ray in fixture.Rays)
-                parity = Mix(parity, RayHash(view.Query(ray)));
+                parity = Mix(parity, RayHash(view.Query(ray, options: Options)));
         }
         var carve = first == before ? default : first.Native?.Publication ?? default;
         var refill = restored == first ? default : restored.Native?.Publication ?? default;
         bool preserved = before == first;
+        var identities = _composition is null ? null : Identity(before, first);
+        var physical = _composition is null ? null : DescribeRay(first, fixture.Rays[0], Options);
         before = first = restored = default;
         long alive = GC.GetTotalMemory(true);
         Array.Clear(recent);
         long reclaimed = alive - GC.GetTotalMemory(true);
         GC.KeepAlive(world);
         return new(parity, profile, batch, carve, refill, runs, preserved, descriptors, terminals, firstBytes, shared,
-            history, staging, published, reclaimed, world.Sidecar?.Reader.Storage.Bytes ?? 0);
+            history, staging, published, reclaimed, world.Sidecar?.Reader.Storage.Bytes ?? 0, identities, physical);
     }
 
     private static long Backing(View view, View[] previous, out long descriptors, out long terminals)
@@ -341,7 +385,7 @@ internal sealed class CampaignUniformBatch(string variant)
         terminals = view.Tree.Memory.ResidentBricks + view.Tree.Memory.NonresidentBricks;
         foreach (var prior in previous)
             prior.Tree!.Account(backing);
-        return backing.ReservedBytes + backing.GroupHeaderEstimateBytes;
+        return backing.ReservedBytes + backing.GroupHeaderEstimateBytes + backing.PageObjectEstimateBytes;
     }
 
     private static double Ns(long ticks) => ticks * (1_000_000_000.0 / Stopwatch.Frequency);
@@ -365,7 +409,10 @@ internal sealed class CampaignUniformBatch(string variant)
     {
         public BigInteger Occupied => Native?.OccupiedCells ?? Tree!.Memory.OccupiedVoxels;
         public BigInteger Unavailable => Native?.UnavailableCells ?? Tree!.Memory.NonresidentBricks * 64L;
-        public BrickRayResult Query(VoxelRay ray) => Native?.Query(ray, RayQuery.Closest) ?? TreeRayTraversal.Query(Tree!, ray, RayQuery.Closest);
+        public PointOccupancy GetCell(GridPoint point) => Native?.GetCell(point) ?? Tree!.GetCell(point);
+        public BrickRayResult Query(VoxelRay ray, RayQuery query = RayQuery.Closest, RayOptions options = RayOptions.Scalar,
+            int? cap = null, int budget = int.MaxValue, TreeRayTrace? trace = null) =>
+            Native?.Query(ray, query, cap, budget, trace, options) ?? TreeRayTraversal.Query(Tree!, ray, query, cap, budget, trace, options);
     }
 
     private sealed class Writer
@@ -377,30 +424,34 @@ internal sealed class CampaignUniformBatch(string variant)
         public BatchedUniformBrickGrid? Grouped { get; }
         public AggregateMaintenance? Sidecar { get; private set; }
         public AggregateWork AggregateWork { get; private set; }
+        public AggregateWork PublicationMaintenance { get; private set; }
         public View Current => new(_eager?.Published ?? Runs?.Published ?? Grouped?.Published, _tree?.Published);
 
         public Writer(Fixture fixture, string mode)
         {
             _lattice = fixture.Lattice;
             var layout = mode.StartsWith("Split", StringComparison.Ordinal) ? UniformLayout.Split : UniformLayout.Overlay;
-            if (mode == "OctreeIncremental")
-                _tree = new(_lattice, TreeLayout.Octree, incremental: true);
+            if (IsExplicit(mode))
+                _tree = new(_lattice, mode == "OctreeIncremental" ? TreeLayout.Octree : TreeLayout.Wide64, incremental: true,
+                    pages: mode switch { "WidePagesHash256" => TreePageMode.TwoLevels, "WideSoa" => TreePageMode.ParentPackedPoints, _ => TreePageMode.None },
+                    directory: mode == "WidePagesHash256" ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat);
             else if (mode.EndsWith("Eager", StringComparison.Ordinal))
                 _eager = new(_lattice, layout);
             else if (mode.EndsWith("Runs", StringComparison.Ordinal))
                 Runs = new(_lattice, layout);
             else
-                Grouped = new(_lattice, layout, reuseScratch: mode != "OverlayTransient", maskSummaries: mode == "OverlayMaskSummary");
+                Grouped = new(_lattice, layout, reuseScratch: !mode.EndsWith("Transient", StringComparison.Ordinal),
+                    maskSummaries: mode.EndsWith("MaskSummary", StringComparison.Ordinal));
         }
 
-        public void Attach(string? choice)
+        public AggregateWork Attach(string? choice, AggregateIdentity identity = AggregateIdentity.Backing, int capacity = 1024, GridPoint[]? roots = null)
         {
             if (choice is null or "None")
-                return;
+                return default;
             var policy = Enum.Parse<AggregatePolicy>(choice);
-            Sidecar = Grouped is { } grouped ? new(grouped, policy, AggregateIdentity.Backing, 1024)
-                : new(_eager!, policy, AggregateIdentity.Backing, 1024);
-            Sidecar.Prime([default]);
+            Sidecar = Grouped is { } grouped ? new(grouped, policy, identity, capacity)
+                : new(_eager!, policy, identity, capacity);
+            return Sidecar.Prime(roots ?? [default]);
         }
 
         public void Apply(ReadOnlySpan<Edit> edits)
@@ -409,7 +460,10 @@ internal sealed class CampaignUniformBatch(string variant)
             {
                 if (Sidecar is not null)
                 {
-                    Sidecar.SetRegion(edit.Address, edit.Kind);
+                    if (edit.Brick is { } word)
+                        Sidecar.SetBrick(BrickCoordinates.OfCell(_lattice.GetFinestBounds(edit.Address).Min), new(word));
+                    else
+                        Sidecar.SetRegion(edit.Address, edit.Kind);
                     continue;
                 }
                 if (_tree is not null)
@@ -455,6 +509,8 @@ internal sealed class CampaignUniformBatch(string variant)
                 var cell = new GridPoint(x, y, z);
                 if (stride == 1)
                     _tree!.SetCell(cell, filled);
+                else if (edit.Kind == CoverageKind.Unavailable)
+                    _tree!.SetNonresident(BrickCoordinates.OfCell(cell));
                 else
                     _tree!.SetBrick(BrickCoordinates.OfCell(cell), new(filled ? ulong.MaxValue : 0));
             }
@@ -465,6 +521,7 @@ internal sealed class CampaignUniformBatch(string variant)
             if (Sidecar is { } sidecar)
             {
                 var view = sidecar.Publish(out var stage, out var publish);
+                PublicationMaintenance = publish;
                 stage.Add(publish);
                 AggregateWork = stage;
                 return new(view.Native, null);

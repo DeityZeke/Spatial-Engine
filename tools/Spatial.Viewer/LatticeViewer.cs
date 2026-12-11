@@ -213,6 +213,11 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 3;
                 _uniformLab.ShowBatch(argument == "--mutation-canceled", argument != "--mutation-staged");
             }
+            if (argument is "--native-composition" or "--native-cancellation")
+            {
+                tabs.CurrentTab = 3;
+                _uniformLab.ShowComposition(argument == "--native-cancellation");
+            }
             if (argument is "--aggregates" or "--aggregate-context")
             {
                 tabs.CurrentTab = 4;

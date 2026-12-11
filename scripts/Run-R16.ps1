@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -21,7 +21,8 @@ param(
     [switch] $R17E2,
     [switch] $R17B3,
     [switch] $R17G0,
-    [switch] $R17G1
+    [switch] $R17G1,
+    [switch] $R17G2
 )
 
 $ErrorActionPreference = 'Stop'
@@ -161,9 +162,18 @@ if ($R17G1) {
         'Wide64+ParentPackedPoints+Flat+Dda+Scalar', 'Wide64+ParentPackedPoints+Hash256+Dda+Scalar')
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g1-campaign.json' }
 }
+if ($R17G2) {
+    $checkpoint = 'R1.7G2'
+    $workerCommand = 'r1.7g2-worker'
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AJ') }
+    $backends = @('SplitEager+Scalar+None+1024','SplitGrouped+Scalar+None+1024','OverlayEager+Scalar+None+1024','OverlayGrouped+Scalar+None+1024')
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g2-campaign.json' }
+}
 if ($Variants) {
     foreach ($variant in $Variants) {
-        if ($R17G1) {
+        if ($R17G2) {
+            if ($variant -cnotmatch '^[A-Za-z0-9]+\+[A-Za-z]+\+[A-Za-z]+\+[0-9]+$') { throw "Invalid $checkpoint variant $variant" }
+        } elseif ($R17G1) {
             if ($variant -cnotmatch '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}$') { throw "Invalid $checkpoint variant $variant" }
         } elseif ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
     }
@@ -265,13 +275,16 @@ try {
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
                                 $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
-                                    elseif ($R17G1) { 'shared' }
+                                    elseif ($R17G2 -and $group -eq 'AK' -and $case.Case -match '-(capped|budget)$') {
+                                        if ($backend -like 'Split*') {'split'} elseif ($backend -like 'Overlay*') {'overlay'} else {($backend -split '\+')[0]}
+                                    }
+                                    elseif ($R17G1 -or $R17G2) { 'shared' }
                                     elseif ($R17F -or $R17F2 -or (($R17B3 -or $R17G0) -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }
                                     elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
-                                $fingerprint = if ($R17G1) { "$($case.Checksum)/$($case.Operations)" } else { $case.Checksum }
+                                $fingerprint = if ($R17G1 -or $R17G2) { "$($case.Checksum)/$($case.Operations)" } else { $case.Checksum }
                                 if ($seen.ContainsKey($key) -and $seen[$key] -ne $fingerprint) {
                                     $record.Status = 'Failed'
                                     $record.Error = "Checksum mismatch at $key"

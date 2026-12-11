@@ -60,6 +60,11 @@ if (args is ["r1.7e2-worker", var phaseE2, var mutationVariant, _, _])
     CampaignUniformBatch.Run(phaseE2, mutationVariant);
     return;
 }
+if (args is ["r1.7g2-worker", var phaseG2, var nativeVariant, _, _])
+{
+    CampaignUniformBatch.Run(phaseG2, nativeVariant);
+    return;
+}
 if (args is ["r1.7b3-worker", var phaseB3, var columnVariant, var memoryB3, var residentB3])
 {
     var parts = columnVariant.Split('+');

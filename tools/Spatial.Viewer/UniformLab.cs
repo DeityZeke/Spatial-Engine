@@ -5,7 +5,8 @@ using SpatialLab;
 internal sealed class UniformLab
 {
     private readonly OptionButton _preset = new(), _layout = new(), _query = new();
-    private readonly OptionButton _mutation = new();
+    private readonly OptionButton _mutation = new(), _traversal = new(), _observer = new();
+    private readonly SpinBox _requests = new() { MinValue = 1, MaxValue = 16, Value = 4, Step = 1 };
     private readonly CheckBox _authority = new() { Text = "Authority", ButtonPressed = true };
     private readonly CheckBox _allocated = new() { Text = "Allocated", ButtonPressed = true };
     private readonly CheckBox _inherited = new() { Text = "Inherited" };
@@ -17,13 +18,17 @@ internal sealed class UniformLab
     private readonly UniformRegion[] _regions = new UniformRegion[512], _shown = new UniformRegion[512];
     private readonly TreeRayTrace _trace = new(512, 64);
     private readonly Label _extent, _storage, _state, _proofLabel, _work, _selected;
-    private readonly Label _batchState, _batchResult;
+    private readonly Label _batchState, _batchResult, _observation;
     private readonly SpinBox _older = new() { MinValue = 0, MaxValue = 0, Step = 1 };
     private readonly ColorRect[] _pendingLine = new ColorRect[64];
     private readonly List<UniformSnapshot[]> _history = [];
     private readonly VoxelSceneView _view;
     private UniformBrickGrid[] _worlds = [];
     private BatchedUniformBrickGrid[] _groups = [];
+    private BatchedUniformBrickGrid[] _maskGroups = [];
+    private UniformTerminalRuns[] _runs = [];
+    private AggregateReader? _reader;
+    private AggregateWork _observed;
     private DomainLattice _lattice = null!;
     private UniformSnapshot _snapshot = null!;
     private BrickRayResult _proof;
@@ -31,7 +36,7 @@ internal sealed class UniformLab
     private GridBounds _visible;
     private long _width;
     private int _authored;
-    private bool _sameGrouped, _sameEager;
+    private bool _sameGrouped, _sameEager, _sameMask, _sameRuns;
 
     public UniformLab(VBoxContainer page)
     {
@@ -46,7 +51,7 @@ internal sealed class UniformLab
         Button(actions, "Clear region", () => AssignRoot(CoverageKind.Empty));
 
         var staging = Row(page);
-        Select(staging, _mutation, "Immediate writer", "Grouped writer");
+        Select(staging, _mutation, "Immediate writer", "Grouped writer", "Terminal runs", "Grouped + mask bounds");
         Button(staging, "Stage fine tunnel", StageFineTunnel);
         Button(staging, "Stage coarse / fine", StageChronology);
         Button(staging, "Stage canceled edit", StageCancellation);
@@ -87,14 +92,20 @@ internal sealed class UniformLab
         var history = Row(inspector);
         Label(history, "Publications ago", 14, "#ACB9D1");
         history.AddChild(_older);
+        _proofLabel = Label(inspector, "", 16);
         _batchState = Label(inspector, "", 14, "#74DFCC");
         _batchResult = Label(inspector, "", 14, "#ACB9D1");
-        _proofLabel = Label(inspector, "", 16);
+        var observe = Row(inspector);
+        Select(observe, _observer, "Observation off", "Uncached", "Publication keys", "Backing keys");
+        observe.AddChild(_requests);
+        Button(observe, "Observe", Observe);
+        _observation = Label(inspector, "", 14, "#ACB9D1");
         _work = Label(inspector, "", 14, "#ACB9D1");
 
         var footer = LatticeViewer.MakePanel(Row(page), 1);
         var replay = Row(footer);
         Select(replay, _query, "Closest hit", "Any hit");
+        Select(replay, _traversal, "Scalar", "Axis rows", "Octant rejection", "Combined");
         replay.AddChild(_capped);
         replay.AddChild(_depth);
         Label(replay, "Ray replay", 14);
@@ -106,6 +117,8 @@ internal sealed class UniformLab
         _preset.ItemSelected += _ => Reset();
         _layout.ItemSelected += _ => Refresh();
         _mutation.ItemSelected += _ => Refresh();
+        _traversal.ItemSelected += _ => Refresh();
+        _observer.ItemSelected += _ => SelectObservation();
         _older.ValueChanged += _ => Refresh();
         _query.ItemSelected += _ => Refresh();
         _capped.Toggled += _ => Refresh();
@@ -152,6 +165,26 @@ internal sealed class UniformLab
             Refresh();
     }
 
+    public void ShowComposition(bool cancel)
+    {
+        _preset.Select(2);
+        Reset();
+        _mutation.Select(3);
+        _traversal.Select(1);
+        _observer.Select(3);
+        SelectObservation();
+        if (cancel)
+        {
+            Write(_lattice.ResolveFinest(new GridPoint(0, 8, 0), _lattice.MaxDepth), CoverageKind.Empty);
+            Publish();
+            Observe();
+            StageCancellation();
+        }
+        else
+            StageFineTunnel();
+        Publish();
+    }
+
     public bool Verify()
     {
         ShowLarge();
@@ -194,6 +227,13 @@ internal sealed class UniformLab
             && _groups[0].GetStagedCell(default) == PointOccupancy.Occupied;
         Publish();
         passed &= _groups[0].LastBatch.Superseded > 0 && _snapshot.GetCell(new GridPoint(0, 1, 0)) == PointOccupancy.Nonresident;
+        ShowComposition(cancel: true);
+        passed &= _sameMask && _maskGroups[_layout.Selected].LastBatch.Writes.BranchesWritten == 0
+            && _observed.Computations == 0 && _observed.Hits == (int)_requests.Value
+            && _proof == _snapshot.Query(_ray, RayQuery.Closest);
+        _mutation.Select(2);
+        Refresh();
+        passed &= _snapshot == _runs[_layout.Selected].Published;
         return passed;
     }
 
@@ -207,10 +247,16 @@ internal sealed class UniformLab
         _ray = new VoxelRay(new(-2, line, line), new(1, 0, 0), _width + 4);
         _worlds = [new UniformBrickGrid(_lattice, UniformLayout.Overlay), new UniformBrickGrid(_lattice, UniformLayout.Split)];
         _groups = [new BatchedUniformBrickGrid(_lattice, UniformLayout.Overlay), new BatchedUniformBrickGrid(_lattice, UniformLayout.Split)];
+        _maskGroups = [new BatchedUniformBrickGrid(_lattice, UniformLayout.Overlay, maskSummaries: true),
+            new BatchedUniformBrickGrid(_lattice, UniformLayout.Split, maskSummaries: true)];
+        _runs = [new UniformTerminalRuns(_lattice, UniformLayout.Overlay), new UniformTerminalRuns(_lattice, UniformLayout.Split)];
         _history.Clear();
         _older.SetValueNoSignal(0);
         _older.MaxValue = 0;
         _mutation.Select(0);
+        _traversal.Select(0);
+        _observer.Select(0);
+        SelectObservation();
         _authored = 0;
         _depth.MaxValue = depth;
         AssignRoot(CoverageKind.Full);
@@ -244,6 +290,10 @@ internal sealed class UniformLab
         foreach (var writer in _worlds)
             writer.SetRegion(address, kind);
         foreach (var writer in _groups)
+            writer.SetRegion(address, kind);
+        foreach (var writer in _maskGroups)
+            writer.SetRegion(address, kind);
+        foreach (var writer in _runs)
             writer.SetRegion(address, kind);
         _authored++;
     }
@@ -286,13 +336,22 @@ internal sealed class UniformLab
         int layout = _layout.Selected;
         var eagerBefore = _worlds[layout].Published;
         var groupBefore = _groups[layout].Published;
+        var maskBefore = _maskGroups[layout].Published;
+        var runsBefore = _runs[layout].Published;
         foreach (var world in _worlds)
             world.Publish();
         foreach (var writer in _groups)
             writer.Publish();
+        foreach (var writer in _maskGroups)
+            writer.Publish();
+        foreach (var writer in _runs)
+            writer.Publish();
         _sameGrouped = _groups[layout].Published == groupBefore;
         _sameEager = _worlds[layout].Published == eagerBefore;
-        UniformSnapshot[] latest = [_worlds[0].Published, _worlds[1].Published, _groups[0].Published, _groups[1].Published];
+        _sameMask = _maskGroups[layout].Published == maskBefore;
+        _sameRuns = _runs[layout].Published == runsBefore;
+        UniformSnapshot[] latest = [_worlds[0].Published, _worlds[1].Published, _groups[0].Published, _groups[1].Published,
+            _runs[0].Published, _runs[1].Published, _maskGroups[0].Published, _maskGroups[1].Published];
         if (_history.Count == 0 || !_history[^1].SequenceEqual(latest))
         {
             _history.Add(latest);
@@ -303,6 +362,35 @@ internal sealed class UniformLab
         _older.MaxValue = _history.Count - 1;
         _authored = 0;
         Refresh();
+        if (_reader is not null)
+            Observe();
+    }
+
+    private void SelectObservation()
+    {
+        int choice = _observer.Selected;
+        _reader = choice == 0 ? null : new AggregateReader(choice == 2 ? AggregateIdentity.Snapshot : AggregateIdentity.Backing,
+            choice == 1 ? 0 : 1024);
+        _requests.Editable = _reader is not null;
+        _observation.Text = _reader is null ? "" : "Observe this view or publish a batch to request root moments.";
+    }
+
+    private void Observe()
+    {
+        _observed = default;
+        if (_reader is null)
+            return;
+        var view = new AggregateView(_snapshot);
+        RegionAggregate result = default;
+        int count = (int)_requests.Value;
+        for (int i = 0; i < count; i++)
+        {
+            result = _reader.Read(view, new CellAddress(default, default, 0), AggregateKind.Moments, out var work);
+            _observed.Add(work);
+        }
+        _observation.Text = $"r{view.Revision} · {count} moment requests · {result.Occupied:N0} occupied\n"
+            + $"Hits {_observed.Hits:N0} · child hits {_observed.ChildHits:N0} · computations {_observed.Computations:N0}\n"
+            + $"Cache {_reader.Storage.Bytes:N0} B";
     }
 
     private void Refresh()
@@ -314,16 +402,22 @@ internal sealed class UniformLab
         _snapshot.Account(account);
         var work = _snapshot.Publication;
         _extent.Text = $"Revision {_snapshot.Revision} · {_width}³ finest cells per root";
-        _storage.Text = $"Occupied {_snapshot.OccupiedCells.ToString("N0", CultureInfo.InvariantCulture)} of "
-            + $"{_snapshot.RepresentedCells.ToString("N0", CultureInfo.InvariantCulture)} cells"
-            + $"\nUnavailable {_snapshot.UnavailableCells.ToString("N0", CultureInfo.InvariantCulture)} cells"
+        _storage.Text = $"{_snapshot.OccupiedCells.ToString("N0", CultureInfo.InvariantCulture)} occupied of "
+            + $"{_snapshot.RepresentedCells.ToString("N0", CultureInfo.InvariantCulture)} · {_snapshot.UnavailableCells:N0} unavailable"
             + $"\n{account.Descriptors} slots · {account.Terminals} mixed tiles · {account.AccountedBytes:N0} B";
-        _state.Text = $"Wrote {work.SlotsWritten} slots · removed {work.RedundantOverridesRemoved} overrides\n"
-            + $"Publication  {work.Splits} splits · {work.Collapses} collapses";
+        _state.Text = $"Wrote {work.SlotsWritten} slots · {work.Splits} splits · {work.Collapses} collapses"
+            + (work.RedundantOverridesRemoved > 0 ? $" · removed {work.RedundantOverridesRemoved} overrides" : "");
         RefreshBatch(layout, writerIndex);
         int? cap = _capped.ButtonPressed ? (int)_depth.Value : null;
         _depth.Editable = cap.HasValue;
-        _proof = _snapshot.Query(_ray, _query.Selected == 0 ? RayQuery.Closest : RayQuery.Any, cap, trace: _trace);
+        var options = _traversal.Selected switch
+        {
+            1 => RayOptions.AxisRows,
+            2 => RayOptions.OctantCull,
+            3 => RayOptions.PreparedSigns | RayOptions.AxisRows | RayOptions.MovingMorton | RayOptions.ChildTables,
+            _ => RayOptions.Scalar
+        };
+        _proof = _snapshot.Query(_ray, _query.Selected == 0 ? RayQuery.Closest : RayQuery.Any, cap, trace: _trace, options: options);
         _proofLabel.Text = $"{(cap.HasValue ? $"Cap L{cap}" : "Exact")} · {_proof.Proof} · {_proof.Stop}"
             + (_proof.Candidate is { } hit ? $"\nVerified ({hit.Cell.X}, {hit.Cell.Y}, {hit.Cell.Z}) at t={hit.Interval.Enter:G}" : "");
         _work.Text = $"Root tests {_trace.RootTests} · Child tests {_trace.ChildTests}\n"
@@ -335,7 +429,7 @@ internal sealed class UniformLab
 
     private void RefreshBatch(int layout, int writerIndex)
     {
-        var group = _groups[layout];
+        var group = _mutation.Selected == 3 ? _maskGroups[layout] : _groups[layout];
         var current = group.Published;
         int changed = 0, samples = (int)Math.Min(_width, _pendingLine.Length);
         for (int i = 0; i < _pendingLine.Length; i++)
@@ -359,6 +453,7 @@ internal sealed class UniformLab
         _batchState.Text = $"Pending {_authored} edits · {changed}/{samples} slice cells differ\n"
             + $"Grouped scratch {group.ScratchBytes:N0} B · {group.Pending.StagedNodes:N0} pending nodes";
         var batch = group.LastBatch;
+        bool kept = _mutation.Selected switch { 0 => _sameEager, 2 => _sameRuns, 3 => _sameMask, _ => _sameGrouped };
         long eager = _sameEager ? 0 : _worlds[layout].Published.Publication.BranchesWritten;
         var total = new UniformAccounting();
         foreach (var history in _history)
@@ -367,8 +462,8 @@ internal sealed class UniformLab
             + $"{batch.DirtyTerminals:N0} dirty tiles · {batch.DirtyBranches:N0} dirty ancestors\n"
             + $"Groups rebuilt  immediate {eager:N0} · grouped {batch.Writes.BranchesWritten:N0}\n"
             + $"{batch.Writes.Collapses:N0} collapses · {batch.RestoredTerminals:N0} restored tiles\n"
-            + $"Identity held  immediate {(_sameEager ? "yes" : "no")} · grouped {(_sameGrouped ? "yes" : "no")}\n"
-            + $"{_history.Count} retained views · {total.AccountedBytes:N0} B shared-aware";
+            + (_mutation.Selected == 2 ? $"Terminal runs {_runs[layout].LastBatch.Runs:N0}\n" : "")
+            + $"Identity {(kept ? "held" : "changed")} · {_history.Count} views · {total.AccountedBytes:N0} B shared-aware";
     }
 
     private void Draw()

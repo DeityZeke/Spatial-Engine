@@ -129,6 +129,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep combined bit traversal workload-specific. It helps long terminal misses across the tested backings and slows or breaks even on several small, diagonal and long scattered cases. Direct point lookup remains an independent mode.
 - Preserve the singleton as a terminal footprint improvement. Estimate remaining sparse wrapper gains with a bounded compressed SoA prototype first if authorized. Treat upper-only page compression as a separate candidate. See the [G1 review](../docs/R1.7G1.md).
 
+## R1.7G2 decisions
+
+- Keep grouping and exact mask bounds as independent ablations. Preserve immediate native mutation for frequent independent-root changes and terminal runs for edits concentrated in one tile. Scratch retention follows workload shape and retained capacity.
+- Keep native axis rows and the combined traversal available for long mixed-terminal rays. Preserve scalar and the unrelated-coverage and diagonal controls. Isolate native upper reader work from terminal fine work before choosing a new backing.
+- Keep aggregate maintenance optional. Match demand and distinguish repeatedly changed roots, untouched sibling backing, canceled roots, and relevant provider changes. Preserve weak ownership. Keep cold concurrent cache fill as a separate limitation.
+- Advance G2A before G2B when separately authorized. Scope G2C around one native mixed branch with exact authority and measured branch work. Keep the prepared consumer and provisional wind roadmap separate. [G2 review](../docs/R1.7G2.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
