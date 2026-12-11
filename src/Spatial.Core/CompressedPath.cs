@@ -77,6 +77,16 @@ internal readonly record struct PathPrefix(uint X, uint Y, uint Z, int Length, b
         return new SiblingNode(bit, EndpointFull ? bit : 0, endpoint);
     }
 
+    public SiblingNode ExposeHead(SiblingNode encoded, int step, int maxStep, ref TreeUpdateWork work, out SiblingNode head)
+    {
+        var tail = Tail(step);
+        bool tailEncoded = tail.Steps(maxStep) > 1;
+        work.OmittedDelta--;
+        work.PathCountDelta += tailEncoded ? 0 : -1;
+        work.PathLevelsDelta += (tailEncoded ? tail.Length : 0) - Length;
+        head = encoded with { Presence = HeadBit(step), Full = 0 };
+        return tailEncoded ? tail.Encode(encoded.Children) : tail.AsBranch(encoded.Children);
+    }
 }
 
 internal readonly record struct PathCursor(object Group) : ITreeCursor<PathCursor, SiblingNode>

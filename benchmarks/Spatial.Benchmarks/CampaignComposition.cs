@@ -30,7 +30,7 @@ internal sealed partial class Campaign
         {
             "Packed" or "Sibling" or "Compressed" => TreePageMode.None,
             _ when storage != "None" && Enum.GetNames<TreePageMode>().Contains(storage) => Enum.Parse<TreePageMode>(storage),
-            _ => throw new ArgumentException($"Unknown physical backing '{storage}'. Compression requires sibling groups.")
+            _ => throw new ArgumentException($"Unknown physical backing '{storage}'.")
         };
         if (!Enum.GetNames<RootDirectoryMode>().Contains(roots))
             throw new ArgumentException($"Unknown directory policy '{roots}'.");
@@ -43,7 +43,7 @@ internal sealed partial class Campaign
 
         Run(group, backend, memoryMiB, maxResident, incremental: storage != "Packed", publicationStudy: true,
             pages: pages, directory: Enum.Parse<RootDirectoryMode>(roots), directoryStudy: true, compress: storage == "Compressed",
-            pathStudy: group is "L" or "M", acceleration: acceleration, rootStudy: true, rayOptions: ParseTraversal(traversal));
+            pathStudy: group is "L" or "M" or "AO" or "AP", acceleration: acceleration, rootStudy: true, rayOptions: ParseTraversal(traversal));
     }
 
     private void CompositionGrowth()

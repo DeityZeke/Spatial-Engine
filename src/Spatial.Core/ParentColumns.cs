@@ -4,14 +4,14 @@ namespace SpatialLab;
 
 // Packed siblings carry no child coordinates. Parent presence supplies logical identity.
 // References stay in a managed array independently of the numeric encoding.
-internal sealed class ParentColumns
+internal class ParentColumns
 {
     private readonly ulong[] _presence;
     private readonly ulong[]? _full;
     private readonly object[] _children;
     private readonly bool _tiled;
 
-    private ParentColumns(ulong[] presence, ulong[]? full, object[] children, bool tiled)
+    private protected ParentColumns(ulong[] presence, ulong[]? full, object[] children, bool tiled)
     {
         _presence = presence;
         _full = full;
@@ -102,7 +102,7 @@ internal sealed class ParentColumns
     }
 
     public static ParentColumns Create(ReadOnlySpan<SiblingNode> nodes, TreePageMode mode, ParentColumns? prior,
-        ref TreeUpdateWork work)
+        ref TreeUpdateWork work, ulong[]? paths = null)
     {
         int count = nodes.Length;
         bool separate = mode == TreePageMode.ParentSeparate;
@@ -140,7 +140,7 @@ internal sealed class ParentColumns
         work.PageArraysReused += (samePresence ? 1 : 0) + (separate && sameFull ? 1 : 0) + (sameReferences ? 1 : 0);
         work.PageBytesWritten += (samePresence ? 0 : presence.Length * 8) + (separate && !sameFull ? count * 8 : 0)
             + (sameReferences ? 0 : count * IntPtr.Size);
-        return new ParentColumns(presence, full, children, tiled);
+        return paths is null ? new ParentColumns(presence, full, children, tiled) : new PathColumns(presence, children, paths);
     }
 
     public void Account(SnapshotAccounting accounting)
@@ -238,6 +238,7 @@ internal static class ParentColumnWriter
     public static bool Enabled(TreePageMode mode) => mode >= TreePageMode.ParentSeparate;
     public static bool UsesFieldTraversal(TreePageMode mode) => mode is >= TreePageMode.ParentPackedFields and <= TreePageMode.ParentHybridSingle;
     public static bool UsesDirectPoints(TreePageMode mode) => mode >= TreePageMode.ParentPackedFields;
+    public static bool UsesPaths(TreePageMode mode) => mode is TreePageMode.ParentCompressed or TreePageMode.ParentCompressedSingle;
 
     public static TreePageMode Layout(TreePageMode mode) => mode switch
     {
@@ -306,7 +307,7 @@ internal static class ParentColumnWriter
         return new SiblingNode(presence, full, backing);
     }
 
-    private static SiblingNode UpdateTerminal(SiblingNode prior, ReadOnlySpan<BrickChange> edits, uint mask, bool singleResident,
+    internal static SiblingNode UpdateTerminal(SiblingNode prior, ReadOnlySpan<BrickChange> edits, uint mask, bool singleResident,
         int level, ref int groups, ref TreeUpdateWork work)
     {
         ulong presence = prior.Presence, full = prior.Full;
@@ -361,7 +362,7 @@ internal static class ParentColumnWriter
         return new SiblingNode(presence, full, values);
     }
 
-    private static void Adjust(ulong previous, ulong next, int level, ref int groups, ref TreeUpdateWork work,
+    internal static void Adjust(ulong previous, ulong next, int level, ref int groups, ref TreeUpdateWork work,
         SiblingNode prior, ulong full)
     {
         if ((previous == 0) != (next == 0))
@@ -369,5 +370,5 @@ internal static class ParentColumnWriter
         SiblingTreeRoot.RecordSummary(prior, next, full, level, ref work);
     }
 
-    private static int Key(BrickChange edit, int shift, uint mask) => (int)(edit.Key >> (shift * 3) & mask);
+    internal static int Key(BrickChange edit, int shift, uint mask) => (int)(edit.Key >> (shift * 3) & mask);
 }

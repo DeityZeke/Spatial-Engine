@@ -6,7 +6,8 @@ namespace SpatialLab;
 internal enum TreePageMode
 {
     None, OneLevel, TwoLevels, TwoLevelsEntries, ParentSeparate, ParentPacked, ParentTiled, ParentHybrid,
-    ParentPackedFields, ParentTiledFields, ParentHybridFields, ParentHybridSingle, ParentPackedPoints
+    ParentPackedFields, ParentTiledFields, ParentHybridFields, ParentHybridSingle, ParentPackedPoints,
+    ParentCompressed, ParentCompressedSingle
 }
 
 internal readonly record struct PageBranch(ulong Presence, ulong Full, object Backing, int ChildBase) : ITreeBranch;

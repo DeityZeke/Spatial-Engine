@@ -8,11 +8,15 @@ internal sealed class RecordLayoutLab
     private readonly ConditionalWeakTable<object, DisplayId> _ids = new();
     private readonly OptionButton _layout = new(), _destination = new();
     private readonly SpinBox _older = new() { MinValue = 0, MaxValue = 0, Step = 1 };
+    private readonly CheckBox _viewPrior = new() { Text = "Show prior view" };
+    private readonly Button _split = new();
     private readonly Label _layoutStatus, _preparedStatus, _details, _scratch;
     private readonly Label[,] _rows = new Label[8, 4];
     private readonly Label[,] _blocks = new Label[8, 4];
     private readonly List<(PreparedSnapshot View, NumericContext Context)> _frames = [];
     private readonly DomainLattice _lattice = new(6, 6, 6, 6);
+    private readonly DomainLattice _deep = new(11, 11, 11, 11);
+    private static readonly GridPoint PrefixFork = new(64, 0, 0);
     private HierarchicalBrickGrid _grid = null!;
     private TreeSnapshot? _priorTree;
     private PreparedBuffer _consumer = null!;
@@ -21,7 +25,7 @@ internal sealed class RecordLayoutLab
     private NumericContext _context;
     private PreparedRefreshWork _last;
     private int _sequence, _nextId;
-    private bool _edited;
+    private bool _edited, _forked;
     private string _action = "";
 
     public RecordLayoutLab(VBoxContainer page)
@@ -31,8 +35,12 @@ internal sealed class RecordLayoutLab
         var authority = LatticeViewer.MakePanel(columns, 1);
         Label(authority, "Published occupancy", 21, "#74DFCC");
         var layoutTools = Row(authority);
-        Select(layoutTools, _layout, "AoS siblings", "SoA separate", "SoA packed", "AoSoA · four rows", "Sparse hybrid");
+        Select(layoutTools, _layout, "AoS siblings", "SoA separate", "SoA packed", "AoSoA · four rows", "Sparse hybrid",
+            "Compressed SoA", "Compressed SoA + singleton");
         Button(layoutTools, "Edit occupancy tile", EditTile);
+        var topology = Row(authority);
+        topology.AddChild(_split);
+        topology.AddChild(_viewPrior);
         _layoutStatus = Label(authority, "", 14);
         Table(authority, _rows, "Logical slot", "Packed rank", "Child masks", "Backing");
         Label(authority, "Child masks show presence/fullness. Tile data is owned by its parent.", 13, "#ACB9D1");
@@ -57,6 +65,8 @@ internal sealed class RecordLayoutLab
         var footer = LatticeViewer.MakePanel(Row(page), 1);
         _scratch = Label(footer, "", 15, "#74DFCC");
         _layout.ItemSelected += _ => ResetTree();
+        _viewPrior.Toggled += _ => DrawTree();
+        _split.Pressed += TogglePrefix;
         _destination.ItemSelected += _ => ResetScratch();
         _older.ValueChanged += _ => DrawPrepared();
         _layout.Select(2);
@@ -69,6 +79,8 @@ internal sealed class RecordLayoutLab
         2 => TreePageMode.ParentPacked,
         3 => TreePageMode.ParentTiled,
         4 => TreePageMode.ParentHybrid,
+        5 => TreePageMode.ParentCompressed,
+        6 => TreePageMode.ParentCompressedSingle,
         _ => TreePageMode.None
     };
 
@@ -89,17 +101,40 @@ internal sealed class RecordLayoutLab
 
     private void ResetTree()
     {
-        _grid = new HierarchicalBrickGrid(_lattice, TreeLayout.Octree, incremental: true, pages: Mode);
+        bool paths = ParentColumnWriter.UsesPaths(Mode);
+        _grid = new HierarchicalBrickGrid(paths ? _deep : _lattice, paths ? TreeLayout.Wide64 : TreeLayout.Octree,
+            incremental: true, pages: Mode);
+        _split.Visible = _viewPrior.Visible = paths;
         foreach (int key in new[] { 0, 1, 2, 4, 6, 7 })
         {
-            var brick = TreeCoordinates.ChildMin(default, key, 3);
+            var brick = StartOf(key);
+            if (paths && key == 6)
+            {
+                _grid.SetNonresident(brick);
+                continue;
+            }
             _grid.SetBrick(brick, new(3));
-            if (key % 2 == 0)
+            if (paths && key == 2)
+                _grid.SetBrick(brick with { X = brick.X + 2 }, new(ulong.MaxValue));
+            else if (!paths && key % 2 == 0)
                 _grid.SetBrick(brick with { X = brick.X + 4 }, new(ulong.MaxValue));
         }
         _grid.Publish();
         _priorTree = null;
-        _edited = false;
+        _edited = _forked = false;
+        _viewPrior.SetPressedNoSignal(false);
+        DrawTree();
+    }
+
+    private GridPoint StartOf(int key) => TreeCoordinates.ChildMin(default, key, ParentColumnWriter.UsesPaths(Mode) ? 7 : 3);
+
+    private void TogglePrefix()
+    {
+        _priorTree = _grid.Published;
+        _forked = !_forked;
+        _grid.SetBrick(PrefixFork, new(_forked ? 1UL : 0UL));
+        _grid.Publish();
+        _viewPrior.SetPressedNoSignal(false);
         DrawTree();
     }
 
@@ -107,21 +142,26 @@ internal sealed class RecordLayoutLab
     {
         _priorTree = _grid.Published;
         _edited = !_edited;
-        _grid.SetBrick(TreeCoordinates.ChildMin(default, 4, 3), new(_edited ? 5UL : 3UL));
+        _grid.SetBrick(StartOf(4), new(_edited ? 5UL : 3UL));
         _grid.Publish();
+        _viewPrior.SetPressedNoSignal(false);
         DrawTree();
     }
 
     private void DrawTree()
     {
-        var snapshot = _grid.Published;
+        bool historical = _viewPrior.ButtonPressed && _priorTree is not null;
+        var snapshot = historical ? _priorTree! : _grid.Published;
+        var other = historical ? _grid.Published : _priorTree;
+        _viewPrior.Disabled = _priorTree is null;
+        _split.Text = _forked ? "Remove fork and re-condense" : "Insert fork and split prefix";
         snapshot.TryGetSibling(default, out var root);
         var record = root.Cursor.Branch(0);
         var cursor = new ParentColumnCursor(record.Children);
         int retained = 0;
         int rank = 0;
         GridPoint rootKey = default;
-        SiblingNode? old = _priorTree is { } prior && prior.TryGetSibling(rootKey, out var oldRoot) ? oldRoot.Cursor.Branch(0) : null;
+        SiblingNode? old = other is { } prior && prior.TryGetSibling(rootKey, out var oldRoot) ? oldRoot.Cursor.Branch(0) : null;
         for (int i = 0; i < 8; i++)
         {
             _rows[i, 0].Text = i.ToString();
@@ -134,7 +174,7 @@ internal sealed class RecordLayoutLab
             }
             var branch = cursor.Branch(rank);
             _rows[i, 1].Text = rank.ToString();
-            _rows[i, 2].Text = $"{branch.Presence:X2} / {branch.Full:X2}";
+            _rows[i, 2].Text = Kind(record.Children, rank, branch);
             bool shared = old is { } priorRecord && (priorRecord.Presence & bit) != 0
                 && ReferenceEquals(branch.Children, new ParentColumnCursor(priorRecord.Children).Branch(TreeReadStorage.Rank(priorRecord.Presence, bit)).Children);
             retained += shared ? 1 : 0;
@@ -146,9 +186,49 @@ internal sealed class RecordLayoutLab
         var segments = record.Children is ParentColumns columns
             ? $"numeric columns {(columns.Presence.IsEmpty ? "tiled" : "contiguous")}"
             : "inline descriptor rows";
-        _layoutStatus.Text = $"Revision {snapshot.Revision} · {rank}/8 logical slots populated · {segments}\n"
+        _layoutStatus.Text = $"Revision {snapshot.Revision} · {(historical ? "retained" : "current")} view · {segments}\n"
             + $"{bytes.ParentRecords} columnar records · {bytes.TerminalBytes:N0} B terminal data · {retained} child blocks shared on edit\n"
             + $"{bytes.ReservedBytes + bytes.GroupHeaderEstimateBytes:N0} B tracked backing";
+        if (ParentColumnWriter.UsesPaths(Mode))
+        {
+            long forkCell = PrefixFork.X * 4;
+            var trace = new TreeRayTrace(0, 0, expandUniformAny: false);
+            var proof = TreeRayTraversal.Query(snapshot, new(new(-1, .5, .5), new(1, 0, 0), 4),
+                RayQuery.Closest, trace: trace);
+            var forkProof = TreeRayTraversal.Query(snapshot, new(new(forkCell - 1, .5, .5), new(1, 0, 0), 3), RayQuery.Closest);
+            bool expectedFork = snapshot.GetCell(new(forkCell, 0, 0)) == PointOccupancy.Occupied;
+            var memory = snapshot.Memory;
+            var work = snapshot.Publication.Incremental;
+            _layoutStatus.Text += $"\n{memory.Nodes} physical nodes · {memory.CompressedPaths} prefixes · {memory.OmittedNodes} omitted"
+                + $"\n{work.PathSplits} splits · {work.PathMerges} merges · {bytes.ColumnPrefixBytes} B side-array payload"
+                + $"\nAnchor {proof.Proof} · {trace.ChildTests} logical tests / {trace.NodeVisits} node visits"
+                + $"\nFork {forkProof.Proof} · {(expectedFork == (forkProof.Proof == RayProof.Hit) ? "verified" : "check failed")}"
+                + (other is not null && SharesFirstEndpoint(record, old!.Value) ? " · suffix backed by same record" : "");
+        }
+    }
+
+    private static string Kind(object group, int rank, SiblingNode branch)
+    {
+        if (group is not PathColumns paths || !paths.TryReadPath(rank, out var slot))
+            return $"{branch.Presence:X2} / {branch.Full:X2}";
+        string kind = slot.Children switch
+        {
+            ParentColumns => "SoA branch",
+            SingleResidentTerminal => "singleton",
+            ulong[] words when words[0] != 0 => "unavailable",
+            _ => "packed terminal"
+        };
+        return $"L2–{2 + PathPrefix.Decode(slot).Length} · {kind}";
+    }
+
+    private static bool SharesFirstEndpoint(SiblingNode first, SiblingNode second) => ReferenceEquals(Endpoint(first), Endpoint(second));
+
+    private static object Endpoint(SiblingNode root)
+    {
+        var paths = (PathColumns)root.Children;
+        if (paths.TryReadPath(0, out var slot))
+            return slot.Children;
+        return ((PathColumns)paths.ReadLink(0)).ReadSlot(0).Children;
     }
 
     private void Record()
@@ -239,6 +319,15 @@ internal sealed class RecordLayoutLab
 
     public void Demonstrate(string scene)
     {
+        if (scene is "--column-prefix-split" or "--column-prefix-merge")
+        {
+            _layout.Select(6);
+            Reset();
+            TogglePrefix();
+            if (scene == "--column-prefix-merge")
+                TogglePrefix();
+            return;
+        }
         _layout.Select(2);
         _destination.Select(scene == "--prepared-relocate" ? 1 : 0);
         Reset();
@@ -266,7 +355,17 @@ internal sealed class RecordLayoutLab
         _older.Value = 3;
         passed &= Active.View == _initial && Active.Context.Base == 12;
         Demonstrate("--prepared-relocate");
-        return passed && _last.Refreshed == 11 && _view.Parent(0).Child(0) is null;
+        passed &= _last.Refreshed == 11 && _view.Parent(0).Child(0) is null;
+        Demonstrate("--column-prefix-split");
+        var split = _grid.Published;
+        var originalMemory = _priorTree!.Memory;
+        passed &= split.Publication.Incremental.PathSplits == 1 && _layoutStatus.Text.Contains("Fork Hit · verified")
+            && _layoutStatus.Text.Contains("suffix backed by same record");
+        _viewPrior.ButtonPressed = true;
+        passed &= _layoutStatus.Text.Contains("retained view") && _layoutStatus.Text.Contains("Fork Miss · verified");
+        TogglePrefix();
+        return passed && _grid.Published.Memory == originalMemory && _grid.Published.Memory.Nodes < split.Memory.Nodes
+            && _layoutStatus.Text.Contains("Fork Miss · verified");
     }
 
     private int Id(object value) => _ids.GetValue(value, _ => new DisplayId(++_nextId)).Value;

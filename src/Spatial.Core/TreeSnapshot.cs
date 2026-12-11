@@ -11,6 +11,7 @@ internal sealed partial class TreeSnapshot
     internal PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>? PartitionedSiblings { get; }
     public TreePageMode Pages { get; }
     public bool Compress { get; }
+    public bool HasPaths => Compress || ParentColumnWriter.UsesPaths(Pages);
     public RootAcceleration? Accelerator { get; }
     public RootDirectoryMode DirectoryMode => PartitionedSiblings?.Mode ?? PartitionedPacked?.Mode ?? RootDirectoryMode.Flat;
 
@@ -157,11 +158,13 @@ internal sealed partial class TreeSnapshot
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private BrickEntry FindPageBrick(Array group, GridPoint brick) => ParentColumnWriter.UsesDirectPoints(Pages)
-        ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
-        : ParentColumnWriter.Enabled(Pages)
-            ? TreeReadStorage.Find<ParentColumnCursor, SiblingNode>(new(group), brick, BrickDepth, MaxStep)
-            : TreeReadStorage.Find<PageCursor, PageBranch>(new(group), brick, BrickDepth, MaxStep);
+    private BrickEntry FindPageBrick(Array group, GridPoint brick) => ParentColumnWriter.UsesPaths(Pages)
+        ? ColumnPathCursor.Find(group, brick, BrickDepth)
+        : ParentColumnWriter.UsesDirectPoints(Pages)
+            ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
+            : ParentColumnWriter.Enabled(Pages)
+                ? TreeReadStorage.Find<ParentColumnCursor, SiblingNode>(new(group), brick, BrickDepth, MaxStep)
+                : TreeReadStorage.Find<PageCursor, PageBranch>(new(group), brick, BrickDepth, MaxStep);
 
     public RegionResult Classify(CellAddress address, int? maxInspectionDepth = null, int maxRegions = int.MaxValue)
     {
@@ -190,11 +193,13 @@ internal sealed partial class TreeSnapshot
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private RegionResult ClassifyPage(SiblingTreeRoot root, GridPoint key, GridBounds footprint, int cap, int work) =>
-        ParentColumnWriter.UsesFieldTraversal(Pages)
-            ? Classify<ParentFieldCursor, ParentFieldBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
-            : ParentColumnWriter.Enabled(Pages)
-                ? Classify<ParentColumnCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
-                : Classify<PageCursor, PageBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work);
+        ParentColumnWriter.UsesPaths(Pages)
+            ? Classify<ColumnPathCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+            : ParentColumnWriter.UsesFieldTraversal(Pages)
+                ? Classify<ParentFieldCursor, ParentFieldBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+                : ParentColumnWriter.Enabled(Pages)
+                    ? Classify<ParentColumnCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+                    : Classify<PageCursor, PageBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work);
 
     private RegionResult Classify<TCursor, TBranch>(TCursor cursor, GridBounds rootBounds, bool full,
         GridPoint key, GridBounds footprint, int cap, int work)

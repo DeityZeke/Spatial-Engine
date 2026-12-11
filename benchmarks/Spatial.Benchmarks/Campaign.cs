@@ -54,6 +54,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "AG": worker.CompositionAggregate(); break;
             case "AH": worker.CompositionFirstUse(); break;
             case "AI": worker.CompositionEditMix(); break;
+            case "AO": worker.CompressedColumnDepths(); break;
+            case "AP": worker.CompressedColumnFanout(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -221,6 +223,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         {
             Result = hit, Tree = new { tree.RootProbes, tree.NodeVisits, tree.MasksUsed, tree.ChildTests, tree.ChildIndices,
                 tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest, tree.Paths, tree.LogicalPathSteps, tree.ClipTests,
+                tree.PrefixMisses, tree.ReplayedPathSteps, tree.PathEndpoints,
                 tree.RootTests, tree.MissingRoots, tree.IndexVisits, tree.IndexCandidates, tree.SkippedRoots, tree.SkippedParameter, tree.UsedRootIndex,
                 RootLookupDiagnosticNs = rootStudy ? (double?)ToNs(tree.RootLookupTicks) : null }, tree.EmptyParameter
         };

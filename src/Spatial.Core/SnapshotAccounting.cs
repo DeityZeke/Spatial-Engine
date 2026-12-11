@@ -62,6 +62,7 @@ internal sealed class SnapshotAccounting
     public long ParentRecordBytes { get; private set; }
     public long ParentNumericBytes { get; private set; }
     public long ParentReferenceBytes { get; private set; }
+    public long ColumnPrefixBytes { get; private set; }
     public int ParentRecords { get; private set; }
 
     public void ParentColumns(ulong[] presence, ulong[]? full, object[] children)
@@ -89,6 +90,12 @@ internal sealed class SnapshotAccounting
         }
         if (group is ParentColumns columns)
         {
+            if (columns is PathColumns paths)
+            {
+                GroupHeaderEstimateBytes += sizeof(ulong);
+                ParentRecordBytes += sizeof(ulong);
+                paths.AccountPaths(this);
+            }
             columns.Account(this);
             return;
         }
@@ -113,6 +120,13 @@ internal sealed class SnapshotAccounting
         NodeBytes += nodes.LongLength * Unsafe.SizeOf<SiblingNode>();
         foreach (var node in nodes)
             Group(node.Children);
+    }
+
+    public void ColumnPaths(ulong[] words)
+    {
+        long bytes = PageArray(words);
+        ColumnPrefixBytes += bytes;
+        NodeBytes += bytes;
     }
 
     public void PageBranches(ulong[] masks, ushort[] offsets)

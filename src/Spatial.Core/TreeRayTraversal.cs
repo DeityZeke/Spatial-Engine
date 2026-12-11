@@ -21,6 +21,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
     public bool ExpandUniformAny { get; } = expandUniformAny;
     public int RootProbes, NodeVisits, MasksUsed, ChildTests, ChildIndices, Descents, Ascents, Terminals, TerminalLoads, LocalSteps, Deepest;
     public int Paths, LogicalPathSteps, ClipTests;
+    public int PrefixMisses, ReplayedPathSteps, PathEndpoints;
     public int RootTests, MissingRoots, IndexVisits, IndexCandidates, SkippedRoots;
     public long RootLookupTicks;
     public BlockStudy? TerminalStudy { get; } = terminalStudy;
@@ -33,6 +34,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
         Count = FineCount = RootProbes = NodeVisits = MasksUsed = ChildTests = ChildIndices =
             Descents = Ascents = Terminals = TerminalLoads = LocalSteps = Deepest = 0;
         Paths = LogicalPathSteps = ClipTests = 0;
+        PrefixMisses = ReplayedPathSteps = PathEndpoints = 0;
         RootTests = MissingRoots = IndexVisits = IndexCandidates = SkippedRoots = 0;
         RootLookupTicks = 0;
         TerminalStudy?.Reset();
@@ -119,11 +121,13 @@ internal static partial class TreeRayTraversal
         VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range, TMode mode)
         where TDirectory : struct, IRootLookup<SiblingTreeRoot>
         where TMode : struct, ITreeRayMode =>
-        ParentColumnWriter.UsesFieldTraversal(snapshot.Pages)
-            ? Query<TDirectory, SiblingTreeRoot, ParentFieldCursor, ParentFieldBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-            : ParentColumnWriter.Enabled(snapshot.Pages)
-                ? Query<TDirectory, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
-                : Query<TDirectory, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
+        ParentColumnWriter.UsesPaths(snapshot.Pages)
+            ? Query<TDirectory, SiblingTreeRoot, ColumnPathCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+            : ParentColumnWriter.UsesFieldTraversal(snapshot.Pages)
+                ? Query<TDirectory, SiblingTreeRoot, ParentFieldCursor, ParentFieldBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+                : ParentColumnWriter.Enabled(snapshot.Pages)
+                    ? Query<TDirectory, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+                    : Query<TDirectory, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
 
     private static BrickRayResult Query<TDirectory, TRoot, TCursor, TBranch, TMode>(TreeSnapshot snapshot, TDirectory roots,
         VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range, TMode mode)
@@ -397,7 +401,8 @@ internal static partial class TreeRayTraversal
         }
 
         var current = original;
-        if (endDepth <= state.Cap && state.CanCharge(steps)
+        bool wholePrefixEligible = endDepth <= state.Cap && state.CanCharge(steps);
+        if (wholePrefixEligible
             && ClipPath(state.Ray, end, shift - prefix.Length, original, trace, out current))
         {
             state.Charge(steps);
@@ -409,6 +414,8 @@ internal static partial class TreeRayTraversal
             // Reproduce the original logical stepping order on a miss or when either limit
             // could stop within the prefix. A skipped branch never supplies finer evidence.
             current = original;
+            if (trace is not null && wholePrefixEligible)
+                trace.PrefixMisses++;
             int consumed = 0;
             var bounds = parent;
             while (consumed < prefix.Length)
@@ -425,6 +432,8 @@ internal static partial class TreeRayTraversal
                     return true;
 
                 PathWork(trace, 1, depth + next);
+                if (trace is not null)
+                    trace.ReplayedPathSteps++;
                 var child = prefix.Descendant(parent.Min, shift, next);
                 if (!ClipPath(state.Ray, child, shift - next, current, trace, out var overlap))
                 {
@@ -440,6 +449,7 @@ internal static partial class TreeRayTraversal
         }
         if (trace is not null)
         {
+            trace.PathEndpoints++;
             trace.ChildIndices++;
             trace.Descents++;
         }

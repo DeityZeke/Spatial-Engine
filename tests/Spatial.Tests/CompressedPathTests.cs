@@ -51,10 +51,13 @@ internal static class CompressedPathTests
     public static void SplitAndRecompress()
     {
         foreach (var layout in Enum.GetValues<TreeLayout>())
+        foreach (var pages in layout == TreeLayout.Wide64
+            ? new[] { TreePageMode.None, TreePageMode.ParentCompressed, TreePageMode.ParentCompressedSingle }
+            : new[] { TreePageMode.None })
         foreach (int depth in new[] { 2, 3, 7, 29, 30 })
         {
             var lattice = new DomainLattice(depth, depth, depth, depth);
-            var writer = new HierarchicalBrickGrid(lattice, layout, compress: true);
+            var writer = new HierarchicalBrickGrid(lattice, layout, pages: pages, compress: pages == TreePageMode.None);
             var flat = new HierarchicalBrickGrid(lattice, layout, incremental: true);
             var rebuild = new HierarchicalBrickGrid(lattice, layout);
             int remaining = depth - 2, step = layout == TreeLayout.Wide64 ? 2 : 1;
@@ -110,7 +113,8 @@ internal static class CompressedPathTests
                 actual.Account(backing);
                 Check.Equal(actual.Memory.NodeBytes, backing.NodeBytes);
                 Check.Equal(actual.Memory.TerminalBytes, backing.TerminalBytes);
-                Check.Equal(24L * actual.Memory.Groups, backing.GroupHeaderEstimateBytes);
+                if (pages == TreePageMode.None)
+                    Check.Equal(24L * actual.Memory.Groups, backing.GroupHeaderEstimateBytes);
                 var point = new GridPoint(second.X * 4, 0, 0);
                 foreach (var probe in new[] { point, point with { Y = 4 }, new GridPoint(root * 4, 0, 0) })
                     Check.Equal(rebuilt.GetCell(probe), actual.GetCell(probe));

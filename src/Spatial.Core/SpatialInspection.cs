@@ -96,6 +96,8 @@ internal sealed partial class TreeSnapshot
         var siblings = PartitionedSiblings?.Entries() ?? SiblingRoots;
         if (Compress)
             DescribeRoots<SiblingTreeRoot, PathCursor, SiblingNode>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
+        else if (ParentColumnWriter.UsesPaths(Pages))
+            DescribeRoots<SiblingTreeRoot, ColumnPathCursor, SiblingNode>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
         else if (Pages == TreePageMode.ParentHybridSingle)
             DescribeRoots<SiblingTreeRoot, ParentFieldCursor, ParentFieldBranch>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
         else if (ParentColumnWriter.Enabled(Pages))

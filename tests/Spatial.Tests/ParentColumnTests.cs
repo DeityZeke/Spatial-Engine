@@ -74,7 +74,7 @@ internal static class ParentColumnTests
 
     public static void Kernel()
     {
-        foreach (var mode in Enum.GetValues<TreePageMode>().Where(ParentColumnWriter.Enabled))
+        foreach (var mode in Enum.GetValues<TreePageMode>().Where(mode => ParentColumnWriter.Enabled(mode) && !ParentColumnWriter.UsesPaths(mode)))
         {
             foreach (var layout in Enum.GetValues<TreeLayout>())
             foreach (int depth in new[] { 2, 5, 7 })

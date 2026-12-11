@@ -51,7 +51,10 @@ internal sealed class ScenarioLab
         ("64-tree · Paths + midpoint", TreePageMode.None, RootDirectoryMode.Flat, true, RootAccelerationMode.SpatialMidpoint),
         ("64-tree · Paths + midpoint + Hash256", TreePageMode.None, RootDirectoryMode.Hash256, true, RootAccelerationMode.SpatialMidpoint),
         ("64-tree · Sparse fields + Hash256", TreePageMode.ParentHybridFields, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
-        ("64-tree · Sparse singleton + Hash256", TreePageMode.ParentHybridSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.None)
+        ("64-tree · Sparse singleton + Hash256", TreePageMode.ParentHybridSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
+        ("64-tree · Compressed SoA", TreePageMode.ParentCompressed, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        ("64-tree · Compressed SoA + singleton", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        ("64-tree · Compressed SoA + Hash256 + midpoint", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint)
     ];
     private static readonly RayOptions[] Traversals =
     [
@@ -105,7 +108,7 @@ internal sealed class ScenarioLab
             "64-tree · Compressed paths", "64-tree · Root index");
         foreach (var preset in Composed)
             _backend.AddItem(preset.Label);
-        _backend.TooltipText = "Compression uses sibling groups. Compact pages and columnar layouts have their own presets.";
+        _backend.TooltipText = "Presets cover compressed siblings, compressed SoA, and ordinary compact pages.";
         AddChoice(inspector, "Traversal", _traversal, "Scalar", "Prepared signs", "Moving Morton", "Axis rows",
             "Octant rejection", "Child tables", "Combined");
         _status = LabelIn(inspector, "", 14, Accent);
@@ -189,9 +192,11 @@ internal sealed class ScenarioLab
 
     public void ShowVirtualRegions() => _virtual.ButtonPressed = true;
 
-    public void ShowCompressedPaths()
+    public void ShowCompressedPaths(bool columns = false)
     {
-        SelectRepresentation(9);
+        if (columns)
+            SelectScene(LabScene.Sparse);
+        SelectRepresentation(columns ? FirstComposed + 7 : 9);
         _pathPrefixes.ButtonPressed = true;
         for (int i = 0; i < _overlayCount; i++)
             if (_overlay[i].Kind == SpatialRegionKind.CompressedPath)
@@ -277,6 +282,9 @@ internal sealed class ScenarioLab
         composedParity &= _snapshot.Tree!.Pages == TreePageMode.ParentHybridSingle && _proof.Proof == RayProof.Hit;
         PublishFirstEdit();
         composedParity &= _proof.Stop == QueryStop.Nonresident && _proof.Candidate.HasValue;
+        ShowCompressedPaths(columns: true);
+        composedParity &= _snapshot.Tree!.Pages == TreePageMode.ParentCompressedSingle && _proof.Proof == RayProof.Hit
+            && _tree.Paths > 0 && _pathPrefixes.Visible;
         return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed && composedParity;
     }
 
@@ -362,7 +370,7 @@ internal sealed class ScenarioLab
             >= 5 => _session.PagedSnapshot((TreePageMode)(selection - 4)),
             _ => _session.Snapshot((ComparedBackend)(incremental ? selection - 2 : selection), incremental)
         };
-        _pathPrefixes.Visible = _snapshot.Tree?.Compress == true;
+        _pathPrefixes.Visible = _snapshot.Tree?.HasPaths == true;
         _rootIndex.Visible = selection == 10 || (selection >= FirstComposed
             && Composed[selection - FirstComposed].Routing != RootAccelerationMode.None);
         _rootCoverage.Visible = _rootIndex.Visible;
@@ -383,7 +391,7 @@ internal sealed class ScenarioLab
                 _storage.Text += tree.Accelerator is { } index
                     ? $"\nIndex r{index.Revision} · {index.Nodes.Length} nodes · {index.Roots} member roots"
                     : "\nIndex empty";
-            if (tree.Compress)
+            if (tree.HasPaths)
                 _storage.Text += $"\nPaths {tree.Memory.CompressedPaths} · omitted nodes {tree.Memory.OmittedNodes}"
                     + $"\nLast publish: {work.TerminalsChanged} terminals · {work.PathSplits} head splits · {work.PathMerges} merges";
             else
@@ -391,7 +399,8 @@ internal sealed class ScenarioLab
                     + $"\nMasks changed {work.ChangedMasks} · groups reused {tree.Publication.ReusedGroups}";
             if (ParentColumnWriter.Enabled(tree.Pages))
                 _storage.Text += $"\nCompact terminals {tree.Memory.CompactTerminals} · column arrays shared {work.PageArraysReused}"
-                    + $"\nRecord backing written {Fmt(work.PageBytesWritten / 1024d)} KiB";
+                    + $"\nRecord backing written {Fmt(work.PageBytesWritten / 1024d)} KiB"
+                    + (tree.HasPaths ? $" · {accounting.ColumnPrefixBytes} B prefix arrays" : "");
             else if (tree.Pages != TreePageMode.None)
                 _storage.Text += $"\nPages {tree.Memory.Pages} · wrote {work.PagesWritten} ({Fmt(work.PageBytesWritten / 1024d)} KiB)"
                     + $"\nCompact terminals {tree.Memory.CompactTerminals} · shared page arrays {work.PageArraysReused}";
@@ -512,7 +521,7 @@ internal sealed class ScenarioLab
         _traceCut = _tree.Truncated;
         _work.Text = $"Logical roots {_tree.RootTests} · Child tests {_tree.ChildTests}\n"
             + $"Root probes {_tree.RootProbes} · Nodes {_tree.NodeVisits} · Terminals {_tree.TerminalLoads}\n"
-            + (tree.Compress
+            + (tree.HasPaths
                 ? $"Paths {_tree.Paths} · prefix tests {_tree.LogicalPathSteps} · clips {_tree.ClipTests} · fine {_tree.LocalSteps}"
                 : $"Down/up {_tree.Descents}/{_tree.Ascents} · Fine visits {_tree.LocalSteps} · Empty t={Fmt(_tree.EmptyParameter)}");
         bool showIndex = _rootIndex.Visible && _rootIndex.ButtonPressed;
@@ -521,7 +530,7 @@ internal sealed class ScenarioLab
                 + (_tree.UsedRootIndex ? $"Index visits {_tree.IndexVisits} · Candidates {_tree.IndexCandidates} · Skipped {_tree.SkippedRoots}\n"
                     : "Root DDA · local or multi-axis query\n")
                 + $"Root probes {_tree.RootProbes} · Nodes {_tree.NodeVisits} · Fine {_tree.LocalSteps}"
-                + (tree.Compress ? $"\nPaths {_tree.Paths} · Prefix tests {_tree.LogicalPathSteps}" : "");
+                + (tree.HasPaths ? $"\nPaths {_tree.Paths} · Prefix tests {_tree.LogicalPathSteps}" : "");
         for (int i = 0; i < _tree.Count; i++)
         {
             var step = _tree.Steps[i];
@@ -586,8 +595,9 @@ internal sealed class ScenarioLab
             if (item.Kind == SpatialRegionKind.CompressedPath)
             {
                 var path = item.Path;
+                string backing = item.LogicalDepth == 0 || _snapshot.Tree!.Compress ? "24 B inline slot" : "16 B prefix + column rank";
                 _selection.Text = $"Allocated path · L{item.LogicalDepth} to L{item.EvidenceDepth}\n"
-                    + $"Prefix ({path.X}, {path.Y}, {path.Z}) · {3 * path.Length} bits · 24 B descriptor\n"
+                    + $"Prefix ({path.X}, {path.Y}, {path.Z}) · {3 * path.Length} bits · {backing}\n"
                     + $"Omitted {path.Steps(_snapshot.Tree!.MaxStep) - 1} physical descriptors";
             }
             if (item.Kind is SpatialRegionKind.Branch or SpatialRegionKind.Virtual)

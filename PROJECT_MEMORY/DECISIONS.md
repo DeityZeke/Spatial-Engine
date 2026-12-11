@@ -136,6 +136,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep aggregate maintenance optional. Match demand and distinguish repeatedly changed roots, untouched sibling backing, canceled roots, and relevant provider changes. Preserve weak ownership. Keep cold concurrent cache fill as a separate limitation.
 - Advance G2A before G2B when separately authorized. Scope G2C around one native mixed branch with exact authority and measured branch work. Keep the prepared consumer and provisional wind roadmap separate. [G2 review](../docs/R1.7G2.md)
 
+## R1.7G2A decisions
+
+- Keep the two compressed packed SoA 64-tree modes opt-in. Reuse the original prefix width and logical work rules. Store sparse prefix data by packed rank while preserving the immediate mask columns and managed references.
+- Keep the resident singleton independent of upper compression. Retain explicit availability on unavailable endpoints. Reuse immutable untouched suffixes on split and retain ordinary numeric spans at branching endpoints.
+- Select compressed siblings for pure sparse-query comparisons and maintain uncompressed direct-point SoA for dense columns. The compressed SoA mode trades an extra per-node reader check for shorter physical sparse paths and cheaper retained terminal backing. [G2A review](../docs/R1.7G2A.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

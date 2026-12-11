@@ -5,7 +5,7 @@ param(
     [ValidateRange(2, 12)] [int] $Runs = 4,
     [ValidateSet('A', 'D', 'F', 'AC', 'AE')] [string[]] $Groups = @('D', 'F'),
     [string] $Variant = 'Wide64Incremental+Scalar',
-    [ValidateSet('R1.7G0','R1.7G1','R1.7G2')] [string] $Checkpoint = 'R1.7G0',
+    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A')] [string] $Checkpoint = 'R1.7G0',
     [string] $ReportPath = 'artifacts/r1.7g0-interleaved.json',
     [switch] $NoBuild
 )
@@ -36,7 +36,8 @@ $runsByBuild = @(for ($run = 0; $run -lt $Runs; $run++) {
         $workerJson = Join-Path $scratch "run-$run-build-$index.json"
         Push-Location -LiteralPath $paths[$index]
         try {
-            $study = if ($Variant.EndsWith('+Scalar')) { @{ R17F = $true } } else { @{ R17B3 = $true } }
+            $study = if ($Variant.EndsWith('+Scalar')) { @{ R17F = $true } }
+                elseif ($Variant.EndsWith('+ParentPackedPoints')) { @{ R17G0 = $true } } else { @{ R17B3 = $true } }
             & ./scripts/Run-R16.ps1 @study -Groups $Groups -Variants $Variant -Runs 1 -NoBuild -ReportPath $workerJson | Out-Null
         } finally { Pop-Location }
         $trial = Get-Content -LiteralPath $workerJson -Raw | ConvertFrom-Json
