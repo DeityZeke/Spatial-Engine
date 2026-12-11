@@ -97,7 +97,7 @@ internal sealed partial class Campaign
 
             int Scan()
             {
-                if (!compress)
+                if (!compress && pages != TreePageMode.UpperCompressedPages)
                     return backing.Scan(count, true);
                 int total = 0;
                 foreach (var slot in (SiblingNode[])children)

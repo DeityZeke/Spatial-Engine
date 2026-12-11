@@ -142,6 +142,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep the resident singleton independent of upper compression. Retain explicit availability on unavailable endpoints. Reuse immutable untouched suffixes on split and retain ordinary numeric spans at branching endpoints.
 - Select compressed siblings for pure sparse-query comparisons and maintain uncompressed direct-point SoA for dense columns. The compressed SoA mode trades an extra per-node reader check for shorter physical sparse paths and cheaper retained terminal backing. [G2A review](../docs/R1.7G2A.md).
 
+## R1.7G2B decisions
+
+- Keep upper-compressed compact two-level pages opt-in for the explicit incremental 64-tree. Encode prefixes in sibling slots and bind an immutable rank-zero page seam. Use the ordinary cursor inside the page and in roots with zero compressed paths.
+- Preserve page-relative offsets, logical replay and unchanged page backing across upper splits. Record mixed-root traversal overhead separately from dense page-local controls.
+- Retain the existing page interior. The deep sparse case leaves one 18 B unary row per page, and the dense resident case leaves none. Carry the localized writer and reader seam concepts to the scoped native design. [G2B review](../docs/R1.7G2B.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

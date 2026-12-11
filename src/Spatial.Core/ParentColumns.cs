@@ -235,9 +235,9 @@ internal readonly record struct ParentFieldCursor(object Group) : ITreeCursor<Pa
 
 internal static class ParentColumnWriter
 {
-    public static bool Enabled(TreePageMode mode) => mode >= TreePageMode.ParentSeparate;
+    public static bool Enabled(TreePageMode mode) => mode is >= TreePageMode.ParentSeparate and <= TreePageMode.ParentCompressedSingle;
     public static bool UsesFieldTraversal(TreePageMode mode) => mode is >= TreePageMode.ParentPackedFields and <= TreePageMode.ParentHybridSingle;
-    public static bool UsesDirectPoints(TreePageMode mode) => mode >= TreePageMode.ParentPackedFields;
+    public static bool UsesDirectPoints(TreePageMode mode) => mode is >= TreePageMode.ParentPackedFields and <= TreePageMode.ParentCompressedSingle;
     public static bool UsesPaths(TreePageMode mode) => mode is TreePageMode.ParentCompressed or TreePageMode.ParentCompressedSingle;
 
     public static TreePageMode Layout(TreePageMode mode) => mode switch

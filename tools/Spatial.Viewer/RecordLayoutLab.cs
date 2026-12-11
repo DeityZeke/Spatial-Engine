@@ -36,7 +36,7 @@ internal sealed class RecordLayoutLab
         Label(authority, "Published occupancy", 21, "#74DFCC");
         var layoutTools = Row(authority);
         Select(layoutTools, _layout, "AoS siblings", "SoA separate", "SoA packed", "AoSoA · four rows", "Sparse hybrid",
-            "Compressed SoA", "Compressed SoA + singleton");
+            "Compressed SoA", "Compressed SoA + singleton", "Upper-compressed pages");
         Button(layoutTools, "Edit occupancy tile", EditTile);
         var topology = Row(authority);
         topology.AddChild(_split);
@@ -81,8 +81,12 @@ internal sealed class RecordLayoutLab
         4 => TreePageMode.ParentHybrid,
         5 => TreePageMode.ParentCompressed,
         6 => TreePageMode.ParentCompressedSingle,
+        7 => TreePageMode.UpperCompressedPages,
         _ => TreePageMode.None
     };
+
+    private bool UpperPages => Mode == TreePageMode.UpperCompressedPages;
+    private bool Paths => UpperPages || ParentColumnWriter.UsesPaths(Mode);
 
     private void Reset()
     {
@@ -101,7 +105,7 @@ internal sealed class RecordLayoutLab
 
     private void ResetTree()
     {
-        bool paths = ParentColumnWriter.UsesPaths(Mode);
+        bool paths = Paths;
         _grid = new HierarchicalBrickGrid(paths ? _deep : _lattice, paths ? TreeLayout.Wide64 : TreeLayout.Octree,
             incremental: true, pages: Mode);
         _split.Visible = _viewPrior.Visible = paths;
@@ -126,7 +130,7 @@ internal sealed class RecordLayoutLab
         DrawTree();
     }
 
-    private GridPoint StartOf(int key) => TreeCoordinates.ChildMin(default, key, ParentColumnWriter.UsesPaths(Mode) ? 7 : 3);
+    private GridPoint StartOf(int key) => TreeCoordinates.ChildMin(default, key, Paths ? 7 : 3);
 
     private void TogglePrefix()
     {
@@ -174,7 +178,9 @@ internal sealed class RecordLayoutLab
             }
             var branch = cursor.Branch(rank);
             _rows[i, 1].Text = rank.ToString();
-            _rows[i, 2].Text = Kind(record.Children, rank, branch);
+            _rows[i, 2].Text = UpperPages && PathPrefix.IsEncoded(branch)
+                ? $"L2–{2 + PathPrefix.Decode(branch).Length} · page entry 0"
+                : Kind(record.Children, rank, branch);
             bool shared = old is { } priorRecord && (priorRecord.Presence & bit) != 0
                 && ReferenceEquals(branch.Children, new ParentColumnCursor(priorRecord.Children).Branch(TreeReadStorage.Rank(priorRecord.Presence, bit)).Children);
             retained += shared ? 1 : 0;
@@ -183,13 +189,14 @@ internal sealed class RecordLayoutLab
         }
         var bytes = new SnapshotAccounting();
         snapshot.Account(bytes);
-        var segments = record.Children is ParentColumns columns
+        var segments = UpperPages ? "compact page seams" : record.Children is ParentColumns columns
             ? $"numeric columns {(columns.Presence.IsEmpty ? "tiled" : "contiguous")}"
             : "inline descriptor rows";
+        string records = UpperPages ? $"{bytes.Pages} compact pages" : $"{bytes.ParentRecords} columnar records";
         _layoutStatus.Text = $"Revision {snapshot.Revision} · {(historical ? "retained" : "current")} view · {segments}\n"
-            + $"{bytes.ParentRecords} columnar records · {bytes.TerminalBytes:N0} B terminal data · {retained} child blocks shared on edit\n"
-            + $"{bytes.ReservedBytes + bytes.GroupHeaderEstimateBytes:N0} B tracked backing";
-        if (ParentColumnWriter.UsesPaths(Mode))
+            + $"{records} · {bytes.TerminalBytes:N0} B terminal data · {retained} child records shared\n"
+            + $"{bytes.ReservedBytes + bytes.GroupHeaderEstimateBytes + bytes.PageObjectEstimateBytes:N0} B tracked backing";
+        if (Paths)
         {
             long forkCell = PrefixFork.X * 4;
             var trace = new TreeRayTrace(0, 0, expandUniformAny: false);
@@ -199,11 +206,17 @@ internal sealed class RecordLayoutLab
             bool expectedFork = snapshot.GetCell(new(forkCell, 0, 0)) == PointOccupancy.Occupied;
             var memory = snapshot.Memory;
             var work = snapshot.Publication.Incremental;
+            string publication = UpperPages
+                ? $"{work.PagesWritten} pages written · {work.PageBytesWritten} B copied · {work.PageArraysReused} page arrays shared"
+                : $"{bytes.ColumnPrefixBytes} B side-array payload";
+            string sharedEndpoint = UpperPages ? " · original page shared" : " · suffix backed by same record";
             _layoutStatus.Text += $"\n{memory.Nodes} physical nodes · {memory.CompressedPaths} prefixes · {memory.OmittedNodes} omitted"
-                + $"\n{work.PathSplits} splits · {work.PathMerges} merges · {bytes.ColumnPrefixBytes} B side-array payload"
+                + $"\n{work.PathSplits} splits · {work.PathMerges} merges · {publication}"
                 + $"\nAnchor {proof.Proof} · {trace.ChildTests} logical tests / {trace.NodeVisits} node visits"
                 + $"\nFork {forkProof.Proof} · {(expectedFork == (forkProof.Proof == RayProof.Hit) ? "verified" : "check failed")}"
-                + (other is not null && SharesFirstEndpoint(record, old!.Value) ? " · suffix backed by same record" : "");
+                + (old is { } previous && ReferenceEquals(FirstEndpoint(record), FirstEndpoint(previous)) ? sharedEndpoint : "");
+            if (UpperPages)
+                _layoutStatus.Text += $"\nPage-local branch rows {bytes.PageInternalBranches} · terminal offsets remain relative";
         }
     }
 
@@ -221,7 +234,15 @@ internal sealed class RecordLayoutLab
         return $"L2–{2 + PathPrefix.Decode(slot).Length} · {kind}";
     }
 
-    private static bool SharesFirstEndpoint(SiblingNode first, SiblingNode second) => ReferenceEquals(Endpoint(first), Endpoint(second));
+    private object FirstEndpoint(SiblingNode root)
+    {
+        if (!UpperPages)
+            return Endpoint(root);
+        var row = root;
+        while (row.Children is SiblingNode[] children)
+            row = children[0];
+        return (TreePage)row.Children;
+    }
 
     private static object Endpoint(SiblingNode root)
     {
@@ -319,6 +340,20 @@ internal sealed class RecordLayoutLab
 
     public void Demonstrate(string scene)
     {
+        if (scene is "--upper-page-split" or "--upper-page-merge" or "--upper-page-replace")
+        {
+            _layout.Select(7);
+            Reset();
+            if (scene == "--upper-page-replace")
+                EditTile();
+            else
+            {
+                TogglePrefix();
+                if (scene == "--upper-page-merge")
+                    TogglePrefix();
+            }
+            return;
+        }
         if (scene is "--column-prefix-split" or "--column-prefix-merge")
         {
             _layout.Select(6);
@@ -364,8 +399,20 @@ internal sealed class RecordLayoutLab
         _viewPrior.ButtonPressed = true;
         passed &= _layoutStatus.Text.Contains("retained view") && _layoutStatus.Text.Contains("Fork Miss · verified");
         TogglePrefix();
-        return passed && _grid.Published.Memory == originalMemory && _grid.Published.Memory.Nodes < split.Memory.Nodes
+        passed &= _grid.Published.Memory == originalMemory && _grid.Published.Memory.Nodes < split.Memory.Nodes
             && _layoutStatus.Text.Contains("Fork Miss · verified");
+        Demonstrate("--upper-page-split");
+        split = _grid.Published;
+        originalMemory = _priorTree!.Memory;
+        passed &= split.Publication.Incremental.PagesWritten == 1 && split.Publication.Incremental.PathSplits == 1
+            && _layoutStatus.Text.Contains("original page shared") && _rows[1, 2].Text.Contains("page entry 0");
+        _viewPrior.ButtonPressed = true;
+        passed &= _layoutStatus.Text.Contains("retained view") && _layoutStatus.Text.Contains("Fork Miss · verified");
+        TogglePrefix();
+        passed &= _grid.Published.Memory == originalMemory && _layoutStatus.Text.Contains("Fork Miss · verified");
+        Demonstrate("--upper-page-replace");
+        return passed && _grid.Published.Publication.Incremental.PagesWritten == 1
+            && _grid.Published.Publication.Incremental.PageArraysReused == 2;
     }
 
     private int Id(object value) => _ids.GetValue(value, _ => new DisplayId(++_nextId)).Value;

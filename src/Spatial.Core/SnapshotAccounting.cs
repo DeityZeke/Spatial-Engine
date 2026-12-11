@@ -57,6 +57,8 @@ internal sealed class SnapshotAccounting
     public long GroupHeaderEstimateBytes { get; private set; }
 
     public int Pages { get; private set; }
+    public int PageInternalBranches { get; private set; }
+    public int PageInternalUnaryBranches { get; private set; }
     public long PageObjectEstimateBytes { get; private set; }
     public long PageBackingBytes { get; private set; }
     public long ParentRecordBytes { get; private set; }
@@ -84,6 +86,8 @@ internal sealed class SnapshotAccounting
         if (group is TreePage page)
         {
             Pages++;
+            PageInternalBranches += page.Branches;
+            PageInternalUnaryBranches += page.InternalUnaryBranches;
             PageObjectEstimateBytes += 48; // x64 object header and four reference fields.
             page.Account(this);
             return;

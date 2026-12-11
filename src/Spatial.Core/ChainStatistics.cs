@@ -18,6 +18,11 @@ internal sealed class ChainStatistics
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
     {
+        if (TCursor.HasPageSeam && remaining <= UpperPageWriter.PageSpan)
+        {
+            Visit<PageCursor, PageBranch>(cursor.AsPageCursor(), index, remaining, step, length, unary);
+            return;
+        }
         if (remaining == 0)
         {
             Record(length, unary);
@@ -79,6 +84,8 @@ internal sealed partial class TreeSnapshot
             foreach (var (_, root) in siblings)
                 if (Compress)
                     result.Visit<PathCursor, SiblingNode>(new PathCursor(root.Group), 0, BrickDepth, MaxStep);
+                else if (Pages == TreePageMode.UpperCompressedPages)
+                    result.Visit<UpperPageCursor, SiblingNode>(new UpperPageCursor(root.Group), 0, BrickDepth, MaxStep);
                 else if (ParentColumnWriter.UsesPaths(Pages))
                     result.Visit<ColumnPathCursor, SiblingNode>(new ColumnPathCursor(root.Group), 0, BrickDepth, MaxStep);
                 else if (ParentColumnWriter.Enabled(Pages))

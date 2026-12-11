@@ -56,6 +56,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "AI": worker.CompositionEditMix(); break;
             case "AO": worker.CompressedColumnDepths(); break;
             case "AP": worker.CompressedColumnFanout(); break;
+            case "AQ": worker.PageBoundaryWorkloads(); break;
+            case "AR": worker.BoundPageScans(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 

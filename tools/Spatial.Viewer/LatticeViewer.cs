@@ -223,7 +223,8 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 4;
                 GetAggregateLab().Demonstrate(argument == "--aggregate-context");
             }
-            if (argument is "--parent-records" or "--prepared-relative" or "--prepared-relocate" or "--column-prefix-split" or "--column-prefix-merge")
+            if (argument is "--parent-records" or "--prepared-relative" or "--prepared-relocate" or "--column-prefix-split" or "--column-prefix-merge"
+                or "--upper-page-split" or "--upper-page-merge" or "--upper-page-replace")
             {
                 tabs.CurrentTab = 5;
                 GetRecordLab().Demonstrate(argument);
@@ -242,6 +243,11 @@ public partial class LatticeViewer : Control
             {
                 tabs.CurrentTab = 2;
                 _scenarioLab.ShowCompressedPaths(argument == "--compressed-column-scenario");
+            }
+            if (argument == "--upper-page-scenario")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowUpperPages();
             }
             if (argument is "--compose-routing" or "--compose-singleton")
             {

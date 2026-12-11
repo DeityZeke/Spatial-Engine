@@ -40,7 +40,7 @@ internal sealed class ScenarioLab
     private BrickRayResult _proof;
     private int _stepCount, _solidCount, _overlayCount;
     private int _normalDepth = 12;
-    private bool _rootPreset;
+    private bool _fixedDepthPreset;
     private bool _loading, _traceCut, _geometryCut, _overlayCut;
 
     private const int FirstComposed = 11;
@@ -54,7 +54,9 @@ internal sealed class ScenarioLab
         ("64-tree · Sparse singleton + Hash256", TreePageMode.ParentHybridSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
         ("64-tree · Compressed SoA", TreePageMode.ParentCompressed, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
         ("64-tree · Compressed SoA + singleton", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
-        ("64-tree · Compressed SoA + Hash256 + midpoint", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint)
+        ("64-tree · Compressed SoA + Hash256 + midpoint", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint),
+        ("64-tree · Upper-compressed pages", TreePageMode.UpperCompressedPages, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        ("64-tree · Upper pages + Hash256 + midpoint", TreePageMode.UpperCompressedPages, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint)
     ];
     private static readonly RayOptions[] Traversals =
     [
@@ -66,7 +68,7 @@ internal sealed class ScenarioLab
     public ScenarioLab(VBoxContainer page, Action openNativeExcavation)
     {
         var settings = Row(page);
-        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing");
+        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam");
         _width = Number(settings, "Width", 16, 48, 32, 8);
         _height = Number(settings, "Height", 4, 12, 8, 4);
         _finest = Number(settings, "Finest L", 8, 16, 12);
@@ -197,6 +199,19 @@ internal sealed class ScenarioLab
         if (columns)
             SelectScene(LabScene.Sparse);
         SelectRepresentation(columns ? FirstComposed + 7 : 9);
+        SelectFirstPrefix();
+    }
+
+    public void ShowUpperPages()
+    {
+        _kind.Select(5);
+        Regenerate();
+        SelectRepresentation(FirstComposed + 9);
+        SelectFirstPrefix();
+    }
+
+    private void SelectFirstPrefix()
+    {
         _pathPrefixes.ButtonPressed = true;
         for (int i = 0; i < _overlayCount; i++)
             if (_overlay[i].Kind == SpatialRegionKind.CompressedPath)
@@ -285,6 +300,11 @@ internal sealed class ScenarioLab
         ShowCompressedPaths(columns: true);
         composedParity &= _snapshot.Tree!.Pages == TreePageMode.ParentCompressedSingle && _proof.Proof == RayProof.Hit
             && _tree.Paths > 0 && _pathPrefixes.Visible;
+        ShowUpperPages();
+        composedParity &= _snapshot.Tree!.Pages == TreePageMode.UpperCompressedPages && _proof.Proof == RayProof.Hit
+            && _tree.Paths == 2 && _tree.PathEndpoints == 2 && _selection.Text.Contains("Page entry 0");
+        PublishFirstEdit();
+        composedParity &= _proof.Stop == QueryStop.Nonresident && _proof.Candidate.HasValue;
         return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed && composedParity;
     }
 
@@ -292,23 +312,24 @@ internal sealed class ScenarioLab
     {
         _loading = true;
         bool roots = _kind.Selected == 4;
-        if (roots && !_rootPreset)
-        {
+        bool pageSeam = _kind.Selected == 5;
+        bool fixedDepth = roots || pageSeam;
+        if (fixedDepth && !_fixedDepthPreset)
             _normalDepth = (int)_finest.Value;
-            _finest.SetValueNoSignal(8);
-        }
-        else if (!roots && _rootPreset)
+        if (fixedDepth)
+            _finest.SetValueNoSignal(roots ? 8 : 11);
+        else if (_fixedDepthPreset)
             _finest.SetValueNoSignal(_normalDepth);
-        _rootPreset = roots;
-        var options = new LabOptions(roots ? LabScene.Sparse : (LabScene)_kind.Selected, (int)_width.Value, (int)_height.Value, (int)_finest.Value,
+        _fixedDepthPreset = fixedDepth;
+        var options = new LabOptions(fixedDepth ? LabScene.Sparse : (LabScene)_kind.Selected, (int)_width.Value, (int)_height.Value, (int)_finest.Value,
             (int)_density.Value, (int)_spacing.Value, (int)_resident.Value, (int)_detail.Value, (uint)_seed.Value);
         bool sparse = options.Scene == LabScene.Sparse;
         _nativeExcavation.Visible = options.Scene == LabScene.Excavation;
         _width.Editable = _height.Editable = !sparse;
         _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
-        _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !roots;
-        _finest.Editable = !roots;
-        var scenario = roots ? RootSpacingScene(options) : LabScenario.Generate(options);
+        _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !fixedDepth;
+        _finest.Editable = !fixedDepth;
+        var scenario = roots ? RootSpacingScene(options) : pageSeam ? PageSeamScene(options) : LabScenario.Generate(options);
         options = scenario.Options;
         var composed = Composed.Select(preset => new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, incremental: true,
             pages: preset.Pages, directory: preset.Directory, compress: preset.Compress, acceleration: preset.Routing)).ToArray();
@@ -343,6 +364,23 @@ internal sealed class ScenarioLab
                 new(LabEditKind.Occupy, new(8 * width, width + 9, 3)), new(LabEditKind.Occupy, hit)], unresolved,
             [new LabFrame("Remove unavailable root", [new(LabEditKind.EmptyBrick, default)], complete),
                 new LabFrame("Restore unavailable root", [gap], unresolved)]);
+    }
+
+    private static LabScenario PageSeamScene(LabOptions options)
+    {
+        const int depth = 11;
+        var near = new LabEdit(LabEditKind.Occupy, new(-12, 2, 0));
+        var brick = BrickCoordinates.OfCell(near.Position);
+        var hit = new GridPoint(5, 0, 0);
+        var ray = new VoxelRay(new(-18, .5, .5), new(1, 0, 0), 30);
+        var candidate = new WorldVoxelHit(hit, new RayInterval(23, 24));
+        var complete = new BrickRayResult(RayProof.Hit, QueryStop.Complete, candidate);
+        var gap = new BrickRayResult(RayProof.Unresolved, QueryStop.Nonresident, candidate);
+        return new LabScenario(options, new DomainLattice(depth, depth, depth, depth),
+            new GridBounds(new(-36, 0, 0), new(36, 12, 12)), hit, ray,
+            [near, new(LabEditKind.Occupy, hit)], complete,
+            [new LabFrame("Unload near page terminal", [new(LabEditKind.NonresidentBrick, brick)], gap),
+                new LabFrame("Restore near page terminal", [new(LabEditKind.EmptyBrick, brick), near], complete)]);
     }
 
     private void Stage()
@@ -595,14 +633,16 @@ internal sealed class ScenarioLab
             if (item.Kind == SpatialRegionKind.CompressedPath)
             {
                 var path = item.Path;
-                string backing = item.LogicalDepth == 0 || _snapshot.Tree!.Compress ? "24 B inline slot" : "16 B prefix + column rank";
+                bool page = _snapshot.Tree!.Pages == TreePageMode.UpperCompressedPages;
+                string backing = item.LogicalDepth == 0 || _snapshot.Tree.Compress || page ? "24 B inline slot" : "16 B prefix + column rank";
                 _selection.Text = $"Allocated path · L{item.LogicalDepth} to L{item.EvidenceDepth}\n"
                     + $"Prefix ({path.X}, {path.Y}, {path.Z}) · {3 * path.Length} bits · {backing}\n"
-                    + $"Omitted {path.Steps(_snapshot.Tree!.MaxStep) - 1} physical descriptors";
+                    + (page ? $"Page entry 0 · omitted {path.Steps(_snapshot.Tree.MaxStep) - 1} upper descriptors"
+                        : $"Omitted {path.Steps(_snapshot.Tree.MaxStep) - 1} physical descriptors");
             }
             if (item.Kind is SpatialRegionKind.Branch or SpatialRegionKind.Virtual)
                 _selection.Text += $"\nFull mask 0x{item.Full:X}";
-            if (_rootPreset && item.LogicalDepth == 0)
+            if (_kind.Selected == 4 && item.LogicalDepth == 0)
                 _selection.Text = $"{item.Kind} · nominal root\n{Point(item.Bounds.Min)} · extent {width} cells";
         }
         else

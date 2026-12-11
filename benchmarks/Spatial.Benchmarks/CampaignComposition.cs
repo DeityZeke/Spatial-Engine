@@ -43,7 +43,7 @@ internal sealed partial class Campaign
 
         Run(group, backend, memoryMiB, maxResident, incremental: storage != "Packed", publicationStudy: true,
             pages: pages, directory: Enum.Parse<RootDirectoryMode>(roots), directoryStudy: true, compress: storage == "Compressed",
-            pathStudy: group is "L" or "M" or "AO" or "AP", acceleration: acceleration, rootStudy: true, rayOptions: ParseTraversal(traversal));
+            pathStudy: group is "L" or "M" or "AO" or "AP" or "AQ" or "AR", acceleration: acceleration, rootStudy: true, rayOptions: ParseTraversal(traversal));
     }
 
     private void CompositionGrowth()

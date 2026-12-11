@@ -38,6 +38,8 @@ var tests = new (string Name, Action Run)[]
     ("Incremental concurrent historical readers", IncrementalTreeTests.ConcurrentHistoricalReaders),
     ("Paged layout rollover, relocation, retirement and proof parity", PagedTreeTests.RolloverBoundsAndAvailability),
     ("Paged payload-only copy, immutable sharing and reader release", PagedTreeTests.PayloadOnlyCopyAndRelease),
+    ("Upper compact-page paths preserve entry ranks, offsets and logical proof boundaries", UpperPageTests.PageSeams),
+    ("Upper compact-page splits preserve immutable page ownership and reclamation", UpperPageTests.History),
     ("Partitioned directory signed extrema, ties and backing sharing", RootDirectoryTests.SignedExtremesAndSharing),
     ("Partitioned metadata and proof parity after seeded edits", RootDirectoryTests.SeededRecomputation),
     ("Partitioned publication revisions, reclamation and concurrent readers", RootDirectoryTests.TransactionsAndHistory),

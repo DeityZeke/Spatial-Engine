@@ -30,8 +30,8 @@ internal sealed class HierarchicalBrickGrid
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         if (compress && pages != TreePageMode.None)
             throw new ArgumentException("The sibling compression switch requires sibling groups. Select a compressed column layout by name.", nameof(compress));
-        if (ParentColumnWriter.UsesPaths(pages) && layout != TreeLayout.Wide64)
-            throw new ArgumentException("Compressed parent columns require the 64-tree.", nameof(layout));
+        if ((ParentColumnWriter.UsesPaths(pages) || pages == TreePageMode.UpperCompressedPages) && layout != TreeLayout.Wide64)
+            throw new ArgumentException("Compressed columns and upper-compressed pages require the 64-tree.", nameof(layout));
         _incremental = incremental || compress || pages != TreePageMode.None;
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)acceleration, (uint)RootAccelerationMode.SpatialMidpoint);
         _acceleration = acceleration;

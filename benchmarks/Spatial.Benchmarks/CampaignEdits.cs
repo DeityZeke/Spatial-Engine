@@ -225,7 +225,7 @@ internal sealed partial class Campaign
         long sampledStage = 0, sampledPublish = 0, finalReserved = 0, removed = 0;
         int copiedShards = 0, rebuildRoots = 0, rebuildBricks = 0, buildNodes = 0;
         int pagesWritten = 0, pageArraysReused = 0, pathSplits = 0, pathMerges = 0;
-        int virtualHeadsExpanded = 0, scratchBranchSlots = 0;
+        int virtualHeadsExpanded = 0, scratchBranchSlots = 0, pagePrefixBindings = 0;
         long pageBytesWritten = 0;
         int rewrittenBranchGroups = 0, rewrittenTerminalGroups = 0, branchSlots = 0, terminalSlots = 0, changedMasks = 0,
             unchangedMasks = 0, paths = 0, terminals = 0, groupsReused = 0, dirtyRoots = 0, boundsNodes = 0,
@@ -267,6 +267,7 @@ internal sealed partial class Campaign
                 pathMerges += copied.PathMerges;
                 virtualHeadsExpanded += copied.VirtualHeadsExpanded;
                 scratchBranchSlots += copied.ScratchBranchSlots;
+                pagePrefixBindings += copied.PagePrefixBindings;
                 pagesWritten += copied.PagesWritten;
                 pageBytesWritten += copied.PageBytesWritten;
                 pageArraysReused += copied.PageArraysReused;
@@ -328,6 +329,7 @@ internal sealed partial class Campaign
                 PathSplits = (double)pathSplits / iterations, PathMerges = (double)pathMerges / iterations,
                 VirtualHeadsExpanded = (double)virtualHeadsExpanded / iterations,
                 ScratchBranchSlots = (double)scratchBranchSlots / iterations,
+                PagePrefixBindings = (double)pagePrefixBindings / iterations,
                 PagesWritten = (double)pagesWritten / iterations,
                 PageBytesWritten = (double)pageBytesWritten / iterations,
                 PageArraysReused = (double)pageArraysReused / iterations,

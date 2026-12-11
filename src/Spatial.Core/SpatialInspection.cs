@@ -96,6 +96,8 @@ internal sealed partial class TreeSnapshot
         var siblings = PartitionedSiblings?.Entries() ?? SiblingRoots;
         if (Compress)
             DescribeRoots<SiblingTreeRoot, PathCursor, SiblingNode>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
+        else if (Pages == TreePageMode.UpperCompressedPages)
+            DescribeRoots<SiblingTreeRoot, UpperPageCursor, SiblingNode>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
         else if (ParentColumnWriter.UsesPaths(Pages))
             DescribeRoots<SiblingTreeRoot, ColumnPathCursor, SiblingNode>(siblings!, visible, displayDepth, virtuals, implicitChildren, ref report);
         else if (Pages == TreePageMode.ParentHybridSingle)
@@ -135,6 +137,11 @@ internal sealed partial class TreeSnapshot
         var bounds = TreeCoordinates.Box(min, 1L << (Lattice.MaxDepth - depth));
         if (!BrickCoordinates.Overlaps(report.Visible, bounds))
             return;
+        if (TCursor.HasPageSeam && BrickDepth - depth <= UpperPageWriter.PageSpan)
+        {
+            Describe<PageCursor, PageBranch>(cursor.AsPageCursor(), index, min, depth, physical, limit, virtuals, implicitChildren, ref report);
+            return;
+        }
         if (depth == BrickDepth)
         {
             report.Terminal(bounds, cursor.Terminal(index), depth, physical, Lattice.MaxDepth, limit, virtuals);

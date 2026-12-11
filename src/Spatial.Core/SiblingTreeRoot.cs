@@ -9,7 +9,7 @@ internal readonly record struct BrickChange(UInt128 Key, GridPoint Brick, BrickE
 // Publishable arrays are owned by one sibling range and never changed after publication.
 internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory memory, bool full)
     : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>, ITreeRoot<PathCursor>, ITreeRoot<ParentColumnCursor>, ITreeRoot<ParentFieldCursor>,
-      ITreeRoot<ColumnPathCursor>
+      ITreeRoot<ColumnPathCursor>, ITreeRoot<UpperPageCursor>
 {
     public Array Group { get; } = group;
     public GridBounds Bounds { get; } = bounds;
@@ -21,6 +21,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
     ParentColumnCursor ITreeRoot<ParentColumnCursor>.Cursor => new(Group);
     ParentFieldCursor ITreeRoot<ParentFieldCursor>.Cursor => new(Group);
     ColumnPathCursor ITreeRoot<ColumnPathCursor>.Cursor => new(Group);
+    UpperPageCursor ITreeRoot<UpperPageCursor>.Cursor => new(Group);
 
     public static SiblingTreeRoot? Update(SiblingTreeRoot? before, ReadOnlySpan<BrickChange> edits,
         GridPoint rootMin, int depth, int maxStep, TreePageMode pages, bool compress, ref TreeUpdateWork work, TreePublicationTrace? trace)
@@ -30,6 +31,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         var pathCounts = (work.OmittedDelta, work.PathCountDelta, work.PathLevelsDelta);
         long priorPrefixDelta = work.PrefixByteDelta;
         bool columnPaths = ParentColumnWriter.UsesPaths(pages);
+        bool upperPages = pages == TreePageMode.UpperCompressedPages;
         int resident = previous.ResidentBricks, unavailable = previous.NonresidentBricks;
         long occupied = previous.OccupiedVoxels;
         var bounds = before?.Bounds ?? BrickCoordinates.EmptyBounds;
@@ -72,11 +74,13 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
             var oldRoot = before is null ? default : before.Cursor.Branch(0);
             int oldCreated = work.NodesCreated, oldRetired = work.NodesRetired;
             int groupDelta = 0;
-            var root = columnPaths
-                ? CompressedColumnWriter.Update(oldRoot, edits, depth, pages == TreePageMode.ParentCompressedSingle, 0, ref groupDelta, ref work)
-                : ParentColumnWriter.Enabled(pages)
-                    ? ParentColumnWriter.Update(oldRoot, edits, depth, maxStep, pages, 0, ref groupDelta, ref work)
-                    : UpdateBranch(oldRoot, edits, depth, maxStep, pages, compress, 0, ref groupDelta, ref work, trace, out _);
+            var root = upperPages
+                ? UpperPageWriter.Update(oldRoot, edits, depth, 0, ref groupDelta, ref work, trace)
+                : columnPaths
+                    ? CompressedColumnWriter.Update(oldRoot, edits, depth, pages == TreePageMode.ParentCompressedSingle, 0, ref groupDelta, ref work)
+                    : ParentColumnWriter.Enabled(pages)
+                        ? ParentColumnWriter.Update(oldRoot, edits, depth, maxStep, pages, 0, ref groupDelta, ref work)
+                        : UpdateBranch(oldRoot, edits, depth, maxStep, pages, compress, 0, ref groupDelta, ref work, trace, out _);
             group = new[] { root };
             work.BranchGroupsWritten++;
             work.BranchSlotsWritten++;
@@ -88,19 +92,22 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
                 groups++;
                 work.NodesCreated++;
             }
-            full = (!(compress || columnPaths) || !PathPrefix.IsEncoded(root)) && root.Full == FanoutMask(Math.Min(depth, maxStep));
+            full = (!(compress || columnPaths || upperPages) || !PathPrefix.IsEncoded(root)) && root.Full == FanoutMask(Math.Min(depth, maxStep));
         }
 
         if (rescan)
         {
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            bounds = columnPaths
-                ? FindBounds<ColumnPathCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work)
-                : ParentColumnWriter.Enabled(pages)
-                    ? FindBounds<ParentColumnCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work)
-                    : compress
-                    ? FindBounds<PathCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work)
-                    : FindBounds<PageCursor, PageBranch>(new(group), rootMin, depth, maxStep, ref work);
+            if (upperPages)
+                bounds = FindBounds<UpperPageCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
+            else if (columnPaths)
+                bounds = FindBounds<ColumnPathCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
+            else if (ParentColumnWriter.Enabled(pages))
+                bounds = FindBounds<ParentColumnCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
+            else if (compress)
+                bounds = FindBounds<PathCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
+            else
+                bounds = FindBounds<PageCursor, PageBranch>(new(group), rootMin, depth, maxStep, ref work);
             if (trace is not null)
                 trace.RootBoundsTicks += Stopwatch.GetTimestamp() - start;
         }
@@ -124,6 +131,30 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         return new SiblingTreeRoot(group, bounds, memory, full);
     }
 
+    internal static SiblingNode UpdatePage(SiblingNode previous, ReadOnlySpan<BrickChange> edits, int remaining,
+        int maxStep, bool compact, int level, ref int groupDelta, ref TreeUpdateWork work)
+    {
+        var prior = previous.Children as TreePage;
+        var updated = TreePage.Update(previous, edits, remaining, maxStep, compact, level, ref work);
+        var page = updated.Children as TreePage;
+        int oldBranches = prior?.Branches ?? 0;
+        int newBranches = page?.Branches ?? 0;
+        int oldPages = prior is null ? 0 : 1;
+        int newPages = page is null ? 0 : 1;
+        groupDelta += newBranches + newPages - oldBranches - oldPages;
+        work.PageCountDelta += newPages - oldPages;
+        work.PageBranchDelta += newBranches - oldBranches;
+        work.CompactTerminalDelta += (page?.CompactTerminals ?? 0) - (prior?.CompactTerminals ?? 0);
+        work.AvailabilityByteDelta += (page?.AvailabilityBytes ?? 0) - (prior?.AvailabilityBytes ?? 0);
+        if (page is not null)
+        {
+            work.TerminalGroupsWritten += Math.Max(1, newBranches);
+            if (newBranches > 0)
+                work.BranchGroupsWritten++;
+        }
+        return updated;
+    }
+
     private static SiblingNode UpdateBranch(SiblingNode previous, ReadOnlySpan<BrickChange> edits,
         int remaining, int maxStep, TreePageMode pages, bool compress, int level, ref int groupDelta, ref TreeUpdateWork work,
         TreePublicationTrace? trace, out bool fullChanged)
@@ -136,25 +167,8 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         int pageLevels = pages switch { TreePageMode.None => 0, TreePageMode.OneLevel => 1, _ => 2 };
         if (remaining <= pageLevels * maxStep)
         {
-            var prior = previous.Children as TreePage;
-            var updated = TreePage.Update(previous, edits, remaining, maxStep, pages != TreePageMode.TwoLevelsEntries,
-                level, ref work);
-            var page = updated.Children as TreePage;
-            int oldBranches = prior?.Branches ?? 0;
-            int newBranches = page?.Branches ?? 0;
-            int oldPages = prior is null ? 0 : 1;
-            int newPages = page is null ? 0 : 1;
-            groupDelta += newBranches + newPages - oldBranches - oldPages;
-            work.PageCountDelta += newPages - oldPages;
-            work.PageBranchDelta += newBranches - oldBranches;
-            work.CompactTerminalDelta += (page?.CompactTerminals ?? 0) - (prior?.CompactTerminals ?? 0);
-            work.AvailabilityByteDelta += (page?.AvailabilityBytes ?? 0) - (prior?.AvailabilityBytes ?? 0);
-            if (page is not null)
-            {
-                work.TerminalGroupsWritten += Math.Max(1, newBranches);
-                if (newBranches > 0)
-                    work.BranchGroupsWritten++;
-            }
+            var updated = UpdatePage(previous, edits, remaining, maxStep, pages != TreePageMode.TwoLevelsEntries,
+                level, ref groupDelta, ref work);
             fullChanged = FullChanged(previous.Full, updated.Full, fullMask);
             return updated;
         }
@@ -295,7 +309,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         return true;
     }
 
-    private static void AdjustGroups(ulong before, ulong after, ref int delta)
+    internal static void AdjustGroups(ulong before, ulong after, ref int delta)
     {
         if (before == 0 && after != 0)
             delta++;
@@ -359,6 +373,8 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         if (remaining == 0)
             return edge;
 
+        if (TCursor.HasPageSeam && remaining <= UpperPageWriter.PageSpan)
+            return FindEdge<PageCursor, PageBranch>(cursor.AsPageCursor(), index, min, remaining, maxStep, axis, high, best, ref work);
         work.BoundsNodesVisited++;
         int shift = remaining - Math.Min(remaining, maxStep);
         if (TCursor.HasPaths && cursor.TryPath(index, out var prefix, out var endpoint))
@@ -388,5 +404,5 @@ internal struct TreeUpdateWork
     public long PageBytesWritten;
     public int OmittedDelta, PathCountDelta, PathLevelsDelta, PathSplits, PathMerges;
     public long PrefixByteDelta;
-    public int VirtualHeadsExpanded, ScratchBranchSlots;
+    public int VirtualHeadsExpanded, ScratchBranchSlots, PagePrefixBindings;
 }

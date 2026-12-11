@@ -1,10 +1,14 @@
 # Current state and handoff
 
-Updated 2026-12-10.
+Updated 2026-12-11.
 
 ## Last completed work
 
 The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
+
+R1.7G2B reached its review boundary. The [review and evidence](../docs/R1.7G2B.md) record 68 passing correctness groups, 226 passing workers, 2,844 matched frozen pairs and Godot checks. The opt-in upper-compressed page layout binds an existing rank-zero seam row and enters the ordinary page cursor after logical replay. The viewer shows page entry rank, prefix splits, immutable page reuse and page-local payload replacement.
+
+At depth 30 the candidate removes 11 descriptors and saves 528 B per sparse root including estimated group headers. The exact late ray takes 360.77 ns versus 950.00 ns for ordinary pages, with three versus 14 physical visits and the same 14 logical child tests. The 4.19-million-brick page layouts both use 33.28 MiB live, with shuffled rays measuring 504.37 versus 493.23 ns. On the mixed-root long scattered trace the complete time rises from 30.35 to 36.99 ms. Keep these layouts workload-specific and preserve the ordinary page interior. A sparse page retains 18 B of unary branch slots, while the full resident fixture has zero unary internal rows.
 
 R1.7G2A reached its review boundary. The [review and evidence](../docs/R1.7G2A.md) record 66 passing correctness groups, 258 passing workers, 2,548 matched frozen case pairs and Godot checks. Packed SoA path compression and resident singleton terminals are opt-in for the explicit incremental 64-tree. Compressed roots use the existing 24 B slot. Prefix-bearing column groups use a sparse rank map and two prefix words per encoded rank. Ordinary mask spans and endpoint backing remain immutable.
 
@@ -54,7 +58,7 @@ The accepted [R1.7B2 review](../docs/R1.7B2.md) records 37 passing correctness g
 
 For the fixed balanced edit, hash 256 at 16,384 roots reduced page-writer edit-to-visible time from 301.71 to 1.81 µs. At 65,536 roots it reduced 1,440.73 to 4.28 µs and transferred 275 instead of 65,536 root entries. Eight held versions at 16,384 roots added 43.6 instead of 6,024 KiB of shared-aware backing. Forced hash collisions raised the same candidate to 208.63 µs at 16,384 roots. Partition lookup adds cost, especially to missing-root points. Keep hash 256 opt-in, preserve hash 64 and spatial 256 as controls, and retain the flat default.
 
-The [G2A design assessment](../docs/R1.7G2A.md#review-boundary) recommends G2B as the next separately authorized prototype. End an upper-only prefix at an immutable compact page with a page-local index and measure the seam. Retain G2C as an independent compact native mixed-branch experiment. The [composition inventory](R1.7G_EVALUATION.md#subsequent-composition-priorities) carries the matching controls forward. The [consumer roadmap](FUTURE_RESEARCH.md#provisional-foundation-and-the-first-consumer) maintains a provisional R1.8 kernel foundation and wind as the first provider experiment.
+The [G2B design assessment](../docs/R1.7G2B.md#internal-compression-and-follow-up-scope) identifies G2C as the next separately scoped experiment. Compare one compact native mixed branch while retaining inherited basis, explicit overrides and grouped staging. Carry the G2A dense and G2B mixed-root reader costs into the later G3 composition review. The [composition inventory](R1.7G_EVALUATION.md#subsequent-composition-priorities) and [consumer roadmap](FUTURE_RESEARCH.md#provisional-foundation-and-the-first-consumer) retain the relevant controls, the provisional R1.8 kernel foundation and wind as the first provider experiment.
 
 The [R1.7G evaluation amendment](R1.7G_EVALUATION.md) governs absolute cost accounting, measured crossovers and composition evidence when that campaign is reached. The [future research agenda](FUTURE_RESEARCH.md) records moving-domain composition, adaptive structural physics and query-driven spatial computing and rendering. The [component composition addenda](COMPONENT_COMPOSITION.md) preserve independent resolutions, reversible condensation, relative deltas and aggregate dependencies for R2/R3, with cache cases linked from R1.7F2.
 

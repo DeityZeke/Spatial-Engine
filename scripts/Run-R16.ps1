@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP', 'AQ', 'AR')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -23,7 +23,8 @@ param(
     [switch] $R17G0,
     [switch] $R17G1,
     [switch] $R17G2,
-    [switch] $R17G2A
+    [switch] $R17G2A,
+    [switch] $R17G2B
 )
 
 $ErrorActionPreference = 'Stop'
@@ -170,19 +171,21 @@ if ($R17G2) {
     $backends = @('SplitEager+Scalar+None+1024','SplitGrouped+Scalar+None+1024','OverlayEager+Scalar+None+1024','OverlayGrouped+Scalar+None+1024')
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g2-campaign.json' }
 }
-if ($R17G2A) {
-    $checkpoint = 'R1.7G2A'
+if ($R17G2A -or $R17G2B) {
+    $checkpoint = if ($R17G2B) { 'R1.7G2B' } else { 'R1.7G2A' }
     $workerCommand = 'r1.7g1-worker'
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AO') }
     $backends = @('Wide64+Sibling+Flat+Dda+Scalar','Wide64+Compressed+Flat+Dda+Scalar',
         'Wide64+ParentPackedPoints+Flat+Dda+Scalar','Wide64+ParentCompressed+Flat+Dda+Scalar','Wide64+ParentCompressedSingle+Flat+Dda+Scalar')
-    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g2a-campaign.json' }
+    if ($R17G2B) { $backends += 'Wide64+TwoLevels+Flat+Dda+Scalar','Wide64+UpperCompressedPages+Flat+Dda+Scalar' }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = "artifacts/$($checkpoint.ToLowerInvariant())-campaign.json" }
 }
+$matchedExplicit = $R17G1 -or $R17G2A -or $R17G2B
 if ($Variants) {
     foreach ($variant in $Variants) {
         if ($R17G2) {
             if ($variant -cnotmatch '^[A-Za-z0-9]+\+[A-Za-z]+\+[A-Za-z]+\+[0-9]+$') { throw "Invalid $checkpoint variant $variant" }
-        } elseif ($R17G1 -or $R17G2A) {
+        } elseif ($matchedExplicit) {
             if ($variant -cnotmatch '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}$') { throw "Invalid $checkpoint variant $variant" }
         } elseif ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
     }
@@ -274,7 +277,7 @@ try {
                         if ($record.Data.ProcessPeakWorkingSetBytes -gt $MemoryMiB * 1MB) {
                             $record.Status = 'ExceededPeakWorkingSet'
                         } else {
-                            if ($R17G1 -or $R17G2A) {
+                            if ($matchedExplicit) {
                                 $caseCount = @($record.Data.Cases).Count
                                 if ($caseCount -eq 0 -or ($caseCounts.ContainsKey($group) -and $caseCounts[$group] -ne $caseCount)) {
                                     throw "Unmatched fixture count for $group/$backend."
@@ -287,13 +290,13 @@ try {
                                     elseif ($R17G2 -and $group -eq 'AK' -and $case.Case -match '-(capped|budget)$') {
                                         if ($backend -like 'Split*') {'split'} elseif ($backend -like 'Overlay*') {'overlay'} else {($backend -split '\+')[0]}
                                     }
-                                    elseif ($R17G1 -or $R17G2 -or $R17G2A) { 'shared' }
+                                    elseif ($matchedExplicit -or $R17G2) { 'shared' }
                                     elseif ($R17F -or $R17F2 -or (($R17B3 -or $R17G0) -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }
                                     elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
-                                $fingerprint = if ($R17G1 -or $R17G2 -or $R17G2A) { "$($case.Checksum)/$($case.Operations)" } else { $case.Checksum }
+                                $fingerprint = if ($matchedExplicit -or $R17G2) { "$($case.Checksum)/$($case.Operations)" } else { $case.Checksum }
                                 if ($seen.ContainsKey($key) -and $seen[$key] -ne $fingerprint) {
                                     $record.Status = 'Failed'
                                     $record.Error = "Checksum mismatch at $key"

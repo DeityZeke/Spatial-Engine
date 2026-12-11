@@ -9,7 +9,7 @@ internal static class PagedTreeTests
         Check.Throws<OverflowException>(() => TreePage.CheckedOffset(ushort.MaxValue + 1));
         Check.Throws<OverflowException>(() => TreePage.CheckedOffset(-1));
 
-        foreach (var mode in new[] { TreePageMode.OneLevel, TreePageMode.TwoLevels, TreePageMode.TwoLevelsEntries })
+        foreach (var mode in new[] { TreePageMode.OneLevel, TreePageMode.TwoLevels, TreePageMode.TwoLevelsEntries, TreePageMode.UpperCompressedPages })
         {
             var lattice = new DomainLattice(8, 8, 8, 8);
             var writer = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, pages: mode);

@@ -21,7 +21,8 @@ function Read-Evidence($path) {
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
 $g1Study = $evidence.Metadata.Checkpoint -eq 'R1.7G1'
-$g2aStudy = $evidence.Metadata.Checkpoint -eq 'R1.7G2A'
+$g2bStudy = $evidence.Metadata.Checkpoint -eq 'R1.7G2B'
+$g2aStudy = $g2bStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7G2A'
 $pathStudy = $g1Study -or $g2aStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7C'
 $rootStudy = $g1Study -or $g2aStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
@@ -42,7 +43,7 @@ if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
     $OutputDirectory = if ($g2Study) { 'artifacts/r1.7g2-report' } else { 'artifacts/r1.7e2-report' }
 }
 if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($g2aStudy) { 'artifacts/r1.7g2a-report' } elseif ($g1Study) { 'artifacts/r1.7g1-report' } elseif ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
+    $OutputDirectory = if ($g2bStudy) { 'artifacts/r1.7g2b-report' } elseif ($g2aStudy) { 'artifacts/r1.7g2a-report' } elseif ($g1Study) { 'artifacts/r1.7g1-report' } elseif ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -476,6 +477,12 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         foreach ($name in 'PrefixMisses','ReplayedPathSteps','PathEndpoints') { $row[$name] = $case.Work.Tree.$name }
         foreach ($name in 'VirtualHeadsExpanded','ScratchBranchSlots') { $row[$name] = $case.Work.Diagnostic.Incremental.$name }
     }
+    if ($g2bStudy) {
+        $row.PageInternalBranches = $case.Memory.InternalSlots.PageInternalBranches
+        $row.PageInternalUnaryBranches = $case.Memory.InternalSlots.PageInternalUnaryBranches
+        $row.PagePrefixBindings = $case.Work.Diagnostic.Incremental.PagePrefixBindings
+        if ($case.Work.Tree) { $row.TerminalLoads = $case.Work.Tree.TerminalLoads }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -618,19 +625,25 @@ if ($g2aStudy) {
     $all = @($workers.Backend | Sort-Object -Unique)
     $labels = @{ Sibling = 'Sibling rows'; Compressed = 'Compressed siblings'; ParentPacked = 'Packed SoA rows'
         ParentPackedPoints = 'Packed SoA direct'; ParentHybridFields = 'Sparse hybrid'; ParentHybridSingle = 'Sparse hybrid singleton'
-        ParentCompressed = 'Compressed SoA'; ParentCompressedSingle = 'Compressed SoA singleton'; TwoLevels = 'Compact pages' }
+        ParentCompressed = 'Compressed SoA'; ParentCompressedSingle = 'Compressed SoA singleton'; TwoLevels = 'Compact pages'
+        UpperCompressedPages = 'Upper-compressed pages' }
     for ($i = 0; $i -lt $all.Count; $i++) {
         $variant = $all[$i]
         $parts = $variant -split '\+'
         $names[$variant] = (@($labels[$parts[1]]) + @($parts[2..4] | Where-Object { $_ -notin 'Flat','Dda','Scalar' })) -join ' + '
         $colors[$variant] = $palette[$i % $palette.Length]
     }
-    $plotBackends = @($all | Where-Object { $_ -match '\+(Sibling|Compressed|ParentPackedPoints|ParentHybridSingle|ParentCompressedSingle|TwoLevels)\+Flat\+Dda\+Scalar$' })
+    $plotBackends = @($all | Where-Object { $_ -match '\+(Sibling|Compressed|ParentPackedPoints|ParentHybridSingle|ParentCompressedSingle|TwoLevels|UpperCompressedPages)\+Flat\+Dda\+Scalar$' })
     Save-Plot 'sparse-depth-point' 'Point access through a one-brick root' 'Logical depth' 'Latency (ns)' (Series AO @('resident-point') Axis MedianNs)
     Save-Plot 'sparse-depth-nodes' 'Allocated descriptors in the sparse-depth fixture' 'Logical depth' 'Physical nodes across two roots' (Series AO @('resident-point') Axis PhysicalNodes)
     Save-Plot 'sparse-depth-ray' 'Exact late hit in a sparse root' 'Logical depth' 'Latency (ns/ray)' (Series AO @('resident-late-hit') Axis MedianNs)
     Save-Plot 'rank-fanout' 'Mask scan at a parent with sparse descendants' 'Populated child slots' 'Latency (ns per scan)' (Series AP @('sparse-scan') Axis MedianNs)
     Save-Plot 'rank-fork' 'Split and re-condense amid mixed child endpoints' 'Populated child slots' 'Latency (ns/publication)' (Series AP @('mixed-fork-complete') Axis MedianNs)
+    if ($g2bStudy) {
+        Save-Plot 'seam-edit' 'Split and re-condense above the page seam' 'Logical depth' 'Latency (ns/publication)' (Series AQ @('seam-branches64-held8') Axis MedianNs)
+        Save-Plot 'seam-history' 'Unique history across eight held views after seam edits' 'Logical depth' 'Tracked bytes' (Series AQ @('seam-branches64-held8') Axis HistoricalTrackedBytes)
+        Save-Plot 'bound-page-scan' 'Terminal scan after binding the page' 'Internal branch rows' 'Latency (ns per scan)' (Series AR @('page-terminal-words') Axis MedianNs)
+    }
     Save-Plot 'sparse-population' 'Shuffled points across sparse roots' 'Resident roots (log)' 'Latency (ns/point)' (Series AF @('growth-shuffled-point') Axis MedianNs) -LogX
     Save-Plot 'retained-history' 'Additional backing retained across eight published views' 'Resident roots (log)' 'Tracked history bytes' (Series AF @('growth-edit-hold8') Axis HistoricalTrackedBytes) -LogX
     Save-Plot 'complete-scattered' 'Complete scattered edit and ray workload' 'Rays per edit (log)' 'Latency (ns/publication, log)' (Series AI @('long-scattered-batch16') Axis MedianNs) -LogX -LogY

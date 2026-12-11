@@ -7,7 +7,7 @@ internal enum TreePageMode
 {
     None, OneLevel, TwoLevels, TwoLevelsEntries, ParentSeparate, ParentPacked, ParentTiled, ParentHybrid,
     ParentPackedFields, ParentTiledFields, ParentHybridFields, ParentHybridSingle, ParentPackedPoints,
-    ParentCompressed, ParentCompressedSingle
+    ParentCompressed, ParentCompressedSingle, UpperCompressedPages
 }
 
 internal readonly record struct PageBranch(ulong Presence, ulong Full, object Backing, int ChildBase) : ITreeBranch;
@@ -32,6 +32,17 @@ internal sealed class TreePage
     public int Terminals => _terminals.Length;
     public int CompactTerminals => _terminals is ulong[] ? _terminals.Length : 0;
     public int AvailabilityBytes => (_unavailable?.Length ?? 0) * sizeof(ulong);
+    public int InternalUnaryBranches
+    {
+        get
+        {
+            int count = 0;
+            foreach (ulong presence in BranchPresence)
+                if (BitOperations.IsPow2(presence))
+                    count++;
+            return count;
+        }
+    }
     internal ReadOnlySpan<ulong> BranchPresence => _masks.AsSpan(0, Branches);
     internal ReadOnlySpan<ulong> BranchFull => _masks.AsSpan(Branches, Branches);
     public int SlotBytes => _masks.Length * sizeof(ulong) + _offsets.Length * sizeof(ushort)

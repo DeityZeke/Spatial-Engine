@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $factors = 'Backing','Directory','Routing','Traversal'
 $order = 'Sibling','Compressed','ParentPacked','ParentPackedPoints','ParentHybridFields','ParentHybridSingle',
-    'TwoLevels','ParentCompressed','ParentCompressedSingle'
+    'TwoLevels','ParentCompressed','ParentCompressedSingle','UpperCompressedPages'
 $rows = Import-Csv -LiteralPath $SummaryPath
 $pairs = foreach ($fixture in $rows | Group-Object Group,Case,Axis) {
     $ordered = @($fixture.Group | Sort-Object @{ Expression = { [Array]::IndexOf($order, ($_.Backend -split '\+')[1]) } },Backend)
@@ -25,10 +25,13 @@ $pairs = foreach ($fixture in $rows | Group-Object Group,Case,Axis) {
             $row = [ordered]@{ Group=$a.Group; Case=$a.Case; Axis=$a.Axis; Operations=$a.Operations; Checksum=$a.Checksum
                 Factor=$factors[$changes[0]-1]; Baseline=$a.Backend; Candidate=$b.Backend }
             foreach ($metric in 'MedianNs','SampleP90Ns','AllocatedBytesPerOp','EditToVisibleNs','ManagedLiveMiB',
-                'TrackedBytes','TrackingHeadersEstimateBytes','HistoricalTrackedBytes','PhysicalNodes','RayNodeVisits','RayLogicalChildTests') {
+                'TrackedBytes','TrackingHeadersEstimateBytes','HistoricalTrackedBytes','PhysicalNodes','RayNodeVisits','RayLogicalChildTests',
+                'PageBackingKiB','PageBytesWritten','PageArraysReused','ReplayedPathSteps') {
                 $row["Baseline$metric"] = $a.$metric
                 $row["Candidate$metric"] = $b.$metric
-                $row["Delta$metric"] = if ($a.$metric -ne '' -and $b.$metric -ne '') { [double]$b.$metric - [double]$a.$metric }
+                $row["Delta$metric"] = if ($null -ne $a.$metric -and $null -ne $b.$metric -and $a.$metric -ne '' -and $b.$metric -ne '') {
+                    [double]$b.$metric - [double]$a.$metric
+                }
             }
             $row.DeltaTimePercent = if ([double]$a.MedianNs -gt 0) {
                 100.0 * $row.DeltaMedianNs / [double]$a.MedianNs
