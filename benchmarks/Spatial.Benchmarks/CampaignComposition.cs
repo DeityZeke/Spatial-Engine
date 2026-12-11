@@ -12,11 +12,16 @@ internal sealed partial class Campaign
         "Rows" => RayOptions.AxisRows,
         "Octants" => RayOptions.OctantCull,
         "Tables" => RayOptions.ChildTables,
+        "AxisHierarchy" => RayOptions.HierarchyAxis,
+        "Analytical" => RayOptions.FullClosest,
+        "Geometry" => RayOptions.HierarchyAxis | RayOptions.FullClosest,
+        "CombinedGeometry" => RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables |
+            RayOptions.HierarchyAxis | RayOptions.FullClosest,
         "Combined" => RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables,
         _ => throw new ArgumentException($"Unknown traversal candidate '{mode}'.")
     };
 
-    public static void RunComposition(string group, string variant, int memoryMiB, int maxResident)
+    public static void RunComposition(string group, string variant, int memoryMiB, int maxResident, KernelSettings? integrated = null)
     {
         var parts = variant.Split('+');
         bool directColumnRoots = parts is [_, _, _, _, _, "DirectRoots"];
@@ -50,11 +55,20 @@ internal sealed partial class Campaign
             _ => throw new ArgumentException($"Unknown root routing '{routing}'.")
         };
 
+        var directory = Enum.Parse<RootDirectoryMode>(roots);
+        var options = ParseTraversal(traversal);
+        bool rootPoints = directColumnRoots || (ParentColumnWriter.UsesPaths(pages) && awareness != CompressionAwareness.Disabled);
+        if (integrated is { } settings)
+        {
+            RunKernel(variant, settings, options, lattice => new KernelWriter(new ComparisonWorld(lattice, backend,
+                storage != "Packed", pages, directory, storage == "Compressed", acceleration, rootPoints, awareness)));
+            return;
+        }
+
         Run(group, backend, memoryMiB, maxResident, incremental: storage != "Packed", publicationStudy: true,
-            pages: pages, directory: Enum.Parse<RootDirectoryMode>(roots), directoryStudy: true, compress: storage == "Compressed",
+            pages: pages, directory: directory, directoryStudy: true, compress: storage == "Compressed",
             pathStudy: group is "L" or "M" or "AO" or "AP" or "AQ" or "AR", acceleration: acceleration, rootStudy: true,
-            rayOptions: ParseTraversal(traversal),
-            directColumnRoots: directColumnRoots || (ParentColumnWriter.UsesPaths(pages) && awareness != CompressionAwareness.Disabled),
+            rayOptions: options, directColumnRoots: rootPoints,
             awareness: awareness);
     }
 

@@ -4,6 +4,17 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["r1.7g3b-integrated", var profileVariant, var profile, var readers, var batches, var roots, var demand, var held, var hz])
+{
+    var settings = new KernelSettings(Enum.Parse<KernelProfile>(profile), int.Parse(readers), int.Parse(batches),
+        int.Parse(roots), int.Parse(demand), int.Parse(held), int.Parse(hz));
+    if (profileVariant.StartsWith("NativePacked+", StringComparison.Ordinal))
+        Campaign.RunNativeKernel(profileVariant, settings);
+    else
+        Campaign.RunComposition("integrated", profileVariant, 1280, 4194304, settings);
+    return;
+}
+
 if (args is ["r1.7g3a-size", var frozenCore])
 {
     CompressionFootprint.Run(frozenCore);

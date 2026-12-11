@@ -3,13 +3,15 @@ param(
     [Parameter(Mandatory)] [string[]] $Checkout,
     [Parameter(Mandatory)] [string[]] $Label,
     [switch] $CompositionWorker,
+    [switch] $G3AWorker,
+    [switch] $NativeWorker,
     [switch] $GroupedWorker,
     [switch] $PreparedWorker,
     [switch] $UniformWorker,
     [ValidateRange(2, 12)] [int] $Runs = 4,
-    [ValidateSet('A', 'D', 'F', 'I', 'Q', 'R', 'AA', 'AC', 'AD', 'AE', 'AF', 'AI', 'AO', 'AP', 'AQ', 'AR')] [string[]] $Groups = @('D', 'F'),
+    [ValidateSet('A', 'D', 'F', 'I', 'Q', 'R', 'AA', 'AC', 'AD', 'AE', 'AF', 'AI', 'AK','AL','AO', 'AP', 'AQ', 'AR','AS','AT')] [string[]] $Groups = @('D', 'F'),
     [string] $Variant = 'Wide64Incremental+Scalar',
-    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A','R1.7G2B','R1.7G2C','R1.7G3','R1.7G3A')] [string] $Checkpoint = 'R1.7G0',
+    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A','R1.7G2B','R1.7G2C','R1.7G3','R1.7G3A','R1.7G3B')] [string] $Checkpoint = 'R1.7G0',
     [string] $ReportPath = 'artifacts/r1.7g0-interleaved.json',
     [switch] $NoBuild
 )
@@ -40,7 +42,9 @@ $runsByBuild = @(for ($run = 0; $run -lt $Runs; $run++) {
         $workerJson = Join-Path $scratch "run-$run-build-$index.json"
         Push-Location -LiteralPath $paths[$index]
         try {
-            $study = if ($CompositionWorker) { @{ R17G1 = $true } }
+            $study = if ($G3AWorker) { @{ R17G3A = $true } }
+                elseif ($NativeWorker) { @{ R17G3Native = $true } }
+                elseif ($CompositionWorker) { @{ R17G1 = $true } }
                 elseif ($GroupedWorker) { @{ R17E2 = $true } }
                 elseif ($PreparedWorker) { @{ R17B3 = $true } }
                 elseif ($UniformWorker) { @{ R17E = $true } }

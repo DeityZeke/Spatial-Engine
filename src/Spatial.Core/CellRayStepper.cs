@@ -46,6 +46,38 @@ internal struct CellRayStepper
         _tz = Exit(_z, _sz, _shift, ray.Origin.Z, ray.Direction.Z);
     }
 
+    private CellRayStepper(VoxelRay ray, GridBounds bounds, int shift, RayInterval interval, RaySigns signs)
+    {
+        _ray = ray;
+        _shift = shift;
+        _enter = interval.Enter;
+        _exit = interval.Exit;
+        _sx = signs.X;
+        _sy = signs.Y;
+        _sz = signs.Z;
+        (_x, _tx) = BeginAxis(bounds.Min.X, bounds.Max.X, ray.Origin.X, ray.Direction.X, _sx, shift, interval);
+        (_y, _ty) = BeginAxis(bounds.Min.Y, bounds.Max.Y, ray.Origin.Y, ray.Direction.Y, _sy, shift, interval);
+        (_z, _tz) = BeginAxis(bounds.Min.Z, bounds.Max.Z, ray.Origin.Z, ray.Direction.Z, _sz, shift, interval);
+    }
+
+    public static CellRayStepper AlongAxis(VoxelRay ray, GridBounds bounds, int shift, RayInterval interval, RaySigns signs) =>
+        new(ray, bounds, shift, interval, signs);
+
+    private static (long Index, double Crossing) BeginAxis(long min, long max, double origin, double direction,
+        int step, int shift, RayInterval interval)
+    {
+        if (step == 0)
+        {
+            long stationary = (long)Math.Floor(origin / (1L << shift));
+            return (Math.Clamp(stationary, min >> shift, (max >> shift) - 1), double.PositiveInfinity);
+        }
+
+        long index = Initial(min, max, origin, direction, shift, interval.Enter);
+        long far = step > 0 ? (max >> shift) - 1 : min >> shift;
+        // The caller has already clipped to this volume. Its exit dominates the outer plane.
+        return (index, index == far ? interval.Exit : Exit(index, step, shift, origin, direction));
+    }
+
     public bool MoveNext(out GridPoint key, out RayInterval interval)
     {
         if (_enter >= _exit)

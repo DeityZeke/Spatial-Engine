@@ -71,13 +71,14 @@ internal sealed class ScenarioLab
     [
         RayOptions.Scalar, RayOptions.PreparedSigns, RayOptions.MovingMorton, RayOptions.AxisRows,
         RayOptions.OctantCull, RayOptions.ChildTables,
-        RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables
+        RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables,
+        RayOptions.FullClosest, RayOptions.HierarchyAxis
     ];
 
     public ScenarioLab(VBoxContainer page, Action openNativeExcavation)
     {
         var settings = Row(page);
-        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam", "Column roots", "Subtree readers");
+        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam", "Column roots", "Subtree readers", "Full-region closest hit");
         _width = Number(settings, "Width", 16, 48, 32, 8);
         _height = Number(settings, "Height", 4, 12, 8, 4);
         _finest = Number(settings, "Finest L", 8, 16, 12);
@@ -121,7 +122,7 @@ internal sealed class ScenarioLab
             _backend.AddItem(preset.Label);
         _backend.TooltipText = "Presets cover compressed siblings, compressed SoA, and ordinary compact pages.";
         AddChoice(inspector, "Traversal", _traversal, "Scalar", "Prepared signs", "Moving Morton", "Axis rows",
-            "Octant rejection", "Child tables", "Combined");
+            "Octant rejection", "Child tables", "Combined", "Analytical full", "Hierarchy axis");
         _status = LabelIn(inspector, "", 14, Accent);
         _storage = LabelIn(inspector, "", 13, Muted);
         _storage.TooltipText = "Calculated backing slots for this published snapshot, including reserved directory capacity.";
@@ -261,9 +262,17 @@ internal sealed class ScenarioLab
             SelectScene(LabScene.Sparse);
         else
             ShowRootAcceleration();
-        _traversal.Select(Traversals.Length - 1);
+        _traversal.Select(6);
         SelectRepresentation(FirstComposed + (sparse ? 5 : 3));
         _pathPrefixes.ButtonPressed = !sparse;
+    }
+
+    public void ShowAnalyticalFull(bool analytical = true)
+    {
+        _kind.Select(8);
+        _traversal.Select(analytical ? 7 : 0);
+        Regenerate();
+        SelectRepresentation(6);
     }
 
     public bool Verify()
@@ -347,7 +356,15 @@ internal sealed class ScenarioLab
         subtreeParity &= _snapshot.Tree!.Memory.CompressedPaths == 1 && _tree.AwarePageVisits > 0;
         ShowSubtreeReaders(columns: true);
         subtreeParity &= _snapshot.Tree!.Awareness == CompressionAwareness.Handoff && _proof == mixedProof;
-        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed && composedParity && subtreeParity;
+        ShowAnalyticalFull(analytical: false);
+        var fullProof = _proof;
+        int fullWork = _tree.ChildTests, fullLoads = _tree.TerminalLoads;
+        ShowAnalyticalFull();
+        bool analyticalParity = _proof == fullProof && _tree.ChildTests == fullWork && _tree.TerminalLoads < fullLoads
+            && _tree.AnalyticalFullRegions == 1;
+        PublishFirstEdit();
+        analyticalParity &= _proof.Candidate?.Cell.X == 1;
+        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed && composedParity && subtreeParity && analyticalParity;
     }
 
     private void Regenerate()
@@ -357,13 +374,14 @@ internal sealed class ScenarioLab
         bool pageSeam = _kind.Selected == 5;
         bool columnRoots = _kind.Selected == 6;
         bool subtree = _kind.Selected == 7;
-        bool fixedDepth = roots || pageSeam || columnRoots || subtree;
+        bool analytical = _kind.Selected == 8;
+        bool fixedDepth = roots || pageSeam || columnRoots || subtree || analytical;
         _heldSubtree = null;
         if (fixedDepth && !_fixedDepthPreset)
             _normalDepth = (int)_finest.Value;
         _finest.MinValue = columnRoots ? 7 : 8;
         if (fixedDepth)
-            _finest.SetValueNoSignal(subtree ? SubtreeFixture.Depth : columnRoots ? 7 : roots ? 8 : 11);
+            _finest.SetValueNoSignal(subtree ? SubtreeFixture.Depth : columnRoots ? 7 : roots || analytical ? 8 : 11);
         else if (_fixedDepthPreset)
             _finest.SetValueNoSignal(_normalDepth);
         _fixedDepthPreset = fixedDepth;
@@ -376,7 +394,8 @@ internal sealed class ScenarioLab
         _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !fixedDepth;
         _finest.Editable = !fixedDepth;
         var scenario = roots ? RootSpacingScene(options) : pageSeam ? PageSeamScene(options)
-            : columnRoots ? ColumnRootScene(options) : subtree ? SubtreeScene(options) : LabScenario.Generate(options);
+            : columnRoots ? ColumnRootScene(options) : subtree ? SubtreeScene(options)
+            : analytical ? AnalyticalFullScene(options) : LabScenario.Generate(options);
         options = scenario.Options;
         var composed = Composed.Select(preset => new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, incremental: true,
             pages: preset.Pages, directory: preset.Directory, compress: preset.Compress, acceleration: preset.Routing,
@@ -459,6 +478,25 @@ internal sealed class ScenarioLab
             exception.Position, ray, edits, proof,
             [new("Remove last prefix", [exception with { Kind = LabEditKind.Clear }], proof),
                 new("Restore localized prefix", [exception], proof)]);
+    }
+
+    private static LabScenario AnalyticalFullScene(LabOptions options)
+    {
+        int depth = options.FinestDepth;
+        var edits = new List<LabEdit>();
+        for (int z = 0; z < 16; z++)
+        for (int y = 0; y < 16; y++)
+        for (int x = 0; x < 16; x++)
+            edits.Add(new(LabEditKind.Occupy, new(x, y, z)));
+        var ray = new VoxelRay(new(-3, .5, .5), new(1, 0, 0), 24);
+        var reference = new LabReference();
+        reference.Apply(edits.ToArray());
+        var first = reference.Query(ray, RayQuery.Closest);
+        var clear = new LabEdit(LabEditKind.Clear, default);
+        reference.Apply([clear]);
+        return new LabScenario(options, new DomainLattice(depth, depth, depth, depth), new(new(-4, -2, -2), new(22, 18, 18)),
+            default, ray, edits.ToArray(), first,
+            [new("Clear first cell", [clear], reference.Query(ray, RayQuery.Closest)), new("Fill first cell", [new(LabEditKind.Occupy, default)], first)]);
     }
 
     private void Stage()
@@ -660,6 +698,8 @@ internal sealed class ScenarioLab
                     : "Root DDA · local or multi-axis query\n")
                 + $"Root probes {_tree.RootProbes} · Nodes {_tree.NodeVisits} · Fine {_tree.LocalSteps}"
                 + (tree.HasPaths ? $"\nPaths {_tree.Paths} · Prefix tests {_tree.LogicalPathSteps}" : "");
+        if (_kind.Selected == 8 || _tree.AnalyticalFullRegions != 0 || _tree.HierarchyAxisStarts != 0)
+            _work.Text += $"\nAnalytical full hits {_tree.AnalyticalFullRegions} · specialized axis starts {_tree.HierarchyAxisStarts}";
         for (int i = 0; i < _tree.Count; i++)
         {
             var step = _tree.Steps[i];
@@ -668,7 +708,7 @@ internal sealed class ScenarioLab
                 TreeStepKind.Empty or TreeStepKind.EmptySpan => ScenarioRayKind.Empty,
                 TreeStepKind.Limited or TreeStepKind.Nonresident => ScenarioRayKind.Gap,
                 TreeStepKind.Ascend => ScenarioRayKind.Return,
-                TreeStepKind.Terminal => ScenarioRayKind.Terminal,
+                TreeStepKind.Terminal or TreeStepKind.AnalyticalFull => ScenarioRayKind.Terminal,
                 TreeStepKind.RootIndexNode => ScenarioRayKind.IndexNode,
                 TreeStepKind.RootIndexRejected => ScenarioRayKind.IndexRejected,
                 TreeStepKind.RootIndexCandidate => ScenarioRayKind.IndexCandidate,
@@ -680,6 +720,7 @@ internal sealed class ScenarioLab
             string label = step.Kind switch
             {
                 TreeStepKind.ReaderHandoff => "Ordinary page handoff",
+                TreeStepKind.AnalyticalFull => "Fine hit from full authority",
                 TreeStepKind.Path => $"Path to L{step.EndpointDepth}",
                 TreeStepKind.RootIndexNode => "Intersected index node",
                 TreeStepKind.RootIndexRejected => "Rejected index node",

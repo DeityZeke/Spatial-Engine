@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP', 'AQ', 'AR', 'AS','AT')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP', 'AQ', 'AR', 'AS','AT','AU')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -28,7 +28,8 @@ param(
     [switch] $R17G2C,
     [switch] $R17G3,
     [switch] $R17G3Native,
-    [switch] $R17G3A
+    [switch] $R17G3A,
+    [switch] $R17G3B
 )
 
 $ErrorActionPreference = 'Stop'
@@ -176,22 +177,22 @@ if ($R17G2 -or $R17G2C -or $R17G3Native) {
     $backends = @('SplitEager+Scalar+None+1024','SplitGrouped+Scalar+None+1024','OverlayEager+Scalar+None+1024','OverlayGrouped+Scalar+None+1024')
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = "artifacts/$($checkpoint.ToLowerInvariant())-campaign.json" }
 }
-if ($R17G2A -or $R17G2B -or $R17G3 -or $R17G3A) {
-    $checkpoint = if ($R17G3A) { 'R1.7G3A' } elseif ($R17G3) { 'R1.7G3' } elseif ($R17G2B) { 'R1.7G2B' } else { 'R1.7G2A' }
+if ($R17G2A -or $R17G2B -or $R17G3 -or $R17G3A -or $R17G3B) {
+    $checkpoint = if ($R17G3B) { 'R1.7G3B' } elseif ($R17G3A) { 'R1.7G3A' } elseif ($R17G3) { 'R1.7G3' } elseif ($R17G2B) { 'R1.7G2B' } else { 'R1.7G2A' }
     $workerCommand = 'r1.7g1-worker'
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AO') }
     $backends = @('Wide64+Sibling+Flat+Dda+Scalar','Wide64+Compressed+Flat+Dda+Scalar',
         'Wide64+ParentPackedPoints+Flat+Dda+Scalar','Wide64+ParentCompressed+Flat+Dda+Scalar','Wide64+ParentCompressedSingle+Flat+Dda+Scalar')
-    if ($R17G2B -or $R17G3 -or $R17G3A) { $backends += 'Wide64+TwoLevels+Flat+Dda+Scalar','Wide64+UpperCompressedPages+Flat+Dda+Scalar' }
+    if ($R17G2B -or $R17G3 -or $R17G3A -or $R17G3B) { $backends += 'Wide64+TwoLevels+Flat+Dda+Scalar','Wide64+UpperCompressedPages+Flat+Dda+Scalar' }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = "artifacts/$($checkpoint.ToLowerInvariant())-campaign.json" }
 }
-$matchedExplicit = $R17G1 -or $R17G2A -or $R17G2B -or $R17G3 -or $R17G3A
+$matchedExplicit = $R17G1 -or $R17G2A -or $R17G2B -or $R17G3 -or $R17G3A -or $R17G3B
 if ($Variants) {
     foreach ($variant in $Variants) {
         if ($R17G2) {
             if ($variant -cnotmatch '^[A-Za-z0-9]+\+[A-Za-z]+\+[A-Za-z]+\+[0-9]+$') { throw "Invalid $checkpoint variant $variant" }
         } elseif ($matchedExplicit) {
-            $pattern = if ($R17G3A) { '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}(\+(DirectRoots|Track|Handoff))?$' }
+            $pattern = if ($R17G3A -or $R17G3B) { '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}(\+(DirectRoots|Track|Handoff))?$' }
                 elseif ($R17G3) { '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}(\+DirectRoots)?$' } else { '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}$' }
             if ($variant -cnotmatch $pattern) { throw "Invalid $checkpoint variant $variant" }
         } elseif ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }

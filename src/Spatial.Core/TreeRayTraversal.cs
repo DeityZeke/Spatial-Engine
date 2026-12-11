@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace SpatialLab;
 
 internal enum TreeStepKind { Root, Uniform, Node, Empty, EmptySpan, Terminal, Nonresident, Limited, Ascend, Path,
-    RootIndexNode, RootIndexRejected, RootIndexCandidate, RootSkip, ReaderHandoff }
+    RootIndexNode, RootIndexRejected, RootIndexCandidate, RootSkip, ReaderHandoff, AnalyticalFull }
 
 internal readonly record struct TreeRayStep(
     TreeStepKind Kind, GridBounds Bounds, RayInterval Interval, int Depth, ulong Presence = 0, ulong Full = 0,
@@ -24,6 +24,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
     public int PrefixMisses, ReplayedPathSteps, PathEndpoints;
     public int AwarePageRoots, OrdinaryPageRoots, AwarePageVisits, OrdinaryPageVisits, SubtreeHandoffs, HandoffChecks;
     public int NativeChildResolutions, NativeMixedReferences, NativePackedTerminals;
+    public int AnalyticalFullRegions, HierarchyAxisStarts;
     public int RootTests, MissingRoots, IndexVisits, IndexCandidates, SkippedRoots;
     public long RootLookupTicks;
     public BlockStudy? TerminalStudy { get; } = terminalStudy;
@@ -39,6 +40,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
         PrefixMisses = ReplayedPathSteps = PathEndpoints = 0;
         AwarePageRoots = OrdinaryPageRoots = AwarePageVisits = OrdinaryPageVisits = SubtreeHandoffs = HandoffChecks = 0;
         NativeChildResolutions = NativeMixedReferences = NativePackedTerminals = 0;
+        AnalyticalFullRegions = HierarchyAxisStarts = 0;
         RootTests = MissingRoots = IndexVisits = IndexCandidates = SkippedRoots = 0;
         RootLookupTicks = 0;
         TerminalStudy?.Reset();
@@ -86,7 +88,7 @@ internal static partial class TreeRayTraversal
 
         return options == RayOptions.Scalar
             ? QueryLayout(snapshot, ray, query, cap, maxRegions, trace, range, default(ScalarTreeRay))
-            : QueryLayout(snapshot, ray, query, cap, maxRegions, trace, range, new OptionalTreeRay(new RayPreparation(options, ray.Direction)));
+            : QueryLayout(snapshot, ray, query, cap, maxRegions, trace, range, new OptionalTreeRay(RayPreparation.ForTree(options, ray.Direction)));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -174,14 +176,8 @@ internal static partial class TreeRayTraversal
             return Finish(state.Gap);
         }
 
-        CellRayStepper stepper;
-        if (TMode.Experimental && (mode.Prepared.Options & RayOptions.PreparedSigns) != 0)
-        {
-            var signs = mode.Prepared.Signs;
-            stepper = new CellRayStepper(ray, aligned, shift, range, signs.X, signs.Y, signs.Z);
-        }
-        else
-            stepper = new CellRayStepper(ray, aligned, shift, range);
+        var stepper = TMode.Experimental ? mode.Prepared.TreeStepper(ray, aligned, shift, range)
+            : new CellRayStepper(ray, aligned, shift, range);
         while (stepper.MoveNext(out var key, out var interval))
         {
             if (!state.AllowWork())
@@ -292,11 +288,7 @@ internal static partial class TreeRayTraversal
             if (cursor.HasOrdinaryPageBacking)
             {
                 if (state.Trace is { } handoff && state.BrickDepth - depth > UpperPageWriter.PageSpan)
-                {
-                    handoff.SubtreeHandoffs++;
-                    handoff.Record(new TreeRayStep(TreeStepKind.ReaderHandoff,
-                        TreeCoordinates.Box(min, 1L << (state.MaxDepth - depth)), interval, depth));
-                }
+                    RecordHandoff(handoff, min, state.MaxDepth - depth, interval, depth);
                 return Visit<PageCursor, PageBranch, TMode>(cursor.AsPageCursor(), index, min, depth, full, interval, ref state);
             }
         }
@@ -308,10 +300,14 @@ internal static partial class TreeRayTraversal
 
         if (full && state.Query == RayQuery.Any && (trace is null || !trace.ExpandUniformAny || state.Cap < state.MaxDepth))
         {
-            trace?.Record(new TreeRayStep(TreeStepKind.Uniform, bounds, interval, depth));
+            if (trace is not null)
+                RecordRegion(trace, TreeStepKind.Uniform, bounds, interval, depth);
             state.Result = new BrickRayResult(RayProof.Hit, QueryStop.Complete);
             return true;
         }
+
+        if (TMode.Experimental && full && state.CanResolveFull && TryFullClosest(bounds, depth, interval, ref state))
+            return true;
 
         if (depth == state.BrickDepth)
             return Terminal(cursor.Terminal(index), min, bounds, depth, interval, ref state);
@@ -319,7 +315,8 @@ internal static partial class TreeRayTraversal
         int next = depth + Math.Min(state.MaxStep, state.BrickDepth - depth);
         if (next > state.Cap)
         {
-            trace?.Record(new TreeRayStep(TreeStepKind.Limited, bounds, interval, depth));
+            if (trace is not null)
+                RecordRegion(trace, TreeStepKind.Limited, bounds, interval, depth);
             state.AddGap(QueryStop.InspectionDepth);
             return false;
         }
@@ -335,7 +332,7 @@ internal static partial class TreeRayTraversal
                 trace.AwarePageVisits++;
             else if (typeof(TCursor) == typeof(PageCursor))
                 trace.OrdinaryPageVisits++;
-            trace.Record(new TreeRayStep(TreeStepKind.Node, bounds, interval, depth, node.Presence, node.Full));
+            RecordBranch(trace, bounds, interval, depth, node.Presence, node.Full);
         }
 
         int childShift = state.MaxDepth - next;
@@ -343,14 +340,10 @@ internal static partial class TreeRayTraversal
             return VisitOnlyChild(cursor, bounds, node, depth, next, childShift, interval, ref state);
 
         int levelStep = next - depth;
-        CellRayStepper children;
-        if (TMode.Experimental && (state.Mode.Prepared.Options & RayOptions.PreparedSigns) != 0)
-        {
-            var signs = state.Mode.Prepared.Signs;
-            children = new CellRayStepper(state.Ray, bounds, childShift, interval, signs.X, signs.Y, signs.Z);
-        }
-        else
-            children = new CellRayStepper(state.Ray, bounds, childShift, interval);
+        var children = TMode.Experimental ? state.Mode.Prepared.TreeStepper(state.Ray, bounds, childShift, interval)
+            : new CellRayStepper(state.Ray, bounds, childShift, interval);
+        if (trace is not null && TMode.Experimental && state.Mode.Prepared.UsesHierarchyAxis)
+            trace.HierarchyAxisStarts++;
         bool table = TMode.Experimental && (state.Mode.Prepared.Options & RayOptions.ChildTables) != 0;
         while (children.MoveNext(out var key, out var childInterval))
         {
@@ -369,7 +362,8 @@ internal static partial class TreeRayTraversal
             }
             if ((node.Presence & bit) == 0)
             {
-                trace?.Record(new TreeRayStep(TreeStepKind.Empty, TreeCoordinates.Box(childMin, 1L << childShift), childInterval, next));
+                if (trace is not null)
+                    RecordRegion(trace, TreeStepKind.Empty, TreeCoordinates.Box(childMin, 1L << childShift), childInterval, next);
                 continue;
             }
 
@@ -379,13 +373,14 @@ internal static partial class TreeRayTraversal
                 trace.ChildIndices++;
                 trace.Descents++;
             }
-            bool childFull = (!TCursor.UsesDirectFields || state.Query == RayQuery.Any) && (node.Full & bit) != 0;
+            bool childFull = (!TCursor.UsesDirectFields || state.Query == RayQuery.Any || (TMode.Experimental && state.CanResolveFull))
+                && (node.Full & bit) != 0;
             if (Visit<TCursor, TBranch, TMode>(child, childIndex, childMin, next, childFull, childInterval, ref state))
                 return true;
             if (trace is not null)
             {
                 trace.Ascents++;
-                trace.Record(new TreeRayStep(TreeStepKind.Ascend, bounds, childInterval, depth));
+                RecordRegion(trace, TreeStepKind.Ascend, bounds, childInterval, depth);
             }
         }
         return false;
@@ -431,7 +426,7 @@ internal static partial class TreeRayTraversal
 
         var span = new RayInterval(enter, exit);
         var child = cursor.Child(node, 0, out int index);
-        bool childFull = (!TCursor.UsesDirectFields || state.Query == RayQuery.Any) && node.Full != 0;
+        bool childFull = (!TCursor.UsesDirectFields || state.Query == RayQuery.Any || (TMode.Experimental && state.CanResolveFull)) && node.Full != 0;
         if (Visit<TCursor, TBranch, TMode>(child, index, min, next, childFull, span, ref state))
             return true;
 
@@ -636,6 +631,8 @@ internal static partial class TreeRayTraversal
         private int _remaining = remaining;
         public readonly VoxelRay Ray = ray;
         public readonly TMode Mode = mode;
+        public readonly bool CanResolveFull = TMode.Experimental && (mode.Prepared.Options & RayOptions.FullClosest) != 0
+            && query == RayQuery.Closest && cap == maxDepth && EligibleFullRay(ray, mode.Prepared.Signs.Axis);
         public readonly RayQuery Query = query;
         public readonly int Cap = cap, MaxDepth = maxDepth, BrickDepth = brickDepth, MaxStep = maxStep;
         public readonly TreeRayTrace? Trace = trace;

@@ -1,0 +1,11 @@
+﻿{
+    "Datasets":  24,
+    "Workers":  291,
+    "CaseObservations":  13496,
+    "MatchedPairs":  3997,
+    "FrozenPairs":  1065,
+    "ResidentPairs":  30,
+    "IntegratedWorkers":  74,
+    "IntegratedConfigurations":  12,
+    "RuntimePairs":  6
+}

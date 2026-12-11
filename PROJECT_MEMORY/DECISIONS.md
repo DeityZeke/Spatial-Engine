@@ -167,6 +167,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - For opt-in compressed columns, keep `_tiled` as a Boolean and put the descendant summary in existing padding. The measured wrapper sizes are 48 B and 56 B for `ParentColumns` and `PathColumns`. Type alone only detects immediate prefix rows for columns. The ordinary point reader accepts the existing rank at handoff.
 - Keep the G3 defaults and root dispatch. Preserve `Track` for the maintenance ablation and `Handoff` for explicit readers. A handoff preserves the original query state and logical work. Backing type initialization, local dispatch and optional diagnostics remain internal. See the [G3A report](../docs/R1.7G3A.md).
 
+## R1.7G3B decisions
+
+- Move large ray trace events into cold helpers. Keep diagnostic bounds and logical charges attached to the actual traversal. Measure scalar and combined paths against the frozen G3A worker before attributing latency differences.
+- Preserve the original exact plane divisions and tie rules. The hierarchy-axis preparation and restricted explicit full-region closest hit are laboratory opt-ins. The latter can save descriptor loads for suitable unit-axis queries, and it falls back for other geometry, proof caps or insufficient logical budget. Keep the heterogeneous complete workload in the comparison.
+- Preserve the single-writer and immutable-reader model. For sustained reference runs, replay the oracle against each acquired revision and report individual request samples separately from batch and publication tails. Keep the runtime comparison separate from canonical tiering-disabled evidence. See the [G3B report](../docs/R1.7G3B.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

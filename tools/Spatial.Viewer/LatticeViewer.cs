@@ -271,6 +271,11 @@ public partial class LatticeViewer : Control
                 if (argument == "--subtree-pages-cleared")
                     _scenarioLab.PublishFirstEdit();
             }
+            if (argument is "--analytical-full" or "--analytical-full-control")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowAnalyticalFull(argument == "--analytical-full");
+            }
             if (argument is "--compose-routing" or "--compose-singleton")
             {
                 tabs.CurrentTab = 2;
