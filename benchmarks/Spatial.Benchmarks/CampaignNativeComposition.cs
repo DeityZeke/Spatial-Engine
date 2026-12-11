@@ -9,7 +9,8 @@ internal sealed partial class CampaignUniformBatch
     private sealed record NativeComposition(RayOptions Options, string Policy, AggregateIdentity Identity, int Capacity);
     private RayOptions Options => _composition?.Options ?? RayOptions.Scalar;
 
-    private static bool IsExplicit(string mode) => mode is "OctreeIncremental" or "WideSibling" or "WidePagesHash256" or "WideSoa";
+    private static bool IsExplicit(string mode) => mode is "OctreeIncremental" or "WideSibling" or "WidePagesHash256"
+        or "WidePagesFlat" or "WideSoa" or "WideCompressedSoa";
 
     private void Compose(string group, string variant)
     {
@@ -18,15 +19,19 @@ internal sealed partial class CampaignUniformBatch
             || capacity is < 1 or > 65536 || !BitOperations.IsPow2(capacity))
             throw new ArgumentException("Use Writer+Traversal+Policy+Capacity with a positive power-of-two capacity.");
         if (!IsExplicit(writer) && writer is not ("SplitEager" or "SplitRuns" or "SplitGrouped" or "SplitMaskSummary" or "SplitTransient"
-            or "OverlayEager" or "OverlayRuns" or "OverlayGrouped" or "OverlayMaskSummary" or "OverlayTransient"))
+            or "OverlayEager" or "OverlayRuns" or "OverlayGrouped" or "OverlayMaskSummary" or "OverlayTransient"
+            or "OverlayCompact" or "OverlayCompactMaskSummary" or "OverlayPacked" or "OverlayPackedMaskSummary"
+            or "SplitCompactMaskSummary" or "SplitPackedMaskSummary"))
             throw new ArgumentException($"Unknown native writer '{writer}'.");
         if (policy != "None" && policy != "Snapshot" && !Enum.GetNames<AggregatePolicy>().Contains(policy))
             throw new ArgumentException($"Unknown aggregate policy '{policy}'.");
         if (policy != "None" && (IsExplicit(writer) || writer.EndsWith("Runs", StringComparison.Ordinal)
             || (policy == "Eager" && !writer.EndsWith("Eager", StringComparison.Ordinal))))
             throw new ArgumentException($"Aggregate policy '{policy}' is incompatible with '{writer}'.");
-        if ((group is "AJ" or "AK" && policy != "None") || (group == "AM" && policy is not ("OnDemand" or "Snapshot" or "Cached")))
+        if ((group is "AJ" or "AK" or "AS" && policy != "None") || (group == "AM" && policy is not ("OnDemand" or "Snapshot" or "Cached")))
             throw new ArgumentException($"Aggregate policy '{policy}' is unsupported for group {group}.");
+        if (group == "AS" && IsExplicit(writer))
+            throw new ArgumentException("Native density requires native authority.");
         _composition = new(Campaign.ParseTraversal(traversal), policy == "Snapshot" ? "Cached" : policy,
             policy == "Snapshot" ? AggregateIdentity.Snapshot : AggregateIdentity.Backing, capacity);
         switch (group)
@@ -42,6 +47,7 @@ internal sealed partial class CampaignUniformBatch
             case "AL": ObservationScreen(); break;
             case "AM": ConcurrentScreen(); break;
             case "AN": CompleteScreen(); break;
+            case "AS": NativeDensity(); break;
         }
     }
 
@@ -186,13 +192,17 @@ internal sealed partial class CampaignUniformBatch
         var old = a.Root(default);
         var current = b.Root(default);
         int children = 0;
-        if (old.Data is UniformBranch left && current.Data is UniformBranch right)
+        if (old.IsBranch && current.IsBranch)
+        {
+            var left = new UniformBranchView(old);
+            var right = new UniformBranchView(current);
             for (int key = 0; key < 8; key++)
             {
-                var child = left.Child(key).Data;
-                if (child is not null && ReferenceEquals(child, right.Child(key).Data))
+                var child = left.Child(key);
+                if (child.Data is not null && child == right.Child(key))
                     children++;
             }
+        }
         return new { Snapshot = a == b, Root = old == current, SharedChildBacking = children };
     }
 }

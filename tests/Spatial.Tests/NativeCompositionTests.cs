@@ -23,9 +23,10 @@ internal static class NativeCompositionTests
         UInt128 width = UInt128.One << depth;
         UInt128 moment = volume * (width - 1) / 2;
         foreach (var layout in Enum.GetValues<UniformLayout>())
+        foreach (var backing in Enum.GetValues<UniformBacking>())
         foreach (bool retain in new[] { false, true })
         {
-            var writer = new BatchedUniformBrickGrid(lattice, layout, reuseScratch: retain, maskSummaries: true);
+            var writer = new BatchedUniformBrickGrid(lattice, layout, reuseScratch: retain, maskSummaries: true, backing: backing);
             var baseline = new UniformBrickGrid(lattice, layout);
             Apply(root, CoverageKind.Full);
             Apply(hit, CoverageKind.Full);
@@ -91,10 +92,11 @@ internal static class NativeCompositionTests
         var root = new CellAddress(default, default, 0);
         var point = lattice.ResolveFinest(default, 7);
         foreach (var layout in Enum.GetValues<UniformLayout>())
+        foreach (var backing in Enum.GetValues<UniformBacking>())
         foreach (var policy in new[] { AggregatePolicy.OnDemand, AggregatePolicy.Cached, AggregatePolicy.Batched, AggregatePolicy.Hybrid })
         foreach (var identity in Enum.GetValues<AggregateIdentity>())
         {
-            var writer = new BatchedUniformBrickGrid(lattice, layout, maskSummaries: true);
+            var writer = new BatchedUniformBrickGrid(lattice, layout, maskSummaries: true, backing: backing);
             Check.Throws<ArgumentException>(() => new AggregateMaintenance(writer, AggregatePolicy.Eager, identity, 1024));
             var coordinator = new AggregateMaintenance(writer, policy, identity, 1024);
             coordinator.SetBrick(new(0, 0, 0), new(1));
@@ -124,20 +126,23 @@ internal static class NativeCompositionTests
             Check.Equal(expected, coordinator.Reader.Read(before, root, AggregateKind.Moments, out _));
             Check.Equal(1L, writer.LastBatch.DirtyTerminals);
         }
-        var (owner, sidecar, reference) = DropHistoricalBacking(lattice);
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        GC.Collect();
-        Check.Equal(false, reference.IsAlive);
-        Check.Equal(BigInteger.Zero, owner.Published.OccupiedCells);
-        GC.KeepAlive(sidecar);
+        foreach (var backing in Enum.GetValues<UniformBacking>())
+        {
+            var (owner, sidecar, reference) = DropHistoricalBacking(lattice, backing);
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            Check.Equal(false, reference.IsAlive);
+            Check.Equal(BigInteger.Zero, owner.Published.OccupiedCells);
+            GC.KeepAlive(sidecar);
+        }
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static (BatchedUniformBrickGrid, AggregateMaintenance, WeakReference) DropHistoricalBacking(DomainLattice lattice)
+    private static (BatchedUniformBrickGrid, AggregateMaintenance, WeakReference) DropHistoricalBacking(DomainLattice lattice, UniformBacking backing)
     {
         var root = new CellAddress(default, default, 0);
-        var writer = new BatchedUniformBrickGrid(lattice, UniformLayout.Overlay, maskSummaries: true);
+        var writer = new BatchedUniformBrickGrid(lattice, UniformLayout.Overlay, maskSummaries: true, backing: backing);
         var sidecar = new AggregateMaintenance(writer, AggregatePolicy.Cached, AggregateIdentity.Backing, 128);
         sidecar.SetBrick(default, new(1));
         var original = sidecar.Publish(out _, out _);

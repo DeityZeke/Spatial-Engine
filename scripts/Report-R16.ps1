@@ -28,7 +28,8 @@ $rootStudy = $g1Study -or $g2aStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7D
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
-$g2Study = $evidence.Metadata.Checkpoint -eq 'R1.7G2'
+$g2cStudy = $evidence.Metadata.Checkpoint -eq 'R1.7G2C'
+$g2Study = $g2cStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7G2'
 $batchStudy = $g2Study -or $evidence.Metadata.Checkpoint -eq 'R1.7E2'
 $g0Study = $evidence.Metadata.Checkpoint -eq 'R1.7G0'
 $columnStudy = $g0Study -or $g1Study -or $g2aStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B3'
@@ -40,7 +41,7 @@ if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('
 }
 if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
 if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($g2Study) { 'artifacts/r1.7g2-report' } else { 'artifacts/r1.7e2-report' }
+    $OutputDirectory = if ($g2cStudy) { 'artifacts/r1.7g2c-report' } elseif ($g2Study) { 'artifacts/r1.7g2-report' } else { 'artifacts/r1.7e2-report' }
 }
 if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
     $OutputDirectory = if ($g2bStudy) { 'artifacts/r1.7g2b-report' } elseif ($g2aStudy) { 'artifacts/r1.7g2a-report' } elseif ($g1Study) { 'artifacts/r1.7g1-report' } elseif ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
@@ -190,6 +191,20 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
             foreach ($name in 'Proof','Stop','EarlierGap','RootTests','RootProbes','ChildTests','NodeVisits','ClipTests',
                 'TerminalLoads','LocalSteps','OccupancyTests','AxisCalls','OctantsTested','OctantRejects') {
                 $row[$name] = $case.Work.RayWork.$name
+            }
+            if ($g2cStudy) {
+                foreach ($name in 'DirectoryBytes','Branches','CompactBranches','BranchSummaryBytes','MixedReferences',
+                    'PackedTerminalGroups','PackedTerminals','PackedWordBytes','ArrayHeaders','NonemptyBases','Overrides','ManagedLiveBytes') {
+                    $row[$name] = if ($null -ne $case.Memory.$name) { Median ($group.Group | ForEach-Object { $_.Case.Memory.$name }) }
+                }
+                $row.ConstructionNs = if ($case.Work.ConstructionNs) { Median ($group.Group | ForEach-Object { $_.Case.Work.ConstructionNs }) }
+                foreach ($name in 'MixedReferencesWritten','PackedTerminalsWritten','CompactPayloadBytes') {
+                    $row["Carve$name"] = $case.Work.Carve.$name
+                    $row["Refill$name"] = $case.Work.Refill.$name
+                }
+                foreach ($name in 'NativeChildResolutions','NativeMixedReferences','NativePackedTerminals') {
+                    $row[$name] = $case.Work.RayWork.$name
+                }
             }
         }
         [pscustomobject]$row
@@ -754,9 +769,50 @@ if ($g2Study) {
             $colors[$key] = $palette[$i % $palette.Length]
             $label = (($key -split '\+')[0..2] | Where-Object { $_ -notin 'Scalar','None' }) -join ' + '
             if ($match) { $label = ($key -split '\+')[2..3] -join ' / ' }
+            if ($g2cStudy) {
+                $label = $label -replace 'OverlayMaskSummary','Slots' -replace 'OverlayCompactMaskSummary','Compact branch' -replace 'OverlayPackedMaskSummary','Packed terminal'
+            }
             @{ Backend = $key; Label = $label; X = $x; Y = $y
                 Rows = @($rows | Where-Object { $_.Backend -eq $key -and $_.Case -match $pattern -and (!$match -or (& $match $_)) }) }
         }
+    }
+    if ($g2cStudy) {
+        $core = @('OverlayMaskSummary','OverlayCompactMaskSummary','OverlayPackedMaskSummary' | ForEach-Object { "$_+Scalar+None+1024" })
+        $leaders = $core + @('OctreeIncremental+Scalar+None+1024','WideSibling+Scalar+None+1024',
+            'WideSoa+Scalar+None+1024','WidePagesFlat+Scalar+None+1024')
+        switch ($rows[0].Group) {
+            'AJ' {
+                Save-Plot 'mutation-scattered' 'Scattered edits' 'Edits per publication (log)' 'Edit to visible (microseconds, log)' (Native-Series $core '^scatter-sweep$' Axis EditToVisibleUs) -LogX -LogY
+                Save-Plot 'history-depth' 'Native history across eight held views' 'Lattice depth' 'Unique historical backing (B)' (Native-Series $core '^single-depth$' Axis HistoricalBytes)
+            }
+            'AK' {
+                $series = @(Native-Series $leaders '^(early|late|long-terminal-miss)-Closest$' Order CompleteUs)
+                $indices = @{ early = 1; late = 2; 'long-terminal-miss' = 3 }
+                foreach ($item in $series) {
+                    $item.LabelField = 'Ray'
+                    $item.Rows = @($item.Rows | ForEach-Object {
+                        $ray = $_.Case -replace '-Closest$',''
+                        [pscustomobject]@{ Ray = $ray; Order = $indices[$ray]; CompleteUs = $_.CompleteUs }
+                    })
+                }
+                Save-Plot 'native-traversal' 'Exact closest-hit traversal' 'Ray fixture' 'Microseconds per ray' $series
+            }
+            'AS' {
+                Save-Plot 'native-density' 'One native parent with a full inherited basis' 'Mixed terminal children' 'Tracked backing including directory (B)' (Native-Series $core '^density-L3-Full-point$' Axis BackingBytes)
+                Save-Plot 'native-density-probes' 'Mixed native branches at depth 7' 'Mixed root children' 'ns per point' (Native-Series $core '^density-L7-Full-point$' Axis CompleteNs)
+            }
+            'AN' {
+                foreach ($scene in 'tunnel','cavity') {
+                    $series = @(Native-Series $leaders "^$scene-\d+-rays$" Rays CompleteUs { param($row) $row.Axis -eq 0 -and $row.Rays -gt 0 })
+                    for ($i = 0; $i -lt $series.Count; $i++) {
+                        $series[$i].Label = @('Slots','Compact branch','Packed terminal','Explicit octree','Wide siblings','Wide SoA','Compact pages')[$i]
+                    }
+                    Save-Plot "complete-$scene" "Complete $scene workload" 'Rays per publication (log)' 'Complete latency (microseconds, log)' $series -LogX -LogY
+                }
+            }
+        }
+        Write-Output $outputPath
+        return
     }
     switch ($rows[0].Group) {
         'AJ' {

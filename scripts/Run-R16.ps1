@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP', 'AQ', 'AR')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP', 'AQ', 'AR', 'AS')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -24,7 +24,8 @@ param(
     [switch] $R17G1,
     [switch] $R17G2,
     [switch] $R17G2A,
-    [switch] $R17G2B
+    [switch] $R17G2B,
+    [switch] $R17G2C
 )
 
 $ErrorActionPreference = 'Stop'
@@ -164,12 +165,13 @@ if ($R17G1) {
         'Wide64+ParentPackedPoints+Flat+Dda+Scalar', 'Wide64+ParentPackedPoints+Hash256+Dda+Scalar')
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g1-campaign.json' }
 }
-if ($R17G2) {
-    $checkpoint = 'R1.7G2'
+if ($R17G2 -or $R17G2C) {
+    $R17G2 = $true
+    $checkpoint = if ($R17G2C) { 'R1.7G2C' } else { 'R1.7G2' }
     $workerCommand = 'r1.7g2-worker'
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AJ') }
     $backends = @('SplitEager+Scalar+None+1024','SplitGrouped+Scalar+None+1024','OverlayEager+Scalar+None+1024','OverlayGrouped+Scalar+None+1024')
-    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g2-campaign.json' }
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = "artifacts/$($checkpoint.ToLowerInvariant())-campaign.json" }
 }
 if ($R17G2A -or $R17G2B) {
     $checkpoint = if ($R17G2B) { 'R1.7G2B' } else { 'R1.7G2A' }

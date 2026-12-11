@@ -148,6 +148,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Preserve page-relative offsets, logical replay and unchanged page backing across upper splits. Record mixed-root traversal overhead separately from dense page-local controls.
 - Retain the existing page interior. The deep sparse case leaves one 18 B unary row per page, and the dense resident case leaves none. Carry the localized writer and reader seam concepts to the scoped native design. [G2B review](../docs/R1.7G2B.md)
 
+## R1.7G2C decisions
+
+- Keep compact native records opt-in for grouped split and overlay. Retain exact in-record summaries and the existing eight-child organization. Store effective tags and explicit override bits beside inherited basis. Allocate payload only where mixed children need it.
+- Carry separately measured branch-only and parent-owned terminal variants. A packed group shares one immutable word array with an optional unavailable column. Replacing the group changes the backing identity of its tiles and historical views retain the original owner and ranks.
+- Preserve grouped cancellation, analytical volume, exact query proofs and logical budgets. Use the slot layouts as matched controls and retain the dense point cost, complete tunnel gap and aggregate identity granularity with the memory gains. [G2C review](../docs/R1.7G2C.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

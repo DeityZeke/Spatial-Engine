@@ -26,6 +26,8 @@ internal sealed class UniformLab
     private UniformBrickGrid[] _worlds = [];
     private BatchedUniformBrickGrid[] _groups = [];
     private BatchedUniformBrickGrid[] _maskGroups = [];
+    private BatchedUniformBrickGrid[] _compactGroups = [];
+    private BatchedUniformBrickGrid[] _packedGroups = [];
     private UniformTerminalRuns[] _runs = [];
     private AggregateReader? _reader;
     private AggregateWork _observed;
@@ -36,7 +38,7 @@ internal sealed class UniformLab
     private GridBounds _visible;
     private long _width;
     private int _authored;
-    private bool _sameGrouped, _sameEager, _sameMask, _sameRuns;
+    private bool _sameGrouped, _sameEager, _sameMask, _sameRuns, _sameCompact, _samePacked;
 
     public UniformLab(VBoxContainer page)
     {
@@ -51,7 +53,8 @@ internal sealed class UniformLab
         Button(actions, "Clear region", () => AssignRoot(CoverageKind.Empty));
 
         var staging = Row(page);
-        Select(staging, _mutation, "Immediate writer", "Grouped writer", "Terminal runs", "Grouped + mask bounds");
+        Select(staging, _mutation, "Immediate writer", "Grouped writer", "Terminal runs", "Grouped + mask bounds",
+            "Compact native branches", "Parent-owned terminals");
         Button(staging, "Stage fine tunnel", StageFineTunnel);
         Button(staging, "Stage coarse / fine", StageChronology);
         Button(staging, "Stage canceled edit", StageCancellation);
@@ -185,6 +188,20 @@ internal sealed class UniformLab
         Publish();
     }
 
+    public void ShowCompact(bool packed, bool staged = false)
+    {
+        _preset.Select(2);
+        Reset();
+        _mutation.Select(packed ? 5 : 4);
+        _observer.Select(3);
+        SelectObservation();
+        Write(_lattice.ResolveFinest(new GridPoint(0, 32, 0), _lattice.MaxDepth), CoverageKind.Empty);
+        Publish();
+        StageFineTunnel();
+        if (!staged)
+            Publish();
+    }
+
     public bool Verify()
     {
         ShowLarge();
@@ -234,6 +251,21 @@ internal sealed class UniformLab
         _mutation.Select(2);
         Refresh();
         passed &= _snapshot == _runs[_layout.Selected].Published;
+        foreach (bool packed in new[] { false, true })
+        {
+            ShowCompact(packed, staged: true);
+            var previous = _snapshot;
+            passed &= _snapshot.GetCell(default) == PointOccupancy.Occupied && _authored == 64;
+            Publish();
+            accounting = new UniformAccounting();
+            _snapshot.Account(accounting);
+            passed &= _proof.Proof == RayProof.Miss && accounting.CompactBranches > 0
+                && (accounting.PackedTerminals > 0) == packed && _snapshot.Query(_ray, RayQuery.Closest) == _proof;
+            _older.Value = 1;
+            passed &= _snapshot == previous && _proof.Proof == RayProof.Hit;
+            AssignRoot(CoverageKind.Full);
+            passed &= _snapshot.Root(default).Kind == CoverageKind.Full;
+        }
         return passed;
     }
 
@@ -249,6 +281,8 @@ internal sealed class UniformLab
         _groups = [new BatchedUniformBrickGrid(_lattice, UniformLayout.Overlay), new BatchedUniformBrickGrid(_lattice, UniformLayout.Split)];
         _maskGroups = [new BatchedUniformBrickGrid(_lattice, UniformLayout.Overlay, maskSummaries: true),
             new BatchedUniformBrickGrid(_lattice, UniformLayout.Split, maskSummaries: true)];
+        _compactGroups = CompactWriters(UniformBacking.CompactBranches);
+        _packedGroups = CompactWriters(UniformBacking.PackedTerminals);
         _runs = [new UniformTerminalRuns(_lattice, UniformLayout.Overlay), new UniformTerminalRuns(_lattice, UniformLayout.Split)];
         _history.Clear();
         _older.SetValueNoSignal(0);
@@ -261,6 +295,10 @@ internal sealed class UniformLab
         _depth.MaxValue = depth;
         AssignRoot(CoverageKind.Full);
     }
+
+    private BatchedUniformBrickGrid[] CompactWriters(UniformBacking backing) =>
+        [new(_lattice, UniformLayout.Overlay, maskSummaries: true, backing: backing),
+            new(_lattice, UniformLayout.Split, maskSummaries: true, backing: backing)];
 
     private void AssignRoot(CoverageKind kind)
     {
@@ -292,6 +330,10 @@ internal sealed class UniformLab
         foreach (var writer in _groups)
             writer.SetRegion(address, kind);
         foreach (var writer in _maskGroups)
+            writer.SetRegion(address, kind);
+        foreach (var writer in _compactGroups)
+            writer.SetRegion(address, kind);
+        foreach (var writer in _packedGroups)
             writer.SetRegion(address, kind);
         foreach (var writer in _runs)
             writer.SetRegion(address, kind);
@@ -337,6 +379,8 @@ internal sealed class UniformLab
         var eagerBefore = _worlds[layout].Published;
         var groupBefore = _groups[layout].Published;
         var maskBefore = _maskGroups[layout].Published;
+        var compactBefore = _compactGroups[layout].Published;
+        var packedBefore = _packedGroups[layout].Published;
         var runsBefore = _runs[layout].Published;
         foreach (var world in _worlds)
             world.Publish();
@@ -344,14 +388,21 @@ internal sealed class UniformLab
             writer.Publish();
         foreach (var writer in _maskGroups)
             writer.Publish();
+        foreach (var writer in _compactGroups)
+            writer.Publish();
+        foreach (var writer in _packedGroups)
+            writer.Publish();
         foreach (var writer in _runs)
             writer.Publish();
         _sameGrouped = _groups[layout].Published == groupBefore;
         _sameEager = _worlds[layout].Published == eagerBefore;
         _sameMask = _maskGroups[layout].Published == maskBefore;
+        _sameCompact = _compactGroups[layout].Published == compactBefore;
+        _samePacked = _packedGroups[layout].Published == packedBefore;
         _sameRuns = _runs[layout].Published == runsBefore;
         UniformSnapshot[] latest = [_worlds[0].Published, _worlds[1].Published, _groups[0].Published, _groups[1].Published,
-            _runs[0].Published, _runs[1].Published, _maskGroups[0].Published, _maskGroups[1].Published];
+            _runs[0].Published, _runs[1].Published, _maskGroups[0].Published, _maskGroups[1].Published,
+            _compactGroups[0].Published, _compactGroups[1].Published, _packedGroups[0].Published, _packedGroups[1].Published];
         if (_history.Count == 0 || !_history[^1].SequenceEqual(latest))
         {
             _history.Add(latest);
@@ -407,6 +458,22 @@ internal sealed class UniformLab
             + $"\n{account.Descriptors} slots · {account.Terminals} mixed tiles · {account.AccountedBytes:N0} B";
         _state.Text = $"Wrote {work.SlotsWritten} slots · {work.Splits} splits · {work.Collapses} collapses"
             + (work.RedundantOverridesRemoved > 0 ? $" · removed {work.RedundantOverridesRemoved} overrides" : "");
+        if (_snapshot.Root(default).Data is CompactUniformBranch branch)
+        {
+            int index = _history.Count - 1 - (int)_older.Value;
+            var previous = new UniformAccounting();
+            var union = new UniformAccounting();
+            _snapshot.Account(union);
+            if (index > 0)
+            {
+                _history[index - 1][writerIndex].Account(previous);
+                _history[index - 1][writerIndex].Account(union);
+            }
+            long shared = account.AccountedBytes + previous.AccountedBytes - union.AccountedBytes;
+            _state.Text += $"\nRoot basis {branch.Basis} · tags {branch.Tags:X4} · explicit {branch.Explicit:X2} · mixed {branch.Mixed:X2}"
+                + $"\n{account.MixedReferences:N0} references · {account.PackedTerminals:N0} packed tiles · {account.BranchSummaryBytes:N0} B summaries"
+                + $"\n{work.CompactPayloadBytes:N0} B payload written · {shared:N0} B shared with preceding view";
+        }
         RefreshBatch(layout, writerIndex);
         int? cap = _capped.ButtonPressed ? (int)_depth.Value : null;
         _depth.Editable = cap.HasValue;
@@ -422,6 +489,8 @@ internal sealed class UniformLab
             + (_proof.Candidate is { } hit ? $"\nVerified ({hit.Cell.X}, {hit.Cell.Y}, {hit.Cell.Z}) at t={hit.Interval.Enter:G}" : "");
         _work.Text = $"Root tests {_trace.RootTests} · Child tests {_trace.ChildTests}\n"
             + $"Branch visits {_trace.NodeVisits} · Mixed terminal loads {_trace.TerminalLoads} · Fine visits {_trace.LocalSteps}";
+        if (_snapshot.Backing != UniformBacking.Slots)
+            _work.Text += $"\n{_trace.NativeChildResolutions} state reads · {_trace.NativeMixedReferences} references · {_trace.NativePackedTerminals} packed tiles";
         _replay.MaxValue = _trace.Count;
         _replay.SetValueNoSignal(_trace.Count);
         Draw();
@@ -429,7 +498,10 @@ internal sealed class UniformLab
 
     private void RefreshBatch(int layout, int writerIndex)
     {
-        var group = _mutation.Selected == 3 ? _maskGroups[layout] : _groups[layout];
+        var group = _mutation.Selected switch
+        {
+            3 => _maskGroups[layout], 4 => _compactGroups[layout], 5 => _packedGroups[layout], _ => _groups[layout]
+        };
         var current = group.Published;
         int changed = 0, samples = (int)Math.Min(_width, _pendingLine.Length);
         for (int i = 0; i < _pendingLine.Length; i++)
@@ -453,7 +525,10 @@ internal sealed class UniformLab
         _batchState.Text = $"Pending {_authored} edits · {changed}/{samples} slice cells differ\n"
             + $"Grouped scratch {group.ScratchBytes:N0} B · {group.Pending.StagedNodes:N0} pending nodes";
         var batch = group.LastBatch;
-        bool kept = _mutation.Selected switch { 0 => _sameEager, 2 => _sameRuns, 3 => _sameMask, _ => _sameGrouped };
+        bool kept = _mutation.Selected switch
+        {
+            0 => _sameEager, 2 => _sameRuns, 3 => _sameMask, 4 => _sameCompact, 5 => _samePacked, _ => _sameGrouped
+        };
         long eager = _sameEager ? 0 : _worlds[layout].Published.Publication.BranchesWritten;
         var total = new UniformAccounting();
         foreach (var history in _history)

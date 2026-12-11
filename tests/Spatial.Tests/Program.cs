@@ -62,6 +62,7 @@ var tests = new (string Name, Action Run)[]
     ("Grouped mutations with optional publication and backing aggregates", BatchedUniformTests.OptionalAggregates),
     ("Native mask bounds and traversal preserve deep analytical authority and held readers", NativeCompositionTests.DeepAuthorityAndProofs),
     ("Native composed cancellation, aggregate dependency reuse and weak reclamation", NativeCompositionTests.CancellationAndContext),
+    ("Compact native tags, terminal ranks, and authority across inherited bases", CompactNativeTests.AuthorityAndRanks),
     ("Traversal lookup tables and signed axis rays across every local cell", TraversalExperimentTests.TablesAndAxisRows),
     ("Incremental Morton and octant rejection against independent tied and grazing rays", TraversalExperimentTests.MultiAxisAndTies),
     ("Traversal candidates preserve world proofs, work budgets and storage modes", TraversalExperimentTests.WorldProofsAndBudgets),

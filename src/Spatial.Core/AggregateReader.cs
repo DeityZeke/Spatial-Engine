@@ -201,7 +201,7 @@ internal sealed class AggregateReader
             return RegionAggregate.Uniform(node.Kind, requested, kind);
         }
         bool retain = child && shift == requested && ChildCache;
-        var key = new AggregateSlot(default, shift, -1, kind);
+        var key = new AggregateSlot(default, shift, node.TerminalSlot - 1, kind);
         if (retain && TryRead(node.Data, key, ref work, out var cached))
         {
             work.ChildHits++;
@@ -209,14 +209,15 @@ internal sealed class AggregateReader
         }
         work.Inspected++;
         RegionAggregate result;
-        if (node.Data is UniformTerminal terminal)
+        if (node.IsTerminal)
         {
+            var terminal = UniformWords.From(node);
             work.Computations++;
             result = RegionAggregate.Terminal(terminal.Occupied, terminal.Unavailable, min, requested, kind);
         }
         else
         {
-            var branch = (UniformBranch)node.Data;
+            var branch = new UniformBranchView(node);
             int next = shift - 1;
             if (shift != requested)
                 return Native(branch.Child(TreeCoordinates.Key(min, next, 1)), min, next, requested, kind, ref work, true);

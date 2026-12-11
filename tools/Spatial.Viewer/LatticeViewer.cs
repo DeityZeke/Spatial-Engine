@@ -218,13 +218,18 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 3;
                 _uniformLab.ShowComposition(argument == "--native-cancellation");
             }
+            if (argument is "--native-compact" or "--native-packed" or "--native-packed-staged")
+            {
+                tabs.CurrentTab = 3;
+                _uniformLab.ShowCompact(argument != "--native-compact", staged: argument == "--native-packed-staged");
+            }
             if (argument is "--aggregates" or "--aggregate-context")
             {
                 tabs.CurrentTab = 4;
                 GetAggregateLab().Demonstrate(argument == "--aggregate-context");
             }
             if (argument is "--parent-records" or "--prepared-relative" or "--prepared-relocate" or "--column-prefix-split" or "--column-prefix-merge"
-                or "--upper-page-split" or "--upper-page-merge" or "--upper-page-replace")
+                or "--upper-page-split" or "--upper-page-merge" or "--upper-page-replace" or "--compact-native-records" or "--packed-native-records")
             {
                 tabs.CurrentTab = 5;
                 GetRecordLab().Demonstrate(argument);

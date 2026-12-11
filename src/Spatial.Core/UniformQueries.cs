@@ -19,15 +19,17 @@ internal sealed partial class UniformSnapshot
         if (node.Kind == CoverageKind.Empty || !BrickCoordinates.Overlaps(footprint, CoverageSummary.Translate(node.Summarize(shift).Bounds, origin)))
             return new RegionResult(RegionOccupancy.Empty, QueryStop.Complete);
         UInt128 count = 0;
-        var stop = Count(node, footprint, origin, shift, shift - cap, ref maxRegions, ref count);
+        var stop = Backing == UniformBacking.Slots
+            ? Count<SlotUniformCursor>(node, footprint, origin, shift, shift - cap, ref maxRegions, ref count)
+            : Count<CompactUniformCursor>(node, footprint, origin, shift, shift - cap, ref maxRegions, ref count);
         if (stop != QueryStop.Complete)
             return new RegionResult(RegionOccupancy.Unresolved, stop);
         return new RegionResult(count == 0 ? RegionOccupancy.Empty : count == Coverage.Volume(shift - address.Depth)
             ? RegionOccupancy.Full : RegionOccupancy.Mixed, QueryStop.Complete);
     }
 
-    private static QueryStop Count(Coverage node, GridBounds footprint, GridPoint min, int shift, int stopShift,
-        ref int work, ref UInt128 count)
+    private static QueryStop Count<TCursor>(Coverage node, GridBounds footprint, GridPoint min, int shift, int stopShift,
+        ref int work, ref UInt128 count) where TCursor : struct, IUniformCursor<TCursor>
     {
         switch (node.Kind)
         {
@@ -39,10 +41,11 @@ internal sealed partial class UniformSnapshot
                 return QueryStop.Complete;
         }
 
-        if (node.Data is UniformTerminal terminal)
+        if (shift == 2)
         {
             if (stopShift != 0)
                 return QueryStop.InspectionDepth;
+            var terminal = TCursor.ReadTerminal(node);
             long width = Math.Min(4, footprint.Max.X - footprint.Min.X);
             ulong mask = UniformTerminal.Mask(footprint.Min, BitOperations.Log2((ulong)width));
             if ((terminal.Unavailable & mask) != 0)
@@ -54,7 +57,7 @@ internal sealed partial class UniformSnapshot
         int childShift = shift - 1;
         if (childShift < stopShift)
             return QueryStop.InspectionDepth;
-        var branch = (UniformBranch)node.Data!;
+        var branch = TCursor.Open(node.Data!);
         for (uint bits = branch.Covered; bits != 0; bits &= bits - 1)
         {
             int key = BitOperations.TrailingZeroCount(bits);
@@ -63,7 +66,7 @@ internal sealed partial class UniformSnapshot
             {
                 if (work-- == 0)
                     return QueryStop.WorkBudget;
-                var stop = Count(branch.Child(key), footprint, childMin, childShift, stopShift, ref work, ref count);
+                var stop = Count<TCursor>(branch.Child(key), footprint, childMin, childShift, stopShift, ref work, ref count);
                 if (stop != QueryStop.Complete)
                     return stop;
             }
@@ -87,7 +90,18 @@ internal sealed partial class UniformSnapshot
         long width = 1L << depth;
         var aligned = new GridBounds(min, new GridPoint(last.X + width, last.Y + width, last.Z + width));
         var state = new UniformCast(ray, query, depth, cap, maxRegions, trace, options);
-        var roots = state.Preparation.Stepper(ray, aligned, depth, range);
+        return Backing == UniformBacking.Slots
+            ? QueryRoots<SlotUniformCursor>(aligned, range, ref state)
+            : QueryRoots<CompactUniformCursor>(aligned, range, ref state);
+    }
+
+    private BrickRayResult QueryRoots<TCursor>(GridBounds aligned, RayInterval range, ref UniformCast state)
+        where TCursor : struct, IUniformCursor<TCursor>
+    {
+        int depth = state.Depth;
+        long width = 1L << depth;
+        var trace = state.Trace;
+        var roots = state.Preparation.Stepper(state.Ray, aligned, depth, range);
         while (roots.MoveNext(out var key, out var interval))
         {
             if (!state.AllowWork())
@@ -103,14 +117,15 @@ internal sealed partial class UniformSnapshot
                 else
                     trace.Record(new TreeRayStep(TreeStepKind.Root, TreeCoordinates.Box(origin, width), interval, 0));
             }
-            if (Visit(root, origin, depth, interval, ref state))
+            if (Visit<TCursor>(root, origin, depth, interval, ref state))
                 return state.Result;
         }
         return state.Gap == QueryStop.Complete ? new BrickRayResult(RayProof.Miss, QueryStop.Complete)
             : new BrickRayResult(RayProof.Unresolved, state.Gap);
     }
 
-    private static bool Visit(Coverage node, GridPoint min, int shift, RayInterval interval, ref UniformCast state)
+    private static bool Visit<TCursor>(Coverage node, GridPoint min, int shift, RayInterval interval, ref UniformCast state)
+        where TCursor : struct, IUniformCursor<TCursor>
     {
         if (interval.Enter >= interval.Exit)
             return false;
@@ -143,11 +158,13 @@ internal sealed partial class UniformSnapshot
                 return false;
         }
 
-        if (node.Data is UniformTerminal terminal)
-            return VisitTerminal(terminal, bounds, interval, depth, ref state);
+        if (shift == 2)
+            return state.Cap == state.Depth
+                ? VisitTerminal(TCursor.ReadTerminal(node), bounds, interval, ref state)
+                : Limited(bounds, interval, depth, ref state);
         if (depth >= state.Cap)
             return Limited(bounds, interval, depth, ref state);
-        var branch = (UniformBranch)node.Data!;
+        var branch = TCursor.Open(node.Data!);
         if (trace is not null)
         {
             trace.NodeVisits++;
@@ -174,7 +191,7 @@ internal sealed partial class UniformSnapshot
                 && CellRayStepper.ClipAxis(childBounds.Min.Z, childBounds.Max.Z, state.Ray.Origin.Z, state.Ray.Direction.Z, ref enter, ref exit))
             {
                 RecordEmpty(trace, bounds, interval.Enter, enter, depth + 1);
-                if (Visit(branch.Child(key), childMin, childShift, new RayInterval(enter, exit), ref state))
+                if (VisitChild(branch, key, childMin, childShift, new RayInterval(enter, exit), ref state))
                     return true;
                 RecordEmpty(trace, bounds, exit, interval.Exit, depth + 1);
             }
@@ -193,16 +210,33 @@ internal sealed partial class UniformSnapshot
                 trace.ChildTests++;
             int x = (int)key.X & 1, y = (int)key.Y & 1, z = (int)key.Z & 1;
             int child = table ? RayChildTables.Key(x, y, z) : TreeCoordinates.Morton(x, y, z);
-            if (Visit(branch.Child(child), TreeCoordinates.RootMin(key, childShift), childShift, span, ref state))
+            if (VisitChild(branch, child, TreeCoordinates.RootMin(key, childShift), childShift, span, ref state))
                 return true;
         }
         return false;
     }
 
-    private static bool VisitTerminal(UniformTerminal terminal, GridBounds bounds, RayInterval interval, int depth, ref UniformCast state)
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    private static bool VisitChild<TCursor>(TCursor branch, int key, GridPoint min, int shift, RayInterval interval, ref UniformCast state)
+        where TCursor : struct, IUniformCursor<TCursor>
     {
-        if (state.Cap != state.Depth)
-            return Limited(bounds, interval, depth, ref state);
+        var child = branch.Child(key);
+        if (state.Trace is { } trace)
+        {
+            trace.NativeChildResolutions++;
+            if (child.Kind == CoverageKind.Mixed)
+            {
+                if (child.TerminalSlot == 0)
+                    trace.NativeMixedReferences++;
+                else
+                    trace.NativePackedTerminals++;
+            }
+        }
+        return Visit<TCursor>(child, min, shift, interval, ref state);
+    }
+
+    private static bool VisitTerminal(UniformWords terminal, GridBounds bounds, RayInterval interval, ref UniformCast state)
+    {
         var trace = state.Trace;
         if (trace is not null)
         {

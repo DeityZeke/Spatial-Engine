@@ -28,8 +28,9 @@ internal sealed partial class UniformSnapshot
         if (count == regions.Length)
             return false;
 
-        if (node.Data is UniformBranch branch)
+        if (node.IsBranch)
         {
+            var branch = new UniformBranchView(node);
             regions[count++] = new UniformRegion(bounds, depth, node.Kind, UniformRegionRole.Branch);
             if (depth >= displayDepth)
                 return true;
@@ -46,7 +47,7 @@ internal sealed partial class UniformSnapshot
             return true;
         }
 
-        if (node.Data is UniformTerminal)
+        if (node.IsTerminal)
             role = UniformRegionRole.Terminal;
         regions[count++] = new UniformRegion(bounds, depth, node.Kind, role);
         if (!inherited || role != UniformRegionRole.Authority || depth >= displayDepth || shift == 0)

@@ -50,11 +50,13 @@ internal sealed class BatchedUniformBrickGrid
         public byte ChildMask;
     }
 
-    public BatchedUniformBrickGrid(DomainLattice lattice, UniformLayout layout, bool reuseScratch = true, bool maskSummaries = false)
+    public BatchedUniformBrickGrid(DomainLattice lattice, UniformLayout layout, bool reuseScratch = true, bool maskSummaries = false,
+        UniformBacking backing = UniformBacking.Slots)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)UniformLayout.Overlay);
-        _published = new UniformSnapshot(lattice, layout, [], 0, default);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)backing, (uint)UniformBacking.PackedTerminals);
+        _published = new UniformSnapshot(lattice, layout, [], 0, default, backing);
         _reuseScratch = reuseScratch;
         _maskSummaries = maskSummaries;
     }
@@ -101,20 +103,20 @@ internal sealed class BatchedUniformBrickGrid
     private PointOccupancy StagedCell(GridPoint root, GridPoint cell, int shift)
     {
         if (!_roots.TryGetValue(root, out int index))
-            return UniformSnapshot.Cell(Published.Root(root), cell, shift);
+            return Published.ReadCell(Published.Root(root), cell, shift);
         while (shift > 2)
         {
             ref readonly var node = ref _nodes[index];
             int key = TreeCoordinates.Key(cell, --shift, 1);
             if ((node.ChildMask & (1 << key)) == 0)
-                return UniformSnapshot.Cell(Child(node.Seed, key), cell, shift);
+                return Published.ReadCell(Child(node.Seed, key), cell, shift);
             index = node.Children[key];
         }
         return _nodes[index].Words.Cell(cell);
     }
 
     private static Coverage Child(Coverage coverage, int key) =>
-        coverage.Data is UniformBranch branch ? branch.Child(key) : coverage;
+        new UniformBranchView(coverage).Child(key);
 
     private int Allocate(Coverage seed, int shift)
     {
@@ -223,7 +225,10 @@ internal sealed class BatchedUniformBrickGrid
         {
             var old = before.Root(key);
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            var resolved = Resolve(pending, old, before.Lattice.MaxDepth, before.Layout, ref work, trace);
+            var resolved = before.Backing == UniformBacking.Slots
+                ? Resolve<SlotUniformCursor>(pending, old, before.Lattice.MaxDepth, before.Layout, false, ref work, trace)
+                : Resolve<CompactUniformCursor>(pending, old, before.Lattice.MaxDepth, before.Layout,
+                    before.Backing == UniformBacking.PackedTerminals, ref work, trace);
             if (trace is not null)
                 trace.ResolveTicks += Stopwatch.GetTimestamp() - start;
             if (resolved == old)
@@ -243,7 +248,7 @@ internal sealed class BatchedUniformBrickGrid
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
             work.Writes.RootsChanged = work.RootsChanged;
             work.Writes.DirectoryEntriesCopied = before.RootCount;
-            before = new UniformSnapshot(before.Lattice, before.Layout, next, checked(before.Revision + 1), work.Writes);
+            before = new UniformSnapshot(before.Lattice, before.Layout, next, checked(before.Revision + 1), work.Writes, before.Backing);
             Volatile.Write(ref _published, before);
             if (trace is not null)
                 trace.DirectoryTicks += Stopwatch.GetTimestamp() - start;
@@ -270,30 +275,12 @@ internal sealed class BatchedUniformBrickGrid
         _used = 0;
     }
 
-    private Coverage Resolve(int index, Coverage original, int shift, UniformLayout layout, ref UniformBatchWork work,
-        UniformResolveTrace? trace)
+    private Coverage Resolve<TCursor>(int index, Coverage original, int shift, UniformLayout layout, bool packed,
+        ref UniformBatchWork work, UniformResolveTrace? trace) where TCursor : struct, IUniformCursor<TCursor>
     {
         ref readonly var node = ref _nodes[index];
         if (shift == 2)
-        {
-            work.DirtyTerminals++;
-            if (node.Words == UniformWords.From(original))
-            {
-                if (node.Edited != 0)
-                    work.RestoredTerminals++;
-                return original;
-            }
-            work.ChangedFootprints++;
-            long start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            var terminal = UniformBrickGrid.MakeTerminal(node.Words.Occupied, node.Words.Unavailable, ref work.Writes);
-            if (trace is not null)
-                trace.TerminalTicks += Stopwatch.GetTimestamp() - start;
-            if (terminal.Data is null && original.Data is not null)
-                work.Writes.Collapses++;
-            else if (terminal.Data is not null && original.Data is null)
-                work.Writes.Splits++;
-            return terminal;
-        }
+            return ResolveTerminal(in node, original, packed: false, ref work, trace);
         if (node.ChildMask == 0)
         {
             if (node.Seed != original)
@@ -307,17 +294,31 @@ internal sealed class BatchedUniformBrickGrid
 
         work.DirtyBranches++;
         int childShift = shift - 1;
-        var originalBranch = original.Data as UniformBranch;
-        var sourceBranch = node.Seed.Data as UniformBranch;
-        var basis = new Coverage(sourceBranch?.Basis ?? node.Seed.Kind);
+        var originalBranch = TCursor.Match(original.Data);
+        var sourceBranch = TCursor.Match(node.Seed.Data);
+        var basis = new Coverage(sourceBranch.Exists ? sourceBranch.Basis : node.Seed.Kind);
         ChildValues children = default;
+        bool packedParent = typeof(TCursor) == typeof(CompactUniformCursor) && packed && childShift == 2;
+        Span<UniformWords> words = packedParent ? stackalloc UniformWords[8] : default;
         bool sameCoverage = true;
         for (int key = 0; key < 8; key++)
         {
-            var old = originalBranch?.Child(key) ?? original;
-            var next = (node.ChildMask & (1 << key)) != 0
-                ? Resolve(node.Children[key], old, childShift, layout, ref work, trace)
-                : sourceBranch?.Child(key) ?? basis;
+            var old = originalBranch.Exists ? originalBranch.Child(key) : original;
+            bool dirty = (node.ChildMask & (1 << key)) != 0;
+            Coverage next;
+            if (packedParent && dirty)
+            {
+                ref readonly var staged = ref _nodes[node.Children[key]];
+                next = ResolveTerminal(in staged, old, packed: true, ref work, trace);
+                words[key] = staged.Words;
+            }
+            else
+            {
+                next = dirty ? Resolve<TCursor>(node.Children[key], old, childShift, layout, packed, ref work, trace)
+                    : sourceBranch.Exists ? sourceBranch.Child(key) : basis;
+                if (packedParent)
+                    words[key] = UniformWords.From(next);
+            }
             children[key] = next;
             sameCoverage &= next == old;
             if (next.Data is not null && next == old)
@@ -346,7 +347,7 @@ internal sealed class BatchedUniformBrickGrid
             work.Writes.Collapses++;
             return first;
         }
-        if (originalBranch is not null && layout == UniformLayout.Overlay)
+        if (originalBranch.Exists && layout == UniformLayout.Overlay)
             work.Writes.RedundantOverridesRemoved += BitOperations.PopCount((uint)(originalBranch.Explicit & ~explicitChildren));
 
         phaseStart = trace is null ? 0 : Stopwatch.GetTimestamp();
@@ -355,8 +356,9 @@ internal sealed class BatchedUniformBrickGrid
         {
             int key = BitOperations.TrailingZeroCount(bits);
             var child = children[key];
-            var reduction = _maskSummaries && child.Data is UniformTerminal terminal
-                ? MaskSummary(terminal) : child.Summarize(childShift);
+            var reduction = packedParent && child.Kind == CoverageKind.Mixed
+                ? _maskSummaries ? MaskSummary(words[key]) : words[key].Summarize()
+                : _maskSummaries && child.Data is UniformTerminal terminal ? MaskSummary(terminal) : child.Summarize(childShift);
             summary = summary.Include(reduction, TreeCoordinates.ChildMin(default, key, childShift));
         }
         work.Summaries++;
@@ -364,23 +366,56 @@ internal sealed class BatchedUniformBrickGrid
             trace.SummaryTicks += Stopwatch.GetTimestamp() - phaseStart;
 
         phaseStart = trace is null ? 0 : Stopwatch.GetTimestamp();
-        var slots = new Coverage[BitOperations.PopCount(explicitChildren)];
-        int slot = 0;
-        for (uint bits = explicitChildren; bits != 0; bits &= bits - 1)
-            slots[slot++] = children[BitOperations.TrailingZeroCount(bits)];
         work.Writes.BranchesWritten++;
-        work.Writes.SlotsWritten += slots.Length;
-        if (originalBranch is null)
+        work.Writes.SlotsWritten += BitOperations.PopCount(explicitChildren);
+        if (!originalBranch.Exists)
             work.Writes.Splits++;
-        var branch = new Coverage(CoverageKind.Mixed, new UniformBranch(basis.Kind, explicitChildren, slots, summary, covered));
+        CoverageData branch;
+        if (typeof(TCursor) == typeof(SlotUniformCursor))
+        {
+            var slots = new Coverage[BitOperations.PopCount(explicitChildren)];
+            int slot = 0;
+            for (uint bits = explicitChildren; bits != 0; bits &= bits - 1)
+                slots[slot++] = children[BitOperations.TrailingZeroCount(bits)];
+            branch = new UniformBranch(basis.Kind, explicitChildren, slots, summary, covered);
+        }
+        else
+            branch = CompactUniformBranch.Create(basis.Kind, explicitChildren, covered, children, words, summary, ref work.Writes);
         if (trace is not null)
             trace.ReconstructTicks += Stopwatch.GetTimestamp() - phaseStart;
-        return branch;
+        return new Coverage(CoverageKind.Mixed, branch);
+    }
+
+    private static Coverage ResolveTerminal(in Node node, Coverage original, bool packed, ref UniformBatchWork work, UniformResolveTrace? trace)
+    {
+        work.DirtyTerminals++;
+        if (node.Words == UniformWords.From(original))
+        {
+            if (node.Edited != 0)
+                work.RestoredTerminals++;
+            return original;
+        }
+        work.ChangedFootprints++;
+        long start = trace is null ? 0 : Stopwatch.GetTimestamp();
+        // For a packed parent the changed mixed state lives in the resolver's word span until publication.
+        var terminal = packed ? new Coverage(node.Words.Kind)
+            : UniformBrickGrid.MakeTerminal(node.Words.Occupied, node.Words.Unavailable, ref work.Writes);
+        if (packed && terminal.Kind == CoverageKind.Mixed)
+            work.Writes.TerminalsWritten++;
+        if (trace is not null)
+            trace.TerminalTicks += Stopwatch.GetTimestamp() - start;
+        if (terminal.Kind != CoverageKind.Mixed && original.Kind == CoverageKind.Mixed)
+            work.Writes.Collapses++;
+        else if (terminal.Kind == CoverageKind.Mixed && original.Kind != CoverageKind.Mixed)
+            work.Writes.Splits++;
+        return terminal;
     }
 
     // The three axes interleave their low and high coordinate bits in the terminal mask.
     // Select the occupied half of each axis, then select its outer plane.
-    internal static CoverageSummary MaskSummary(UniformTerminal terminal)
+    internal static CoverageSummary MaskSummary(UniformTerminal terminal) => MaskSummary(new UniformWords(terminal.Occupied, terminal.Unavailable));
+
+    private static CoverageSummary MaskSummary(UniformWords terminal)
     {
         ulong bits = terminal.Occupied | terminal.Unavailable;
         var x = Axis(bits, 0xAAAAAAAAAAAAAAAAUL, 0xFF00FF00FF00FF00UL);

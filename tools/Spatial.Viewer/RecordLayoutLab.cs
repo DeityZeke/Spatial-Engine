@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Numerics;
 using Godot;
 using SpatialLab;
 
@@ -10,15 +11,18 @@ internal sealed class RecordLayoutLab
     private readonly SpinBox _older = new() { MinValue = 0, MaxValue = 0, Step = 1 };
     private readonly CheckBox _viewPrior = new() { Text = "Show prior view" };
     private readonly Button _split = new();
-    private readonly Label _layoutStatus, _preparedStatus, _details, _scratch;
+    private readonly Label _layoutStatus, _preparedStatus, _details, _scratch, _recordLegend;
     private readonly Label[,] _rows = new Label[8, 4];
     private readonly Label[,] _blocks = new Label[8, 4];
     private readonly List<(PreparedSnapshot View, NumericContext Context)> _frames = [];
     private readonly DomainLattice _lattice = new(6, 6, 6, 6);
     private readonly DomainLattice _deep = new(11, 11, 11, 11);
+    private readonly DomainLattice _nativeLattice = new(3, 3, 3, 3);
     private static readonly GridPoint PrefixFork = new(64, 0, 0);
     private HierarchicalBrickGrid _grid = null!;
     private TreeSnapshot? _priorTree;
+    private BatchedUniformBrickGrid _native = null!;
+    private UniformSnapshot? _priorNative;
     private PreparedBuffer _consumer = null!;
     private PreparedChild _first = null!;
     private PreparedSnapshot _initial = null!, _view = null!;
@@ -36,14 +40,15 @@ internal sealed class RecordLayoutLab
         Label(authority, "Published occupancy", 21, "#74DFCC");
         var layoutTools = Row(authority);
         Select(layoutTools, _layout, "AoS siblings", "SoA separate", "SoA packed", "AoSoA · four rows", "Sparse hybrid",
-            "Compressed SoA", "Compressed SoA + singleton", "Upper-compressed pages");
+            "Compressed SoA", "Compressed SoA + singleton", "Upper-compressed pages",
+            "Compact native branches", "Parent-owned terminals");
         Button(layoutTools, "Edit occupancy tile", EditTile);
         var topology = Row(authority);
         topology.AddChild(_split);
         topology.AddChild(_viewPrior);
         _layoutStatus = Label(authority, "", 14);
         Table(authority, _rows, "Logical slot", "Packed rank", "Child masks", "Backing");
-        Label(authority, "Child masks show presence/fullness. Tile data is owned by its parent.", 13, "#ACB9D1");
+        _recordLegend = Label(authority, "", 13, "#ACB9D1");
 
         var prepared = LatticeViewer.MakePanel(columns, 1.2f);
         Label(prepared, "Synthetic signed values", 21, "#74DFCC");
@@ -87,6 +92,7 @@ internal sealed class RecordLayoutLab
 
     private bool UpperPages => Mode == TreePageMode.UpperCompressedPages;
     private bool Paths => UpperPages || ParentColumnWriter.UsesPaths(Mode);
+    private bool Native => _layout.Selected >= 8;
 
     private void Reset()
     {
@@ -105,6 +111,19 @@ internal sealed class RecordLayoutLab
 
     private void ResetTree()
     {
+        _viewPrior.SetPressedNoSignal(false);
+        _edited = _forked = false;
+        if (Native)
+        {
+            _split.Visible = _viewPrior.Visible = true;
+            _native = new(_nativeLattice, UniformLayout.Overlay, maskSummaries: true,
+                backing: _layout.Selected == 8 ? UniformBacking.CompactBranches : UniformBacking.PackedTerminals);
+            SeedNative();
+            _native.Publish();
+            _priorNative = null;
+            DrawNative();
+            return;
+        }
         bool paths = Paths;
         _grid = new HierarchicalBrickGrid(paths ? _deep : _lattice, paths ? TreeLayout.Wide64 : TreeLayout.Octree,
             incremental: true, pages: Mode);
@@ -125,8 +144,6 @@ internal sealed class RecordLayoutLab
         }
         _grid.Publish();
         _priorTree = null;
-        _edited = _forked = false;
-        _viewPrior.SetPressedNoSignal(false);
         DrawTree();
     }
 
@@ -134,6 +151,16 @@ internal sealed class RecordLayoutLab
 
     private void TogglePrefix()
     {
+        if (Native)
+        {
+            _priorNative = _native.Published;
+            if (_priorNative.Root(default).IsBranch)
+                _native.SetRegion(new(default, default, 0), CoverageKind.Full);
+            else
+                SeedNative();
+            PublishNative();
+            return;
+        }
         _priorTree = _grid.Published;
         _forked = !_forked;
         _grid.SetBrick(PrefixFork, new(_forked ? 1UL : 0UL));
@@ -144,6 +171,13 @@ internal sealed class RecordLayoutLab
 
     private void EditTile()
     {
+        if (Native)
+        {
+            _priorNative = _native.Published;
+            _native.SetCell(default, _priorNative.GetCell(default) == PointOccupancy.Empty);
+            PublishNative();
+            return;
+        }
         _priorTree = _grid.Published;
         _edited = !_edited;
         _grid.SetBrick(StartOf(4), new(_edited ? 5UL : 3UL));
@@ -154,6 +188,12 @@ internal sealed class RecordLayoutLab
 
     private void DrawTree()
     {
+        if (Native)
+        {
+            DrawNative();
+            return;
+        }
+        _recordLegend.Text = "Child masks show presence/fullness. Tile data is owned by its parent.";
         bool historical = _viewPrior.ButtonPressed && _priorTree is not null;
         var snapshot = historical ? _priorTree! : _grid.Published;
         var other = historical ? _grid.Published : _priorTree;
@@ -218,6 +258,68 @@ internal sealed class RecordLayoutLab
             if (UpperPages)
                 _layoutStatus.Text += $"\nPage-local branch rows {bytes.PageInternalBranches} · terminal offsets remain relative";
         }
+    }
+
+    private void SeedNative()
+    {
+        _native.SetRegion(new(default, default, 0), CoverageKind.Full);
+        _native.SetRegion(_nativeLattice.ResolveFinest(new(0, 4, 0), 1), CoverageKind.Unavailable);
+        _native.SetRegion(_nativeLattice.ResolveFinest(new(0, 0, 4), 1), CoverageKind.Empty);
+        _native.SetBrick(new(1, 1, 0), new(0xA55AUL));
+        _native.SetCell(new(0, 4, 4), false);
+        _native.SetRegion(_nativeLattice.ResolveFinest(new(1, 4, 4), 3), CoverageKind.Unavailable);
+    }
+
+    private void PublishNative()
+    {
+        _native.Publish();
+        _viewPrior.SetPressedNoSignal(false);
+        DrawNative();
+    }
+
+    private void DrawNative()
+    {
+        var current = _native.Published;
+        bool historical = _viewPrior.ButtonPressed && _priorNative is not null;
+        var snapshot = historical ? _priorNative! : current;
+        var other = historical ? current : _priorNative;
+        var root = snapshot.Root(default);
+        var branch = root.Data as CompactUniformBranch;
+        _viewPrior.Disabled = other is null;
+        _split.Text = current.Root(default).IsBranch ? "Refill and condense" : "Restore mixed fixture";
+        _recordLegend.Text = "Mixed words show occupied and unavailable cell counts.";
+        int rank = 0, shared = 0;
+        for (int key = 0; key < 8; key++)
+        {
+            _rows[key, 0].Text = key.ToString();
+            var child = branch?.Child(key) ?? root;
+            bool explicitChild = branch is not null && (branch.Explicit & (1 << key)) != 0;
+            _rows[key, 1].Text = child.Kind == CoverageKind.Mixed ? (rank++).ToString() : "—";
+            _rows[key, 2].Text = $"{child.Kind} · {(explicitChild ? "explicit" : "inherited")}";
+            _rows[key, 3].Text = "—";
+            if (child.Kind != CoverageKind.Mixed)
+                continue;
+            var old = (other?.Root(default).Data as CompactUniformBranch)?.Child(key) ?? default;
+            bool same = child == old;
+            shared += same ? 1 : 0;
+            var words = UniformWords.From(child);
+            _rows[key, 3].Text = $"#{Id(child.Data!)} · {BitOperations.PopCount(words.Occupied)}/{BitOperations.PopCount(words.Unavailable)}"
+                + (same ? " shared" : child.TerminalSlot == 0 ? "" : " parent");
+        }
+        var memory = new UniformAccounting();
+        snapshot.Account(memory);
+        var work = snapshot.Publication;
+        var trace = new TreeRayTrace(0, 0);
+        var proof = snapshot.Query(new(new(-1, .5, .5), new(1, 0, 0), 3), RayQuery.Closest, trace: trace);
+        var expected = snapshot.GetCell(default) == PointOccupancy.Occupied ? 0 : 1;
+        _layoutStatus.Text = $"Revision {snapshot.Revision} · {(historical ? "retained" : "current")} view · basis {branch?.Basis ?? root.Kind}"
+            + (branch is null ? " · condensed" : $"\nTags {branch.Tags:X4} · explicit {branch.Explicit:X2} · mixed {branch.Mixed:X2}")
+            + $"\n{memory.MixedReferences} references · {memory.PackedTerminals} packed tiles · {shared} tiles shared"
+            + $"\n{memory.AccountedBytes:N0} B backing · {memory.BranchSummaryBytes} B summaries"
+            + $"\n{snapshot.OccupiedCells} occupied · {snapshot.UnavailableCells} unavailable · {work.Collapses} collapses"
+            + $"\n{work.BranchesWritten} branches written · {work.CompactPayloadBytes} B payload written"
+            + $"\n{trace.ChildTests} logical tests · {trace.NativeMixedReferences} reference / {trace.NativePackedTerminals} packed reads"
+            + $"\n{proof.Proof} at x={proof.Candidate?.Cell.X} · {(proof.Candidate?.Cell.X == expected ? "verified" : "check failed")}";
     }
 
     private static string Kind(object group, int rank, SiblingNode branch)
@@ -340,6 +442,13 @@ internal sealed class RecordLayoutLab
 
     public void Demonstrate(string scene)
     {
+        if (scene is "--compact-native-records" or "--packed-native-records")
+        {
+            _layout.Select(scene == "--compact-native-records" ? 8 : 9);
+            Reset();
+            EditTile();
+            return;
+        }
         if (scene is "--upper-page-split" or "--upper-page-merge" or "--upper-page-replace")
         {
             _layout.Select(7);
@@ -411,8 +520,18 @@ internal sealed class RecordLayoutLab
         TogglePrefix();
         passed &= _grid.Published.Memory == originalMemory && _layoutStatus.Text.Contains("Fork Miss · verified");
         Demonstrate("--upper-page-replace");
-        return passed && _grid.Published.Publication.Incremental.PagesWritten == 1
+        passed &= _grid.Published.Publication.Incremental.PagesWritten == 1
             && _grid.Published.Publication.Incremental.PageArraysReused == 2;
+        foreach (var scene in new[] { "--compact-native-records", "--packed-native-records" })
+        {
+            Demonstrate(scene);
+            passed &= _rows[0, 1].Text == "0" && _rows[3, 1].Text == "1" && _layoutStatus.Text.Contains("x=1 · verified");
+            _viewPrior.ButtonPressed = true;
+            passed &= _rows[3, 1].Text == "0" && _layoutStatus.Text.Contains("x=0 · verified");
+            TogglePrefix();
+            passed &= !_native.Published.Root(default).IsBranch && _layoutStatus.Text.Contains("condensed");
+        }
+        return passed;
     }
 
     private int Id(object value) => _ids.GetValue(value, _ => new DisplayId(++_nextId)).Value;

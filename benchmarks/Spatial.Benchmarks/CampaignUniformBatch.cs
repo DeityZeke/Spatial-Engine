@@ -27,7 +27,7 @@ internal sealed partial class CampaignUniformBatch(string variant)
             sweep.Main();
         else if (group == "AB")
             sweep.Interaction();
-        else if (group is "AJ" or "AK" or "AL" or "AM" or "AN")
+        else if (group is "AJ" or "AK" or "AL" or "AM" or "AN" or "AS")
             sweep.Compose(group, variant);
         else
             throw new ArgumentException("Unknown grouped mutation campaign.", nameof(group));
@@ -433,7 +433,13 @@ internal sealed partial class CampaignUniformBatch(string variant)
             var layout = mode.StartsWith("Split", StringComparison.Ordinal) ? UniformLayout.Split : UniformLayout.Overlay;
             if (IsExplicit(mode))
                 _tree = new(_lattice, mode == "OctreeIncremental" ? TreeLayout.Octree : TreeLayout.Wide64, incremental: true,
-                    pages: mode switch { "WidePagesHash256" => TreePageMode.TwoLevels, "WideSoa" => TreePageMode.ParentPackedPoints, _ => TreePageMode.None },
+                    pages: mode switch
+                    {
+                        "WidePagesFlat" or "WidePagesHash256" => TreePageMode.TwoLevels,
+                        "WideSoa" => TreePageMode.ParentPackedPoints,
+                        "WideCompressedSoa" => TreePageMode.ParentCompressedSingle,
+                        _ => TreePageMode.None
+                    },
                     directory: mode == "WidePagesHash256" ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat);
             else if (mode.EndsWith("Eager", StringComparison.Ordinal))
                 _eager = new(_lattice, layout);
@@ -441,7 +447,12 @@ internal sealed partial class CampaignUniformBatch(string variant)
                 Runs = new(_lattice, layout);
             else
                 Grouped = new(_lattice, layout, reuseScratch: !mode.EndsWith("Transient", StringComparison.Ordinal),
-                    maskSummaries: mode.EndsWith("MaskSummary", StringComparison.Ordinal));
+                    maskSummaries: mode.EndsWith("MaskSummary", StringComparison.Ordinal), backing: mode switch
+                    {
+                        "OverlayCompact" or "OverlayCompactMaskSummary" or "SplitCompactMaskSummary" => UniformBacking.CompactBranches,
+                        "OverlayPacked" or "OverlayPackedMaskSummary" or "SplitPackedMaskSummary" => UniformBacking.PackedTerminals,
+                        _ => UniformBacking.Slots
+                    });
         }
 
         public AggregateWork Attach(string? choice, AggregateIdentity identity = AggregateIdentity.Backing, int capacity = 1024, GridPoint[]? roots = null)

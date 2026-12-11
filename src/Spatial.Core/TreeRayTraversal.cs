@@ -22,6 +22,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
     public int RootProbes, NodeVisits, MasksUsed, ChildTests, ChildIndices, Descents, Ascents, Terminals, TerminalLoads, LocalSteps, Deepest;
     public int Paths, LogicalPathSteps, ClipTests;
     public int PrefixMisses, ReplayedPathSteps, PathEndpoints;
+    public int NativeChildResolutions, NativeMixedReferences, NativePackedTerminals;
     public int RootTests, MissingRoots, IndexVisits, IndexCandidates, SkippedRoots;
     public long RootLookupTicks;
     public BlockStudy? TerminalStudy { get; } = terminalStudy;
@@ -35,6 +36,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
             Descents = Ascents = Terminals = TerminalLoads = LocalSteps = Deepest = 0;
         Paths = LogicalPathSteps = ClipTests = 0;
         PrefixMisses = ReplayedPathSteps = PathEndpoints = 0;
+        NativeChildResolutions = NativeMixedReferences = NativePackedTerminals = 0;
         RootTests = MissingRoots = IndexVisits = IndexCandidates = SkippedRoots = 0;
         RootLookupTicks = 0;
         TerminalStudy?.Reset();

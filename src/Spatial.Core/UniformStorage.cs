@@ -7,14 +7,19 @@ internal enum UniformLayout { Split, Overlay }
 internal enum CoverageKind : byte { Empty, Full, Unavailable, Mixed }
 
 // A uniform child is a value in an existing slot. Only mixed children point to backing objects.
-internal readonly record struct Coverage(CoverageKind Kind, CoverageData? Data = null)
+internal readonly record struct Coverage(CoverageKind Kind, CoverageData? Data = null, byte TerminalSlot = 0)
 {
+    public bool IsBranch => TerminalSlot == 0 && Data is UniformBranch or CompactUniformBranch;
+    public bool IsTerminal => TerminalSlot != 0 || Data is UniformTerminal;
+
     public CoverageSummary Summarize(int shift)
     {
         if (Data is UniformBranch branch)
             return branch.Summary;
         if (Data is UniformTerminal terminal)
             return terminal.Summarize();
+        if (Data is CompactUniformBranch compact)
+            return TerminalSlot == 0 ? compact.Summary : compact.Terminal(TerminalSlot - 1).Summarize();
         var bounds = Kind == CoverageKind.Empty ? BrickCoordinates.EmptyBounds : TreeCoordinates.Box(default, 1L << shift);
         return new CoverageSummary(Kind == CoverageKind.Full ? Volume(shift) : 0,
             Kind == CoverageKind.Unavailable ? Volume(shift) : 0, bounds);
@@ -75,17 +80,7 @@ internal sealed class UniformTerminal(ulong occupied, ulong unavailable) : Cover
         _ => 1UL << BrickCoordinates.LocalIndex(cell)
     };
 
-    public CoverageSummary Summarize()
-    {
-        var bounds = BrickCoordinates.EmptyBounds;
-        for (ulong bits = Occupied | Unavailable; bits != 0; bits &= bits - 1)
-        {
-            int slot = BitOperations.TrailingZeroCount(bits);
-            var min = TreeCoordinates.ChildMin(default, slot, 0);
-            bounds = BrickCoordinates.Union(bounds, TreeCoordinates.Box(min, 1));
-        }
-        return new CoverageSummary((uint)BitOperations.PopCount(Occupied), (uint)BitOperations.PopCount(Unavailable), bounds);
-    }
+    public CoverageSummary Summarize() => new UniformWords(Occupied, Unavailable).Summarize();
 }
 
 // Counts distinct storage even when several published versions keep the same backing alive.
@@ -101,6 +96,13 @@ internal sealed class UniformAccounting
     public long Overrides { get; private set; }
     public long PayloadBytes => checked(Terminals * UniformTerminal.PayloadBytes);
     public long BackingBytes { get; private set; }
+    public long CompactBranches { get; private set; }
+    public long BranchSummaryBytes => Branches * 80;
+    public long MixedReferences { get; private set; }
+    public long PackedTerminalGroups { get; private set; }
+    public long PackedTerminals { get; private set; }
+    public long PackedWordBytes { get; private set; }
+    public long ArrayHeaders { get; private set; }
     public long AccountedBytes => checked(DirectoryBytes + BackingBytes);
 
     public void Account(Dictionary<GridPoint, Coverage> roots, UniformLayout layout)
@@ -134,17 +136,48 @@ internal sealed class UniformAccounting
                 BackingBytes += UniformTerminal.ObjectBytes;
                 return;
             }
-            var branch = (UniformBranch)data;
+            var branch = new UniformBranchView(coverage);
             Branches++;
-            Descriptors += branch.Slots;
+            int slots = BitOperations.PopCount(branch.Explicit);
+            Descriptors += slots;
             if (branch.Basis != CoverageKind.Empty && layout == UniformLayout.Overlay)
                 NonemptyBases++;
             if (layout == UniformLayout.Overlay)
-                Overrides += branch.Slots;
-            BackingBytes += UniformBranch.ObjectBytes + 24 + branch.Slots * Coverage.SlotBytes;
+                Overrides += slots;
+            if (data is CompactUniformBranch compact)
+            {
+                CompactBranches++;
+                MixedReferences += compact.ReferenceCount;
+                BackingBytes += CompactUniformBranch.ObjectBytes;
+                if (compact.ReferenceCount != 0)
+                {
+                    ArrayHeaders += 24;
+                    BackingBytes += 24 + compact.ReferenceCount * IntPtr.Size;
+                }
+                if (compact.WordCount != 0)
+                {
+                    PackedTerminalGroups++;
+                    PackedTerminals += compact.MixedCount;
+                    Terminals += compact.MixedCount;
+                    PackedWordBytes += compact.WordCount * sizeof(ulong);
+                    ArrayHeaders += 24;
+                    BackingBytes += 24 + compact.WordCount * sizeof(ulong);
+                }
+            }
+            else
+            {
+                ArrayHeaders += 24;
+                BackingBytes += UniformBranch.ObjectBytes + 24 + slots * Coverage.SlotBytes;
+            }
             for (int key = 0; key < 8; key++)
                 if (branch.IsExplicit(key))
-                    Visit(branch.Child(key), layout);
+                {
+                    var child = branch.Child(key);
+                    if (child.TerminalSlot == 0)
+                        Visit(child, layout);
+                    if (data is UniformBranch && child.Data is not null)
+                        MixedReferences++;
+                }
         }
     }
 }

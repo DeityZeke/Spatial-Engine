@@ -108,6 +108,7 @@ internal sealed partial class CampaignUniformBatch
         {
             result.Proof, result.Stop, result.Candidate, result.EarlierGap,
             trace.RootTests, trace.RootProbes, trace.ChildTests, trace.NodeVisits, trace.ClipTests, trace.TerminalLoads, trace.LocalSteps,
+            trace.NativeChildResolutions, trace.NativeMixedReferences, trace.NativePackedTerminals,
             counters.OccupancyTests, counters.AxisCalls, counters.OctantsTested, counters.OctantRejects
         };
     }
