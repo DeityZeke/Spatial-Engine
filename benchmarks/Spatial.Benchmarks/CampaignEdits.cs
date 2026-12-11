@@ -45,6 +45,21 @@ internal sealed partial class Campaign
         MeasureEdits(retained, 8, 0, 8, 16, "scattered-retain");
     }
 
+    private void CompositionEditMix()
+    {
+        const int batch = 16;
+        foreach (string locality in new[] { "local", "scattered" })
+        {
+            var shortRays = MakeEditFixture(locality, batch);
+            foreach (int ratio in new[] { 16, 128 })
+                MeasureEdits(shortRays, ratio, batch * ratio, 0, ratio >= 128 ? 8 : 16, $"{locality}-batch{batch}");
+
+            var longRays = MakeEditFixture(locality, batch, far: true);
+            foreach (int ratio in new[] { 1, 16, 128, 1024 })
+                MeasureEdits(longRays, ratio, batch * ratio, 0, ratio >= 128 ? 8 : 16, $"long-{locality}-batch{batch}");
+        }
+    }
+
     private static EditFixture MakeEditFixture(string kind, int batch, bool far = false)
     {
         // All point mutations alternate between two authored states, including the retained-reader cases.

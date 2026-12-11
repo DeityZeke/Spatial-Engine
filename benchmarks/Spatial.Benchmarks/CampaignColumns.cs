@@ -145,7 +145,7 @@ internal sealed partial class Campaign
                     var view = writer.Publish();
                     ulong hash = (ulong)view.OccupiedVoxels;
                     for (int i = 0; i < queries; i++)
-                        hash = Mix(hash, Hash(view.Query(rays[i & 3], RayQuery.Closest)));
+                        hash = Mix(hash, Hash(view.Query(rays[i & 3], RayQuery.Closest, rayOptions)));
                     return hash;
                 }, new { RaysPerPublication = queries }, memory);
             }

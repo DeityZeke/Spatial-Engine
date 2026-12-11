@@ -5,6 +5,7 @@ param(
     [ValidateRange(2, 12)] [int] $Runs = 4,
     [ValidateSet('A', 'D', 'F', 'AC', 'AE')] [string[]] $Groups = @('D', 'F'),
     [string] $Variant = 'Wide64Incremental+Scalar',
+    [ValidateSet('R1.7G0','R1.7G1')] [string] $Checkpoint = 'R1.7G0',
     [string] $ReportPath = 'artifacts/r1.7g0-interleaved.json',
     [switch] $NoBuild
 )
@@ -57,6 +58,6 @@ foreach ($trial in $runsByBuild) {
         }
     }
 }
-$report = [ordered]@{ Checkpoint = 'R1.7G0'; Groups = $Groups; TrialCount = $Runs; Variant = $Variant; Labels = $Label; DistinctCases = $known.Count; Trials = $runsByBuild }
+$report = [ordered]@{ Checkpoint = $Checkpoint; Groups = $Groups; TrialCount = $Runs; Variant = $Variant; Labels = $Label; DistinctCases = $known.Count; Trials = $runsByBuild }
 [IO.File]::WriteAllText($output, ($report | ConvertTo-Json -Depth 40 -Compress) + [char]10, [Text.UTF8Encoding]::new($false))
 Write-Output $output

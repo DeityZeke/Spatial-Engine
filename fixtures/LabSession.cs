@@ -9,12 +9,14 @@ internal sealed class LabSession
     private readonly ComparisonWorld? _partitioned;
     private readonly ComparisonWorld? _compressed;
     private readonly ComparisonWorld? _accelerated;
+    private readonly ComparisonWorld[] _composed;
     private LabFrame? _pending;
 
     public LabSession(LabScenario scenario, bool includeIncremental = false, bool includePages = false, bool includePartitioned = false,
-        bool includeCompressed = false, bool includeAcceleration = false)
+        bool includeCompressed = false, bool includeAcceleration = false, ComparisonWorld[]? composed = null)
     {
         Scenario = scenario;
+        _composed = composed ?? [];
         _worlds = Enum.GetValues<ComparedBackend>().Select(backend => new ComparisonWorld(scenario.Lattice, backend)).ToArray();
         if (includeIncremental)
             _incremental = [new ComparisonWorld(scenario.Lattice, ComparedBackend.Octree, incremental: true),
@@ -69,6 +71,8 @@ internal sealed class LabSession
     public ComparedSnapshot AcceleratedSnapshot() =>
         (_accelerated ?? throw new InvalidOperationException("Root acceleration was not enabled.")).Published;
 
+    public ComparedSnapshot ComposedSnapshot(int index) => _composed[index].Published;
+
     private IEnumerable<ComparisonWorld> Worlds()
     {
         IEnumerable<ComparisonWorld> worlds = _worlds;
@@ -80,7 +84,9 @@ internal sealed class LabSession
             worlds = worlds.Append(_partitioned);
         if (_compressed is not null)
             worlds = worlds.Append(_compressed);
-        return _accelerated is null ? worlds : worlds.Append(_accelerated);
+        if (_accelerated is not null)
+            worlds = worlds.Append(_accelerated);
+        return worlds.Concat(_composed);
     }
 
     public void Stage()

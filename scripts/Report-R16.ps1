@@ -20,15 +20,16 @@ function Read-Evidence($path) {
 
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
-$pathStudy = $evidence.Metadata.Checkpoint -eq 'R1.7C'
-$rootStudy = $evidence.Metadata.Checkpoint -eq 'R1.7D'
+$g1Study = $evidence.Metadata.Checkpoint -eq 'R1.7G1'
+$pathStudy = $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7C'
+$rootStudy = $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
 $batchStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E2'
 $g0Study = $evidence.Metadata.Checkpoint -eq 'R1.7G0'
-$columnStudy = $g0Study -or $evidence.Metadata.Checkpoint -eq 'R1.7B3'
-$directoryStudy = $evidence.Metadata.Checkpoint -eq 'R1.7B2'
+$columnStudy = $g0Study -or $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7B3'
+$directoryStudy = $g1Study -or $evidence.Metadata.Checkpoint -eq 'R1.7B2'
 $pageStudy = $pathStudy -or $directoryStudy -or $columnStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7B'
 $publicationStudy = $traversalStudy -or $rootStudy -or $pageStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7A'
 if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
@@ -37,7 +38,7 @@ if (($publicationStudy -or $uniformStudy) -and !$PSBoundParameters.ContainsKey('
 if ($aggregateStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7f2-report' }
 if ($batchStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) { $OutputDirectory = 'artifacts/r1.7e2-report' }
 if ($columnStudy -and !$PSBoundParameters.ContainsKey('OutputDirectory')) {
-    $OutputDirectory = if ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
+    $OutputDirectory = if ($g1Study) { 'artifacts/r1.7g1-report' } elseif ($g0Study) { 'artifacts/r1.7g0-report' } else { 'artifacts/r1.7b3-report' }
 }
 if ($EditRecheckPath) {
     $edit = Read-Evidence $EditRecheckPath
@@ -110,7 +111,8 @@ if ($FrozenPath) {
 
 $points = foreach ($worker in $workers | Where-Object Status -eq 'Passed') {
     foreach ($case in $worker.Data.Cases) {
-        [pscustomobject]@{ Group = $worker.Group; Backend = $worker.Backend; Run = $worker.Run; Case = $case }
+        [pscustomobject]@{ Group = $worker.Group; Backend = $worker.Backend; Run = $worker.Run; Case = $case
+            PeakWorkingSetBytes = $worker.Data.ProcessPeakWorkingSetBytes }
     }
 }
 $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$($_.Case.Case)/$($_.Case.Axis)" }) {
@@ -119,7 +121,8 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
     $runMedians = @($group.Group | ForEach-Object { Median $_.Case.NsPerOp } | Sort-Object)
     $withinRunRange = $group.Group | ForEach-Object {
         $sample = $_.Case.NsPerOp | Measure-Object -Minimum -Maximum
-        [Math]::Round(100 * ($sample.Maximum - $sample.Minimum) / (Median $_.Case.NsPerOp), 3)
+        $median = Median $_.Case.NsPerOp
+        if ($median -gt 0) { [Math]::Round(100 * ($sample.Maximum - $sample.Minimum) / $median, 3) }
     }
     if ($batchStudy) {
         $samples = @($group.Group | ForEach-Object { $_.Case.NsPerOp } | Sort-Object)
@@ -409,6 +412,31 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
         $row.SampledPublishingBytes = $case.Work.Diagnostic.MaxSampledPostPublishManagedIncreaseBytes
         $row.ManagedReclaimedBytes = $case.Work.Diagnostic.ManagedReclaimedAfterReleaseBytes
     }
+    if ($g1Study) {
+        $row.Roots = $case.Memory.Roots
+        $row.PointsPerPublication = $case.Work.PointsPerPublication
+        $row.RaysPerPublication = $case.Work.RaysPerPublication
+        $row.EditsPerPublication = $case.Work.Edits
+        $row.RetainedRevisions = $case.Work.Retained
+        $row.TrackedBytes = if ($record) { $record.ReservedBytes + $record.GroupHeaderEstimateBytes + $record.PageObjectEstimateBytes }
+        $row.PeakProcessWorkingSetMiB = Median ($group.Group | ForEach-Object { $_.PeakWorkingSetBytes / 1MB })
+        foreach ($name in @('RootTests','RootProbes','ChildTests','NodeVisits','ClipTests','TerminalLoads','Paths','LogicalPathSteps',
+            'MasksUsed','ActualFine','OccupancyTests','OctantRejects','OctantsTested','AxisCalls','MovingCalls','LookupInstrumentedNs')) {
+            $row[$name] = if ($case.Work.Tree) { $case.Work.Tree.$name } else { $case.Work.$name }
+        }
+        foreach ($name in @('RootIndexNs','RootIndexAllocatedBytes','RootIndexNodesBuilt','RootMembershipChanges')) {
+            if ($case.Work.Construction) { $row[$name] = Median ($group.Group | ForEach-Object { $_.Case.Work.Construction.$name }) }
+        }
+        foreach ($name in @('DirectoryCopyNs','DirectoryReplaceNs','LocalUpdateNs')) {
+            if (!$row.Contains($name)) { $row[$name] = $null }
+            if ($case.Work.Construction) { $row[$name] = Median ($group.Group | ForEach-Object { $_.Case.Work.Construction.$name }) }
+        }
+        $row.CacheBytes = $case.Work.Bytes
+        $row.Inspected = $case.Work.Inspected
+        foreach ($name in @('SetupStageNs','FirstPublishNs','FirstReadNs')) {
+            $row[$name] = if ($case.Work.$name) { Median ($group.Group | ForEach-Object { $_.Case.Work.$name }) }
+        }
+    }
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
@@ -544,6 +572,42 @@ function Series($group, $cases, $x, $y) {
                 Rows = @($rows | Where-Object { $_.Group -eq $group -and $_.Backend -eq $backend -and $_.Case -match ("^(?:" + $case + ")$") }) }
         }
     }
+}
+
+if ($g1Study) {
+    $palette = @('#2662a8','#b95319','#13866a','#8053a5','#ad4553','#65677b','#487a99','#977a21')
+    $all = @($workers.Backend | Sort-Object -Unique)
+    for ($i = 0; $i -lt $all.Count; $i++) {
+        $variant = $all[$i]
+        $parts = $variant -split '\+'
+        $names[$variant] = ($parts[1..4] | Where-Object { $_ -notin 'Flat','Dda','Scalar' }) -join ' + '
+        $colors[$variant] = $palette[$i % $palette.Length]
+    }
+    $plotBackends = @($all | Where-Object { $_ -match '\+(Sibling|TwoLevels|ParentPackedPoints)\+' })
+    Save-Plot 'fixed-edit-growth' 'Fixed local edit and eight held readers' 'Resident roots (log)' 'Latency (ns/publication, log)' (Series AF @('growth-edit-hold8') Axis MedianNs) -LogX -LogY
+    $mix = @(Series AF @('growth-mixed-p\d+-r\d+') RaysPerPublication MedianNs)
+    foreach ($item in $mix) { $item.Rows = @($item.Rows | Where-Object Axis -eq 1024) }
+    Save-Plot 'point-ray-mix' '64 probes per edit at 1,024 roots' 'Rays out of 64 probes' 'Latency (ns/publication, log)' $mix -LogY
+    $plotBackends = @($all | Where-Object { $_ -match '\+(Sibling|Compressed)\+' })
+    Save-Plot 'routing-composition' 'Late hit across sparse root gaps' 'Nominal root widths (log)' 'Latency (ns/ray, log)' (Series N @('late-hit') Axis MedianNs) -LogX -LogY
+    Save-Plot 'membership-composition' 'Membership change with 8 held versions' 'Background roots (log)' 'Latency (ns/publication, log)' (Series P @('single-membership') Axis EditToVisibleNs) -LogX -LogY
+    $plotBackends = @($all | Where-Object { $_ -match '\+(TwoLevels|ParentPackedPoints|ParentPackedFields)\+Flat\+Dda\+(Scalar|Combined)$' })
+    $rays = @(Series V @('short-miss-Closest|wide-miss-Closest|fragmented-diagonal-Closest|long-root-miss-Closest') ScenarioIndex MedianNs)
+    $scenario = @{ 'short-miss-Closest' = @(1,'Short miss'); 'wide-miss-Closest' = @(2,'Wide miss')
+        'fragmented-diagonal-Closest' = @(3,'Fragmented diagonal'); 'long-root-miss-Closest' = @(4,'Long miss') }
+    foreach ($item in $rays) {
+        $item.LabelField = 'Caption'
+        $item.Rows = @($item.Rows | ForEach-Object {
+            [pscustomobject]@{ ScenarioIndex = $scenario[$_.Case][0]; Caption = $scenario[$_.Case][1]; MedianNs = $_.MedianNs }
+        })
+    }
+    Save-Plot 'traversal-composition' 'Scalar and combined bit traversal by backing' 'Ray case' 'Latency (ns/ray, log)' $rays -LogY
+    $plotBackends = @($all | Where-Object { $_ -match '\+(Sibling|ParentHybridFields|ParentHybridSingle)\+' })
+    Save-Plot 'sparse-history' 'Sparse or mixed worlds with eight held views' 'Resident roots (log)' 'Tracked history bytes (log)' (Series AF @('growth-edit-hold8') Axis HistoricalTrackedBytes) -LogX -LogY
+    $plotBackends = $all
+    Save-Plot 'long-scattered-composition' 'Complete trace with 16 scattered edits' 'Rays per edit (log)' 'Latency (ns/publication, log)' (Series AI @('long-scattered-batch16') Axis MedianNs) -LogX -LogY
+    Write-Output $outputPath
+    return
 }
 
 if ($columnStudy) {

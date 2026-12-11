@@ -238,6 +238,11 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 2;
                 _scenarioLab.ShowCompressedPaths();
             }
+            if (argument is "--compose-routing" or "--compose-singleton")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowComposition(argument == "--compose-singleton");
+            }
             if (argument == "--virtual")
                 _scenarioLab.ShowVirtualRegions();
             const string displayPrefix = "--display-level=";
@@ -337,9 +342,9 @@ public partial class LatticeViewer : Control
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
             && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, native mutation, aggregates and prepared records checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates and prepared records checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

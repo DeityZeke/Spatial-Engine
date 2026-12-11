@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE')]
+    [ValidateSet('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI')]
     [string[]] $Groups = @('A', 'B', 'C', 'D', 'E', 'F'),
     [ValidateRange(1, 12)] [int] $Runs = 3,
     [ValidateRange(64, 16384)] [int] $MemoryMiB = 1280,
@@ -20,7 +20,8 @@ param(
     [switch] $R17F2,
     [switch] $R17E2,
     [switch] $R17B3,
-    [switch] $R17G0
+    [switch] $R17G0,
+    [switch] $R17G1
 )
 
 $ErrorActionPreference = 'Stop'
@@ -151,9 +152,20 @@ if ($R17G0) {
         $ReportPath = if ('AD' -in $Groups) { 'artifacts/r1.7g0-consumer.json' } else { 'artifacts/r1.7g0-campaign.json' }
     }
 }
+if ($R17G1) {
+    $checkpoint = 'R1.7G1'
+    $workerCommand = 'r1.7g1-worker'
+    if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AF') }
+    $backends = @('Wide64+Sibling+Flat+Dda+Scalar', 'Wide64+Sibling+Hash256+Dda+Scalar',
+        'Wide64+TwoLevels+Flat+Dda+Scalar', 'Wide64+TwoLevels+Hash256+Dda+Scalar',
+        'Wide64+ParentPackedPoints+Flat+Dda+Scalar', 'Wide64+ParentPackedPoints+Hash256+Dda+Scalar')
+    if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g1-campaign.json' }
+}
 if ($Variants) {
     foreach ($variant in $Variants) {
-        if ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
+        if ($R17G1) {
+            if ($variant -cnotmatch '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}$') { throw "Invalid $checkpoint variant $variant" }
+        } elseif ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
     }
     $backends = $Variants
 }
@@ -189,6 +201,7 @@ try {
     }
     $campaign = [Diagnostics.Stopwatch]::StartNew()
     $seen = @{}
+    $caseCounts = @{}
     $hasFailure = $false
     for ($run = 1; $run -le $Runs; $run++) {
         foreach ($group in $Groups) {
@@ -242,21 +255,30 @@ try {
                         if ($record.Data.ProcessPeakWorkingSetBytes -gt $MemoryMiB * 1MB) {
                             $record.Status = 'ExceededPeakWorkingSet'
                         } else {
+                            if ($R17G1) {
+                                $caseCount = @($record.Data.Cases).Count
+                                if ($caseCount -eq 0 -or ($caseCounts.ContainsKey($group) -and $caseCounts[$group] -ne $caseCount)) {
+                                    throw "Unmatched fixture count for $group/$backend."
+                                }
+                                $caseCounts[$group] = $caseCount
+                            }
                             foreach ($case in $record.Data.Cases) {
                                 # Capped queries may legitimately produce different proofs. Keep their checksum per backend.
                                 $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
+                                    elseif ($R17G1) { 'shared' }
                                     elseif ($R17F -or $R17F2 -or (($R17B3 -or $R17G0) -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }
                                     elseif ($R17D) { $backend -replace '(Bvh|Upper)$' -replace '(Hash64|Hash256|Spatial256)$' }
                                     elseif ($group -in @('D', 'L')) { $backend -replace '(Hash64|Hash256|Spatial256)$' -replace '(Incremental|Compressed|Page1|Page2|Page2Entries)$' }
                                     else { 'shared' }
                                 $key = "$group/$sourceBackend/$($case.Case)/$($case.Axis)"
-                                if ($seen.ContainsKey($key) -and $seen[$key] -ne $case.Checksum) {
+                                $fingerprint = if ($R17G1) { "$($case.Checksum)/$($case.Operations)" } else { $case.Checksum }
+                                if ($seen.ContainsKey($key) -and $seen[$key] -ne $fingerprint) {
                                     $record.Status = 'Failed'
                                     $record.Error = "Checksum mismatch at $key"
                                     $hasFailure = $true
                                     break
                                 }
-                                $seen[$key] = $case.Checksum
+                                $seen[$key] = $fingerprint
                             }
                         }
                     }

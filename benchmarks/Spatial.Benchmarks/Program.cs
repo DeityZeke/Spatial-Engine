@@ -70,21 +70,16 @@ if (args is ["r1.7b3-worker", var phaseB3, var columnVariant, var memoryB3, var 
         compress: parts.Length > 1 && parts[1] == "Compressed");
     return;
 }
+if (args is ["r1.7g1-worker", var phaseG1, var combination, var memoryG1, var residentG1])
+{
+    Campaign.RunComposition(phaseG1, combination, int.Parse(memoryG1), int.Parse(residentG1));
+    return;
+}
 if (args is ["r1.7f-worker", var phaseF, var traversalVariant, var memoryF, var residentF])
 {
     var policy = traversalVariant.Split('+');
     var mode = policy is [_, var code] ? code : "Scalar";
-    var options = mode switch
-    {
-        "Scalar" => RayOptions.Scalar,
-        "Signs" => RayOptions.PreparedSigns,
-        "Bits" => RayOptions.MovingMorton,
-        "Rows" => RayOptions.AxisRows,
-        "Octants" => RayOptions.OctantCull,
-        "Tables" => RayOptions.ChildTables,
-        "Combined" => RayOptions.PreparedSigns | RayOptions.MovingMorton | RayOptions.AxisRows | RayOptions.ChildTables,
-        _ => throw new ArgumentException("Unknown traversal candidate.")
-    };
+    var options = Campaign.ParseTraversal(mode);
     string layout = policy[0];
     Campaign.Run(phaseF, layout switch { "BrickGrid" => ComparedBackend.BrickGrid, "OctreeIncremental" => ComparedBackend.Octree, _ => ComparedBackend.Wide64 },
         int.Parse(memoryF), int.Parse(residentF), incremental: true, publicationStudy: true,

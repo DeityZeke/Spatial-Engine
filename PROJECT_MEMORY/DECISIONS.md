@@ -122,6 +122,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep the sparse single-resident terminal and direct tiled field scans opt-in. The singleton's fixed saving depends on eligible groups. A future compressed column layout can remove higher wrappers. Packed SoA remains the faster field scan at full fanout on this host.
 - Preserve the provisional kernel and wind-first roadmap. Keep consumer granularity independent from authoritative storage and provider representation. See the [G0 review](../docs/R1.7G0.md) and [future roadmap](FUTURE_RESEARCH.md#provisional-foundation-and-the-first-consumer).
 
+## R1.7G1 decisions
+
+- Keep Hash256 as an opt-in balanced publication choice across siblings, pages and packed direct points. Preserve the small-world read and forced-collision controls. The partition copy reduction and backing footprint are independent.
+- Compose midpoint with compression for long sparse axis-aligned rays. Compare dense rows and frequent membership turnover with compressed DDA. Partitioning lowers directory replacement cost while the index still rebuilds on membership change.
+- Keep combined bit traversal workload-specific. It helps long terminal misses across the tested backings and slows or breaks even on several small, diagonal and long scattered cases. Direct point lookup remains an independent mode.
+- Preserve the singleton as a terminal footprint improvement. Estimate remaining sparse wrapper gains with a bounded compressed SoA prototype first if authorized. Treat upper-only page compression as a separate candidate. See the [G1 review](../docs/R1.7G1.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
