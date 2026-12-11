@@ -64,7 +64,12 @@ internal sealed partial class CampaignUniformBatch
             }
             var memory = new UniformAccounting();
             snapshot.Account(memory);
-            foreach (bool classify in new[] { false, true })
+            int[] order = [8, 3, 14, 5, 2, 11, 0, 13, 6, 15, 4, 9, 12, 1, 10, 7];
+            var shuffled = order.Select(i => probes[i]).ToArray();
+            foreach (var (mode, classify, points) in new[]
+            {
+                ("point", false, probes), ("point-shuffled", false, shuffled), ("region", true, probes)
+            })
             {
                 const int operations = 8192;
                 var times = new double[Samples];
@@ -86,7 +91,7 @@ internal sealed partial class CampaignUniformBatch
                     else
                     {
                         for (int i = 0; i < operations; i++)
-                            hash = Mix(hash, (ulong)snapshot.GetCell(probes[i & 15].Cell));
+                            hash = Mix(hash, (ulong)snapshot.GetCell(points[i & 15].Cell));
                     }
                     long elapsed = Stopwatch.GetTimestamp() - start;
                     if (sample >= 0)
@@ -97,7 +102,7 @@ internal sealed partial class CampaignUniformBatch
                 }
                 _results.Add(new
                 {
-                    Case = $"density-L{depth}-{basis}-{(classify ? "region" : "point")}", Axis = mixed,
+                    Case = $"density-L{depth}-{basis}-{mode}", Axis = mixed,
                     Operations = operations, Checksum = hash.ToString("X16"), NsPerOp = times, AllocatedBytesPerOp = bytes,
                     Work = new { ConstructionNs = construction },
                     Memory = new

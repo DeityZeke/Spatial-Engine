@@ -51,12 +51,14 @@ internal sealed class BatchedUniformBrickGrid
     }
 
     public BatchedUniformBrickGrid(DomainLattice lattice, UniformLayout layout, bool reuseScratch = true, bool maskSummaries = false,
-        UniformBacking backing = UniformBacking.Slots)
+        UniformBacking backing = UniformBacking.Slots, bool directPoints = false)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)UniformLayout.Overlay);
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)backing, (uint)UniformBacking.PackedTerminals);
-        _published = new UniformSnapshot(lattice, layout, [], 0, default, backing);
+        if (directPoints && backing == UniformBacking.Slots)
+            throw new ArgumentException("Direct compact points require compact native backing.", nameof(directPoints));
+        _published = new UniformSnapshot(lattice, layout, [], 0, default, backing, directPoints);
         _reuseScratch = reuseScratch;
         _maskSummaries = maskSummaries;
     }
@@ -248,7 +250,8 @@ internal sealed class BatchedUniformBrickGrid
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
             work.Writes.RootsChanged = work.RootsChanged;
             work.Writes.DirectoryEntriesCopied = before.RootCount;
-            before = new UniformSnapshot(before.Lattice, before.Layout, next, checked(before.Revision + 1), work.Writes, before.Backing);
+            before = new UniformSnapshot(before.Lattice, before.Layout, next, checked(before.Revision + 1), work.Writes,
+                before.Backing, before.DirectPoints);
             Volatile.Write(ref _published, before);
             if (trace is not null)
                 trace.DirectoryTicks += Stopwatch.GetTimestamp() - start;
@@ -280,7 +283,7 @@ internal sealed class BatchedUniformBrickGrid
     {
         ref readonly var node = ref _nodes[index];
         if (shift == 2)
-            return ResolveTerminal(in node, original, packed: false, ref work, trace);
+            return ResolveTerminal<TCursor>(in node, original, packed: false, ref work, trace);
         if (node.ChildMask == 0)
         {
             if (node.Seed != original)
@@ -309,7 +312,7 @@ internal sealed class BatchedUniformBrickGrid
             if (packedParent && dirty)
             {
                 ref readonly var staged = ref _nodes[node.Children[key]];
-                next = ResolveTerminal(in staged, old, packed: true, ref work, trace);
+                next = ResolveTerminal<TCursor>(in staged, old, packed: true, ref work, trace);
                 words[key] = staged.Words;
             }
             else
@@ -386,10 +389,14 @@ internal sealed class BatchedUniformBrickGrid
         return new Coverage(CoverageKind.Mixed, branch);
     }
 
-    private static Coverage ResolveTerminal(in Node node, Coverage original, bool packed, ref UniformBatchWork work, UniformResolveTrace? trace)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Coverage ResolveTerminal<TCursor>(in Node node, Coverage original, bool packed,
+        ref UniformBatchWork work, UniformResolveTrace? trace) where TCursor : struct, IUniformCursor<TCursor>
     {
+        packed &= typeof(TCursor) != typeof(SlotUniformCursor);
         work.DirtyTerminals++;
-        if (node.Words == UniformWords.From(original))
+        var before = original.Kind == CoverageKind.Mixed ? TCursor.ReadTerminal(original) : UniformWords.Uniform(original.Kind);
+        if (node.Words == before)
         {
             if (node.Edited != 0)
                 work.RestoredTerminals++;

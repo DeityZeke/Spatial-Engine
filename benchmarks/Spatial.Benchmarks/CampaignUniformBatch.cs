@@ -430,6 +430,9 @@ internal sealed partial class CampaignUniformBatch(string variant)
         public Writer(Fixture fixture, string mode)
         {
             _lattice = fixture.Lattice;
+            bool directPoints = mode is "OverlayCompactDirectMaskSummary" or "OverlayPackedDirectMaskSummary";
+            if (directPoints)
+                mode = mode.Replace("Direct", "", StringComparison.Ordinal);
             var layout = mode.StartsWith("Split", StringComparison.Ordinal) ? UniformLayout.Split : UniformLayout.Overlay;
             if (IsExplicit(mode))
                 _tree = new(_lattice, mode == "OctreeIncremental" ? TreeLayout.Octree : TreeLayout.Wide64, incremental: true,
@@ -452,7 +455,7 @@ internal sealed partial class CampaignUniformBatch(string variant)
                         "OverlayCompact" or "OverlayCompactMaskSummary" or "SplitCompactMaskSummary" => UniformBacking.CompactBranches,
                         "OverlayPacked" or "OverlayPackedMaskSummary" or "SplitPackedMaskSummary" => UniformBacking.PackedTerminals,
                         _ => UniformBacking.Slots
-                    });
+                    }, directPoints: directPoints);
         }
 
         public AggregateWork Attach(string? choice, AggregateIdentity identity = AggregateIdentity.Backing, int capacity = 1024, GridPoint[]? roots = null)

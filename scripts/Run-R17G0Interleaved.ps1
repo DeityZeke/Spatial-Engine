@@ -3,10 +3,13 @@ param(
     [Parameter(Mandatory)] [string[]] $Checkout,
     [Parameter(Mandatory)] [string[]] $Label,
     [switch] $CompositionWorker,
+    [switch] $GroupedWorker,
+    [switch] $PreparedWorker,
+    [switch] $UniformWorker,
     [ValidateRange(2, 12)] [int] $Runs = 4,
-    [ValidateSet('A', 'D', 'F', 'AC', 'AE')] [string[]] $Groups = @('D', 'F'),
+    [ValidateSet('A', 'D', 'F', 'I', 'Q', 'R', 'AA', 'AC', 'AD', 'AE', 'AF', 'AI', 'AO', 'AP', 'AQ', 'AR')] [string[]] $Groups = @('D', 'F'),
     [string] $Variant = 'Wide64Incremental+Scalar',
-    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A','R1.7G2B','R1.7G2C')] [string] $Checkpoint = 'R1.7G0',
+    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A','R1.7G2B','R1.7G2C','R1.7G3')] [string] $Checkpoint = 'R1.7G0',
     [string] $ReportPath = 'artifacts/r1.7g0-interleaved.json',
     [switch] $NoBuild
 )
@@ -38,6 +41,9 @@ $runsByBuild = @(for ($run = 0; $run -lt $Runs; $run++) {
         Push-Location -LiteralPath $paths[$index]
         try {
             $study = if ($CompositionWorker) { @{ R17G1 = $true } }
+                elseif ($GroupedWorker) { @{ R17E2 = $true } }
+                elseif ($PreparedWorker) { @{ R17B3 = $true } }
+                elseif ($UniformWorker) { @{ R17E = $true } }
                 elseif ($Variant.EndsWith('+Scalar')) { @{ R17F = $true } }
                 elseif ($Variant.EndsWith('+ParentPackedPoints')) { @{ R17G0 = $true } } else { @{ R17B3 = $true } }
             & ./scripts/Run-R16.ps1 @study -Groups $Groups -Variants $Variant -Runs 1 -NoBuild -ReportPath $workerJson | Out-Null
@@ -54,10 +60,11 @@ foreach ($trial in $runsByBuild) {
     foreach ($worker in $trial.Workers) {
         foreach ($case in $worker.Data.Cases) {
             $key = "$($worker.Group)/$($case.Case)/$($case.Axis)"
-            if ($known.ContainsKey($key) -and $known[$key] -ne $case.Checksum) {
+        $fingerprint = "$($case.Checksum)/$($case.Operations)"
+        if ($known.ContainsKey($key) -and $known[$key] -ne $fingerprint) {
                 throw "Checksum mismatch in $($trial.Build) at $key."
             }
-            $known[$key] = $case.Checksum
+        $known[$key] = $fingerprint
         }
     }
 }

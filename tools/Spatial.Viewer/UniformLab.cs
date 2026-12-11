@@ -28,6 +28,7 @@ internal sealed class UniformLab
     private BatchedUniformBrickGrid[] _maskGroups = [];
     private BatchedUniformBrickGrid[] _compactGroups = [];
     private BatchedUniformBrickGrid[] _packedGroups = [];
+    private BatchedUniformBrickGrid[] _directGroups = [];
     private UniformTerminalRuns[] _runs = [];
     private AggregateReader? _reader;
     private AggregateWork _observed;
@@ -38,7 +39,7 @@ internal sealed class UniformLab
     private GridBounds _visible;
     private long _width;
     private int _authored;
-    private bool _sameGrouped, _sameEager, _sameMask, _sameRuns, _sameCompact, _samePacked;
+    private bool _sameGrouped, _sameEager, _sameMask, _sameRuns, _sameCompact, _samePacked, _sameDirect;
 
     public UniformLab(VBoxContainer page)
     {
@@ -54,7 +55,7 @@ internal sealed class UniformLab
 
         var staging = Row(page);
         Select(staging, _mutation, "Immediate writer", "Grouped writer", "Terminal runs", "Grouped + mask bounds",
-            "Compact native branches", "Parent-owned terminals");
+            "Compact native branches", "Parent-owned terminals", "Parent-owned terminals + direct points");
         Button(staging, "Stage fine tunnel", StageFineTunnel);
         Button(staging, "Stage coarse / fine", StageChronology);
         Button(staging, "Stage canceled edit", StageCancellation);
@@ -188,11 +189,11 @@ internal sealed class UniformLab
         Publish();
     }
 
-    public void ShowCompact(bool packed, bool staged = false)
+    public void ShowCompact(bool packed, bool staged = false, bool direct = false)
     {
         _preset.Select(2);
         Reset();
-        _mutation.Select(packed ? 5 : 4);
+        _mutation.Select(direct ? 6 : packed ? 5 : 4);
         _observer.Select(3);
         SelectObservation();
         Write(_lattice.ResolveFinest(new GridPoint(0, 32, 0), _lattice.MaxDepth), CoverageKind.Empty);
@@ -266,6 +267,10 @@ internal sealed class UniformLab
             AssignRoot(CoverageKind.Full);
             passed &= _snapshot.Root(default).Kind == CoverageKind.Full;
         }
+        ShowCompact(packed: true, direct: true);
+        passed &= _snapshot.DirectPoints && _proof.Proof == RayProof.Miss && _snapshot.GetCell(default) == PointOccupancy.Empty;
+        _older.Value = 1;
+        passed &= _snapshot.GetCell(default) == PointOccupancy.Occupied && _proof.Proof == RayProof.Hit;
         return passed;
     }
 
@@ -283,6 +288,7 @@ internal sealed class UniformLab
             new BatchedUniformBrickGrid(_lattice, UniformLayout.Split, maskSummaries: true)];
         _compactGroups = CompactWriters(UniformBacking.CompactBranches);
         _packedGroups = CompactWriters(UniformBacking.PackedTerminals);
+        _directGroups = CompactWriters(UniformBacking.PackedTerminals, direct: true);
         _runs = [new UniformTerminalRuns(_lattice, UniformLayout.Overlay), new UniformTerminalRuns(_lattice, UniformLayout.Split)];
         _history.Clear();
         _older.SetValueNoSignal(0);
@@ -296,9 +302,9 @@ internal sealed class UniformLab
         AssignRoot(CoverageKind.Full);
     }
 
-    private BatchedUniformBrickGrid[] CompactWriters(UniformBacking backing) =>
-        [new(_lattice, UniformLayout.Overlay, maskSummaries: true, backing: backing),
-            new(_lattice, UniformLayout.Split, maskSummaries: true, backing: backing)];
+    private BatchedUniformBrickGrid[] CompactWriters(UniformBacking backing, bool direct = false) =>
+        [new(_lattice, UniformLayout.Overlay, maskSummaries: true, backing: backing, directPoints: direct),
+            new(_lattice, UniformLayout.Split, maskSummaries: true, backing: backing, directPoints: direct)];
 
     private void AssignRoot(CoverageKind kind)
     {
@@ -334,6 +340,8 @@ internal sealed class UniformLab
         foreach (var writer in _compactGroups)
             writer.SetRegion(address, kind);
         foreach (var writer in _packedGroups)
+            writer.SetRegion(address, kind);
+        foreach (var writer in _directGroups)
             writer.SetRegion(address, kind);
         foreach (var writer in _runs)
             writer.SetRegion(address, kind);
@@ -381,6 +389,7 @@ internal sealed class UniformLab
         var maskBefore = _maskGroups[layout].Published;
         var compactBefore = _compactGroups[layout].Published;
         var packedBefore = _packedGroups[layout].Published;
+        var directBefore = _directGroups[layout].Published;
         var runsBefore = _runs[layout].Published;
         foreach (var world in _worlds)
             world.Publish();
@@ -392,6 +401,8 @@ internal sealed class UniformLab
             writer.Publish();
         foreach (var writer in _packedGroups)
             writer.Publish();
+        foreach (var writer in _directGroups)
+            writer.Publish();
         foreach (var writer in _runs)
             writer.Publish();
         _sameGrouped = _groups[layout].Published == groupBefore;
@@ -399,10 +410,12 @@ internal sealed class UniformLab
         _sameMask = _maskGroups[layout].Published == maskBefore;
         _sameCompact = _compactGroups[layout].Published == compactBefore;
         _samePacked = _packedGroups[layout].Published == packedBefore;
+        _sameDirect = _directGroups[layout].Published == directBefore;
         _sameRuns = _runs[layout].Published == runsBefore;
         UniformSnapshot[] latest = [_worlds[0].Published, _worlds[1].Published, _groups[0].Published, _groups[1].Published,
             _runs[0].Published, _runs[1].Published, _maskGroups[0].Published, _maskGroups[1].Published,
-            _compactGroups[0].Published, _compactGroups[1].Published, _packedGroups[0].Published, _packedGroups[1].Published];
+            _compactGroups[0].Published, _compactGroups[1].Published, _packedGroups[0].Published, _packedGroups[1].Published,
+            _directGroups[0].Published, _directGroups[1].Published];
         if (_history.Count == 0 || !_history[^1].SequenceEqual(latest))
         {
             _history.Add(latest);
@@ -500,7 +513,7 @@ internal sealed class UniformLab
     {
         var group = _mutation.Selected switch
         {
-            3 => _maskGroups[layout], 4 => _compactGroups[layout], 5 => _packedGroups[layout], _ => _groups[layout]
+            3 => _maskGroups[layout], 4 => _compactGroups[layout], 5 => _packedGroups[layout], 6 => _directGroups[layout], _ => _groups[layout]
         };
         var current = group.Published;
         int changed = 0, samples = (int)Math.Min(_width, _pendingLine.Length);
@@ -527,7 +540,7 @@ internal sealed class UniformLab
         var batch = group.LastBatch;
         bool kept = _mutation.Selected switch
         {
-            0 => _sameEager, 2 => _sameRuns, 3 => _sameMask, 4 => _sameCompact, 5 => _samePacked, _ => _sameGrouped
+            0 => _sameEager, 2 => _sameRuns, 3 => _sameMask, 4 => _sameCompact, 5 => _samePacked, 6 => _sameDirect, _ => _sameGrouped
         };
         long eager = _sameEager ? 0 : _worlds[layout].Published.Publication.BranchesWritten;
         var total = new UniformAccounting();

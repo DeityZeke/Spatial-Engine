@@ -30,6 +30,7 @@ internal interface ITreeRoot<TCursor>
     GridBounds Bounds { get; }
     bool Full { get; }
     TreeMemory Memory { get; }
+    bool HasCompressedPaths => Memory.CompressedPaths != 0;
     TCursor Cursor { get; }
 }
 

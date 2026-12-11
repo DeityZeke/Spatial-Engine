@@ -40,6 +40,24 @@ internal sealed class CompactUniformBranch(CoverageKind basis, byte explicitChil
         return new(words[rank], words.Length == count ? 0 : words[rank + count]);
     }
 
+    // The point reader knows the remaining extent. It can fetch a mixed branch
+    // or terminal directly without building a general-purpose Coverage handle.
+    private int PointRank(int key) => Mixed == byte.MaxValue ? key : BitOperations.PopCount((uint)(Mixed & ((1 << key) - 1)));
+
+    internal CompactUniformBranch PointBranch(int key) => (CompactUniformBranch)((CoverageData[])payload!)[PointRank(key)];
+
+    internal UniformWords PointWords(int key)
+    {
+        int rank = PointRank(key);
+        if (payload is ulong[] words)
+        {
+            int count = MixedCount;
+            return new(words[rank], words.Length == count ? 0 : words[rank + count]);
+        }
+        var terminal = (UniformTerminal)((CoverageData[])payload!)[rank];
+        return new(terminal.Occupied, terminal.Unavailable);
+    }
+
     public static CompactUniformBranch Create(CoverageKind basis, byte explicitChildren, byte covered,
         ReadOnlySpan<Coverage> children, ReadOnlySpan<UniformWords> terminalWords, CoverageSummary summary,
         ref UniformEditWork work)

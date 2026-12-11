@@ -1,6 +1,6 @@
 # SpatialLab
 
-SpatialLab is a headless spatial-kernel experiment with a separate Godot viewer. R1.6 measures query scaling, storage, proof coverage and publication on the brick grid, compact octree and 64-tree. The Godot scenario lab exposes shared edits and read-only hierarchy inspection. See the [current proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md), [R1.6 review](docs/R1.6.md) and [project memory](PROJECT_MEMORY/README.md).
+SpatialLab is a headless sparse spatial kernel with a separate Godot laboratory. It compares explicit brick and tree storage with native uniform and inherited voxel authority. The kernel supports signed lattice addressing, immutable publications, bounded region and ray proofs, and optional aggregate observations. R1.7G3 completes the representation and correctness review for the provisional R1.8 foundation. See the [G3 review and configuration guide](docs/R1.7G3.md), [project proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) and [project memory](PROJECT_MEMORY/README.md).
 
 ## Build and test
 
@@ -11,9 +11,21 @@ dotnet build SpatialLab.slnx -c Release
 dotnet run --project tests/Spatial.Tests/Spatial.Tests.csproj -c Release --no-build
 ```
 
-The test executable reports grouped checks and exits nonzero on failure. The headless solution contains the core, tests and benchmarks. All three build with the base .NET SDK.
+The test executable reports grouped checks and exits nonzero on failure. The headless solution builds the core, independent reference, tests and benchmarks with the base .NET SDK. The Godot viewer is a separate build.
 
 ## Benchmark
+
+The [G3 campaign](docs/R1.7G3.md#reproduction) covers sparse and dense readers, native mutation and observation, complete workloads, and frozen comparisons. The [historical reports](PROJECT_MEMORY/HANDOFF.md) link to each checkpoint and its evidence.
+
+```powershell
+git worktree add --detach artifacts/frozen-r17g2b 987545c12766874cf4afe3171af49c2c72694dbd
+git worktree add --detach artifacts/frozen-r17g2c 1c1acb39199421efb5d0ec5f789c8bce96f4327d
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R17G3.ps1
+```
+
+The runner also accepts the `Explicit`, `Native` and `Frozen` suites individually.
+
+### Historical benchmark commands
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Benchmark.ps1
@@ -142,7 +154,7 @@ On the **Single block** tab, choose a local Y slice, select a voxel, and change 
 & $godot --headless --path tools/Spatial.Viewer --quit-after 60 -- --verify
 ```
 
-The headless smoke run exercises both labs, including door publication, capped results, and replay. The following commands capture an open door, a single-block replay step, a selected 64-tree branch and a sparse scenario with a nonresident brick.
+The headless smoke run exercises door publication, local traversal, representation changes, native mutation, aggregate observations and prepared records. **Uniform regions** shows inherited authority, staged edits and historical publications. **Aggregates** compares observation policies and semantic dependencies. **Parent records** shows packed ranks, native words, and prepared column refresh. G3 adds the direct-point candidate presets `--direct-column-roots` and `--native-direct-points`. The following commands capture earlier fixtures.
 
 ~~~powershell
 $capture = Join-Path (Get-Location).Path 'artifacts/r1.2-replay-step-2.png'

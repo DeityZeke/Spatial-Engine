@@ -11,6 +11,7 @@ internal sealed partial class TreeSnapshot
     internal PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>? PartitionedSiblings { get; }
     public TreePageMode Pages { get; }
     public bool Compress { get; }
+    public bool DirectColumnRoots { get; }
     public bool HasPaths => Compress || ParentColumnWriter.UsesPaths(Pages) || Pages == TreePageMode.UpperCompressedPages;
     public RootAcceleration? Accelerator { get; }
     public RootDirectoryMode DirectoryMode => PartitionedSiblings?.Mode ?? PartitionedPacked?.Mode ?? RootDirectoryMode.Flat;
@@ -31,13 +32,15 @@ internal sealed partial class TreeSnapshot
     }
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor> directory,
-        long revision, TreePublication publication, int writtenGroups, TreePageMode pages, bool compress = false, RootAcceleration? accelerator = null)
+        long revision, TreePublication publication, int writtenGroups, TreePageMode pages, bool compress = false,
+        RootAcceleration? accelerator = null, bool directColumnRoots = false)
     {
         Lattice = lattice;
         Layout = layout;
         PartitionedSiblings = directory;
         Pages = pages;
         Compress = compress;
+        DirectColumnRoots = directColumnRoots;
         Revision = revision;
         Accelerator = accelerator;
         (Bounds, Memory) = directory.Summary;
@@ -58,13 +61,14 @@ internal sealed partial class TreeSnapshot
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, SiblingTreeRoot> roots,
         long revision, TreePublication publication, int writtenGroups = 0, TreePageMode pages = TreePageMode.None, bool compress = false,
-        RootAcceleration? accelerator = null)
+        RootAcceleration? accelerator = null, bool directColumnRoots = false)
     {
         Lattice = lattice;
         Layout = layout;
         SiblingRoots = roots;
         Pages = pages;
         Compress = compress;
+        DirectColumnRoots = directColumnRoots;
         Revision = revision;
         Accelerator = accelerator;
         (Bounds, Memory) = Summarize<SiblingTreeRoot, SiblingCursor>(roots);
@@ -161,10 +165,12 @@ internal sealed partial class TreeSnapshot
     private BrickEntry FindPageBrick(SiblingTreeRoot root, GridPoint brick)
     {
         var group = root.Group;
-        if (Pages == TreePageMode.UpperCompressedPages && root.Memory.CompressedPaths != 0)
+        if (Pages == TreePageMode.UpperCompressedPages && root.HasCompressedPaths)
             return TreeReadStorage.Find<UpperPageCursor, SiblingNode>(new(group), brick, BrickDepth, MaxStep);
         if (ParentColumnWriter.UsesPaths(Pages))
-            return ColumnPathCursor.Find(group, brick, BrickDepth);
+            return DirectColumnRoots && !root.HasCompressedPaths
+                ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
+                : ColumnPathCursor.Find(group, brick, BrickDepth);
         return ParentColumnWriter.UsesDirectPoints(Pages)
             ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
             : ParentColumnWriter.Enabled(Pages)
@@ -199,7 +205,7 @@ internal sealed partial class TreeSnapshot
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private RegionResult ClassifyPage(SiblingTreeRoot root, GridPoint key, GridBounds footprint, int cap, int work) =>
-        Pages == TreePageMode.UpperCompressedPages && root.Memory.CompressedPaths != 0
+        Pages == TreePageMode.UpperCompressedPages && root.HasCompressedPaths
             ? Classify<UpperPageCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
             : ParentColumnWriter.UsesPaths(Pages)
                 ? Classify<ColumnPathCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)

@@ -8,7 +8,7 @@ namespace SpatialLab;
 
 internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
     RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy, RootAccelerationMode acceleration, bool rootStudy,
-    UniformLayout? uniform, RayOptions rayOptions)
+    UniformLayout? uniform, RayOptions rayOptions, bool directColumnRoots)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -19,10 +19,10 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false,
         RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false, UniformLayout? uniform = null,
-        RayOptions rayOptions = RayOptions.Scalar)
+        RayOptions rayOptions = RayOptions.Scalar, bool directColumnRoots = false)
     {
         var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy,
-            acceleration, rootStudy, uniform, rayOptions);
+            acceleration, rootStudy, uniform, rayOptions, directColumnRoots);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -66,7 +66,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress,
-            Acceleration = acceleration, UniformLayout = uniform, RayOptions = rayOptions, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Acceleration = acceleration, UniformLayout = uniform, RayOptions = rayOptions, DirectColumnRoots = directColumnRoots, Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new
@@ -82,7 +82,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         }, json));
     }
 
-    private ComparisonWorld World(DomainLattice? lattice = null) => new(lattice ?? Lattice, backend, incremental, pages, directory, compress, acceleration);
+    private ComparisonWorld World(DomainLattice? lattice = null) =>
+        new(lattice ?? Lattice, backend, incremental, pages, directory, compress, acceleration, directColumnRoots);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);

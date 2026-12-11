@@ -3,6 +3,50 @@ using SpatialLab;
 
 internal static class CompressedColumnTests
 {
+    public static void DirectRootPoints()
+    {
+        foreach (var directory in new[] { RootDirectoryMode.Flat, RootDirectoryMode.Hash256 })
+        foreach (var mode in new[] { TreePageMode.ParentCompressed, TreePageMode.ParentCompressedSingle })
+        {
+            var lattice = new DomainLattice(7, 7, 7, 7);
+            var subject = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, pages: mode, directory: directory, directColumnRoots: true);
+            var control = new HierarchicalBrickGrid(lattice, TreeLayout.Wide64, pages: mode, directory: directory);
+            var root = new GridPoint(-1, 0, 0);
+            GridPoint[] bricks = [new(-32, 0, 0), new(-31, 1, 0), new(-20, 0, 0), new(-19, 4, 1)];
+            foreach (var writer in new[] { subject, control })
+            {
+                foreach (var brick in bricks)
+                    writer.SetBrick(brick, new(1));
+                writer.SetNonresident(new(-18, 4, 1));
+            }
+            var held = subject.Publish();
+            var expected = control.Publish();
+            Check.Equal(true, held.DirectColumnRoots);
+            Check.Equal(true, held.TryGetSibling(root, out var denseRoot));
+            Check.Equal(false, denseRoot.HasCompressedPaths);
+            Compare(held, expected);
+            foreach (var writer in new[] { subject, control })
+                foreach (var brick in bricks[1..].Append(new GridPoint(-18, 4, 1)))
+                    writer.SetBrick(brick, default);
+            var sparse = subject.Publish();
+            Check.Equal(true, sparse.TryGetSibling(root, out var sparseRoot));
+            Check.Equal(true, sparseRoot.HasCompressedPaths);
+            Compare(sparse, control.Publish());
+            Compare(held, expected);
+
+            static void Compare(TreeSnapshot actual, TreeSnapshot expected)
+            {
+                for (int x = -129; x < 0; x++)
+                for (int y = 0; y <= 16; y++)
+                    Check.Equal(expected.GetCell(new(x, y, 4)), actual.GetCell(new(x, y, 4)));
+                Check.Equal(expected.GetCell(new(-128, 0, 0)), actual.GetCell(new(-128, 0, 0)));
+            }
+        }
+        Check.Throws<ArgumentException>(() => new HierarchicalBrickGrid(new(7, 7, 7, 7), TreeLayout.Wide64, directColumnRoots: true));
+        Check.Throws<ArgumentOutOfRangeException>(() => new HierarchicalBrickGrid(new(7, 7, 7, 7), (TreeLayout)42));
+        Check.Throws<ArgumentOutOfRangeException>(() => new HierarchicalBrickGrid(new(7, 7, 7, 7), TreeLayout.Wide64, pages: (TreePageMode)42));
+    }
+
     public static void RanksAndSpans()
     {
         var lattice = new DomainLattice(11, 11, 11, 11);

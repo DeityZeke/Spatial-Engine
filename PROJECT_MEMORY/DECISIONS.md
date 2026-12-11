@@ -154,6 +154,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Carry separately measured branch-only and parent-owned terminal variants. A packed group shares one immutable word array with an optional unavailable column. Replacing the group changes the backing identity of its tiles and historical views retain the original owner and ranks.
 - Preserve grouped cancellation, analytical volume, exact query proofs and logical budgets. Use the slot layouts as matched controls and retain the dense point cost, complete tunnel gap and aggregate identity granularity with the memory gains. [G2C review](../docs/R1.7G2C.md)
 
+## R1.7G3 decisions
+
+- Keep direct compressed-column point lookup and direct compact native points opt-in. A zero-prefix compressed-column root can hand off safely using its immutable existing path count. Parent-local tags and rank suffice for direct compact point access.
+- Use the existing root compression count through a boolean for upper-page ray routing. Preserve the page seam and avoid new subtree metadata while the measured mixed-root cost remains workload-specific.
+- Keep grouped terminal reconstruction typed and inline where it recovers the existing slot bulk-brick path. Preserve the packed group cache validity boundary, exact summary representation and existing simple defaults.
+- Preserve the signed lattice, immutable publication and proof semantics as provisional contract candidates. Writer and snapshot entry points, physical profiles and consumer interfaces require separate R1.8 API decisions. [G3 selection guide](../docs/R1.7G3.md#workload-specific-configuration-guide).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

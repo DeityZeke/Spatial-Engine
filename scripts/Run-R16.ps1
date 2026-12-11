@@ -25,7 +25,9 @@ param(
     [switch] $R17G2,
     [switch] $R17G2A,
     [switch] $R17G2B,
-    [switch] $R17G2C
+    [switch] $R17G2C,
+    [switch] $R17G3,
+    [switch] $R17G3Native
 )
 
 $ErrorActionPreference = 'Stop'
@@ -165,30 +167,31 @@ if ($R17G1) {
         'Wide64+ParentPackedPoints+Flat+Dda+Scalar', 'Wide64+ParentPackedPoints+Hash256+Dda+Scalar')
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = 'artifacts/r1.7g1-campaign.json' }
 }
-if ($R17G2 -or $R17G2C) {
+if ($R17G2 -or $R17G2C -or $R17G3Native) {
     $R17G2 = $true
-    $checkpoint = if ($R17G2C) { 'R1.7G2C' } else { 'R1.7G2' }
+    $checkpoint = if ($R17G3Native) { 'R1.7G3-Native' } elseif ($R17G2C) { 'R1.7G2C' } else { 'R1.7G2' }
     $workerCommand = 'r1.7g2-worker'
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AJ') }
     $backends = @('SplitEager+Scalar+None+1024','SplitGrouped+Scalar+None+1024','OverlayEager+Scalar+None+1024','OverlayGrouped+Scalar+None+1024')
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = "artifacts/$($checkpoint.ToLowerInvariant())-campaign.json" }
 }
-if ($R17G2A -or $R17G2B) {
-    $checkpoint = if ($R17G2B) { 'R1.7G2B' } else { 'R1.7G2A' }
+if ($R17G2A -or $R17G2B -or $R17G3) {
+    $checkpoint = if ($R17G3) { 'R1.7G3' } elseif ($R17G2B) { 'R1.7G2B' } else { 'R1.7G2A' }
     $workerCommand = 'r1.7g1-worker'
     if (!$PSBoundParameters.ContainsKey('Groups')) { $Groups = @('AO') }
     $backends = @('Wide64+Sibling+Flat+Dda+Scalar','Wide64+Compressed+Flat+Dda+Scalar',
         'Wide64+ParentPackedPoints+Flat+Dda+Scalar','Wide64+ParentCompressed+Flat+Dda+Scalar','Wide64+ParentCompressedSingle+Flat+Dda+Scalar')
-    if ($R17G2B) { $backends += 'Wide64+TwoLevels+Flat+Dda+Scalar','Wide64+UpperCompressedPages+Flat+Dda+Scalar' }
+    if ($R17G2B -or $R17G3) { $backends += 'Wide64+TwoLevels+Flat+Dda+Scalar','Wide64+UpperCompressedPages+Flat+Dda+Scalar' }
     if (!$PSBoundParameters.ContainsKey('ReportPath')) { $ReportPath = "artifacts/$($checkpoint.ToLowerInvariant())-campaign.json" }
 }
-$matchedExplicit = $R17G1 -or $R17G2A -or $R17G2B
+$matchedExplicit = $R17G1 -or $R17G2A -or $R17G2B -or $R17G3
 if ($Variants) {
     foreach ($variant in $Variants) {
         if ($R17G2) {
             if ($variant -cnotmatch '^[A-Za-z0-9]+\+[A-Za-z]+\+[A-Za-z]+\+[0-9]+$') { throw "Invalid $checkpoint variant $variant" }
         } elseif ($matchedExplicit) {
-            if ($variant -cnotmatch '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}$') { throw "Invalid $checkpoint variant $variant" }
+            $pattern = if ($R17G3) { '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}(\+DirectRoots)?$' } else { '^(Wide64|Octree)(\+[A-Za-z0-9]+){4}$' }
+            if ($variant -cnotmatch $pattern) { throw "Invalid $checkpoint variant $variant" }
         } elseif ($variant -cnotin $backends) { throw "Unknown $checkpoint variant $variant" }
     }
     $backends = $Variants
@@ -291,6 +294,9 @@ try {
                                 $sourceBackend = if ($R17E -and $case.Case -match '-capped-') { if ($backend -like 'Uniform*') { 'native' } else { 'explicit' } }
                                     elseif ($R17G2 -and $group -eq 'AK' -and $case.Case -match '-(capped|budget)$') {
                                         if ($backend -like 'Split*') {'split'} elseif ($backend -like 'Overlay*') {'overlay'} else {($backend -split '\+')[0]}
+                                    }
+                                    elseif ($R17G3 -and $group -eq 'D' -and $case.Case -match '^(classification|ray)-(cap|budget)') {
+                                        ($backend -split '\+')[0]
                                     }
                                     elseif ($matchedExplicit -or $R17G2) { 'shared' }
                                     elseif ($R17F -or $R17F2 -or (($R17B3 -or $R17G0) -and $group -in @('AC','AE','D','V'))) { ($backend -split '\+')[0] }

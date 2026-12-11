@@ -25,23 +25,29 @@ internal sealed class HierarchicalBrickGrid
 
     public HierarchicalBrickGrid(DomainLattice lattice, TreeLayout layout, bool incremental = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool compress = false,
-        RootAccelerationMode acceleration = RootAccelerationMode.None)
+        RootAccelerationMode acceleration = RootAccelerationMode.None, bool directColumnRoots = false)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
+        ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)TreeLayout.Wide64);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)pages, (uint)TreePageMode.UpperCompressedPages);
         if (compress && pages != TreePageMode.None)
             throw new ArgumentException("The sibling compression switch requires sibling groups. Select a compressed column layout by name.", nameof(compress));
         if ((ParentColumnWriter.UsesPaths(pages) || pages == TreePageMode.UpperCompressedPages) && layout != TreeLayout.Wide64)
             throw new ArgumentException("Compressed columns and upper-compressed pages require the 64-tree.", nameof(layout));
+        if (directColumnRoots && !ParentColumnWriter.UsesPaths(pages))
+            throw new ArgumentException("Direct column roots require compressed columns.", nameof(directColumnRoots));
         _incremental = incremental || compress || pages != TreePageMode.None;
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)acceleration, (uint)RootAccelerationMode.SpatialMidpoint);
         _acceleration = acceleration;
         if (directory == RootDirectoryMode.Flat)
             _published = _incremental
-                ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages, compress: compress)
+                ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages,
+                    compress: compress, directColumnRoots: directColumnRoots)
                 : new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, PackedTreeRoot>(), 0, default);
         else
             _published = _incremental
-                ? new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>(directory), 0, default, 0, pages, compress)
+                ? new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>(directory),
+                    0, default, 0, pages, compress, directColumnRoots: directColumnRoots)
                 : new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<PackedTreeRoot, PackedCursor>(directory), 0, default);
     }
 
@@ -204,14 +210,15 @@ internal sealed class HierarchicalBrickGrid
             var (next, directoryWork) = partitions.Complete();
             start = trace is null ? 0 : Stopwatch.GetTimestamp();
             var after = new TreeSnapshot(before.Lattice, before.Layout, next, before.Revision + 1,
-                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress, accelerator);
+                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress, accelerator, before.DirectColumnRoots);
             if (trace is not null)
                 trace.SnapshotCreateTicks += Stopwatch.GetTimestamp() - start;
             return after;
         }
 
         start = trace is null ? 0 : Stopwatch.GetTimestamp();
-        var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept, before.Pages, before.Compress, accelerator);
+        var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept,
+            before.Pages, before.Compress, accelerator, before.DirectColumnRoots);
         if (trace is not null)
         {
             trace.SnapshotScanTicks += Stopwatch.GetTimestamp() - start;

@@ -11,8 +11,9 @@ internal static class CompactNativeTests
         foreach (var basis in new[] { CoverageKind.Empty, CoverageKind.Full, CoverageKind.Unavailable })
         foreach (var layout in Enum.GetValues<UniformLayout>())
         foreach (var backing in new[] { UniformBacking.CompactBranches, UniformBacking.PackedTerminals })
+        foreach (bool directPoints in new[] { false, true })
         {
-            var subject = new BatchedUniformBrickGrid(lattice, layout, maskSummaries: true, backing: backing);
+            var subject = new BatchedUniformBrickGrid(lattice, layout, maskSummaries: true, backing: backing, directPoints: directPoints);
             var scalar = new UniformBrickGrid(lattice, layout);
             Assign(root, basis);
             Assign(Address(1), CoverageKind.Empty);
@@ -111,5 +112,41 @@ internal static class CompactNativeTests
                 }
             }
         }
+    }
+
+    public static void DirectPointDensity()
+    {
+        foreach (int depth in new[] { 2, 3, 7 })
+        foreach (var backing in new[] { UniformBacking.CompactBranches, UniformBacking.PackedTerminals })
+        {
+            var lattice = new DomainLattice(depth, depth, depth, depth);
+            var writer = new BatchedUniformBrickGrid(lattice, UniformLayout.Overlay, backing: backing, directPoints: true);
+            var control = new UniformBrickGrid(lattice, UniformLayout.Overlay);
+            int width = 1 << depth;
+            int tiles = depth == 2 ? 1 : 2;
+            for (int z = 0; z < tiles; z++)
+            for (int y = 0; y < tiles; y++)
+            for (int x = 0; x < tiles; x++)
+            {
+                var tile = new GridPoint(x - width / 4, y, z);
+                var block = new SpatialBlock64((1UL << (x + 2 * y + 4 * z)) | (1UL << 63));
+                writer.SetBrick(tile, block);
+                control.SetBrick(tile, block);
+            }
+            var gap = lattice.ResolveFinest(new(-width + 2, 1, 0), depth);
+            writer.SetRegion(gap, CoverageKind.Unavailable);
+            control.SetRegion(gap, CoverageKind.Unavailable);
+            var actual = writer.Publish();
+            var expected = control.Publish();
+            Check.Equal(true, actual.DirectPoints);
+            for (int z = 0; z < 4 * tiles; z++)
+            for (int y = 0; y < 4 * tiles; y++)
+            for (int x = -width; x < -width + 4 * tiles; x++)
+            {
+                var point = new GridPoint(x, y, z);
+                Check.Equal(expected.GetCell(point), actual.GetCell(point));
+            }
+        }
+        Check.Throws<ArgumentException>(() => new BatchedUniformBrickGrid(new(3, 3, 3, 3), UniformLayout.Split, directPoints: true));
     }
 }

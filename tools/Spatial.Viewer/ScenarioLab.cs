@@ -44,19 +44,23 @@ internal sealed class ScenarioLab
     private bool _loading, _traceCut, _geometryCut, _overlayCut;
 
     private const int FirstComposed = 11;
-    private static readonly (string Label, TreePageMode Pages, RootDirectoryMode Directory, bool Compress, RootAccelerationMode Routing)[] Composed =
+    private sealed record Profile(string Label, TreePageMode Pages, RootDirectoryMode Directory, bool Compress,
+        RootAccelerationMode Routing, bool DirectColumnRoots = false);
+
+    private static readonly Profile[] Composed =
     [
-        ("64-tree · Packed SoA points", TreePageMode.ParentPackedPoints, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
-        ("64-tree · SoA points + Hash256", TreePageMode.ParentPackedPoints, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
-        ("64-tree · Paths + midpoint", TreePageMode.None, RootDirectoryMode.Flat, true, RootAccelerationMode.SpatialMidpoint),
-        ("64-tree · Paths + midpoint + Hash256", TreePageMode.None, RootDirectoryMode.Hash256, true, RootAccelerationMode.SpatialMidpoint),
-        ("64-tree · Sparse fields + Hash256", TreePageMode.ParentHybridFields, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
-        ("64-tree · Sparse singleton + Hash256", TreePageMode.ParentHybridSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
-        ("64-tree · Compressed SoA", TreePageMode.ParentCompressed, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
-        ("64-tree · Compressed SoA + singleton", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
-        ("64-tree · Compressed SoA + Hash256 + midpoint", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint),
-        ("64-tree · Upper-compressed pages", TreePageMode.UpperCompressedPages, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
-        ("64-tree · Upper pages + Hash256 + midpoint", TreePageMode.UpperCompressedPages, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint)
+        new("64-tree · Packed SoA points", TreePageMode.ParentPackedPoints, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        new("64-tree · SoA points + Hash256", TreePageMode.ParentPackedPoints, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
+        new("64-tree · Paths + midpoint", TreePageMode.None, RootDirectoryMode.Flat, true, RootAccelerationMode.SpatialMidpoint),
+        new("64-tree · Paths + midpoint + Hash256", TreePageMode.None, RootDirectoryMode.Hash256, true, RootAccelerationMode.SpatialMidpoint),
+        new("64-tree · Sparse fields + Hash256", TreePageMode.ParentHybridFields, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
+        new("64-tree · Sparse singleton + Hash256", TreePageMode.ParentHybridSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.None),
+        new("64-tree · Compressed SoA", TreePageMode.ParentCompressed, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        new("64-tree · Compressed SoA + singleton", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        new("64-tree · Compressed SoA + Hash256 + midpoint", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint),
+        new("64-tree · Upper-compressed pages", TreePageMode.UpperCompressedPages, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
+        new("64-tree · Upper pages + Hash256 + midpoint", TreePageMode.UpperCompressedPages, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint),
+        new("64-tree · Compressed SoA, direct root points", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None, true)
     ];
     private static readonly RayOptions[] Traversals =
     [
@@ -68,7 +72,7 @@ internal sealed class ScenarioLab
     public ScenarioLab(VBoxContainer page, Action openNativeExcavation)
     {
         var settings = Row(page);
-        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam");
+        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam", "Column roots");
         _width = Number(settings, "Width", 16, 48, 32, 8);
         _height = Number(settings, "Height", 4, 12, 8, 4);
         _finest = Number(settings, "Finest L", 8, 16, 12);
@@ -210,6 +214,14 @@ internal sealed class ScenarioLab
         SelectFirstPrefix();
     }
 
+    public void ShowDirectColumns()
+    {
+        _kind.Select(6);
+        Regenerate();
+        SelectRepresentation(FirstComposed + Composed.Length - 1);
+        SelectFirstPrefix();
+    }
+
     private void SelectFirstPrefix()
     {
         _pathPrefixes.ButtonPressed = true;
@@ -300,6 +312,11 @@ internal sealed class ScenarioLab
         ShowCompressedPaths(columns: true);
         composedParity &= _snapshot.Tree!.Pages == TreePageMode.ParentCompressedSingle && _proof.Proof == RayProof.Hit
             && _tree.Paths > 0 && _pathPrefixes.Visible;
+        ShowDirectColumns();
+        composedParity &= _snapshot.Tree!.DirectColumnRoots && _proof.Candidate?.Cell.X == -128
+            && _storage.Text.Contains("Direct point roots 1 · prefix-aware point roots 1", StringComparison.Ordinal);
+        PublishFirstEdit();
+        composedParity &= _proof.Candidate?.Cell.X == -80;
         ShowUpperPages();
         composedParity &= _snapshot.Tree!.Pages == TreePageMode.UpperCompressedPages && _proof.Proof == RayProof.Hit
             && _tree.Paths == 2 && _tree.PathEndpoints == 2 && _selection.Text.Contains("Page entry 0");
@@ -313,11 +330,13 @@ internal sealed class ScenarioLab
         _loading = true;
         bool roots = _kind.Selected == 4;
         bool pageSeam = _kind.Selected == 5;
-        bool fixedDepth = roots || pageSeam;
+        bool columnRoots = _kind.Selected == 6;
+        bool fixedDepth = roots || pageSeam || columnRoots;
         if (fixedDepth && !_fixedDepthPreset)
             _normalDepth = (int)_finest.Value;
+        _finest.MinValue = columnRoots ? 7 : 8;
         if (fixedDepth)
-            _finest.SetValueNoSignal(roots ? 8 : 11);
+            _finest.SetValueNoSignal(columnRoots ? 7 : roots ? 8 : 11);
         else if (_fixedDepthPreset)
             _finest.SetValueNoSignal(_normalDepth);
         _fixedDepthPreset = fixedDepth;
@@ -329,10 +348,12 @@ internal sealed class ScenarioLab
         _density.Editable = _seed.Editable = options.Scene == LabScene.Fragmented;
         _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !fixedDepth;
         _finest.Editable = !fixedDepth;
-        var scenario = roots ? RootSpacingScene(options) : pageSeam ? PageSeamScene(options) : LabScenario.Generate(options);
+        var scenario = roots ? RootSpacingScene(options) : pageSeam ? PageSeamScene(options)
+            : columnRoots ? ColumnRootScene(options) : LabScenario.Generate(options);
         options = scenario.Options;
         var composed = Composed.Select(preset => new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, incremental: true,
-            pages: preset.Pages, directory: preset.Directory, compress: preset.Compress, acceleration: preset.Routing)).ToArray();
+            pages: preset.Pages, directory: preset.Directory, compress: preset.Compress, acceleration: preset.Routing,
+            directColumnRoots: preset.DirectColumnRoots)).ToArray();
         _session = new LabSession(scenario, includeIncremental: true, includePages: true, includePartitioned: true,
             includeCompressed: true, includeAcceleration: true, composed: composed);
         SetVector(_origin, scenario.Ray.Origin);
@@ -381,6 +402,22 @@ internal sealed class ScenarioLab
             [near, new(LabEditKind.Occupy, hit)], complete,
             [new LabFrame("Unload near page terminal", [new(LabEditKind.NonresidentBrick, brick)], gap),
                 new LabFrame("Restore near page terminal", [new(LabEditKind.EmptyBrick, brick), near], complete)]);
+    }
+
+    private static LabScenario ColumnRootScene(LabOptions options)
+    {
+        const int depth = 7;
+        GridPoint near = new(-128, 0, 0), next = new(-80, 0, 0);
+        var ray = new VoxelRay(new(-130, .5, .5), new(1, 0, 0), 140);
+        var first = new BrickRayResult(RayProof.Hit, QueryStop.Complete, new WorldVoxelHit(near, new(2, 3)));
+        var changed = new BrickRayResult(RayProof.Hit, QueryStop.Complete, new WorldVoxelHit(next, new(50, 51)));
+        return new LabScenario(options, new DomainLattice(depth, depth, depth, depth),
+            new GridBounds(new(-132, 0, 0), new(12, 28, 12)), near, ray,
+            [new(LabEditKind.Occupy, near), new(LabEditKind.Occupy, new(-124, 4, 0)),
+                new(LabEditKind.Occupy, next), new(LabEditKind.Occupy, new(-76, 16, 4)),
+                new(LabEditKind.NonresidentBrick, new(-18, 4, 1)), new(LabEditKind.Occupy, new(5, 0, 0))], first,
+            [new("Remove near brick", [new(LabEditKind.EmptyBrick, new(-32, 0, 0))], changed),
+                new("Restore near brick", [new(LabEditKind.Occupy, near)], first)]);
     }
 
     private void Stage()
@@ -442,6 +479,11 @@ internal sealed class ScenarioLab
             else if (tree.Pages != TreePageMode.None)
                 _storage.Text += $"\nPages {tree.Memory.Pages} · wrote {work.PagesWritten} ({Fmt(work.PageBytesWritten / 1024d)} KiB)"
                     + $"\nCompact terminals {tree.Memory.CompactTerminals} · shared page arrays {work.PageArraysReused}";
+            if (tree.DirectColumnRoots)
+            {
+                int ordinary = tree.SiblingRoots!.Values.Count(root => !root.HasCompressedPaths);
+                _storage.Text += $"\nDirect point roots {ordinary} · prefix-aware point roots {tree.Memory.Roots - ordinary}";
+            }
             if (tree.DirectoryMode != RootDirectoryMode.Flat)
             {
                 var directory = tree.DirectoryOccupancy();

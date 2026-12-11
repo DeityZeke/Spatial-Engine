@@ -14,6 +14,7 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
     public Array Group { get; } = group;
     public GridBounds Bounds { get; } = bounds;
     public TreeMemory Memory { get; } = memory;
+    public bool HasCompressedPaths => Memory.CompressedPaths != 0;
     public bool Full { get; } = full;
     public SiblingCursor Cursor => new(Group);
     PageCursor ITreeRoot<PageCursor>.Cursor => new(Group);

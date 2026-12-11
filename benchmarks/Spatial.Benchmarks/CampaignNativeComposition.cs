@@ -21,6 +21,7 @@ internal sealed partial class CampaignUniformBatch
         if (!IsExplicit(writer) && writer is not ("SplitEager" or "SplitRuns" or "SplitGrouped" or "SplitMaskSummary" or "SplitTransient"
             or "OverlayEager" or "OverlayRuns" or "OverlayGrouped" or "OverlayMaskSummary" or "OverlayTransient"
             or "OverlayCompact" or "OverlayCompactMaskSummary" or "OverlayPacked" or "OverlayPackedMaskSummary"
+            or "OverlayCompactDirectMaskSummary" or "OverlayPackedDirectMaskSummary"
             or "SplitCompactMaskSummary" or "SplitPackedMaskSummary"))
             throw new ArgumentException($"Unknown native writer '{writer}'.");
         if (policy != "None" && policy != "Snapshot" && !Enum.GetNames<AggregatePolicy>().Contains(policy))

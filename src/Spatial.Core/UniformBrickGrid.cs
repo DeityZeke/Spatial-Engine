@@ -184,12 +184,13 @@ internal sealed partial class UniformSnapshot
     private readonly Dictionary<GridPoint, Coverage> _roots;
 
     internal UniformSnapshot(DomainLattice lattice, UniformLayout layout, Dictionary<GridPoint, Coverage> roots, long revision,
-        UniformEditWork work, UniformBacking backing = UniformBacking.Slots)
+        UniformEditWork work, UniformBacking backing = UniformBacking.Slots, bool directPoints = false)
     {
         _roots = roots;
         Lattice = lattice;
         Layout = layout;
         Backing = backing;
+        DirectPoints = directPoints;
         Revision = revision;
         Publication = work;
         var bounds = BrickCoordinates.EmptyBounds;
@@ -210,6 +211,7 @@ internal sealed partial class UniformSnapshot
     public DomainLattice Lattice { get; }
     public UniformLayout Layout { get; }
     public UniformBacking Backing { get; }
+    public bool DirectPoints { get; }
     public long Revision { get; }
     public UniformEditWork Publication { get; }
     public GridBounds Bounds { get; }
@@ -229,20 +231,37 @@ internal sealed partial class UniformSnapshot
     }
 
     internal PointOccupancy ReadCell(Coverage node, GridPoint cell, int shift) => Backing == UniformBacking.Slots
-        ? Cell(node, cell, shift) : CompactCell(node, cell, shift);
+        ? Cell(node, cell, shift) : DirectPoints ? DirectCompactCell(node, cell, shift) : CompactCell(node, cell, shift);
+
+    private static PointOccupancy DirectCompactCell(Coverage node, GridPoint cell, int shift)
+    {
+        if (node.Kind != CoverageKind.Mixed)
+            return UniformCell(node.Kind);
+        if (shift == 2)
+            return CompactUniformCursor.ReadTerminal(node).Cell(cell);
+
+        var branch = (CompactUniformBranch)node.Data!;
+        while (true)
+        {
+            int key = TreeCoordinates.Key(cell, --shift, 1);
+            var kind = branch.State(key);
+            if (kind != CoverageKind.Mixed)
+                return UniformCell(kind);
+            if (shift == 2)
+                return branch.PointWords(key).Cell(cell);
+            branch = branch.PointBranch(key);
+        }
+    }
 
     private static PointOccupancy CompactCell(Coverage node, GridPoint cell, int shift)
     {
         while (shift > 2 && node.Kind == CoverageKind.Mixed)
             node = CompactUniformCursor.Open(node.Data!).Child(TreeCoordinates.Key(cell, --shift, 1));
-        return node.Kind switch
-        {
-            CoverageKind.Mixed => CompactUniformCursor.ReadTerminal(node).Cell(cell),
-            CoverageKind.Full => PointOccupancy.Occupied,
-            CoverageKind.Unavailable => PointOccupancy.Nonresident,
-            _ => PointOccupancy.Empty
-        };
+        return node.Kind == CoverageKind.Mixed ? CompactUniformCursor.ReadTerminal(node).Cell(cell) : UniformCell(node.Kind);
     }
+
+    private static PointOccupancy UniformCell(CoverageKind kind) => kind == CoverageKind.Full ? PointOccupancy.Occupied
+        : kind == CoverageKind.Unavailable ? PointOccupancy.Nonresident : PointOccupancy.Empty;
 
     internal static PointOccupancy Cell(Coverage node, GridPoint cell, int shift)
     {

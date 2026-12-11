@@ -249,7 +249,7 @@ internal static partial class TreeRayTraversal
         where TMode : struct, ITreeRayMode
     {
         var cursor = root.Cursor;
-        if (TCursor.HasPageSeam && root.Memory.CompressedPaths == 0)
+        if (TCursor.HasPageSeam && !root.HasCompressedPaths)
             return Visit<PageCursor, PageBranch, TMode>(cursor.AsPageCursor(), 0, min, 0, root.Full, interval, ref state);
         return Visit<TCursor, TBranch, TMode>(cursor, 0, min, 0, root.Full, interval, ref state);
     }

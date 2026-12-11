@@ -3,7 +3,8 @@ param(
     [string] $InputPath = 'artifacts/r1.6-campaign.json',
     [string] $EditRecheckPath,
     [string] $OutputDirectory = 'artifacts/r1.6-report',
-    [string] $FrozenPath
+    [string] $FrozenPath,
+    [switch] $CsvOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,14 +22,16 @@ function Read-Evidence($path) {
 $evidence = Read-Evidence $InputPath
 $workers = $evidence.Workers
 $g1Study = $evidence.Metadata.Checkpoint -eq 'R1.7G1'
-$g2bStudy = $evidence.Metadata.Checkpoint -eq 'R1.7G2B'
+$g3Study = $evidence.Metadata.Checkpoint -eq 'R1.7G3'
+$g3NativeStudy = $evidence.Metadata.Checkpoint -eq 'R1.7G3-Native'
+$g2bStudy = $g3Study -or $evidence.Metadata.Checkpoint -eq 'R1.7G2B'
 $g2aStudy = $g2bStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7G2A'
 $pathStudy = $g1Study -or $g2aStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7C'
 $rootStudy = $g1Study -or $g2aStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7D'
 $uniformStudy = $evidence.Metadata.Checkpoint -eq 'R1.7E'
 $traversalStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F'
 $aggregateStudy = $evidence.Metadata.Checkpoint -eq 'R1.7F2'
-$g2cStudy = $evidence.Metadata.Checkpoint -eq 'R1.7G2C'
+$g2cStudy = $g3NativeStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7G2C'
 $g2Study = $g2cStudy -or $evidence.Metadata.Checkpoint -eq 'R1.7G2'
 $batchStudy = $g2Study -or $evidence.Metadata.Checkpoint -eq 'R1.7E2'
 $g0Study = $evidence.Metadata.Checkpoint -eq 'R1.7G0'
@@ -501,6 +504,7 @@ $rows = foreach ($group in $points | Group-Object { "$($_.Group)/$($_.Backend)/$
     [pscustomobject]$row
 }
 $rows | Export-Csv -LiteralPath (Join-Path $outputPath 'summary.csv') -NoTypeInformation -Encoding UTF8
+if ($CsvOnly) { return }
 
 # Windows PowerShell's .NET Framework chart control provides repeatable local PNGs without extra packages.
 Add-Type -AssemblyName System.Windows.Forms.DataVisualization

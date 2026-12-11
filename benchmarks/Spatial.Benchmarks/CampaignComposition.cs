@@ -18,8 +18,11 @@ internal sealed partial class Campaign
 
     public static void RunComposition(string group, string variant, int memoryMiB, int maxResident)
     {
-        if (variant.Split('+') is not [var layout, var storage, var roots, var routing, var traversal])
-            throw new ArgumentException("Use Layout+Storage+Directory+Routing+Traversal.");
+        var parts = variant.Split('+');
+        bool directColumnRoots = parts is [_, _, _, _, _, "DirectRoots"];
+        if (parts is not [var layout, var storage, var roots, var routing, var traversal, ..] ||
+            (parts.Length != 5 && !directColumnRoots))
+            throw new ArgumentException("Use Layout+Storage+Directory+Routing+Traversal, optionally followed by +DirectRoots.");
         var backend = layout switch
         {
             "Octree" => ComparedBackend.Octree,
@@ -43,7 +46,8 @@ internal sealed partial class Campaign
 
         Run(group, backend, memoryMiB, maxResident, incremental: storage != "Packed", publicationStudy: true,
             pages: pages, directory: Enum.Parse<RootDirectoryMode>(roots), directoryStudy: true, compress: storage == "Compressed",
-            pathStudy: group is "L" or "M" or "AO" or "AP" or "AQ" or "AR", acceleration: acceleration, rootStudy: true, rayOptions: ParseTraversal(traversal));
+            pathStudy: group is "L" or "M" or "AO" or "AP" or "AQ" or "AR", acceleration: acceleration, rootStudy: true,
+            rayOptions: ParseTraversal(traversal), directColumnRoots: directColumnRoots);
     }
 
     private void CompositionGrowth()

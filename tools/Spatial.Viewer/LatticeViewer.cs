@@ -223,6 +223,11 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 3;
                 _uniformLab.ShowCompact(argument != "--native-compact", staged: argument == "--native-packed-staged");
             }
+            if (argument == "--native-direct-points")
+            {
+                tabs.CurrentTab = 3;
+                _uniformLab.ShowCompact(packed: true, direct: true);
+            }
             if (argument is "--aggregates" or "--aggregate-context")
             {
                 tabs.CurrentTab = 4;
@@ -253,6 +258,11 @@ public partial class LatticeViewer : Control
             {
                 tabs.CurrentTab = 2;
                 _scenarioLab.ShowUpperPages();
+            }
+            if (argument == "--direct-column-roots")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowDirectColumns();
             }
             if (argument is "--compose-routing" or "--compose-singleton")
             {

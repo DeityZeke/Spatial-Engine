@@ -7,8 +7,10 @@ internal readonly record struct UniformWords(ulong Occupied, ulong Unavailable)
     public static UniformWords From(Coverage coverage) => coverage.Data is UniformTerminal terminal
         ? new(terminal.Occupied, terminal.Unavailable)
         : coverage.TerminalSlot != 0 ? ((CompactUniformBranch)coverage.Data!).Terminal(coverage.TerminalSlot - 1)
-            : new(coverage.Kind == CoverageKind.Full ? ulong.MaxValue : 0,
-                coverage.Kind == CoverageKind.Unavailable ? ulong.MaxValue : 0);
+            : Uniform(coverage.Kind);
+
+    public static UniformWords Uniform(CoverageKind kind) => new(kind == CoverageKind.Full ? ulong.MaxValue : 0,
+        kind == CoverageKind.Unavailable ? ulong.MaxValue : 0);
 
     public CoverageKind Kind => Occupied == ulong.MaxValue ? CoverageKind.Full
         : Unavailable == ulong.MaxValue ? CoverageKind.Unavailable
