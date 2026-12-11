@@ -48,6 +48,7 @@ internal sealed partial class Campaign
     private void CompositionEditMix()
     {
         const int batch = 16;
+        bool pageReaders = pages is TreePageMode.TwoLevels or TreePageMode.UpperCompressedPages;
         foreach (string locality in new[] { "local", "scattered" })
         {
             var shortRays = MakeEditFixture(locality, batch);
@@ -56,7 +57,8 @@ internal sealed partial class Campaign
 
             var longRays = MakeEditFixture(locality, batch, far: true);
             foreach (int ratio in new[] { 1, 16, 128, 1024 })
-                MeasureEdits(longRays, ratio, batch * ratio, 0, ratio >= 128 ? 8 : 16, $"long-{locality}-batch{batch}");
+                MeasureEdits(longRays, ratio, batch * ratio, 0, ratio >= 128 ? 8 : 16, $"long-{locality}-batch{batch}",
+                    studyHandoffs: pageReaders);
         }
     }
 
@@ -86,13 +88,15 @@ internal sealed partial class Campaign
         return new EditFixture(initial, remove, restore, rays);
     }
 
-    private void MeasureEdits(EditFixture fixture, int axis, int queries, int retained, int publications, string name, bool studyDirections = false, DomainLattice? lattice = null)
+    private void MeasureEdits(EditFixture fixture, int axis, int queries, int retained, int publications, string name,
+        bool studyDirections = false, DomainLattice? lattice = null, bool studyHandoffs = false)
     {
         long baseline = GC.GetTotalMemory(true);
         var world = World(lattice);
         Apply(world, fixture.Initial);
         var initial = world.Publish();
         var memory = Memory(initial, baseline);
+        var readerRays = studyHandoffs ? fixture.Rays.Select(ray => Trace(initial, ray, RayQuery.Closest)).ToArray() : null;
         ulong parity = ValidateEdits(world, fixture, publications);
         var diagnostic = EditMemory(world, fixture, retained, publicationStudy);
 
@@ -166,7 +170,7 @@ internal sealed partial class Campaign
         }
         _results.Add(new Result(name, axis, publications, Hex(Mix(checksum, parity)), ns, bytes,
             new { Edits = fixture.Remove.Length, QueriesPerPublication = queries, Retained = retained, Phases = phases, RemovalNs = removalNs,
-                RestorationNs = restorationNs, Diagnostic = diagnostic }, memory));
+                RestorationNs = restorationNs, Diagnostic = diagnostic, ReaderRays = readerRays }, memory));
     }
 
     private ulong ValidateEdits(ComparisonWorld world, EditFixture fixture, int publications)

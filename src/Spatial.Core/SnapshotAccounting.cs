@@ -66,6 +66,8 @@ internal sealed class SnapshotAccounting
     public long ParentReferenceBytes { get; private set; }
     public long ColumnPrefixBytes { get; private set; }
     public int ParentRecords { get; private set; }
+    public int MixedUpperGroups { get; private set; }
+    public int CompressionColumnGroups { get; private set; }
 
     public void ParentColumns(ulong[] presence, ulong[]? full, object[] children)
     {
@@ -94,6 +96,8 @@ internal sealed class SnapshotAccounting
         }
         if (group is ParentColumns columns)
         {
+            if (columns.ContainsCompression)
+                CompressionColumnGroups++;
             if (columns is PathColumns paths)
             {
                 GroupHeaderEstimateBytes += sizeof(ulong);
@@ -118,6 +122,14 @@ internal sealed class SnapshotAccounting
         if (group is BrickEntry[] terminals)
         {
             TerminalBytes += terminals.LongLength * Unsafe.SizeOf<BrickEntry>();
+            return;
+        }
+        if (group is MixedSiblingNode[] mixed)
+        {
+            MixedUpperGroups++;
+            NodeBytes += mixed.LongLength * Unsafe.SizeOf<MixedSiblingNode>();
+            foreach (var node in mixed)
+                Group(node.Row.Children);
             return;
         }
         var nodes = (SiblingNode[])group;

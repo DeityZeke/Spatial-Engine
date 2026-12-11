@@ -13,6 +13,8 @@ internal interface ITreeCursor<TCursor, TBranch>
     static virtual bool HasPaths => false;
     static virtual bool UsesDirectFields => false;
     static virtual bool HasPageSeam => false;
+    static virtual bool HasSubtreeHandoff => false;
+    bool HasOrdinaryPageBacking => false;
     PageCursor AsPageCursor() => throw new InvalidOperationException("Cursor has no compact page seam.");
     bool TryPath(int index, out PathPrefix prefix, out TCursor endpoint)
     {
@@ -73,7 +75,8 @@ internal static class TreeReadStorage
     {
         while (remaining != 0)
         {
-            if (TCursor.HasPageSeam && remaining <= UpperPageWriter.PageSpan)
+            if (TCursor.HasSubtreeHandoff ? cursor.HasOrdinaryPageBacking
+                : TCursor.HasPageSeam && remaining <= UpperPageWriter.PageSpan)
                 return Find<PageCursor, PageBranch>(cursor.AsPageCursor(), index, brick, remaining, maxStep);
             if (TCursor.HasPaths && cursor.TryPath(index, out var prefix, out var endpoint))
             {

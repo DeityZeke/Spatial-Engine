@@ -9,14 +9,14 @@ internal sealed class ComparisonWorld
 
     public ComparisonWorld(DomainLattice lattice, ComparedBackend backend, bool incremental = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool compress = false, RootAccelerationMode acceleration = RootAccelerationMode.None,
-        bool directColumnRoots = false)
+        bool directColumnRoots = false, CompressionAwareness awareness = CompressionAwareness.Disabled)
     {
         Backend = backend;
         if (backend == ComparedBackend.BrickGrid)
             _flat = new SparseBrickGrid(lattice);
         else
             _tree = new HierarchicalBrickGrid(lattice, backend == ComparedBackend.Octree ? TreeLayout.Octree : TreeLayout.Wide64,
-                incremental, pages, directory, compress, acceleration, directColumnRoots);
+                incremental, pages, directory, compress, acceleration, directColumnRoots, awareness);
     }
 
     public ComparedBackend Backend { get; }

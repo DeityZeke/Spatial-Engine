@@ -9,7 +9,7 @@ param(
     [ValidateRange(2, 12)] [int] $Runs = 4,
     [ValidateSet('A', 'D', 'F', 'I', 'Q', 'R', 'AA', 'AC', 'AD', 'AE', 'AF', 'AI', 'AO', 'AP', 'AQ', 'AR')] [string[]] $Groups = @('D', 'F'),
     [string] $Variant = 'Wide64Incremental+Scalar',
-    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A','R1.7G2B','R1.7G2C','R1.7G3')] [string] $Checkpoint = 'R1.7G0',
+    [ValidateSet('R1.7G0','R1.7G1','R1.7G2','R1.7G2A','R1.7G2B','R1.7G2C','R1.7G3','R1.7G3A')] [string] $Checkpoint = 'R1.7G0',
     [string] $ReportPath = 'artifacts/r1.7g0-interleaved.json',
     [switch] $NoBuild
 )

@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace SpatialLab;
 
 internal enum TreeStepKind { Root, Uniform, Node, Empty, EmptySpan, Terminal, Nonresident, Limited, Ascend, Path,
-    RootIndexNode, RootIndexRejected, RootIndexCandidate, RootSkip }
+    RootIndexNode, RootIndexRejected, RootIndexCandidate, RootSkip, ReaderHandoff }
 
 internal readonly record struct TreeRayStep(
     TreeStepKind Kind, GridBounds Bounds, RayInterval Interval, int Depth, ulong Presence = 0, ulong Full = 0,
@@ -22,6 +22,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
     public int RootProbes, NodeVisits, MasksUsed, ChildTests, ChildIndices, Descents, Ascents, Terminals, TerminalLoads, LocalSteps, Deepest;
     public int Paths, LogicalPathSteps, ClipTests;
     public int PrefixMisses, ReplayedPathSteps, PathEndpoints;
+    public int AwarePageRoots, OrdinaryPageRoots, AwarePageVisits, OrdinaryPageVisits, SubtreeHandoffs, HandoffChecks;
     public int NativeChildResolutions, NativeMixedReferences, NativePackedTerminals;
     public int RootTests, MissingRoots, IndexVisits, IndexCandidates, SkippedRoots;
     public long RootLookupTicks;
@@ -36,6 +37,7 @@ internal sealed class TreeRayTrace(int stepCapacity, int fineCapacity, bool expa
             Descents = Ascents = Terminals = TerminalLoads = LocalSteps = Deepest = 0;
         Paths = LogicalPathSteps = ClipTests = 0;
         PrefixMisses = ReplayedPathSteps = PathEndpoints = 0;
+        AwarePageRoots = OrdinaryPageRoots = AwarePageVisits = OrdinaryPageVisits = SubtreeHandoffs = HandoffChecks = 0;
         NativeChildResolutions = NativeMixedReferences = NativePackedTerminals = 0;
         RootTests = MissingRoots = IndexVisits = IndexCandidates = SkippedRoots = 0;
         RootLookupTicks = 0;
@@ -124,7 +126,7 @@ internal static partial class TreeRayTraversal
         where TDirectory : struct, IRootLookup<SiblingTreeRoot>
         where TMode : struct, ITreeRayMode =>
         snapshot.Pages == TreePageMode.UpperCompressedPages
-            ? Query<TDirectory, SiblingTreeRoot, UpperPageCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+            ? QueryUpperPages(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
             : ParentColumnWriter.UsesPaths(snapshot.Pages)
                 ? Query<TDirectory, SiblingTreeRoot, ColumnPathCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
                 : ParentColumnWriter.UsesFieldTraversal(snapshot.Pages)
@@ -132,6 +134,18 @@ internal static partial class TreeRayTraversal
                     : ParentColumnWriter.Enabled(snapshot.Pages)
                         ? Query<TDirectory, SiblingTreeRoot, ParentColumnCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
                         : Query<TDirectory, SiblingTreeRoot, PageCursor, PageBranch, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode);
+
+    private static BrickRayResult QueryUpperPages<TDirectory, TMode>(TreeSnapshot snapshot, TDirectory lookup,
+        VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range, TMode mode)
+        where TDirectory : struct, IRootLookup<SiblingTreeRoot>
+        where TMode : struct, ITreeRayMode => snapshot.Awareness switch
+    {
+        CompressionAwareness.Handoff => Query<TDirectory, SiblingTreeRoot, TrackedPageCursor<PageHandoff>, SiblingNode, TMode>(
+            snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode),
+        CompressionAwareness.Track => Query<TDirectory, SiblingTreeRoot, TrackedPageCursor<TrackPageGroups>, SiblingNode, TMode>(
+            snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode),
+        _ => Query<TDirectory, SiblingTreeRoot, UpperPageCursor, SiblingNode, TMode>(snapshot, lookup, ray, query, cap, maxRegions, trace, range, mode)
+    };
 
     private static BrickRayResult Query<TDirectory, TRoot, TCursor, TBranch, TMode>(TreeSnapshot snapshot, TDirectory roots,
         VoxelRay ray, RayQuery query, int cap, int maxRegions, TreeRayTrace? trace, RayInterval range, TMode mode)
@@ -249,8 +263,19 @@ internal static partial class TreeRayTraversal
         where TMode : struct, ITreeRayMode
     {
         var cursor = root.Cursor;
-        if (TCursor.HasPageSeam && !root.HasCompressedPaths)
-            return Visit<PageCursor, PageBranch, TMode>(cursor.AsPageCursor(), 0, min, 0, root.Full, interval, ref state);
+        if (TCursor.HasPageSeam)
+        {
+            if (!root.HasCompressedPaths)
+            {
+                if (state.Trace is { } ordinary)
+                    ordinary.OrdinaryPageRoots++;
+                return Visit<PageCursor, PageBranch, TMode>(cursor.AsPageCursor(), 0, min, 0, root.Full, interval, ref state);
+            }
+            if (state.Trace is { } mixed)
+                mixed.AwarePageRoots++;
+        }
+        else if (typeof(TCursor) == typeof(PageCursor) && state.Trace is { } pages)
+            pages.OrdinaryPageRoots++;
         return Visit<TCursor, TBranch, TMode>(cursor, 0, min, 0, root.Full, interval, ref state);
     }
 
@@ -260,7 +285,22 @@ internal static partial class TreeRayTraversal
         where TBranch : struct, ITreeBranch
         where TMode : struct, ITreeRayMode
     {
-        if (TCursor.HasPageSeam && state.BrickDepth - depth <= UpperPageWriter.PageSpan)
+        if (TCursor.HasSubtreeHandoff)
+        {
+            if (state.Trace is { } diagnostic)
+                diagnostic.HandoffChecks++;
+            if (cursor.HasOrdinaryPageBacking)
+            {
+                if (state.Trace is { } handoff && state.BrickDepth - depth > UpperPageWriter.PageSpan)
+                {
+                    handoff.SubtreeHandoffs++;
+                    handoff.Record(new TreeRayStep(TreeStepKind.ReaderHandoff,
+                        TreeCoordinates.Box(min, 1L << (state.MaxDepth - depth)), interval, depth));
+                }
+                return Visit<PageCursor, PageBranch, TMode>(cursor.AsPageCursor(), index, min, depth, full, interval, ref state);
+            }
+        }
+        else if (TCursor.HasPageSeam && state.BrickDepth - depth <= UpperPageWriter.PageSpan)
             return Visit<PageCursor, PageBranch, TMode>(cursor.AsPageCursor(), index, min, depth, full, interval, ref state);
         int shift = state.MaxDepth - depth;
         var bounds = TreeCoordinates.Box(min, 1L << shift);
@@ -291,6 +331,10 @@ internal static partial class TreeRayTraversal
         {
             trace.NodeVisits++;
             trace.MasksUsed++;
+            if (TCursor.HasPageSeam)
+                trace.AwarePageVisits++;
+            else if (typeof(TCursor) == typeof(PageCursor))
+                trace.OrdinaryPageVisits++;
             trace.Record(new TreeRayStep(TreeStepKind.Node, bounds, interval, depth, node.Presence, node.Full));
         }
 
@@ -416,6 +460,8 @@ internal static partial class TreeRayTraversal
         {
             trace.Paths++;
             trace.NodeVisits++;
+            if (TCursor.HasPageSeam)
+                trace.AwarePageVisits++;
             trace.Record(new TreeRayStep(TreeStepKind.Path, parent, original, depth, EndpointDepth: endDepth));
         }
 

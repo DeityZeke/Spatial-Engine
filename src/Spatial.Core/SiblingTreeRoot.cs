@@ -9,7 +9,8 @@ internal readonly record struct BrickChange(UInt128 Key, GridPoint Brick, BrickE
 // Publishable arrays are owned by one sibling range and never changed after publication.
 internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory memory, bool full)
     : ITreeRoot<SiblingCursor>, ITreeRoot<PageCursor>, ITreeRoot<PathCursor>, ITreeRoot<ParentColumnCursor>, ITreeRoot<ParentFieldCursor>,
-      ITreeRoot<ColumnPathCursor>, ITreeRoot<UpperPageCursor>
+      ITreeRoot<ColumnPathCursor>, ITreeRoot<UpperPageCursor>, ITreeRoot<TrackedPageCursor<TrackPageGroups>>,
+      ITreeRoot<TrackedPageCursor<PageHandoff>>
 {
     public Array Group { get; } = group;
     public GridBounds Bounds { get; } = bounds;
@@ -23,9 +24,12 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
     ParentFieldCursor ITreeRoot<ParentFieldCursor>.Cursor => new(Group);
     ColumnPathCursor ITreeRoot<ColumnPathCursor>.Cursor => new(Group);
     UpperPageCursor ITreeRoot<UpperPageCursor>.Cursor => new(Group);
+    TrackedPageCursor<TrackPageGroups> ITreeRoot<TrackedPageCursor<TrackPageGroups>>.Cursor => new(Group);
+    TrackedPageCursor<PageHandoff> ITreeRoot<TrackedPageCursor<PageHandoff>>.Cursor => new(Group);
 
     public static SiblingTreeRoot? Update(SiblingTreeRoot? before, ReadOnlySpan<BrickChange> edits,
-        GridPoint rootMin, int depth, int maxStep, TreePageMode pages, bool compress, ref TreeUpdateWork work, TreePublicationTrace? trace)
+        GridPoint rootMin, int depth, int maxStep, TreePageMode pages, bool compress, ref TreeUpdateWork work,
+        TreePublicationTrace? trace, bool awareness = false)
     {
         var previous = before?.Memory ?? default;
         var pageCounts = (work.PageCountDelta, work.PageBranchDelta, work.CompactTerminalDelta, work.AvailabilityByteDelta);
@@ -72,17 +76,19 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         }
         else
         {
-            var oldRoot = before is null ? default : before.Cursor.Branch(0);
+            var oldRoot = before is null ? default : upperPages && awareness
+                ? UpperPageGroups.Read(before.Group, 0) : before.Cursor.Branch(0);
             int oldCreated = work.NodesCreated, oldRetired = work.NodesRetired;
             int groupDelta = 0;
             var root = upperPages
-                ? UpperPageWriter.Update(oldRoot, edits, depth, 0, ref groupDelta, ref work, trace)
+                ? UpperPageWriter.Update(oldRoot, edits, depth, 0, ref groupDelta, ref work, trace, awareness)
                 : columnPaths
-                    ? CompressedColumnWriter.Update(oldRoot, edits, depth, pages == TreePageMode.ParentCompressedSingle, 0, ref groupDelta, ref work)
+                    ? CompressedColumnWriter.Update(oldRoot, edits, depth, pages == TreePageMode.ParentCompressedSingle, 0,
+                        ref groupDelta, ref work, awareness)
                     : ParentColumnWriter.Enabled(pages)
                         ? ParentColumnWriter.Update(oldRoot, edits, depth, maxStep, pages, 0, ref groupDelta, ref work)
                         : UpdateBranch(oldRoot, edits, depth, maxStep, pages, compress, 0, ref groupDelta, ref work, trace, out _);
-            group = new[] { root };
+            group = upperPages && awareness ? UpperPageGroups.Root(root) : new[] { root };
             work.BranchGroupsWritten++;
             work.BranchSlotsWritten++;
             nodes += work.NodesCreated - oldCreated - (work.NodesRetired - oldRetired);
@@ -100,7 +106,9 @@ internal sealed class SiblingTreeRoot(Array group, GridBounds bounds, TreeMemory
         {
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
             if (upperPages)
-                bounds = FindBounds<UpperPageCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
+                bounds = awareness
+                    ? FindBounds<TrackedPageCursor<TrackPageGroups>, SiblingNode>(new(group), rootMin, depth, maxStep, ref work)
+                    : FindBounds<UpperPageCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
             else if (columnPaths)
                 bounds = FindBounds<ColumnPathCursor, SiblingNode>(new(group), rootMin, depth, maxStep, ref work);
             else if (ParentColumnWriter.Enabled(pages))

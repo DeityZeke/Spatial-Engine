@@ -36,6 +36,7 @@ internal sealed class ScenarioLab
     private readonly ScenarioRayStep[] _steps = new ScenarioRayStep[512];
     private LabSession _session = null!;
     private ComparedSnapshot _snapshot;
+    private TreeSnapshot? _heldSubtree;
     private VoxelRay _ray;
     private BrickRayResult _proof;
     private int _stepCount, _solidCount, _overlayCount;
@@ -45,7 +46,7 @@ internal sealed class ScenarioLab
 
     private const int FirstComposed = 11;
     private sealed record Profile(string Label, TreePageMode Pages, RootDirectoryMode Directory, bool Compress,
-        RootAccelerationMode Routing, bool DirectColumnRoots = false);
+        RootAccelerationMode Routing, bool DirectColumnRoots = false, CompressionAwareness Awareness = CompressionAwareness.Disabled);
 
     private static readonly Profile[] Composed =
     [
@@ -60,7 +61,11 @@ internal sealed class ScenarioLab
         new("64-tree · Compressed SoA + Hash256 + midpoint", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint),
         new("64-tree · Upper-compressed pages", TreePageMode.UpperCompressedPages, RootDirectoryMode.Flat, false, RootAccelerationMode.None),
         new("64-tree · Upper pages + Hash256 + midpoint", TreePageMode.UpperCompressedPages, RootDirectoryMode.Hash256, false, RootAccelerationMode.SpatialMidpoint),
-        new("64-tree · Compressed SoA, direct root points", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None, true)
+        new("64-tree · Compressed SoA, direct root points", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None, true),
+        new("64-tree · Upper pages, subtree handoff", TreePageMode.UpperCompressedPages, RootDirectoryMode.Flat, false, RootAccelerationMode.None,
+            Awareness: CompressionAwareness.Handoff),
+        new("64-tree · Compressed SoA, subtree points", TreePageMode.ParentCompressedSingle, RootDirectoryMode.Flat, false, RootAccelerationMode.None,
+            true, CompressionAwareness.Handoff)
     ];
     private static readonly RayOptions[] Traversals =
     [
@@ -72,7 +77,7 @@ internal sealed class ScenarioLab
     public ScenarioLab(VBoxContainer page, Action openNativeExcavation)
     {
         var settings = Row(page);
-        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam", "Column roots");
+        AddChoice(settings, "Scenario", _kind, "Building", "Sparse regions", "Excavation", "Fragmented", "Root spacing", "Page seam", "Column roots", "Subtree readers");
         _width = Number(settings, "Width", 16, 48, 32, 8);
         _height = Number(settings, "Height", 4, 12, 8, 4);
         _finest = Number(settings, "Finest L", 8, 16, 12);
@@ -218,8 +223,17 @@ internal sealed class ScenarioLab
     {
         _kind.Select(6);
         Regenerate();
-        SelectRepresentation(FirstComposed + Composed.Length - 1);
+        SelectRepresentation(FirstComposed + 11);
         SelectFirstPrefix();
+    }
+
+    public void ShowSubtreeReaders(bool columns = false)
+    {
+        _kind.Select(7);
+        Regenerate();
+        SelectRepresentation(FirstComposed + (columns ? 13 : 12));
+        SelectFirstPrefix();
+        SetDisplayDepth(4);
     }
 
     private void SelectFirstPrefix()
@@ -322,7 +336,18 @@ internal sealed class ScenarioLab
             && _tree.Paths == 2 && _tree.PathEndpoints == 2 && _selection.Text.Contains("Page entry 0");
         PublishFirstEdit();
         composedParity &= _proof.Stop == QueryStop.Nonresident && _proof.Candidate.HasValue;
-        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed && composedParity;
+        ShowSubtreeReaders();
+        bool subtreeParity = _tree.AwarePageVisits > 0 && _tree.OrdinaryPageVisits > 0 && _tree.SubtreeHandoffs > 0
+            && _steps.AsSpan(0, _stepCount).ToArray().Any(step => step.Label == "Ordinary page handoff");
+        var mixedProof = _proof;
+        PublishFirstEdit();
+        subtreeParity &= _proof == mixedProof && _snapshot.Tree!.Memory.CompressedPaths == 0 && _tree.AwarePageVisits == 0
+            && _heldSubtree?.GetCell(SubtreeFixture.Exception(0)) == PointOccupancy.Occupied;
+        PublishFirstEdit();
+        subtreeParity &= _snapshot.Tree!.Memory.CompressedPaths == 1 && _tree.AwarePageVisits > 0;
+        ShowSubtreeReaders(columns: true);
+        subtreeParity &= _snapshot.Tree!.Awareness == CompressionAwareness.Handoff && _proof == mixedProof;
+        return initial.Proof == RayProof.Hit && displayStable && staged && published && bounded && indexed && composedParity && subtreeParity;
     }
 
     private void Regenerate()
@@ -331,12 +356,14 @@ internal sealed class ScenarioLab
         bool roots = _kind.Selected == 4;
         bool pageSeam = _kind.Selected == 5;
         bool columnRoots = _kind.Selected == 6;
-        bool fixedDepth = roots || pageSeam || columnRoots;
+        bool subtree = _kind.Selected == 7;
+        bool fixedDepth = roots || pageSeam || columnRoots || subtree;
+        _heldSubtree = null;
         if (fixedDepth && !_fixedDepthPreset)
             _normalDepth = (int)_finest.Value;
         _finest.MinValue = columnRoots ? 7 : 8;
         if (fixedDepth)
-            _finest.SetValueNoSignal(columnRoots ? 7 : roots ? 8 : 11);
+            _finest.SetValueNoSignal(subtree ? SubtreeFixture.Depth : columnRoots ? 7 : roots ? 8 : 11);
         else if (_fixedDepthPreset)
             _finest.SetValueNoSignal(_normalDepth);
         _fixedDepthPreset = fixedDepth;
@@ -349,11 +376,11 @@ internal sealed class ScenarioLab
         _spacing.Editable = _resident.Editable = _detail.Editable = sparse && !fixedDepth;
         _finest.Editable = !fixedDepth;
         var scenario = roots ? RootSpacingScene(options) : pageSeam ? PageSeamScene(options)
-            : columnRoots ? ColumnRootScene(options) : LabScenario.Generate(options);
+            : columnRoots ? ColumnRootScene(options) : subtree ? SubtreeScene(options) : LabScenario.Generate(options);
         options = scenario.Options;
         var composed = Composed.Select(preset => new ComparisonWorld(scenario.Lattice, ComparedBackend.Wide64, incremental: true,
             pages: preset.Pages, directory: preset.Directory, compress: preset.Compress, acceleration: preset.Routing,
-            directColumnRoots: preset.DirectColumnRoots)).ToArray();
+            directColumnRoots: preset.DirectColumnRoots, awareness: preset.Awareness)).ToArray();
         _session = new LabSession(scenario, includeIncremental: true, includePages: true, includePartitioned: true,
             includeCompressed: true, includeAcceleration: true, composed: composed);
         SetVector(_origin, scenario.Ray.Origin);
@@ -420,6 +447,20 @@ internal sealed class ScenarioLab
                 new("Restore near brick", [new(LabEditKind.Occupy, near)], first)]);
     }
 
+    private static LabScenario SubtreeScene(LabOptions options)
+    {
+        var edits = SubtreeFixture.Edits(PrefixDistribution.Single);
+        var exception = edits[^1];
+        var ray = new VoxelRay(new(-.5, .5, 1.5), new(1, 0, 0), 640);
+        var reference = new LabReference();
+        reference.Apply(edits);
+        var proof = reference.Query(ray, RayQuery.Closest);
+        return new LabScenario(options, SubtreeFixture.Lattice(), new GridBounds(new(-16, 0, 0), new(640, 512, 1088)),
+            exception.Position, ray, edits, proof,
+            [new("Remove last prefix", [exception with { Kind = LabEditKind.Clear }], proof),
+                new("Restore localized prefix", [exception], proof)]);
+    }
+
     private void Stage()
     {
         _session.Stage();
@@ -428,6 +469,8 @@ internal sealed class ScenarioLab
 
     private void Publish()
     {
+        if (_kind.Selected == 7 && _session.HasPending)
+            _heldSubtree = _snapshot.Tree;
         _session.Publish();
         Refresh(1);
     }
@@ -484,6 +527,10 @@ internal sealed class ScenarioLab
                 int ordinary = tree.SiblingRoots!.Values.Count(root => !root.HasCompressedPaths);
                 _storage.Text += $"\nDirect point roots {ordinary} · prefix-aware point roots {tree.Memory.Roots - ordinary}";
             }
+            if (tree.Awareness != CompressionAwareness.Disabled)
+                _storage.Text += $"\nMixed page groups {accounting.MixedUpperGroups} · prefix-aware column groups {accounting.CompressionColumnGroups}";
+            if (_heldSubtree is { } held)
+                _storage.Text += $"\nHeld r{held.Revision}: {held.Memory.CompressedPaths} prefixes · localized cell {held.GetCell(SubtreeFixture.Exception(0))}";
             if (tree.DirectoryMode != RootDirectoryMode.Flat)
             {
                 var directory = tree.DirectoryOccupancy();
@@ -604,6 +651,8 @@ internal sealed class ScenarioLab
             + (tree.HasPaths
                 ? $"Paths {_tree.Paths} · prefix tests {_tree.LogicalPathSteps} · clips {_tree.ClipTests} · fine {_tree.LocalSteps}"
                 : $"Down/up {_tree.Descents}/{_tree.Ascents} · Fine visits {_tree.LocalSteps} · Empty t={Fmt(_tree.EmptyParameter)}");
+        if (tree.Pages == TreePageMode.UpperCompressedPages)
+            _work.Text += $"\nPrefix-aware/ordinary visits {_tree.AwarePageVisits}/{_tree.OrdinaryPageVisits} · early handoffs {_tree.SubtreeHandoffs}";
         bool showIndex = _rootIndex.Visible && _rootIndex.ButtonPressed;
         if (_rootIndex.Visible)
             _work.Text = $"Logical roots {_tree.RootTests} · Child tests {_tree.ChildTests}\n"
@@ -630,6 +679,7 @@ internal sealed class ScenarioLab
                 continue;
             string label = step.Kind switch
             {
+                TreeStepKind.ReaderHandoff => "Ordinary page handoff",
                 TreeStepKind.Path => $"Path to L{step.EndpointDepth}",
                 TreeStepKind.RootIndexNode => "Intersected index node",
                 TreeStepKind.RootIndexRejected => "Rejected index node",

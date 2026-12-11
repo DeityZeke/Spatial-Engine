@@ -84,6 +84,8 @@ internal sealed partial class TreeSnapshot
             foreach (var (_, root) in siblings)
                 if (Compress)
                     result.Visit<PathCursor, SiblingNode>(new PathCursor(root.Group), 0, BrickDepth, MaxStep);
+                else if (Pages == TreePageMode.UpperCompressedPages && Awareness != CompressionAwareness.Disabled)
+                    result.Visit<TrackedPageCursor<TrackPageGroups>, SiblingNode>(new(root.Group), 0, BrickDepth, MaxStep);
                 else if (Pages == TreePageMode.UpperCompressedPages)
                     result.Visit<UpperPageCursor, SiblingNode>(new UpperPageCursor(root.Group), 0, BrickDepth, MaxStep);
                 else if (ParentColumnWriter.UsesPaths(Pages))

@@ -6,7 +6,7 @@ namespace SpatialLab;
 // Only groups containing a compressed child carry the side array. Word zero selects packed
 // ranks; each selected rank uses the same two prefix words as a compressed sibling slot.
 // The ordinary columns keep immediate logical masks, and each link stays in its original rank.
-internal sealed class PathColumns(ulong[] masks, object[] links, ulong[] words) : ParentColumns(masks, null, links, false)
+internal sealed class PathColumns(ulong[] masks, object[] links, ulong[] words) : ParentColumns(masks, null, links, false, true)
 {
     public long PrefixBytes => words.Length * sizeof(ulong);
 
@@ -28,14 +28,17 @@ internal sealed class PathColumns(ulong[] masks, object[] links, ulong[] words) 
 
     public void AccountPaths(SnapshotAccounting accounting) => accounting.ColumnPaths(words);
 
-    public static ParentColumns Create(Span<SiblingNode> nodes, ParentColumns? prior, ref TreeUpdateWork work)
+    public static ParentColumns Create(Span<SiblingNode> nodes, ParentColumns? prior, ref TreeUpdateWork work, bool awareness)
     {
         ulong ranks = 0;
+        bool descendant = false;
         for (int i = 0; i < nodes.Length; i++)
             if (PathPrefix.IsEncoded(nodes[i]))
                 ranks |= 1UL << i;
+            else if (awareness && !descendant)
+                descendant = nodes[i].Children is ParentColumns { ContainsCompression: true };
         if (ranks == 0)
-            return ParentColumns.Create(nodes, TreePageMode.ParentPacked, prior, ref work);
+            return ParentColumns.Create(nodes, TreePageMode.ParentPacked, prior, ref work, containsCompression: descendant);
 
         var oldWords = (prior as PathColumns)?.Words;
         bool reuse = oldWords is not null && oldWords[0] == ranks;
@@ -103,12 +106,17 @@ internal readonly record struct ColumnPathCursor(object Group) : ITreeCursor<Col
         return new(branch.Children);
     }
 
-    public static BrickEntry Find(Array root, GridPoint brick, int remaining)
+    public static BrickEntry Find(Array root, GridPoint brick, int remaining) => Find<int>(root, brick, remaining);
+    public static BrickEntry FindWithHandoffs(Array root, GridPoint brick, int remaining) => Find<ColumnHandoff>(root, brick, remaining);
+
+    private static BrickEntry Find<TPolicy>(Array root, GridPoint brick, int remaining) where TPolicy : struct
     {
         var cursor = new ColumnPathCursor(root);
         int index = 0;
         while (remaining != 0)
         {
+            if (typeof(TPolicy) == typeof(ColumnHandoff) && cursor.Group is ParentColumns { ContainsCompression: false } ordinary)
+                return ParentFieldCursor.Find(ordinary, brick, remaining, CompressedColumnWriter.Step, index);
             if (cursor.TryPath(index, out var prefix, out var endpoint))
             {
                 if (!prefix.Contains(brick, remaining))
@@ -144,6 +152,8 @@ internal readonly record struct ColumnPathCursor(object Group) : ITreeCursor<Col
     }
 }
 
+internal readonly struct ColumnHandoff;
+
 internal static class CompressedColumnWriter
 {
     internal const int Step = 2;
@@ -151,7 +161,7 @@ internal static class CompressedColumnWriter
     // Ordered edits expose one logical prefix head at a time. A unary scratch slot is
     // local, so successful re-condensation publishes no intermediate column group.
     public static SiblingNode Update(SiblingNode previous, ReadOnlySpan<BrickChange> edits, int remaining,
-        bool singleton, int level, ref int groups, ref TreeUpdateWork work)
+        bool singleton, int level, ref int groups, ref TreeUpdateWork work, bool awareness = false)
     {
         int step = Math.Min(remaining, Step), shift = remaining - step;
         uint mask = (uint)((1 << (3 * step)) - 1);
@@ -198,7 +208,7 @@ internal static class CompressedColumnWriter
                 end++;
             if (end != first)
             {
-                child = Update(child, edits[first..end], shift, singleton, level + step, ref groups, ref work);
+                child = Update(child, edits[first..end], shift, singleton, level + step, ref groups, ref work, awareness);
                 bool exists = child.Presence != 0;
                 if (exists != existed)
                 {
@@ -223,7 +233,7 @@ internal static class CompressedColumnWriter
 
         work.BranchGroupsWritten++;
         work.BranchSlotsWritten += written;
-        return new SiblingNode(presence, full, PathColumns.Create(slots[..written], old, ref work));
+        return new SiblingNode(presence, full, PathColumns.Create(slots[..written], old, ref work, awareness));
     }
 
     private static SiblingNode ReadSlot(ParentColumns columns, int rank) =>

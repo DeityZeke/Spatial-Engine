@@ -63,9 +63,9 @@ internal sealed partial class Campaign
             var view = world.Publish();
             var tree = view.Tree!;
             Check(tree.TryGetSibling(default, out var root), "page scan root");
-            var slot = root.Cursor.Branch(0);
-            while (slot.Children is SiblingNode[] upper)
-                slot = upper[0];
+            var slot = UpperPageGroups.Read(root.Group, 0);
+            while (slot.Children is Array upper && upper is SiblingNode[] or MixedSiblingNode[])
+                slot = UpperPageGroups.Read(upper, 0);
             var page = (TreePage)slot.Children;
             Check(page.Terminals == authored.Length && page.Branches == branches, "bound compact page scan");
             var memory = Memory(view, baseline);

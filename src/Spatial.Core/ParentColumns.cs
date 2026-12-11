@@ -11,15 +11,17 @@ internal class ParentColumns
     private readonly object[] _children;
     private readonly bool _tiled;
 
-    private protected ParentColumns(ulong[] presence, ulong[]? full, object[] children, bool tiled)
+    private protected ParentColumns(ulong[] presence, ulong[]? full, object[] children, bool tiled, bool containsCompression)
     {
         _presence = presence;
         _full = full;
         _children = children;
         _tiled = tiled;
+        ContainsCompression = containsCompression;
     }
 
     public int Count => _children.Length;
+    public bool ContainsCompression { get; }
     public object PresenceBacking => _presence;
     public object FullBacking => _full ?? _presence;
     public ReadOnlySpan<ulong> Presence => _tiled ? default : _presence.AsSpan(0, Count);
@@ -102,7 +104,7 @@ internal class ParentColumns
     }
 
     public static ParentColumns Create(ReadOnlySpan<SiblingNode> nodes, TreePageMode mode, ParentColumns? prior,
-        ref TreeUpdateWork work, ulong[]? paths = null)
+        ref TreeUpdateWork work, ulong[]? paths = null, bool containsCompression = false)
     {
         int count = nodes.Length;
         bool separate = mode == TreePageMode.ParentSeparate;
@@ -140,7 +142,7 @@ internal class ParentColumns
         work.PageArraysReused += (samePresence ? 1 : 0) + (separate && sameFull ? 1 : 0) + (sameReferences ? 1 : 0);
         work.PageBytesWritten += (samePresence ? 0 : presence.Length * 8) + (separate && !sameFull ? count * 8 : 0)
             + (sameReferences ? 0 : count * IntPtr.Size);
-        return paths is null ? new ParentColumns(presence, full, children, tiled) : new PathColumns(presence, children, paths);
+        return paths is null ? new ParentColumns(presence, full, children, tiled, containsCompression) : new PathColumns(presence, children, paths);
     }
 
     public void Account(SnapshotAccounting accounting)
@@ -202,9 +204,8 @@ internal readonly record struct ParentFieldCursor(object Group) : ITreeCursor<Pa
         return new ParentFieldCursor(branch.Link);
     }
 
-    public static BrickEntry Find(object group, GridPoint brick, int remaining, int maxStep)
+    public static BrickEntry Find(object group, GridPoint brick, int remaining, int maxStep, int index = 0)
     {
-        int index = 0;
         while (remaining != 0)
         {
             int step = Math.Min(remaining, maxStep);

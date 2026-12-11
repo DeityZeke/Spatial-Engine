@@ -20,9 +20,15 @@ internal sealed partial class Campaign
     {
         var parts = variant.Split('+');
         bool directColumnRoots = parts is [_, _, _, _, _, "DirectRoots"];
+        var awareness = parts switch
+        {
+            [_, _, _, _, _, "Track"] => CompressionAwareness.Track,
+            [_, _, _, _, _, "Handoff"] => CompressionAwareness.Handoff,
+            _ => CompressionAwareness.Disabled
+        };
         if (parts is not [var layout, var storage, var roots, var routing, var traversal, ..] ||
-            (parts.Length != 5 && !directColumnRoots))
-            throw new ArgumentException("Use Layout+Storage+Directory+Routing+Traversal, optionally followed by +DirectRoots.");
+            (parts.Length != 5 && !directColumnRoots && awareness == CompressionAwareness.Disabled))
+            throw new ArgumentException("Use Layout+Storage+Directory+Routing+Traversal, optionally followed by DirectRoots, Track or Handoff.");
         var backend = layout switch
         {
             "Octree" => ComparedBackend.Octree,
@@ -47,7 +53,9 @@ internal sealed partial class Campaign
         Run(group, backend, memoryMiB, maxResident, incremental: storage != "Packed", publicationStudy: true,
             pages: pages, directory: Enum.Parse<RootDirectoryMode>(roots), directoryStudy: true, compress: storage == "Compressed",
             pathStudy: group is "L" or "M" or "AO" or "AP" or "AQ" or "AR", acceleration: acceleration, rootStudy: true,
-            rayOptions: ParseTraversal(traversal), directColumnRoots: directColumnRoots);
+            rayOptions: ParseTraversal(traversal),
+            directColumnRoots: directColumnRoots || (ParentColumnWriter.UsesPaths(pages) && awareness != CompressionAwareness.Disabled),
+            awareness: awareness);
     }
 
     private void CompositionGrowth()

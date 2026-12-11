@@ -264,6 +264,13 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 2;
                 _scenarioLab.ShowDirectColumns();
             }
+            if (argument is "--subtree-pages" or "--subtree-pages-cleared" or "--subtree-columns")
+            {
+                tabs.CurrentTab = 2;
+                _scenarioLab.ShowSubtreeReaders(argument == "--subtree-columns");
+                if (argument == "--subtree-pages-cleared")
+                    _scenarioLab.PublishFirstEdit();
+            }
             if (argument is "--compose-routing" or "--compose-singleton")
             {
                 tabs.CurrentTab = 2;

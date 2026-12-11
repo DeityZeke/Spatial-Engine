@@ -1,0 +1,74 @@
+﻿{
+  "Runtime": ".NET 11.0.1",
+  "WordBytes": 8,
+  "SiblingStride": 24,
+  "MixedStride": 24,
+  "Repetitions": 32768,
+  "Rows": [
+    {
+      "Label": "FrozenG3",
+      "OrdinaryArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 408,
+        "Stride": 24
+      },
+      "MixedArray": null,
+      "ParentColumns": 48,
+      "PathColumns": 56,
+      "PackedNumericArray": {
+        "Header": 24,
+        "Count": 32,
+        "Bytes": 280,
+        "Stride": 8
+      },
+      "ReferenceArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 152,
+        "Stride": 8
+      },
+      "PrefixNumericArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 152,
+        "Stride": 8
+      }
+    },
+    {
+      "Label": "G3A",
+      "OrdinaryArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 408,
+        "Stride": 24
+      },
+      "MixedArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 408,
+        "Stride": 24
+      },
+      "ParentColumns": 48,
+      "PathColumns": 56,
+      "PackedNumericArray": {
+        "Header": 24,
+        "Count": 32,
+        "Bytes": 280,
+        "Stride": 8
+      },
+      "ReferenceArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 152,
+        "Stride": 8
+      },
+      "PrefixNumericArray": {
+        "Header": 24,
+        "Count": 16,
+        "Bytes": 152,
+        "Stride": 8
+      }
+    }
+  ]
+}

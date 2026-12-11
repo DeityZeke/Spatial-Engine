@@ -161,6 +161,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep grouped terminal reconstruction typed and inline where it recovers the existing slot bulk-brick path. Preserve the packed group cache validity boundary, exact summary representation and existing simple defaults.
 - Preserve the signed lattice, immutable publication and proof semantics as provisional contract candidates. Writer and snapshot entry points, physical profiles and consumer interfaces require separate R1.8 API decisions. [G3 selection guide](../docs/R1.7G3.md#workload-specific-configuration-guide).
 
+## R1.7G3A decisions
+
+- For opt-in upper-page tracking, the managed array type is the exact immutable compatibility certificate. `SiblingNode[]` is ordinary and `MixedSiblingNode[]` requires the aware reader. Both retain 24 B elements and full 64-way masks. Upper writers propagate summaries in the reconstruction pass and demote when they remove the last prefix.
+- For opt-in compressed columns, keep `_tiled` as a Boolean and put the descendant summary in existing padding. The measured wrapper sizes are 48 B and 56 B for `ParentColumns` and `PathColumns`. Type alone only detects immediate prefix rows for columns. The ordinary point reader accepts the existing rank at handoff.
+- Keep the G3 defaults and root dispatch. Preserve `Track` for the maintenance ablation and `Handoff` for explicit readers. A handoff preserves the original query state and logical work. Backing type initialization, local dispatch and optional diagnostics remain internal. See the [G3A report](../docs/R1.7G3A.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

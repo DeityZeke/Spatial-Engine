@@ -12,6 +12,7 @@ internal sealed partial class TreeSnapshot
     public TreePageMode Pages { get; }
     public bool Compress { get; }
     public bool DirectColumnRoots { get; }
+    public CompressionAwareness Awareness { get; }
     public bool HasPaths => Compress || ParentColumnWriter.UsesPaths(Pages) || Pages == TreePageMode.UpperCompressedPages;
     public RootAcceleration? Accelerator { get; }
     public RootDirectoryMode DirectoryMode => PartitionedSiblings?.Mode ?? PartitionedPacked?.Mode ?? RootDirectoryMode.Flat;
@@ -33,7 +34,7 @@ internal sealed partial class TreeSnapshot
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor> directory,
         long revision, TreePublication publication, int writtenGroups, TreePageMode pages, bool compress = false,
-        RootAcceleration? accelerator = null, bool directColumnRoots = false)
+        RootAcceleration? accelerator = null, bool directColumnRoots = false, CompressionAwareness awareness = CompressionAwareness.Disabled)
     {
         Lattice = lattice;
         Layout = layout;
@@ -41,6 +42,7 @@ internal sealed partial class TreeSnapshot
         Pages = pages;
         Compress = compress;
         DirectColumnRoots = directColumnRoots;
+        Awareness = awareness;
         Revision = revision;
         Accelerator = accelerator;
         (Bounds, Memory) = directory.Summary;
@@ -61,7 +63,7 @@ internal sealed partial class TreeSnapshot
 
     internal TreeSnapshot(DomainLattice lattice, TreeLayout layout, Dictionary<GridPoint, SiblingTreeRoot> roots,
         long revision, TreePublication publication, int writtenGroups = 0, TreePageMode pages = TreePageMode.None, bool compress = false,
-        RootAcceleration? accelerator = null, bool directColumnRoots = false)
+        RootAcceleration? accelerator = null, bool directColumnRoots = false, CompressionAwareness awareness = CompressionAwareness.Disabled)
     {
         Lattice = lattice;
         Layout = layout;
@@ -69,6 +71,7 @@ internal sealed partial class TreeSnapshot
         Pages = pages;
         Compress = compress;
         DirectColumnRoots = directColumnRoots;
+        Awareness = awareness;
         Revision = revision;
         Accelerator = accelerator;
         (Bounds, Memory) = Summarize<SiblingTreeRoot, SiblingCursor>(roots);
@@ -166,11 +169,17 @@ internal sealed partial class TreeSnapshot
     {
         var group = root.Group;
         if (Pages == TreePageMode.UpperCompressedPages && root.HasCompressedPaths)
-            return TreeReadStorage.Find<UpperPageCursor, SiblingNode>(new(group), brick, BrickDepth, MaxStep);
+            return Awareness switch
+            {
+                CompressionAwareness.Handoff => TreeReadStorage.Find<TrackedPageCursor<PageHandoff>, SiblingNode>(new(group), brick, BrickDepth, MaxStep),
+                CompressionAwareness.Track => TreeReadStorage.Find<TrackedPageCursor<TrackPageGroups>, SiblingNode>(new(group), brick, BrickDepth, MaxStep),
+                _ => TreeReadStorage.Find<UpperPageCursor, SiblingNode>(new(group), brick, BrickDepth, MaxStep)
+            };
         if (ParentColumnWriter.UsesPaths(Pages))
             return DirectColumnRoots && !root.HasCompressedPaths
                 ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
-                : ColumnPathCursor.Find(group, brick, BrickDepth);
+                : Awareness == CompressionAwareness.Handoff ? ColumnPathCursor.FindWithHandoffs(group, brick, BrickDepth)
+                    : ColumnPathCursor.Find(group, brick, BrickDepth);
         return ParentColumnWriter.UsesDirectPoints(Pages)
             ? ParentFieldCursor.Find(group, brick, BrickDepth, MaxStep)
             : ParentColumnWriter.Enabled(Pages)
@@ -206,7 +215,7 @@ internal sealed partial class TreeSnapshot
     [MethodImpl(MethodImplOptions.NoInlining)]
     private RegionResult ClassifyPage(SiblingTreeRoot root, GridPoint key, GridBounds footprint, int cap, int work) =>
         Pages == TreePageMode.UpperCompressedPages && root.HasCompressedPaths
-            ? Classify<UpperPageCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+            ? ClassifyUpper(root, key, footprint, cap, work)
             : ParentColumnWriter.UsesPaths(Pages)
                 ? Classify<ColumnPathCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
                 : ParentColumnWriter.UsesFieldTraversal(Pages)
@@ -214,6 +223,13 @@ internal sealed partial class TreeSnapshot
                     : ParentColumnWriter.Enabled(Pages)
                         ? Classify<ParentColumnCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
                         : Classify<PageCursor, PageBranch>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work);
+
+    private RegionResult ClassifyUpper(SiblingTreeRoot root, GridPoint key, GridBounds footprint, int cap, int work) => Awareness switch
+    {
+        CompressionAwareness.Handoff => Classify<TrackedPageCursor<PageHandoff>, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work),
+        CompressionAwareness.Track => Classify<TrackedPageCursor<TrackPageGroups>, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work),
+        _ => Classify<UpperPageCursor, SiblingNode>(new(root.Group), root.Bounds, root.Full, key, footprint, cap, work)
+    };
 
     private RegionResult Classify<TCursor, TBranch>(TCursor cursor, GridBounds rootBounds, bool full,
         GridPoint key, GridBounds footprint, int cap, int work)
@@ -246,7 +262,8 @@ internal sealed partial class TreeSnapshot
         where TCursor : struct, ITreeCursor<TCursor, TBranch>
         where TBranch : struct, ITreeBranch
     {
-        if (TCursor.HasPageSeam && BrickDepth - depth <= UpperPageWriter.PageSpan)
+        if (TCursor.HasSubtreeHandoff ? cursor.HasOrdinaryPageBacking
+            : TCursor.HasPageSeam && BrickDepth - depth <= UpperPageWriter.PageSpan)
             return Count<PageCursor, PageBranch>(cursor.AsPageCursor(), index, footprint, min, depth, full, cap, ref work, ref count);
         int shift = Lattice.MaxDepth - depth;
         if (full)

@@ -40,6 +40,8 @@ var tests = new (string Name, Action Run)[]
     ("Paged payload-only copy, immutable sharing and reader release", PagedTreeTests.PayloadOnlyCopyAndRelease),
     ("Upper compact-page paths preserve entry ranks, offsets and logical proof boundaries", UpperPageTests.PageSeams),
     ("Upper compact-page splits preserve immutable page ownership and reclamation", UpperPageTests.History),
+    ("Subtree compression summaries, reader handoffs and immutable history", SubtreeAwarenessTests.PropagationAndHistory),
+    ("Tracked upper and column groups reclaim after the last reader", SubtreeAwarenessTests.Reclamation),
     ("Partitioned directory signed extrema, ties and backing sharing", RootDirectoryTests.SignedExtremesAndSharing),
     ("Partitioned metadata and proof parity after seeded edits", RootDirectoryTests.SeededRecomputation),
     ("Partitioned publication revisions, reclamation and concurrent readers", RootDirectoryTests.TransactionsAndHistory),

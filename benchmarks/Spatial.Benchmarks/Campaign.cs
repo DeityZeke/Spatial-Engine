@@ -8,7 +8,7 @@ namespace SpatialLab;
 
 internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit, bool incremental, bool publicationStudy, TreePageMode pages,
     RootDirectoryMode directory, bool directoryStudy, bool compress, bool pathStudy, RootAccelerationMode acceleration, bool rootStudy,
-    UniformLayout? uniform, RayOptions rayOptions, bool directColumnRoots)
+    UniformLayout? uniform, RayOptions rayOptions, bool directColumnRoots, CompressionAwareness awareness)
 {
     private const int Samples = 5;
     private const int Warmups = 2;
@@ -19,10 +19,10 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     public static void Run(string group, ComparedBackend backend, int memoryMiB, int maxResident, bool incremental = false, bool publicationStudy = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool directoryStudy = false, bool compress = false, bool pathStudy = false,
         RootAccelerationMode acceleration = RootAccelerationMode.None, bool rootStudy = false, UniformLayout? uniform = null,
-        RayOptions rayOptions = RayOptions.Scalar, bool directColumnRoots = false)
+        RayOptions rayOptions = RayOptions.Scalar, bool directColumnRoots = false, CompressionAwareness awareness = CompressionAwareness.Disabled)
     {
         var worker = new Campaign(backend, memoryMiB * 1024L * 1024, incremental, publicationStudy, pages, directory, directoryStudy, compress, pathStudy,
-            acceleration, rootStudy, uniform, rayOptions, directColumnRoots);
+            acceleration, rootStudy, uniform, rayOptions, directColumnRoots, awareness);
         switch (group)
         {
             case "A": worker.Spacing(); break;
@@ -58,6 +58,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             case "AP": worker.CompressedColumnFanout(); break;
             case "AQ": worker.PageBoundaryWorkloads(); break;
             case "AR": worker.BoundPageScans(); break;
+            case "AT": worker.CompressionDistribution(); break;
             default: throw new ArgumentException("Unknown campaign group.", nameof(group));
         }
 
@@ -66,7 +67,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             Group = group, Backend = backend, Incremental = incremental, Pages = pages, Directory = directory, Compress = compress,
-            Acceleration = acceleration, UniformLayout = uniform, RayOptions = rayOptions, DirectColumnRoots = directColumnRoots, Samples, Warmups, Seed = KickoffFixture.Seed,
+            Acceleration = acceleration, UniformLayout = uniform, RayOptions = rayOptions, DirectColumnRoots = directColumnRoots, Awareness = awareness,
+            Samples, Warmups, Seed = KickoffFixture.Seed,
             Runtime = RuntimeInformation.FrameworkDescription, Architecture = RuntimeInformation.ProcessArchitecture,
             ProcessPeakWorkingSetBytes = process.PeakWorkingSet64, ProcessPeakPagedBytes = process.PeakPagedMemorySize64,
             DescriptorSizes = group == "H" ? new
@@ -83,7 +85,7 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     }
 
     private ComparisonWorld World(DomainLattice? lattice = null) =>
-        new(lattice ?? Lattice, backend, incremental, pages, directory, compress, acceleration, directColumnRoots);
+        new(lattice ?? Lattice, backend, incremental, pages, directory, compress, acceleration, directColumnRoots, awareness);
 
     private sealed record Result(string Case, int Axis, int Operations, string Checksum,
         double[] NsPerOp, double[] AllocatedBytesPerOp, object? Work, object? Memory);
@@ -227,6 +229,8 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
             Result = hit, Tree = new { tree.RootProbes, tree.NodeVisits, tree.MasksUsed, tree.ChildTests, tree.ChildIndices,
                 tree.Descents, tree.Ascents, tree.Terminals, tree.TerminalLoads, tree.LocalSteps, tree.Deepest, tree.Paths, tree.LogicalPathSteps, tree.ClipTests,
                 tree.PrefixMisses, tree.ReplayedPathSteps, tree.PathEndpoints,
+                tree.AwarePageRoots, tree.OrdinaryPageRoots, tree.AwarePageVisits, tree.OrdinaryPageVisits,
+                tree.SubtreeHandoffs, tree.HandoffChecks,
                 tree.RootTests, tree.MissingRoots, tree.IndexVisits, tree.IndexCandidates, tree.SkippedRoots, tree.SkippedParameter, tree.UsedRootIndex,
                 RootLookupDiagnosticNs = rootStudy ? (double?)ToNs(tree.RootLookupTicks) : null }, tree.EmptyParameter
         };

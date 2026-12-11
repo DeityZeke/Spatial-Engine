@@ -4,6 +4,12 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["r1.7g3a-size", var frozenCore])
+{
+    CompressionFootprint.Run(frozenCore);
+    return;
+}
+
 if (args is ["r1.2"])
 {
     PrimitiveRayBenchmarks.Run();

@@ -25,7 +25,8 @@ internal sealed class HierarchicalBrickGrid
 
     public HierarchicalBrickGrid(DomainLattice lattice, TreeLayout layout, bool incremental = false, TreePageMode pages = TreePageMode.None,
         RootDirectoryMode directory = RootDirectoryMode.Flat, bool compress = false,
-        RootAccelerationMode acceleration = RootAccelerationMode.None, bool directColumnRoots = false)
+        RootAccelerationMode acceleration = RootAccelerationMode.None, bool directColumnRoots = false,
+        CompressionAwareness awareness = CompressionAwareness.Disabled)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)TreeLayout.Wide64);
@@ -36,18 +37,21 @@ internal sealed class HierarchicalBrickGrid
             throw new ArgumentException("Compressed columns and upper-compressed pages require the 64-tree.", nameof(layout));
         if (directColumnRoots && !ParentColumnWriter.UsesPaths(pages))
             throw new ArgumentException("Direct column roots require compressed columns.", nameof(directColumnRoots));
+        ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)awareness, (uint)CompressionAwareness.Handoff);
+        if (awareness != CompressionAwareness.Disabled && pages != TreePageMode.UpperCompressedPages && !ParentColumnWriter.UsesPaths(pages))
+            throw new ArgumentException("Subtree awareness requires compressed columns or upper-compressed pages.", nameof(awareness));
         _incremental = incremental || compress || pages != TreePageMode.None;
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)acceleration, (uint)RootAccelerationMode.SpatialMidpoint);
         _acceleration = acceleration;
         if (directory == RootDirectoryMode.Flat)
             _published = _incremental
                 ? new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, SiblingTreeRoot>(), 0, default, pages: pages,
-                    compress: compress, directColumnRoots: directColumnRoots)
+                    compress: compress, directColumnRoots: directColumnRoots, awareness: awareness)
                 : new TreeSnapshot(lattice, layout, new Dictionary<GridPoint, PackedTreeRoot>(), 0, default);
         else
             _published = _incremental
                 ? new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<SiblingTreeRoot, SiblingCursor>(directory),
-                    0, default, 0, pages, compress, directColumnRoots: directColumnRoots)
+                    0, default, 0, pages, compress, directColumnRoots: directColumnRoots, awareness: awareness)
                 : new TreeSnapshot(lattice, layout, new PartitionedRootDirectory<PackedTreeRoot, PackedCursor>(directory), 0, default);
     }
 
@@ -194,7 +198,8 @@ internal sealed class HierarchicalBrickGrid
                 continue;
 
             int oldWritten = work.BranchGroupsWritten + work.TerminalGroupsWritten;
-            var next = SiblingTreeRoot.Update(prior, edits.AsSpan(0, count), rootMin, before.BrickDepth, before.MaxStep, before.Pages, before.Compress, ref work, trace);
+            var next = SiblingTreeRoot.Update(prior, edits.AsSpan(0, count), rootMin, before.BrickDepth, before.MaxStep,
+                before.Pages, before.Compress, ref work, trace, before.Awareness != CompressionAwareness.Disabled);
             if (next is not null)
                 copiedGroupsKept += work.BranchGroupsWritten + work.TerminalGroupsWritten - oldWritten;
             if (trace is not null)
@@ -203,6 +208,9 @@ internal sealed class HierarchicalBrickGrid
             ReplaceRoot<SiblingTreeRoot, SiblingCursor>(roots, partitions, key, prior, next, trace);
         }
 
+        if (before.Awareness != CompressionAwareness.Disabled && work.TerminalsChanged == 0)
+            return before;
+
         var accelerator = RootAcceleration.Update(_acceleration, before.Accelerator, membership, before.Lattice.MaxDepth, before.Revision + 1, trace);
         var publication = new TreePublication(0, 0, 0, work, DirtyRoots: _dirty.Count);
         if (partitions is not null)
@@ -210,7 +218,8 @@ internal sealed class HierarchicalBrickGrid
             var (next, directoryWork) = partitions.Complete();
             start = trace is null ? 0 : Stopwatch.GetTimestamp();
             var after = new TreeSnapshot(before.Lattice, before.Layout, next, before.Revision + 1,
-                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress, accelerator, before.DirectColumnRoots);
+                publication with { Directory = directoryWork }, copiedGroupsKept, before.Pages, before.Compress,
+                accelerator, before.DirectColumnRoots, before.Awareness);
             if (trace is not null)
                 trace.SnapshotCreateTicks += Stopwatch.GetTimestamp() - start;
             return after;
@@ -218,7 +227,7 @@ internal sealed class HierarchicalBrickGrid
 
         start = trace is null ? 0 : Stopwatch.GetTimestamp();
         var snapshot = new TreeSnapshot(before.Lattice, before.Layout, roots!, before.Revision + 1, publication, copiedGroupsKept,
-            before.Pages, before.Compress, accelerator, before.DirectColumnRoots);
+            before.Pages, before.Compress, accelerator, before.DirectColumnRoots, before.Awareness);
         if (trace is not null)
         {
             trace.SnapshotScanTicks += Stopwatch.GetTimestamp() - start;
