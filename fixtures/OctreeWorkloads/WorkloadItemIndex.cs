@@ -16,7 +16,7 @@ internal interface IWorkloadItemIndex
 }
 
 // Eight-way bucket tree. Child cubes have double-width loose bounds and each ID has one owner.
-internal sealed class LooseWorkloadOctree(WorkloadItem[] items) : IWorkloadItemIndex
+internal sealed partial class LooseWorkloadOctree(WorkloadItem[] items) : IWorkloadItemIndex
 {
     private const int SplitAt = 12;
     private const int MinWidth = 8;
@@ -156,13 +156,14 @@ internal sealed class LooseWorkloadOctree(WorkloadItem[] items) : IWorkloadItemI
 internal enum ItemDiscovery { Original, Present, Mask, Contained, Shape }
 
 internal sealed partial class PublishedItemBins(WorkloadItem[] items, bool hashDirectory,
-    ItemDiscovery discovery = ItemDiscovery.Original, bool pageBacking = false) : IWorkloadItemIndex
+    ItemDiscovery discovery = ItemDiscovery.Original, bool pageBacking = false, DistanceOptions? distanceOrder = null,
+    bool smallK = true, bool binary = false, bool compressed = false) : IWorkloadItemIndex
 {
     private const int Size = 8;
     private const int Depth = 10;
     private readonly Dictionary<GridPoint, List<int>> _bins = [];
-    private readonly HierarchicalBrickGrid _tree = new(new(Depth, Depth, Depth, Depth), TreeLayout.Wide64,
-        pages: pageBacking ? TreePageMode.TwoLevels : TreePageMode.ParentPackedPoints,
+    private readonly HierarchicalBrickGrid _tree = new(new(Depth, Depth, Depth, Depth), binary ? TreeLayout.Octree : TreeLayout.Wide64,
+        pages: compressed ? TreePageMode.ParentCompressedSingle : pageBacking ? TreePageMode.TwoLevels : TreePageMode.ParentPackedPoints,
         directory: hashDirectory ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat);
     private readonly List<int> _selection = [];
     private readonly WorkloadNearest _nearest = new();
@@ -172,6 +173,8 @@ internal sealed partial class PublishedItemBins(WorkloadItem[] items, bool hashD
     public void Add(int id)
     {
         var bin = Bin(items[id].Center);
+        if (distanceOrder.HasValue)
+            BrickCoordinates.ValidateCell(bin);
         if (!_bins.TryGetValue(bin, out var occupants))
         {
             _bins.Add(bin, occupants = []);
@@ -238,6 +241,12 @@ internal sealed partial class PublishedItemBins(WorkloadItem[] items, bool hashD
 
     public void Nearest(GridPoint center, int count, List<int> output, ref ItemQueryWork work)
     {
+        if (distanceOrder is { } options)
+        {
+            if (!NearestOrdered(center, count, output, ref work, options).IsExact)
+                throw new InvalidOperationException("The application nearest query exceeded its evidence or resource contract.");
+            return;
+        }
         for (int radius = Size; radius <= 16384; radius *= 2)
         {
             _selection.Clear();
@@ -267,6 +276,15 @@ internal sealed class WorkloadNearest
     private readonly PriorityQueue<int, (long Distance, int Id)> _best = new();
     public void Clear() => _best.Clear();
     public long Cutoff(int count) => _best.Count < count || !_best.TryPeek(out _, out var last) ? long.MaxValue : -last.Distance;
+
+    public void TraceOffer(int id, long distance, int count, ref ItemQueryWork work, NearestBaseline trace)
+    {
+        if (_best.Count < count)
+            trace.Inserts++;
+        else if (_best.TryPeek(out _, out var worst) && (-distance, -id).CompareTo(worst) > 0)
+            trace.Replacements++;
+        Offer(id, distance, count, ref work);
+    }
 
     public void Offer(int id, long distance, int count, ref ItemQueryWork work, bool countCandidate = true)
     {

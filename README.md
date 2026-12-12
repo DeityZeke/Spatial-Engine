@@ -29,6 +29,8 @@ The [R1.7H application campaign](docs/R1.7H.md) compares the kernel and its benc
 
 The [R1.7H1 retained-region campaign](docs/R1.7H1.md) replays those jobs with typed region traversal, caller-owned output and retained native authority.
 
+The [R1.7H2 distance-ordered campaign](docs/R1.7H2.md) compares exact nearest queries, sparse-root discovery and mixed operation costs across one million surface points and the existing object fixtures.
+
 ### Historical benchmark commands
 
 ```powershell

@@ -1,0 +1,22 @@
+{
+  "Checkpoint": "R1.7H2",
+  "Baseline": "4aaeee92e395f3ae964209374d21c0599bd958df",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 768, "TotalSeconds": 1200 },
+  "Jobs": {
+    "H01": "Point", "H02": "Box", "H03": "Radius", "H04": "Exact nearest",
+    "H05": "Ray", "H06": "LOS", "H07": "Collision", "H08": "Relocation and search",
+    "H09": "Frustum", "H10": "LOD", "H11": "Build", "H12": "Tunnel", "H13": "Binary sensor",
+    "H14": "Point-cloud partitions", "H15": "Moments", "H16": "Streaming", "H17": "Connectivity", "H18": "Mixed cycle"
+  },
+  "Campaign": [
+    { "Track": "objects", "Scene": "objects", "Sizes": [100, 1000], "Profiles": ["loose", "frozen-region-columns", "distance-near", "distance-sorted", "distance-best", "distance-mask"] },
+    { "Track": "objects", "Scene": "objects", "Sizes": [10000], "Profiles": ["loose", "frozen-region-columns", "distance-depth", "distance-near", "distance-sorted", "distance-best", "distance-local-best", "distance-seed", "distance-axes", "distance-mask", "distance-heap", "distance-pages", "distance-binary", "distance-compressed", "distance-hash"] },
+    { "Track": "objects", "Scene": "uniform", "Sizes": [10000], "Profiles": ["loose", "frozen-region-columns", "distance-sorted", "distance-best", "distance-mask"] },
+    { "Track": "objects", "Scene": "clustered", "Sizes": [10000], "Profiles": ["loose", "frozen-region-columns", "distance-sorted", "distance-best", "distance-mask"] },
+    { "Track": "objects", "Scene": "surface", "Sizes": [100000], "Profiles": ["loose", "frozen-region-columns", "distance-near", "distance-sorted", "distance-best", "distance-local-best", "distance-axes", "distance-mask", "distance-pages", "distance-binary", "distance-compressed"] },
+    { "Track": "voxels", "Scene": "standard", "Sizes": [1000], "Profiles": ["frozen-compact-pages-regions", "compact-pages-regions", "frozen-native-regions", "native-regions"] }
+  ],
+  "Runtime": [
+    { "Track": "objects", "Scene": "objects", "Size": 1000, "Profiles": ["loose", "distance-sorted", "distance-best", "distance-mask"] }
+  ]
+}

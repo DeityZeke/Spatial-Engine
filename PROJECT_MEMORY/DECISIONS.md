@@ -186,6 +186,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Compare root probing with resident enumeration using query extent and population. Keep the midpoint ray index on its established paths until a regional index experiment justifies a separate contract.
 - Keep exact payload predicates and associations with the consumer. Use AABB mask and containment controls as the strongest general match in H1, and keep optional sphere/frustum narrowing available as a measured ablation. See the [H1 report](../docs/R1.7H1.md).
 
+## R1.7H2 decisions
+
+- Keep exact object distance and identity independent of bin occupancy. Rank exact center distances first and IDs second. Preserve equal-bound work until the final distance and ID order is established.
+- Keep sorted near-first and the bounded best-first queue as internal controls. Treat local seeding, axes and cutoff masks as measured workload choices. Require an explicit incomplete outcome when scratch or work is exhausted or unavailable evidence can change the answer.
+- Keep optional root discovery tied to immutable membership. Use existing midpoint bounds as a distant-query control and carry its index construction, publication and history costs with the query results.
+- Keep object scratch single-owner and clear old backing from a reused frontier. H3 should define coherent payload ownership before making historical object-query claims. See the [H2 report](../docs/R1.7H2.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

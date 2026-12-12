@@ -16,6 +16,12 @@ if (args is ["r1.7h1-diagnostics", var diagnosticProfile, var diagnosticSize])
     return;
 }
 
+if (args is ["r1.7h2-diagnostics", var distanceProfile, var distanceSize, var distanceScene])
+{
+    Campaign.RunDistanceDiagnostics(distanceProfile, int.Parse(distanceSize), distanceScene);
+    return;
+}
+
 if (args is ["r1.7g3b-integrated", var profileVariant, var profile, var readers, var batches, var roots, var demand, var held, var hz])
 {
     var settings = new KernelSettings(Enum.Parse<KernelProfile>(profile), int.Parse(readers), int.Parse(batches),

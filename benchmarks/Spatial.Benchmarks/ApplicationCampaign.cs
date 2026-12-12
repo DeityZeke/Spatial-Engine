@@ -12,7 +12,7 @@ internal sealed partial class Campaign
     public static void RunApplication(string track, string profile, int size, string scene)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, 100_000);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, track == "distances" ? 1_000_000 : 100_000);
         var rows = new List<AppMeasurement>();
         if (track == "objects")
             MeasureObjects(rows, profile, size, scene);
@@ -22,6 +22,8 @@ internal sealed partial class Campaign
             MeasureCollisionPhases(rows, profile, size);
         else if (track == "regions")
             MeasureRegionStudy(rows, profile, size, scene);
+        else if (track == "distances")
+            MeasureDistances(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 
@@ -159,6 +161,19 @@ internal sealed partial class Campaign
         "region-pages" => new PublishedItemBins(items, false, ItemDiscovery.Contained, pageBacking: true),
         "region-hashed" => new PublishedItemBins(items, true, ItemDiscovery.Contained),
         "region-shape" => new PublishedItemBins(items, false, ItemDiscovery.Shape),
+        "distance-depth" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.DepthFirst)),
+        "distance-near" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.NearFirst)),
+        "distance-sorted" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.SortedChildren, ReuseAxes: true, SeedLocal: true)),
+        "distance-best" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst)),
+        "distance-seed" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, SeedLocal: true)),
+        "distance-local-best" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true, SeedBest: true)),
+        "distance-axes" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true)),
+        "distance-mask" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, CutoffMask: true, SeedLocal: true)),
+        "distance-heap" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true), smallK: false),
+        "distance-pages" => new PublishedItemBins(items, false, ItemDiscovery.Contained, true, new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true)),
+        "distance-binary" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true), binary: true),
+        "distance-compressed" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true), compressed: true),
+        "distance-hash" => new PublishedItemBins(items, true, ItemDiscovery.Contained, distanceOrder: new(DistanceOrder.BestFirst, ReuseAxes: true, SeedLocal: true)),
         _ => throw new ArgumentException($"Unknown item profile {profile}.")
     };
 

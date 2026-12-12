@@ -1,0 +1,13 @@
+{
+  "Checkpoint": "R1.7H2",
+  "Baseline": "4aaeee92e395f3ae964209374d21c0599bd958df",
+  "Limits": { "WorkerSeconds": 75, "WorkingSetMiB": 768, "TotalSeconds": 900 },
+  "Jobs": { "D01": "Distance, root, density and complete composition controls" },
+  "Campaign": [
+    { "Track": "distances", "Scene": "roots", "Sizes": [1, 100, 1000, 10000], "Profiles": ["root-scan", "root-seed", "midpoint"] },
+    { "Track": "distances", "Scene": "native", "Sizes": [1], "Profiles": ["native-occupancy"] },
+    { "Track": "distances", "Scene": "coincident", "Sizes": [2048], "Profiles": ["loose", "region-columns", "distance-best", "distance-sorted", "distance-heap"] },
+    { "Track": "distances", "Scene": "mixed", "Sizes": [1000, 10000], "Profiles": ["loose", "region-columns", "distance-sorted", "distance-best", "distance-mask"] },
+    { "Track": "distances", "Scene": "surface", "Sizes": [1000000], "Profiles": ["loose", "distance-sorted", "distance-best"] }
+  ]
+}

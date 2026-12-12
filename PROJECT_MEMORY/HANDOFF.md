@@ -1,10 +1,16 @@
 # Current state and handoff
 
-Updated 2026-12-11.
+Updated 2026-12-12.
 
 ## Last completed work
 
 The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
+
+R1.7H2 reached its review boundary. The [distance-ordered comparison](../docs/R1.7H2.md) freezes H1 at `4aaeee92e395f3ae964209374d21c0599bd958df`, records 86 passing correctness groups, 898 matched application pairs and 726 protected proofs, and extends the Godot nearest replay. Retained near-first and best-first readers use exact conservative distance bounds, explicit resource stops and strict greater-than pruning so equal-distance IDs remain eligible. The temporary frontier clears backing references before reuse. The native nearest-address screen preserves nearer unavailable coverage and handles inherited full regions analytically.
+
+Nearest eight improves from 44.905 to 6.164 µs at 10,000 objects, with loose at 5.363 µs. At 100,000 surface points sorted children take 4.669 µs against 410.844 µs for H1 and 4.159 µs for loose. At one million surface points best-first takes 5.356 µs versus 7.084 µs for loose. Local seeding and masks help small-k ordinary scenes, while an unseeded frontier avoids excess work in a seeded surface query. At 10,000 sparse roots the local seed wins the occupied query and the existing midpoint index wins distant queries at a substantial root-churn and history cost.
+
+For H3, hold the distance reader fixed and compare same-bin versus cross-bin movement, exact sidecar work, compact associations and coherent payload publication. Retain the coincident case, 133 bin lookups across eight masked queries and 6,356 B per mixed relocation cycle as controls. The complete 10,000-object mix takes 10.381 µs for H2 and 10.225 µs for loose, with distinct ownership costs. H3, H4, H5 and the provisional R1.8 occupancy API review are separate scopes.
 
 R1.7H1 reached its review boundary. The [retained region comparison](../docs/R1.7H1.md) freezes H at `36722978c9c8d3437d32ffed5cfb5e102ba3129a`, records 82 passing correctness groups and 726 frozen proofs, and adds the three-way Godot Octree comparison. Typed readers carry backing, rank and geometry across physical branches. Footprint masks, contained subtrees and terminal words eliminate repeated address resolution without adding persistent node fields. Compressed endpoints preserve omitted empty coverage, and native reads preserve inherited authority and unavailability.
 

@@ -1,0 +1,9 @@
+{
+    "ApplicationMatches":  898,
+    "DistanceWorkers":  93,
+    "DistanceDistinctProofs":  27,
+    "DiagnosticWorkers":  28,
+    "DiagnosticRows":  896,
+    "DiagnosticDistinctProofs":  64,
+    "WarmedRows":  112
+}
