@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SpatialWindBinaryDirectory)' == ''">
+    <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SpatialWindBinaryDirectory)' != ''">
+    <Reference Include="Spatial.Wind" HintPath="$(SpatialWindBinaryDirectory)/Spatial.Wind.dll" />
+    <Reference Include="Spatial.Core" HintPath="$(SpatialWindBinaryDirectory)/Spatial.Core.dll" />
+  </ItemGroup>
+</Project>

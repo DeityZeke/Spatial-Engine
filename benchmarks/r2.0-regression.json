@@ -1,0 +1,21 @@
+{
+  "Checkpoint": "R2.0",
+  "Baseline": "e7c707502953f53f2cfa43ac292c38c70d8d6f97",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 600 },
+  "Jobs": {
+    "API": "R1.8 public boundary",
+    "H01": "Point", "H05": "Closest ray", "H06": "Line of sight", "H10": "Selected regions",
+    "H11": "Sparse construction", "H12": "Tunnel edits", "H13": "Binary edits and availability",
+    "H15": "Regional moments", "H16": "Root streaming", "H17": "Local exploration", "H18": "Mixed application"
+  },
+  "Campaign": [
+    {
+      "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024],
+      "Profiles": ["frozen-lean-public", "lean-public", "frozen-compact-public", "compact-public", "frozen-uniform-public", "uniform-public"]
+    },
+    {
+      "Track": "voxels", "Scene": "standard", "Sizes": [10000],
+      "Profiles": ["frozen-hashed-pages-regions", "hashed-pages-regions", "frozen-native-hash256-regions", "native-hash256-regions"]
+    }
+  ]
+}

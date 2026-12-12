@@ -100,6 +100,8 @@ Track residency, activity, observation, preparation and consumption independentl
 
 ## Deferred consumer experiments
 
+- Compare direct evaluation to prepared repeated-center wind reads under independent consumers. Use stable source plus requested time, depth and sample mode as the validity context. Test the cheap constant path separately from texture and repeated logical resolution. Include full particle step time and a slow consumer that retains an older configuration. [R2.0 report](../docs/R2.0.md)
+
 - **Semantic volumes.** Test two nested regions and a third crossing region. Validate tags, deterministic rule precedence, influence composition, and changes after moving or removing one record. Compare coarse candidate indexing with exact shape membership. A single region record should cover many cells without per-cell copies.
 - **Physical containers.** Open a gate between two known-capacity tanks. Check conserved total amount across different resolutions and boundary changes. Keep capacity, quantity, partial fill, permeability and connectivity independently queryable. For a region with positive usable capacity, divide total filled volume by total usable capacity to compute its fill fraction. Compare ray medium segments with a geometric reference.
 - **Construction in a moving domain.** Rotate a populated assembly. Verify unchanged local addresses and compare transformed ray hits against a world-space reference. Then remove a connector and compare connectivity and aggregate mass properties with an independent rebuild. Keep rigid motion separate from edits to the local lattice.

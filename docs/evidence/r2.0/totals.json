@@ -1,0 +1,12 @@
+{
+    "WindWorkers":  159,
+    "CanonicalWorkers":  111,
+    "RuntimeWorkers":  48,
+    "WindProofs":  129,
+    "ConcurrentWorkers":  12,
+    "ProtectedWorkers":  20,
+    "ProtectedPairs":  72,
+    "FrozenResidentWorkers":  4,
+    "FrozenResidentProofs":  6,
+    "WarmAllocationRows":  0
+}

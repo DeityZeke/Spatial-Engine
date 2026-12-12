@@ -4,6 +4,12 @@ Updated 2026-12-12.
 
 ## Last completed work
 
+R2.0 reaches its review boundary. [Spatial.Wind](../docs/R2.0.md) is the first independent provider and uses R1.8's public lattice without requiring occupancy. Immutable constant, procedural and periodic XZ texture sources support explicit-time sampling. `WindField` changes logical evaluation depth as a value while keeping the source and texture shared. Direct continuous, direct logical-center and configured evaluation paths are distinct. Bulk calls write caller spans. A depth-30 horizontal slice can report a 2^60 addressable total while evaluating just the caller's bounded span.
+
+The non-friend integration passes with project references and compiled assemblies. The Godot **Wind** tab shows the same texture at evaluation depths 3, 5 and 9 with independent display density and advection clients. Release passes 102 correctness groups. Use the [compiled quick start](../docs/Wind-QuickStart.md) and the report's worker evidence before extending sampling or changing representations.
+
+The next review can authorize an R2.1 cadence and prepared regional comparison. Keep direct sampling as the baseline and test demand, reuse and allocation before adding caches. Occupancy-aware effects and local flow corrections retain their separate research scopes.
+
 R1.8 reaches its review boundary. The [provisional kernel report](../docs/R1.8.md) and [compiled quick start](../docs/SpatialKernel-QuickStart.md) expose `OccupancyWorld` and `OccupancyView` through Spatial.Core. Compact is the default. Lean has the directed and classification surface. Uniform supports coarse inherited authority and exact depth-30 totals. Compact and Uniform add addressed count, bounded caller-owned copying and occupied presence. Public proofs distinguish known miss, verified candidate and verified closest hit. Short proof limits retain profile-specific work units.
 
 The independent non-friend sample is verified through both project and binary references. Godot adds **Occupancy API** with acquired current and held view results and an earlier unavailable region. The full Release suite passes 98 groups. Pair public performance with the underlying profile and review bounded resource evidence before changing any hot path.

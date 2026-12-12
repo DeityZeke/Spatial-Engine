@@ -47,7 +47,9 @@ try {
     $entries = [Collections.Generic.List[object]]::new()
     $known = @{}
     $clock = [Diagnostics.Stopwatch]::StartNew()
-    $source = @(Get-ChildItem -Path src/Spatial.Core,fixtures,benchmarks/Spatial.Benchmarks -Recurse -File -Filter '*.cs' |
+    $sourceRoots = @('src/Spatial.Core','fixtures','benchmarks/Spatial.Benchmarks')
+    if (Test-Path -LiteralPath 'src/Spatial.Wind') { $sourceRoots += 'src/Spatial.Wind' }
+    $source = @(Get-ChildItem -Path $sourceRoots -Recurse -File -Filter '*.cs' |
         Where-Object FullName -NotMatch '[\\/]obj[\\/]' | ForEach-Object {
         @{ Path=$_.FullName.Substring($root.Length+1).Replace('\','/'); SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash }
     })

@@ -222,6 +222,14 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Use one staged writer per world or caller serialization. Historical reads safely overlap publication. Keep world and view ownership separate from experimental prepared ranges, arenas, payload directories and consumer clocks.
 - Review the provisional boundary with consumer evidence. Select the next workload or independent storage experiment separately. [R1.8 report](../docs/R1.8.md)
 
+## R2.0 decisions
+
+- Independent wind owns its source, takes explicit time, and uses Spatial.Core's domain-local geometry and addressing. Occupancy remains an optional future influence.
+- Keep backing, evaluation depth, consumer sampling depth, visual density and sample cadence independently adjustable. A stateless depth change is a value reconfiguration and shares the existing backing. Future stateful fields need their own migration policy.
+- Keep exact continuous and addressed-center sampling distinct from configured cell-center evaluation. Use bounded caller-owned output for large logical slices and retain the earlier field value to retain its configuration.
+- Use periodic nearest/bilinear horizontal textures with immutable copied values. Pattern drift changes sample coordinates and is independent from returned velocity. The particle client uses bounded explicit Euler advection with independent state.
+- Use measured complete consumer workloads to justify any prepared sampling. Preserve the direct baseline, pure caller time and immutable source identity. [R2.0 report](../docs/R2.0.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

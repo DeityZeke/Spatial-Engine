@@ -1,0 +1,26 @@
+{
+  "Checkpoint": "R2.0",
+  "Baseline": "e7c707502953f53f2cfa43ac292c38c70d8d6f97",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 900 },
+  "Jobs": {
+    "W01": "Source sampling, locality, time and backing creation",
+    "W02": "Logical depth, address conversion and bounded enumeration",
+    "W03": "Reusable bulk and scalar processing",
+    "W04": "Independent concurrent readers",
+    "W05": "Complete headless particle advection"
+  },
+  "Campaign": [
+    { "Track": "wind", "Scene": "sampling", "Sizes": [256], "Profiles": ["constant", "waves"] },
+    { "Track": "wind", "Scene": "sampling", "Sizes": [64, 128, 256, 512], "Profiles": ["nearest", "bilinear"] },
+    { "Track": "wind", "Scene": "granularity", "Sizes": [1024], "Profiles": ["bilinear"] },
+    { "Track": "wind", "Scene": "bulk", "Sizes": [1024, 16384, 65536, 262144, 1000000], "Profiles": ["bilinear"] },
+    { "Track": "wind", "Scene": "readers", "Sizes": [16384], "Profiles": ["readers-1", "readers-2", "readers-4", "readers-8"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [1000, 10000, 100000], "Profiles": ["direct-control", "constant", "waves", "bilinear", "discrete"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [1000000], "Profiles": ["direct-control", "bilinear"] }
+  ],
+  "Runtime": [
+    { "Track": "wind", "Scene": "sampling", "Size": 256, "Profiles": ["constant", "waves", "nearest", "bilinear"] },
+    { "Track": "wind", "Scene": "bulk", "Size": 65536, "Profiles": ["bilinear"] },
+    { "Track": "wind", "Scene": "particles", "Size": 100000, "Profiles": ["constant", "bilinear", "discrete"] }
+  ]
+}

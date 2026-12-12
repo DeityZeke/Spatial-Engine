@@ -28,8 +28,16 @@ public partial class LatticeViewer : Control
     private DoorLab _doorLab = null!;
     private ScenarioLab _scenarioLab = null!;
     private UniformLab _uniformLab = null!;
+    private WindLab? _windLab;
+    private Control? _windPage;
     private int _x;
     private int _z;
+
+    public override void _Process(double delta)
+    {
+        if (_windPage?.IsVisibleInTree() == true)
+            _windLab?.Frame(delta);
+    }
 
     public override void _Ready()
     {
@@ -224,15 +232,31 @@ public partial class LatticeViewer : Control
             if (tab == 9)
                 GetOccupancyLab();
         };
+        var windPage = new VBoxContainer { Name = "Wind" };
+        _windPage = windPage;
+        tabs.AddChild(windPage);
+        WindLab GetWindLab() => _windLab ??= new WindLab(windPage);
+        tabs.TabChanged += tab =>
+        {
+            if (tab == 10)
+                GetWindLab();
+        };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication(), GetOccupancyLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication(), GetOccupancyLab(), GetWindLab());
                 return;
             }
 
+            const string windPrefix = "--wind=";
+            if (argument.StartsWith(windPrefix, StringComparison.Ordinal) &&
+                int.TryParse(argument.AsSpan(windPrefix.Length), out int windDepth) && windDepth is >= 0 and <= DomainLattice.MaximumDepth)
+            {
+                tabs.CurrentTab = 10;
+                GetWindLab().Show(windDepth);
+            }
             const string stepPrefix = "--replay-step=";
             if (argument.StartsWith(stepPrefix, StringComparison.Ordinal)
                 && int.TryParse(argument.AsSpan(stepPrefix.Length), out int step))
@@ -444,7 +468,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication, OccupancyKernelLab occupancyLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication, OccupancyKernelLab occupancyLab, WindLab windLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -467,12 +491,13 @@ public partial class LatticeViewer : Control
         bool nativeDirectoryPassed = nativeDirectoryLab.Verify();
         bool mixedApplicationPassed = mixedApplication.Verify();
         bool occupancyPassed = occupancyLab.Verify();
+        bool windPassed = windLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && windPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees, coherent object publication, native directories, mixed application and the public occupancy API checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: occupancy labs, retained public occupancy and independent wind sampling and advection checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed} | wind {windPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

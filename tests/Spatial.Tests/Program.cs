@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Wind sources preserve velocity, authored texture interpolation and periodic drift", WindTests.Sources),
+    ("Wind evaluation depth preserves backing and signed anisotropic address semantics", WindTests.Granularity),
+    ("Wind bulk reads are bounded and concurrent over retained configurations", WindTests.BulkAndReaders),
+    ("Wind advection preserves analytical displacement, wrap and deterministic initialization", WindTests.Particles),
     ("Recursive parent columns preserve occupancy, proofs, and immutable backing", ParentColumnTests.Kernel),
     ("Field-aware masks, traversal traces and singleton residency transitions", ParentColumnTests.Refinements),
     ("Prepared numeric leaves preserve layout, chronology, and dependency identity", ParentColumnTests.Prepared),
