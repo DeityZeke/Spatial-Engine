@@ -1,0 +1,242 @@
+{
+  "Checkpoint": "R1.7H5",
+  "Baseline": "272c5bf97c7bc851ad9077c0ea73734c7d5fd53e",
+  "Lineage": {
+    "h": "36722978c9c8d3437d32ffed5cfb5e102ba3129a",
+    "h1": "4aaeee92e395f3ae964209374d21c0599bd958df",
+    "h2": "53881235c98cab40deebd5ace6abde384794a957",
+    "h3": "89f057e0931ed6df7445d22b10218b8424a256e8",
+    "h4": "272c5bf97c7bc851ad9077c0ea73734c7d5fd53e"
+  },
+  "Limits": {
+    "WorkerSeconds": 150,
+    "WorkingSetMiB": 1200,
+    "TotalSeconds": 1200
+  },
+  "Jobs": {
+    "H01": "Original H application contract",
+    "H02": "Original H application contract",
+    "H03": "Original H application contract",
+    "H04": "Original H application contract",
+    "H05": "Original H application contract",
+    "H06": "Original H application contract",
+    "H07": "Original H application contract",
+    "H08": "Original H application contract",
+    "H09": "Original H application contract",
+    "H10": "Original H application contract",
+    "H11": "Original H application contract",
+    "H12": "Original H application contract",
+    "H13": "Original H application contract",
+    "H14": "Original H application contract",
+    "H15": "Original H application contract",
+    "H16": "Original H application contract",
+    "H17": "Original H application contract",
+    "H18": "Original H application contract",
+    "D01": "Exact nearest and H2 joint cycle"
+  },
+  "Campaign": [
+    {
+      "Track": "voxels",
+      "Scene": "standard",
+      "Sizes": [
+        100,
+        1000
+      ],
+      "Profiles": [
+        "mutable",
+        "pruned",
+        "brick-grid",
+        "compact-pages-regions",
+        "hashed-pages-regions",
+        "upper-hash-regions",
+        "packed-columns-regions",
+        "native-regions",
+        "native-hash64-regions",
+        "native-hash256-regions"
+      ]
+    },
+    {
+      "Track": "voxels",
+      "Scene": "standard",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "mutable",
+        "pruned",
+        "brick-grid",
+        "compact-pages-regions",
+        "hashed-pages-regions",
+        "upper-hash-regions",
+        "packed-columns-regions",
+        "native-regions",
+        "native-hash64-regions",
+        "native-hash256-regions",
+        "h:pruned",
+        "h:compact-pages",
+        "h:hashed-pages",
+        "h3:native-regions",
+        "h4:native-hash256-regions",
+        "hashed-pages-regions-coord",
+        "upper-midpoint-regions",
+        "native-hash256-regions-assoc"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "objects",
+      "Sizes": [
+        100,
+        1000
+      ],
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "objects",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash64",
+        "assoc-hash",
+        "distance-sorted",
+        "distance-best",
+        "distance-mask",
+        "h:item-bins",
+        "h:loose",
+        "h1:region-columns",
+        "h2:distance-mask",
+        "h3:assoc-coord"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "uniform",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "clustered",
+      "Sizes": [
+        1000,
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "surface",
+      "Sizes": [
+        100000
+      ],
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-terminal-best",
+        "h2:distance-sorted",
+        "h3:assoc-terminal-best"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "surface",
+      "Sizes": [
+        1000000
+      ],
+      "Profiles": [
+        "loose",
+        "distance-best",
+        "assoc-terminal-best"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "coincident",
+      "Sizes": [
+        2048
+      ],
+      "Profiles": [
+        "loose",
+        "distance-sorted",
+        "distance-best",
+        "distance-mask",
+        "assoc-terminal-best",
+        "assoc-coord"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "mixed",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash64",
+        "h2:distance-mask",
+        "h3:assoc-coord"
+      ]
+    }
+  ],
+  "Runtime": [
+    {
+      "Track": "voxels",
+      "Scene": "standard",
+      "Size": 1000,
+      "Profiles": [
+        "pruned",
+        "hashed-pages-regions",
+        "native-hash256-regions"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "mixed",
+      "Size": 10000,
+      "Profiles": [
+        "loose",
+        "assoc-coord",
+        "assoc-terminal"
+      ]
+    }
+  ],
+  "Sustained": {
+    "Profile": "Application",
+    "Readers": 4,
+    "Batches": 32768,
+    "Roots": 256,
+    "Demand": 64,
+    "Held": 8,
+    "Hz": 0,
+    "Profiles": [
+      "Wide64+TwoLevels+Flat+Dda+Scalar",
+      "Wide64+UpperCompressedPages+Hash256+Midpoint+Scalar+Handoff",
+      "NativePacked+Scalar"
+    ]
+  }
+}

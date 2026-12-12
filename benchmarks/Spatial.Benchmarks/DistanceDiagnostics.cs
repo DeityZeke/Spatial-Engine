@@ -13,7 +13,7 @@ internal sealed partial class Campaign
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(size, 100000);
-        var items = ItemWorkload.Scene(size, scene);
+        var items = AssociationItems(size, scene);
         var index = ItemIndex(profile, items);
         BuildIndex(index, items.Length);
         var centers = DistanceCenters(items);
@@ -25,7 +25,8 @@ internal sealed partial class Campaign
         index.Nearest(centers[0], 8, output, ref firstWork);
         double firstNs = ToNs(Stopwatch.GetTimestamp() - first);
         firstAlloc = GC.GetAllocatedBytesForCurrentThread() - firstAlloc;
-        foreach (int k in new[] { 1, 8, 16, 32 })
+        int[] counts = scene == "coincident" ? [1, 8, 16, 32, 128, size + 1] : [1, 8, 16, 32];
+        foreach (int k in counts)
         foreach (var (center, indexOfCenter) in centers.Select((p, i) => (p, i)))
         {
             output.Clear();
@@ -34,6 +35,15 @@ internal sealed partial class Campaign
             int[] expected = Enumerable.Range(0, size).OrderBy(id => WorkloadGeometry.Distance(center, items[id].Center))
                 .ThenBy(id => id).Take(k).ToArray();
             Check(output.SequenceEqual(expected), "nearest diagnostic canonical");
+            if (index is AssociationItemIndex compact)
+            {
+                rows.Add(new
+                {
+                    K = k, Center = indexOfCenter, Checksum = Hex(HashItems(output)), work.Regions, Payloads = work.PayloadReads,
+                    work.Candidates, HeldFrontier = compact.FrontierCapacity, HeldResults = compact.ResultCapacity
+                });
+                continue;
+            }
             output.Clear();
 
             if (index is PublishedItemBins bins && bins.DefaultDistanceOrder is { } order)
@@ -69,7 +79,7 @@ internal sealed partial class Campaign
             }
         }
         var warmed = new List<object>();
-        for (int k = 1; k <= 32; k = k == 1 ? 8 : k * 2)
+        foreach (int k in counts)
         {
             for (int i = 0; i < centers.Length; i++) Nearest(i, k);
             long allocated = GC.GetAllocatedBytesForCurrentThread();

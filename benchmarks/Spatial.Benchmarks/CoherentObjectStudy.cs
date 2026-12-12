@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace SpatialLab;
@@ -18,9 +18,9 @@ internal sealed partial class Campaign
         writer.Publish(setupTrace);
         double setupNs = ToNs(Stopwatch.GetTimestamp() - setupStart);
         setupAllocated = GC.GetAllocatedBytesForCurrentThread() - setupAllocated;
-        if (scene == "concurrent")
+        if (scene is "concurrent" or "sustained")
         {
-            MeasureCoherentConcurrent(rows, writer, handles, authored);
+            MeasureCoherentConcurrent(rows, writer, handles, authored, sustained: scene == "sustained");
             return;
         }
         if (scene == "prepared")

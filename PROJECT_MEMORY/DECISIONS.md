@@ -207,6 +207,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep observation identity tied to the applicable immutable root rather than the containing directory. Reuse caller-owned reader scratch and keep writer staging private.
 - Keep measured occupancy profiles workload-specific. Large local publications and historic streaming favor Hash256, concentrated shards can still copy the resident population, and flat leads the authored complete-replacement case. See the [H4 report](../docs/R1.7H4.md).
 
+## R1.7H5 decisions
+
+- Keep fixed-profile, best-per-job and ownership-matched results separate. Reuse the bounded conventional COW occupancy reference for equivalent retained-view comparisons. Use the whole-payload coherent object reference for object history. Keep the immediate conventional controls visible.
+- Choose explicit Hash256 for general sparse immutable occupancy and native Hash256 when inherited or uniform authority is important. Include root discovery construction and replacement in streaming comparisons. Flat remains a strong option for small populations and broad replacement.
+- Treat object locality, query output count, k, slot capacity and history depth as independent variables. Retain the measured payload reference-table scaling and keep any grouped directory proposal experimental.
+- Recommend reviewing R1.8 next. A targeted H5A study remains optional. Keep hierarchical arenas and grouped payload references as independent feasibility experiments after the provisional API boundary. See the [H5 report](../docs/R1.7H5.md) and [research ranking](../docs/R1.7H5-opportunities.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

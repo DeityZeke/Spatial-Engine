@@ -76,6 +76,8 @@ var tests = new (string Name, Action Run)[]
     ("Hierarchy axis setup preserves exact clipped intervals at signed extremes", TraversalReuseTests.AxisIntervals),
     ("Explicit analytical closest hits preserve logical work, proof gaps and immutable history", TraversalReuseTests.Proofs),
     ("Depth-30 diagnostic readers and publishers run on a bounded-stack thread", TraversalReuseTests.DepthAndStack),
+    ("Conventional copy-on-write occupancy preserves pruning, history and exact ray proofs", ApplicationCompositionTests.RetainedConventional),
+    ("Fixed H5 application compositions preserve independent directed and region proofs", ApplicationCompositionTests.FixedComposition),
     ("Conventional mutable and pruned octrees match signed occupancy and exact ray proofs", ConventionalWorkloadTests.Occupancy),
     ("Loose object buckets and published bins match repeated identities, nearest ties and collision pairs", ConventionalWorkloadTests.Items),
     ("Retained region readers preserve exact cells, logical LOD, availability and stop reasons", RegionReaderTests.Geometry),

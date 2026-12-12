@@ -1,0 +1,338 @@
+{
+    "Checkpoint":  "R1.7H5",
+    "Baseline":  "272c5bf97c7bc851ad9077c0ea73734c7d5fd53e",
+    "Lineage":  {
+                    "h":  "36722978c9c8d3437d32ffed5cfb5e102ba3129a",
+                    "h1":  "4aaeee92e395f3ae964209374d21c0599bd958df",
+                    "h2":  "53881235c98cab40deebd5ace6abde384794a957",
+                    "h3":  "89f057e0931ed6df7445d22b10218b8424a256e8",
+                    "h4":  "272c5bf97c7bc851ad9077c0ea73734c7d5fd53e"
+                },
+    "Limits":  {
+                   "WorkerSeconds":  150,
+                   "WorkingSetMiB":  1200,
+                   "TotalSeconds":  1200
+               },
+    "Jobs":  {
+                 "H01":  "Targeted H5 diagnostic and ownership replay",
+                 "H05":  "Targeted H5 diagnostic and ownership replay",
+                 "H06":  "Targeted H5 diagnostic and ownership replay",
+                 "H10":  "Targeted H5 diagnostic and ownership replay",
+                 "H11":  "Targeted H5 diagnostic and ownership replay",
+                 "H12":  "Targeted H5 diagnostic and ownership replay",
+                 "H13":  "Targeted H5 diagnostic and ownership replay",
+                 "H15":  "Targeted H5 diagnostic and ownership replay",
+                 "H16":  "Targeted H5 diagnostic and ownership replay",
+                 "H17":  "Targeted H5 diagnostic and ownership replay",
+                 "H18":  "Targeted H5 diagnostic and ownership replay",
+                 "D01":  "Targeted H5 diagnostic and ownership replay",
+                 "A03":  "Targeted H5 diagnostic and ownership replay",
+                 "A04":  "Targeted H5 diagnostic and ownership replay",
+                 "N04":  "Targeted H5 diagnostic and ownership replay",
+                 "E05":  "Targeted H5 diagnostic and ownership replay"
+             },
+    "Campaign":  [
+                     {
+                         "Track":  "voxels",
+                         "Scene":  "standard",
+                         "Sizes":  [
+                                       1000,
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "pruned-cow",
+                                          "pruned",
+                                          "hashed-pages-regions",
+                                          "native-hash256-regions"
+                                      ]
+                     },
+                     {
+                         "Track":  "evaluation",
+                         "Scene":  "selectivity",
+                         "Sizes":  [
+                                       10000,
+                                       100000
+                                   ],
+                         "Profiles":  [
+                                          "loose",
+                                          "assoc-coord",
+                                          "assoc-terminal",
+                                          "assoc-hash64"
+                                      ]
+                     },
+                     {
+                         "Track":  "evaluation",
+                         "Scene":  "payload-capacity",
+                         "Sizes":  [
+                                       10000,
+                                       100000,
+                                       1000000
+                                   ],
+                         "Profiles":  [
+                                          "cow32",
+                                          "cow128"
+                                      ]
+                     },
+                     {
+                         "Track":  "evaluation",
+                         "Scene":  "occupancy-ownership",
+                         "Sizes":  [
+                                       100,
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "pruned",
+                                          "pruned-cow",
+                                          "compact-pages",
+                                          "hashed-pages",
+                                          "native",
+                                          "native-hash64",
+                                          "native-hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "evaluation",
+                         "Scene":  "native-sparse",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash64",
+                                          "hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "evaluation",
+                         "Scene":  "native-full",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash64",
+                                          "hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "associations",
+                         "Scene":  "matrix",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "loose",
+                                          "distance-mask",
+                                          "assoc-fast",
+                                          "assoc-coord",
+                                          "assoc-terminal",
+                                          "assoc-terminal-eager",
+                                          "assoc-hash64"
+                                      ]
+                     },
+                     {
+                         "Track":  "associations",
+                         "Scene":  "retained",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "cow32",
+                                          "cow128",
+                                          "cow-full"
+                                      ]
+                     },
+                     {
+                         "Track":  "associations",
+                         "Scene":  "prepared",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "cow32"
+                                      ]
+                     },
+                     {
+                         "Track":  "associations",
+                         "Scene":  "concurrent",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "h3:cow32",
+                                          "cow32"
+                                      ]
+                     },
+                     {
+                         "Track":  "associations",
+                         "Scene":  "sustained",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "cow32",
+                                          "cow128"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "scale",
+                         "Sizes":  [
+                                       65536
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash64",
+                                          "hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "concentrated",
+                         "Sizes":  [
+                                       4096
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash64",
+                                          "hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "density",
+                         "Sizes":  [
+                                       4096
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash64",
+                                          "hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "mixed",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash64",
+                                          "hash256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "concurrent-one",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "flat",
+                                          "hash256",
+                                          "explicit256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "concurrent-two",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "hash256",
+                                          "explicit256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "concurrent",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "h4:hash256",
+                                          "flat",
+                                          "hash256",
+                                          "explicit256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "sustained",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "hash256",
+                                          "explicit256"
+                                      ]
+                     },
+                     {
+                         "Track":  "native-directory",
+                         "Scene":  "paced",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "hash256",
+                                          "explicit256"
+                                      ]
+                     },
+                     {
+                         "Track":  "distances",
+                         "Scene":  "roots",
+                         "Sizes":  [
+                                       1024,
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "root-scan",
+                                          "root-seed",
+                                          "midpoint"
+                                      ]
+                     },
+                     {
+                         "Track":  "distances",
+                         "Scene":  "native",
+                         "Sizes":  [
+                                       1
+                                   ],
+                         "Profiles":  [
+                                          "h4:native",
+                                          "native"
+                                      ]
+                     },
+                     {
+                         "Track":  "evaluation",
+                         "Scene":  "regional-ownership",
+                         "Sizes":  [
+                                       10000
+                                   ],
+                         "Profiles":  [
+                                          "hashed-pages",
+                                          "native-hash256",
+                                          "native"
+                                      ]
+                     }
+                 ],
+    "Runtime":  [
+                    {
+                        "Track":  "native-directory",
+                        "Scene":  "sustained",
+                        "Size":  10000,
+                        "Profiles":  [
+                                         "hash256"
+                                     ]
+                    },
+                    {
+                        "Track":  "associations",
+                        "Scene":  "sustained",
+                        "Size":  10000,
+                        "Profiles":  [
+                                         "cow32"
+                                     ]
+                    }
+                ]
+}

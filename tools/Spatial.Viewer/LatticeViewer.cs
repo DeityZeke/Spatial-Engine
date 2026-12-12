@@ -206,11 +206,21 @@ public partial class LatticeViewer : Control
                 GetNativeDirectoryLab();
         };
 
+        var applicationPage = new VBoxContainer { Name = "Mixed application" };
+        tabs.AddChild(applicationPage);
+        MixedApplicationLab? mixedApplication = null;
+        MixedApplicationLab GetMixedApplication() => mixedApplication ??= new MixedApplicationLab(applicationPage);
+        tabs.TabChanged += tab =>
+        {
+            if (tab == 8)
+                GetMixedApplication();
+        };
+
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication());
                 return;
             }
 
@@ -242,6 +252,11 @@ public partial class LatticeViewer : Control
             {
                 tabs.CurrentTab = 7;
                 GetNativeDirectoryLab().Show(argument[nativeDirectoryPrefix.Length..]);
+            }
+            if (argument == "--application-mixed")
+            {
+                tabs.CurrentTab = 8;
+                GetMixedApplication().ShowOpen();
             }
             const string scenarioPrefix = "--scenario=";
             if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)
@@ -411,7 +426,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -432,12 +447,13 @@ public partial class LatticeViewer : Control
         bool octreePassed = octreeLab.Verify();
         bool objectPassed = objectLab.Verify();
         bool nativeDirectoryPassed = nativeDirectoryLab.Verify();
+        bool mixedApplicationPassed = mixedApplication.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && objectPassed && nativeDirectoryPassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees, coherent object publication and native directories checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees, coherent object publication, native directories and mixed application checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

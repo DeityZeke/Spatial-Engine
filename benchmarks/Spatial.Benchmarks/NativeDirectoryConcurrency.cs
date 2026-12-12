@@ -5,9 +5,11 @@ namespace SpatialLab;
 
 internal sealed partial class Campaign
 {
-    private static void MeasureNativeConcurrency(List<AppMeasurement> rows, string profile, int size, int readers)
+    private static void MeasureNativeConcurrency(List<AppMeasurement> rows, string profile, int size, int readers, bool sustained = false, bool paced = false)
     {
-        const int waves = 64, writesPerWave = 64, readsPerWave = 512, retained = 8;
+        const int retained = 8;
+        int waves = sustained ? 512 : 64;
+        int writesPerWave = paced ? 1 : 64, readsPerWave = paced ? 128 : 512;
         var lattice = new DomainLattice(NativeDepth, NativeDepth, NativeDepth, NativeDepth);
         string storageProfile = profile switch { "flat" => "native", "hash256" => "native-hash256", "explicit256" => "hashed-pages",
             _ => throw new ArgumentException("Unknown concurrent profile.", nameof(profile)) };
@@ -109,6 +111,11 @@ internal sealed partial class Campaign
         long clock = Stopwatch.GetTimestamp();
         for (int wave = 0; wave < waves; wave++)
         {
+            if (paced)
+            {
+                var due = TimeSpan.FromSeconds((wave + 1) / 60d) - Stopwatch.GetElapsedTime(clock);
+                if (due > TimeSpan.Zero) Thread.Sleep(due);
+            }
             long batch = Stopwatch.GetTimestamp();
             barrier.SignalAndWait();
             if (faults.IsEmpty)
@@ -156,7 +163,7 @@ internal sealed partial class Campaign
         int total = reads.Length + writeTimes.Length + historyChecks.Sum();
         var work = new
         {
-            Readers = readers, Publications = writeTimes.Length, CurrentReads = reads.Length, HistoricalReads = historyChecks.Sum(),
+            Readers = readers, Publications = writeTimes.Length, CurrentReads = reads.Length, PaceHz = paced ? 60 : 0, Waves = waves, HistoricalReads = historyChecks.Sum(),
             WallNs = wall, CpuMs = cpuMs, ReaderRequestsPerSecond = reads.Length * 1e9 / wall,
             PublicationsPerSecond = writeTimes.Length * 1e9 / wall, WriteAllocatedBytes = writerBytes,
             ReadAllocatedBytes = readerAllocated.Sum(), GcCollections = collectionDelta, GcPauseMs = pause.TotalMilliseconds,

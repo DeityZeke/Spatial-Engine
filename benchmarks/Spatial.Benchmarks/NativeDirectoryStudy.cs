@@ -50,9 +50,9 @@ internal sealed partial class Campaign
 
     private static void MeasureNativeDirectory(List<AppMeasurement> rows, string profile, int size, string scene)
     {
-        if (scene is "concurrent" or "concurrent-one" or "concurrent-two")
+        if (scene is "concurrent" or "concurrent-one" or "concurrent-two" or "sustained" or "paced")
         {
-            MeasureNativeConcurrency(rows, profile, size, scene switch { "concurrent-one" => 1, "concurrent-two" => 2, _ => 4 });
+            MeasureNativeConcurrency(rows, profile, size, scene switch { "concurrent-one" => 1, "concurrent-two" => 2, _ => 4 }, sustained: scene == "sustained", paced: scene == "paced");
             return;
         }
 

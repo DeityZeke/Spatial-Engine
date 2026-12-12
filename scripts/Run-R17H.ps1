@@ -5,6 +5,7 @@ param(
     [ValidateRange(1,12)] [int] $Runs = 3,
     [string] $ReportPath = 'artifacts/r1.7h-workers.json',
     [string] $FrozenCheckout,
+    [hashtable] $FrozenLineage = @{},
     [switch] $NoBuild
 )
 
@@ -31,6 +32,18 @@ try {
         if ($LASTEXITCODE -ne 0 -or $frozenCommit -ne $jobs.Baseline) { throw 'Frozen checkout does not match the manifest.' }
         $frozenDll = (Resolve-Path (Join-Path $FrozenCheckout 'benchmarks/Spatial.Benchmarks/bin/Release/net11.0/Spatial.Benchmarks.dll')).Path
     }
+    $lineage = @{}
+    foreach ($name in $FrozenLineage.Keys) {
+        $path = $FrozenLineage[$name]
+        $revision = git -C $path rev-parse HEAD
+        if ($LASTEXITCODE -or !$jobs.Lineage.$name -or $revision -ne $jobs.Lineage.$name) {
+            throw "Frozen $name checkout does not match the manifest."
+        }
+        $lineage[$name] = @{
+            Commit = $revision
+            Dll = (Resolve-Path (Join-Path $path 'benchmarks/Spatial.Benchmarks/bin/Release/net11.0/Spatial.Benchmarks.dll')).Path
+        }
+    }
     $entries = [Collections.Generic.List[object]]::new()
     $known = @{}
     $clock = [Diagnostics.Stopwatch]::StartNew()
@@ -44,7 +57,13 @@ try {
         $start.FileName = (Get-Command dotnet -CommandType Application).Source
         $binary = $dll
         $build = 'Current'
-        if ($profile.StartsWith('frozen-')) {
+        if ($profile.Contains(':')) {
+            $name, $selected = $profile.Split(':',2)
+            if (!$lineage.ContainsKey($name)) { throw "Supply frozen lineage for $profile." }
+            $binary = $lineage[$name].Dll
+            $build = $lineage[$name].Commit
+            $arguments[2] = $selected
+        } elseif ($profile.StartsWith('frozen-')) {
             if (!$frozenDll) { throw "Supply -FrozenCheckout for $profile." }
             $binary = $frozenDll
             $arguments[2] = $profile.Substring(7)

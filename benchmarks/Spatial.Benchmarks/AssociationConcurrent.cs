@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 
@@ -7,9 +7,11 @@ namespace SpatialLab;
 internal sealed partial class Campaign
 {
     private static void MeasureCoherentConcurrent(List<AppMeasurement> rows, CoherentObjectWriter writer,
-        ObjectHandle[] handles, WorkloadItem[] authored)
+        ObjectHandle[] handles, WorkloadItem[] authored, bool sustained = false)
     {
-        const int readers = 4, waves = 16, perWaveWrites = 32, perWaveReads = 64, depth = 8;
+        const int readers = 4, perWaveWrites = 32, perWaveReads = 64, depth = 8;
+        int waves = sustained ? 384 : 16;
+        var writerHistory = new CoherentObjectView?[depth];
         var key = handles[0];
         var center = authored[0].Center;
         var box = WorkloadGeometry.Around(center, 96);
@@ -94,6 +96,7 @@ internal sealed partial class Campaign
         using var process = Process.GetCurrentProcess();
         var gc = Enumerable.Range(0, 3).Select(GC.CollectionCount).ToArray();
         var cpu = process.TotalProcessorTime;
+        var pause = GC.GetTotalPauseDuration();
         long allocation = GC.GetAllocatedBytesForCurrentThread();
         long clock = Stopwatch.GetTimestamp();
         for (int wave = 0; wave < waves; wave++)
@@ -108,6 +111,7 @@ internal sealed partial class Campaign
                         int index = wave * perWaveWrites + i;
                         long start = Stopwatch.GetTimestamp();
                         submitted[index + 1] = start;
+                        if (sustained) writerHistory[index % depth] = writer.Acquire();
                         writer.Move(key, movement[(index + 1) & 3]);
                         Check(writer.Publish().Revision == initial + index + 1, "write publication count");
                         writeTimes[index] = ToNs(Stopwatch.GetTimestamp() - start);
@@ -125,6 +129,7 @@ internal sealed partial class Campaign
         double wallNs = ToNs(Stopwatch.GetTimestamp() - clock);
         double cpuMs = (process.TotalProcessorTime - cpu).TotalMilliseconds;
         long writerBytes = GC.GetAllocatedBytesForCurrentThread() - allocation;
+        var pauseMs = (GC.GetTotalPauseDuration() - pause).TotalMilliseconds;
         var collections = Enumerable.Range(0, 3).Select(g => GC.CollectionCount(g) - gc[g]).ToArray();
         var reads = results.SelectMany(result => result.Ticks).ToArray();
         Array.Sort(reads);
@@ -133,6 +138,11 @@ internal sealed partial class Campaign
         var visibility = Enumerable.Range(1, writeTimes.Length).Where(i => observed[i] != 0)
             .Select(i => ToNs(observed[i] - submitted[i])).Order().ToArray();
         Check(visibility.Length > 0, "readers observed published revisions");
+        var storage = new ObjectBackingAccount();
+        writer.Acquire().Account(storage);
+        long current = storage.Total;
+        foreach (var prior in writerHistory) prior?.Account(storage);
+        Array.Clear(writerHistory);
         GC.Collect();
         GC.WaitForPendingFinalizers();
         GC.Collect();
@@ -149,13 +159,13 @@ internal sealed partial class Campaign
             ReadP99Ns = Percentile(reads, .99), WriteP50Ns = Percentile(writeTimes, .5),
             WriteP95Ns = Percentile(writeTimes, .95), WriteP99Ns = Percentile(writeTimes, .99),
             ReadAllocatedBytes = results.Sum(result => result.Allocation), WriteAllocatedBytes = writerBytes,
-            Collections = collections, Reclaimed = reclaimed
+            Collections = collections, GcPauseMs = pauseMs, Reclaimed = reclaimed
         };
         int requests = reads.Length + writeTimes.Length + work.HistoricalReads;
         rows.Add(new("A04", "four-readers-one-writer", authored.Length, requests,
             Hex(oracle.Aggregate(14695981039346656037UL, Mix)), [wallNs / requests],
             [(double)(writerBytes + work.ReadAllocatedBytes) / requests], work.ReadP95Ns, work.ReadP99Ns,
-            requests * 1e9 / wallNs, [cpuMs], work, null));
+            requests * 1e9 / wallNs, [cpuMs], work, new { StructuralBytes = current, AdditionalHistoryBytes = storage.Total - current }));
 
         static double Percentile(double[] samples, double p) => samples[(int)Math.Ceiling(samples.Length * p) - 1];
     }

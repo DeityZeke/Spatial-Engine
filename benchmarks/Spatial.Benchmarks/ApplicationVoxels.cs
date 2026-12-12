@@ -7,7 +7,8 @@ internal sealed partial class Campaign
     private static void MeasureVoxels(List<AppMeasurement> rows, string profile, int size)
     {
         bool compactObjects = profile.EndsWith("-assoc", StringComparison.Ordinal);
-        if (compactObjects)
+        bool coordinateObjects = profile.EndsWith("-coord", StringComparison.Ordinal);
+        if (compactObjects || coordinateObjects)
             profile = profile[..^6];
         bool retained = profile.EndsWith("-regions", StringComparison.Ordinal);
         if (retained)
@@ -30,8 +31,7 @@ internal sealed partial class Campaign
         MeasureApp(rows, "H01", "sparse-point", size, 1024, i => (ulong)sparseView.GetCell(SparsePoint(i)),
             i => (ulong)sparseOracle.GetCell(SparsePoint(i)), memory: islands.Memory);
 
-        VoxelRay[] sight = [DoorCorridorFixture.ObstructionRay, Ray(-14, 1.5, .5, 28), Ray(-14, .5, 2.5, 28),
-            Ray(-13, 2.5, 5.5, 25), Ray(-128, 3.5, 1.5, 256), new(new(-6.5, .5, -7), new(1, 0, 1), 20)];
+        var sight = MixedVoxelFixture.Sight.ToArray();
         foreach (var mode in Enum.GetValues<RayQuery>())
         {
             var checks = sight.Select(ray => Hash(roomOracle.Query(ray, mode))).ToArray();
@@ -103,9 +103,9 @@ internal sealed partial class Campaign
                 : application.Summarize(ground.World.Current.Classify, lattice, new(-16, 0, 0), 4)), _ => HashAggregate(aggregate),
             new { aggregate.Count, aggregate.Min, aggregate.Max, aggregate.Moments }, ground.Memory);
 
-        VoxelPatch[] streamIn = [new(new(-16_384, 0, 0), 2), new(new(-16_512, 0, 0), 2)];
-        VoxelPatch[] streamOut = streamIn.Select(p => p with { State = PointOccupancy.Empty }).ToArray();
-        var streamProbe = streamIn[1].Min;
+        var streamIn = MixedVoxelFixture.Stream(true);
+        var streamOut = MixedVoxelFixture.Stream(false);
+        var streamProbe = MixedVoxelFixture.StreamProbe;
         MeasureMutation("H16", "stream-in-retire-two-roots", islands.World, sparse, streamIn, streamOut,
             view => (ulong)view.GetCell(streamProbe), reference => (ulong)reference.GetCell(streamProbe), islands.Memory);
 
@@ -116,16 +116,16 @@ internal sealed partial class Campaign
             _ => (ulong)(retained ? application.Connected(roomView, nav, seed) : application.Connected(roomView.GetCell, nav, seed)), _ => (ulong)connected,
             new { Results = connected, Extent = nav }, room.Memory);
 
-        VoxelPatch[] localOpen = [new(default, 2, PointOccupancy.Empty), .. streamIn];
-        VoxelPatch[] localClose = [.. building.Where(patch => patch.Min.X >= 0 && patch.Min.X < 4 && patch.Min.Z >= 0 && patch.Min.Z < 4), .. streamOut];
+        var localOpen = MixedVoxelFixture.Edit(true, building);
+        var localClose = MixedVoxelFixture.Edit(false, building);
         var active = Create(building);
         var activeItems = ItemWorkload.Scene(100, "objects");
         var original = activeItems[0];
-        var moved = original with { Center = new(12, 0, 0) };
-        var objectIndex = ItemIndex(compactObjects ? "assoc-terminal" : profile is "mutable" or "pruned" ? "loose" : retained ? "region-columns" : "item-bins", activeItems);
+        var moved = original with { Center = MixedVoxelFixture.Relocated };
+        var objectIndex = ItemIndex(coordinateObjects ? "assoc-coord" : compactObjects ? "assoc-terminal" : profile is "mutable" or "pruned" or "pruned-cow" ? "loose" : retained ? "region-columns" : "item-bins", activeItems);
         BuildIndex(objectIndex, activeItems.Length);
         var objectQueries = new ItemWorkload(activeItems, objectIndex);
-        var activeBox = WorkloadGeometry.Around(default, 24);
+        var activeBox = MixedVoxelFixture.ActiveBox;
         MeasureMutation("H18", "active-edit-stream-objects-and-queries", active.World, building, localOpen, localClose,
             view =>
             {
@@ -178,7 +178,7 @@ internal sealed partial class Campaign
         ulong Sight(Func<VoxelRay, RayQuery, BrickRayResult> cast)
         {
             ulong hash = 14695981039346656037UL;
-            for (int i = 0; i < 48; i++) hash = Mix(hash, (ulong)cast(sight[i % sight.Length], RayQuery.Any).Proof);
+            for (int i = 0; i < MixedVoxelFixture.SightRays; i++) hash = Mix(hash, (ulong)cast(sight[i % sight.Length], RayQuery.Any).Proof);
             return hash;
         }
 
@@ -247,6 +247,12 @@ internal sealed partial class Campaign
         {
             var work = new OctreeRayWork();
             conventional.Query(ray, mode, work);
+            return new { work.RootTests, work.Branches, work.ChildTests, work.TerminalLoads };
+        }
+        if (view.Persistent is { } persistent)
+        {
+            var work = new OctreeRayWork();
+            persistent.Query(ray, mode, work);
             return new { work.RootTests, work.Branches, work.ChildTests, work.TerminalLoads };
         }
         var trace = new TreeRayTrace(0, 0, expandUniformAny: false);

@@ -1,7 +1,7 @@
 namespace SpatialLab;
 
 // Benchmark control with lazily allocated eight-child arrays and the common 4^3 fine terminal.
-internal sealed class ConventionalOccupancy(DomainLattice lattice, bool prune)
+internal sealed partial class ConventionalOccupancy(DomainLattice lattice, bool prune)
 {
     private sealed class Node(BrickEntry entry = default)
     {

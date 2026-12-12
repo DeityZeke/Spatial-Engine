@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 
 namespace SpatialLab;
 
@@ -36,6 +36,8 @@ internal sealed class AssociationItemIndex : IWorkloadItemIndex
             _coordinates = [];
     }
 
+    public int FrontierCapacity => _scratch.Regions.Capacity;
+    public int ResultCapacity => _scratch.ResultCapacity;
     public long FirstArrivals { get; private set; }
     public long LastDepartures { get; private set; }
     public long PresenceWrites { get; private set; }

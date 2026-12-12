@@ -9,6 +9,7 @@ Start with [Current state and handoff](HANDOFF.md) when resuming work. These not
 | [Ideas and experiments](IDEAS.md) | Specific fixtures, performance questions and future consumer experiments |
 | [R1.7G evaluation inventory](R1.7G_EVALUATION.md) | Absolute costs, complete workloads, compatibility, planned ablations and acceptance criteria |
 | [Future research](FUTURE_RESEARCH.md) | Provisional release, wind-first consumers, integrated simulation, domain composition, structural physics and rendering |
+| [Hierarchical arena-backed storage](HIERARCHICAL_ARENA_STORAGE.md) | Optional future storage, allocation, versioning and change-stream feasibility experiments |
 | [Hierarchical component composition](COMPONENT_COMPOSITION.md) | R2/R3 component condensation, relative storage, rebasing and aggregate cache dependencies |
 
 Update these notes after a material decision, completed checkpoint, useful experiment or change in local setup. Preserve the rationale and link to the relevant proposal, fixture, report or commit when available. Label estimates and ideas separately from measurements. If a decision changes, record the reason so the next review can recover the history.

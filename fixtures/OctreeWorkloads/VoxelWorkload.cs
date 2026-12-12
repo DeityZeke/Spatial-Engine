@@ -5,6 +5,7 @@ internal readonly record struct VoxelPatch(GridPoint Min, int Shift, PointOccupa
 internal sealed class VoxelWorkloadWorld
 {
     private readonly ConventionalOccupancy? _conventional;
+    private readonly ConventionalOccupancy.View.Writer? _persistent;
     private readonly ComparisonWorld? _explicit;
     private readonly BatchedUniformBrickGrid? _native;
 
@@ -14,6 +15,7 @@ internal sealed class VoxelWorkloadWorld
         switch (name)
         {
             case "mutable": case "pruned": _conventional = new(lattice, name == "pruned"); break;
+            case "pruned-cow": _persistent = new(lattice); break;
             case "native": case "native-hash64": case "native-hash256":
                 var directory = name == "native-hash64" ? RootDirectoryMode.Hash64
                     : name == "native-hash256" ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat;
@@ -23,6 +25,10 @@ internal sealed class VoxelWorkloadWorld
             case "incremental-octree": _explicit = new(lattice, ComparedBackend.Octree, incremental: true); break;
             case "compact-pages": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels); break;
             case "upper-handoff": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.UpperCompressedPages, awareness: CompressionAwareness.Handoff); break;
+            case "upper-hash": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.UpperCompressedPages,
+                directory: RootDirectoryMode.Hash256, awareness: CompressionAwareness.Handoff); break;
+            case "upper-midpoint": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.UpperCompressedPages,
+                directory: RootDirectoryMode.Hash256, acceleration: RootAccelerationMode.SpatialMidpoint, awareness: CompressionAwareness.Handoff); break;
             case "packed-columns": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.ParentPackedPoints); break;
             case "hash64-pages": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels, directory: RootDirectoryMode.Hash64); break;
             case "hashed-pages": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels, directory: RootDirectoryMode.Hash256); break;
@@ -33,7 +39,7 @@ internal sealed class VoxelWorkloadWorld
 
     public DomainLattice Lattice { get; }
     public bool Historical => _conventional is null;
-    public VoxelWorkloadView Current => new(_conventional, _explicit?.Published ?? default, _native?.Published);
+    public VoxelWorkloadView Current => new(_conventional, _explicit?.Published ?? default, _native?.Published, _persistent?.Published);
 
     public void Apply(ReadOnlySpan<VoxelPatch> patches)
     {
@@ -43,6 +49,11 @@ internal sealed class VoxelWorkloadWorld
 
     private void Apply(VoxelPatch patch)
     {
+        if (_persistent is { } persistent)
+        {
+            persistent.Set(patch);
+            return;
+        }
         if (patch.Shift >= 2 && _conventional is not null)
         {
             _conventional.SetRegion(Lattice.ResolveFinest(patch.Min, Lattice.MaxDepth - patch.Shift), patch.State);
@@ -81,7 +92,9 @@ internal sealed class VoxelWorkloadWorld
 
     public void Publish()
     {
-        if (_native is not null)
+        if (_persistent is not null)
+            _persistent.Publish();
+        else if (_native is not null)
             _native.Publish();
         else
             _explicit?.Publish();
@@ -104,6 +117,15 @@ internal sealed class VoxelWorkloadWorld
                 older.Native?.Account(account);
             return (bytes, account.AccountedBytes - bytes, view.RootCount);
         }
+        if (_persistent is { } persistent)
+        {
+            var seen = new HashSet<object>(ReferenceEqualityComparer.Instance);
+            var view = persistent.Published;
+            long bytes = view.Account(seen), history = 0;
+            foreach (var old in held)
+                history += old.Persistent?.Account(seen) ?? 0;
+            return (bytes, history, view.RootCount);
+        }
         var current = _explicit!.Published;
         var slots = new SnapshotAccounting();
         Account(current, slots);
@@ -120,13 +142,13 @@ internal sealed class VoxelWorkloadWorld
     }
 }
 
-internal readonly record struct VoxelWorkloadView(ConventionalOccupancy? Conventional, ComparedSnapshot Explicit, UniformSnapshot? Native)
+internal readonly record struct VoxelWorkloadView(ConventionalOccupancy? Conventional, ComparedSnapshot Explicit, UniformSnapshot? Native, ConventionalOccupancy.View? Persistent = null)
 {
-    public long Revision => Native?.Revision ?? (Conventional is null ? Explicit.Revision : 0);
-    public PointOccupancy GetCell(GridPoint cell) => Conventional?.GetCell(cell) ?? Native?.GetCell(cell) ?? Explicit.GetCell(cell);
-    public RegionOccupancy Classify(CellAddress address) => Conventional?.Classify(address) ?? Native?.Classify(address).Occupancy
+    public long Revision => Native?.Revision ?? Persistent?.Revision ?? (Conventional is null ? Explicit.Revision : 0);
+    public PointOccupancy GetCell(GridPoint cell) => Conventional?.GetCell(cell) ?? Persistent?.GetCell(cell) ?? Native?.GetCell(cell) ?? Explicit.GetCell(cell);
+    public RegionOccupancy Classify(CellAddress address) => Conventional?.Classify(address) ?? Persistent?.Classify(address) ?? Native?.Classify(address).Occupancy
         ?? Explicit.Classify(address).Occupancy;
-    public BrickRayResult Query(VoxelRay ray, RayQuery query) => Conventional?.Query(ray, query) ?? Native?.Query(ray, query) ?? Explicit.Query(ray, query);
+    public BrickRayResult Query(VoxelRay ray, RayQuery query) => Conventional?.Query(ray, query) ?? Persistent?.Query(ray, query) ?? Native?.Query(ray, query) ?? Explicit.Query(ray, query);
 
     public RegionReadResult ReadRegion<TVisitor>(GridBounds bounds, ref TVisitor visitor, RegionReadTrace? trace = null)
         where TVisitor : IRegionVisitor, allows ref struct => Native is { } native

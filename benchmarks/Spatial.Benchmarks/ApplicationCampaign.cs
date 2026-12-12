@@ -12,7 +12,7 @@ internal sealed partial class Campaign
     public static void RunApplication(string track, string profile, int size, string scene)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, track == "distances" ? 1_000_000 : 100_000);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, track == "distances" || track == "evaluation" && scene == "payload-capacity" ? 1_000_000 : 100_000);
         var rows = new List<AppMeasurement>();
         if (track == "objects")
             MeasureObjects(rows, profile, size, scene);
@@ -26,6 +26,8 @@ internal sealed partial class Campaign
             MeasureAssociations(rows, profile, size, scene);
         else if (track == "native-directory")
             MeasureNativeDirectory(rows, profile, size, scene);
+        else if (track == "evaluation")
+            MeasureEvaluation(rows, profile, size, scene);
         else if (track == "distances")
             MeasureDistances(rows, profile, size, scene);
         else
