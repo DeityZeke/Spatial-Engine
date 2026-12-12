@@ -27,11 +27,21 @@ public static class WindAdvection
         var source = field.Source;
         var extent = ValidateStep(bounds, elapsedSeconds);
         WindField.ValidateBatch(0, 0, time, sampling);
+        if (sampling == WindSampling.Direct)
+        {
+            for (int i = 0; i < particles.Length; i++)
+            {
+                var p = particles[i];
+                particles[i] = Step(p, source.Read(p, time), bounds, extent, elapsedSeconds);
+            }
+            return;
+        }
+
+        var quantizer = field.Lattice.PrepareQuantization(field.EvaluationDepth);
         for (int i = 0; i < particles.Length; i++)
         {
             var p = particles[i];
-            var velocity = field.Read(source, p, time, sampling);
-            particles[i] = Step(p, velocity, bounds, extent, elapsedSeconds);
+            particles[i] = Step(p, WindField.ReadQuantized(source, quantizer, p, time), bounds, extent, elapsedSeconds);
         }
     }
 
@@ -43,6 +53,73 @@ public static class WindAdvection
             throw new ArgumentOutOfRangeException(nameof(velocity));
         for (int i = 0; i < particles.Length; i++)
             particles[i] = Step(particles[i], velocity, bounds, extent, elapsedSeconds);
+    }
+
+    /// <summary>Advances with a consumer-owned region at its explicitly bound sample time.</summary>
+    public static void AdvancePrepared(Span<DomainPoint> particles, WindRegionSampler region, DomainBounds bounds, double elapsedSeconds)
+    {
+        ArgumentNullException.ThrowIfNull(region);
+        _ = region.SampleTime;
+        var extent = ValidateStep(bounds, elapsedSeconds);
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var p = particles[i];
+            particles[i] = Step(p, region.Sample(p), bounds, extent, elapsedSeconds);
+        }
+    }
+
+    /// <summary>Diagnostic prepared advection with explicit lookup and source-work counters.</summary>
+    public static void AdvancePreparedTracked(Span<DomainPoint> particles, WindRegionSampler region, DomainBounds bounds,
+        double elapsedSeconds, ref WindPreparationWork work)
+    {
+        ArgumentNullException.ThrowIfNull(region);
+        _ = region.SampleTime;
+        var extent = ValidateStep(bounds, elapsedSeconds);
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var p = particles[i];
+            particles[i] = Step(p, region.SampleTracked(p, ref work), bounds, extent, elapsedSeconds);
+        }
+    }
+
+    /// <summary>Experimental discrete processing for coherent input. Reuses the source value of consecutive positions in one XZ cell.</summary>
+    public static void AdvanceCoherent(Span<DomainPoint> particles, WindField field, DomainBounds bounds, double time, double elapsedSeconds)
+    {
+        var source = field.Source;
+        if (!source.IsHeightIndependent)
+        {
+            Advance(particles, field, bounds, time, elapsedSeconds, WindSampling.Discrete);
+            return;
+        }
+        WindSource.ValidateTime(time);
+        var extent = ValidateStep(bounds, elapsedSeconds);
+        var quantizer = field.Lattice.PrepareQuantization(field.EvaluationDepth);
+        GridPoint previous = new(long.MinValue, 0, 0);
+        Vector3 velocity = default;
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var p = particles[i];
+            var cell = quantizer.GetHorizontalIndices(p);
+            if (cell != previous)
+            {
+                previous = cell;
+                velocity = source.Read(quantizer.GetCenter(cell), time);
+            }
+            particles[i] = Step(p, velocity, bounds, extent, elapsedSeconds);
+        }
+    }
+
+    internal static void AdvanceR20(Span<DomainPoint> particles, WindField field, DomainBounds bounds, double time, double elapsedSeconds)
+    {
+        var source = field.Source;
+        var extent = ValidateStep(bounds, elapsedSeconds);
+        WindSource.ValidateTime(time);
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var p = particles[i];
+            var center = field.Lattice.GetCenter(field.Lattice.Resolve(p, field.EvaluationDepth));
+            particles[i] = Step(p, source.Read(center, time), bounds, extent, elapsedSeconds);
+        }
     }
 
     private static DomainPoint Step(DomainPoint p, Vector3 velocity, DomainBounds bounds, DomainPoint extent, double elapsed) => new(

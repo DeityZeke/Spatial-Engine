@@ -255,7 +255,8 @@ public partial class LatticeViewer : Control
                 int.TryParse(argument.AsSpan(windPrefix.Length), out int windDepth) && windDepth is >= 0 and <= DomainLattice.MaximumDepth)
             {
                 tabs.CurrentTab = 10;
-                GetWindLab().Show(windDepth);
+                var options = OS.GetCmdlineUserArgs();
+                GetWindLab().Show(windDepth, options.Contains("--wind-held") ? "held" : options.Contains("--wind-sparse") ? "sparse" : "");
             }
             const string stepPrefix = "--replay-step=";
             if (argument.StartsWith(stepPrefix, StringComparison.Ordinal)

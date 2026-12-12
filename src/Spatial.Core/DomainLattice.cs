@@ -42,6 +42,28 @@ public sealed class DomainLattice
             ToFinestIndex(position.Z, _finestExponentZ)), depth);
     }
 
+    /// <summary>Returns the containing logical cell center without constructing an address or its bounds.</summary>
+    public DomainPoint QuantizeToCenter(DomainPoint position, int depth)
+    {
+        ValidateDepth(depth);
+        int shift = MaxDepth - depth;
+        return new(
+            CenterAxis(position.X, _finestExponentX, shift),
+            CenterAxis(position.Y, _finestExponentY, shift),
+            CenterAxis(position.Z, _finestExponentZ, shift));
+
+        static double CenterAxis(double value, int exponent, int shift) =>
+            Math.ScaleB((ToFinestIndex(value, exponent) >> shift) + 0.5, exponent + shift);
+    }
+
+    /// <summary>Prepares binary scale factors for repeated operations at one depth.</summary>
+    public LatticeQuantizer PrepareQuantization(int depth)
+    {
+        ValidateDepth(depth);
+        return new(this, depth, MaxDepth - depth,
+            Scale(1, 1, 1), GetCellSize(depth));
+    }
+
     public CellAddress ResolveFinest(GridPoint position, int depth)
     {
         ValidateDepth(depth);
@@ -165,12 +187,20 @@ public sealed class DomainLattice
 
     private static long ToFinestIndex(double coordinate, int exponent)
     {
-        double scaled = Math.ScaleB(coordinate, -exponent);
-        if (!double.IsFinite(scaled) || scaled < MinFinestCoordinate || scaled >= MaxFinestCoordinateExclusive)
-            throw new ArgumentOutOfRangeException(nameof(coordinate), "Coordinate is nonfinite or outside the lattice.");
+        return ToFinestIndexScaled(coordinate, Math.ScaleB(coordinate, -exponent));
+    }
 
+    internal static long ToFinestIndexScaled(double coordinate, double scaled)
+    {
+        ValidateFinestScale(scaled);
         // A negative subnormal may scale to zero. It still lies below the origin.
         return scaled == 0 && coordinate < 0 ? -1 : (long)Math.Floor(scaled);
+    }
+
+    internal static void ValidateFinestScale(double scaled)
+    {
+        if (!double.IsFinite(scaled) || scaled < MinFinestCoordinate || scaled >= MaxFinestCoordinateExclusive)
+            throw new ArgumentOutOfRangeException("coordinate", "Coordinate is nonfinite or outside the lattice.");
     }
 
     private void ValidateAddress(CellAddress address)

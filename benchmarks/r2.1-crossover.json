@@ -1,0 +1,14 @@
+{
+  "Checkpoint": "R2.1",
+  "Baseline": "8ca8650ec0572ce68bbb58d7b5796154657d2c25",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 800, "TotalSeconds": 300 },
+  "Jobs": { "Q03": "Focused depth-5 exact crossover replay" },
+  "Campaign": [
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-uniform",
+      "Sizes": [512, 1536, 2048, 4096],
+      "Profiles": ["direct-5", "packed-5", "lazy-5", "sparse-5"]
+    }
+  ]
+}

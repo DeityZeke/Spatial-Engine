@@ -32,13 +32,30 @@ revised.SamplePositions(points, time, results, WindSampling.Discrete);
 Ensure(results[0] == held && results[1] == revised.Evaluate(points[1], time), "caller-owned bulk output");
 Ensure(revised.SampleRootSlice(address.Root, 30, 0, 0, time, results).Total == (1L << 60), "bounded wide slice");
 
+var region = WindRegion.WholeRoot(address.Root.X, address.Root.Z, coarse.EvaluationDepth);
+var prepared = new WindRegionSampler(WindPreparationMode.LazyDense, 64, packHorizontal: true);
+Ensure(prepared.TryPrepare(coarse, region, time), "bounded preparation");
+WindPreparationWork work = default;
+Ensure(prepared.SampleTracked(location, ref work) == held, "first requested cell");
+Ensure(prepared.SampleTracked(location, ref work) == held && work.Hits == 1 && work.SourceEvaluations == 1, "exact reuse");
+var cadence = new WindRefreshCadence(.25);
+cadence.Select(time);
+var selection = cadence.Select(1.125);
+Ensure(selection.IsHeld && selection.SampleTime == time && prepared.Sample(location) == held, "explicit held cadence");
+Ensure(prepared.SampleExact(coarse, location, selection.RequestedTime) == coarse.Evaluate(location, selection.RequestedTime),
+    "exact reads use the requested time");
+var retained = new WindRegionSampler(WindPreparationMode.Sparse, 8, packHorizontal: true);
+Ensure(retained.TryPrepare(coarse.WithEvaluationDepth(9), WindRegion.WholeRoot(address.Root.X, address.Root.Z, 9), -3),
+    "independent preparation");
+Ensure(prepared.SampleTime == 1 && retained.SampleTime == -3, "independent times");
+
 var constant = coarse.WithSource(WindSource.Constant(new(2, 0, -4)));
 Span<DomainPoint> particle = stackalloc DomainPoint[1] { new(-4, 0, 2) };
 WindAdvection.Advance(particle, constant, new(new(-64, -1, -64), new(64, 1, 64)), time, .5);
 Ensure(particle[0] == new DomainPoint(-3, 0, 0), "analytical particle displacement");
 var weather = new WindField(lattice, WindSource.Procedural(new(new(4, 0, 1), new(2, 0, 1), .25, .25, 0)), 5);
 Ensure(weather.SampleSource(default, -1) == new Vector3(6, 0, 1), "independent earlier time");
-Console.WriteLine("PASS independent wind samples, shared depth changes, bounded output and advection.");
+Console.WriteLine("PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.");
 
 static void Ensure(bool condition, string context)
 {

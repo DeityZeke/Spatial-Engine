@@ -12,7 +12,7 @@ internal sealed partial class Campaign
     public static void RunApplication(string track, string profile, int size, string scene)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, track is "distances" or "wind" || track == "evaluation" && scene == "payload-capacity" ? 1_000_000 : 100_000);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, track is "distances" or "wind" or "wind-prepared" || track == "evaluation" && scene == "payload-capacity" ? 1_000_000 : 100_000);
         var rows = new List<AppMeasurement>();
         if (track == "objects")
             MeasureObjects(rows, profile, size, scene);
@@ -34,6 +34,8 @@ internal sealed partial class Campaign
             MeasureOccupancyApi(rows, profile, size, scene);
         else if (track == "wind")
             MeasureWind(rows, profile, size, scene);
+        else if (track == "wind-prepared")
+            MeasureWindPreparation(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 

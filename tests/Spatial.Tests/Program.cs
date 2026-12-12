@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Direct and prepared quantizers preserve signed lattice parity at every logical depth", WindPreparationTests.Quantization),
+    ("Wind regional reuse preserves context, coverage, packed velocity and bounded capacity", WindPreparationTests.Regions),
+    ("Independent cadence gives coherent held times, jumps, pause and refresh", WindPreparationTests.Cadence),
+    ("Independent prepared consumers and exact particle strategies preserve complete state", WindPreparationTests.Particles),
     ("Wind sources preserve velocity, authored texture interpolation and periodic drift", WindTests.Sources),
     ("Wind evaluation depth preserves backing and signed anisotropic address semantics", WindTests.Granularity),
     ("Wind bulk reads are bounded and concurrent over retained configurations", WindTests.BulkAndReaders),

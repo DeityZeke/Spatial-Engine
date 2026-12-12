@@ -1,0 +1,28 @@
+{
+    "ProjectReference":  [
+                             "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                             "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                             "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                             "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection."
+                         ],
+    "BinaryReference":  [
+                            "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                            "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                            "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                            "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection."
+                        ],
+    "CompiledQuickStart":  [
+                               "\u003c0.25, 0, 0.75\u003e",
+                               "\u003c0.265625, 0, 0.75\u003e",
+                               "\u003c0.75, 0, 0.125\u003e",
+                               "True",
+                               "\u003c0.265625, 0, 0.75\u003e"
+                           ],
+    "Dependencies":  [
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Wind.Sample/1.0.0",
+                         "Spatial.Wind/1.0.0.0"
+                     ],
+    "WindSha256":  "745B48268C82DC3E3420D4B0F10307193D54250B80AD05344A0AE40F795F78A3",
+    "CoreSha256":  "F8813999D9CF7FEBF78ADA9287A80E6A82C9F4F4BD4ADDDA94621451DC55DEF6"
+}

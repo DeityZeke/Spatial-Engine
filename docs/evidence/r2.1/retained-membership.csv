@@ -1,0 +1,7 @@
+Mode,Scenario,Size,FirstPassChanges,KeyBytes,AllocationPerPass,MedianNsPerPosition,MinNsPerPosition,MaxNsPerPosition
+recompute,stationary,100000,0,0,0,13.3730625,12.7855,14.6071875
+retained,stationary,100000,0,800000,0,1.725375,1.70475,1.83775
+recompute,small-motion,100000,4976,0,0,12.5853125,12.528,12.663875
+retained,small-motion,100000,4976,800000,0,2.75775,2.7009375,2.781375
+recompute,cross-cell,100000,100000,0,0,12.712875,12.634,14.06775
+retained,cross-cell,100000,100000,800000,0,14.076125,14.0200625,14.157625

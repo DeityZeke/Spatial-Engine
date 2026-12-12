@@ -1,0 +1,13 @@
+{
+    "WindWorkers":  321,
+    "CanonicalWorkers":  291,
+    "RuntimeWorkers":  30,
+    "WindProofs":  251,
+    "ExactParticlePairs":  49,
+    "FrozenWindWorkers":  18,
+    "FrozenWindPairs":  33,
+    "FrozenOccupancyWorkers":  20,
+    "FrozenOccupancyPairs":  72,
+    "ResidentWorkers":  4,
+    "ResidentProofs":  6
+}

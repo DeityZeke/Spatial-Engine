@@ -32,8 +32,17 @@ public readonly struct WindField
     public Vector3 Evaluate(DomainPoint position, double time) => Source.Sample(Center(position), time);
     public Vector3 EvaluateAtCenter(CellAddress address, double time) => Source.Sample(Center(address), time);
 
-    internal Vector3 Read(WindSource source, DomainPoint position, double time, WindSampling sampling) =>
-        source.Read(sampling == WindSampling.Direct ? position : Center(position), time);
+    internal static Vector3 ReadQuantized(WindSource source, LatticeQuantizer quantizer, DomainPoint position, double time)
+    {
+        if (source.Representation == WindRepresentation.Constant)
+        {
+            quantizer.ValidatePosition(position);
+            return source.Read(default, time);
+        }
+        var center = source.IsHeightIndependent
+            ? quantizer.QuantizeHorizontalToCenter(position) : quantizer.QuantizeToCenter(position);
+        return source.Read(center, time);
+    }
 
     /// <summary>Writes one result per input position in input order. The buffer must fit all inputs.</summary>
     public void SamplePositions(ReadOnlySpan<DomainPoint> input, double time, Span<Vector3> output, WindSampling sampling = WindSampling.Direct)
@@ -46,7 +55,8 @@ public readonly struct WindField
         }
         else
         {
-            for (int i = 0; i < input.Length; i++) output[i] = source.Read(Center(input[i]), time);
+            var quantizer = Lattice.PrepareQuantization(EvaluationDepth);
+            for (int i = 0; i < input.Length; i++) output[i] = ReadQuantized(source, quantizer, input[i], time);
         }
     }
 
@@ -85,7 +95,7 @@ public readonly struct WindField
         return new(count, total);
     }
 
-    private DomainPoint Center(DomainPoint position) => Lattice.GetCenter(Lattice.Resolve(position, EvaluationDepth));
+    private DomainPoint Center(DomainPoint position) => Lattice.QuantizeToCenter(position, EvaluationDepth);
 
     private DomainPoint Center(CellAddress address)
     {

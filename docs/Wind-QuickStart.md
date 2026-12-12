@@ -27,6 +27,21 @@ Span<DomainPoint> positions = stackalloc DomainPoint[2] { position, new(3, 0, 7)
 Span<Vector3> velocities = stackalloc Vector3[2];
 fine.SamplePositions(positions, simulationTime, velocities, WindSampling.Discrete);
 Console.WriteLine(velocities[0]);
+
+var region = WindRegion.WholeRoot(address.Root.X, address.Root.Z, coarse.EvaluationDepth);
+var prepared = new WindRegionSampler(WindPreparationMode.LazyDense, capacity: 64, packHorizontal: true);
+if (!prepared.TryPrepare(coarse, region, simulationTime))
+    throw new InvalidOperationException("The requested region exceeds preparation support.");
+var exact = prepared.SampleExact(coarse, position, simulationTime);
+if (exact != coarse.Evaluate(position, simulationTime))
+    throw new InvalidOperationException("Expected the same discrete sample.");
+
+var cadence = new WindRefreshCadence(intervalSeconds: .25);
+cadence.Select(simulationTime);
+WindSampleTime selection = cadence.Select(1.125);
+if (!selection.IsHeld || selection.SampleTime != prepared.SampleTime)
+    throw new InvalidOperationException("Expected an explicit held sample time.");
+_ = prepared.Sample(position); // Evaluate new cells at the same held time.
 ```
 
 The texture maps its two components to X and Z velocity, with zero Y velocity. The mapping repeats every 64 domain units per horizontal axis. At a drift of one domain unit per second toward +X, advancing time samples the same stored pattern one unit upstream. If the domain uses meters, reported velocity and drift are in meters per second.
@@ -41,6 +56,8 @@ The texture maps its two components to X and Z velocity, with zero Y velocity. T
 `SamplePositions` and `SampleAddresses` write in input order. Supply enough output for the input length. A bad coordinate can stop a batch after a valid prefix. To process a horizontal root slice with bounded work, use `SampleRootSlice` with an output span and a start index. It returns the number written and the theoretical count in that slice.
 
 Time belongs to the caller. Sampling the same configuration and time is repeatable. Keep a `WindField` value to use its original configuration and continue sharing the source. To switch the source, use `WithSource` and share the resulting field on your normal application publication boundary.
+
+`WindRegionSampler` is optional consumer-owned storage. Bind it to a logical rectangle, source, lattice, depth and sample time with `TryPrepare`. Serialize access to each sampler or give each consumer its own. `SampleExact` checks the requested time and configuration and falls back to direct evaluation on a mismatch. `Sample` uses the explicitly bound time, including new cells or out-of-region requests. Use a positive `WindRefreshCadence` interval only when the consumer accepts held-time approximation. Select each step on that consumer's simulation clock and bind to the returned `SampleTime`. [R2.1 contracts](R2.1.md)
 
 Run the [independent executable](../examples/Spatial.Wind.Sample/Program.cs) for the depth-switching, wide slice and particle checks.
 

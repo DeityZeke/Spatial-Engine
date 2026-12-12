@@ -1,0 +1,241 @@
+{
+  "Checkpoint": "R2.1",
+  "Baseline": "8ca8650ec0572ce68bbb58d7b5796154657d2c25",
+  "Limits": {
+    "WorkerSeconds": 150,
+    "WorkingSetMiB": 1200,
+    "TotalSeconds": 1200
+  },
+  "Jobs": {
+    "Q01": "Exact quantization and isolated wind evaluation",
+    "Q02": "Regional keys, refresh, cache hit and miss",
+    "Q03": "Exact whole-participant workloads",
+    "Q04": "Temporal fidelity and prepared cadence",
+    "Q05": "Independent consumers"
+  },
+  "Campaign": [
+    {
+      "Track": "wind-prepared",
+      "Scene": "quantize",
+      "Sizes": [
+        1024
+      ],
+      "Profiles": [
+        "constant",
+        "waves",
+        "nearest",
+        "bilinear"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "regional",
+      "Sizes": [
+        3,
+        5,
+        8,
+        9
+      ],
+      "Profiles": [
+        "dense",
+        "packed",
+        "lazy",
+        "sparse"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "regional",
+      "Sizes": [
+        30
+      ],
+      "Profiles": [
+        "sparse"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-uniform",
+      "Sizes": [
+        64,
+        256,
+        1024,
+        10000,
+        100000
+      ],
+      "Profiles": [
+        "direct-5",
+        "packed-5",
+        "lazy-5",
+        "sparse-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-uniform",
+      "Sizes": [
+        100000
+      ],
+      "Profiles": [
+        "legacy-5",
+        "dense-5",
+        "coherent-5",
+        "direct-3",
+        "packed-3",
+        "lazy-3",
+        "sparse-3",
+        "direct-6",
+        "packed-6",
+        "lazy-6",
+        "sparse-6",
+        "direct-7",
+        "packed-7",
+        "lazy-7",
+        "sparse-7",
+        "direct-8",
+        "packed-8",
+        "lazy-8",
+        "sparse-8",
+        "direct-9",
+        "packed-9",
+        "lazy-9",
+        "sparse-9"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-uniform",
+      "Sizes": [
+        1024
+      ],
+      "Profiles": [
+        "direct-30",
+        "sparse-30"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-uniform",
+      "Sizes": [
+        1000000
+      ],
+      "Profiles": [
+        "direct-5",
+        "packed-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-clustered",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "direct-5",
+        "packed-5",
+        "lazy-5",
+        "sparse-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-ordered",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "direct-5",
+        "coherent-5",
+        "packed-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-stationary",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "direct-5",
+        "packed-5",
+        "lazy-5",
+        "sparse-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-boundary",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "direct-5",
+        "packed-5",
+        "lazy-5",
+        "sparse-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-churn",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "direct-5",
+        "packed-5",
+        "lazy-5",
+        "sparse-5"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "temporal",
+      "Sizes": [
+        1024
+      ],
+      "Profiles": [
+        "constant",
+        "wave-slow",
+        "wave-fast",
+        "drift-slow",
+        "drift-fast"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "concurrent",
+      "Sizes": [
+        8192
+      ],
+      "Profiles": [
+        "direct-1",
+        "prepared-1",
+        "direct-4",
+        "held-direct-4",
+        "prepared-4"
+      ]
+    }
+  ],
+  "Runtime": [
+    {
+      "Track": "wind-prepared",
+      "Scene": "quantize",
+      "Size": 1024,
+      "Profiles": [
+        "bilinear"
+      ]
+    },
+    {
+      "Track": "wind-prepared",
+      "Scene": "particles-runtime",
+      "Size": 100000,
+      "Profiles": [
+        "legacy-5",
+        "direct-5",
+        "packed-5",
+        "lazy-5"
+      ]
+    }
+  ]
+}

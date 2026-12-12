@@ -1,0 +1,39 @@
+{
+  "Checkpoint": "R2.1",
+  "Baseline": "8ca8650ec0572ce68bbb58d7b5796154657d2c25",
+  "Limits": {
+    "WorkerSeconds": 150,
+    "WorkingSetMiB": 1200,
+    "TotalSeconds": 1200
+  },
+  "Jobs": {
+    "W02": "R2.0 logical-depth controls",
+    "W05": "R2.0 particle comparison"
+  },
+  "Campaign": [
+    {
+      "Track": "wind",
+      "Scene": "granularity",
+      "Sizes": [
+        1024
+      ],
+      "Profiles": [
+        "frozen-bilinear",
+        "bilinear"
+      ]
+    },
+    {
+      "Track": "wind",
+      "Scene": "particles",
+      "Sizes": [
+        100000
+      ],
+      "Profiles": [
+        "frozen-discrete",
+        "discrete",
+        "frozen-bilinear",
+        "bilinear"
+      ]
+    }
+  ]
+}

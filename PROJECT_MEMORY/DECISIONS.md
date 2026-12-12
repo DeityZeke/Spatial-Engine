@@ -230,6 +230,14 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Use periodic nearest/bilinear horizontal textures with immutable copied values. Pattern drift changes sample coordinates and is independent from returned velocity. The particle client uses bounded explicit Euler advection with independent state.
 - Use measured complete consumer workloads to justify any prepared sampling. Preserve the direct baseline, pure caller time and immutable source identity. [R2.0 report](../docs/R2.0.md)
 
+## R2.1 decisions
+
+- Deduplicate center reconstruction only after parity with the signed finest-grid contract. Use direct quantization for scalar discrete reads and hoist prepared power-of-two scales for repeated positions. Validate Y even for a height-independent source.
+- Keep regional preparation consumer-owned and single-owner. Verify source, lattice, region, depth and exact time before reuse. Texture identity alone is insufficient. Scope contextual indices to their bound rectangle.
+- Use optional dense float2 for horizontal texture output, float3 for general sources, and bitmap or bounded sparse preparation for measured demand. Report actual capacity, invalidation work, fallback and source evaluations.
+- Treat approximate held time as a consumer fidelity choice. Select it independently of spatial depth and integration cadence. Keep the whole region coherent at the selected time and refresh after explicit context invalidation or backward time.
+- Use complete exact and approximate workloads independently when selecting a strategy. Record negative high-depth, low-demand and concurrent findings. [R2.1 report](../docs/R2.1.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

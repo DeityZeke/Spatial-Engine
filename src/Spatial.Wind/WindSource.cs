@@ -28,6 +28,7 @@ public sealed class WindSource
 
     public WindRepresentation Representation { get; }
     public WindTexture? TextureBacking { get; }
+    internal bool IsHeightIndependent => Representation is WindRepresentation.Constant or WindRepresentation.Procedural or WindRepresentation.Texture;
 
     public static WindSource Constant(Vector3 velocity)
     {

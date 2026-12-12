@@ -4,6 +4,12 @@ Updated 2026-12-12.
 
 ## Last completed work
 
+R2.1 reaches its review boundary. The [quantization and preparation report](../docs/R2.1.md) records exact signed lattice parity, a shared direct center API, prepared quantization, and optional consumer-owned dense, lazy dense and bounded sparse wind. `WindField` and `WindSource` remain directly usable. Exact reuse verifies full context and time. An independently selected held cadence uses the same bound time for hits, new requests and fallback.
+
+At depth 5 with 100,000 particles, improved direct completes a matched step in 6.07 ms and packed dense in 3.08 ms including refresh. At depth 9 packed dense takes 14.34 ms and direct takes 6.24 ms. Use complete workload and coverage evidence before choosing preparation. Low cadence saves source reads and can accumulate meaningful velocity and trajectory error. Preserve the separate exact and approximate tables.
+
+The Godot Wind tab compares exact and held-time evaluation, prepared coverage, and instrumented work with independent refresh, integration and display controls. The non-friend sample and compiled [quick start](../docs/Wind-QuickStart.md) exercise the public APIs. Release passes 106 correctness groups. Next review may authorize R2.2 optional occupancy-aware wind and shelter.
+
 R2.0 reaches its review boundary. [Spatial.Wind](../docs/R2.0.md) is the first independent provider and uses R1.8's public lattice without requiring occupancy. Immutable constant, procedural and periodic XZ texture sources support explicit-time sampling. `WindField` changes logical evaluation depth as a value while keeping the source and texture shared. Direct continuous, direct logical-center and configured evaluation paths are distinct. Bulk calls write caller spans. A depth-30 horizontal slice can report a 2^60 addressable total while evaluating just the caller's bounded span.
 
 The non-friend integration passes with project references and compiled assemblies. The Godot **Wind** tab shows the same texture at evaluation depths 3, 5 and 9 with independent display density and advection clients. Release passes 102 correctness groups. Use the [compiled quick start](../docs/Wind-QuickStart.md) and the report's worker evidence before extending sampling or changing representations.
