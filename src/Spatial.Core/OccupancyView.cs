@@ -68,6 +68,9 @@ public readonly struct OccupancyView
 
     public bool SupportsRegionalCells => Backing is not BrickGridSnapshot;
 
+    /// <summary>Whether both acquired views refer to the same immutable publication.</summary>
+    public bool SharesPublicationWith(OccupancyView other) => _snapshot is not null && ReferenceEquals(_snapshot, other._snapshot);
+
     public PointOccupancy GetCell(GridPoint cell) => Backing switch
     {
         TreeSnapshot compact => compact.GetCell(cell),

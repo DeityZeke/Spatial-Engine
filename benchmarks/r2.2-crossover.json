@@ -1,0 +1,9 @@
+{
+  "Checkpoint": "R2.2",
+  "Baseline": "690bdabde6cd03176a54428f654c22a0d9f30943",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 1200, "TotalSeconds": 600 },
+  "Jobs": { "S02": "Low-demand exact shelter crossover" },
+  "Campaign": [
+    { "Track": "wind-shelter", "Scene": "uniform", "Sizes": [1, 4, 8, 16, 48, 80, 96], "Profiles": ["direct-5-9-Compact", "dense-5-9-Compact", "lazy-5-9-Compact"] }
+  ]
+}

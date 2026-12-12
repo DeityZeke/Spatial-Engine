@@ -1,0 +1,32 @@
+{
+  "Checkpoint": "R2.2",
+  "Baseline": "690bdabde6cd03176a54428f654c22a0d9f30943",
+  "Limits": { "WorkerSeconds": 120, "WorkingSetMiB": 1200, "TotalSeconds": 1800 },
+  "Jobs": { "S01": "Complete direct influence", "S02": "Particle processing, publication and fidelity", "S03": "Concurrent readers and writer" },
+  "Campaign": [
+    { "Track": "wind-shelter", "Scene": "direct", "Sizes": [16384], "Profiles": ["Lean", "Compact", "Uniform"] },
+    { "Track": "wind-shelter", "Scene": "fidelity", "Sizes": [4096], "Profiles": ["linear-3-9-Compact", "linear-5-9-Compact", "linear-7-9-Compact", "linear-9-9-Compact", "linear-5-5-Compact"] },
+    { "Track": "wind-shelter", "Scene": "uniform", "Sizes": [32, 64, 128, 256, 1000, 10000, 100000], "Profiles": ["direct-5-9-Compact", "dense-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "uniform", "Sizes": [1000, 10000, 100000], "Profiles": ["base-5-9-Compact", "linear-5-9-Compact", "geometry-5-9-Compact", "final-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "uniform", "Sizes": [1000], "Profiles": ["direct-3-9-Compact", "dense-3-9-Compact", "lazy-3-9-Compact", "direct-7-9-Compact", "dense-7-9-Compact", "lazy-7-9-Compact", "direct-9-9-Compact", "dense-9-9-Compact", "lazy-9-9-Compact", "direct-5-5-Compact", "direct-5-9-Lean", "direct-5-9-Uniform"] },
+    { "Track": "wind-shelter", "Scene": "base-fine", "Sizes": [1000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "clustered", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "dense-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "edge", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "mixed-height", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "boundary", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "mostly-clear", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "mostly-sheltered", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "magnitude", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "dense-5-9-Compact", "lazy-5-9-Compact", "final-5-9-Compact", "held-wind-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "rotate-slow", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "dense-5-9-Compact", "lazy-5-9-Compact", "held-wind-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "rotate-fast", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact", "held-wind-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "reverse", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "door", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "dense-5-9-Compact", "lazy-5-9-Compact", "held-geometry-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "distant", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "frequent", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact", "held-geometry-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "independent", "Sizes": [10000], "Profiles": ["direct-5-9-Compact", "lazy-5-9-Compact", "held-wind-5-9-Compact", "held-geometry-5-9-Compact", "held-both-5-9-Compact"] },
+    { "Track": "wind-shelter", "Scene": "concurrent", "Sizes": [100000], "Profiles": ["direct", "lazy"] }
+  ],
+  "Runtime": [
+    { "Track": "wind-shelter", "Scene": "runtime", "Size": 10000, "Profiles": ["base-5-9-Compact", "direct-5-9-Compact", "lazy-5-9-Compact"] }
+  ]
+}

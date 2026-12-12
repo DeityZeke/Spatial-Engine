@@ -57,6 +57,36 @@ var weather = new WindField(lattice, WindSource.Procedural(new(new(4, 0, 1), new
 Ensure(weather.SampleSource(default, -1) == new Vector3(6, 0, 1), "independent earlier time");
 Console.WriteLine("PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.");
 
+var room = new DomainLattice(7, 7, 7, 7);
+var occupancy = new OccupancyWorld(room, OccupancyProfile.Uniform);
+var incoming = WindSource.Constant(new(8, 1, 0));
+var prevailing = new WindField(room, incoming, 3);
+GridPoint doorway = new(7, 2, 2);
+occupancy.StageCell(doorway, true);
+var closed = occupancy.Publish();
+var geometry = new WindShelterGeometry(20, EvaluationDepth: 7, InspectionDepth: 7, Query: RayQuery.Closest);
+var policy = new WindShelterPolicy(.25f, WindShelterFalloff.Linear);
+var sheltered = new WindShelter(prevailing, closed, geometry, policy);
+DomainPoint downwind = new(12.5, 2.5, 2.5);
+var closedSample = sheltered.Sample(downwind, time);
+Ensure(closedSample.Evidence.ClosestDistance == 4.5 && closedSample.Velocity.Y == 1, "verified distance and vertical wind");
+occupancy.StageCell(doorway, false);
+Ensure(occupancy.Acquire().SharesPublicationWith(closed), "staged opening remains private");
+var opened = new WindShelter(prevailing, occupancy.Publish(), geometry, policy);
+var openedSample = opened.Sample(downwind, time);
+Ensure(openedSample.Evidence.Proof == RayProof.Miss && openedSample.Velocity == closedSample.BaseVelocity &&
+    sheltered.Sample(downwind, time) == closedSample && ReferenceEquals(incoming, opened.Wind.Source), "coherent publication and history");
+
+var openingLayer = new WindShelterLayer(WindShelterPreparation.OnDemand, RayQuery.Closest, 16);
+Ensure(openingLayer.TryPrepare(sheltered, new(0, 0, 12, 0, 4, 4), 2.5, closedSample.BaseVelocity, out _), "bounded shelter layer");
+WindShelterWork shelterWork = default;
+Ensure(openingLayer.SampleTracked(sheltered, downwind, time, ref shelterWork) == closedSample, "populate shelter layer");
+Ensure(openingLayer.SampleTracked(sheltered, downwind, time + 1, ref shelterWork) == closedSample && shelterWork.Hits == 1,
+    "exact geometric reuse across wind times");
+Ensure(openingLayer.SampleTracked(opened, downwind, time, ref shelterWork) == openedSample && shelterWork.Fallbacks == 1,
+    "new publication bypasses historical evidence");
+Console.WriteLine("PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.");
+
 static void Ensure(bool condition, string context)
 {
     if (!condition) throw new InvalidOperationException(context);

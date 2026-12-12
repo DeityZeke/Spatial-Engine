@@ -250,8 +250,9 @@ Write-Table $frozenRows 'frozen'
 Write-Table $residentRows 'resident'
 Write-Table $collisionRows 'collision-phases'
 $applicationJobs = @($app.Job | Sort-Object -Unique)
-if ('Application' -in $raw.Metadata.Suite -and $applicationJobs.Count -ne @($raw.Manifest.Jobs.PSObject.Properties).Count) {
-    throw 'A manifest job has no passing application observation'
+$missingJobs = @($raw.Manifest.Jobs.PSObject.Properties.Name | Where-Object { $_ -notin $applicationJobs })
+if ('Application' -in $raw.Metadata.Suite -and $missingJobs.Count) {
+    throw "Manifest jobs without a passing application observation: $($missingJobs -join ', ')"
 }
 $validation = [ordered]@{ Metadata=$raw.Metadata; Workers=$raw.Workers.Count; DistinctProofs=$proofs.Count
     WorkerStatus=@($raw.Workers | Group-Object Track,RuntimeMode,Status | Select-Object Count,Name)

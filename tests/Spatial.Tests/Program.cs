@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Shelter preserves physical upstream distances, height, anisotropy and signed face ownership", WindShelterTests.Geometry),
+    ("Shelter retains occupied, closest, missing and unresolved occupancy proofs", WindShelterTests.Proofs),
+    ("Prepared shelter preserves direction, height, query dependencies and historical door publications", WindShelterTests.PreparationAndHistory),
+    ("Sheltered particles maintain complete exact trajectories and independent historical readers", WindShelterTests.Consumer),
     ("Direct and prepared quantizers preserve signed lattice parity at every logical depth", WindPreparationTests.Quantization),
     ("Wind regional reuse preserves context, coverage, packed velocity and bounded capacity", WindPreparationTests.Regions),
     ("Independent cadence gives coherent held times, jumps, pause and refresh", WindPreparationTests.Cadence),

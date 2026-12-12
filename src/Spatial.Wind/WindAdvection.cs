@@ -5,6 +5,51 @@ namespace SpatialLab.Wind;
 /// <summary>Deterministic tracer initialization and explicit Euler advection in a periodic domain box.</summary>
 public static class WindAdvection
 {
+    /// <summary>Advances tracers through influenced wind using one acquired occupancy view for the entire step. No collision is applied.</summary>
+    public static void AdvanceSheltered(Span<DomainPoint> particles, WindShelter shelter, DomainBounds bounds, double windTime,
+        double elapsedSeconds, WindShelterLayer? layer = null)
+    {
+        WindShelterWork ignored = default;
+        AdvanceShelteredCore<WindShelterLayer.Untracked>(particles, shelter, bounds, windTime, elapsedSeconds, layer, ref ignored);
+    }
+
+    public static void AdvanceShelteredTracked(Span<DomainPoint> particles, WindShelter shelter, DomainBounds bounds, double windTime,
+        double elapsedSeconds, WindShelterLayer? layer, ref WindShelterWork work) =>
+        AdvanceShelteredCore<WindShelterLayer.Tracked>(particles, shelter, bounds, windTime, elapsedSeconds, layer, ref work);
+
+    private static void AdvanceShelteredCore<T>(Span<DomainPoint> particles, WindShelter shelter, DomainBounds bounds, double windTime,
+        double elapsedSeconds, WindShelterLayer? layer, ref WindShelterWork work) where T : struct
+    {
+        ArgumentNullException.ThrowIfNull(shelter);
+        WindSource.ValidateTime(windTime);
+        var extent = ValidateStep(bounds, elapsedSeconds);
+        if (layer is not null)
+        {
+            for (int i = 0; i < particles.Length; i++)
+            {
+                var p = particles[i];
+                particles[i] = Step(p, layer.Read<T>(shelter, p, windTime, ref work).Velocity, bounds, extent, elapsedSeconds);
+            }
+            return;
+        }
+
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var p = particles[i];
+            var sample = shelter.SampleAtTime(p, windTime);
+            if (typeof(T) == typeof(WindShelterLayer.Tracked))
+            {
+                work.WindSamples++;
+                if (sample.State == WindShelterState.Queried)
+                {
+                    work.RayQueries++;
+                    WindShelterLayer.Count(sample.Evidence, ref work);
+                }
+            }
+            particles[i] = Step(p, sample.Velocity, bounds, extent, elapsedSeconds);
+        }
+    }
+
     public static void Initialize(Span<DomainPoint> particles, DomainBounds bounds, uint seed)
     {
         var extent = ValidateBounds(bounds);
@@ -122,7 +167,7 @@ public static class WindAdvection
         }
     }
 
-    private static DomainPoint Step(DomainPoint p, Vector3 velocity, DomainBounds bounds, DomainPoint extent, double elapsed) => new(
+    internal static DomainPoint Step(DomainPoint p, Vector3 velocity, DomainBounds bounds, DomainPoint extent, double elapsed) => new(
         Wrap(Math.FusedMultiplyAdd(velocity.X, elapsed, p.X), bounds.Min.X, bounds.Max.X, extent.X),
         Wrap(Math.FusedMultiplyAdd(velocity.Y, elapsed, p.Y), bounds.Min.Y, bounds.Max.Y, extent.Y),
         Wrap(Math.FusedMultiplyAdd(velocity.Z, elapsed, p.Z), bounds.Min.Z, bounds.Max.Z, extent.Z));

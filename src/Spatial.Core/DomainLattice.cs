@@ -64,6 +64,27 @@ public sealed class DomainLattice
             Scale(1, 1, 1), GetCellSize(depth));
     }
 
+    /// <summary>Converts a domain-local ray to finest-grid units without changing its parameter interval.</summary>
+    /// <remarks>A unit domain direction gives domain-local distance as the parameter, even on an anisotropic lattice.</remarks>
+    public VoxelRay ToFinestRay(VoxelRay domainRay)
+    {
+        var origin = domainRay.Origin;
+        var direction = domainRay.Direction;
+        var result = new VoxelRay(
+            new(ScaleOrigin(origin.X, _finestExponentX), ScaleOrigin(origin.Y, _finestExponentY), ScaleOrigin(origin.Z, _finestExponentZ)),
+            new(Math.ScaleB(direction.X, -_finestExponentX), Math.ScaleB(direction.Y, -_finestExponentY), Math.ScaleB(direction.Z, -_finestExponentZ)),
+            domainRay.MaxParameter);
+        BrickRayTraversal.ValidateRay(result);
+        return result;
+
+        static double ScaleOrigin(double value, int exponent)
+        {
+            double scaled = Math.ScaleB(value, -exponent);
+            // Preserve the negative half-open side when an origin underflows toward zero.
+            return scaled == 0 && value < 0 ? -double.Epsilon : scaled;
+        }
+    }
+
     public CellAddress ResolveFinest(GridPoint position, int depth)
     {
         ValidateDepth(depth);

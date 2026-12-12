@@ -65,4 +65,6 @@ Run the [independent executable](../examples/Spatial.Wind.Sample/Program.cs) for
 dotnet run --project examples/Spatial.Wind.Sample -c Release
 ```
 
+For wind influenced by a separately acquired occupancy view, see the [optional shelter quick start](Wind-Shelter-QuickStart.md).
+
 [R2.0 report](R2.0.md)

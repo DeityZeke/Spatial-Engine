@@ -238,6 +238,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Treat approximate held time as a consumer fidelity choice. Select it independently of spatial depth and integration cadence. Keep the whole region coherent at the selected time and refresh after explicit context invalidation or backward time.
 - Use complete exact and approximate workloads independently when selecting a strategy. Record negative high-depth, low-demand and concurrent findings. [R2.1 report](../docs/R2.1.md)
 
+## R2.2 decisions
+
+- Use immutable acquired occupancy views and the same lattice instance for the first cross-provider wind influence. Convert physical rays by independent finest-axis scale and preserve their parameter interval. Keep base wind evaluation, shelter XYZ origin and occupancy inspection independently configured.
+- Preserve positive evidence, closest proof, completed miss, stop and earlier gaps. A proved hit without a candidate supports binary attenuation. Linear falloff uses verified closest distance. Keep horizontal-only attenuation and explicit unresolved handling. Treat occupied origins through directional face ownership.
+- Cache proof payload independently of velocity and attenuation. Exact observation reuse depends on publication identity, position and layer, normalized upstream direction and geometric query settings. Separate retained geometry and held wind by caller policy. Protect the direct paths using frozen controls.
+- Prefer conservative invalidation for bounded observation layers until a larger measured consumer pays for geometric dependency footprints. Final-velocity storage and directional reuse have separate applicability. [R2.2 report](../docs/R2.2.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

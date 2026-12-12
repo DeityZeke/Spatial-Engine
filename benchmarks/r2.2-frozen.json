@@ -1,0 +1,12 @@
+{
+  "Checkpoint": "R2.2",
+  "Baseline": "690bdabde6cd03176a54428f654c22a0d9f30943",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 900 },
+  "Jobs": { "API": "Published occupancy", "W05": "Wind particle replay", "Q03": "Prepared wind replay" },
+  "Campaign": [
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-lean-public", "lean-public", "frozen-compact-public", "compact-public", "frozen-uniform-public", "uniform-public"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [100000], "Profiles": ["frozen-discrete", "discrete", "frozen-bilinear", "bilinear"] },
+    { "Track": "wind-prepared", "Scene": "particles-uniform", "Sizes": [100000], "Profiles": ["frozen-packed-5", "packed-5"] },
+    { "Track": "wind-prepared", "Scene": "quantize", "Sizes": [1024], "Profiles": ["frozen-bilinear", "bilinear"] }
+  ]
+}

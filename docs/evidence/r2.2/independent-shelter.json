@@ -1,0 +1,39 @@
+{
+    "ProjectReference":  [
+                             "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                             "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                             "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                             "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.",
+                             "PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view."
+                         ],
+    "BinaryReference":  [
+                            "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                            "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                            "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                            "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.",
+                            "PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view."
+                        ],
+    "CompiledQuickStart":  [
+                               "\u003c0.25, 0, 0.75\u003e",
+                               "\u003c0.265625, 0, 0.75\u003e",
+                               "\u003c0.75, 0, 0.125\u003e",
+                               "True",
+                               "\u003c0.265625, 0, 0.75\u003e"
+                           ],
+    "Dependencies":  [
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Wind.Sample/1.0.0",
+                         "Spatial.Wind/1.0.0.0"
+                     ],
+    "WindSha256":  "AC95BEF109177EB3769A0E7DE52F7977E657AAD8E44345B60C4424091261409B",
+    "CoreSha256":  "B6108F73E5261F42046827A3ACA499787A7C78D75E507910D7AD9D7D326E33CA",
+    "CompiledShelterQuickStart":  [
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True"
+                                  ]
+}

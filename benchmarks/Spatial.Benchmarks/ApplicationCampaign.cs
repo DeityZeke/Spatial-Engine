@@ -36,6 +36,8 @@ internal sealed partial class Campaign
             MeasureWind(rows, profile, size, scene);
         else if (track == "wind-prepared")
             MeasureWindPreparation(rows, profile, size, scene);
+        else if (track == "wind-shelter")
+            MeasureWindShelter(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 

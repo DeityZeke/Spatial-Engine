@@ -4,6 +4,12 @@ Updated 2026-12-12.
 
 ## Last completed work
 
+R2.2 reaches its review boundary. The [shelter report](../docs/R2.2.md) records the optional `WindShelter` interaction and the experimental single-owner `WindShelterLayer`. Wind and occupancy retain their separate authorities. Closeness requires verified closest-hit proof. Any-hit can prove an obstruction without a candidate. Preserve the occupancy stop and gap, domain-local parameter distances on anisotropic lattices and height-specific geometric observations.
+
+For the exact 100,000-particle depth-5 fixture, direct binary takes 29.83 ms per step and on-demand proofs take 6.19 ms, with 64 instead of 1.2 million rays over 12 steps. Depth-9 dense spends 665 µs at 1,000 particles with substantial height fallback, versus 304 µs direct. A study of uniform prepared final velocity reaches 2.85 ms in the large fixture but repeats more rays and depends on the uniform-source contract. Held wind at 15 Hz introduces 7.175 domain units/s RMS error on the fast rotation scene. Keep reference fidelity and independent clock choices explicit.
+
+The Godot **Wind → Upstream Shelter** lab compares arrows and tracers, staged and published openings, retained views, height and unresolved coverage. The Release suite includes 110 groups and an independently compiled [shelter quick start](../docs/Wind-Shelter-QuickStart.md). Review R2.2 before authorizing R2.3 local opening and directional correction experiments.
+
 R2.1 reaches its review boundary. The [quantization and preparation report](../docs/R2.1.md) records exact signed lattice parity, a shared direct center API, prepared quantization, and optional consumer-owned dense, lazy dense and bounded sparse wind. `WindField` and `WindSource` remain directly usable. Exact reuse verifies full context and time. An independently selected held cadence uses the same bound time for hits, new requests and fallback.
 
 At depth 5 with 100,000 particles, improved direct completes a matched step in 6.07 ms and packed dense in 3.08 ms including refresh. At depth 9 packed dense takes 14.34 ms and direct takes 6.24 ms. Use complete workload and coverage evidence before choosing preparation. Low cadence saves source reads and can accumulate meaningful velocity and trajectory error. Preserve the separate exact and approximate tables.

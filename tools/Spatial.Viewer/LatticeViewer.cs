@@ -29,7 +29,9 @@ public partial class LatticeViewer : Control
     private ScenarioLab _scenarioLab = null!;
     private UniformLab _uniformLab = null!;
     private WindLab? _windLab;
+    private WindShelterLab? _shelterLab;
     private Control? _windPage;
+    private Control? _shelterPage;
     private int _x;
     private int _z;
 
@@ -37,6 +39,8 @@ public partial class LatticeViewer : Control
     {
         if (_windPage?.IsVisibleInTree() == true)
             _windLab?.Frame(delta);
+        if (_shelterPage?.IsVisibleInTree() == true)
+            _shelterLab?.Frame(delta);
     }
 
     public override void _Ready()
@@ -232,10 +236,17 @@ public partial class LatticeViewer : Control
             if (tab == 9)
                 GetOccupancyLab();
         };
-        var windPage = new VBoxContainer { Name = "Wind" };
+        var windTabs = new TabContainer { Name = "Wind" };
+        var windPage = new VBoxContainer { Name = "Field Sampling" };
+        var shelterPage = new VBoxContainer { Name = "Upstream Shelter" };
         _windPage = windPage;
-        tabs.AddChild(windPage);
+        _shelterPage = shelterPage;
+        windTabs.AddChild(windPage);
+        windTabs.AddChild(shelterPage);
+        tabs.AddChild(windTabs);
         WindLab GetWindLab() => _windLab ??= new WindLab(windPage);
+        WindShelterLab GetShelterLab() => _shelterLab ??= new WindShelterLab(shelterPage);
+        windTabs.TabChanged += tab => { if (tab == 1) GetShelterLab(); };
         tabs.TabChanged += tab =>
         {
             if (tab == 10)
@@ -246,7 +257,7 @@ public partial class LatticeViewer : Control
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication(), GetOccupancyLab(), GetWindLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication(), GetOccupancyLab(), GetWindLab(), GetShelterLab());
                 return;
             }
 
@@ -257,6 +268,13 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 10;
                 var options = OS.GetCmdlineUserArgs();
                 GetWindLab().Show(windDepth, options.Contains("--wind-held") ? "held" : options.Contains("--wind-sparse") ? "sparse" : "");
+            }
+            const string shelterPrefix = "--wind-shelter=";
+            if (argument.StartsWith(shelterPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 10;
+                windTabs.CurrentTab = 1;
+                GetShelterLab().Show(argument[shelterPrefix.Length..]);
             }
             const string stepPrefix = "--replay-step=";
             if (argument.StartsWith(stepPrefix, StringComparison.Ordinal)
@@ -469,7 +487,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication, OccupancyKernelLab occupancyLab, WindLab windLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication, OccupancyKernelLab occupancyLab, WindLab windLab, WindShelterLab shelterLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -493,12 +511,13 @@ public partial class LatticeViewer : Control
         bool mixedApplicationPassed = mixedApplication.Verify();
         bool occupancyPassed = occupancyLab.Verify();
         bool windPassed = windLab.Verify();
+        bool shelterPassed = shelterLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && windPassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && windPassed && shelterPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: occupancy labs, retained public occupancy and independent wind sampling and advection checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: occupancy, wind sampling, upstream shelter and historical opening checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed} | wind {windPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} |  aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed} | wind {windPassed} | shelter {shelterPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

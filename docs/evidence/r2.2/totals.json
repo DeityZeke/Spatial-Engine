@@ -1,0 +1,11 @@
+{
+    "PrimaryWorkers":  312,
+    "CanonicalWorkers":  294,
+    "RuntimeWorkers":  18,
+    "ProofKeys":  60,
+    "CrossoverWorkers":  63,
+    "CrossoverProofKeys":  7,
+    "ExactParticlePairs":  60,
+    "FrozenWorkers":  42,
+    "FrozenPairs":  99
+}
