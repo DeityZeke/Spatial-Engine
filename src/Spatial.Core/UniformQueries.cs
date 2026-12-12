@@ -82,7 +82,7 @@ internal sealed partial class UniformSnapshot
         BrickRayTraversal.ValidateRay(ray);
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)query, (uint)RayQuery.Closest);
         trace?.Reset();
-        if (_roots.Count == 0 || !CellRayStepper.Clip(ray, Bounds, out var range))
+        if (RootCount == 0 || !CellRayStepper.Clip(ray, Bounds, out var range))
             return new BrickRayResult(RayProof.Miss, QueryStop.Complete);
 
         var min = TreeCoordinates.RootMin(TreeCoordinates.RootOf(Bounds.Min, depth), depth);

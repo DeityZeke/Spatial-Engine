@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Numerics;
 
 namespace SpatialLab;
@@ -6,7 +7,8 @@ internal struct UniformEditWork
 {
     public long BranchesWritten, SlotsWritten, TerminalsWritten, Splits, Collapses, RedundantOverridesRemoved;
     public long MixedReferencesWritten, PackedTerminalsWritten, CompactPayloadBytes;
-    public int RootsChanged, DirectoryEntriesCopied;
+    public int RootsChanged, DirectoryEntriesCopied, RootsInserted, RootsRetired;
+    public RootDirectoryWork Directory;
 }
 
 /// <summary>Single-writer experimental occupancy tree. Staged updates replace immutable paths.</summary>
@@ -20,7 +22,7 @@ internal sealed class UniformBrickGrid
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)UniformLayout.Overlay);
-        _published = new UniformSnapshot(lattice, layout, [], 0, default);
+        _published = new UniformSnapshot(lattice, layout, new Dictionary<GridPoint, Coverage>(), 0, default);
     }
 
     public UniformSnapshot Published => Volatile.Read(ref _published);
@@ -181,10 +183,11 @@ internal sealed class UniformBrickGrid
 
 internal sealed partial class UniformSnapshot
 {
-    private readonly Dictionary<GridPoint, Coverage> _roots;
+    private readonly Dictionary<GridPoint, Coverage>? _roots;
+    internal UniformRootDirectory? PartitionedRoots { get; }
 
     internal UniformSnapshot(DomainLattice lattice, UniformLayout layout, Dictionary<GridPoint, Coverage> roots, long revision,
-        UniformEditWork work, UniformBacking backing = UniformBacking.Slots, bool directPoints = false)
+        UniformEditWork work, UniformBacking backing = UniformBacking.Slots, bool directPoints = false, UniformResolveTrace? trace = null)
     {
         _roots = roots;
         Lattice = lattice;
@@ -193,6 +196,7 @@ internal sealed partial class UniformSnapshot
         DirectPoints = directPoints;
         Revision = revision;
         Publication = work;
+        long reductionStart = trace is null ? 0 : Stopwatch.GetTimestamp();
         var bounds = BrickCoordinates.EmptyBounds;
         BigInteger occupied = 0, unavailable = 0;
         foreach (var (key, root) in roots)
@@ -202,10 +206,32 @@ internal sealed partial class UniformSnapshot
             unavailable += (BigInteger)summary.Unavailable;
             bounds = BrickCoordinates.Union(bounds, CoverageSummary.Translate(summary.Bounds, TreeCoordinates.RootMin(key, lattice.MaxDepth)));
         }
+        if (trace is not null)
+        {
+            trace.SnapshotReductionTicks += Stopwatch.GetTimestamp() - reductionStart;
+            trace.DirectoryRootsInspected += roots.Count;
+        }
         Bounds = bounds;
         OccupiedCells = occupied;
         UnavailableCells = unavailable;
         RepresentedCells = (BigInteger)Coverage.Volume(lattice.MaxDepth) * roots.Count;
+    }
+
+    internal UniformSnapshot(DomainLattice lattice, UniformLayout layout, UniformRootDirectory roots, long revision,
+        UniformEditWork work, UniformBacking backing, bool directPoints)
+    {
+        PartitionedRoots = roots;
+        Lattice = lattice;
+        Layout = layout;
+        Backing = backing;
+        DirectPoints = directPoints;
+        Revision = revision;
+        Publication = work;
+        var summary = roots.Summary;
+        Bounds = summary.Bounds;
+        OccupiedCells = (BigInteger)summary.Occupied;
+        UnavailableCells = (BigInteger)summary.Unavailable;
+        RepresentedCells = (BigInteger)checked(Coverage.Volume(lattice.MaxDepth) * (uint)summary.Count);
     }
 
     public DomainLattice Lattice { get; }
@@ -218,10 +244,22 @@ internal sealed partial class UniformSnapshot
     public BigInteger OccupiedCells { get; }
     public BigInteger UnavailableCells { get; }
     public BigInteger RepresentedCells { get; }
-    public int RootCount => _roots.Count;
-    internal Coverage Root(GridPoint key) => _roots.GetValueOrDefault(key);
-    internal Dictionary<GridPoint, Coverage> CopyRoots() => new(_roots);
-    public void Account(UniformAccounting accounting) => accounting.Account(_roots, Layout);
+    public int RootCount => _roots?.Count ?? PartitionedRoots!.Summary.Count;
+    public RootDirectoryMode DirectoryMode => PartitionedRoots?.Mode ?? RootDirectoryMode.Flat;
+    internal int FlatCapacity => _roots?.Capacity ?? 0;
+    internal Coverage Root(GridPoint key) => _roots is { } flat ? flat.GetValueOrDefault(key)
+        : PartitionedRoots!.TryGet(key, out var value) ? value : default;
+    internal bool TryGetRoot(GridPoint key, out Coverage value) => _roots is { } flat ? flat.TryGetValue(key, out value)
+        : PartitionedRoots!.TryGet(key, out value);
+    internal UniformRootDirectory.Enumerator RootEntries() => _roots is { } flat ? new(flat) : new(PartitionedRoots!);
+    internal Dictionary<GridPoint, Coverage> CopyRoots() => new(_roots!);
+    public void Account(UniformAccounting accounting)
+    {
+        if (_roots is { } flat)
+            accounting.Account(flat, Layout);
+        else
+            PartitionedRoots!.Account(accounting, Layout);
+    }
 
     public PointOccupancy GetCell(GridPoint cell)
     {

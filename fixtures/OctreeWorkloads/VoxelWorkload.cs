@@ -14,12 +14,17 @@ internal sealed class VoxelWorkloadWorld
         switch (name)
         {
             case "mutable": case "pruned": _conventional = new(lattice, name == "pruned"); break;
-            case "native": _native = new(lattice, UniformLayout.Overlay, maskSummaries: true, backing: UniformBacking.PackedTerminals, directPoints: true); break;
+            case "native": case "native-hash64": case "native-hash256":
+                var directory = name == "native-hash64" ? RootDirectoryMode.Hash64
+                    : name == "native-hash256" ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat;
+                _native = new(lattice, UniformLayout.Overlay, maskSummaries: true, backing: UniformBacking.PackedTerminals, directPoints: true, directory: directory);
+                break;
             case "packed-octree": _explicit = new(lattice, ComparedBackend.Octree); break;
             case "incremental-octree": _explicit = new(lattice, ComparedBackend.Octree, incremental: true); break;
             case "compact-pages": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels); break;
             case "upper-handoff": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.UpperCompressedPages, awareness: CompressionAwareness.Handoff); break;
             case "packed-columns": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.ParentPackedPoints); break;
+            case "hash64-pages": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels, directory: RootDirectoryMode.Hash64); break;
             case "hashed-pages": _explicit = new(lattice, ComparedBackend.Wide64, pages: TreePageMode.TwoLevels, directory: RootDirectoryMode.Hash256); break;
             case "brick-grid": _explicit = new(lattice, ComparedBackend.BrickGrid); break;
             default: throw new ArgumentException($"Unknown voxel profile {name}.", nameof(name));

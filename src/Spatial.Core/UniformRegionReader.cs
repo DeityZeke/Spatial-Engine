@@ -36,7 +36,7 @@ internal sealed partial class UniformSnapshot
     {
         if (scan)
         {
-            foreach (var (key, value) in _roots)
+            foreach (var (key, value) in RootEntries())
             {
                 if (!run.Advance())
                     break;
@@ -59,7 +59,7 @@ internal sealed partial class UniformSnapshot
             if (run.Trace is { } trace)
                 trace.DirectoryProbes++;
             GridPoint key = new(x, y, z);
-            if (_roots.TryGetValue(key, out var value))
+            if (TryGetRoot(key, out var value))
                 ReadRoot<TCursor, TVisitor, TPredicate>(key, value, shift, ref run);
             if (!run.Active)
                 return;

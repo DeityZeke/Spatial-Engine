@@ -88,6 +88,11 @@ internal sealed class UniformAccounting
 {
     private readonly HashSet<object> _seen = new(ReferenceEqualityComparer.Instance);
     public long DirectoryBytes { get; private set; }
+    public long PartitionTableBytes { get; private set; }
+    public long PartitionSummaryBytes { get; private set; }
+    public long DictionaryCapacity { get; private set; }
+    public long RootDescriptors { get; private set; }
+    public int DirectoryDictionaries { get; private set; }
     public long Descriptors { get; private set; }
     public long Branches { get; private set; }
     public long Terminals { get; private set; }
@@ -111,12 +116,37 @@ internal sealed class UniformAccounting
             return;
         checked
         {
-            // x64 dictionary arrays, excluding the dictionary and snapshot object wrappers.
-            DirectoryBytes += roots.Capacity * (long)(8 + Unsafe.SizeOf<GridPoint>() + Coverage.SlotBytes + sizeof(int));
+            // x64 dictionary arrays and object estimate. The snapshot owner is accounted separately.
+            DirectoryDictionaries++;
+            DictionaryCapacity += roots.Capacity;
+            DirectoryBytes += 80 + (roots.Capacity == 0 ? 0 : 48 + roots.Capacity * (long)(UniformRootDirectory.EntryBytes + sizeof(int)));
+            RootDescriptors += roots.Count;
             Descriptors += roots.Count;
             foreach (var root in roots.Values)
                 Visit(root, layout);
         }
+    }
+
+    public bool AccountDirectoryTable(object owner, object table, int slots)
+    {
+        if (!_seen.Add(owner) || !_seen.Add(table))
+            return false;
+        long tableBytes = 24 + slots * (long)IntPtr.Size;
+        int summaryBytes = Unsafe.SizeOf<UniformDirectorySummary>();
+        PartitionTableBytes += tableBytes;
+        PartitionSummaryBytes += summaryBytes;
+        DirectoryBytes += tableBytes + 40 + summaryBytes;
+        return true;
+    }
+
+    public bool AccountPartition(object partition)
+    {
+        if (!_seen.Add(partition))
+            return false;
+        int summaryBytes = Unsafe.SizeOf<UniformDirectorySummary>();
+        PartitionSummaryBytes += summaryBytes;
+        DirectoryBytes += 24 + summaryBytes;
+        return true;
     }
 
     private void Visit(Coverage coverage, UniformLayout layout)

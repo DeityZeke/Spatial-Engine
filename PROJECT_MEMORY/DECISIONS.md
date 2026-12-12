@@ -200,6 +200,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Publish one final mask per modified terminal. Local payload page identity and terminal membership identity are independent dependencies. Consumer-owned prepared positions may refresh when the ID view stays valid.
 - Use handle generations, independent reader scratch and point-in-time oracles in historical comparisons. Compare paged and whole-payload copying under the same contract. The existing conventional control provides current mutable ownership. See the [H3 report](../docs/R1.7H3.md).
 
+## R1.7H4 decisions
+
+- Use opt-in fixed Hash64 and Hash256 partitions for grouped native writers. Reuse signed root hashing and bounds-contraction rules, with native coverage values and wide exact totals in the directory.
+- Keep the flat default. Clone each changed shard once and preserve unchanged roots inside that shard. Retire empty shards and reduce bounds only where an edited root or shard could remove a contributing extent.
+- Keep observation identity tied to the applicable immutable root rather than the containing directory. Reuse caller-owned reader scratch and keep writer staging private.
+- Keep measured occupancy profiles workload-specific. Large local publications and historic streaming favor Hash256, concentrated shards can still copy the resident population, and flat leads the authored complete-replacement case. See the [H4 report](../docs/R1.7H4.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

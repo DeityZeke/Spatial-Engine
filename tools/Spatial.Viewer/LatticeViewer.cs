@@ -196,11 +196,21 @@ public partial class LatticeViewer : Control
                 GetOctreeLab();
         };
 
+        var nativeDirectoryPage = new VBoxContainer { Name = "Native publication" };
+        tabs.AddChild(nativeDirectoryPage);
+        NativeDirectoryLab? nativeDirectoryLab = null;
+        NativeDirectoryLab GetNativeDirectoryLab() => nativeDirectoryLab ??= new NativeDirectoryLab(nativeDirectoryPage);
+        tabs.TabChanged += tab =>
+        {
+            if (tab == 7)
+                GetNativeDirectoryLab();
+        };
+
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab());
                 return;
             }
 
@@ -226,6 +236,12 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 6;
                 octreeTabs.CurrentTab = 1;
                 GetObjectLab().Show(argument[publicationPrefix.Length..]);
+            }
+            const string nativeDirectoryPrefix = "--native-directory-";
+            if (argument.StartsWith(nativeDirectoryPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 7;
+                GetNativeDirectoryLab().Show(argument[nativeDirectoryPrefix.Length..]);
             }
             const string scenarioPrefix = "--scenario=";
             if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)
@@ -395,7 +411,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -415,12 +431,13 @@ public partial class LatticeViewer : Control
         bool recordPassed = recordLab.Verify();
         bool octreePassed = octreeLab.Verify();
         bool objectPassed = objectLab.Verify();
+        bool nativeDirectoryPassed = nativeDirectoryLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && objectPassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && nativeDirectoryPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees and coherent object publication checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees, coherent object publication and native directories checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

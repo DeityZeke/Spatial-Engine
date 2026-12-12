@@ -9,7 +9,7 @@ internal sealed partial class UniformSnapshot
     {
         ValidateLimits(displayDepth, 0);
         int count = 0;
-        foreach (var (key, node) in _roots)
+        foreach (var (key, node) in RootEntries())
         {
             int shift = Lattice.MaxDepth;
             if (!Describe(node, TreeCoordinates.RootMin(key, shift), shift, 0, UniformRegionRole.Authority,

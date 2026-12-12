@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 
 namespace SpatialLab;
 
@@ -199,6 +199,7 @@ internal sealed partial class Campaign
             ulong restored = expectation(expected);
             var history = new VoxelWorkloadView[writer.Historical ? 8 : 0];
             long stage = 0, publish = 0;
+            object? editedNative = null, restoredNative = null;
             for (int cycle = 0; cycle < 8; cycle++)
             {
                 if (history.Length != 0) history[cycle] = writer.Current;
@@ -208,7 +209,15 @@ internal sealed partial class Campaign
                 writer.Publish();
                 stage += staged - start;
                 publish += Stopwatch.GetTimestamp() - staged;
-                Check(read(writer.Current) == ((cycle & 1) == 0 ? edited : restored), "mutation trace");
+                var current = writer.Current;
+                if (job == "H16" && current.Native is { } native && cycle < 2)
+                {
+                    var work = native.Publication;
+                    var counts = new { work.RootsChanged, work.RootsInserted, work.RootsRetired, work.DirectoryEntriesCopied, work.Directory };
+                    if (cycle == 0) editedNative = counts;
+                    else restoredNative = counts;
+                }
+                Check(read(current) == ((cycle & 1) == 0 ? edited : restored), "mutation trace");
             }
             long held = writer.Account(history).History;
             if (history.Length != 0 && job != "H18")
@@ -220,7 +229,8 @@ internal sealed partial class Campaign
                 writer.Publish();
                 return read(writer.Current);
             }, i => (i & 1) == 0 ? edited : restored, new { StageDiagnosticNs = ToNs(stage) / 8, PublishDiagnosticNs = ToNs(publish) / 8,
-                AdditionalHistoryBytes = held, HeldViews = history.Length, Changes = new[] { a.Length, b.Length } }, initialMemory);
+                AdditionalHistoryBytes = held, HeldViews = history.Length, Changes = new[] { a.Length, b.Length },
+                EditedNative = editedNative, RestoredNative = restoredNative }, initialMemory);
         }
     }
 

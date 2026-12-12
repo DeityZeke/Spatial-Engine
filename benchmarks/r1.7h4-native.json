@@ -1,0 +1,154 @@
+{
+  "Checkpoint": "R1.7H4",
+  "Baseline": "89f057e0931ed6df7445d22b10218b8424a256e8",
+  "Limits": {
+    "WorkerSeconds": 150,
+    "WorkingSetMiB": 1200,
+    "TotalSeconds": 1200
+  },
+  "Jobs": {
+    "N04": "Native publication, discovery and ownership"
+  },
+  "Campaign": [
+    {
+      "Track": "native-directory",
+      "Scene": "scale",
+      "Sizes": [
+        1,
+        64,
+        256,
+        1024,
+        4096,
+        10000,
+        16384,
+        65536
+      ],
+      "Profiles": [
+        "flat",
+        "hash64",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "read",
+      "Sizes": [
+        1,
+        1024,
+        10000
+      ],
+      "Profiles": [
+        "flat",
+        "hash64",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "density",
+      "Sizes": [
+        4096
+      ],
+      "Profiles": [
+        "flat",
+        "hash64",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "concentrated",
+      "Sizes": [
+        4096
+      ],
+      "Profiles": [
+        "flat",
+        "hash64",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "grid",
+      "Sizes": [
+        256,
+        10000
+      ],
+      "Profiles": [
+        "flat",
+        "hash64",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "mixed",
+      "Sizes": [
+        1024,
+        10000
+      ],
+      "Profiles": [
+        "flat",
+        "hash64",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "scale",
+      "Sizes": [
+        1024
+      ],
+      "Profiles": [
+        "flat-slots",
+        "hash64-slots",
+        "hash256-slots"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "concurrent",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "flat",
+        "hash256",
+        "explicit256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "concurrent-one",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "flat",
+        "hash256"
+      ]
+    },
+    {
+      "Track": "native-directory",
+      "Scene": "concurrent-two",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "hash256",
+        "explicit256"
+      ]
+    }
+  ],
+  "Runtime": [
+    {
+      "Track": "native-directory",
+      "Scene": "mixed",
+      "Size": 1024,
+      "Profiles": [
+        "flat",
+        "hash256"
+      ]
+    }
+  ]
+}

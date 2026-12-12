@@ -50,11 +50,11 @@ internal sealed partial class UniformSnapshot
     {
         int shift = Lattice.MaxDepth;
         var local = TreeCoordinates.RootOf(reader.Metric.Query, shift);
-        bool seeded = _roots.TryGetValue(local, out var root);
+        bool seeded = TryGetRoot(local, out var root);
         if (reader.Trace is { } probe) probe.RootProbes++;
         if (seeded)
             reader.Visit<TCursor>(root, TreeCoordinates.RootMin(local, shift), shift);
-        foreach (var (key, value) in _roots)
+        foreach (var (key, value) in RootEntries())
         {
             if (seeded && key == local)
                 continue;

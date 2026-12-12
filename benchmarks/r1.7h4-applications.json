@@ -1,0 +1,109 @@
+{
+  "Checkpoint": "R1.7H4",
+  "Baseline": "89f057e0931ed6df7445d22b10218b8424a256e8",
+  "Limits": {
+    "WorkerSeconds": 150,
+    "WorkingSetMiB": 1050,
+    "TotalSeconds": 1000
+  },
+  "Jobs": {
+    "H01": "Existing application control",
+    "H02": "Existing application control",
+    "H03": "Existing application control",
+    "H04": "Existing application control",
+    "H05": "Existing application control",
+    "H06": "Existing application control",
+    "H07": "Existing application control",
+    "H08": "Existing application control",
+    "H09": "Existing application control",
+    "H10": "Existing application control",
+    "H11": "Existing application control",
+    "H12": "Existing application control",
+    "H13": "Existing application control",
+    "H14": "Existing application control",
+    "H15": "Existing application control",
+    "H16": "Existing application control",
+    "H17": "Existing application control",
+    "H18": "Existing application control",
+    "D01": "Native nearest and H2 full mixed comparison",
+    "A04": "Coherent object control"
+  },
+  "Campaign": [
+    {
+      "Track": "voxels",
+      "Scene": "standard",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "frozen-native-regions",
+        "native-regions",
+        "native-hash64-regions",
+        "native-hash256-regions",
+        "compact-pages-regions",
+        "hash64-pages-regions",
+        "hashed-pages-regions",
+        "brick-grid",
+        "pruned"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "objects",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "frozen-assoc-coord",
+        "assoc-coord",
+        "frozen-loose",
+        "loose"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "surface",
+      "Sizes": [
+        100000
+      ],
+      "Profiles": [
+        "frozen-assoc-terminal-best",
+        "assoc-terminal-best"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "mixed",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "frozen-distance-mask",
+        "distance-mask"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "native",
+      "Sizes": [
+        1
+      ],
+      "Profiles": [
+        "frozen-native",
+        "native"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "concurrent",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "frozen-cow32",
+        "cow32"
+      ]
+    }
+  ],
+  "Runtime": []
+}

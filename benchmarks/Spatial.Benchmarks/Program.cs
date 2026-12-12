@@ -22,6 +22,12 @@ if (args is ["r1.7h2-diagnostics", var distanceProfile, var distanceSize, var di
     return;
 }
 
+if (args is ["r1.7h4-baseline", var nativeRoots])
+{
+    Campaign.RunNativeDirectoryBaseline(int.Parse(nativeRoots));
+    return;
+}
+
 if (args is ["r1.7h3-baseline", var associationSize, var associationScene])
 {
     Campaign.RunAssociationBaseline(int.Parse(associationSize), associationScene);

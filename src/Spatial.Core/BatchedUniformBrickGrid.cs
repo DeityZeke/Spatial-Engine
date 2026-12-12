@@ -17,6 +17,7 @@ internal record struct UniformBatchWork
 internal sealed class UniformResolveTrace
 {
     public long ResolveTicks, TerminalTicks, CondenseTicks, SummaryTicks, ReconstructTicks, DirectoryTicks;
+    public long DirectoryCopyTicks, RootReplaceTicks, SnapshotReductionTicks, SnapshotConstructionTicks, DirectoryRootsInspected;
 }
 
 /// <summary>Single-writer ordered staging. Only immutable coverage reaches the snapshot.</summary>
@@ -51,14 +52,19 @@ internal sealed class BatchedUniformBrickGrid
     }
 
     public BatchedUniformBrickGrid(DomainLattice lattice, UniformLayout layout, bool reuseScratch = true, bool maskSummaries = false,
-        UniformBacking backing = UniformBacking.Slots, bool directPoints = false)
+        UniformBacking backing = UniformBacking.Slots, bool directPoints = false, RootDirectoryMode directory = RootDirectoryMode.Flat)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(lattice.MaxDepth, 2, nameof(lattice));
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)UniformLayout.Overlay);
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)backing, (uint)UniformBacking.PackedTerminals);
         if (directPoints && backing == UniformBacking.Slots)
             throw new ArgumentException("Direct compact points require compact native backing.", nameof(directPoints));
-        _published = new UniformSnapshot(lattice, layout, [], 0, default, backing, directPoints);
+        _published = directory switch
+        {
+            RootDirectoryMode.Flat => new(lattice, layout, new Dictionary<GridPoint, Coverage>(), 0, default, backing, directPoints),
+            RootDirectoryMode.Hash64 or RootDirectoryMode.Hash256 => new(lattice, layout, new UniformRootDirectory(directory), 0, default, backing, directPoints),
+            _ => throw new ArgumentOutOfRangeException(nameof(directory), "Grouped native authority supports Flat, Hash64 and Hash256.")
+        };
         _reuseScratch = reuseScratch;
         _maskSummaries = maskSummaries;
     }
@@ -222,40 +228,77 @@ internal sealed class BatchedUniformBrickGrid
         var before = Published;
         var trace = Trace;
         Dictionary<GridPoint, Coverage>? next = null;
+        UniformRootDirectory.Edit? partitions = null;
+        var partitioned = before.PartitionedRoots;
+        int depth = before.Lattice.MaxDepth;
         UniformBatchWork work = _work;
         foreach (var (key, pending) in _roots)
         {
             var old = before.Root(key);
             long start = trace is null ? 0 : Stopwatch.GetTimestamp();
             var resolved = before.Backing == UniformBacking.Slots
-                ? Resolve<SlotUniformCursor>(pending, old, before.Lattice.MaxDepth, before.Layout, false, ref work, trace)
-                : Resolve<CompactUniformCursor>(pending, old, before.Lattice.MaxDepth, before.Layout,
+                ? Resolve<SlotUniformCursor>(pending, old, depth, before.Layout, false, ref work, trace)
+                : Resolve<CompactUniformCursor>(pending, old, depth, before.Layout,
                     before.Backing == UniformBacking.PackedTerminals, ref work, trace);
             if (trace is not null)
                 trace.ResolveTicks += Stopwatch.GetTimestamp() - start;
             if (resolved == old)
                 continue;
+
+            work.RootsChanged++;
+            if (old.Kind == CoverageKind.Empty)
+                work.Writes.RootsInserted++;
+            if (resolved.Kind == CoverageKind.Empty)
+                work.Writes.RootsRetired++;
+            if (partitioned is not null)
+            {
+                (partitions ??= new(partitioned, depth, trace)).Replace(key, old, resolved);
+                continue;
+            }
+
             start = trace is null ? 0 : Stopwatch.GetTimestamp();
-            next ??= before.CopyRoots();
+            if (next is null)
+            {
+                next = before.CopyRoots();
+                if (trace is not null)
+                {
+                    trace.DirectoryCopyTicks += Stopwatch.GetTimestamp() - start;
+                    start = Stopwatch.GetTimestamp();
+                }
+            }
             if (resolved.Kind == CoverageKind.Empty)
                 next.Remove(key);
             else
                 next[key] = resolved;
-            work.RootsChanged++;
             if (trace is not null)
-                trace.DirectoryTicks += Stopwatch.GetTimestamp() - start;
+                trace.RootReplaceTicks += Stopwatch.GetTimestamp() - start;
         }
-        if (next is not null)
+
+        if (work.RootsChanged != 0)
         {
-            long start = trace is null ? 0 : Stopwatch.GetTimestamp();
+            UniformRootDirectory? directory = null;
             work.Writes.RootsChanged = work.RootsChanged;
-            work.Writes.DirectoryEntriesCopied = before.RootCount;
-            before = new UniformSnapshot(before.Lattice, before.Layout, next, checked(before.Revision + 1), work.Writes,
-                before.Backing, before.DirectPoints);
+            if (partitions is not null)
+            {
+                directory = partitions.Complete(out var directoryWork);
+                work.Writes.Directory = directoryWork;
+                work.Writes.DirectoryEntriesCopied = directoryWork.EntriesCopied;
+            }
+            else
+                work.Writes.DirectoryEntriesCopied = before.RootCount;
+
+            long start = trace is null ? 0 : Stopwatch.GetTimestamp();
+            long revision = checked(before.Revision + 1);
+            before = directory is null
+                ? new(before.Lattice, before.Layout, next!, revision, work.Writes, before.Backing, before.DirectPoints, trace)
+                : new(before.Lattice, before.Layout, directory, revision, work.Writes, before.Backing, before.DirectPoints);
             Volatile.Write(ref _published, before);
             if (trace is not null)
-                trace.DirectoryTicks += Stopwatch.GetTimestamp() - start;
+                trace.SnapshotConstructionTicks += Stopwatch.GetTimestamp() - start;
         }
+        if (trace is not null)
+            trace.DirectoryTicks = trace.DirectoryCopyTicks + trace.RootReplaceTicks + trace.SnapshotConstructionTicks +
+                (partitioned is null ? 0 : trace.SnapshotReductionTicks);
         work.StagedNodes = _used;
         work.PeakScratchBytes = ScratchBytes;
         ReleaseScratch();

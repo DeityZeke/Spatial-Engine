@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
@@ -24,6 +24,8 @@ internal sealed partial class Campaign
             MeasureRegionStudy(rows, profile, size, scene);
         else if (track == "associations")
             MeasureAssociations(rows, profile, size, scene);
+        else if (track == "native-directory")
+            MeasureNativeDirectory(rows, profile, size, scene);
         else if (track == "distances")
             MeasureDistances(rows, profile, size, scene);
         else
