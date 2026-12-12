@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
@@ -22,6 +22,8 @@ internal sealed partial class Campaign
             MeasureCollisionPhases(rows, profile, size);
         else if (track == "regions")
             MeasureRegionStudy(rows, profile, size, scene);
+        else if (track == "associations")
+            MeasureAssociations(rows, profile, size, scene);
         else if (track == "distances")
             MeasureDistances(rows, profile, size, scene);
         else
@@ -134,6 +136,19 @@ internal sealed partial class Campaign
                 return Representatives(lab.Results, items);
             }, i => reps[i % reps.Length],
                 memory: memory);
+            if (index is AssociationItemIndex)
+            {
+                var processing = new RepresentativeBins();
+                var candidates = new List<int>();
+                MeasureApp(rows, "H14", "voxel-representatives-reused", size, queries, i =>
+                {
+                    var box = WorkloadGeometry.Around(Center(i), 256);
+                    candidates.Clear();
+                    ItemQueryWork work = default;
+                    index.Range(box, candidates, ref work);
+                    return processing.Hash(box, candidates, items);
+                }, i => reps[i % reps.Length], memory: memory);
+            }
         }
 
         GridPoint Center(int i) => centers[i % centers.Length];
@@ -153,6 +168,13 @@ internal sealed partial class Campaign
 
     private static IWorkloadItemIndex ItemIndex(string profile, WorkloadItem[] items) => profile switch
     {
+        "assoc-coord" => new AssociationItemIndex(items, AssociationLayout.Coordinates),
+        "assoc-terminal-eager" => new AssociationItemIndex(items, AssociationLayout.Terminals, groupedPresence: false),
+        "assoc-fast" => new PublishedItemBins(items, false, ItemDiscovery.Contained, distanceOrder: AssociationQueries.MaskedNearest),
+        "assoc-terminal" => new AssociationItemIndex(items, AssociationLayout.Terminals),
+        "assoc-terminal-best" => new AssociationItemIndex(items, AssociationLayout.Terminals, new DistanceOptions(DistanceOrder.BestFirst)),
+        "assoc-hash" => new AssociationItemIndex(items, AssociationLayout.Hash),
+        "assoc-hash64" => new AssociationItemIndex(items, AssociationLayout.Hash, hashShift: 6),
         "loose" => new LooseWorkloadOctree(items), "item-bins" => new PublishedItemBins(items, hashDirectory: false),
         "hashed-bins" => new PublishedItemBins(items, hashDirectory: true),
         "region-present" => new PublishedItemBins(items, false, ItemDiscovery.Present),
@@ -184,6 +206,35 @@ internal sealed partial class Campaign
     }
 
     private static GridBounds CloudVoxel(GridPoint point) => TreeCoordinates.Box(new(point.X & ~63L, point.Y & ~63L, point.Z & ~63L), 64);
+
+    private sealed class RepresentativeBins
+    {
+        private readonly Dictionary<GridPoint, (int First, int Count)> _cells = [];
+        private readonly List<(int First, int Count)> _ordered = [];
+
+        public ulong Hash(GridBounds box, List<int> candidates, WorkloadItem[] items)
+        {
+            _cells.Clear();
+            _ordered.Clear();
+            foreach (int id in candidates)
+            {
+                var center = items[id].Center;
+                if (!WorkloadGeometry.Contains(box, center))
+                    continue;
+                var key = CloudVoxel(center).Min;
+                if (_cells.TryGetValue(key, out var cell))
+                    _cells[key] = (Math.Min(id, cell.First), cell.Count + 1);
+                else
+                    _cells.Add(key, (id, 1));
+            }
+            _ordered.AddRange(_cells.Values);
+            _ordered.Sort(static (a, b) => a.First.CompareTo(b.First));
+            ulong hash = 14695981039346656037UL;
+            foreach (var cell in _ordered)
+                hash = Mix(Mix(hash, (ulong)cell.First), (ulong)cell.Count);
+            return hash;
+        }
+    }
 
     private static ulong Representatives(IEnumerable<int> ids, WorkloadItem[] items)
     {

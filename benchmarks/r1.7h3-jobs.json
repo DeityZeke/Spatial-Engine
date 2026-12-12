@@ -1,0 +1,152 @@
+﻿{
+  "Checkpoint": "R1.7H3",
+  "Baseline": "53881235c98cab40deebd5ace6abde384794a957",
+  "Limits": {
+    "WorkerSeconds": 140,
+    "WorkingSetMiB": 1050,
+    "TotalSeconds": 1000
+  },
+  "Jobs": {
+    "H01": "Point",
+    "H02": "Box",
+    "H03": "Radius",
+    "H04": "Nearest",
+    "H05": "Ray",
+    "H06": "Line of sight",
+    "H07": "Collision",
+    "H08": "Relocation",
+    "H09": "Frustum",
+    "H10": "LOD",
+    "H11": "Build",
+    "H12": "Modification",
+    "H13": "Mapping",
+    "H14": "Cloud",
+    "H15": "Moments",
+    "H16": "Streaming",
+    "H17": "Connectivity",
+    "H18": "Mixed", "D01": "Distance study and complete H2 mix"
+  },
+  "Campaign": [
+    {
+      "Track": "objects",
+      "Scene": "objects",
+      "Sizes": [
+        100,
+        1000,
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "frozen-distance-mask",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "uniform",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "frozen-distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "clustered",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "frozen-distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "objects",
+      "Scene": "surface",
+      "Sizes": [
+        100000
+      ],
+      "Profiles": [
+        "loose",
+        "frozen-distance-best",
+        "assoc-terminal-best"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "coincident",
+      "Sizes": [
+        2048
+      ],
+      "Profiles": [
+        "loose",
+        "frozen-distance-best",
+        "assoc-terminal-best",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "surface",
+      "Sizes": [
+        1000000
+      ],
+      "Profiles": [
+        "frozen-distance-best",
+        "assoc-terminal-best"
+      ]
+    },
+    {
+      "Track": "distances",
+      "Scene": "mixed",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "frozen-distance-mask",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-hash",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "voxels",
+      "Scene": "standard",
+      "Sizes": [
+        1000
+      ],
+      "Profiles": [
+        "frozen-compact-pages-regions",
+        "compact-pages-regions",
+        "frozen-native-regions",
+        "native-regions",
+        "compact-pages-regions-assoc", "mutable"
+      ]
+    }
+  ],
+  "Runtime": [
+    {
+      "Track": "distances",
+      "Scene": "mixed",
+      "Size": 10000,
+      "Profiles": [
+        "loose",
+        "frozen-distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    }
+  ]
+}

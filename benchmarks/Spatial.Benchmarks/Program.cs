@@ -22,6 +22,12 @@ if (args is ["r1.7h2-diagnostics", var distanceProfile, var distanceSize, var di
     return;
 }
 
+if (args is ["r1.7h3-baseline", var associationSize, var associationScene])
+{
+    Campaign.RunAssociationBaseline(int.Parse(associationSize), associationScene);
+    return;
+}
+
 if (args is ["r1.7g3b-integrated", var profileVariant, var profile, var readers, var batches, var roots, var demand, var held, var hz])
 {
     var settings = new KernelSettings(Enum.Parse<KernelProfile>(profile), int.Parse(readers), int.Parse(batches),

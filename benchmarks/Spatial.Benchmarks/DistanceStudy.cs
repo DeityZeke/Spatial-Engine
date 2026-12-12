@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 namespace SpatialLab;
 
@@ -154,9 +154,15 @@ internal sealed partial class Campaign
         {
             int step = i & 3;
             var point = centers[step];
-            index.Remove(0);
-            items[0] = (i & 1) == 0 ? relocated : authored;
-            index.Add(0);
+            var next = (i & 1) == 0 ? relocated : authored;
+            if (index is AssociationItemIndex compact)
+                compact.Move(0, next);
+            else
+            {
+                index.Remove(0);
+                items[0] = next;
+                index.Add(0);
+            }
             index.Finish();
             query.Range(WorkloadGeometry.Around(point, radius));
             ulong hash = HashItems(query.Results);

@@ -193,6 +193,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep optional root discovery tied to immutable membership. Use existing midpoint bounds as a distant-query control and carry its index construction, publication and history costs with the query results.
 - Keep object scratch single-owner and clear old backing from a reused frontier. H3 should define coherent payload ownership before making historical object-query claims. See the [H2 report](../docs/R1.7H2.md).
 
+## R1.7H3 decisions
+
+- Treat solid occupancy, object membership, exact payload and physical association backing as independent. Keep the object-index experiments in the workload fixtures and acquire membership, payload and presence with one immutable view reference.
+- Use exact previous payload to classify moves. Same-bin movement preserves membership. Most ordinary bins contain one ID, while the surface and coincident fixtures justify terminal-rank slots and explicit overflow. Retain the coarse hash and the loose octree as single-owner controls.
+- Publish one final mask per modified terminal. Local payload page identity and terminal membership identity are independent dependencies. Consumer-owned prepared positions may refresh when the ID view stays valid.
+- Use handle generations, independent reader scratch and point-in-time oracles in historical comparisons. Compare paged and whole-payload copying under the same contract. The existing conventional control provides current mutable ownership. See the [H3 report](../docs/R1.7H3.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

@@ -1,4 +1,4 @@
-namespace SpatialLab;
+﻿namespace SpatialLab;
 
 internal sealed class ItemWorkload(WorkloadItem[] items, IWorkloadItemIndex index)
 {
@@ -86,7 +86,7 @@ internal sealed class ItemWorkload(WorkloadItem[] items, IWorkloadItemIndex inde
         Pairs.Sort();
     }
 
-    private GridBounds Envelope(GridBounds box) => index is PublishedItemBins ? WorkloadGeometry.Expand(box, LargestHalf) : box;
+    private GridBounds Envelope(GridBounds box) => index is PublishedItemBins or AssociationItemIndex ? WorkloadGeometry.Expand(box, LargestHalf) : box;
 
     private void Begin(GridBounds box)
     {

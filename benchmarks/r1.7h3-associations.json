@@ -1,0 +1,132 @@
+﻿{
+  "Baseline": "53881235c98cab40deebd5ace6abde384794a957",
+  "Checkpoint": "R1.7H3",
+  "Limits": {
+    "WorkerSeconds": 120,
+    "WorkingSetMiB": 950,
+    "TotalSeconds": 800
+  },
+  "Jobs": {
+    "A03": "Movement and association storage",
+    "A04": "Coherent object publication"
+  },
+  "Campaign": [
+    {
+      "Track": "associations",
+      "Scene": "matrix",
+      "Sizes": [
+        100,
+        1000,
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "distance-mask",
+        "assoc-fast",
+        "assoc-coord",
+        "assoc-terminal",
+        "assoc-terminal-eager",
+        "assoc-hash",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "matrix",
+      "Sizes": [
+        100000
+      ],
+      "Profiles": [
+        "loose",
+        "distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "clustered",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "loose",
+        "distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "coincident",
+      "Sizes": [
+        2048
+      ],
+      "Profiles": [
+        "loose",
+        "distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "sparse",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "distance-mask",
+        "assoc-terminal",
+        "assoc-hash64"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "retained",
+      "Sizes": [
+        1000,
+        10000,
+        100000
+      ],
+      "Profiles": [
+        "cow32",
+        "cow128",
+        "cow512", "cow-full"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "prepared",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "cow32",
+        "cow128"
+      ]
+    },
+    {
+      "Track": "associations",
+      "Scene": "concurrent",
+      "Sizes": [
+        10000
+      ],
+      "Profiles": [
+        "cow32",
+        "cow128"
+      ]
+    }
+  ],
+  "Runtime": [
+    {
+      "Track": "associations",
+      "Scene": "retained",
+      "Size": 10000,
+      "Profiles": [
+        "cow32",
+        "cow128"
+      ]
+    }
+  ]
+}

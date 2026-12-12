@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 namespace SpatialLab;
 
@@ -6,6 +6,9 @@ internal sealed partial class Campaign
 {
     private static void MeasureVoxels(List<AppMeasurement> rows, string profile, int size)
     {
+        bool compactObjects = profile.EndsWith("-assoc", StringComparison.Ordinal);
+        if (compactObjects)
+            profile = profile[..^6];
         bool retained = profile.EndsWith("-regions", StringComparison.Ordinal);
         if (retained)
             profile = profile[..^8];
@@ -119,16 +122,22 @@ internal sealed partial class Campaign
         var activeItems = ItemWorkload.Scene(100, "objects");
         var original = activeItems[0];
         var moved = original with { Center = new(12, 0, 0) };
-        var objectIndex = ItemIndex(profile is "mutable" or "pruned" ? "loose" : retained ? "region-columns" : "item-bins", activeItems);
+        var objectIndex = ItemIndex(compactObjects ? "assoc-terminal" : profile is "mutable" or "pruned" ? "loose" : retained ? "region-columns" : "item-bins", activeItems);
         BuildIndex(objectIndex, activeItems.Length);
         var objectQueries = new ItemWorkload(activeItems, objectIndex);
         var activeBox = WorkloadGeometry.Around(default, 24);
         MeasureMutation("H18", "active-edit-stream-objects-and-queries", active.World, building, localOpen, localClose,
             view =>
             {
-                objectIndex.Remove(0);
-                activeItems[0] = activeItems[0] == original ? moved : original;
-                objectIndex.Add(0);
+                var next = activeItems[0] == original ? moved : original;
+                if (objectIndex is AssociationItemIndex compact)
+                    compact.Move(0, next);
+                else
+                {
+                    objectIndex.Remove(0);
+                    activeItems[0] = next;
+                    objectIndex.Add(0);
+                }
                 objectIndex.Finish();
                 objectQueries.Range(activeBox);
                 return Mix(Active(view.GetCell, view.Query), HashItems(objectQueries.Results));

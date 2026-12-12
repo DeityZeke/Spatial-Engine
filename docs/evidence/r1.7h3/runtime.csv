@@ -1,0 +1,5 @@
+"Track","Scene","Size","Job","Case","Profile","TieringOffNs","TieredPgoNs","PgoTimeRatio","OffSamples","PgoSamples","Checksum"
+"distances","mixed","10000","D01","point-box-radius-nearest-los-edit","loose","10259.375","107575","10.4855315260433","3","3","A52C77147D9DA255"
+"distances","mixed","10000","D01","point-box-radius-nearest-los-edit","frozen-distance-mask","10815.625","69318.75","6.4091303091592","3","3","A52C77147D9DA255"
+"distances","mixed","10000","D01","point-box-radius-nearest-los-edit","assoc-terminal","12678.125","70453.125","5.55706186837565","3","3","A52C77147D9DA255"
+"distances","mixed","10000","D01","point-box-radius-nearest-los-edit","assoc-hash64","117984.375","174159.375","1.47612236789829","3","3","A52C77147D9DA255"

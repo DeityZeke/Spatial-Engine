@@ -175,8 +175,21 @@ public partial class LatticeViewer : Control
         var octreePage = new VBoxContainer { Name = "Octree comparison" };
         octreePage.AddThemeConstantOverride("separation", 8);
         tabs.AddChild(octreePage);
+        var octreeTabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        octreePage.AddChild(octreeTabs);
+        var comparison = new VBoxContainer { Name = "Query comparison" };
+        var publication = new VBoxContainer { Name = "Object publication" };
+        octreeTabs.AddChild(comparison);
+        octreeTabs.AddChild(publication);
         OctreeWorkloadLab? octreeLab = null;
-        OctreeWorkloadLab GetOctreeLab() => octreeLab ??= new OctreeWorkloadLab(octreePage);
+        ObjectPublicationLab? objectLab = null;
+        OctreeWorkloadLab GetOctreeLab() => octreeLab ??= new OctreeWorkloadLab(comparison);
+        ObjectPublicationLab GetObjectLab() => objectLab ??= new ObjectPublicationLab(publication);
+        octreeTabs.TabChanged += tab =>
+        {
+            if (tab == 1)
+                GetObjectLab();
+        };
         tabs.TabChanged += tab =>
         {
             if (tab == 6)
@@ -187,7 +200,7 @@ public partial class LatticeViewer : Control
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab());
                 return;
             }
 
@@ -206,6 +219,13 @@ public partial class LatticeViewer : Control
                 tabs.CurrentTab = 6;
                 if (argument.Length > "--octree-comparison-".Length)
                     GetOctreeLab().ShowMode(argument["--octree-comparison-".Length..]);
+            }
+            const string publicationPrefix = "--object-publication-";
+            if (argument.StartsWith(publicationPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 6;
+                octreeTabs.CurrentTab = 1;
+                GetObjectLab().Show(argument[publicationPrefix.Length..]);
             }
             const string scenarioPrefix = "--scenario=";
             if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)
@@ -375,7 +395,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -394,12 +414,13 @@ public partial class LatticeViewer : Control
         bool aggregatePassed = aggregateLab.Verify();
         bool recordPassed = recordLab.Verify();
         bool octreePassed = octreeLab.Verify();
+        bool objectPassed = objectLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records and conventional octree workloads checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees and coherent object publication checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 
