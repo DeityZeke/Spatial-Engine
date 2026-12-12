@@ -58,6 +58,8 @@ internal sealed class HierarchicalBrickGrid
     public TreeSnapshot Published => Volatile.Read(ref _published);
     public TreePublicationTrace? Trace { get; set; }
 
+    internal void Discard() => _dirty.Clear();
+
     public void SetCell(GridPoint cell, bool occupied)
     {
         BrickCoordinates.ValidateCell(cell);

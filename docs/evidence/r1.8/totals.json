@@ -1,0 +1,10 @@
+{
+    "BoundaryAndIntegratedWorkers":  66,
+    "MatchedBoundaryCanonical":  41,
+    "MatchedBoundaryRuntime":  80,
+    "IntegratedWorkers":  6,
+    "FrozenKernelWorkers":  44,
+    "FrozenKernelProofs":  914,
+    "FrozenApplicationWorkers":  52,
+    "FrozenApplicationPairs":  122
+}

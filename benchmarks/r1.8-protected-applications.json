@@ -1,0 +1,50 @@
+{
+  "Checkpoint": "R1.8",
+  "Baseline": "e9bbddffcbdcd2e551ec9896d6c2a24c3ae623bd",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 900 },
+  "Jobs": {
+    "A04": "Coherent object publication",
+    "E05": "Retained regional ownership and exact moments",
+    "H01": "Directed point",
+    "H02": "Box selection",
+    "H03": "Radius selection",
+    "H04": "Exact nearest",
+    "H05": "Directed ray",
+    "H06": "Line of sight",
+    "H07": "Collision overlap pairs",
+    "H08": "Object updates",
+    "H09": "Frustum selection",
+    "H10": "Camera regions",
+    "H11": "Sparse construction",
+    "H12": "Tunnel edits",
+    "H13": "Binary edits and availability",
+    "H15": "Regional count and moments",
+    "H16": "Root streaming and history",
+    "H17": "Local free-space search",
+    "H18": "Mixed application"
+  },
+  "Campaign": [
+    {
+      "Track": "voxels", "Scene": "standard", "Sizes": [10000],
+      "Profiles": ["frozen-brick-grid", "brick-grid", "frozen-hashed-pages-regions", "hashed-pages-regions",
+        "frozen-upper-hash-regions", "upper-hash-regions", "frozen-packed-columns-regions", "packed-columns-regions",
+        "frozen-native-hash256-regions", "native-hash256-regions"]
+    },
+    {
+      "Track": "objects", "Scene": "objects", "Sizes": [10000],
+      "Profiles": ["frozen-assoc-coord", "assoc-coord", "frozen-distance-best", "distance-best"]
+    },
+    {
+      "Track": "associations", "Scene": "concurrent", "Sizes": [10000],
+      "Profiles": ["frozen-cow32", "cow32"]
+    },
+    {
+      "Track": "evaluation", "Scene": "occupancy-ownership", "Sizes": [10000],
+      "Profiles": ["frozen-pruned-cow", "pruned-cow", "frozen-hashed-pages", "hashed-pages", "frozen-native-hash256", "native-hash256"]
+    },
+    {
+      "Track": "evaluation", "Scene": "regional-ownership", "Sizes": [10000],
+      "Profiles": ["frozen-hashed-pages", "hashed-pages", "frozen-native-hash256", "native-hash256"]
+    }
+  ]
+}

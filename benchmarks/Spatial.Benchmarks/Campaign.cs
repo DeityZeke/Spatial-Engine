@@ -126,11 +126,13 @@ internal sealed partial class Campaign(ComparedBackend backend, long memoryLimit
     private static ulong Mix(ulong hash, ulong value) => unchecked((hash ^ value) * 1099511628211UL);
     private static string Hex(ulong hash) => hash.ToString("X16", CultureInfo.InvariantCulture);
 
-    private static ulong Hash(BrickRayResult result)
+    private static ulong Hash(BrickRayResult result) => Hash(result.Proof, result.Stop, result.EarlierGap, result.Candidate);
+
+    private static ulong Hash(RayProof proof, QueryStop stop, QueryStop gap, WorldVoxelHit? candidate)
     {
-        ulong hash = Mix((ulong)result.Proof, (ulong)result.Stop);
-        hash = Mix(hash, (ulong)result.EarlierGap);
-        if (result.Candidate is not { } hit)
+        ulong hash = Mix((ulong)proof, (ulong)stop);
+        hash = Mix(hash, (ulong)gap);
+        if (candidate is not { } hit)
             return hash;
 
         hash = Mix(hash, unchecked((ulong)hit.Cell.X));

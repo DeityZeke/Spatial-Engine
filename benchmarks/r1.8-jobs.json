@@ -1,0 +1,26 @@
+{
+  "Checkpoint": "R1.8",
+  "Baseline": "e9bbddffcbdcd2e551ec9896d6c2a24c3ae623bd",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 900 },
+  "Jobs": { "API": "Provisional occupancy boundary, allocation and sustained immutable readers" },
+  "Campaign": [
+    {
+      "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024],
+      "Profiles": ["lean-direct", "lean-public", "compact-direct", "compact-public", "uniform-direct", "uniform-public"]
+    },
+    {
+      "Track": "occupancy-api", "Scene": "analytical", "Sizes": [1],
+      "Profiles": ["uniform-direct", "uniform-public"]
+    },
+    {
+      "Track": "occupancy-api", "Scene": "integrated", "Sizes": [10000],
+      "Profiles": ["compact-public", "uniform-public"]
+    }
+  ],
+  "Runtime": [
+    {
+      "Track": "occupancy-api", "Scene": "boundary", "Size": 1024,
+      "Profiles": ["lean-direct", "lean-public", "compact-direct", "compact-public", "uniform-direct", "uniform-public"]
+    }
+  ]
+}

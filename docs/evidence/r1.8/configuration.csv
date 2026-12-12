@@ -1,0 +1,4 @@
+Profile,Default,LatticeDepth,FinestKnownEdits,RegionReplacement,PartialTerminalAvailability,Classify,DirectedProofs,CountCopyAndPresence
+Compact,true,2-30,Yes,"Aligned regions four finest cells per axis for all authority states; finest known cells",No,Yes,Yes,Yes
+Lean,false,2-30,Yes,"Aligned regions four finest cells per axis for all authority states; finest known cells",No,Yes,Yes,Unsupported
+Uniform,false,2-30,Yes,Any valid logical address and authority,Yes,Yes,Yes,Yes

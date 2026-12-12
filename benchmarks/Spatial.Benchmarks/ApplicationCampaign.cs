@@ -30,6 +30,8 @@ internal sealed partial class Campaign
             MeasureEvaluation(rows, profile, size, scene);
         else if (track == "distances")
             MeasureDistances(rows, profile, size, scene);
+        else if (track == "occupancy-api")
+            MeasureOccupancyApi(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 

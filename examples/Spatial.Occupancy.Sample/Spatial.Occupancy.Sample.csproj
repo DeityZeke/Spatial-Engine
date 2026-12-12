@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SpatialCoreAssembly)' == ''">
+    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SpatialCoreAssembly)' != ''">
+    <Reference Include="Spatial.Core" HintPath="$(SpatialCoreAssembly)" />
+  </ItemGroup>
+</Project>

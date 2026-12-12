@@ -75,6 +75,12 @@ internal sealed class BatchedUniformBrickGrid
     public long ScratchBytes => (long)_nodes.Length * Unsafe.SizeOf<Node>() + 44L * _roots.Capacity;
     public UniformBatchWork Pending => _work with { StagedNodes = _used, PeakScratchBytes = ScratchBytes };
 
+    internal void Discard()
+    {
+        ReleaseScratch();
+        _work = default;
+    }
+
     public void SetRegion(CellAddress address, CoverageKind kind)
     {
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)kind, (uint)CoverageKind.Unavailable);

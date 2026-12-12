@@ -1,8 +1,8 @@
 namespace SpatialLab;
 
-internal enum QueryStop : byte { Complete, InspectionDepth, WorkBudget, Nonresident }
-internal enum RegionOccupancy { Empty, Full, Mixed, Unresolved }
-internal readonly record struct RegionResult(RegionOccupancy Occupancy, QueryStop Stop);
+public enum QueryStop : byte { Complete, InspectionDepth, WorkBudget, Nonresident }
+public enum RegionOccupancy { Empty, Full, Mixed, Unresolved }
+public readonly record struct RegionResult(RegionOccupancy Occupancy, QueryStop Stop);
 
 internal sealed partial class BrickGridSnapshot
 {

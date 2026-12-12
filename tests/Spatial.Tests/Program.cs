@@ -96,7 +96,10 @@ var tests = new (string Name, Action Run)[]
     ("Wide aggregate arithmetic, inherited coverage and retirement", AggregateExperimentTests.WideCoverage),
     ("Aggregate backing reuse, synthetic dependencies and eviction", AggregateExperimentTests.Dependencies),
     ("Aggregate concurrent readers and weak cache reclamation", AggregateExperimentTests.ConcurrencyAndReclamation),
-    ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection)
+    ("Bounded physical and virtual inspection", ScenarioTests.BoundedInspection),
+    ("Public occupancy rays preserve signed seams, ties and incomplete evidence", OccupancyApiTests.Directed),
+    ("Public occupancy publication preserves chronology, held views and reclamation", OccupancyApiTests.Publication),
+    ("Independent public readers observe coherent revisions during publication", OccupancyApiTests.Concurrent)
 };
 
 int failures = 0;

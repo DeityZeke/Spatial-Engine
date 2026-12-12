@@ -215,12 +215,21 @@ public partial class LatticeViewer : Control
             if (tab == 8)
                 GetMixedApplication();
         };
+        var occupancyPage = new VBoxContainer { Name = "Occupancy API" };
+        tabs.AddChild(occupancyPage);
+        OccupancyKernelLab? occupancyLab = null;
+        OccupancyKernelLab GetOccupancyLab() => occupancyLab ??= new OccupancyKernelLab(occupancyPage);
+        tabs.TabChanged += tab =>
+        {
+            if (tab == 9)
+                GetOccupancyLab();
+        };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication(), GetOccupancyLab());
                 return;
             }
 
@@ -257,6 +266,15 @@ public partial class LatticeViewer : Control
             {
                 tabs.CurrentTab = 8;
                 GetMixedApplication().ShowOpen();
+            }
+            const string occupancyPrefix = "--occupancy-api=";
+            if (argument.StartsWith(occupancyPrefix, StringComparison.Ordinal)
+                && Enum.TryParse<OccupancyProfile>(argument.AsSpan(occupancyPrefix.Length), true, out var profile)
+                && Enum.IsDefined(profile))
+            {
+                tabs.CurrentTab = 9;
+                var arguments = OS.GetCmdlineUserArgs();
+                GetOccupancyLab().Show(profile, arguments.Contains("--occupancy-gap"), arguments.Contains("--occupancy-open"));
             }
             const string scenarioPrefix = "--scenario=";
             if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)
@@ -426,7 +444,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab, ObjectPublicationLab objectLab, NativeDirectoryLab nativeDirectoryLab, MixedApplicationLab mixedApplication, OccupancyKernelLab occupancyLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -448,12 +466,13 @@ public partial class LatticeViewer : Control
         bool objectPassed = objectLab.Verify();
         bool nativeDirectoryPassed = nativeDirectoryLab.Verify();
         bool mixedApplicationPassed = mixedApplication.Verify();
+        bool occupancyPassed = occupancyLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees, coherent object publication, native directories and mixed application checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records, conventional octrees, coherent object publication, native directories, mixed application and the public occupancy API checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

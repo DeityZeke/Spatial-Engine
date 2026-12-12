@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="src/Spatial.Core/Spatial.Core.csproj" />
   <Project Path="tests/Spatial.Tests/Spatial.Tests.csproj" />
+  <Project Path="examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj" />
   <Project Path="benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj" />
   <Project Path="src/Spatial.Reference/Spatial.Reference.csproj" />
 </Solution>

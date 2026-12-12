@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SpatialLab;
 
-internal enum PointOccupancy { Empty, Occupied, Nonresident }
+public enum PointOccupancy { Empty, Occupied, Nonresident }
 internal enum BrickKind { Empty, Resident, Nonresident }
 
 internal readonly record struct BrickEntry(BrickKind Kind, SpatialBlock64 Block)
@@ -33,6 +33,12 @@ internal sealed class SparseBrickGrid
     }
 
     public BrickGridSnapshot Published => Volatile.Read(ref _published);
+
+    internal void Discard()
+    {
+        _pending = null;
+        _dirty = 0;
+    }
 
     public void SetCell(GridPoint cell, bool occupied)
     {

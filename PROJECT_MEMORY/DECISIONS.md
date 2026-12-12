@@ -214,6 +214,14 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Treat object locality, query output count, k, slot capacity and history depth as independent variables. Retain the measured payload reference-table scaling and keep any grouped directory proposal experimental.
 - Recommend reviewing R1.8 next. A targeted H5A study remains optional. Keep hierarchical arenas and grouped payload references as independent feasibility experiments after the provisional API boundary. See the [H5 report](../docs/R1.7H5.md) and [research ranking](../docs/R1.7H5-opportunities.md).
 
+## R1.8 decisions
+
+- Preserve the implicit binary signed lattice and immutable acquired views as the public semantic center. Advance revisions at publication and keep old views valid under managed ownership.
+- Publish three explicit profiles. Compact is the default, Lean serves directed workloads, and Uniform supports inherited or analytical authority. Leave physical and optional execution policy choices internal. Use declared capabilities for retained regional operations and bounded mutation.
+- A closest candidate establishes occupied evidence. A complete closest proof also resolves earlier coverage. Regional count and copy report observed availability and completion. Keep capped prefix ordering free.
+- Use one staged writer per world or caller serialization. Historical reads safely overlap publication. Keep world and view ownership separate from experimental prepared ranges, arenas, payload directories and consumer clocks.
+- Review the provisional boundary with consumer evidence. Select the next workload or independent storage experiment separately. [R1.8 report](../docs/R1.8.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

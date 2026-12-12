@@ -1,9 +1,9 @@
 namespace SpatialLab;
 
-internal enum RayProof : byte { Miss, Hit, Unresolved }
-internal enum RayQuery { Any, Closest }
+public enum RayProof : byte { Miss, Hit, Unresolved }
+public enum RayQuery { Any, Closest }
 
-internal readonly record struct WorldVoxelHit(GridPoint Cell, RayInterval Interval);
+public readonly record struct WorldVoxelHit(GridPoint Cell, RayInterval Interval);
 internal readonly record struct BrickRayResult(
     RayProof Proof, QueryStop Stop, WorldVoxelHit? Candidate = null, QueryStop EarlierGap = QueryStop.Complete);
 

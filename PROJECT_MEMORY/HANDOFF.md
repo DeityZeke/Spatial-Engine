@@ -4,13 +4,19 @@ Updated 2026-12-12.
 
 ## Last completed work
 
+R1.8 reaches its review boundary. The [provisional kernel report](../docs/R1.8.md) and [compiled quick start](../docs/SpatialKernel-QuickStart.md) expose `OccupancyWorld` and `OccupancyView` through Spatial.Core. Compact is the default. Lean has the directed and classification surface. Uniform supports coarse inherited authority and exact depth-30 totals. Compact and Uniform add addressed count, bounded caller-owned copying and occupied presence. Public proofs distinguish known miss, verified candidate and verified closest hit. Short proof limits retain profile-specific work units.
+
+The independent non-friend sample is verified through both project and binary references. Godot adds **Occupancy API** with acquired current and held view results and an earlier unavailable region. The full Release suite passes 98 groups. Pair public performance with the underlying profile and review bounded resource evidence before changing any hot path.
+
+The owner can choose the next checkpoint. The evidence supports a narrow independently owned wind provider as the first consumer. The grouped payload directory, [hierarchical arenas](HIERARCHICAL_ARENA_STORAGE.md), [context-derived encoding](CONTEXT_DERIVED_ENCODING.md), sustained writer allocation and H5A execution studies have separate experimental scopes. The occupancy API remains provisional pending consumer evidence.
+
 The current proposal is [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md). It carries forward the v0.4 kernel and consumer decisions and clarifies module dependencies, activation states, shared viewer extensions, diagnostic lifetimes and isolated versus combined benchmarks. R1.5 was authorized after provisional acceptance of the three-backend comparison.
 
 R1.7H5 reaches its review boundary. The [application recomparison](../docs/R1.7H5.md) freezes H4 at `272c5bf97c7bc851ad9077c0ea73734c7d5fd53e`, retains the H through H4 controls, and records fixed, best-per-case and ownership-matched H01–H18 evidence. The bounded pruned COW fixture reuses conventional nodes and supplies an occupancy history control. Paged and whole-payload coherent object views remain a separate comparison. Godot adds the **Mixed application** tab with the shared H18 replay. All 95 Release correctness groups and 914 frozen proofs pass.
 
 The [profile guide](../docs/R1.7H5-profiles.md) keeps lean directed reads, explicit Hash256 sparse history, native inherited authority and immediate or coherent objects independently selectable. Explicit Hash256 is the general historical sparse profile. Native Hash256 remains useful for mixed semantic and uniform authority. Keep root discovery costs, larger-k and coincident exact object work, and payload capacity costs visible. The two-active-ID same-bin publication copies a reference table proportional to capacity. Track this separately from actual payload and terminal reconstruction.
 
-Review the provisional [R1.8 occupancy boundary](../docs/R1.7H5.md#verification-and-provisional-api-review) next. H5A is an optional focused study. Preserve the [ranked research opportunities](../docs/R1.7H5-opportunities.md) and [hierarchical arena research](HIERARCHICAL_ARENA_STORAGE.md) for review after the API boundary. R1.8 and consumer implementation have separate scope.
+H5 recommended the provisional [R1.8 occupancy boundary](../docs/R1.7H5.md#verification-and-provisional-api-review), implemented in the checkpoint above. Preserve the [ranked research opportunities](../docs/R1.7H5-opportunities.md) for future scope decisions.
 
 R1.7H4 reaches its review boundary. The [native partitioning report](../docs/R1.7H4.md) freezes H3 at `89f057e0931ed6df7445d22b10218b8424a256e8`, records 93 correctness groups and 914 frozen kernel proofs, and adds the **Native publication** Godot lab. Grouped native writers can select flat, Hash64 or Hash256 directories. They keep native authority, summary encoding and exact query contracts. Untouched partitions and unchanged native root backing remain shared.
 
