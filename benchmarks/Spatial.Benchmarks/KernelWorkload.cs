@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace SpatialLab;
 
-internal enum KernelProfile { Idle, ReadHeavy, Local, Distributed, Mixed, Observed }
+internal enum KernelProfile { Idle, ReadHeavy, Local, Distributed, Mixed, Observed, Application }
 
 internal readonly record struct KernelSettings(KernelProfile Profile, int Readers, int Batches, int Roots, int Demand, int Held, int Hz);
 
@@ -45,7 +45,7 @@ internal sealed partial class Campaign
         LabEdit[] additions = settings.Profile switch
         {
             KernelProfile.Local or KernelProfile.ReadHeavy => local, KernelProfile.Distributed => remote,
-            KernelProfile.Mixed or KernelProfile.Observed => [.. local, .. remote], _ => []
+            KernelProfile.Mixed or KernelProfile.Observed or KernelProfile.Application => [.. local, .. remote], _ => []
         };
         var removals = additions.Select(edit => edit with { Kind = LabEditKind.Clear }).ToArray();
         var requests = Requests(settings, lattice);
@@ -295,6 +295,7 @@ internal sealed partial class Campaign
                 5 => new(KernelRequestKind.Ray, default, Ray(-.5, .5, 1.5, 640)),
                 6 when settings.Profile == KernelProfile.Observed => new(KernelRequestKind.Aggregate, local, default,
                     lattice.ResolveFinest(local, lattice.MaxDepth - 2)),
+                6 when settings.Profile == KernelProfile.Application => new(KernelRequestKind.Neighbors, local),
                 6 => new(KernelRequestKind.Point, remote with { Z = 1 }),
                 _ => new(KernelRequestKind.Region, streamed, default, lattice.ResolveFinest(streamed, lattice.MaxDepth))
             };
@@ -302,18 +303,26 @@ internal sealed partial class Campaign
         return requests;
     }
 
-    private enum KernelRequestKind { Point, Ray, Region, Aggregate }
+    private enum KernelRequestKind { Point, Ray, Region, Aggregate, Neighbors }
 
     private readonly record struct KernelRequest(KernelRequestKind Kind, GridPoint Cell, VoxelRay Ray = default, CellAddress Address = default)
     {
         public ulong Read(KernelView view, RayOptions options, AggregateReader? reader) => Kind switch
         {
-            KernelRequestKind.Point => (ulong)(view.Native?.GetCell(Cell) ?? view.Explicit.GetCell(Cell)),
+            KernelRequestKind.Point => (ulong)view.GetCell(Cell),
             KernelRequestKind.Ray => Hash(view.Native?.Query(Ray, RayQuery.Closest, options: options)
                 ?? view.Explicit.Query(Ray, RayQuery.Closest, options)),
             KernelRequestKind.Region => (ulong)(view.Native?.Classify(Address) ?? view.Explicit.Classify(Address)).Occupancy,
+            KernelRequestKind.Neighbors => Neighbors(view),
             _ => (ulong)reader!.Read(new AggregateView(view.Native!), Address, AggregateKind.Coverage, out _).Occupied
         };
+
+        private ulong Neighbors(KernelView view)
+        {
+            ulong hash = 14695981039346656037UL;
+            for (int i = 0; i < 6; i++) hash = Mix(hash, (ulong)view.GetCell(Neighbor(i)));
+            return hash;
+        }
 
         public ulong Expect(LabReference reference, DomainLattice lattice)
         {
@@ -322,6 +331,10 @@ internal sealed partial class Campaign
                 case KernelRequestKind.Point: return (ulong)reference.GetCell(Cell);
                 case KernelRequestKind.Ray: return Hash(reference.Query(Ray, RayQuery.Closest));
                 case KernelRequestKind.Region: return (ulong)(reference.GetCell(Cell) == PointOccupancy.Occupied ? RegionOccupancy.Full : RegionOccupancy.Empty);
+                case KernelRequestKind.Neighbors:
+                    ulong neighbors = 14695981039346656037UL;
+                    for (int i = 0; i < 6; i++) neighbors = Mix(neighbors, (ulong)reference.GetCell(Neighbor(i)));
+                    return neighbors;
                 default:
                     var bounds = lattice.GetFinestBounds(Address);
                     ulong occupied = 0;
@@ -333,6 +346,13 @@ internal sealed partial class Campaign
                     return occupied;
             }
         }
+
+        private GridPoint Neighbor(int index) => index switch
+        {
+            0 => Cell with { X = Cell.X - 1 }, 1 => Cell with { X = Cell.X + 1 },
+            2 => Cell with { Y = Cell.Y - 1 }, 3 => Cell with { Y = Cell.Y + 1 },
+            4 => Cell with { Z = Cell.Z - 1 }, _ => Cell with { Z = Cell.Z + 1 }
+        };
     }
 
     private readonly record struct ReaderBatch(long Revision, ulong Hash, long Acquire, long Single, long Query);
@@ -341,6 +361,7 @@ internal sealed partial class Campaign
     {
         public long Revision => Native?.Revision ?? Explicit.Revision;
         public object? Owner => (object?)Native ?? Explicit.Tree;
+        public PointOccupancy GetCell(GridPoint cell) => Native?.GetCell(cell) ?? Explicit.GetCell(cell);
     }
 
     private sealed class KernelWriter

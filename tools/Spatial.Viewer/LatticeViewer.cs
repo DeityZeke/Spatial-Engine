@@ -172,12 +172,22 @@ public partial class LatticeViewer : Control
             if (tab == 5)
                 GetRecordLab();
         };
+        var octreePage = new VBoxContainer { Name = "Octree comparison" };
+        octreePage.AddThemeConstantOverride("separation", 8);
+        tabs.AddChild(octreePage);
+        OctreeWorkloadLab? octreeLab = null;
+        OctreeWorkloadLab GetOctreeLab() => octreeLab ??= new OctreeWorkloadLab(octreePage);
+        tabs.TabChanged += tab =>
+        {
+            if (tab == 6)
+                GetOctreeLab();
+        };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
             if (argument == "--verify")
             {
-                VerifyInteraction(GetAggregateLab(), GetRecordLab());
+                VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab());
                 return;
             }
 
@@ -191,6 +201,12 @@ public partial class LatticeViewer : Control
 
             if (argument == "--door-open")
                 _doorLab.OpenForCapture();
+            if (argument is "--octree-comparison" or "--octree-comparison-radius")
+            {
+                tabs.CurrentTab = 6;
+                if (argument == "--octree-comparison-radius")
+                    GetOctreeLab().ShowRadius();
+            }
             const string scenarioPrefix = "--scenario=";
             if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)
                 && Enum.TryParse<LabScene>(argument.AsSpan(scenarioPrefix.Length), true, out var scenario)
@@ -359,7 +375,7 @@ public partial class LatticeViewer : Control
         Refresh();
     }
 
-    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab)
+    private void VerifyInteraction(AggregateLab aggregateLab, RecordLayoutLab recordLab, OctreeWorkloadLab octreeLab)
     {
         // Use the same signals as interactive slice, depth, and cell changes.
         bool rayPassed = _rayLab.Verify();
@@ -377,12 +393,13 @@ public partial class LatticeViewer : Control
         bool uniformPassed = _uniformLab.Verify();
         bool aggregatePassed = aggregateLab.Verify();
         bool recordPassed = recordLab.Verify();
+        bool octreePassed = octreeLab.Verify();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && _block == KickoffFixture.CreateBlock();
+            && octreePassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates and prepared records checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: single-block, door, scenarios, explicit composition, native mutation, aggregates, prepared records and conventional octree workloads checked on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

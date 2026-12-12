@@ -13,4 +13,4 @@ Start with [Current state and handoff](HANDOFF.md) when resuming work. These not
 
 Update these notes after a material decision, completed checkpoint, useful experiment or change in local setup. Preserve the rationale and link to the relevant proposal, fixture, report or commit when available. Label estimates and ideas separately from measurements. If a decision changes, record the reason so the next review can recover the history.
 
-Last updated 2026-12-10.
+Last updated 2026-12-11.

@@ -1,0 +1,415 @@
+{
+    "Metadata":  {
+                     "Checkpoint":  "R1.7H",
+                     "Baseline":  "f473a0439068a91fa493e11f92ec4d15b7a2eed6",
+                     "Commit":  "f473a0439068a91fa493e11f92ec4d15b7a2eed6",
+                     "SourceSha256":  [
+                                          {
+                                              "SHA256":  "339FA71A8E0E77C32798CD9A81ACE7A6E81D2328CDF4F9ECF6D8559E1933D1C5",
+                                              "Path":  "src/Spatial.Core/AggregateExperiment.cs"
+                                          },
+                                          {
+                                              "SHA256":  "7397E44D2FF1C47CD5D27E039F3F6AA555929D172430D3AB843B5CE4D6F418D1",
+                                              "Path":  "src/Spatial.Core/AggregateMaintenance.cs"
+                                          },
+                                          {
+                                              "SHA256":  "6DC41856B1B82911CDA68620305DEB14CB61E8C26E302DD7BDAC29D8BD74DB96",
+                                              "Path":  "src/Spatial.Core/AggregateReader.cs"
+                                          },
+                                          {
+                                              "SHA256":  "F2621F1C3169FA8A6332466948C5B01FF1D88C69639F50DE3E21CC636655FAE7",
+                                              "Path":  "src/Spatial.Core/BatchedUniformBrickGrid.cs"
+                                          },
+                                          {
+                                              "SHA256":  "6BDCD69543F609C2D37798AB920A3A3CCE966433ABA6FC758E84B19C308C6833",
+                                              "Path":  "src/Spatial.Core/BlockRayExperiment.cs"
+                                          },
+                                          {
+                                              "SHA256":  "B5AA83211C0ECE60F26DD8EA6BD35C47E903B70A05FD085A8BE4614B43BDEF03",
+                                              "Path":  "src/Spatial.Core/BlockRayTraversal.cs"
+                                          },
+                                          {
+                                              "SHA256":  "1110026263D37454178863DB4529A684F7A9D63739C3A3E3C78600DF4D74890E",
+                                              "Path":  "src/Spatial.Core/BrickGridSnapshot.cs"
+                                          },
+                                          {
+                                              "SHA256":  "D13041669C1370D8FC09274167D2DDE8445C0D282C2A267C9B7168B3C2CA2652",
+                                              "Path":  "src/Spatial.Core/BrickRayTraversal.cs"
+                                          },
+                                          {
+                                              "SHA256":  "E8C89B70C364638D072475AD87204DF43F5575A1A17581BE740010BAF77331F7",
+                                              "Path":  "src/Spatial.Core/CellRayStepper.cs"
+                                          },
+                                          {
+                                              "SHA256":  "3E8142C5D5D059E505F19B49A6A93F2FC3092944368190517D49DB278E08A0E9",
+                                              "Path":  "src/Spatial.Core/ChainStatistics.cs"
+                                          },
+                                          {
+                                              "SHA256":  "9314C7F6A7AEAA5C47F52E03DFDDDE320E51DBF3A8660CD35ECA99917DE95182",
+                                              "Path":  "src/Spatial.Core/CompactUniformStorage.cs"
+                                          },
+                                          {
+                                              "SHA256":  "88A43ACB2C45CC6A90B8CA8440232EC9C123D07B0F3AA07090B67B24B3AABF17",
+                                              "Path":  "src/Spatial.Core/CompressedColumns.cs"
+                                          },
+                                          {
+                                              "SHA256":  "ECBBF8707CD056BB74988EF88AC4D9BB205BA3A4081C1CAFED6B8E2DFD44115D",
+                                              "Path":  "src/Spatial.Core/CompressedPages.cs"
+                                          },
+                                          {
+                                              "SHA256":  "E329B25D50A2114D59C5B227E48340CBEE8D964EB9B0F070A597D54B1036D175",
+                                              "Path":  "src/Spatial.Core/CompressedPath.cs"
+                                          },
+                                          {
+                                              "SHA256":  "95DB1E2417BEB8D2A80FE1BB55E0B4BFCC99950CBB773685783616C86A1AB845",
+                                              "Path":  "src/Spatial.Core/DomainLattice.cs"
+                                          },
+                                          {
+                                              "SHA256":  "535769F957D360BF8A02E79545BFA366082DD34AADA2A11FADBB2DC4E63A1162",
+                                              "Path":  "src/Spatial.Core/HierarchicalBrickGrid.cs"
+                                          },
+                                          {
+                                              "SHA256":  "70964964F7D3BBF7C8D5BDB021920ECFA3FAB4E33793D7068BE0CCC937423D11",
+                                              "Path":  "src/Spatial.Core/PackedBrickTree.cs"
+                                          },
+                                          {
+                                              "SHA256":  "1458EE0898B009EB542C715507525F84673E141166AE9D328EEE56F6FF1295ED",
+                                              "Path":  "src/Spatial.Core/ParentColumns.cs"
+                                          },
+                                          {
+                                              "SHA256":  "3FD8CD3CA013746A3342B1E51B7285345B819659D9C64323DD6A1818CEE891B8",
+                                              "Path":  "src/Spatial.Core/PartitionedRootDirectory.cs"
+                                          },
+                                          {
+                                              "SHA256":  "6F622D7E01D2B9CF4D7C07828D7F44B3B16383DB79DEB996A0C037CA4BDC717B",
+                                              "Path":  "src/Spatial.Core/PreparedComponents.cs"
+                                          },
+                                          {
+                                              "SHA256":  "C308162DC8B027F1ED7ED57313AA42D2E302FF9DDA574286C763D3D56BEC1773",
+                                              "Path":  "src/Spatial.Core/PreparedConsumption.cs"
+                                          },
+                                          {
+                                              "SHA256":  "D2EB20185DA3FA15BA0634DD081CE609F4971DB89239B18C2546B043A044B250",
+                                              "Path":  "src/Spatial.Core/RayPreparation.cs"
+                                          },
+                                          {
+                                              "SHA256":  "AF701D177C3E2D0FE52101838431B0D4791CEB0485628D6697A2238333513BEE",
+                                              "Path":  "src/Spatial.Core/RootAcceleration.cs"
+                                          },
+                                          {
+                                              "SHA256":  "A6E055CD8271BCEE8C81A35FBE5F21C79FA65C25FA83DB9575E0B7C362810144",
+                                              "Path":  "src/Spatial.Core/SiblingTreeRoot.cs"
+                                          },
+                                          {
+                                              "SHA256":  "3434DB9D8351F708A9B846629F117ADBF4D249F96D0B164BE639BC094F474EE8",
+                                              "Path":  "src/Spatial.Core/SnapshotAccounting.cs"
+                                          },
+                                          {
+                                              "SHA256":  "A727B2D9B780D34475F1AC58027D207F2ECB2860667CE12B612DA7D2987516A8",
+                                              "Path":  "src/Spatial.Core/SparseBrickGrid.cs"
+                                          },
+                                          {
+                                              "SHA256":  "08B6EF376C58674B8A3F1858108BD84354E1D1087888B6A1D5ADDCFB28798195",
+                                              "Path":  "src/Spatial.Core/SpatialBlock64.cs"
+                                          },
+                                          {
+                                              "SHA256":  "699DADBE222EA1143320882CC0AE854BB9CD1B93E3E1972C9155C794C9BC9B4B",
+                                              "Path":  "src/Spatial.Core/SpatialCoordinates.cs"
+                                          },
+                                          {
+                                              "SHA256":  "46144BB999751C05259C54E0A01F9F64884B1AAF46E8653D4317BC1F8C97C37E",
+                                              "Path":  "src/Spatial.Core/SpatialInspection.cs"
+                                          },
+                                          {
+                                              "SHA256":  "81C50C1AD59093D0D02F1042460D04C5B76084BF29B774B82EE10795AF386299",
+                                              "Path":  "src/Spatial.Core/TreePage.cs"
+                                          },
+                                          {
+                                              "SHA256":  "56D5C0644DACED8C9CBD86700D7D728A221A4BDB5FF658DACCD2C5D31A64E137",
+                                              "Path":  "src/Spatial.Core/TreeRayRefinements.cs"
+                                          },
+                                          {
+                                              "SHA256":  "7C37404C420EAE0ED174F24037FC716E16B9B03B7CD7067847973C68BD6015C6",
+                                              "Path":  "src/Spatial.Core/TreeRayTraversal.cs"
+                                          },
+                                          {
+                                              "SHA256":  "78AD3E5176C497D4CB77148244227AA514718C38D1924BFA6A1DFD7B10C43130",
+                                              "Path":  "src/Spatial.Core/TreeReadStorage.cs"
+                                          },
+                                          {
+                                              "SHA256":  "593D5DB5157A66E7AFFE654D2417F4A96D7D7B2210E08D2E63F9AB1449229077",
+                                              "Path":  "src/Spatial.Core/TreeRootTraversal.cs"
+                                          },
+                                          {
+                                              "SHA256":  "85945DB48FEFBF28E22BBC5FBEC7DB0196AADFA3D8AB814777E2A534BA94F892",
+                                              "Path":  "src/Spatial.Core/TreeSnapshot.cs"
+                                          },
+                                          {
+                                              "SHA256":  "608FD14A49E57986CEEDCF7C980D804E746DB65603D807F749EAF13734E09491",
+                                              "Path":  "src/Spatial.Core/UniformBrickGrid.cs"
+                                          },
+                                          {
+                                              "SHA256":  "0BEA30D9BCBB2019CBD998D999E78D8781F92BFBC2D36A93330646EF72D2CE52",
+                                              "Path":  "src/Spatial.Core/UniformInspection.cs"
+                                          },
+                                          {
+                                              "SHA256":  "677DD27827008D2A9E78E2968C4548C29C047B5E011E7F205DE32CFE5F641D2D",
+                                              "Path":  "src/Spatial.Core/UniformQueries.cs"
+                                          },
+                                          {
+                                              "SHA256":  "987A01DAE9AEF88E477D3651370B31BDC60A978089DA2F72F8A2808130B40C63",
+                                              "Path":  "src/Spatial.Core/UniformStorage.cs"
+                                          },
+                                          {
+                                              "SHA256":  "D452EE9A51C03CB997AD88EA77142A0BC133630BFF35FAC5F9F0513FDABD68AB",
+                                              "Path":  "src/Spatial.Core/UniformTerminalRuns.cs"
+                                          },
+                                          {
+                                              "SHA256":  "C8E4F120A8B7EF5B7FF7AF40F162EAC198FE48508D26F40F58EC818AF50397C0",
+                                              "Path":  "src/Spatial.Core/VoxelRay.cs"
+                                          },
+                                          {
+                                              "SHA256":  "8EDBFBAC1DF16A074462A2B2361EF0BA365FFBAA967D4D5A5F6633442659EFA7",
+                                              "Path":  "fixtures/ComparisonWorld.cs"
+                                          },
+                                          {
+                                              "SHA256":  "0834A9E68D2343E3B07385929A4FF8F0A8170BD35E6B55B0A64C350F65E0B4F7",
+                                              "Path":  "fixtures/DoorCorridorFixture.cs"
+                                          },
+                                          {
+                                              "SHA256":  "A52529A78250D2B8B87BD8107B61C5E2DB31C595508E6A74F28F5972C3AA04BC",
+                                              "Path":  "fixtures/KickoffFixture.cs"
+                                          },
+                                          {
+                                              "SHA256":  "C7F64EE5C5AAF134BCA8135D720BACFDC9D9F40F37F98938BAAA8F853B5F50AA",
+                                              "Path":  "fixtures/LabScenario.cs"
+                                          },
+                                          {
+                                              "SHA256":  "548AAC1FAB2E1F6BC5E7AD6FE983BFC47B42486850F71A5B52D0DE2659FC1ABC",
+                                              "Path":  "fixtures/LabSession.cs"
+                                          },
+                                          {
+                                              "SHA256":  "07D6E94B9BEEDD349702F7CDBD18305133C0A33FC9674672032DE60CF8F057C6",
+                                              "Path":  "fixtures/PreparedFixture.cs"
+                                          },
+                                          {
+                                              "SHA256":  "FDA6177D1025CDBA15557DBEB7C5F2CF0457900E09FB047D9D24BA1C8E68D95F",
+                                              "Path":  "fixtures/SubtreeFixture.cs"
+                                          },
+                                          {
+                                              "SHA256":  "C102F71C60601B2B905E8F1B39C99C1944E47EDA216CF7813B77A800025E91E2",
+                                              "Path":  "fixtures/OctreeWorkloads/ConventionalOccupancy.cs"
+                                          },
+                                          {
+                                              "SHA256":  "6F7EFC540362A168A9C459EB095B4387CD5D7FF2BA60F9A1594F0600D5204E78",
+                                              "Path":  "fixtures/OctreeWorkloads/ItemWorkload.cs"
+                                          },
+                                          {
+                                              "SHA256":  "1DEBB7F8A9087633337FEFCE4D0B9D61E2FCAC3DA2A0FC261A7F50DC79B36F8F",
+                                              "Path":  "fixtures/OctreeWorkloads/VoxelWorkload.cs"
+                                          },
+                                          {
+                                              "SHA256":  "2F8EEB7F40C3F1B565CB926B52907BFACF7CD1CD2D9DEC7E3D6AE89AEA94779D",
+                                              "Path":  "fixtures/OctreeWorkloads/WorkloadGeometry.cs"
+                                          },
+                                          {
+                                              "SHA256":  "CE37AC963ECACF307A6052364B27EE9ECBE8F8FF2978F328020371EEB84D20B5",
+                                              "Path":  "fixtures/OctreeWorkloads/WorkloadItemIndex.cs"
+                                          },
+                                          {
+                                              "SHA256":  "6CBC58225FD83FCCAF515472F7A72DE56692DB65C5B89CBCB8D5BAFD1181ED63",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/ApplicationCampaign.cs"
+                                          },
+                                          {
+                                              "SHA256":  "58AF4A21B2EA085E205335297AEB82C8B984D8C1FCE51F48C699B008BB79D791",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/ApplicationVoxels.cs"
+                                          },
+                                          {
+                                              "SHA256":  "509AEF2F6F6F65F7AC228CD43F7879F445AF58C2D6D4CB7855564F9D848437EF",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/BrickGridBenchmarks.cs"
+                                          },
+                                          {
+                                              "SHA256":  "75D2E652D736D5C7B08760A701B49B323E717F2367B5F1D2F2D537638A650231",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/Campaign.cs"
+                                          },
+                                          {
+                                              "SHA256":  "77A9A52342419CB8E57368431CF0E09ABA40FD0F2745CAF2FFED4257DC4D2A7C",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignAggregate.cs"
+                                          },
+                                          {
+                                              "SHA256":  "AA93D453CFBB25D6C4A353E38CB439EE6C659721F884F180CA529827B3BE749C",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignColumns.cs"
+                                          },
+                                          {
+                                              "SHA256":  "D53F7271FA1D746EC15FDA14DCCC79CF2C38FA19CC2BB97D81648B9CD1513473",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignCompactNative.cs"
+                                          },
+                                          {
+                                              "SHA256":  "4BEF47D63C67881ECB52D1BD198D7D7E22D4D8DFFC925294349DE15B7381C649",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignComposition.cs"
+                                          },
+                                          {
+                                              "SHA256":  "40008B142A4C92E21A2C536850B5526B15BEBCCDA0A61D1C8D41244603DEA47E",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignCompressedColumns.cs"
+                                          },
+                                          {
+                                              "SHA256":  "B93468F1FA12EA59ED59E1E03369127B4B1C0768D4B52F4C05BC1D3F7E604711",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignCompressedPages.cs"
+                                          },
+                                          {
+                                              "SHA256":  "117EF94CDC884882E2CF16DE27C463E563F10DCB4F51DA017F3372C753CDD824",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignDirectory.cs"
+                                          },
+                                          {
+                                              "SHA256":  "BCFE03E769349ABEAEEC27AE12E2CED662ED49D2A078AAF1523DF92048C6E182",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignEdits.cs"
+                                          },
+                                          {
+                                              "SHA256":  "643D5889F182FBBCB68C5B1D0BC4244B3A52771A2953A7F7BFEB180BE707CF3C",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignMutationScale.cs"
+                                          },
+                                          {
+                                              "SHA256":  "E0E33EF025B72686F676AE07EC96B9C1424D79F1362576B76771F2661EA3E31E",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignNativeComposition.cs"
+                                          },
+                                          {
+                                              "SHA256":  "BBAC351B28592C5CBA1551674A19718ADC102CE697F7D89F13CD0F004BC42FEC",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignNativeQueries.cs"
+                                          },
+                                          {
+                                              "SHA256":  "40ACC3D7E4484FD7760FC346724F0CC6E18206B1316F740C414D92628A7AFF70",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignPaths.cs"
+                                          },
+                                          {
+                                              "SHA256":  "BF0A4C4C28C9E0489267320B00A3B89107676DEBA709C2AA0C8BBD06E1DCC1EA",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignPrecompute.cs"
+                                          },
+                                          {
+                                              "SHA256":  "13CBEEB607FFA3A505A5D722FCB32F53869F79DA9A3296BEAD5C0313AB680D49",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignPreparedBlocks.cs"
+                                          },
+                                          {
+                                              "SHA256":  "8D1C6F15E81C902933D596D8A33B81169D7D078472040B64FCD71EBD7B3C3ED0",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignQueries.cs"
+                                          },
+                                          {
+                                              "SHA256":  "A03E30EA9F3ECFDF639DC448346D79D9505991E0C278F708322D30499674DE6A",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignRoots.cs"
+                                          },
+                                          {
+                                              "SHA256":  "DF8A00BAA2C821D063BCF942C4CC82895C3B6F099406960D2FF080B5ECBC6BD9",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignSubtreeAwareness.cs"
+                                          },
+                                          {
+                                              "SHA256":  "50D0F5FE4B7F1911ABDD50DA4A3E3B6F4266FEFF7E2A1F1AA364118C01F7FDEA",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignTraversal.cs"
+                                          },
+                                          {
+                                              "SHA256":  "EBDC4127BF25A3657C9D2391B7C6D257C2CFA4D50BECD3FD06018A8B5940EA73",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignTraversalReuse.cs"
+                                          },
+                                          {
+                                              "SHA256":  "5FE1512BC47CF61CD3D010CCA16D3A1737E926B09841EB93AEF8AE8FA1E92B97",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignUniform.cs"
+                                          },
+                                          {
+                                              "SHA256":  "FE9891DE0D0F7115EFDAF8C903F0DF80F02A78C97ABD4B2C19B03230EAD33E0C",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CampaignUniformBatch.cs"
+                                          },
+                                          {
+                                              "SHA256":  "7FCF0FC083EAC0B02A1713B7DEE2AC672F8E1A5671938E6BD1CFC415E2E82BFD",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/CompressionFootprint.cs"
+                                          },
+                                          {
+                                              "SHA256":  "12387E06526D4A920E7254ACCE7D48B4E26C26D47DEBBB9C3FE7643DE888EF71",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/KernelWorkload.cs"
+                                          },
+                                          {
+                                              "SHA256":  "C00488E1BAEA8A63631F87270826C220CB9C8D053DF1F67C0FF24219776F5FC3",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/PrimitiveRayBenchmarks.cs"
+                                          },
+                                          {
+                                              "SHA256":  "8C41C35AEC385FA1A071AA0FADC722606A321F7CFEEAFAD4C505E533728A7652",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/Program.cs"
+                                          },
+                                          {
+                                              "SHA256":  "AF3ED642259D4F5D393737AAECBF0854A6C942B423FE75535F8AEFACC9D54395",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/ScenarioBenchmarks.cs"
+                                          },
+                                          {
+                                              "SHA256":  "188BA963D7A8C2F90BE1C916522D1D6CD936162D345199E351B3DF577797AC90",
+                                              "Path":  "benchmarks/Spatial.Benchmarks/TreeComparisonBenchmarks.cs"
+                                          }
+                                      ],
+                     "Configuration":  "Release",
+                     "Sdk":  "11.0.101",
+                     "Cpu":  "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+                     "OS":  "Microsoft Windows 10 Pro",
+                     "Limits":  {
+                                    "WorkerSeconds":  90,
+                                    "WorkingSetMiB":  768,
+                                    "TotalSeconds":  1800
+                                },
+                     "Suite":  [
+                                   "Application",
+                                   "Runtime",
+                                   "Sustained"
+                               ],
+                     "Runs":  3
+                 },
+    "Workers":  189,
+    "DistinctProofs":  151,
+    "WorkerStatus":  [
+                         {
+                             "Count":  93,
+                             "Name":  "voxels, TieringOff, Passed"
+                         },
+                         {
+                             "Count":  69,
+                             "Name":  "objects, TieringOff, Passed"
+                         },
+                         {
+                             "Count":  12,
+                             "Name":  "voxels, TieredPgo, Passed"
+                         },
+                         {
+                             "Count":  6,
+                             "Name":  "objects, TieredPgo, Passed"
+                         },
+                         {
+                             "Count":  9,
+                             "Name":  "sustained, TieringOff, Passed"
+                         }
+                     ],
+    "ApplicationJobs":  [
+                            "H01",
+                            "H02",
+                            "H03",
+                            "H04",
+                            "H05",
+                            "H06",
+                            "H07",
+                            "H08",
+                            "H09",
+                            "H10",
+                            "H11",
+                            "H12",
+                            "H13",
+                            "H14",
+                            "H15",
+                            "H16",
+                            "H17",
+                            "H18"
+                        ],
+    "Observations":  2544,
+    "SummaryRows":  848,
+    "MatchRows":  810,
+    "BestRows":  150,
+    "RuntimePairs":  88,
+    "SustainedRuns":  9,
+    "ProtectedWorkers":  32,
+    "ProtectedRows":  726,
+    "ResidentWorkers":  1,
+    "ResidentProofs":  6,
+    "CollisionWorkers":  9
+}

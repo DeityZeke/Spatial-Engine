@@ -4,6 +4,12 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["r1.7h-worker", var trackH, var profileH, var sizeH, var sceneH])
+{
+    Campaign.RunApplication(trackH, profileH, int.Parse(sizeH), sceneH);
+    return;
+}
+
 if (args is ["r1.7g3b-integrated", var profileVariant, var profile, var readers, var batches, var roots, var demand, var held, var hz])
 {
     var settings = new KernelSettings(Enum.Parse<KernelProfile>(profile), int.Parse(readers), int.Parse(batches),

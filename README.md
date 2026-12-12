@@ -25,6 +25,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R17G3.ps1
 
 The runner also accepts the `Explicit`, `Native` and `Frozen` suites individually.
 
+The [R1.7H application campaign](docs/R1.7H.md) compares the kernel and its benchmark adapters with conventional occupancy and loose object octrees. Run `scripts/Run-R17H.ps1 -Suite Screen -Runs 1` for the bounded screen or follow the report to reproduce the full matrix.
+
 ### Historical benchmark commands
 
 ```powershell

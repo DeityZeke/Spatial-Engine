@@ -73,6 +73,8 @@ var tests = new (string Name, Action Run)[]
     ("Hierarchy axis setup preserves exact clipped intervals at signed extremes", TraversalReuseTests.AxisIntervals),
     ("Explicit analytical closest hits preserve logical work, proof gaps and immutable history", TraversalReuseTests.Proofs),
     ("Depth-30 diagnostic readers and publishers run on a bounded-stack thread", TraversalReuseTests.DepthAndStack),
+    ("Conventional mutable and pruned octrees match signed occupancy and exact ray proofs", ConventionalWorkloadTests.Occupancy),
+    ("Loose object buckets and published bins match repeated identities, nearest ties and collision pairs", ConventionalWorkloadTests.Items),
     ("Optional aggregate policies against independent dense histories", AggregateExperimentTests.RandomizedPolicies),
     ("Wide aggregate arithmetic, inherited coverage and retirement", AggregateExperimentTests.WideCoverage),
     ("Aggregate backing reuse, synthetic dependencies and eviction", AggregateExperimentTests.Dependencies),

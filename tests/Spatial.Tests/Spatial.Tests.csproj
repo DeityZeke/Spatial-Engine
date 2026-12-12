@@ -12,5 +12,6 @@
     <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
     <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
     <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
+    <Compile Include="../../fixtures/OctreeWorkloads/*.cs" Link="OctreeWorkloads/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

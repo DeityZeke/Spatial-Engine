@@ -173,6 +173,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Preserve the original exact plane divisions and tie rules. The hierarchy-axis preparation and restricted explicit full-region closest hit are laboratory opt-ins. The latter can save descriptor loads for suitable unit-axis queries, and it falls back for other geometry, proof caps or insufficient logical budget. Keep the heterogeneous complete workload in the comparison.
 - Preserve the single-writer and immutable-reader model. For sustained reference runs, replay the oracle against each acquired revision and report individual request samples separately from batch and publication tails. Keep the runtime comparison separate from canonical tiering-disabled evidence. See the [G3B report](../docs/R1.7G3B.md).
 
+## R1.7H decisions
+
+- Keep ordinary mutable, homogeneous pruned and loose object octrees as distinct practical controls. Compare immediate, stable published and historical work under their respective ownership guarantees.
+- Keep exact coordinates, IDs, bounds and multiplicity outside binary occupancy. Current object sidecars are single-reader benchmarks. A coherent object snapshot requires an explicit lifetime and publication design.
+- Reuse the authored H01–H18 jobs for subsequent consumers and assess complete output and mutation costs. Prefer a small occupancy API review before exposing physical layouts or general object queries. See the [R1.7H review](../docs/R1.7H.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

@@ -1,0 +1,4 @@
+"Profile","Items","Sources","Results","Candidates","CandidateGenerationNs","ExactFilterAndSortNs","InstrumentedNs","Checksum","Runs"
+"loose","10000","1024","24","21426","1916400","245300","2147600","2B377AE84F22BE53","3"
+"item-bins","10000","1024","24","170","162441100","36800","160627550","2B377AE84F22BE53","3"
+"hashed-bins","10000","1024","24","170","160100300","36200","161082600","2B377AE84F22BE53","3"

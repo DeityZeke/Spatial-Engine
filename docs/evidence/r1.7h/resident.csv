@@ -1,0 +1,7 @@
+"Variant","Case","G3BNs","R17HNs","Operations","Checksum","ResidentBricks","ManagedLiveBytes"
+"Wide64+TwoLevels+Flat+Dda+Scalar","local-point","40.4624938964844","42.2882080078125","65536","2D438615F3572325","4194320","34893552"
+"Wide64+TwoLevels+Flat+Dda+Scalar","local-ray","435.8154296875","442.8955078125","8192","33B6A99B05BA6325",,
+"Wide64+TwoLevels+Flat+Dda+Scalar","coherent-point","46.0131645202637","47.4684000015259","4194304","A985A9BF26A22325",,
+"Wide64+TwoLevels+Flat+Dda+Scalar","coherent-ray","416.165697574615","426.740026473999","4194304","D33F5DAAB9764325",,
+"Wide64+TwoLevels+Flat+Dda+Scalar","shuffled-point","80.2735567092896","99.7717142105102","4194304","D3C6658815348593",,
+"Wide64+TwoLevels+Flat+Dda+Scalar","shuffled-ray","481.336891651154","529.606771469116","4194304","EECBC773AB3E7877",,

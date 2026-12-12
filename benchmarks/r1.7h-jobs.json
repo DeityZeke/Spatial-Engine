@@ -1,0 +1,31 @@
+{
+  "Checkpoint": "R1.7H",
+  "Baseline": "f473a0439068a91fa493e11f92ec4d15b7a2eed6",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 768, "TotalSeconds": 1800 },
+  "Jobs": {
+    "H01": "Point lookup", "H02": "Arbitrary box search", "H03": "Exact radius search",
+    "H04": "Exact nearest 1, 8, 16 and 32", "H05": "Exact any-hit and closest-hit", "H06": "Line-of-sight batches",
+    "H07": "Collision candidates and final overlapping pairs", "H08": "Dynamic item insertion, removal and relocation",
+    "H09": "Exact bounded square-frustum selection", "H10": "Declared spatial LOD coverage",
+    "H11": "Voxel storage and construction", "H12": "Volumetric carve and restoration", "H13": "Deterministic binary sensor mapping",
+    "H14": "Exact point-cloud members and representatives", "H15": "Regional counts, bounds and first moments",
+    "H16": "Root streaming and retirement", "H17": "Local free-space connectivity", "H18": "Mixed active world"
+  },
+  "Campaign": [
+    { "Track": "voxels", "Scene": "standard", "Sizes": [100, 1000], "Profiles": ["mutable", "pruned", "packed-octree", "incremental-octree", "compact-pages", "upper-handoff", "packed-columns", "hashed-pages", "native", "brick-grid"] },
+    { "Track": "voxels", "Scene": "standard", "Sizes": [10000], "Profiles": ["mutable", "pruned", "compact-pages", "upper-handoff", "hashed-pages", "native", "brick-grid"] },
+    { "Track": "objects", "Scene": "objects", "Sizes": [100, 1000, 10000], "Profiles": ["loose", "item-bins", "hashed-bins"] },
+    { "Track": "objects", "Scene": "uniform", "Sizes": [100, 10000], "Profiles": ["loose", "item-bins"] },
+    { "Track": "objects", "Scene": "clustered", "Sizes": [1000, 10000], "Profiles": ["loose", "item-bins"] },
+    { "Track": "objects", "Scene": "surface", "Sizes": [1000, 100000], "Profiles": ["loose", "item-bins"] }
+  ],
+  "Runtime": [
+    { "Track": "voxels", "Scene": "standard", "Size": 1000, "Profiles": ["mutable", "pruned", "compact-pages", "native"] },
+    { "Track": "objects", "Scene": "objects", "Size": 1000, "Profiles": ["loose", "item-bins"] }
+  ],
+  "Collision": { "Size": 10000, "Profiles": ["loose", "item-bins", "hashed-bins"] },
+  "Sustained": {
+    "Profile": "Application", "Readers": 4, "Batches": 32768, "Roots": 256, "Demand": 64, "Held": 8, "Hz": 0,
+    "Profiles": ["Wide64+TwoLevels+Flat+Dda+Scalar", "Wide64+UpperCompressedPages+Hash256+Midpoint+Scalar+Handoff", "NativePacked+Scalar"]
+  }
+}
