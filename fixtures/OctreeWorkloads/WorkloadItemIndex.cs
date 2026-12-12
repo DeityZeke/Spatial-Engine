@@ -153,13 +153,17 @@ internal sealed class LooseWorkloadOctree(WorkloadItem[] items) : IWorkloadItemI
 }
 
 // SpatialLab supplies occupied bins; the adapter owns exact positions and multiple occupant IDs.
-internal sealed class PublishedItemBins(WorkloadItem[] items, bool hashDirectory) : IWorkloadItemIndex
+internal enum ItemDiscovery { Original, Present, Mask, Contained, Shape }
+
+internal sealed partial class PublishedItemBins(WorkloadItem[] items, bool hashDirectory,
+    ItemDiscovery discovery = ItemDiscovery.Original, bool pageBacking = false) : IWorkloadItemIndex
 {
     private const int Size = 8;
     private const int Depth = 10;
     private readonly Dictionary<GridPoint, List<int>> _bins = [];
     private readonly HierarchicalBrickGrid _tree = new(new(Depth, Depth, Depth, Depth), TreeLayout.Wide64,
-        pages: TreePageMode.ParentPackedPoints, directory: hashDirectory ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat);
+        pages: pageBacking ? TreePageMode.TwoLevels : TreePageMode.ParentPackedPoints,
+        directory: hashDirectory ? RootDirectoryMode.Hash256 : RootDirectoryMode.Flat);
     private readonly List<int> _selection = [];
     private readonly WorkloadNearest _nearest = new();
 
@@ -192,6 +196,11 @@ internal sealed class PublishedItemBins(WorkloadItem[] items, bool hashDirectory
 
     public void Range(GridBounds query, List<int> candidates, ref ItemQueryWork work)
     {
+        if (discovery != ItemDiscovery.Original)
+        {
+            Retained(query, candidates, ref work, default(RegionBox));
+            return;
+        }
         var min = Bin(query.Min);
         var end = Bin(new(query.Max.X - 1, query.Max.Y - 1, query.Max.Z - 1));
         var bins = new GridBounds(min, new(end.X + 1, end.Y + 1, end.Z + 1));

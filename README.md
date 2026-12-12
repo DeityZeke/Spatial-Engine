@@ -27,6 +27,8 @@ The runner also accepts the `Explicit`, `Native` and `Frozen` suites individuall
 
 The [R1.7H application campaign](docs/R1.7H.md) compares the kernel and its benchmark adapters with conventional occupancy and loose object octrees. Run `scripts/Run-R17H.ps1 -Suite Screen -Runs 1` for the bounded screen or follow the report to reproduce the full matrix.
 
+The [R1.7H1 retained-region campaign](docs/R1.7H1.md) replays those jobs with typed region traversal, caller-owned output and retained native authority.
+
 ### Historical benchmark commands
 
 ```powershell

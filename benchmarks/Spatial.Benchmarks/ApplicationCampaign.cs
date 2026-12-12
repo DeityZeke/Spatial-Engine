@@ -20,6 +20,8 @@ internal sealed partial class Campaign
             MeasureVoxels(rows, profile, size);
         else if (track == "collision")
             MeasureCollisionPhases(rows, profile, size);
+        else if (track == "regions")
+            MeasureRegionStudy(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 
@@ -150,7 +152,14 @@ internal sealed partial class Campaign
     private static IWorkloadItemIndex ItemIndex(string profile, WorkloadItem[] items) => profile switch
     {
         "loose" => new LooseWorkloadOctree(items), "item-bins" => new PublishedItemBins(items, hashDirectory: false),
-        "hashed-bins" => new PublishedItemBins(items, hashDirectory: true), _ => throw new ArgumentException($"Unknown item profile {profile}.")
+        "hashed-bins" => new PublishedItemBins(items, hashDirectory: true),
+        "region-present" => new PublishedItemBins(items, false, ItemDiscovery.Present),
+        "region-mask" => new PublishedItemBins(items, false, ItemDiscovery.Mask),
+        "region-columns" => new PublishedItemBins(items, false, ItemDiscovery.Contained),
+        "region-pages" => new PublishedItemBins(items, false, ItemDiscovery.Contained, pageBacking: true),
+        "region-hashed" => new PublishedItemBins(items, true, ItemDiscovery.Contained),
+        "region-shape" => new PublishedItemBins(items, false, ItemDiscovery.Shape),
+        _ => throw new ArgumentException($"Unknown item profile {profile}.")
     };
 
     private static void BuildIndex(IWorkloadItemIndex index, int count)

@@ -179,6 +179,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep exact coordinates, IDs, bounds and multiplicity outside binary occupancy. Current object sidecars are single-reader benchmarks. A coherent object snapshot requires an explicit lifetime and publication design.
 - Reuse the authored H01–H18 jobs for subsequent consumers and assess complete output and mutation costs. Prefer a small occupancy API review before exposing physical layouts or general object queries. See the [R1.7H review](../docs/R1.7H.md).
 
+## R1.7H1 decisions
+
+- Retain physical backing and spatial context in internal region readers. Derive footprints and Morton masks from query-local state. Preserve the existing logical lattice, with a bounded sparse fold only where logical-depth output is required.
+- Keep traversal completion and observed unavailability independent. Count known occupied volume in `UInt128`, bound materialization with caller-owned storage, and retain explicit early-stop and work-budget outcomes.
+- Compare root probing with resident enumeration using query extent and population. Keep the midpoint ray index on its established paths until a regional index experiment justifies a separate contract.
+- Keep exact payload predicates and associations with the consumer. Use AABB mask and containment controls as the strongest general match in H1, and keep optional sphere/frustum narrowing available as a measured ablation. See the [H1 report](../docs/R1.7H1.md).
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

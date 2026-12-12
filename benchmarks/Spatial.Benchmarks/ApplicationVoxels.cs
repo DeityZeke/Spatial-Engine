@@ -6,6 +6,9 @@ internal sealed partial class Campaign
 {
     private static void MeasureVoxels(List<AppMeasurement> rows, string profile, int size)
     {
+        bool retained = profile.EndsWith("-regions", StringComparison.Ordinal);
+        if (retained)
+            profile = profile[..^8];
         var lattice = new DomainLattice(7, 7, 7, 7);
         var building = VoxelWorkload.Building();
         var sparse = VoxelWorkload.Sparse(size);
@@ -53,11 +56,11 @@ internal sealed partial class Campaign
             application.Select(address => groundOracle.Classify(lattice.GetFinestBounds(address)), lattice, tile, 5, levels[i]);
             lodChecks[i] = HashLod(application.Lod);
         }
-        application.Select(groundView.Classify, lattice, tile, 5, levels[0]);
+        Select(levels[0]);
         var lodWork = new { application.Visited, Results = application.Lod.Count, Extent = 32, SelectedFinestShift = 1 };
         MeasureApp(rows, "H10", "camera-tile-selected-coverage", terrain.Length, 36, i =>
         {
-            application.Select(groundView.Classify, lattice, tile, 5, levels[i % levels.Length]);
+            Select(levels[i % levels.Length]);
             return HashLod(application.Lod);
         }, i => lodChecks[i % levels.Length], lodWork, ground.Memory);
 
@@ -93,7 +96,8 @@ internal sealed partial class Campaign
 
         var aggregate = AggregateOracle(groundOracle, TreeCoordinates.Box(new(-16, 0, 0), 16));
         MeasureApp(rows, "H15", "regional-count-bounds-moments", terrain.Length, 24,
-            _ => HashAggregate(application.Summarize(ground.World.Current.Classify, lattice, new(-16, 0, 0), 4)), _ => HashAggregate(aggregate),
+            _ => HashAggregate(retained ? application.Summarize(ground.World.Current, new(-16, 0, 0), 4)
+                : application.Summarize(ground.World.Current.Classify, lattice, new(-16, 0, 0), 4)), _ => HashAggregate(aggregate),
             new { aggregate.Count, aggregate.Min, aggregate.Max, aggregate.Moments }, ground.Memory);
 
         VoxelPatch[] streamIn = [new(new(-16_384, 0, 0), 2), new(new(-16_512, 0, 0), 2)];
@@ -106,7 +110,7 @@ internal sealed partial class Campaign
         var seed = new GridPoint(-4, 0, 0);
         int connected = NavigationOracle(roomOracle, nav, seed);
         MeasureApp(rows, "H17", "local-six-neighbor-free-space", building.Length, 24,
-            _ => (ulong)application.Connected(roomView.GetCell, nav, seed), _ => (ulong)connected,
+            _ => (ulong)(retained ? application.Connected(roomView, nav, seed) : application.Connected(roomView.GetCell, nav, seed)), _ => (ulong)connected,
             new { Results = connected, Extent = nav }, room.Memory);
 
         VoxelPatch[] localOpen = [new(default, 2, PointOccupancy.Empty), .. streamIn];
@@ -115,7 +119,7 @@ internal sealed partial class Campaign
         var activeItems = ItemWorkload.Scene(100, "objects");
         var original = activeItems[0];
         var moved = original with { Center = new(12, 0, 0) };
-        var objectIndex = ItemIndex(profile is "mutable" or "pruned" ? "loose" : "item-bins", activeItems);
+        var objectIndex = ItemIndex(profile is "mutable" or "pruned" ? "loose" : retained ? "region-columns" : "item-bins", activeItems);
         BuildIndex(objectIndex, activeItems.Length);
         var objectQueries = new ItemWorkload(activeItems, objectIndex);
         var activeBox = WorkloadGeometry.Around(default, 24);
@@ -135,6 +139,14 @@ internal sealed partial class Campaign
                 return Mix(Active(reference.GetCell, reference.Query), HashItems(Enumerable.Range(0, activeItems.Length)
                     .Where(id => WorkloadGeometry.Intersects(activeBox, (id == 0 ? (movedState ? moved : original) : activeItems[id]).Bounds))));
             }, new { active.Memory, AdapterBytes = objectIndex.BackingBytes(), ItemPayloadBytes = activeItems.Length * 32L });
+
+        void Select(int level)
+        {
+            if (retained)
+                application.Select(groundView, tile, 5, level);
+            else
+                application.Select(groundView.Classify, lattice, tile, 5, level);
+        }
 
         (VoxelWorkloadWorld World, object Memory) Create(VoxelPatch[] edits)
         {

@@ -1,0 +1,10 @@
+{
+  "Checkpoint": "R1.7H1",
+  "Baseline": "36722978c9c8d3437d32ffed5cfb5e102ba3129a",
+  "Limits": { "WorkerSeconds": 45, "WorkingSetMiB": 384, "TotalSeconds": 180 },
+  "Jobs": { "R01": "Bounded region count and enumeration" },
+  "Campaign": [
+    { "Track": "regions", "Scene": "dense", "Sizes": [32768], "Profiles": ["present", "mask", "contained"] },
+    { "Track": "regions", "Scene": "sparse", "Sizes": [100, 1000, 10000], "Profiles": ["contained", "nominal", "resident", "partitions"] }
+  ]
+}

@@ -122,6 +122,11 @@ internal readonly record struct VoxelWorkloadView(ConventionalOccupancy? Convent
     public RegionOccupancy Classify(CellAddress address) => Conventional?.Classify(address) ?? Native?.Classify(address).Occupancy
         ?? Explicit.Classify(address).Occupancy;
     public BrickRayResult Query(VoxelRay ray, RayQuery query) => Conventional?.Query(ray, query) ?? Native?.Query(ray, query) ?? Explicit.Query(ray, query);
+
+    public RegionReadResult ReadRegion<TVisitor>(GridBounds bounds, ref TVisitor visitor, RegionReadTrace? trace = null)
+        where TVisitor : IRegionVisitor, allows ref struct => Native is { } native
+        ? native.ReadRegion(bounds, ref visitor, default(RegionBox), trace: trace)
+        : Explicit.Tree!.ReadRegion(bounds, ref visitor, default(RegionBox), trace: trace);
 }
 
 internal readonly record struct WorkloadRegion(GridPoint Min, int Shift, RegionOccupancy Occupancy);
@@ -130,9 +135,42 @@ internal sealed class VoxelWorkload
 {
     private readonly HashSet<GridPoint> _free = [];
     private readonly Queue<GridPoint> _pending = [];
+    private readonly HashSet<GridPoint> _blocked = [];
+    private readonly RegionLod _logical = new(32768);
+    private readonly List<RegionLodTile> _tiles = [];
     private static readonly GridPoint[] Moves = [new(1,0,0),new(-1,0,0),new(0,1,0),new(0,-1,0),new(0,0,1),new(0,0,-1)];
     public readonly List<WorkloadRegion> Lod = [];
     public int Visited { get; private set; }
+
+    public void Select(VoxelWorkloadView view, GridPoint min, int shift, int stop)
+    {
+        var visitor = _logical.Begin(shift, stop);
+        var result = view.ReadRegion(TreeCoordinates.Box(min, 1L << shift), ref visitor);
+        result = _logical.Write(min, _tiles, 32768, result);
+        if (result.Stop != RegionStop.Complete)
+            throw new InvalidOperationException("The authored LOD tile exceeded its bound.");
+        Visited = _logical.ScratchNodes;
+        Lod.Clear();
+        foreach (var tile in _tiles)
+            Lod.Add(new(tile.Min, tile.Shift, tile.Occupancy));
+    }
+
+    public (long Count, GridPoint Min, GridPoint Max, GridPoint Moments) Summarize(VoxelWorkloadView view, GridPoint min, int shift)
+    {
+        var visitor = new WorkloadMoments();
+        if (!view.ReadRegion(TreeCoordinates.Box(min, 1L << shift), ref visitor).IsExact)
+            throw new InvalidOperationException("The authored moments region needs available occupancy.");
+        return visitor.Value;
+    }
+
+    public int Connected(VoxelWorkloadView view, GridBounds bounds, GridPoint seed)
+    {
+        _blocked.Clear();
+        var visitor = new BlockedCells(_blocked);
+        if (view.ReadRegion(bounds, ref visitor).Stop != RegionStop.Complete)
+            throw new InvalidOperationException("The authored navigation region exceeded its bound.");
+        return Connected(point => _blocked.Contains(point) ? PointOccupancy.Occupied : PointOccupancy.Empty, bounds, seed);
+    }
 
     public void Select(Func<CellAddress, RegionOccupancy> classify, DomainLattice lattice, GridPoint min, int shift, int stop)
     {

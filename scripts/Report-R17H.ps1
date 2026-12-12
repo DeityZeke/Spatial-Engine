@@ -3,6 +3,8 @@ param(
     [string] $Workers = 'artifacts/r1.7h-workers.json',
     [string] $OutputDirectory = 'docs/evidence/r1.7h',
     [string[]] $Frozen = @(),
+    [string] $FrozenLabel = 'G3B',
+    [string] $CurrentLabel = 'R17H',
     [string] $Resident,
     [string] $ResidentBaseline = 'docs/evidence/r1.7g3b-resident.json.gz',
     [string] $Collision
@@ -163,7 +165,7 @@ $sustained = @(foreach ($group in ($raw.Workers | Where-Object { $_.Track -eq 's
         Gen2=Median @($d | ForEach-Object { $_.Collections[2] }); GcPauseMs=Median $d.GcPauseMs; Reclaimed=$true; OracleHash=$d[0].OracleHash
     }
 })
-$frozenReports = @($Frozen | ForEach-Object { [pscustomobject]@{ Path=$_; Data=(Read-Record $_) } })
+$frozenReports = @($Frozen | Where-Object { $_ } | ForEach-Object { [pscustomobject]@{ Path=$_; Data=(Read-Record $_) } })
 $frozenWorkerCount = (@($frozenReports | ForEach-Object { $_.Data.Trials } | ForEach-Object { $_.Workers })).Count
 $frozenRows = @(foreach ($record in $frozenReports) {
     $path = $record.Path
@@ -181,14 +183,19 @@ $frozenRows = @(foreach ($record in $frozenReports) {
     if (@($groups).Count -ne $frozenReport.DistinctCases) { throw "Invalid frozen case count in $path" }
     foreach ($g in $groups) {
         $first = $g.Group[0]
-        $base = @($g.Group | Where-Object Build -eq G3B)
-        $candidate = @($g.Group | Where-Object Build -eq R17H)
+        $base = @($g.Group | Where-Object Build -eq $FrozenLabel)
+        $candidate = @($g.Group | Where-Object Build -eq $CurrentLabel)
         if ($base.Count -ne $frozenReport.TrialCount -or $candidate.Count -ne $frozenReport.TrialCount -or
             @($g.Group | Group-Object Checksum,Operations).Count -ne 1) { throw "Frozen mismatch at $path/$($g.Name)" }
         $a = Median $base.Ns
         $b = Median $candidate.Ns
-        [pscustomobject]@{ Variant=$frozenReport.Variant; Group=$first.Group; Case=$first.Case; Axis=$first.Axis
-            G3BNs=$a; R17HNs=$b; TimeRatio=$(if($a -gt 0) { $b/$a }); Checksum=$first.Checksum; Operations=$first.Operations }
+        $row = [ordered]@{ Variant=$frozenReport.Variant; Group=$first.Group; Case=$first.Case; Axis=$first.Axis }
+        $row["${FrozenLabel}Ns"] = $a
+        $row["${CurrentLabel}Ns"] = $b
+        $row.TimeRatio = if($a -gt 0) { $b/$a }
+        $row.Checksum = $first.Checksum
+        $row.Operations = $first.Operations
+        [pscustomobject]$row
     }
     Archive $path
 })

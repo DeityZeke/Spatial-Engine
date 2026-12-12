@@ -4,13 +4,13 @@ using SpatialLab;
 
 internal sealed partial class OctreeWorkloadLab
 {
-    private static readonly string[] Modes = ["Box", "Radius", "Nearest 8", "Frustum", "Collision pairs"];
+    private static readonly string[] Modes = ["Box", "Radius", "Nearest 8", "Frustum", "Collision pairs", "Bin membership"];
     private static readonly GridPoint Center = new(-65, 10, 0);
     private readonly WorkloadItem[] _items = ItemWorkload.Scene(180, "clustered");
     private readonly IWorkloadItemIndex[] _indexes;
     private readonly ItemWorkload[] _queries;
     private readonly OptionButton _mode = new();
-    private readonly Label[] _status = [new(), new()];
+    private readonly Label[] _status = [new(), new(), new()];
     private readonly Map[] _map;
     private bool _moved;
 
@@ -20,7 +20,8 @@ internal sealed partial class OctreeWorkloadLab
             _items[i] = _items[i] with { Half = 3 + i % 27 };
         _items[0] = new(new(-72, 0, 0), 20);
         _items[1] = new(new(-72, 0, 0), 11);
-        _indexes = [new LooseWorkloadOctree(_items), new PublishedItemBins(_items, hashDirectory: false)];
+        _indexes = [new LooseWorkloadOctree(_items), new PublishedItemBins(_items, false),
+            new PublishedItemBins(_items, false, ItemDiscovery.Shape)];
         _queries = _indexes.Select(index => new ItemWorkload(_items, index)).ToArray();
         foreach (var index in _indexes)
         {
@@ -40,9 +41,9 @@ internal sealed partial class OctreeWorkloadLab
         var panels = new HBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         panels.AddThemeConstantOverride("separation", 14);
         page.AddChild(panels);
-        _map = [new(_items), new(_items)];
-        string[] labels = ["Conventional loose octree", "SpatialLab published bins"];
-        for (int i = 0; i < panelsCount; i++)
+        _map = [new(_items), new(_items), new(_items)];
+        string[] labels = ["Loose octree", "Repeated classification", "Retained region traversal"];
+        for (int i = 0; i < _indexes.Length; i++)
         {
             var column = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
             panels.AddChild(column);
@@ -56,8 +57,6 @@ internal sealed partial class OctreeWorkloadLab
         page.AddChild(legend);
         Refresh();
     }
-
-    private const int panelsCount = 2;
 
     private void Move()
     {
@@ -85,37 +84,86 @@ internal sealed partial class OctreeWorkloadLab
         return passed;
     }
 
-    private bool Agrees() => _mode.Selected == 4 ? _queries[0].Pairs.SequenceEqual(_queries[1].Pairs)
-        : _queries[0].Results.SequenceEqual(_queries[1].Results);
+    private bool Agrees() => _queries.Skip(1).All(query => _mode.Selected == 4
+        ? _queries[0].Pairs.SequenceEqual(query.Pairs) : _queries[0].Results.SequenceEqual(query.Results));
 
-    public void ShowRadius()
+    public void ShowMode(string mode)
     {
-        _mode.Select(1);
+        _mode.Select(mode switch { "radius" => 1, "frustum" => 3, "collision" => 4, "bins" => 5, _ => 0 });
         Refresh();
     }
 
     private void Refresh()
     {
-        for (int i = 0; i < panelsCount; i++)
+        for (int i = 0; i < _indexes.Length; i++)
         {
             var query = _queries[i];
+            Run(query);
             long start = Stopwatch.GetTimestamp();
-            switch (_mode.Selected)
-            {
-                case 0: query.Range(WorkloadGeometry.Around(Center, 145)); break;
-                case 1: query.Radius(Center, 150); break;
-                case 2: query.Nearest(Center, 8); break;
-                case 3: query.Frustum(new(new(-320, 10, 0), 60, 380)); break;
-                case 4: query.OverlappingPairs(_items.Length); break;
-            }
+            Run(query);
             double us = Stopwatch.GetElapsedTime(start).TotalMicroseconds;
             bool pairs = _mode.Selected == 4;
             if (pairs)
                 _map[i].Set(_mode.Selected, query.Pairs.SelectMany(pair => new[] { (int)(pair >> 32), (int)pair }));
             else
                 _map[i].Set(_mode.Selected, query.Results);
-            _status[i].Text = $"Exact {(pairs ? "pairs" : "results")} {(pairs ? query.Pairs.Count : query.Results.Count)}   ·   Candidates {(pairs ? query.CandidatePairs : query.Work.Candidates)}   ·   Regions {query.Work.Regions}\n"
-                + $"Index estimate {_indexes[i].BackingBytes() / 1024d:F1} KiB   ·   Replay {us:F1} µs";
+            _status[i].Text = $"Exact {(pairs ? "pairs" : "results")} {(pairs ? query.Pairs.Count : query.Results.Count)}  ·  Candidates {(pairs ? query.CandidatePairs : query.Work.Candidates)}\n"
+                + $"Index {_indexes[i].BackingBytes() / 1024d:F1} KiB  ·  Replay {us:F1} µs\n" + Describe(i, query.Work);
+        }
+    }
+
+    private void Run(ItemWorkload query)
+    {
+        switch (_mode.Selected)
+        {
+            case 0: query.Range(WorkloadGeometry.Around(Center, 145)); break;
+            case 1: query.Radius(Center, 150); break;
+            case 2: query.Nearest(Center, 8); break;
+            case 3: query.Frustum(new(new(-320, 10, 0), 60, 380)); break;
+            case 4: query.OverlappingPairs(_items.Length); break;
+            case 5: query.Range(WorkloadGeometry.Around(Center, 145), points: true); break;
+        }
+    }
+
+    private string Describe(int index, ItemQueryWork work)
+    {
+        if (_indexes[index] is not PublishedItemBins bins)
+            return $"Bucket visits {work.Regions:N0}\n";
+        if (_mode.Selected == 2)
+            return index == 1 ? $"Logical visits {work.Regions:N0}\n" : $"Bin emissions {work.Regions:N0}\n";
+        var phases = new ItemDiscoveryTrace();
+        var trace = new RegionReadTrace();
+        var candidates = new List<int>();
+        var camera = new WorkloadFrustum(new(-320, 10, 0), 60, 380);
+        if (_mode.Selected == 4)
+        {
+            foreach (var item in _items)
+                Replay(WorkloadGeometry.Expand(item.Bounds, ItemWorkload.LargestHalf), default(RegionBox));
+        }
+        else if (_mode.Selected == 1)
+            Replay(WorkloadGeometry.Around(Center, 150), new BinSphere(Center, 150));
+        else if (_mode.Selected == 3)
+            Replay(WorkloadGeometry.Expand(camera.Envelope, ItemWorkload.LargestHalf), new BinFrustum(camera));
+        else
+        {
+            var box = WorkloadGeometry.Around(Center, 145);
+            Replay(_mode.Selected == 5 ? box : WorkloadGeometry.Expand(box, ItemWorkload.LargestHalf), default(RegionBox));
+        }
+        if (index == 1)
+            return $"Classify {phases.Classifications:N0}  ·  Point reads {phases.PointLookups:N0}\nBins {phases.SidecarLookups:N0}";
+        return $"Root probes {trace.DirectoryProbes:N0}  ·  Branches {trace.Branches:N0}  ·  Terminals {trace.Terminals:N0}\n"
+            + $"Child bits {trace.SelectedChildren:N0}/{trace.PresentChildren:N0}  ·  Contained regions {trace.Contained:N0}";
+
+        void Replay<TShape>(GridBounds bounds, TShape shape) where TShape : struct, IRegionPredicate
+        {
+            candidates.Clear();
+            if (index == 1)
+                bins.TraceOriginal(bounds, candidates, phases);
+            else
+            {
+                var diagnostic = new ItemQueryWork();
+                bins.Retained(bounds, candidates, ref diagnostic, shape, trace, phases);
+            }
         }
     }
 
@@ -128,7 +176,7 @@ internal sealed partial class OctreeWorkloadLab
         public override void _Ready()
         {
             SizeFlagsVertical = SizeFlags.ExpandFill;
-            CustomMinimumSize = new(300, 420);
+            CustomMinimumSize = new(230, 360);
         }
 
         public void Set(int mode, IEnumerable<int> selected)
@@ -144,7 +192,7 @@ internal sealed partial class OctreeWorkloadLab
             DrawRect(new(Vector2.Zero, Size), Background);
             float scale = Math.Min(Size.X, Size.Y) / 1060f;
             Vector2 Pos(GridPoint p) => Size / 2 + new Vector2(p.X + 75, -p.Y - 75) * scale;
-            if (_mode == 0)
+            if (_mode is 0 or 5)
                 DrawRect(new(Pos(new(Center.X - 145, Center.Y + 145, 0)), Vector2.One * 290 * scale), Outline, false, 2);
             if (_mode == 1)
                 DrawArc(Pos(Center), 150 * scale, 0, Mathf.Tau, 72, Outline, 2, true);

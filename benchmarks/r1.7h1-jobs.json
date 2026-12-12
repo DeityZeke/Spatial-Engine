@@ -1,0 +1,22 @@
+{
+  "Checkpoint": "R1.7H1",
+  "Baseline": "36722978c9c8d3437d32ffed5cfb5e102ba3129a",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 768, "TotalSeconds": 1800 },
+  "Jobs": {
+    "H01": "Point", "H02": "Box", "H03": "Radius", "H04": "Expanding-box nearest",
+    "H05": "Ray", "H06": "LOS", "H07": "Collision pairs", "H08": "Relocation and search",
+    "H09": "Frustum", "H10": "LOD", "H11": "Build", "H12": "Tunnel", "H13": "Binary sensor",
+    "H14": "Point-cloud partitions", "H15": "Moments", "H16": "Streaming", "H17": "Connectivity", "H18": "Mixed cycle"
+  },
+  "Campaign": [
+    { "Track": "objects", "Scene": "objects", "Sizes": [100, 1000], "Profiles": ["loose", "frozen-item-bins", "region-present", "region-mask", "region-columns", "region-pages", "region-shape"] },
+    { "Track": "objects", "Scene": "objects", "Sizes": [10000], "Profiles": ["loose", "frozen-item-bins", "frozen-hashed-bins", "region-present", "region-mask", "region-columns", "region-pages", "region-hashed", "region-shape"] },
+    { "Track": "objects", "Scene": "uniform", "Sizes": [10000], "Profiles": ["loose", "region-columns", "region-shape"] },
+    { "Track": "objects", "Scene": "clustered", "Sizes": [10000], "Profiles": ["loose", "region-columns", "region-shape"] },
+    { "Track": "objects", "Scene": "surface", "Sizes": [100000], "Profiles": ["loose", "frozen-item-bins", "region-columns", "region-shape"] },
+    { "Track": "voxels", "Scene": "standard", "Sizes": [1000, 10000], "Profiles": ["pruned", "brick-grid", "frozen-compact-pages", "compact-pages-regions", "packed-columns-regions", "upper-handoff-regions", "frozen-native", "native-regions", "hashed-pages-regions"] }
+  ],
+  "Runtime": [
+    { "Track": "objects", "Scene": "objects", "Size": 1000, "Profiles": ["loose", "region-columns", "region-shape"] }
+  ]
+}

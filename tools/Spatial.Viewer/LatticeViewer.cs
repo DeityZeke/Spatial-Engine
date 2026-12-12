@@ -201,11 +201,11 @@ public partial class LatticeViewer : Control
 
             if (argument == "--door-open")
                 _doorLab.OpenForCapture();
-            if (argument is "--octree-comparison" or "--octree-comparison-radius")
+            if (argument == "--octree-comparison" || argument.StartsWith("--octree-comparison-", StringComparison.Ordinal))
             {
                 tabs.CurrentTab = 6;
-                if (argument == "--octree-comparison-radius")
-                    GetOctreeLab().ShowRadius();
+                if (argument.Length > "--octree-comparison-".Length)
+                    GetOctreeLab().ShowMode(argument["--octree-comparison-".Length..]);
             }
             const string scenarioPrefix = "--scenario=";
             if (argument.StartsWith(scenarioPrefix, StringComparison.Ordinal)

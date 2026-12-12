@@ -4,6 +4,7 @@ param(
     [ValidateSet('Screen','Application','Runtime','Sustained','Collision')] [string[]] $Suite = @('Application','Runtime','Sustained'),
     [ValidateRange(1,12)] [int] $Runs = 3,
     [string] $ReportPath = 'artifacts/r1.7h-workers.json',
+    [string] $FrozenCheckout,
     [switch] $NoBuild
 )
 
@@ -17,15 +18,39 @@ try {
         dotnet build SpatialLab.slnx -c Release --nologo
         if($LASTEXITCODE) { throw 'Release build failed.' }
     }
-    $dll = (Resolve-Path 'benchmarks/Spatial.Benchmarks/bin/Release/net11.0/Spatial.Benchmarks.dll').Path
+    $compiled = (Resolve-Path 'benchmarks/Spatial.Benchmarks/bin/Release/net11.0').Path
+    $binaryDirectory = Join-Path ([IO.Path]::GetDirectoryName($output)) ([IO.Path]::GetFileNameWithoutExtension($output) + '-bin')
+    [IO.Directory]::CreateDirectory($binaryDirectory) | Out-Null
+    Get-ChildItem -LiteralPath $compiled -File | Where-Object Extension -in '.dll','.json' | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $binaryDirectory -Force
+    }
+    $dll = Join-Path $binaryDirectory 'Spatial.Benchmarks.dll'
+    $frozenDll = $null
+    if ($FrozenCheckout) {
+        $frozenCommit = git -C $FrozenCheckout rev-parse HEAD
+        if ($LASTEXITCODE -ne 0 -or $frozenCommit -ne $jobs.Baseline) { throw 'Frozen checkout does not match the manifest.' }
+        $frozenDll = (Resolve-Path (Join-Path $FrozenCheckout 'benchmarks/Spatial.Benchmarks/bin/Release/net11.0/Spatial.Benchmarks.dll')).Path
+    }
     $entries = [Collections.Generic.List[object]]::new()
     $known = @{}
     $clock = [Diagnostics.Stopwatch]::StartNew()
+    $source = @(Get-ChildItem -Path src/Spatial.Core,fixtures,benchmarks/Spatial.Benchmarks -Recurse -File -Filter '*.cs' |
+        Where-Object FullName -NotMatch '[\\/]obj[\\/]' | ForEach-Object {
+        @{ Path=$_.FullName.Substring($root.Length+1).Replace('\','/'); SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash }
+    })
 
     function Worker($track,$scene,$size,$profile,$mode,$run,$arguments) {
         $start = [Diagnostics.ProcessStartInfo]::new()
         $start.FileName = (Get-Command dotnet -CommandType Application).Source
-        $start.Arguments = '"' + $dll + '" ' + ($arguments -join ' ')
+        $binary = $dll
+        $build = 'Current'
+        if ($profile.StartsWith('frozen-')) {
+            if (!$frozenDll) { throw "Supply -FrozenCheckout for $profile." }
+            $binary = $frozenDll
+            $arguments[2] = $profile.Substring(7)
+            $build = $frozenCommit
+        }
+        $start.Arguments = '"' + $binary + '" ' + ($arguments -join ' ')
         $start.WorkingDirectory = $root
         $start.UseShellExecute = $false
         $start.CreateNoWindow = $true
@@ -34,7 +59,7 @@ try {
         $tiering = if($mode -eq 'TieredPgo') { '1' } else { '0' }
         $start.EnvironmentVariables['DOTNET_TieredCompilation'] = $tiering
         $start.EnvironmentVariables['DOTNET_TieredPGO'] = $tiering
-        $record = [ordered]@{ Track=$track; Scene=$scene; Size=$size; Profile=$profile; Suite=$activeSuite; RuntimeMode=$mode; Run=$run; Status='Passed' }
+        $record = [ordered]@{ Track=$track; Scene=$scene; Size=$size; Profile=$profile; Build=$build; Suite=$activeSuite; RuntimeMode=$mode; Run=$run; Status='Passed' }
         if ($clock.Elapsed.TotalSeconds -ge $jobs.Limits.TotalSeconds) {
             $record.Status = 'CappedTotalTime'
             $entries.Add($record)
@@ -130,10 +155,6 @@ try {
         }
     }
 
-    $source = @(Get-ChildItem -Path src/Spatial.Core,fixtures,benchmarks/Spatial.Benchmarks -Recurse -File -Filter '*.cs' |
-        Where-Object FullName -NotMatch '[\\/]obj[\\/]' | ForEach-Object {
-        @{ Path=$_.FullName.Substring($root.Length+1).Replace('\','/'); SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash }
-    })
     $metadata = [ordered]@{ Checkpoint=$jobs.Checkpoint; Baseline=$jobs.Baseline; Commit=(git rev-parse HEAD); SourceSha256=$source;
         Configuration='Release'; Sdk=(dotnet --version); Cpu=(Get-CimInstance Win32_Processor|Select-Object -First 1).Name;
         OS=(Get-CimInstance Win32_OperatingSystem).Caption; Limits=$jobs.Limits; Suite=$Suite; Runs=$Runs }

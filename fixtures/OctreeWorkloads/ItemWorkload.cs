@@ -22,7 +22,12 @@ internal sealed class ItemWorkload(WorkloadItem[] items, IWorkloadItemIndex inde
 
     public void Radius(GridPoint center, int radius)
     {
-        Begin(WorkloadGeometry.Around(center, radius));
+        Reset();
+        var envelope = WorkloadGeometry.Around(center, radius);
+        if (index is PublishedItemBins bins && bins.ShapeAware)
+            bins.Retained(envelope, _candidates, ref Work, new BinSphere(center, radius));
+        else
+            index.Range(envelope, _candidates, ref Work);
         foreach (int id in _candidates)
         {
             Work.PayloadReads++;
@@ -41,7 +46,12 @@ internal sealed class ItemWorkload(WorkloadItem[] items, IWorkloadItemIndex inde
 
     public void Frustum(WorkloadFrustum camera)
     {
-        Begin(Envelope(camera.Envelope));
+        Reset();
+        var envelope = Envelope(camera.Envelope);
+        if (index is PublishedItemBins bins && bins.ShapeAware)
+            bins.Retained(envelope, _candidates, ref Work, new BinFrustum(camera));
+        else
+            index.Range(envelope, _candidates, ref Work);
         foreach (int id in _candidates)
         {
             Work.PayloadReads++;
@@ -80,10 +90,15 @@ internal sealed class ItemWorkload(WorkloadItem[] items, IWorkloadItemIndex inde
 
     private void Begin(GridBounds box)
     {
+        Reset();
+        index.Range(box, _candidates, ref Work);
+    }
+
+    private void Reset()
+    {
         Work = default;
         _candidates.Clear();
         Results.Clear();
-        index.Range(box, _candidates, ref Work);
     }
 
     public static WorkloadItem[] Scene(int count, string scene)

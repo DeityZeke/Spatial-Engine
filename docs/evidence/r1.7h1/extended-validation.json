@@ -1,0 +1,8 @@
+{
+    "MatchedApplicationRows":  1024,
+    "DiagnosticWorkers":  8,
+    "DiagnosticRows":  48,
+    "RegionWorkers":  45,
+    "RegionProofs":  20,
+    "RegionWorkRows":  72
+}
