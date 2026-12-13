@@ -44,6 +44,8 @@ internal sealed partial class Campaign
             MeasureWindIntegrated(rows, profile, size, scene);
         else if (track == "flow")
             MeasurePrevailingFlow(rows, profile, size, scene);
+        else if (track == "local-flow")
+            MeasureLocalFlow(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 

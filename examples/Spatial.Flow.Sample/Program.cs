@@ -45,6 +45,41 @@ for (int x = 0; x < 2; x++) dense[z * 2 + x] = basis + xs[x] + zs[z];
 var full = FlowSource.Full(lattice, root, new(1, 0, 2), dense);
 full.SamplePositions(positions, fromIndices);
 Check(fromIndices.SequenceEqual(output[..3]), "equivalent full-field backing");
+var localConfiguration = new FlowField(uniform, 2, 30, 8);
+var local = new LocalFlowField(localConfiguration);
+var owner = localConfiguration.ResolveOwnership(point);
+var child = lattice.Resolve(point, 4);
+var calmPoint = new DomainPoint(-4, 1, 55);
+var calmOwner = localConfiguration.ResolveOwnership(calmPoint);
+var outside = new DomainPoint(-24, 1, 8);
+var authored = local.Apply([
+    new(owner, FlowEditKind.SetDelta, new(-2, 0, 0)),
+    new(child, FlowEditKind.SetDelta, new(0, 1, 0)),
+    new(calmOwner, FlowEditKind.SetAbsolute, Vector3.Zero)
+]);
+Check(authored.Sample(point) == new Vector3(3, 1, 0) && authored.Sample(calmPoint) == Vector3.Zero &&
+    authored.Sample(outside) == basis, "local precedence and explicit calm");
+var heldLocal = authored;
+var newSource = FlowSource.Uniform(lattice, new(8, 0, 0));
+var latest = authored.WithPrevailing(localConfiguration.WithSource(newSource)).WithSamplingDepth(9);
+var removed = latest.RemoveOperation(owner);
+Check(removed.Sample(point) == new Vector3(8, 1, 0) && latest.Sample(point) == new Vector3(6, 1, 0) &&
+    heldLocal.Sample(point) == new Vector3(3, 1, 0), "held and inherited velocity after source and parent edits");
+Check(latest.Sample(calmPoint) == Vector3.Zero && latest.Sample(outside) == new Vector3(8, 0, 0) &&
+    removed.ClearSubtree(owner).Sample(point) == new Vector3(8, 0, 0), "absolute calm and subtree clearing");
+latest.SamplePositions([point, calmPoint, outside], output);
+Check(output[0] == new Vector3(6, 1, 0) && output[1] == Vector3.Zero && output[2] == new Vector3(8, 0, 0) &&
+    output[3] == new Vector3(99), "local ordered bounded output");
+var invalid = lattice.Resolve(point, 1);
+try
+{
+    _ = latest.SetDelta(invalid, Vector3.One);
+    throw new InvalidOperationException("A residual above its owner was accepted.");
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected");
+}
 Console.WriteLine($"PASS independent prevailing flow | {axial.RawBackingBytes} B axial | {full.RawBackingBytes} B full | signed roots | retained configuration");
 
 static void Check(bool passed, string name)

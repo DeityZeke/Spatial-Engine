@@ -1,6 +1,6 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** Research design with AHFF.0 implemented and ready for review.
+**Status:** AHFF.0 is accepted. AHFF.1 is implemented and ready for review.
 
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
 **Suggested project location:** `PROJECT_MEMORY/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md`  
@@ -12,7 +12,7 @@ The frozen query-driven wind baseline is `r2.4-wind-baseline`. AHFF.0 establishe
 
 Prevailing complexity specifies physical representation. Complexity 0 stores one uniform vector. Complexities 1, 2 and 3 use the respective number of independently selected X, Y and Z arrays. The three-bit mask derives axial complexity, and each active axis has its own resolution. Complexity 4 is a separate bounded full spatial representation with independently configured axis resolutions. Spatial index axes can contribute velocity in any direction.
 
-Backing depth, prevailing ownership depth and consumer sampling depth are independent. Piecewise-constant backing may be as fine as its prevailing ownership partition. An implicit ownership cell is an address with derived bounds and carries no mandatory stored record. Within a prevailing context, a future residual or local override may match or refine its ownership depth. A coarser residual would span multiple owners. Refining the partition after residuals exist can require splitting or rebasing them. Ownership boundaries do not impede physical transport.
+Backing depth, prevailing ownership depth and consumer sampling depth are independent. Piecewise-constant backing may be as fine as its prevailing ownership partition. An implicit ownership cell is an address with derived bounds and carries no mandatory stored record. A local residual or override may match or refine its ownership depth. A coarser residual would span multiple owners. Refining the partition after residuals exist can require splitting or rebasing them. Ownership boundaries do not impede physical transport.
 
 Future regional contexts can select independent representations, depths and resolutions and replace inherited prevailing flow. A river, stream or waterfall can consist of pure absolute overrides. Authoritative replacement survives changes in unrelated inherited water or wind. The same representation can support static data and future optional evolution. Material-specific processes retain their own state and rules.
 
@@ -30,6 +30,12 @@ Keep regional context depth, residual maximum depth, direction precision, veloci
 | AHFF.7 | Integrated comparison, assurance and provisional completion |
 
 Each checkpoint requires its own review and authorization.
+
+### AHFF.1 local operation contract
+
+An owner may contain a sparse hierarchy of exact Float3 operations. A missing operation inherits, an additive operation modifies the incoming velocity, and an absolute operation replaces it. Absolute calm remains explicit. Apply operations in increasing logical depth with one Float32 rounding per addition. Every materialized intermediate velocity must be finite.
+
+An edit replaces the operation at its address. Removal preserves finer operations. Clearing a subtree removes every explicit operation in its region. Compatible prevailing replacement preserves the operation tree and validates the new inherited values. Earlier views retain their original authority and backing. Owner partitions with active local operations require explicit migration if their depth changes, which belongs to separate research. [AHFF.1 report](AHFF.1.md) · [Local operations quick start](AHFF-Residuals-QuickStart.md)
 
 ---
 

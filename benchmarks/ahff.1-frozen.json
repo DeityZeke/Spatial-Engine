@@ -1,0 +1,15 @@
+{
+  "Checkpoint": "AHFF.1 baseline protection",
+  "Baseline": "c03e9457ebef5b7e76683a35f29957ededaa3faa",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 900, "TotalSeconds": 540 },
+  "Jobs": { "A01": "Construction", "A02": "Sampling and ownership", "A03": "Sampling batches",
+    "A04": "Tracers and held reads", "A05": "Encoding", "API": "Occupancy", "W05": "Ordinary wind", "I01": "Integrated wind" },
+  "Campaign": [
+    { "Track": "flow", "Scene": "constant", "Sizes": [1000], "Profiles": ["frozen-uniform", "uniform"] },
+    { "Track": "flow", "Scene": "matched-large", "Sizes": [1000], "Profiles": ["frozen-xyz", "xyz", "frozen-full", "full"] },
+    { "Track": "flow", "Scene": "encoding", "Sizes": [4096], "Profiles": ["frozen-signed", "signed", "frozen-weighted", "weighted", "frozen-packed", "packed"] },
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-compact-public", "compact-public"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [10000], "Profiles": ["frozen-discrete", "discrete"] },
+    { "Track": "wind-integrated", "Scene": "coherent4", "Sizes": [1000], "Profiles": ["frozen-split", "split"] }
+  ]
+}

@@ -264,6 +264,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Treat logical ownership as a value configuration over immutable source backing. The owner must resolve the deepest active backing axis. A future residual must match or refine its owner within the configured maximum. Consumer sampling depth is separate. Contextual keys are bound to the source instance.
 - Keep absolute replacement and additive residual semantics explicit in AHFF.1. Begin with one owner and a held historical view. Measure composition, inherited precedence, boundary validation and local replacement before broadening the structure. [AHFF.0 report](../docs/AHFF.0.md)
 
+## AHFF.1 decisions
+
+- Attach local information only to populated prevailing owners. Use signed derived keys, immutable packed buckets and owner-local octree child masks. Routing records have no velocity payload. Preserve odd and even depths through 30 and remove empty owners.
+- Keep exact Float3 operations and round at each additive step. Absolute overrides and explicit zero deltas remain authored. A replacement set changes one operation, removal preserves descendants, and subtree clearing removes descendants. Validate all final materialized intermediate values before returning a view.
+- Preserve old configurations, allow source replacement across compatible coverage, and require migration when a populated ownership partition changes. Keep resolved sample contexts optional and bound to one immutable view.
+- Preserve separate baselines for construction, owner reconstruction and path replacement. In the density control, raw value bytes understated managed sparse backing. Experiment with singleton path omission before changing arithmetic or collapsing authored operations. [AHFF.1 report](../docs/AHFF.1.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

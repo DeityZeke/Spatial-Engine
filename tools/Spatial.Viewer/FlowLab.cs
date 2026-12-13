@@ -335,10 +335,11 @@ internal sealed partial class FlowLab
 
     private static SpinBox Depth(int max, int value, int min = 0) => new() { MinValue = min, MaxValue = max, Step = 1, Value = value };
 
-    private sealed partial class FlowPlot : Control
+    internal sealed partial class FlowPlot : Control
     {
         private static readonly Color Low = new("#15233c"), High = new("#197f80"), Ink = new("#dff8ff");
         private Velocity[] _data = [];
+        private Color[]? _tint;
         private int _grid, _plane, _ownershipDepth;
         public Action<int>? SelectProbe { get; set; }
         public int Highlight { get; set; }
@@ -349,12 +350,13 @@ internal sealed partial class FlowLab
             CustomMinimumSize = new(220, 270);
         }
 
-        public void Set(Velocity[] data, int grid, int plane, int ownershipDepth)
+        public void Set(Velocity[] data, int grid, int plane, int ownershipDepth, Color[]? tint = null)
         {
             _data = data;
             _grid = grid;
             _plane = plane;
             _ownershipDepth = ownershipDepth;
+            _tint = tint;
             QueueRedraw();
         }
 
@@ -376,7 +378,9 @@ internal sealed partial class FlowLab
             {
                 var v = _data[i];
                 var offset = area.Position + new Vector2(i % _grid, i / _grid) * cell;
-                DrawRect(new Rect2(offset, cell + Vector2.One), Low.Lerp(High, Math.Clamp(v.Length() / 19, 0, 1)));
+                var color = Low.Lerp(High, Math.Clamp(v.Length() / 19, 0, 1));
+                if (_tint is not null) color = color.Lerp(_tint[i], _tint[i].A) with { A = 1 };
+                DrawRect(new Rect2(offset, cell + Vector2.One), color);
             }
             const int maxVisibleOwnershipDepth = 4;
             if (_ownershipDepth <= maxVisibleOwnershipDepth)

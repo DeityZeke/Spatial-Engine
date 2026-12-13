@@ -252,14 +252,38 @@ public partial class LatticeViewer : Control
             if (tab == 10)
                 GetWindLab();
         };
-        var flowPage = new VBoxContainer { Name = "AHFF" };
-        tabs.AddChild(flowPage);
+        var flowTabs = new TabContainer { Name = "AHFF" };
+        var flowPage = new VBoxContainer { Name = "Prevailing" };
+        var localFlowPage = new VBoxContainer { Name = "Local Operations" };
+        flowTabs.AddChild(flowPage);
+        flowTabs.AddChild(localFlowPage);
+        tabs.AddChild(flowTabs);
         FlowLab? flowLab = null;
+        LocalFlowLab? localFlowLab = null;
         FlowLab GetFlowLab() => flowLab ??= new FlowLab(flowPage);
-        tabs.TabChanged += tab => { if (tab == 11) GetFlowLab(); };
+        LocalFlowLab GetLocalFlowLab() => localFlowLab ??= new LocalFlowLab(localFlowPage);
+        flowTabs.TabChanged += tab => { if (tab == 1) GetLocalFlowLab(); };
+        tabs.TabChanged += tab => { if (tab == 11 && flowTabs.CurrentTab == 0) GetFlowLab(); };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
+            if (argument == "--verify-ahff-local")
+            {
+                tabs.CurrentTab = 11;
+                flowTabs.CurrentTab = 1;
+                bool passed = GetLocalFlowLab().Verify();
+                if (passed) GD.Print("AHFF LOCAL VIEWER PASS: operations, coverage, replacement, layers and retained views.");
+                else GD.PushError("AHFF LOCAL VIEWER FAIL");
+                GetTree().Quit(passed ? 0 : 1);
+                return;
+            }
+            const string localFlowPrefix = "--ahff-local=";
+            if (argument.StartsWith(localFlowPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 11;
+                flowTabs.CurrentTab = 1;
+                GetLocalFlowLab().Show(argument[localFlowPrefix.Length..]);
+            }
             if (argument == "--verify-ahff")
             {
                 tabs.CurrentTab = 11;
@@ -273,6 +297,7 @@ public partial class LatticeViewer : Control
             if (argument.StartsWith(flowPrefix, StringComparison.Ordinal))
             {
                 tabs.CurrentTab = 11;
+                flowTabs.CurrentTab = 0;
                 GetFlowLab().Show(argument[flowPrefix.Length..]);
             }
             if (argument == "--verify")

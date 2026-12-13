@@ -1,0 +1,31 @@
+{
+    "Baseline":  "c03e9457ebef5b7e76683a35f29957ededaa3faa",
+    "Configuration":  "Release",
+    "Sdk":  "11.0.101",
+    "CPU":  "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "OS":  "Microsoft Windows 10 Pro",
+    "Primary":  {
+                    "Workers":  168,
+                    "Proofs":  178,
+                    "Groups":  [
+                                   {
+                                       "Count":  132,
+                                       "Name":  "Application, TieringOff"
+                                   },
+                                   {
+                                       "Count":  18,
+                                       "Name":  "Runtime, TieringOff"
+                                   },
+                                   {
+                                       "Count":  18,
+                                       "Name":  "Runtime, TieredPgo"
+                                   }
+                               ]
+                },
+    "Frozen":  {
+                   "Workers":  54,
+                   "Proofs":  57,
+                   "PairedRows":  70
+               },
+    "SourceFiles":  152
+}

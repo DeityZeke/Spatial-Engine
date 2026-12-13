@@ -1,0 +1,31 @@
+{
+  "Checkpoint": "AHFF.1",
+  "Baseline": "c03e9457ebef5b7e76683a35f29957ededaa3faa",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 1000, "TotalSeconds": 1000 },
+  "Jobs": { "L01": "Scalar lookup", "L02": "Bounded batches", "L03": "Tracers and immutable readers",
+    "L04": "Construction and memory", "L05": "Replacement and storage sharing" },
+  "Campaign": [
+    { "Track": "local-flow", "Scene": "empty", "Sizes": [64, 10000, 100000], "Profiles": ["prevailing", "empty"] },
+    { "Track": "local-flow", "Scene": "miss", "Sizes": [10000], "Profiles": ["prevailing", "local"] },
+    { "Track": "local-flow", "Scene": "owner-delta", "Sizes": [1000, 10000], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "owner-absolute", "Sizes": [10000], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "fine", "Sizes": [10000], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "deep", "Sizes": [10000], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "broad", "Sizes": [10000], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "nested", "Sizes": [10000], "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "coherent", "Sizes": [10000], "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "shuffled", "Sizes": [10000], "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "mixed", "Sizes": [10000], "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "river", "Sizes": [10000, 100000], "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "broad-build", "Sizes": [1], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "clustered", "Sizes": [1, 64, 1024, 65536], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "scattered", "Sizes": [64, 1024, 65536], "Profiles": ["local"] },
+    { "Track": "local-flow", "Scene": "density", "Sizes": [1, 64, 1024, 4096], "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "replacement", "Sizes": [64, 1024], "Profiles": ["local"] }
+  ],
+  "Runtime": [
+    { "Track": "local-flow", "Scene": "empty", "Size": 10000, "Profiles": ["prevailing", "empty"] },
+    { "Track": "local-flow", "Scene": "mixed", "Size": 10000, "Profiles": ["local", "dense"] },
+    { "Track": "local-flow", "Scene": "river", "Size": 10000, "Profiles": ["local", "dense"] }
+  ]
+}
