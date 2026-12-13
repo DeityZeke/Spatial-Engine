@@ -1,6 +1,6 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** AHFF.0 through AHFF.2A are accepted. AHFF.2B is implemented and ready for review.
+**Status:** AHFF.0 through AHFF.2B are accepted. AHFF.3A is implemented and ready for review.
 
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
 **Suggested project location:** `PROJECT_MEMORY/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md`  
@@ -26,7 +26,7 @@ Keep regional context depth, residual maximum depth, direction precision, veloci
 | AHFF.2B | Direct records, operating depth masks and consumer-bounded addresses |
 | AHFF.2C | Value encoding and exact information sharing |
 | AHFF.2D | Adaptive accuracy, approximate merging and residual collapse |
-| AHFF.3 | Staging, publication and independent consumers |
+| AHFF.3A | Active disturbances, selective processing and immutable observations |
 | AHFF.4 | Optional local flow evolution and cross-region transport |
 | AHFF.5 | Occupancy-aware airflow |
 | AHFF.6 | Water flow application |
@@ -47,6 +47,10 @@ An optional compressed layout represents operation-free single-child routing wit
 ### AHFF.2B direct records and depth masks
 
 The internal comparison stores singletons inline and multiple authored operations in immutable ranges. An owner-local mask supplies populated logical depths for indexed point lookup. A compact exact key covers up to four refinements of the owner, including the 16 m to 1 m showcase. These layouts saved live memory and sped up authored iteration within busy owners. The hierarchies led the complete static tracer workload and shared more backing across edits to busy owners. Compact branching remains independently justified research. [AHFF.2B report](AHFF.2B.md) · [Adaptive Operating Band proposal](SPATIALLAB_ADAPTIVE_OPERATING_BAND.md)
+
+### AHFF.3A active disturbances
+
+An experimental single-writer component keeps an immutable authored view and stages a separate dynamic layer. Sources evolve in a bounded active set, sum contributions within one aligned influence cell and can move or retire. Grouped edits replace the affected dynamic operations at the chosen publication boundary. Readers acquire a coherent immutable pair and can sample it independently. Dynamic influence is additive after authored composition, including in an authored calm cell. [AHFF.3A report](AHFF.3A.md) · [Active flow quick start](AHFF-Active-QuickStart.md)
 
 ---
 

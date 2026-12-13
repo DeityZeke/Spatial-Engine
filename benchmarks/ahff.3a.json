@@ -1,0 +1,21 @@
+{
+  "Checkpoint": "AHFF.3A",
+  "Baseline": "97791a565c4bf665f1272af9e41324873b3b0d6a",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 800, "TotalSeconds": 720 },
+  "Jobs": { "A01": "Validated point and bulk, actual live backing", "A02": "Warm update and publication", "A03": "Complete evolution and consumers", "A04": "Matched dynamic backing control" },
+  "Campaign": [
+    { "Track": "active-flow", "Scene": "idle", "Sizes": [1], "Profiles": ["compressed"] },
+    { "Track": "active-flow", "Scene": "single", "Sizes": [1], "Profiles": ["compressed"] },
+    { "Track": "active-flow", "Scene": "moving", "Sizes": [3], "Profiles": ["compressed","explicit"] },
+    { "Track": "active-flow", "Scene": "clustered", "Sizes": [64], "Profiles": ["compressed","explicit","individual"] },
+    { "Track": "active-flow", "Scene": "scattered", "Sizes": [64], "Profiles": ["compressed","explicit","individual"] },
+    { "Track": "active-flow", "Scene": "resident-1", "Sizes": [1024], "Profiles": ["compressed","scan"] },
+    { "Track": "active-flow", "Scene": "resident-10", "Sizes": [1024], "Profiles": ["compressed","scan"] },
+    { "Track": "active-flow", "Scene": "resident-100", "Sizes": [1024], "Profiles": ["compressed","scan"] },
+    { "Track": "active-flow", "Scene": "anisotropic", "Sizes": [3], "Profiles": ["compressed"] }
+  ],
+  "Runtime": [
+    { "Track": "active-flow", "Scene": "moving", "Size": 3, "Profiles": ["compressed"] },
+    { "Track": "active-flow", "Scene": "resident-1", "Size": 1024, "Profiles": ["compressed","scan"] }
+  ]
+}

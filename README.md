@@ -17,6 +17,8 @@ The test executable reports grouped checks and exits nonzero on failure. The hea
 
 The optional headless `Spatial.Flow` project provides immutable prevailing flow and exact sparse local velocity operations over the shared lattice. The Godot **AHFF** tab exposes prevailing encodings and owner-local editing. AHFF.2B compares exact direct records, owner-local depth masks and compact bounded storage. [Prevailing quick start](docs/AHFF-QuickStart.md) · [Local flow quick start](docs/AHFF-Residuals-QuickStart.md) · [AHFF.2B report](docs/AHFF.2B.md)
 
+AHFF.3A adds an experimental active component with localized disturbances, separately stepped simulation and immutable publication. See **AHFF → Active Flow** in the laboratory for current and retained tracer views. [Active flow quick start](docs/AHFF-Active-QuickStart.md) · [AHFF.3A report](docs/AHFF.3A.md)
+
 ## Benchmark
 
 The [G3 campaign](docs/R1.7G3.md#reproduction) covers sparse and dense readers, native mutation and observation, complete workloads, and frozen comparisons. The [historical reports](PROJECT_MEMORY/HANDOFF.md) link to each checkpoint and its evidence.

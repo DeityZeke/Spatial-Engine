@@ -1,0 +1,14 @@
+{
+  "Checkpoint": "AHFF.3A frozen controls",
+  "Baseline": "97791a565c4bf665f1272af9e41324873b3b0d6a",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 800, "TotalSeconds": 420 },
+  "Jobs": { "L01": "Local sampling", "L02": "Local bulk", "L03": "Local consumer", "A02": "Prevailing", "API": "Occupancy", "W05": "Wind", "P01": "Direct backing", "P02": "Direct sampling", "P03": "Authored iteration" },
+  "Campaign": [
+    { "Track": "local-flow", "Scene": "deep", "Sizes": [1000], "Profiles": ["frozen-local","local","frozen-compressed","compressed"] },
+    { "Track": "local-flow", "Scene": "river", "Sizes": [10000], "Profiles": ["frozen-compressed","compressed"] },
+    { "Track": "direct-flow", "Scene": "showcase", "Sizes": [64], "Profiles": ["frozen-compact","compact"] },
+    { "Track": "flow", "Scene": "constant", "Sizes": [1000], "Profiles": ["frozen-uniform","uniform"] },
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-compact-public","compact-public"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [10000], "Profiles": ["frozen-discrete","discrete"] }
+  ]
+}

@@ -32,6 +32,8 @@ public partial class LatticeViewer : Control
     private WindShelterLab? _shelterLab;
     private Control? _windPage;
     private Control? _shelterPage;
+    private Control? _activeFlowPage;
+    private ActiveFlowLab? _activeFlowLab;
     private int _x;
     private int _z;
 
@@ -41,6 +43,8 @@ public partial class LatticeViewer : Control
             _windLab?.Frame(delta);
         if (_shelterPage?.IsVisibleInTree() == true)
             _shelterLab?.Frame(delta);
+        if (_activeFlowPage?.IsVisibleInTree() == true)
+            _activeFlowLab?.Frame(delta);
     }
 
     public override void _Ready()
@@ -255,18 +259,43 @@ public partial class LatticeViewer : Control
         var flowTabs = new TabContainer { Name = "AHFF" };
         var flowPage = new VBoxContainer { Name = "Prevailing" };
         var localFlowPage = new VBoxContainer { Name = "Local Operations" };
+        var activeFlowPage = new VBoxContainer { Name = "Active Flow" };
+        _activeFlowPage = activeFlowPage;
         flowTabs.AddChild(flowPage);
         flowTabs.AddChild(localFlowPage);
+        flowTabs.AddChild(activeFlowPage);
         tabs.AddChild(flowTabs);
         FlowLab? flowLab = null;
         LocalFlowLab? localFlowLab = null;
         FlowLab GetFlowLab() => flowLab ??= new FlowLab(flowPage);
         LocalFlowLab GetLocalFlowLab() => localFlowLab ??= new LocalFlowLab(localFlowPage);
-        flowTabs.TabChanged += tab => { if (tab == 1) GetLocalFlowLab(); };
+        ActiveFlowLab GetActiveFlowLab() => _activeFlowLab ??= new ActiveFlowLab(activeFlowPage);
+        flowTabs.TabChanged += tab =>
+        {
+            if (tab == 1) GetLocalFlowLab();
+            if (tab == 2) GetActiveFlowLab();
+        };
         tabs.TabChanged += tab => { if (tab == 11 && flowTabs.CurrentTab == 0) GetFlowLab(); };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
+            if (argument == "--verify-ahff-active")
+            {
+                tabs.CurrentTab = 11;
+                flowTabs.CurrentTab = 2;
+                bool passed = GetActiveFlowLab().Verify();
+                if (passed) GD.Print("AHFF ACTIVE VIEWER PASS: staged evolution, movement, retained observations and tracers.");
+                else GD.PushError("AHFF ACTIVE VIEWER FAIL");
+                GetTree().Quit(passed ? 0 : 1);
+                return;
+            }
+            const string activeFlowPrefix = "--ahff-active=";
+            if (argument.StartsWith(activeFlowPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 11;
+                flowTabs.CurrentTab = 2;
+                GetActiveFlowLab().Show(argument[activeFlowPrefix.Length..]);
+            }
             if (argument == "--verify-ahff-local")
             {
                 tabs.CurrentTab = 11;

@@ -97,6 +97,23 @@ Check(splitPath.Sample(deepPoint) == Vector3.Zero && compressedPath.Inspect(deep
     splitPath.Inspect(deepPoint).Total == 2 && splitPath.RemoveOperation(lattice.Resolve(deepPoint, 11)).Inspect(deepPoint).Total == 1,
     "split, held value and recompression");
 Console.WriteLine("PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view");
+
+var transient = new ActiveLocalFlow(authored, LocalFlowLayout.Compressed);
+var oldObservations = transient.Acquire();
+var influence = new FlowDisturbance(child, Vector3.UnitZ, 2, -1);
+transient.Advance(0, [DisturbanceEdit.Set(10, influence), DisturbanceEdit.Set(20, influence with { Strength = 1, StrengthPerSecond = 0 })]);
+transient.Advance(.5);
+Check(ReferenceEquals(oldObservations, transient.Acquire()), "simulation and publication are separate");
+Check(transient.Publish() == new ActiveFlowPublication(1, 1, true), "coincident contributions share one operation");
+var disturbed = transient.Acquire();
+Check(disturbed.Sample(point) == new Vector3(3, 1, 2.5f) && oldObservations.Sample(point) == new Vector3(3, 1, 0),
+    "layered velocity and retained authored observation");
+transient.Advance(1.5, [DisturbanceEdit.Remove(20)]);
+transient.Publish();
+Check(transient.ActiveCount == 0 && transient.Acquire().DynamicOwners == 0 &&
+    transient.Acquire().Sample(point) == oldObservations.Sample(point) && disturbed.Sample(point).Z == 2.5f,
+    "retirement and independent retained velocity");
+Console.WriteLine("PASS independent active flow | staged evolution | exact overlap and retirement | retained observations");
 Console.WriteLine($"PASS independent prevailing flow | {axial.RawBackingBytes} B axial | {full.RawBackingBytes} B full | signed roots | retained configuration");
 
 static void Check(bool passed, string name)

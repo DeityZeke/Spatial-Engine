@@ -38,6 +38,7 @@ public sealed class LocalFlowEditWork
     public long Recompressions { get; internal set; }
     public long ValidationNodes { get; internal set; }
     public long ValidationOperations { get; internal set; }
+    internal int ValidationOwners { get; set; }
     public int TouchedBuckets { get; internal set; }
     public int ReplacedBucketEntries { get; internal set; }
     public long TotalTicks { get; internal set; }

@@ -50,6 +50,8 @@ internal sealed partial class Campaign
             MeasureRoutingFlow(rows, profile, size, scene);
         else if (track == "direct-flow")
             MeasureDirectFlow(rows, profile, size, scene);
+        else if (track == "active-flow")
+            MeasureActiveFlow(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 

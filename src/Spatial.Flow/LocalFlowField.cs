@@ -31,6 +31,8 @@ public sealed class LocalFlowField
     public LocalFlowLayout Layout { get; }
     public int OwnerCount => _owners?.Count ?? 0;
 
+    internal LocalFlowNode? OwnerRoot(CellAddress owner) => _owners?.Get(OwnerKey(owner));
+
     public LocalFlowField SetDelta(CellAddress address, Vector3 delta) => Apply([new(address, FlowEditKind.SetDelta, delta)]);
     public LocalFlowField SetAbsolute(CellAddress address, Vector3 value) => Apply([new(address, FlowEditKind.SetAbsolute, value)]);
     public LocalFlowField RemoveOperation(CellAddress address) => Apply([new(address, FlowEditKind.RemoveOperation)]);
@@ -335,6 +337,7 @@ public sealed class LocalFlowField
 
     private static void ValidateOwner(FlowField prevailing, GridPoint key, LocalFlowNode root, LocalFlowEditWork? work = null)
     {
+        if (work is not null) work.ValidationOwners++;
         var owner = OwnerAddress(key, prevailing.OwnershipDepth);
         prevailing.Source.RequireOwnershipCoverage(owner);
         var velocity = prevailing.SampleAtCenter(owner);

@@ -1,0 +1,27 @@
+{
+    "Dependencies":  [
+                         "BinaryConsumer/1.0.0",
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Flow/1.0.0.0"
+                     ],
+    "ProjectReference":  [
+                             "PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected",
+                             "PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view",
+                             "PASS independent active flow | staged evolution | exact overlap and retirement | retained observations",
+                             "PASS independent prevailing flow | 60 B axial | 96 B full | signed roots | retained configuration"
+                         ],
+    "BinaryReference":  [
+                            "PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected",
+                            "PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view",
+                            "PASS independent active flow | staged evolution | exact overlap and retirement | retained observations",
+                            "PASS independent prevailing flow | 60 B axial | 96 B full | signed roots | retained configuration"
+                        ],
+    "CompiledQuickStart":  [
+                               "True",
+                               "True",
+                               "True",
+                               "True",
+                               "True",
+                               "True"
+                           ]
+}

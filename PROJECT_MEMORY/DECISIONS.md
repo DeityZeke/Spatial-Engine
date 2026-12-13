@@ -278,11 +278,18 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep the AHFF.1 explicit layout as the default and frozen control. Long isolated and scattered paths justify compression. Dense and shallow workloads can keep explicit routing and avoid the additional path test.
 - Keep directory replacements, whole-owner finite validation, float precision and approximate collapse independently attributable. [AHFF.2A report](../docs/AHFF.2A.md)
 
-## AHFF.2B decisions pending review
+## AHFF.2B decisions
 
 - Keep exact inline and contiguous records internal. The depth mask records actual authored depths for one owner. Logical eligibility and spatial applicability still follow the configured bounds and exact addresses.
 - Keep direct iteration as an authored-information operation. Effective coverage and simulation-unit iteration require their own semantics.
-- Preserve the public hierarchy choices. The direct representations reduced live memory, while hierarchy path reuse reduced immutable edit and historical costs. Measure a small active workload before selecting a compact branch or validation experiment. [AHFF.2B evidence](../docs/AHFF.2B.md)
+- Preserve the public hierarchy choices. The direct representations reduced live memory, while hierarchy path reuse reduced immutable edit and historical costs. Use the active workload evidence when selecting a compact branch or validation experiment. [AHFF.2B evidence](../docs/AHFF.2B.md) · [AHFF.3A evidence](../docs/AHFF.3A.md)
+
+## AHFF.3A decisions pending review
+
+- Each temporary source affects one aligned owner-local cell. Compose contributors in ID order, dynamic cells in depth order, then add the transient result to the resolved authored sample. Authored calm continues to exist beneath a transient.
+- Keep the active ID set separate from represented sources. Zero-rate sources remain available for sampling or later edits. Linear decay retires a source at its defined zero crossing.
+- Use explicit simulation steps and publication boundaries. A failed publication reverts pending writer state. A retained observation keeps its coherent authored and dynamic pair.
+- Keep grouped publication on the existing local layouts. Measure active work, numerical validation, directory copies and the consumer together when choosing a follow-up. [AHFF.3A evidence](../docs/AHFF.3A.md)
 
 ## Open implementation decisions
 
