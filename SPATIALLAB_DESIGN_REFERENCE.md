@@ -1,0 +1,487 @@
+# SpatialLab — Project Vision and Architectural Design Reference
+
+**Revision:** 1.0 · 2026-12-13  
+**Status:** Consolidated design direction for adoption by the project owner  
+**Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails  
+**Relationship to existing documents:** Companion to the original v0.5 project proposal and the detailed component designs. This document expresses the clarified direction; checkpoint reports and source remain authoritative for what is actually implemented.
+
+> **Space is implicit. Occupancy is sparse. Properties are sampled. Exceptions are stored. Simulation is selective.**
+>
+> **Scale as a consequence of efficiency.**
+
+---
+
+## 1. What SpatialLab is
+
+SpatialLab is a research and engineering project to develop an exceptionally lightweight, efficient spatial information substrate. It should make it practical to represent, access, filter, traverse and process information associated with extremely large spatial domains, at independently selected levels of detail, without requiring the entire domain to exist physically in memory.
+
+The fundamental model is a regular, implicit spatial lattice. Every legal location is mathematically addressable. A location may identify a point at which a property is sampled, a volume of space, a group of finer locations, an optional component record, or a unit of processing. These interpretations share a spatial language without implying identical data or algorithms.
+
+Logical regions can be grouped recursively. The purpose of those groups is to exclude irrelevant space, collectively accept relevant space, derive context, retrieve information efficiently and provide useful units of work. An octree is one established way of realizing that idea. It is not the project itself.
+
+**SpatialLab is a spatial information engine that can use trees, not a tree engine that can store spatial information.**
+
+The project should retain the useful properties of octrees, sparse grids and hierarchical spatial structures while remaining free to use simpler or more specialized storage and traversal techniques wherever they are advantageous.
+
+The eventual goal is a small headless substrate with independently usable spatial components and consumers. It is not necessary for every consumer to use the same physical representation or even to maintain a spatial hierarchy.
+
+## 2. Goals and measures of success
+
+The project has two complementary objectives:
+
+1. Establish a coherent spatial foundation suitable for many independent applications, from occupancy and ray queries to environmental fields, object membership and selective simulation.
+2. Explore whether this foundation can achieve exceptionally competitive memory use, access latency, traversal, filtering, mutation, processing and scaling compared with established approaches.
+
+The second objective is an ambition, not a mandatory universal performance guarantee or a prerequisite for developing consumers. We should attempt to outperform strong existing techniques where practical, and understand the reasons where we do not. Equal or slightly lower throughput may still be worthwhile if a representation materially improves memory, correctness, update cost, integration or overall application efficiency.
+
+| Area | Desired outcome |
+|---|---|
+| Spatial addressing | Predictable, inexpensive, backend-independent access to any supported location. |
+| Storage | Actual backing proportional to useful information, rather than theoretical spatial extent. |
+| Point access | Direct arithmetic and inexpensive lookup wherever possible. |
+| Directed traversal | Skip irrelevant regions and resolve applicable hits without examining unnecessary cells. |
+| Regional searching | Efficient rejection, collective acceptance, refinement, enumeration and aggregation. |
+| Processing | Group compatible work, reuse shared context and avoid recalculating stable information. |
+| Mutation | Change affected information without rebuilding or revalidating unrelated regions where safe. |
+| Concurrency | Coherent independent readers, bounded writer costs and clear ownership. |
+| Integration | Small understandable APIs, optional consumers and no mandatory unused subsystem cost. |
+| Fidelity | Explicit exact, conservative, approximate and unavailable semantics. |
+| Maintainability | The simplest sufficient implementation, with additional complexity justified by evidence. |
+
+The ultimate comparison is not just nanoseconds per primitive. It is complete useful work per unit of CPU time, memory and engineering complexity.
+
+## 3. The fundamental spatial model
+
+### 3.1 An implicit lattice, not an allocated point cloud
+
+Imagine an enormous uniform point cloud arranged as a cube, with equal spacing between successive points along each axis. Every point could hold information about occupancy, temperature, light, flow, material or other components.
+
+For a cube containing 1,024 locations per axis, there are 1,073,741,824 logical locations. There is no reason to allocate a billion objects or values merely to establish that these locations exist. Their addresses and spatial relationships follow from the configured lattice.
+
+The same point cloud may support:
+
+- A single global prevailing wind value.
+- A horizontal cloud texture.
+- A collection of occupied voxel blocks.
+- A small set of local temperature exceptions.
+- Several overlapping light influences.
+- A sparse collection of active objects.
+
+Only the information required by each representation needs physical backing.
+
+### 3.2 Points and volumes are complementary interpretations
+
+A mathematical point has no extent. A logical lattice cell has a finite spatial footprint. In a cell-centered interpretation, the cell center provides a sample point and the cell bounds provide its associated volume.
+
+For a root with edge lengths `(Lx, Ly, Lz)`, binary logical depth `d` gives cell edge lengths:
+
+```text
+(Lx / 2^d, Ly / 2^d, Lz / 2^d)
+```
+
+A complete root contains `2^(3d)` cells at that depth. For a cubic one-meter root at depth 12, a cell is approximately 244 micrometers wide, comparable to the scale of a small grain of sand. At depth 30, one root has `2^90` possible finest cells. Neither statement implies a dense allocation.
+
+A cell can describe a mountain at one resolution, a room at another, a cubic meter at another, or a tiny material volume at finer resolution. These need not be distinct architectural concepts.
+
+From the applicable address and domain configuration, derive bounds, center, size, parent, child and same-level adjacency whenever cheaper than storing them. Locating actual neighboring represented cells across different refinement levels may still require an index query.
+
+A sampled center value is not automatically a statement about the entire cell. A light observation at the center, a uniform temperature authority covering the cell, and an aggregate amount of water within the cell are different contracts.
+
+### 3.3 Domain and address contracts
+
+Preserve the backend-independent logical lattice established during R1:
+
+- Signed coordinates and floor semantics for negative positions.
+- Half-open ownership boundaries, with explicit handling of seams.
+- Domain-local coordinates; world placement is a separate concern.
+- Independently scaled root axes, including anisotropic physical dimensions.
+- Binary logical depth, with odd and even levels supported independently of physical fanout.
+- Explicit supported coordinate ranges, depth limits and overflow behavior.
+
+The current lattice supports logical depths through 30. That is an established implementation contract, not a claim that unlimited precision or arbitrary scale is possible. Floating-point position conversion and exact integer addressing have different precision limits.
+
+Multiple moving domains, world transforms and cross-domain queries remain future research. A locally addressed construction or container should ideally retain its internal spatial identity when its world placement changes; this must be demonstrated rather than assumed.
+
+### 3.4 Distinguish the spatial quantities
+
+| Concept | Meaning |
+|---|---|
+| Addressable space | All legal logical locations and volumes. |
+| Represented space | Space described by explicit records, uniform authority, inherited defaults or procedural models. |
+| Allocated space | Actual resident topology, values, indexes, descriptors and supporting storage. |
+| Active space | Regions selected for a particular calculation or simulation update. |
+| Influence space | Regions that may be affected by a source or changed information. |
+| Requested space | Regions currently demanded by a consumer. |
+
+These sets are not interchangeable. A tiny source can influence a large region while only a small fraction of that region is requested or actively maintained.
+
+## 4. Hierarchical grouping: filter first, refine only where useful
+
+### 4.1 Why octree-like organization matters
+
+Group neighboring points into chunks. Group those chunks into larger chunks. Repeat at progressively coarser resolutions.
+
+The result provides a means of excluding or accepting large groups without individually inspecting every point. A 64 × 64 × 64 group represents 262,144 potential finest locations. If a query can establish that this entire group is irrelevant, none of those individual locations needs examination.
+
+The same organization supports batch processing and localized updates. A coarse group may share a value, a material, an influence, a processing cadence or an applicable calculation. Where its behavior is not sufficiently uniform, refine only the relevant portion.
+
+The logical hierarchy is independent of physical storage. An octree advances one binary level; a 64-tree advances two. Direct coordinate prefixes, linear records, grids and other representations may describe the same locations without allocating every intermediate group.
+
+### 4.2 Relevance is specific to the query
+
+A group is not universally empty or irrelevant. A region with no solid occupancy can contain wind, light, sound, heat or water. A region with no light sources may receive light from elsewhere.
+
+A summary must establish a fact relevant to a particular component and operation. Examples include occupied presence, full occupancy, local exceptions, source membership, conservative influence bounds, active work, uniformity or a valid aggregate.
+
+For a geometric region query:
+
+1. Reject groups proven disjoint or without relevant information.
+2. Accept fully contained groups collectively where the requested semantics permit it.
+3. Refine partially intersecting groups or groups whose summaries are insufficient.
+4. Produce the requested exact or explicitly approximate results within the allowed work and output limits.
+
+An exact enumeration must still produce each required result. A valid aggregate or presence proof may avoid that enumeration entirely. Independent component masks can reject candidates conservatively, but separate positive matches do not necessarily establish a joint match.
+
+### 4.3 The one-word opportunity
+
+A 4³ spatial group has 64 possible child positions, allowing one 64-bit mask to represent one binary predicate. An 8² horizontal group has the same property. This enables inexpensive zero/full checks, bit tests, intersections and rank indexing through population count when appropriate.
+
+The design should aim to obtain useful filtering or routing work from a loaded word before another dependent memory access. However, bit operations alone do not guarantee fast complete traversal. Metadata, cache misses, geometry, mutation and output costs matter.
+
+One word does not encode every component, every field value or every coverage state. Additional masks and summaries must earn their space and maintenance costs.
+
+## 5. Logical spatial language versus physical implementation
+
+Keep these responsibilities conceptually distinct. They are not a requirement to build five abstraction layers or mandatory interfaces.
+
+```text
+Implicit lattice and spatial addresses
+       |
+Logical grouping and spatial relationships
+       |
+Independently owned component information
+       |
+Optional query indexes and summaries
+       |
+Selective consumer processing and evolution
+```
+
+### 5.1 Select the simplest sufficient backing
+
+| Information pattern | Potential representation |
+|---|---|
+| No explicit variation | No local backing; inherit or evaluate a provider. |
+| Uniform information | One value with defined coverage. |
+| Procedural information | Function and required parameters. |
+| Simple axis variation | Independent one-dimensional arrays or a factorized field. |
+| One local exception | Direct relative address, depth, operation and value. |
+| Few local exceptions | Small contiguous owner-local records. |
+| Sparse independent cells | Hash lookup or sorted spatial keys. |
+| Dense bounded detail | Direct-indexed local arrays or packed columns. |
+| Complex multilevel variation | Sparse hierarchy, possibly compressed or high-fanout. |
+| Repeated information | Palettes, immutable shared patterns or subtree sharing. |
+
+These are candidate techniques, not a required storage-mode enumeration. There is no mandatory progression through these modes, nor a requirement for automatic transitions between them.
+
+An owner with one local operation should not require an allocated tree merely because its logical address is hierarchical. Conversely, a deeply branched region or an occupancy query involving long rays may genuinely benefit from hierarchy.
+
+### 5.2 Established techniques worth drawing from
+
+- Dense grids and sparse hashed bricks for inexpensive local access and neighborhood processing.
+- Linear octrees, Morton ordering and sorted address ranges for node-free spatial storage and subtree enumeration.
+- Path-compressed hierarchies for sparse deep routes; retain authored operation boundaries.
+- Wide trees, packed child masks and parent-local records for fewer dependent reads.
+- Adaptive radix techniques for representation capacity that follows actual population.
+- Hierarchical grids and hierarchical DDA for coarse-to-fine ray traversal.
+- BVHs, dynamic AABB trees and k-d trees for appropriate object and geometric queries.
+- Sparse voxel DAGs and shared templates for repeated immutable spatial patterns.
+
+No technique is assumed to be universally better than an octree. Choose according to observable costs and required semantics. A direct hash lookup is attractive for a known point but does not by itself provide efficient empty-space skipping along a long ray.
+
+### 5.3 Separate authoritative data from optional indexes
+
+The representation best suited to retaining information may differ from the representation best suited to searching for it. A component can retain contiguous values with a separate occupancy or influence index, if the index pays for itself.
+
+Do not create a secondary index automatically. Include its build time, resident memory, invalidation, update and historical lifetime in the cost of using it. Authoritative data and indexes must agree at the selected observation boundary.
+
+## 6. Components and independent ownership
+
+### 6.1 Common space does not mean common storage
+
+Spatial components share domain interpretation and logical addresses. Each component owns its authoritative information, storage, numerical operations, resolution, lifetime, update cadence and optional indexes.
+
+For example, an occupancy component may use one-word masks and a wide hierarchy. Wind may use a texture or constant source. Temperature may use uniform regional values. Local flow may use sparse inherited operations. None needs to allocate the others' data.
+
+Avoid a universal spatial node containing mandatory slots for every potential component. Avoid requiring occupancy to exist before an unrelated field can be sampled. Avoid introducing a traditional ECS, global scheduler or universal field manager as a prerequisite for simple spatial information.
+
+### 6.2 Independent and explicit composition
+
+Components can consume other providers through documented inputs, samples or immutable observations. They should not silently mutate another provider's authoritative state.
+
+For example, water may sample wind, temperature and humidity to determine its own evaporation, accumulation or freezing rate. Clouds may sample heat, water and humidity to determine their own evolution. These interactions do not automatically require exact direct transfers between the components.
+
+Where an application needs conservation, pressure, collision guarantees or coupled fluxes, the relevant simulation model must implement those requirements explicitly. Independent sampling is a useful approximation strategy, not a substitute for a conservation contract.
+
+An omitted component should impose no mandatory per-cell storage, periodic polling or recurring dispatch. An installed but inactive component may retain intentionally paused state. Diagnostic visibility and visualization must not alter authoritative simulation state.
+
+### 6.3 Share mechanisms after demonstrated need
+
+Potential reusable primitives include signed owner keys, coordinate-prefix tests, packed mask/rank indexing, immutable partitioned directories, packed record ranges, contextual indexing and change identities.
+
+Share such mechanisms where multiple actual consumers require compatible behavior. Do not extract a generic framework merely because two experiments look superficially similar. Occupancy authority, flow operation composition and material-specific numerical rules remain component-owned.
+
+Keep supported runtime, experimental runtime and historical/reference implementations distinguishable. Before removing or moving older implementations, establish dependency reachability from supported public APIs and preserve reproducible evidence.
+
+## 7. Query and observation contracts
+
+| Operation | Intended approach |
+|---|---|
+| Point sample | Derive the applicable address; directly resolve the relevant provider or backing. |
+| Cell-center sample | Resolve the defined center at the requested logical footprint. |
+| Ray / directed query | Skip known irrelevant intervals, descend only where required, use local masks or direct traversal. |
+| Region classification | Reject, accept or refine groups according to geometry and component evidence. |
+| Presence / any-match | Stop when sufficient positive proof is established; require complete relevant coverage for a negative proof. |
+| Enumeration | Discover relevant records and emit bounded results in the documented form. |
+| Aggregation | Use valid uniform authority or summaries; refine when the requested aggregate cannot be established. |
+| Nearest / object search | Use distance bounds, membership indexes or suitable geometric accelerators. |
+| Neighborhood processing | Derive same-level addresses and obtain actual neighboring values at the necessary resolution. |
+| Bulk sampling | Share context and setup, use contiguous backing and caller-owned bounded outputs where useful. |
+
+Ray traversal is a first-class objective, not an optional afterthought. For known-empty coverage, skip as far as the proof permits. For completely occupied coverage, resolve applicable hits analytically where possible. For mixed local coverage, inspect the necessary cells using an efficient physical layout. Distinguish a verified candidate from a verified closest result; an unavailable earlier interval may invalidate a closest-hit claim.
+
+Unknown, unavailable, absent, inherited, known empty and explicit zero are not interchangeable. For example, no residual record means inherit prevailing velocity, not calm. A missing occupancy provider is not proof of clear space.
+
+Keep query footprint, inspection depth, work limit and stopping reason distinct. Exact queries may return unresolved when their available coverage or budget is insufficient. Approximation must be explicitly selected and characterized.
+
+## 8. Granularity, inheritance and numerical meaning
+
+A provider can have independently selected backing resolution, logical ownership, maximum refinement, consumer sampling depth, query inspection limits, processing granularity, publication cadence and numerical precision. These may have component-specific compatibility constraints; independence does not mean every combination is valid.
+
+A uniform value may cover a huge number of addressable cells. Finer queries do not manufacture additional detail. A sampled field may provide representative values, while another component supplies region-wide authority or aggregates.
+
+Distinguish intensive properties (e.g., temperature or density) from extensive quantities (e.g., total mass). Aggregating the latter generally requires accounting for volume, coverage and overrides. A center observation does not provide an exact volume average.
+
+Local information can include inherited values, additive corrections, absolute replacements, explicit suppression and other operations defined by the component. Missing information must have a documented interpretation.
+
+Physical compression is exact only if it preserves the required observable behavior, including future edits and numerical order where those form part of the contract. Two values that match today may have different meanings tomorrow: an absolute override equal to a prevailing value does not necessarily follow a subsequent prevailing change.
+
+In current AHFF, residual operations must match or refine prevailing ownership, and fit its configured maximum residual depth. Authored additions compose coarse-to-fine with Float32 rounding at every additive step; an absolute operation replaces the inherited velocity. These are current flow contracts, not mandatory semantics for every component.
+
+## 9. Influence, propagation and overlapping information
+
+A component's information can affect spatial locations outside the location where it originates. A light source is a useful example: a source may be represented by one record yet illuminate many regions. Multiple sources can overlap, and obstacles may alter their influence.
+
+Potential strategies include direct evaluation from sources, source membership lists, cached observations, analytically inherited regions, adaptive sampled fields and actively propagated state. Select the least expensive sufficient strategy for the required fidelity.
+
+For a bounded light influence, group-level tests can reject distant regions, accept useful candidates and refine boundaries or occlusion. If a source changes position, its previous and new influence regions identify candidates for invalidation or refresh. This is only sufficient when the influence model supports such bounds; indirect propagation may require a broader dependency frontier.
+
+Where influences overlap, the component defines the applicable composition rule. Source count and source intensity do not by themselves determine final illumination. Occlusion, medium properties and scattering may matter. Lighting, acoustic and fluid models should retain their own semantics.
+
+Do not confuse spatial ownership with physical barriers. Influences and transport may cross owner, chunk and domain boundaries under explicit rules.
+
+The aim is not necessarily to maintain every influenced location. If a source affects a million logical cells but consumers request only a hundred samples, direct or demand-driven computation may be cheaper than eagerly propagating a million values.
+
+## 10. Selective processing, preparation and time
+
+### 10.1 Group work where behavior is equivalent
+
+Spatial grouping is useful for processing as well as searching. A broad uniform region might be updated collectively, with finer processing near sources, transitions or disturbances. Stable regions may require less frequent work than rapidly changing ones.
+
+Collective updates are appropriate only when the numerical model and required error tolerance permit them. Uniform values alone do not establish equivalent evolution: different neighbors, exposure, materials or boundaries can produce different results.
+
+For active evolution, investigate bounded active-region sets, dirty groups, local neighbor/frontier expansion, shared context and adaptive refinement or collapse. Cross-owner transport and boundary conditions must be explicit. Do not begin with a dense global solver merely because the lattice is logically dense.
+
+### 10.2 Verify → read → cache
+
+Use direct computation as an independent reference. Prepare or retain information only when demand, validity and reuse make that worthwhile. A prepared region can be cheaper than millions of repeated rays; a cache can also cost more than direct computation when observations change continuously.
+
+Cache dependencies must cover the relevant source, spatial membership, sampling resolution, inherited authority, provider state, numerical policy and time. Unchanged child backing does not establish unchanged resolved values if an inherited value or external provider changes.
+
+Exact reuse and held-time approximate observations are different contracts. Include preparation, refresh, invalidation, fallback, memory and consumer processing in comparisons.
+
+### 10.3 Independent rates and time
+
+A consumer's integration rate, source evolution rate, sampling rate, cache refresh rate and publication rate need not be equal. Time is an independently supplied input that providers may sample. Pause, slower time and fast-forward should be handled through explicit time semantics rather than forcing every component to share one step rate.
+
+Underlying solvers or schedulers may still require explicit time steps and stability limits. Mixed-rate observations and delayed correction are acceptable when the application selects that fidelity and its error is understood.
+
+## 11. Mutation, publication and lifetime
+
+The established direction is independently owned mutable construction or staging with coherent immutable observations. A serialized writer can prepare an update, validate the affected information and publish a complete replacement. Readers may retain earlier views while unchanged backing is shared.
+
+Aim for localized changes: copy or reconstruct only the relevant record range, owner, directory partition or hierarchy path. Derive summaries bottom-up as appropriate. Keep the authoritative information and its required indexes consistent at publication.
+
+Validation should be proportional to actual dependencies wherever possible. A terminal value change need not logically affect unrelated sibling branches. An ancestor change may affect many descendants. A prevailing-source replacement may change additive values across multiple owners. Optimization must preserve intermediate validity, batch order and failure atomicity.
+
+Do not assume an immutable reference implies all dependent resolved values remain valid. Preserve context and backing lifetimes, and avoid recycling physical slots while retained readers can still observe them.
+
+Measure mutation-to-visible latency, temporary allocation, retained historical backing, reader throughput and synchronization. A small raw edit cost is not enough if unrelated validation, directory reconstruction or index refresh dominates the complete operation.
+
+## 12. Potential consumers and applications
+
+These are directions in which the substrate could be useful, not a commitment to implement every full subsystem in SpatialLab. A consumer may be a provider, a laboratory demonstration, a library module or a future host integration.
+
+| Consumer | Potential use of SpatialLab | Important independent responsibilities |
+|---|---|---|
+| Occupancy and terrain | Sparse solid regions, ray obstruction, classification, counts, placement, material boundaries. | Geometry fidelity, solid/empty/unknown authority. |
+| Physics and collision | Broad-phase candidates, spatial membership, swept queries, voxel or geometric obstruction. | Narrow phase, rigid-body dynamics, contact and response. |
+| Wind and airflow | Prevailing flow, textures, shelter, local deviations, ventilation, prepared samples. | Flow evolution and physical or approximate obstacle interaction. |
+| Weather and clouds | Horizontal fields, altitude bands, humidity, clouds, heat, sampled interactions. | Weather-specific formation, dissipation and evolution. |
+| Thermal information | Uniform temperatures, local sources, boundary gradients, coarse/fine heat sampling. | Appropriate thermal evolution, conduction and conservation if required. |
+| Water and currents | Ocean prevailing flow, rip currents, rivers, streams, waterfalls, dynamic containers. | Independent water presence, volume, pressure, temperature, transport and conservation requirements. |
+| Lighting | Source lookup, bounded influence, occlusion, overlapping contribution, light probes. | Lighting model, attenuation, radiance and rendering. |
+| Sound and acoustics | Spatial source search, obstruction, reflection candidates and listener-dependent observations. | Acoustic propagation, reflections, attenuation and audio processing. |
+| Semantic volumes | Overlapping tags and rules from country to room, biome, cleanliness, wealth or PvP zones. | Region identity, overlap, precedence and application rules. |
+| Object membership and AoI | Chunk-local entity lists, regional or nearest queries, changed membership, near/far interest. | Entity identity, network policy, delivery, replication and lifecycle. |
+| Construction and moving domains | Local material volumes, placement, spatial containers and domain-relative addressing. | Transforms, domain transfers, structural or gameplay rules. |
+| Navigation and connectivity | Occupancy and traversability evidence, neighborhood or region relationships. | Path planning, agents, costs and movement policy. |
+
+Examples of composition are optional: occupancy can supply obstruction to lighting and wind; water may use sampled atmospheric conditions; lighting may sample water optical properties. A combined scenario explicitly declares its inputs and consistency requirements.
+
+The project should remain headless-first. Godot is a laboratory and optional consumer, not a core dependency. UltraSim or other host engines are potential future integrations, not the definition of the lattice or its storage architecture.
+
+## 13. Performance ambition and external competitiveness
+
+We want to know whether our results can beat other approaches on memory, throughput, latency, filtering, traversal, retrieval, mutation and scaling while remaining clean and maintainable.
+
+This is an ongoing direction of investigation, not a promise that SpatialLab is already faster than established implementations.
+
+### 13.1 Desired scaling properties
+
+| Variable that grows | Desired response |
+|---|---|
+| Empty spatial extent | No mandatory backing proportional to empty volume; avoid traversing every empty cell. |
+| Logical resolution | Cost follows represented detail and relevant query work, not maximum depth alone. |
+| Resident unrelated information | Local access should suffer as little as practical; cache and directory costs remain measurable. |
+| Information density | Use compact dense storage where sparsity becomes more expensive. |
+| Component count | Pay for applicable installed information and work, not every hypothetical component. |
+| Consumer demand | Reuse compatible observations when cheaper than independent recomputation. |
+| Local mutations | Avoid unrelated reconstruction, validation and index maintenance. |
+| Historical views | Share unchanged information and bound retention costs. |
+
+No implementation can store arbitrarily many independently varying values in constant memory or enumerate unlimited results in constant time. These are scaling objectives, subject to actual information content, query guarantees and hardware.
+
+### 13.2 Comparative evidence
+
+Use strong relevant references rather than only older versions of our own code. Suitable comparison families include optimized dense and sparse grids, compact octrees and wide trees, OpenVDB/NanoVDB-style volumetric traversal, OctoMap-style occupancy, voxel hashing, sparse voxel DAGs and optimized geometric accelerators such as Embree for applicable ray workloads.
+
+These are reference techniques and implementations to consider, not mandatory dependencies or a claim of equivalent functionality. A voxel closest-hit query and a triangle intersection query require care before comparison. A static read-only structure and a mutable retained-view structure solve different lifetime problems.
+
+Compare equivalent spatial resolution, geometry, output guarantees, precision, coverage, mutation semantics, hardware and workload. Record implementation/runtime and interop differences. Include a credible optimized baseline rather than deliberately weak controls. Preserve both wins and losses.
+
+### 13.3 Measure complete useful work
+
+Measure point latency and throughput; ray and region costs; physical memory reads and useful rejection; output production; actual resident and peak memory; allocations and construction; mutation-to-observation; concurrency and CPU time; historical retention; complete consumer steps; error and fidelity; supported code and API complexity.
+
+Use deterministic fixtures and independent correctness expectations, representative coherent and shuffled access patterns, sparse and dense scenes, changing and static workloads, and separate controlled-runtime and ordinary-runtime measurements when useful. Keep diagnostics outside canonical timing. Record enough raw evidence to reproduce the result.
+
+The strongest optimization may eliminate a query entirely. Reusing verified geometric observations for thousands of particles can be more valuable than marginally accelerating each ray. This is why integrated consumers matter.
+
+## 14. Current evidence and direction (snapshot, not permanent requirements)
+
+The following records the reviewed AHFF.2A baseline as of this document, not a live repository status query. The detailed reports are the source of benchmark conditions and limitations.
+
+| Campaign | Established direction | Representative internal evidence |
+|---|---|---|
+| R1 occupancy | Independent lattice, sparse voxel representations, exact queries, immutable publication and selected public profiles. | R1.6 long sparse late-hit: brick grid 302 µs, octree 2.72 µs, 64-tree 1.69 µs. |
+| R1 publication research | Share unchanged backing and localize directory replacement. | R1.7H4 fixed local native edit at 65,536 roots with held views: flat 7.06 ms vs Hash256 6.59 µs. |
+| R2 wind | Independent sources, optional occupancy-aware shelter/steering and demand-driven preparation. | R2.3 exact prepared replay reduced approximately 5.14 million rays to 414; R2.4 coherent four-direction 10K step 9.40 ms direct vs 1.34 ms prepared final. |
+| AHFF.0 | Static uniform, factorized and bounded full prevailing fields. | Matched 32 × 64 × 32 field: 1,548 B vs 786,432 B raw backing, with full direct reads somewhat faster. |
+| AHFF.1 | Sparse authored additive and absolute local operations, inheritance and immutable replacement. | 1,024-operation fixture: 0.90 µs path replacement vs 160 µs reconstruction. |
+| AHFF.2A | Optional exact operation-free prefix compression; explicit remains default. | 65,536 scattered owners: 28.50 MiB to 8.00 MiB live; depth-30 hit 108 ns to 40 ns; dense final backing unchanged. |
+
+These are measured internal workload comparisons as reported by the project, not independent proof of superiority over other engines. The current designs are provisional supported or experimental choices, not permanent architectural requirements.
+
+The R1 public occupancy profiles and independent R2 wind system should remain useful. AHFF is a separate representation/evolution research direction, not an automatic replacement for query-driven wind. Current AHFF supplies static authored velocity, not a completed fluid simulation.
+
+The immediate revised research direction is to compare simple direct singleton storage, small flat owner-local records and depth-mask address lookup with the accepted explicit and compressed local hierarchies. Only then pursue remaining compact branching and terminal costs where a hierarchy proves beneficial. Whole-owner validation and large directory copying are separately identified mutation bottlenecks. Value packing and approximate collapse remain distinct research questions. Move toward a useful active consumer rather than making exhaustive storage optimization a prerequisite.
+
+## 15. Research discipline and anti-drift guardrails
+
+### 15.1 The question is not "can we optimize this?"
+
+It is "does this change make the spatial information substrate more useful, efficient, reliable or understandable for a real operation or consumer?"
+
+Use the following sequence:
+
+1. Define the information and its required semantics.
+2. Determine which information actually needs backing.
+3. Identify the simplest credible representation and access method.
+4. Measure complete useful work and relevant costs.
+5. Add hierarchy, acceleration, caching, compression or parallelism only where justified.
+6. Keep the supported surface small and proceed to consumer evidence when further optimization is speculative.
+
+### 15.2 Checkpoint types
+
+| Type | Appropriate scope |
+|---|---|
+| Research experiment | Small candidate, independent oracle, focused comparison, retained evidence and clear decision. No automatic permanent public API or new viewer. |
+| Implementation checkpoint | Independently usable functionality, documented contracts, representative integration and proportionate regression protection. |
+| Completion / assurance | Comprehensive supported-path integration, lifetime and failure testing, reproducible comparisons and coherent documentation. |
+
+Do not turn every experiment into a production release. Do not repeat the entire historical benchmark corpus for every small change if a focused frozen control is adequate. Preserve broader assurance at meaningful integration boundaries.
+
+### 15.3 Before authorizing a new campaign
+
+- What user or consumer need motivates this work?
+- What information must be represented, at what resolution and with what guarantees?
+- Is this addressing, storage, searching, traversal, preparation, mutation or numerical simulation? Are we changing more than necessary?
+- Is a simpler direct, uniform, flat, factorized or dense representation sufficient?
+- Which current cost is measured, and which is only suspected?
+- Can a previous mechanism be reused without importing unrelated semantics or complexity?
+- Are exactness, ownership, unavailable coverage and future edit behavior preserved?
+- What is the smallest experiment that can resolve the question? What is its stop boundary?
+- Would a real consumer reveal more useful information than another isolated optimization?
+
+### 15.4 Warning signs of drift
+
+- Treating a particular octree, fanout, codec or directory as the project identity.
+- Allocating per-cell state merely because logical cells exist.
+- Requiring unrelated components to share one node layout, update clock or global manager.
+- Repeatedly implementing elaborate trees before testing direct alternatives.
+- Introducing abstractions for hypothetical consumers rather than demonstrated requirements.
+- Optimizing a primitive while a much larger avoidable cost dominates complete work.
+- Claiming a faster result while omitting required precision, validation, output, preparation, mutation or lifetime costs.
+- Treating an approximation as exact or silently removing explicit authored intent.
+- Retaining every experimental variant indefinitely in the supported runtime.
+- Reopening completed optimization campaigns without a consumer-driven reason.
+- Delaying practical consumers until every possible storage optimization has been explored.
+
+A warning sign calls for review and justification, not automatic rejection. Research can legitimately explore alternatives, and a specialized implementation can be the right outcome.
+
+## 16. Scope boundaries and evolution of the reference
+
+SpatialLab supplies spatial knowledge and optional focused components. It is not intended to become a complete game engine, renderer, physics solver, weather simulator, networking stack, navigation system or acoustic solver by default. Dedicated consumer experiments may implement enough of those behaviors to test the substrate meaningfully.
+
+C#/.NET and the Godot .NET laboratory are the established implementation environment. They are not the conceptual definition of the project. Native, GPU, SIMD, multithreaded and alternative runtime investigations are legitimate if they address measured needs. They do not replace the primary emphasis on eliminating unnecessary work and information first.
+
+This design reference should change when the project's purpose or fundamental contracts deliberately change. Update checkpoint handoff documents when implementation status or immediate plans change. Update detailed component designs when their semantics change. Do not rewrite the project vision merely to justify an incidental experiment.
+
+Where current source or earlier roadmap documents differ from this clarified direction, identify the difference explicitly. Review and adopt changes rather than silently treating the new reference as evidence that a mechanism has already been implemented.
+
+## 17. Final architectural test
+
+A successful SpatialLab should let a host use the same basic spatial language for a vast world and a tiny material volume, for a point sample and a regional search, for a ray and a local simulation update, for independent and overlapping information, without paying the full cost of every possible representation at every location.
+
+It should seek to store less, examine less, move less and recalculate less. Where work cannot be eliminated, it should execute that work efficiently. Where a conventional technique is already the best choice, use it rather than inventing complexity for its own sake.
+
+> **Space is implicit. Information is selective. Resolution is adaptive. Traversal is relevance-driven. Processing is grouped. Components are independent. Scale is a consequence of efficiency.**
+
+---
+
+## Source and companion documents
+
+This reference consolidates the original proposal, the backward architecture review and the owner's subsequent clarifications about the implicit point/volume lattice, hierarchical filtering, propagation, independent consumers and comparative performance ambition. It does not replace implementation reports or prescribe a universal final physical layout.
+
+Repository sources examined at reviewed AHFF.2A commit `de90099eee0a5f6d37bced6afd6d952580e84e9a`:
+
+- [Original v0.5 project proposal](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) — original identity, lattice, query contracts and optional consumers.
+- [Component composition](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/PROJECT_MEMORY/COMPONENT_COMPOSITION.md) — independent authority, inherited values and component-specific processing.
+- [Project handoff](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/PROJECT_MEMORY/HANDOFF.md) — reviewed checkpoint state and historical context.
+- [R1.6](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/R1.6.md), [R1.7H4](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/R1.7H4.md), [R1.8](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/R1.8.md) — occupancy evidence and provisional public substrate.
+- [R2.3](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/R2.3.md), [R2.4](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/R2.4.md) — prepared wind, independent consumer integration and baseline corpus.
+- [AHFF design](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md), [AHFF.0](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/AHFF.0.md), [AHFF.1](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/AHFF.1.md), [AHFF.2A](https://github.com/DeityZeke/Spatial-Engine/blob/de90099eee0a5f6d37bced6afd6d952580e84e9a/docs/AHFF.2A.md) — flow direction and exact representation trade-offs.
+
+Additional source: owner-supplied `Gpt idea review.txt`, a backward architecture review at AHFF.1 commit `e6972ab57fd3b696291f4ba24955da1e0f663bc5`. The supplied text ends partway through section 7.2; no conclusions are attributed to the missing remainder. The direct-record experiment and simpler-representation guardrails incorporate the available review and subsequent owner discussion.
+
+The external comparison families listed above are proposed references, not newly benchmarked or independently verified in preparing this document. No implementation, tests or benchmark execution were performed for this consolidation.
