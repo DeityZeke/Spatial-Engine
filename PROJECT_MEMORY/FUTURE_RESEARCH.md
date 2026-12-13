@@ -20,7 +20,7 @@ The R2/R3 roadmap also includes independent component resolutions, adaptive cond
 
 ## Adaptive Hierarchical Flow Field
 
-The AHFF proposal explores independently owned axis-factorized prevailing flow, regional absolute overrides, sparse residuals, accuracy-controlled omission, and optional active-region evolution. Air and water can share a representation while keeping their own providers and evolution. R2.4 freezes the independent query-driven wind baseline. A separate AHFF campaign can compare full producer and consumer costs after review and authorization. [Authored AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) · [Comparison corpus](../docs/Wind-Baseline-Corpus.md)
+AHFF.0 implements independently owned axis-factorized prevailing flow and measures it against equivalent full backing and narrow R2.4 controls. The research roadmap continues through regional absolute overrides, sparse residuals, accuracy-controlled omission and optional active-region evolution. Air and water can share a representation while keeping separate producers and evolution. Carry the measured factorization and encoding errors forward independently when residuals are introduced. [AHFF.0 report](../docs/AHFF.0.md) · [Authored AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) · [Comparison corpus](../docs/Wind-Baseline-Corpus.md)
 
 ## Spatial domain composition, merging and separation
 

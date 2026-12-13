@@ -13,6 +13,8 @@ dotnet run --project tests/Spatial.Tests/Spatial.Tests.csproj -c Release --no-bu
 
 The test executable reports grouped checks and exits nonzero on failure. The headless solution builds the core, independent reference, tests and benchmarks with the base .NET SDK. The Godot viewer is a separate build.
 
+The optional headless `Spatial.Flow` project provides immutable prevailing flow over the shared lattice. The Godot **AHFF** tab exposes the source backing, sampling depths and encoding comparisons. [Quick start](docs/AHFF-QuickStart.md) · [AHFF.0 report](docs/AHFF.0.md)
+
 ## Benchmark
 
 The [G3 campaign](docs/R1.7G3.md#reproduction) covers sparse and dense readers, native mutation and observation, complete workloads, and frozen comparisons. The [historical reports](PROJECT_MEMORY/HANDOFF.md) link to each checkpoint and its evidence.

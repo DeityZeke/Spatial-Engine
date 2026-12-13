@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
     <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
+    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
     <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
     <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
     <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />

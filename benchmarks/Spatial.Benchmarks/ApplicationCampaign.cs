@@ -42,6 +42,8 @@ internal sealed partial class Campaign
             MeasureWindDirectional(rows, profile, size, scene);
         else if (track == "wind-integrated")
             MeasureWindIntegrated(rows, profile, size, scene);
+        else if (track == "flow")
+            MeasurePrevailingFlow(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 

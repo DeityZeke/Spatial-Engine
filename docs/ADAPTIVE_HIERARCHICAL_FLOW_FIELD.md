@@ -1,9 +1,35 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** Proposed research direction — not an implemented or accepted subsystem.  
+**Status:** Research design with AHFF.0 implemented and ready for review.
+
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
 **Suggested project location:** `PROJECT_MEMORY/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md`  
 **Scope:** A compact, independently owned, three-dimensional flow representation with optional sparse evolution, applicable to wind, water currents and other suitable directional transport workloads.
+
+## AHFF.0 design and review boundaries
+
+The frozen query-driven wind baseline is `r2.4-wind-baseline`. AHFF.0 establishes an independently owned immutable prevailing source, bounded sampling, and logical ownership contracts. The checkpoint report records the representation and encoding results. [AHFF.0 report](AHFF.0.md) · [Quick start](AHFF-QuickStart.md) · [Frozen wind corpus](Wind-Baseline-Corpus.md)
+
+Prevailing complexity specifies physical representation. Complexity 0 stores one uniform vector. Complexities 1, 2 and 3 use the respective number of independently selected X, Y and Z arrays. The three-bit mask derives axial complexity, and each active axis has its own resolution. Complexity 4 is a separate bounded full spatial representation with independently configured axis resolutions. Spatial index axes can contribute velocity in any direction.
+
+Backing depth, prevailing ownership depth and consumer sampling depth are independent. Piecewise-constant backing may be as fine as its prevailing ownership partition. An implicit ownership cell is an address with derived bounds and carries no mandatory stored record. Within a prevailing context, a future residual or local override may match or refine its ownership depth. A coarser residual would span multiple owners. Refining the partition after residuals exist can require splitting or rebasing them. Ownership boundaries do not impede physical transport.
+
+Future regional contexts can select independent representations, depths and resolutions and replace inherited prevailing flow. A river, stream or waterfall can consist of pure absolute overrides. Authoritative replacement survives changes in unrelated inherited water or wind. The same representation can support static data and future optional evolution. Material-specific processes retain their own state and rules.
+
+Keep regional context depth, residual maximum depth, direction precision, velocity precision, omission tolerance, merge tolerance, processing cadence and publication cadence independent of prevailing complexity, backing resolution and ownership. AHFF.0 addresses immutable prevailing data, precision comparisons, bounded root or cell-local contexts and the minimum-depth validator. The roadmap gives the remaining work its own review boundaries.
+
+| Checkpoint | Primary research objective |
+|---|---|
+| AHFF.0 | Prevailing representation, encoding and spatial contracts |
+| AHFF.1 | Sparse hierarchical overrides and residuals |
+| AHFF.2 | Adaptive accuracy, merging and compression |
+| AHFF.3 | Staging, publication and independent consumers |
+| AHFF.4 | Optional local flow evolution and cross-region transport |
+| AHFF.5 | Occupancy-aware airflow |
+| AHFF.6 | Water flow application |
+| AHFF.7 | Integrated comparison, assurance and provisional completion |
+
+Each checkpoint requires its own review and authorization.
 
 ---
 
@@ -308,4 +334,4 @@ Open decisions include the precise 18-bit interpretation; speed encoding and com
 - `docs/R2.2.md` — occupancy-aware upstream shelter, compact evidence and geometric reuse. Reviewed commit: `596b8c2c69fe5c34d5e19c3fb85b866d146b3d26`.
 - `PROJECT_MEMORY/COMPONENT_COMPOSITION.md`, `CONTEXT_DERIVED_ENCODING.md`, `HIERARCHICAL_ARENA_STORAGE.md` — related research.
 
-This note records a design concept developed in project discussion, with illustrative models and proposed tests. It does not establish that AHFF has been implemented, benchmarked or accepted. Keep it as a separate research direction until the existing wind campaign is complete.
+The design preserves the proposed models and their illustrative tests. The frozen wind campaign and individual AHFF checkpoint reports establish the implementation status and measured evidence.

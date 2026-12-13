@@ -4,11 +4,17 @@ Updated 2026-12-12.
 
 ## Last completed work
 
+AHFF.0 reaches review with headless `Spatial.Flow`, independent project and binary consumers, and the separate Godot **AHFF** tab. Global uniform sources and bounded factorized or full fields share signed lattice addressing. Ownership depth, maximum residual depth and consumer sampling depth are independent subject to coverage. Ownership refinement shares immutable backing without allocating cells. Float3 is the default, Signed18 is the compact direction-and-speed candidate, and packed velocity remains experimental. [AHFF.0 report](../docs/AHFF.0.md) · [Quick start](../docs/AHFF-QuickStart.md)
+
+The frozen R2.4 tag remains the comparison source. AHFF.1 starts at review authorization with parent-local absolute overrides and additive residuals, explicit inheritance and a matching-or-finer depth guard. Preserve the old immutable view and exact authoritative precedence in the smallest end-to-end fixture.
+
+The matched 32 × 64 × 32 field used 1,548 B of axial payload or 786,432 B of full payload with identical outputs. Full backing improved direct reads by a few nanoseconds. Context preparation only paid off with reuse on the measured fixture. Signed18 used 8 B per record and gave 0.589° angular RMS in the encoding screen. Packed velocity used 4 B and could turn a small nonzero velocity into calm.
+
 R2.4 provisionally completes the query-driven wind component. [Integrated wind report](../docs/R2.4.md) records 118 correctness groups, independent integration, the Godot courtyard, 327 primary workers, 84 public frozen workers, four large-resident workers and twelve partition workers. The [consumer guide](../docs/Wind-Integration.md) describes independently selectable base wind, preparation, shelter and horizontal/vertical steering. Corrections preserve half-open periodic wrapping, large-clock cadence and unresolved directional evidence when a proposed path leaves the lattice.
 
 Four coherent directions at 10,000 particles take 9.40 ms direct and 1.34 ms with exact per-cell final velocity using 249,856 B of backing. Smooth continuous directions replace nearly all existing observations in the tested cache and favor direct sampling. A coarse exact evidence partition can save backing for coherent directions, while interleaved directions favor a fine partition. Keep replicated banks benchmark-only and retain current wind and geometry as default fidelity.
 
-Use the `r2.4-wind-baseline` tag and [curated comparison corpus](../docs/Wind-Baseline-Corpus.md) for later fair producer and consumer comparisons. R2.4 stops at review. The [AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) remains the next separately scoped research direction.
+Use the `r2.4-wind-baseline` tag and [curated comparison corpus](../docs/Wind-Baseline-Corpus.md) for later fair producer and consumer comparisons. R2.4 stops at review. The [AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) records the separate research roadmap.
 
 R2.3 reaches the review boundary. [Local directional wind](../docs/R2.3.md) composes an optional directional stage after shelter. Compare verified closest barrier distance, both segments of each candidate clearance, and the capped steering vector. Opposing resolved paths cancel, and an unresolved side prevents steering on its axis. Horizontal and vertical candidates, geometric sampling depth, and received occupancy view are independent controls.
 

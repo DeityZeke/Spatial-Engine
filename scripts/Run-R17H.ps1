@@ -49,6 +49,7 @@ try {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $sourceRoots = @('src/Spatial.Core','fixtures','benchmarks/Spatial.Benchmarks')
     if (Test-Path -LiteralPath 'src/Spatial.Wind') { $sourceRoots += 'src/Spatial.Wind' }
+    if (Test-Path -LiteralPath 'src/Spatial.Flow') { $sourceRoots += 'src/Spatial.Flow' }
     $source = @(Get-ChildItem -Path $sourceRoots -Recurse -File -Filter '*.cs' |
         Where-Object FullName -NotMatch '[\\/]obj[\\/]' | ForEach-Object {
         @{ Path=$_.FullName.Substring($root.Length+1).Replace('\','/'); SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash }

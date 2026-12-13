@@ -1,0 +1,53 @@
+using System.Numerics;
+using SpatialLab;
+using SpatialLab.Flow;
+
+var lattice = new DomainLattice(30, 5, 4, 6);
+var basis = new Vector3(5, 0, 0);
+var root = new CellAddress(new(-1, 0, 0), default, 0);
+var point = new DomainPoint(-24, 12, 8);
+var uniform = FlowSource.Uniform(lattice, basis);
+var global = new FlowField(uniform, 24, 30, 8);
+Check(global.Sample(new(1048576, -1024, -128)) == basis && global.Source.RawBackingBytes == 12, "implicit uniform");
+var bands = new Vector3[] { new(2, 0, 0), new(-7, 0, 0) };
+var altitude = FlowSource.Factorized(lattice, root, basis, y: new(1, bands));
+bands[1] = Vector3.One;
+var older = global.WithSource(altitude).WithOwnershipDepth(2).WithSamplingDepth(6);
+var sameSource = older.WithOwnershipDepth(29).WithSamplingDepth(9);
+Check(older.Evaluate(point) == new Vector3(-2, 0, 0) && sameSource.Evaluate(point) == older.Evaluate(point) &&
+    ReferenceEquals(older.Source, sameSource.Source), "independent immutable ownership and consumer configuration");
+Check(sameSource.ResolveOwnership(point).Depth == 29 &&
+    sameSource.ResolveResidualOwner(lattice.Resolve(point, 30)) == sameSource.ResolveOwnership(point), "residual depth boundary");
+
+var xs = new Vector3[] { new(0, 2, 0), new(0, 3, 0) };
+var zs = new Vector3[] { new(0, 0, 3), new(0, 0, 4), new(0, 0, 5), new(0, 0, 6) };
+var axial = FlowSource.Factorized(lattice, root, basis, new(1, xs), z: new(2, zs), format: new(FlowEncoding.Signed18));
+var updated = older.WithSource(axial);
+Check(axial.Axes == (FlowAxes.X | FlowAxes.Z) && axial.YEntries == 0 && axial.RawBackingBytes == 60 &&
+    axial.SampleAtCenter(lattice.Resolve(point, 3)) == new Vector3(5, 2, 3) &&
+    older.Sample(point) == new Vector3(-2, 0, 0), "compact signed XZ configuration and held source");
+
+Span<DomainPoint> positions = [point, new(-4, 1, 55), point];
+Span<Vector3> output = stackalloc Vector3[4];
+Span<FlowIndex> indices = new FlowIndex[positions.Length];
+output[^1] = new(99);
+updated.Source.SamplePositions(positions, output);
+Check(output[0] == new Vector3(5, 2, 3) && output[1] == new Vector3(5, 3, 6) &&
+    output[0] == output[2] && output[^1] == new Vector3(99), "ordered bounded bulk output");
+for (int i = 0; i < indices.Length; i++) indices[i] = axial.Locate(positions[i]);
+Span<Vector3> fromIndices = stackalloc Vector3[3];
+axial.SampleIndices(indices, fromIndices);
+Check(fromIndices.SequenceEqual(output[..3]), "same-source contextual reuse");
+
+var dense = new Vector3[8];
+for (int z = 0; z < 4; z++)
+for (int x = 0; x < 2; x++) dense[z * 2 + x] = basis + xs[x] + zs[z];
+var full = FlowSource.Full(lattice, root, new(1, 0, 2), dense);
+full.SamplePositions(positions, fromIndices);
+Check(fromIndices.SequenceEqual(output[..3]), "equivalent full-field backing");
+Console.WriteLine($"PASS independent prevailing flow | {axial.RawBackingBytes} B axial | {full.RawBackingBytes} B full | signed roots | retained configuration");
+
+static void Check(bool passed, string name)
+{
+    if (!passed) throw new InvalidOperationException(name);
+}

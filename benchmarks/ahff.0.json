@@ -1,0 +1,31 @@
+{
+  "Checkpoint": "AHFF.0",
+  "Baseline": "41d61ef68b8f65d84a808f4c0350c18163cbb2bf",
+  "Limits": { "WorkerSeconds": 75, "WorkingSetMiB": 850, "TotalSeconds": 900 },
+  "Jobs": {
+    "A01": "Source construction",
+    "A02": "Validated scalar sampling and ownership",
+    "A03": "Complete bulk results",
+    "A04": "Tracer, history and concurrent readers",
+    "A05": "Velocity codec cost and fidelity",
+    "A06": "Offline representation comparison"
+  },
+  "Campaign": [
+    { "Track": "flow", "Scene": "constant", "Sizes": [64, 10000, 100000], "Profiles": ["uniform", "r24"] },
+    { "Track": "flow", "Scene": "nearest", "Sizes": [10000], "Profiles": ["xyz", "r24"] },
+    { "Track": "flow", "Scene": "altitude", "Sizes": [1000, 10000], "Profiles": ["y"] },
+    { "Track": "flow", "Scene": "clustered", "Sizes": [10000], "Profiles": ["yz"] },
+    { "Track": "flow", "Scene": "equal", "Sizes": [10000], "Profiles": ["xyz", "full"] },
+    { "Track": "flow", "Scene": "sequential", "Sizes": [10000], "Profiles": ["xyz", "full"] },
+    { "Track": "flow", "Scene": "matched-large", "Sizes": [10000, 100000], "Profiles": ["xyz", "full"] },
+    { "Track": "flow", "Scene": "tall", "Sizes": [10000], "Profiles": ["xyz", "weighted", "signed", "packed"] },
+    { "Track": "flow", "Scene": "mixed", "Sizes": [2000], "Profiles": ["xyz", "weighted", "signed", "signs", "packed"] },
+    { "Track": "flow", "Scene": "encoding", "Sizes": [16384], "Profiles": ["float", "weighted", "signed", "signs", "packed"] },
+    { "Track": "flow", "Scene": "factorization", "Sizes": [512], "Profiles": ["xyz"] }
+  ],
+  "Runtime": [
+    { "Track": "flow", "Scene": "constant", "Size": 10000, "Profiles": ["uniform", "r24"] },
+    { "Track": "flow", "Scene": "matched-large", "Size": 10000, "Profiles": ["xyz", "full"] },
+    { "Track": "flow", "Scene": "mixed", "Size": 2000, "Profiles": ["xyz", "signed", "packed"] }
+  ]
+}

@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Prevailing flow supports every axis mask, signed anisotropic full references, and finite composition", PrevailingFlowTests.AxesAndReference),
+    ("Flow ownership is implicit through depth 30 and bounds every future residual address", PrevailingFlowTests.OwnershipAndBounds),
+    ("Weighted, signed, sign-only and packed flow encodings preserve their numerical contracts", PrevailingFlowTests.Encoding),
+    ("Immutable prevailing sources preserve bulk order, bound contextual indices and independent readers", PrevailingFlowTests.BulkAndReaders),
     ("Wind wraps half-open seams and refreshes correctly on extreme simulation clocks", WindIntegrationTests.SeamAndCadence),
     ("Directional clearance is unresolved beyond the supported lattice while occupied witnesses survive", WindIntegrationTests.DomainLimitedProbes),
     ("Failed wind preparations preserve explicit binding and partial fill contracts", WindIntegrationTests.BindingFailure),

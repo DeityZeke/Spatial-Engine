@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SpatialFlowBinaryDirectory)' == ''">
+    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SpatialFlowBinaryDirectory)' != ''">
+    <Reference Include="Spatial.Flow" HintPath="$(SpatialFlowBinaryDirectory)/Spatial.Flow.dll" />
+    <Reference Include="Spatial.Core" HintPath="$(SpatialFlowBinaryDirectory)/Spatial.Core.dll" />
+  </ItemGroup>
+</Project>

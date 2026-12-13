@@ -252,9 +252,29 @@ public partial class LatticeViewer : Control
             if (tab == 10)
                 GetWindLab();
         };
+        var flowPage = new VBoxContainer { Name = "AHFF" };
+        tabs.AddChild(flowPage);
+        FlowLab? flowLab = null;
+        FlowLab GetFlowLab() => flowLab ??= new FlowLab(flowPage);
+        tabs.TabChanged += tab => { if (tab == 11) GetFlowLab(); };
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {
+            if (argument == "--verify-ahff")
+            {
+                tabs.CurrentTab = 11;
+                bool passed = GetFlowLab().Verify();
+                if (passed) GD.Print("AHFF VIEWER PASS: configurations, signed samples, views and ownership.");
+                else GD.PushError("AHFF VIEWER FAIL");
+                GetTree().Quit(passed ? 0 : 1);
+                return;
+            }
+            const string flowPrefix = "--ahff=";
+            if (argument.StartsWith(flowPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 11;
+                GetFlowLab().Show(argument[flowPrefix.Length..]);
+            }
             if (argument == "--verify")
             {
                 VerifyInteraction(GetAggregateLab(), GetRecordLab(), GetOctreeLab(), GetObjectLab(), GetNativeDirectoryLab(), GetMixedApplication(), GetOccupancyLab(), GetWindLab(), GetShelterLab());

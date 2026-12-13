@@ -1,9 +1,11 @@
 <Solution>
   <Project Path="src/Spatial.Core/Spatial.Core.csproj" />
   <Project Path="src/Spatial.Wind/Spatial.Wind.csproj" />
+  <Project Path="src/Spatial.Flow/Spatial.Flow.csproj" />
   <Project Path="tests/Spatial.Tests/Spatial.Tests.csproj" />
   <Project Path="examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj" />
   <Project Path="examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj" />
+  <Project Path="examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj" />
   <Project Path="benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj" />
   <Project Path="src/Spatial.Reference/Spatial.Reference.csproj" />
 </Solution>

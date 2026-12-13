@@ -257,6 +257,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep single-direction preparation for shared direction and bounded exact per-cell preparation for spatially varying discrete wind. Preserve separate direction, coverage, replacement and final-hit counters. Optimize using measured geometry partition and coverage choices.
 - Freeze the independently usable query-driven wind component and preserve source, integration, geometry, publication and history evidence for separate AHFF comparisons. [R2.4 report](../docs/R2.4.md) · [Comparison corpus](../docs/Wind-Baseline-Corpus.md)
 
+## AHFF.0 decisions
+
+- Keep prevailing flow independently consumable through `Spatial.Flow`. Reuse signed, half-open, anisotropic lattice coordinates. A bounded source owns one logical region. Uniform global flow has one velocity record across the supported lattice.
+- Use a shared Float3 baseline plus one independently configurable array of additive velocity vectors per active axis. Keep Float3 as the default, Signed18 as the compact direction-and-speed option, and explicitly scaled packed velocity as experimental. Use bounded full-field backing for cross-axis interactions where factorization loses required information.
+- Treat logical ownership as a value configuration over immutable source backing. The owner must resolve the deepest active backing axis. A future residual must match or refine its owner within the configured maximum. Consumer sampling depth is separate. Contextual keys are bound to the source instance.
+- Keep absolute replacement and additive residual semantics explicit in AHFF.1. Begin with one owner and a held historical view. Measure composition, inherited precedence, boundary validation and local replacement before broadening the structure. [AHFF.0 report](../docs/AHFF.0.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
