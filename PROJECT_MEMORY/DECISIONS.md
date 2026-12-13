@@ -1,6 +1,6 @@
 # Design decisions
 
-This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) on 2026-12-08.
+This note records decisions carried forward from the original proposal and subsequent checkpoints. [v0.5 proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [Current development sequence](HANDOFF.md#next-development-sequence)
 
 ## Addresses and query contracts
 
@@ -284,12 +284,21 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep direct iteration as an authored-information operation. Effective coverage and simulation-unit iteration require their own semantics.
 - Preserve the public hierarchy choices. The direct representations reduced live memory, while hierarchy path reuse reduced immutable edit and historical costs. Use the active workload evidence when selecting a compact branch or validation experiment. [AHFF.2B evidence](../docs/AHFF.2B.md) · [AHFF.3A evidence](../docs/AHFF.3A.md)
 
-## AHFF.3A decisions pending review
+## AHFF.3A decisions
 
 - Each temporary source affects one aligned owner-local cell. Compose contributors in ID order, dynamic cells in depth order, then add the transient result to the resolved authored sample. Authored calm continues to exist beneath a transient.
 - Keep the active ID set separate from represented sources. Zero-rate sources remain available for sampling or later edits. Linear decay retires a source at its defined zero crossing.
 - Use explicit simulation steps and publication boundaries. A failed publication reverts pending writer state. A retained observation keeps its coherent authored and dynamic pair.
 - Keep grouped publication on the existing local layouts. Measure active work, numerical validation, directory copies and the consumer together when choosing a follow-up. [AHFF.3A evidence](../docs/AHFF.3A.md)
+
+## Post-AHFF.3A direction decisions
+
+- Design for the common case, support the exceptional case, and test the extreme case. Preserve general depth-30 addressing and test narrow consumer-specific representations. Treat operating bands as configuration and specialization opportunities within the shared lattice. A common runtime abstraction needs a demonstrated consumer requirement.
+- Allow privately mutable working state with coherent immutable published observations. Declare current-state-only and retained-history ownership separately in workload results. Measure sustained allocations, GC pauses, latency tails and historical retention alongside medians.
+- Evaluate analytical sampling, materialized information and demand-driven preparation as alternative workload strategies. Choose using spatial relevance, overlap, update frequency, query demand, validation guarantees and fidelity as well as source count.
+- Preserve localized change and observation contracts in the substrate. Generalized distribution, subscriptions, networking, scheduling and replay can be owned by hosts or optional adapters as needed.
+- Develop independent test rooms and the integrated sandbox together. Keep Godot presentation and derived geometry downstream of SpatialLab authority. Let measured consumer work drive API refinement, optimization and consolidation.
+- Distinguish comparisons with frozen SpatialLab revisions, project-authored conventional controls and independently developed external implementations. Preserve losses as evidence. Use the disposition note to record when an experiment should be revisited or kept as a reference. [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
 ## Open implementation decisions
 

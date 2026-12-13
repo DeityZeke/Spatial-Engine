@@ -1,9 +1,8 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** AHFF.0 through AHFF.2B are accepted. AHFF.3A is implemented and ready for review.
+**Status:** AHFF.0 through AHFF.2B are accepted. AHFF.3A is accepted as an experimental active-flow foundation.
 
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
-**Suggested project location:** `PROJECT_MEMORY/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md`  
 **Scope:** A compact, independently owned, three-dimensional flow representation with optional sparse evolution, applicable to wind, water currents and other suitable directional transport workloads.
 
 ## AHFF.0 design and review boundaries
@@ -24,15 +23,16 @@ Keep regional context depth, residual maximum depth, direction precision, veloci
 | AHFF.1 | Sparse hierarchical overrides and residuals |
 | AHFF.2A | Exact routing-path compression |
 | AHFF.2B | Direct records, operating depth masks and consumer-bounded addresses |
-| AHFF.2C | Value encoding and exact information sharing |
-| AHFF.2D | Adaptive accuracy, approximate merging and residual collapse |
+| AHFF.2C | Deferred research on value encoding and exact information sharing |
+| AHFF.2D | Deferred research on adaptive accuracy, approximate merging and residual collapse |
 | AHFF.3A | Active disturbances, selective processing and immutable observations |
+| AHFF.3A-E | Larger analytical versus materialized workloads and sustained runtime evidence |
 | AHFF.4 | Optional local flow evolution and cross-region transport |
 | AHFF.5 | Occupancy-aware airflow |
 | AHFF.6 | Water flow application |
 | AHFF.7 | Integrated comparison, assurance and provisional completion |
 
-Each checkpoint requires its own review and authorization.
+This table preserves the checkpoint labels and research themes. Each checkpoint has its own review and authorization. [Current development sequence](../PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
 
 ### AHFF.1 local operation contract
 
@@ -52,13 +52,19 @@ The internal comparison stores singletons inline and multiple authored operation
 
 An experimental single-writer component keeps an immutable authored view and stages a separate dynamic layer. Sources evolve in a bounded active set, sum contributions within one aligned influence cell and can move or retire. Grouped edits replace the affected dynamic operations at the chosen publication boundary. Readers acquire a coherent immutable pair and can sample it independently. Dynamic influence is additive after authored composition, including in an authored calm cell. [AHFF.3A report](AHFF.3A.md) · [Active flow quick start](AHFF-Active-QuickStart.md)
 
+### Next evidence and consumer checkpoints
+
+**AHFF.3A-E** extends the analytical and materialized comparison to larger source populations and varying spatial distributions, influence overlap and consumer demand. Measure sustained latency, allocation throughput, GC pauses, memory and retained observations under normal runtime conditions. Preserve each control's validation scope and report RMS and maximum fidelity errors where applicable. This evidence supersedes immediate contributor staging optimization in the development order.
+
+**Sandbox.0** follows with a small navigable, editable world that visualizes existing wind and active flow. Godot derives and refreshes surfaces from SpatialLab occupancy. Its actual query, mesh, update and display workloads can justify narrowly scoped fixes. Implementation has its own checkpoint criteria. Staging, validation and storage experiments depend on the evidence these consumers produce. [Development sequence](../PROJECT_MEMORY/HANDOFF.md#next-development-sequence) · [Experiment dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md)
+
 ---
 
 ## 1. Purpose and motivation
 
 SpatialLab is investigating a shared spatial substrate that allows independently owned providers to describe and sample information at different spatial resolutions and temporal cadences. Occupancy, wind, water quantity, temperature and other properties need not share one physical representation, one allocation policy or one simulation clock.
 
-The existing R2 wind model evaluates constant, procedural or texture-backed base wind, optionally combines that information with geometric shelter derived from an acquired occupancy view, and allows consumers to prepare repeatedly requested observations. Its current direction is query-driven local influence. Complete that model through the R2.4 review boundary before beginning this separate research campaign.
+The R2 wind model evaluates constant, procedural or texture-backed base wind, optionally combines it with geometric shelter derived from an acquired occupancy view, and allows consumers to prepare repeatedly requested observations. R2.4 is the frozen query-driven wind reference for the separate AHFF campaign. [R2.4 report](R2.4.md)
 
 AHFF explores a different primary mechanism: describe a large implicit **prevailing flow** economically, retain **hierarchical absolute overrides** for independent regional flows, and represent **sparse residual variations** only where deviations matter. Optional evolution maintains local flow state; consumers sample the composed field without needing to reconstruct its causes on every read.
 
@@ -326,9 +332,9 @@ R2.2 provides useful motivation: the committed report describes a 100,000-partic
 
 AHFF can potentially coexist with R2. A query-driven shelter or directional approximation might generate or seed residuals. Conversely, direct geometric evaluation may be better for rare observations, rapidly changing geometry or low reuse. Compare equivalent intended outputs, include evolution and preparation cost, and do not rank two different approximation models as exact equivalents.
 
-## 13. Suggested future research sequence (not authorization)
+## 13. Original follow-on research themes
 
-After R2.4 is reviewed, select an explicit new checkpoint series. The following sequence is provisional:
+These were the original follow-on themes. Later checkpoint reports record which parts were exercised, and the handoff records the live sequence. [Current handoff](../PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
 
 1. **Representation and oracle:** bounded constant/separable baseline, exact inherit/delta/override, signed coordinates and independent depth. Compare direction encoding candidates against a full-vector reference. Test authored oceans, a winding river and a waterfall without dynamic evolution.
 2. **Adaptive storage:** exact homogeneous merges, bounded sparse terminals and dense crossover; measure lookup, mutation, backing, snapshots and different variation distributions. Introduce approximation with explicit error bounds and hysteresis as separate tests.

@@ -1,8 +1,10 @@
 # SpatialLab
 
-SpatialLab is a headless sparse spatial kernel with a separate Godot laboratory. It compares explicit brick and tree storage with native uniform and inherited voxel authority. The kernel supports signed lattice addressing, immutable publications, bounded region and ray proofs, and optional aggregate observations. R1.7G3 completes the representation and correctness review for the provisional R1.8 foundation. See the [G3 review and configuration guide](docs/R1.7G3.md), [project proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) and [project memory](PROJECT_MEMORY/README.md).
+SpatialLab is an exploratory engineering project for efficient access to spatial information in an implicit lattice. It studies storage, traversal, filtering, retrieval and processing through spatial mechanisms, working consumers and measured comparisons. The headless kernel provides signed addressing, staged occupancy, immutable acquired views, bounded region and ray proofs, and optional aggregate observations. Independent wind and flow components can sample the same lattice. Godot hosts the individual laboratories. [Occupancy quick start](docs/SpatialKernel-QuickStart.md) · [Wind integration](docs/Wind-Integration.md)
 
 The Design Reference describes the project's enduring direction. The Adaptive Operating Band describes proposed research. Project memory tracks implementation and decisions, and checkpoint reports link to the measured evidence. [Design Reference](SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [Project memory](PROJECT_MEMORY/README.md)
+
+AHFF.3A is accepted as an experimental active-flow foundation. The next planned checkpoint, **AHFF.3A-E**, extends comparative and sustained-runtime evidence. **Sandbox.0** follows with a small navigable, editable world that develops alongside the independent labs. SpatialLab will own occupancy, and Godot will present derived surfaces and existing wind and active flow. [Development sequence](PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
 
 ## Build and test
 
@@ -31,7 +33,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-R17G3.ps1
 
 The runner also accepts the `Explicit`, `Native` and `Frozen` suites individually.
 
-The [R1.7H application campaign](docs/R1.7H.md) compares the kernel and its benchmark adapters with conventional occupancy and loose object octrees. Run `scripts/Run-R17H.ps1 -Suite Screen -Runs 1` for the bounded screen or follow the report to reproduce the full matrix.
+The R1.7H campaign compares the kernel and its benchmark adapters with project-authored conventional occupancy and loose object octrees. Other historical campaigns compare earlier SpatialLab configurations. A narrow comparison against an independently developed implementation remains planned. Run `scripts/Run-R17H.ps1 -Suite Screen -Runs 1` for the bounded screen or follow the report to reproduce the full matrix. [R1.7H application campaign](docs/R1.7H.md) · [Comparison principles](SPATIALLAB_DESIGN_REFERENCE.md#132-comparative-evidence)
 
 The [R1.7H1 retained-region campaign](docs/R1.7H1.md) replays those jobs with typed region traversal, caller-owned output and retained native authority.
 

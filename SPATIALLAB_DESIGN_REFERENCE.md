@@ -1,8 +1,11 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.0 · 2026-12-13  
-**Status:** Consolidated design direction for adoption by the project owner  
-**Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails  
+**Revision:** 1.1 · 2026-12-13
+
+**Status:** Design direction aligned after AHFF.3A acceptance
+
+**Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
+
 **Relationship to existing documents:** Companion to the original v0.5 project proposal and the detailed component designs. This document expresses the clarified direction; checkpoint reports and source remain authoritative for what is actually implemented.
 
 > **Space is implicit. Occupancy is sparse. Properties are sampled. Exceptions are stored. Simulation is selective.**
@@ -13,7 +16,7 @@
 
 ## 1. What SpatialLab is
 
-SpatialLab is a research and engineering project to develop an exceptionally lightweight, efficient spatial information substrate. It should make it practical to represent, access, filter, traverse and process information associated with extremely large spatial domains, at independently selected levels of detail, without requiring the entire domain to exist physically in memory.
+SpatialLab began with a research question about whether octree-like organization could make spatial information exceptionally efficient to store, traverse, filter, retrieve and process. It remains an exploratory engineering project. Its direction is a lightweight substrate for large spatial domains, independently selected levels of detail and backing proportional to represented information. The final product and mix of consumers remain open.
 
 The fundamental model is a regular, implicit spatial lattice. Every legal location is mathematically addressable. A location may identify a point at which a property is sampled, a volume of space, a group of finer locations, an optional component record, or a unit of processing. These interpretations share a spatial language without implying identical data or algorithms.
 
@@ -23,7 +26,7 @@ Logical regions can be grouped recursively. The purpose of those groups is to ex
 
 The project should retain the useful properties of octrees, sparse grids and hierarchical spatial structures while remaining free to use simpler or more specialized storage and traversal techniques wherever they are advantageous.
 
-The eventual goal is a small headless substrate with independently usable spatial components and consumers. It is not necessary for every consumer to use the same physical representation or even to maintain a spatial hierarchy.
+Develop the substrate headlessly with independently usable components and consumers. Each consumer may choose a physical representation and use a hierarchy where it serves its workload.
 
 ## 2. Goals and measures of success
 
@@ -32,7 +35,9 @@ The project has two complementary objectives:
 1. Establish a coherent spatial foundation suitable for many independent applications, from occupancy and ray queries to environmental fields, object membership and selective simulation.
 2. Explore whether this foundation can achieve exceptionally competitive memory use, access latency, traversal, filtering, mutation, processing and scaling compared with established approaches.
 
-The second objective is an ambition, not a mandatory universal performance guarantee or a prerequisite for developing consumers. We should attempt to outperform strong existing techniques where practical, and understand the reasons where we do not. Equal or slightly lower throughput may still be worthwhile if a representation materially improves memory, correctness, update cost, integration or overall application efficiency.
+Pursue competitive results against strong existing techniques and record where those techniques lead. An unfavorable result may identify which work dominates or where a simpler mechanism fits. Equal or slightly lower throughput may still be worthwhile when memory, correctness, update cost, integration or complete application efficiency improves.
+
+Develop three activities together. Explore spatial mechanisms that could remove work or storage, build meaningful consumers that exercise the substrate, and use comparative engineering to test the actual costs and trade-offs.
 
 | Area | Desired outcome |
 |---|---|
@@ -185,6 +190,8 @@ These are candidate techniques, not a required storage-mode enumeration. There i
 
 An owner with one local operation should not require an allocated tree merely because its logical address is hierarchical. Conversely, a deeply branched region or an occupancy query involving long rays may genuinely benefit from hierarchy.
 
+Design for the common case, support the exceptional case, and test the extreme case. Preserve general depth-30 addressing while measuring narrow physical representations for consumers whose configured operating bands fit them. Consumer profiles are opportunities for component-specific configuration and specialization. [Adaptive Operating Band proposal](docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md)
+
 ### 5.2 Established techniques worth drawing from
 
 - Dense grids and sparse hashed bricks for inexpensive local access and neighborhood processing.
@@ -315,7 +322,9 @@ Validation should be proportional to actual dependencies wherever possible. A te
 
 Do not assume an immutable reference implies all dependent resolved values remain valid. Preserve context and backing lifetimes, and avoid recycling physical slots while retained readers can still observe them.
 
-Measure mutation-to-visible latency, temporary allocation, retained historical backing, reader throughput and synchronization. A small raw edit cost is not enough if unrelated validation, directory reconstruction or index refresh dominates the complete operation.
+Measure mutation-to-visible latency, sustained allocation, GC pauses, latency tails, retained backing, reader throughput and synchronization. Include validation, directory reconstruction and index refresh in the complete operation. Compare current-state-only and retained-history implementations under their declared ownership and lifetime guarantees.
+
+Keep localized changes and observations expressible in the spatial substrate. Hosts and optional adapters own broader delivery, subscriptions, networking, scheduling and replay policies.
 
 ## 12. Potential consumers and applications
 
@@ -338,13 +347,21 @@ These are directions in which the substrate could be useful, not a commitment to
 
 Examples of composition are optional: occupancy can supply obstruction to lighting and wind; water may use sampled atmospheric conditions; lighting may sample water optical properties. A combined scenario explicitly declares its inputs and consistency requirements.
 
-The project should remain headless-first. Godot is a laboratory and optional consumer, not a core dependency. UltraSim or other host engines are potential future integrations, not the definition of the lattice or its storage architecture.
+The project remains headless-first. Godot hosts laboratories and presents results through the same spatial contracts as other consumers. Other host integrations can follow their own application needs.
+
+### 12.1 Integrated spatial sandbox
+
+Develop a cohesive, Minecraft-like interactive world alongside independent consumer test rooms. The rooms isolate one behavior and the world exposes coupled workloads, costs and limitations as consumers mature. Start with a small, navigable environment and editable blocks. Measure navigation, occupancy queries, edits, localized mesh refresh, rendering and consumer updates as real workloads.
+
+SpatialLab owns occupancy and supplies applicable component information. Godot hosts navigation and presentation. Surface geometry, meshes, rendering inputs and prepared observations are derived from acquired spatial state. Keep occupancy edits with its authoritative writer.
+
+Wind and active-flow visualization provide the initial consumer candidates. Clouds, weather, light, water, heat, sound, semantic volumes and object membership are future additions to evaluate progressively. The first world is scoped to research instrumentation and depends on its own checkpoint brief. [Post-AHFF.3A sequence](PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
 
 ## 13. Performance ambition and external competitiveness
 
 We want to know whether our results can beat other approaches on memory, throughput, latency, filtering, traversal, retrieval, mutation and scaling while remaining clean and maintainable.
 
-This is an ongoing direction of investigation, not a promise that SpatialLab is already faster than established implementations.
+Competitive performance is a research objective. Claims apply to the implementation and conditions actually measured.
 
 ### 13.1 Desired scaling properties
 
@@ -363,7 +380,15 @@ No implementation can store arbitrarily many independently varying values in con
 
 ### 13.2 Comparative evidence
 
-Use strong relevant references rather than only older versions of our own code. Suitable comparison families include optimized dense and sparse grids, compact octrees and wide trees, OpenVDB/NanoVDB-style volumetric traversal, OctoMap-style occupancy, voxel hashing, sparse voxel DAGs and optimized geometric accelerators such as Embree for applicable ray workloads.
+Label each comparison by the source of its baseline.
+
+| Baseline | What the results establish |
+|---|---|
+| Earlier SpatialLab configuration or revision | Progress, regressions and trade-offs within the project. |
+| Project-authored conventional control | Performance against a conventional technique implemented for the project's fixture and specified contract. |
+| Independently developed external implementation | Performance against that specific implementation under documented workloads, configurations and comparable guarantees. |
+
+Suitable external comparison families include optimized dense and sparse grids, compact octrees and wide trees, OpenVDB/NanoVDB-style volumetric traversal, OctoMap-style occupancy, voxel hashing, sparse voxel DAGs and optimized geometric accelerators such as Embree for applicable ray workloads.
 
 These are reference techniques and implementations to consider, not mandatory dependencies or a claim of equivalent functionality. A voxel closest-hit query and a triangle intersection query require care before comparison. A static read-only structure and a mutable retained-view structure solve different lifetime problems.
 
@@ -371,15 +396,15 @@ Compare equivalent spatial resolution, geometry, output guarantees, precision, c
 
 ### 13.3 Measure complete useful work
 
-Measure point latency and throughput; ray and region costs; physical memory reads and useful rejection; output production; actual resident and peak memory; allocations and construction; mutation-to-observation; concurrency and CPU time; historical retention; complete consumer steps; error and fidelity; supported code and API complexity.
+Measure complete consumer steps, including lookup, ray and region work, physical reads, output production and update-to-observation cost. Record latency tails, CPU time, allocation throughput, GC pauses, actual resident and peak memory, historical retention, fidelity and implementation complexity.
 
 Use deterministic fixtures and independent correctness expectations, representative coherent and shuffled access patterns, sparse and dense scenes, changing and static workloads, and separate controlled-runtime and ordinary-runtime measurements when useful. Keep diagnostics outside canonical timing. Record enough raw evidence to reproduce the result.
 
 The strongest optimization may eliminate a query entirely. Reusing verified geometric observations for thousands of particles can be more valuable than marginally accelerating each ray. This is why integrated consumers matter.
 
-## 14. Current evidence and direction (snapshot, not permanent requirements)
+## 14. Evidence through AHFF.3A
 
-The following records the reviewed AHFF.2A baseline as of this document, not a live repository status query. The detailed reports are the source of benchmark conditions and limitations.
+The following summarizes selected project measurements through the accepted AHFF.3A foundation. The checkpoint reports establish their conditions and limitations.
 
 | Campaign | Established direction | Representative internal evidence |
 |---|---|---|
@@ -389,12 +414,14 @@ The following records the reviewed AHFF.2A baseline as of this document, not a l
 | AHFF.0 | Static uniform, factorized and bounded full prevailing fields. | Matched 32 × 64 × 32 field: 1,548 B vs 786,432 B raw backing, with full direct reads somewhat faster. |
 | AHFF.1 | Sparse authored additive and absolute local operations, inheritance and immutable replacement. | 1,024-operation fixture: 0.90 µs path replacement vs 160 µs reconstruction. |
 | AHFF.2A | Optional exact operation-free prefix compression; explicit remains default. | 65,536 scattered owners: 28.50 MiB to 8.00 MiB live; depth-30 hit 108 ns to 40 ns; dense final backing unchanged. |
+| AHFF.2B | Internal direct records and compact bounded addresses. | Scattered singleton live backing fell from 8.00 MiB to 4.00 MiB. The hierarchies led the complete static tracer replay. |
+| AHFF.3A | Experimental selective active flow with grouped immutable publication. | With 11 of 1,024 sources active, a complete update took 9.69 µs with selective processing and 25.86 µs with full discovery. |
 
-These are measured internal workload comparisons as reported by the project, not independent proof of superiority over other engines. The current designs are provisional supported or experimental choices, not permanent architectural requirements.
+The evidence here compares SpatialLab revisions and project-authored controls. A narrow, independently developed baseline comparison remains planned.
 
-The R1 public occupancy profiles and independent R2 wind system should remain useful. AHFF is a separate representation/evolution research direction, not an automatic replacement for query-driven wind. Current AHFF supplies static authored velocity, not a completed fluid simulation.
+The R1 public occupancy profiles and the independent query-driven R2 wind system remain usable. AHFF provides static authored velocity and an experimental model for local disturbances. [AHFF.2B report](docs/AHFF.2B.md) · [AHFF.3A report](docs/AHFF.3A.md)
 
-The immediate revised research direction is to compare simple direct singleton storage, small flat owner-local records and depth-mask address lookup with the accepted explicit and compressed local hierarchies. Only then pursue remaining compact branching and terminal costs where a hierarchy proves beneficial. Whole-owner validation and large directory copying are separately identified mutation bottlenecks. Value packing and approximate collapse remain distinct research questions. Move toward a useful active consumer rather than making exhaustive storage optimization a prerequisite.
+Extend active-flow evidence with larger analytical and materialized workloads and sustained runtime measurements, then build the first integrated sandbox. Use consumer workloads to prioritize API refinement, optimization and consolidation. Detailed next steps and experiment dispositions live in project memory. [Current handoff](PROJECT_MEMORY/HANDOFF.md#next-development-sequence) · [Experiment dispositions](PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md)
 
 ## 15. Research discipline and anti-drift guardrails
 
@@ -484,4 +511,4 @@ Repository sources examined at reviewed AHFF.2A commit `de90099eee0a5f6d37bced6a
 
 Additional source: owner-supplied `Gpt idea review.txt`, a backward architecture review at AHFF.1 commit `e6972ab57fd3b696291f4ba24955da1e0f663bc5`. The supplied text ends partway through section 7.2; no conclusions are attributed to the missing remainder. The direct-record experiment and simpler-representation guardrails incorporate the available review and subsequent owner discussion.
 
-The external comparison families listed above are proposed references, not newly benchmarked or independently verified in preparing this document. No implementation, tests or benchmark execution were performed for this consolidation.
+Revision 1.1 incorporates the owner's post-AHFF.3A direction alignment. This revision summarizes existing measurements and names proposed external references. [AHFF.3A report](docs/AHFF.3A.md) · [Current handoff](PROJECT_MEMORY/HANDOFF.md)

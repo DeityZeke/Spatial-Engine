@@ -2,10 +2,13 @@
 
 Start with the handoff when resuming work. Project memory records the current implementation, decisions, small test cases and local setup details. The Design Reference describes enduring project direction, the Adaptive Operating Band describes proposed research, and checkpoint reports contain measured evidence. The original project scope is preserved in the v0.5 proposal and its earlier revisions. [Current state and handoff](HANDOFF.md) · [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [v0.4](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.4.md) · [v0.3](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.3.md)
 
+AHFF.3A is accepted. The live sequence is the AHFF.3A-E evidence extension, followed by Sandbox.0 as an integrated research world alongside the individual laboratories. The handoff supersedes earlier recommendations about which storage experiment should come next. [Development sequence](HANDOFF.md#next-development-sequence)
+
 | Note | Purpose |
 |---|---|
 | [Current state and handoff](HANDOFF.md) | Current checkpoint, verified setup and where to resume |
 | [Design decisions](DECISIONS.md) | Settled decisions, their rationale and issues still open |
+| [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md) | Supported paths, current controls, deferred ideas and reasons to revisit them |
 | [Ideas and experiments](IDEAS.md) | Specific fixtures, performance questions and future consumer experiments |
 | [R1.7G evaluation inventory](R1.7G_EVALUATION.md) | Absolute costs, complete workloads, compatibility, planned ablations and acceptance criteria |
 | [Future research](FUTURE_RESEARCH.md) | Provisional release, wind-first consumers, integrated simulation, domain composition, structural physics and rendering |
