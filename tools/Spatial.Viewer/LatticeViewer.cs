@@ -276,6 +276,13 @@ public partial class LatticeViewer : Control
                 windTabs.CurrentTab = 1;
                 GetShelterLab().Show(argument[shelterPrefix.Length..]);
             }
+            const string directionalPrefix = "--wind-directional=";
+            if (argument.StartsWith(directionalPrefix, StringComparison.Ordinal))
+            {
+                tabs.CurrentTab = 10;
+                windTabs.CurrentTab = 1;
+                GetShelterLab().ShowDirectional(argument[directionalPrefix.Length..]);
+            }
             const string stepPrefix = "--replay-step=";
             if (argument.StartsWith(stepPrefix, StringComparison.Ordinal)
                 && int.TryParse(argument.AsSpan(stepPrefix.Length), out int step))
@@ -512,12 +519,13 @@ public partial class LatticeViewer : Control
         bool occupancyPassed = occupancyLab.Verify();
         bool windPassed = windLab.Verify();
         bool shelterPassed = shelterLab.Verify();
+        bool directionPassed = shelterLab.VerifyDirectional();
         passed = passed && changed && rayPassed && doorPassed && scenariosPassed && uniformPassed && aggregatePassed && recordPassed
-            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && windPassed && shelterPassed && _block == KickoffFixture.CreateBlock();
+            && octreePassed && objectPassed && nativeDirectoryPassed && mixedApplicationPassed && occupancyPassed && windPassed && shelterPassed && directionPassed && _block == KickoffFixture.CreateBlock();
         if (passed)
-            GD.Print($"VIEWER PASS: occupancy, wind sampling, upstream shelter and historical opening checked on fixture 0x{_block.Mask:X16}.");
+            GD.Print($"VIEWER PASS: occupancy, wind sampling, shelter, directional openings and roof steering on fixture 0x{_block.Mask:X16}.");
         else
-            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} |  aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed} | wind {windPassed} | shelter {shelterPassed}");
+            GD.PushError($"VIEWER FAIL: {_address.Text} | {_bounds.Text} | {_sample.Text} | scenarios {scenariosPassed} | native uniform {uniformPassed} | aggregates {aggregatePassed} | records {recordPassed} | octree workloads {octreePassed} | object publication {objectPassed} | native directories {nativeDirectoryPassed} | mixed application {mixedApplicationPassed} | occupancy API {occupancyPassed} | wind {windPassed} | shelter {shelterPassed} | directional {directionPassed}");
         GetTree().Quit(passed ? 0 : 1);
     }
 

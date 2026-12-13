@@ -87,6 +87,29 @@ Ensure(openingLayer.SampleTracked(opened, downwind, time, ref shelterWork) == op
     "new publication bypasses historical evidence");
 Console.WriteLine("PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.");
 
+{
+    var corner = new OccupancyWorld(room);
+    for (int z = 4; z < 20; z++) corner.StageCell(new(7, 2, z), true);
+    var covered = corner.Publish();
+    var shelterGeometry = new WindShelterGeometry(24, 7, 7);
+    var directionalGeometry = new WindDirectionalGeometry(12, 4, 7, 7);
+    WindDirectional Build(OccupancyView view) => new(new(prevailing, view, shelterGeometry, new(.25f)), directionalGeometry, new(.5f));
+    var before = Build(covered);
+    DomainPoint doorwayEdge = new(12.5, 2.5, 13.5);
+    Ensure(before.Sample(doorwayEdge, 0).Correction == Vector3.Zero, "balanced blocked candidates");
+    for (int z = 16; z < 20; z++) corner.StageCell(new(7, 2, z), false);
+    Ensure(corner.Acquire().SharesPublicationWith(covered), "door remains staged");
+    var after = Build(corner.Publish());
+    var local = after.Sample(doorwayEdge, 0);
+    Ensure(local.Clear == WindCandidate.Right && local.Velocity == new Vector3(2, 1, -2.5f), "two-segment doorway influence");
+    Ensure(before.Sample(doorwayEdge, 0).Correction == Vector3.Zero, "retained directional publication");
+    var preparation = new WindDirectionalRegion(WindDirectionalPreparation.FinalVelocity, 8);
+    Ensure(preparation.TryBind(after, new(new(12, 2, 12), 2, 1, 4), 7, new(8, 1, 0), 0, out _), "exact final velocity partition");
+    Ensure(preparation.SampleVelocity(after, doorwayEdge, 0) == local.Velocity &&
+        preparation.SampleVelocity(after, doorwayEdge, 0) == local.Velocity && preparation.VelocityCount == 1, "prepared directional velocity");
+    Console.WriteLine("PASS local directional opening, immutable closed view, and exact prepared velocity.");
+}
+
 static void Ensure(bool condition, string context)
 {
     if (!condition) throw new InvalidOperationException(context);

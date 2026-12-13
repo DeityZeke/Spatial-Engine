@@ -103,7 +103,7 @@ public sealed class WindShelter
         var state = GetDirection(velocity, out var direction);
         if (state != WindShelterState.Queried) return new(Bypass(velocity, state), null, null);
         var ray = new VoxelRay(Origin(position), direction, Geometry.Distance);
-        var evidence = Cast(ray, out var occupancy);
+        var evidence = Cast(ray, out var occupancy, out _);
         return new(Apply(velocity, evidence), ray, occupancy);
     }
 
@@ -139,7 +139,10 @@ public sealed class WindShelter
     }
 
     internal WindShelterEvidence Observe(DomainPoint origin, DomainPoint upstream) =>
-        Cast(new(origin, upstream, Geometry.Distance), out _);
+        Cast(new(origin, upstream, Geometry.Distance), out _, out _);
+
+    internal WindShelterEvidence Observe(DomainPoint origin, DomainPoint upstream, out bool pointProbe) =>
+        Cast(new(origin, upstream, Geometry.Distance), out _, out pointProbe);
 
     internal WindShelterSample Apply(Vector3 velocity, WindShelterEvidence evidence)
     {
@@ -155,10 +158,11 @@ public sealed class WindShelter
 
     internal static WindShelterSample Bypass(Vector3 velocity, WindShelterState state) => new(velocity, velocity, 1, state, default);
 
-    private WindShelterEvidence Cast(VoxelRay domainRay, out OccupancyRayResult result)
+    private WindShelterEvidence Cast(VoxelRay domainRay, out OccupancyRayResult result, out bool pointProbe)
     {
         var ray = Wind.Lattice.ToFinestRay(domainRay);
         result = Occupancy.Cast(ray, Geometry.Query, Geometry.InspectionDepth, Geometry.MaxWork);
+        pointProbe = false;
         bool occupiedAtOrigin = false;
         // Some any-hit kernels omit their witness. A single point probe establishes the origin
         // condition when finest inspection was permitted, without changing the ray proof or budget.
@@ -167,8 +171,8 @@ public sealed class WindShelter
         {
             GridPoint cell = new(StartingCell(ray.Origin.X, ray.Direction.X), StartingCell(ray.Origin.Y, ray.Direction.Y),
                 StartingCell(ray.Origin.Z, ray.Direction.Z));
-            occupiedAtOrigin = InRange(cell.X) && InRange(cell.Y) && InRange(cell.Z) &&
-                Occupancy.GetCell(cell) == PointOccupancy.Occupied;
+            pointProbe = InRange(cell.X) && InRange(cell.Y) && InRange(cell.Z);
+            occupiedAtOrigin = pointProbe && Occupancy.GetCell(cell) == PointOccupancy.Occupied;
         }
         return new(result, Geometry.Query, occupiedAtOrigin);
 

@@ -18,6 +18,6 @@ if ($LASTEXITCODE) { throw 'The shelter guide build failed.' }
 $checks = @(& dotnet (Join-Path $guideDir 'bin/Release/net11.0/ShelterGuide.dll'))
 if ($LASTEXITCODE -or $checks.Count -ne 7 -or @($checks | Where-Object { $_ -ne 'True' }).Count) { throw 'Shelter guide checks failed.' }
 $integration = Get-Content -LiteralPath (Join-Path $out 'independent-wind.json') -Raw | ConvertFrom-Json
-if ($integration.ProjectReference[-1] -notlike 'PASS optional shelter*') { throw 'Shelter consumer check missing.' }
+if (!@($integration.ProjectReference | Where-Object { $_ -like 'PASS optional shelter*' }).Count) { throw 'Shelter consumer check missing.' }
 $integration | Add-Member -NotePropertyName CompiledShelterQuickStart -NotePropertyValue $checks
 [IO.File]::WriteAllText((Join-Path $out 'independent-shelter.json'), (($integration | ConvertTo-Json -Depth 8) + [char]10))

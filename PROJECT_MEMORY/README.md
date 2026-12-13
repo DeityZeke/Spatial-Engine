@@ -12,6 +12,7 @@ Start with [Current state and handoff](HANDOFF.md) when resuming work. These not
 | [Hierarchical arena-backed storage](HIERARCHICAL_ARENA_STORAGE.md) | Optional future storage, allocation, versioning and change-stream feasibility experiments |
 | [Context-derived exact spatial encoding](CONTEXT_DERIVED_ENCODING.md) | Relative positions, exact summary widths, axis projections, compact descriptors, boundaries and prepared ranges |
 | [Hierarchical component composition](COMPONENT_COMPOSITION.md) | R2/R3 component condensation, relative storage, rebasing and aggregate cache dependencies |
+| [Adaptive Hierarchical Flow Field](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) | Separate proposed research for compact prevailing flow, overrides, residuals and optional evolution after the wind review |
 
 Update these notes after a material decision, completed checkpoint, useful experiment or change in local setup. Preserve the rationale and link to the relevant proposal, fixture, report or commit when available. Label estimates and ideas separately from measurements. If a decision changes, record the reason so the next review can recover the history.
 

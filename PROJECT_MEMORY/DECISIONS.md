@@ -245,6 +245,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Cache proof payload independently of velocity and attenuation. Exact observation reuse depends on publication identity, position and layer, normalized upstream direction and geometric query settings. Separate retained geometry and held wind by caller policy. Protect the direct paths using frozen controls.
 - Prefer conservative invalidation for bounded observation layers until a larger measured consumer pays for geometric dependency footprints. Final-velocity storage and directional reuse have separate applicability. [R2.2 report](../docs/R2.2.md)
 
+## R2.3 decisions
+
+- Keep original base wind as the direction reference. Compose optional steering after R2.2 shelter from one explicitly acquired immutable occupancy view. Use verified closest barriers and bounded two-segment local clearance. Treat occupied origins, unresolved evidence, symmetric routes and vertical budgeting explicitly.
+- Preserve independent spatial depth and use a contextual XYZ partition for preparation. Both geometry origins must be discrete. Final velocity also uses the applicable discrete source partition or constant-source equivalence. Refill final values across compatible time changes while retaining proof or correction plans.
+- Keep final velocity, correction, evidence and direct evaluation separately measurable. Explicitly hold wind time and occupancy publication independently. Use conservative publication invalidation until downstream query footprints justify narrower dependencies. [R2.3 report](../docs/R2.3.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

@@ -18,6 +18,10 @@ Build toward a cohesive interactive voxel-world simulation laboratory for wind, 
 
 The R2/R3 roadmap also includes independent component resolutions, adaptive condensation, relative values and cache dependencies. [Hierarchical component composition and relative storage](COMPONENT_COMPOSITION.md)
 
+## Adaptive Hierarchical Flow Field
+
+The AHFF proposal explores independently owned axis-factorized prevailing flow, regional absolute overrides, sparse residuals, accuracy-controlled omission, and optional active-region evolution. Air and water can share a representation while keeping their own providers and evolution. Review the current query-driven wind system through R2.4 before authorizing a separate AHFF campaign. [Authored AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md)
+
 ## Spatial domain composition, merging and separation
 
 Investigate independently configured moving spatial hierarchies that can overlap, form nested coordinate frames, attach, detach, absorb authoritative data, or extract regions into new independently movable domains. Keep spatial overlap, coordinate parenting, storage ownership, object identity, simulation ownership and environmental influence independent. Merging and absorption require explicit application-controlled operations. A domain can enter, traverse and leave another domain with its internal hierarchy intact.

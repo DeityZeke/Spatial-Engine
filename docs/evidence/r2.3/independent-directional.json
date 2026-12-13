@@ -1,0 +1,49 @@
+{
+    "ProjectReference":  [
+                             "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                             "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                             "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                             "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.",
+                             "PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.",
+                             "PASS local directional opening, immutable closed view, and exact prepared velocity."
+                         ],
+    "BinaryReference":  [
+                            "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                            "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                            "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                            "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.",
+                            "PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.",
+                            "PASS local directional opening, immutable closed view, and exact prepared velocity."
+                        ],
+    "CompiledQuickStart":  [
+                               "\u003c0.25, 0, 0.75\u003e",
+                               "\u003c0.265625, 0, 0.75\u003e",
+                               "\u003c0.75, 0, 0.125\u003e",
+                               "True",
+                               "\u003c0.265625, 0, 0.75\u003e"
+                           ],
+    "Dependencies":  [
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Wind.Sample/1.0.0",
+                         "Spatial.Wind/1.0.0.0"
+                     ],
+    "WindSha256":  "922503DDD7F9EE52339271D8BC43F21AB5521D2CCC9DAFCE2E85F7BFC23DF440",
+    "CoreSha256":  "ACA2198ACFFBB228D4D4C4709A2A25FF67CE4E4978E1D2D5E686170FBA5C9E9F",
+    "CompiledShelterQuickStart":  [
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True"
+                                  ],
+    "CompiledDirectionalQuickStart":  [
+                                          "True",
+                                          "True",
+                                          "True",
+                                          "True",
+                                          "True",
+                                          "True"
+                                      ]
+}

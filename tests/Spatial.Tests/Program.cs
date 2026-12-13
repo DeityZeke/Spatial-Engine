@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Directional wind preserves symmetry, bounded speed, recovery, calm and disabled paths", WindDirectionalTests.EdgesAndRecovery),
+    ("Local paths respond to published doors, roofs, vertical clearance and blocked routes", WindDirectionalTests.OpeningsAndVertical),
+    ("Directional probes preserve unresolved, signed, half-open and anisotropic occupancy evidence", WindDirectionalTests.EvidenceAndCoordinates),
+    ("Directional preparation matches exact variable-wind trajectories and retained independent consumers", WindDirectionalTests.PreparationAndHistory),
     ("Shelter preserves physical upstream distances, height, anisotropy and signed face ownership", WindShelterTests.Geometry),
     ("Shelter retains occupied, closest, missing and unresolved occupancy proofs", WindShelterTests.Proofs),
     ("Prepared shelter preserves direction, height, query dependencies and historical door publications", WindShelterTests.PreparationAndHistory),

@@ -1,0 +1,26 @@
+{
+  "Checkpoint": "R2.3",
+  "Baseline": "596b8c2c69fe5c34d5e19c3fb85b866d146b3d26",
+  "Limits": { "WorkerSeconds": 120, "WorkingSetMiB": 1200, "TotalSeconds": 1800 },
+  "Jobs": { "D01": "Single samples", "D02": "Complete particle replay", "D03": "Spatial fidelity", "D04": "Historical readers" },
+  "Campaign": [
+    { "Track": "wind-directional", "Scene": "sample", "Sizes": [16384], "Profiles": ["base", "binary", "closest", "horizontal", "vertical", "evidence", "correction", "final"] },
+    { "Track": "wind-directional", "Scene": "uniform", "Sizes": [1000, 10000, 100000], "Profiles": ["base-5", "binary-5", "closest-5", "horizontal-5", "vertical-5", "evidence-5", "correction-5", "final-5"] },
+    { "Track": "wind-directional", "Scene": "uniform", "Sizes": [32, 128], "Profiles": ["vertical-5", "evidence-5", "final-5"] },
+    { "Track": "wind-directional", "Scene": "clustered", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5", "final-5"] },
+    { "Track": "wind-directional", "Scene": "unobstructed", "Sizes": [10000], "Profiles": ["binary-5", "vertical-5", "evidence-5"] },
+    { "Track": "wind-directional", "Scene": "edge", "Sizes": [10000], "Profiles": ["horizontal-5", "vertical-5", "evidence-5"] },
+    { "Track": "wind-directional", "Scene": "mixed", "Sizes": [10000], "Profiles": ["vertical-7", "single-7", "evidence-7", "correction-7", "final-7"] },
+    { "Track": "wind-directional", "Scene": "magnitude", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5", "correction-5", "final-5"] },
+    { "Track": "wind-directional", "Scene": "rotate-slow", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5", "holdwind-5"] },
+    { "Track": "wind-directional", "Scene": "rotate-fast", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5", "holdwind-5"] },
+    { "Track": "wind-directional", "Scene": "door", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5", "final-5", "holdgeometry-5"] },
+    { "Track": "wind-directional", "Scene": "distant", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5"] },
+    { "Track": "wind-directional", "Scene": "frequent", "Sizes": [10000], "Profiles": ["vertical-5", "evidence-5", "final-5", "holdgeometry-5"] },
+    { "Track": "wind-directional", "Scene": "fidelity", "Sizes": [4096], "Profiles": ["3", "5", "6", "7", "horizontal"] },
+    { "Track": "wind-directional", "Scene": "concurrent", "Sizes": [20000], "Profiles": ["direct", "evidence"] }
+  ],
+  "Runtime": [
+    { "Track": "wind-directional", "Scene": "runtime", "Size": 10000, "Profiles": ["vertical-5", "evidence-5", "final-5"] }
+  ]
+}

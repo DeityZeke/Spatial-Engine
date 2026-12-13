@@ -1,0 +1,9 @@
+{
+    "PrimaryWorkers":  255,
+    "CanonicalWorkers":  237,
+    "RuntimeWorkers":  18,
+    "ProofKeys":  45,
+    "ExactComparisons":  38,
+    "FrozenWorkers":  54,
+    "FrozenPairs":  47
+}

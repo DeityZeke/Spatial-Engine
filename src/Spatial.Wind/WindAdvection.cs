@@ -5,6 +5,41 @@ namespace SpatialLab.Wind;
 /// <summary>Deterministic tracer initialization and explicit Euler advection in a periodic domain box.</summary>
 public static class WindAdvection
 {
+    /// <summary>Advances tracers with optional local steering and one retained occupancy publication. Tracers do not collide.</summary>
+    public static void AdvanceDirectional(Span<DomainPoint> particles, WindDirectional wind, DomainBounds bounds, double windTime,
+        double elapsedSeconds, WindDirectionalRegion? region = null)
+    {
+        WindDirectionalWork unused = default;
+        AdvanceDirectionalCore<WindDirectional.Untracked>(particles, wind, bounds, windTime, elapsedSeconds, region, ref unused);
+    }
+
+    public static void AdvanceDirectionalTracked(Span<DomainPoint> particles, WindDirectional wind, DomainBounds bounds, double windTime,
+        double elapsedSeconds, WindDirectionalRegion? region, ref WindDirectionalWork work) =>
+        AdvanceDirectionalCore<WindDirectional.Tracked>(particles, wind, bounds, windTime, elapsedSeconds, region, ref work);
+
+    private static void AdvanceDirectionalCore<T>(Span<DomainPoint> particles, WindDirectional wind, DomainBounds bounds, double time,
+        double elapsed, WindDirectionalRegion? region, ref WindDirectionalWork work) where T : struct
+    {
+        ArgumentNullException.ThrowIfNull(wind);
+        WindSource.ValidateTime(time);
+        var extent = ValidateStep(bounds, elapsed);
+        if (region is not null)
+        {
+            for (int i = 0; i < particles.Length; i++)
+            {
+                var p = particles[i];
+                particles[i] = Step(p, region.ReadVelocity<T>(wind, p, time, ref work), bounds, extent, elapsed);
+            }
+            return;
+        }
+        for (int i = 0; i < particles.Length; i++)
+        {
+            var p = particles[i];
+            var velocity = wind.Read<T>(p, time, [], out _, ref work).Velocity;
+            particles[i] = Step(p, velocity, bounds, extent, elapsed);
+        }
+    }
+
     /// <summary>Advances tracers through influenced wind using one acquired occupancy view for the entire step. No collision is applied.</summary>
     public static void AdvanceSheltered(Span<DomainPoint> particles, WindShelter shelter, DomainBounds bounds, double windTime,
         double elapsedSeconds, WindShelterLayer? layer = null)

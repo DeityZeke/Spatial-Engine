@@ -43,3 +43,5 @@ Set `EvaluationDepth` to `null` for a continuous shelter origin. A logical shelt
 The experimental layer uses a caller-owned bounded rectangle at one logical Y and exact direction. Each consumer serializes access to its own layer. A new publication, differing direction or a position outside coverage takes the direct path. `TryPrepare` explicitly replaces the binding. Wind time advances without invalidating geometry when the applicable upstream direction matches. To hold geometry, pass an earlier `OccupancyView` deliberately. To hold wind, pass the sample time selected by the consumer's `WindRefreshCadence`.
 
 `WindAdvection.AdvanceSheltered` accepts the same shelter and optional layer for periodic tracer integration. Tracers can pass through solid geometry.
+
+Use the [directional wind quick start](Wind-Directional-QuickStart.md) to add bounded steering around wall edges and openings.
