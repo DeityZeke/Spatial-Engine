@@ -16,7 +16,7 @@ var detail = lattice.Resolve(point, 5);
 var calmPoint = new DomainPoint(-4, 1, 51);
 var calm = configuration.ResolveOwnership(calmPoint);
 var outside = new DomainPoint(-22, 1, 9);
-var held = new LocalFlowField(configuration).Apply([
+var held = new LocalFlowField(configuration, LocalFlowLayout.Compressed).Apply([
     new(owner, FlowEditKind.SetDelta, new(-2, 0, 0)),
     new(detail, FlowEditKind.SetDelta, new(0, 1, 0)),
     new(calm, FlowEditKind.SetAbsolute, Vector3.Zero)
@@ -52,5 +52,6 @@ catch (ArgumentOutOfRangeException)
 - Use `RemoveOperation` to restore inheritance at one address while preserving finer operations. Use `ClearSubtree` to remove the selected operation and all descendants. A set replaces the operation at the same address.
 - A replacement must use the same lattice instance, cover all populated owners, preserve their ownership partition and allow their existing depths. Additive residuals follow the new inherited value. Absolute values stay fixed. Earlier views retain their own prevailing and local backing.
 - `Sample` reads at a point. `SampleAtCenter` reads an address center and `Evaluate` uses the configured consumer depth. A sample is a point observation. `Inspect` returns the full count and writes the operation prefix that fits. Bulk sampling writes caller-owned spans in input order and rejects a short output before writing. Established `LocalFlowIndex` values are optional and valid only for their original immutable view and applicable location.
+- `LocalFlowLayout.Compressed` is an optional exact layout for deep sparse operations. It stores an owner-local prefix for each run of routing-only levels with one child. It preserves authored depths, operation order and all edit rules. The single-argument constructor selects the explicit AHFF.1 reference. `InspectTraversal` accepts optional operation and physical-route spans and reports complete work even when those spans fill. [AHFF.2A checkpoint](AHFF.2A.md)
 
 This component supplies static authored velocity. Fluid presence and volume belong to other providers. [AHFF.1 checkpoint](AHFF.1.md) · [Independent example](../examples/Spatial.Flow.Sample/Program.cs)

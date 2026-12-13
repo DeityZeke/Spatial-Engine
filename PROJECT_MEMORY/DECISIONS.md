@@ -271,6 +271,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Preserve old configurations, allow source replacement across compatible coverage, and require migration when a populated ownership partition changes. Keep resolved sample contexts optional and bound to one immutable view.
 - Preserve separate baselines for construction, owner reconstruction and path replacement. In the density control, raw value bytes understated managed sparse backing. Experiment with singleton path omission before changing arithmetic or collapsing authored operations. [AHFF.1 report](../docs/AHFF.1.md)
 
+## AHFF.2A decisions
+
+- Keep exact structural compression opt-in. Store three owner-local coordinate prefixes plus their logical length. Keep authored operations and branching junctions as endpoints. Support every logical depth through 30 with the AHFF.1 edit and numerical contracts.
+- Split at an authored ancestor or the first divergent child without materializing the existing route. Recombine single-child routing after removal, while sharing untouched endpoint references and directory buckets.
+- Keep the AHFF.1 explicit layout as the default and frozen control. Long isolated and scattered paths justify compression. Dense and shallow workloads can keep explicit routing and avoid the additional path test.
+- Evaluate compact branching as a separate representation experiment. Keep directory replacements, whole-owner finite validation, float precision and approximate collapse independently attributable. [AHFF.2A report](../docs/AHFF.2A.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

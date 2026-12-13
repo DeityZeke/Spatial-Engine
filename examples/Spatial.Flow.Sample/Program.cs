@@ -80,6 +80,23 @@ catch (ArgumentOutOfRangeException)
 {
     Console.WriteLine("PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected");
 }
+var deepCell = lattice.Resolve(point, 30);
+var deepPoint = lattice.GetCenter(deepCell);
+var explicitPath = new LocalFlowField(localConfiguration).SetAbsolute(deepCell, Vector3.Zero);
+var compressedPath = new LocalFlowField(localConfiguration, LocalFlowLayout.Compressed).SetAbsolute(deepCell, Vector3.Zero);
+Span<FlowRouteStep> route = stackalloc FlowRouteStep[31];
+var compressedProof = compressedPath.InspectTraversal(deepPoint, route: route);
+Check(explicitPath.Sample(deepPoint) == Vector3.Zero && compressedProof.Observation.Velocity == Vector3.Zero &&
+    compressedProof.Work.SkippedLevels == 28 && compressedProof.Work.PhysicalNodes == 2 &&
+    route[0].Kind == FlowRouteKind.PrefixHit && route[0].EndDepth == 30, "compressed prefix reaches the same absolute operation");
+var mismatched = lattice.GetCenter(deepCell with { Local = deepCell.Local with { Z = deepCell.Local.Z ^ 1 } });
+Check(compressedPath.Sample(mismatched) == basis && compressedPath.InspectTraversal(mismatched).Work.PrefixMisses == 1,
+    "compressed mismatch inherits");
+var splitPath = compressedPath.SetDelta(lattice.Resolve(deepPoint, 11), Vector3.UnitY);
+Check(splitPath.Sample(deepPoint) == Vector3.Zero && compressedPath.Inspect(deepPoint).Total == 1 &&
+    splitPath.Inspect(deepPoint).Total == 2 && splitPath.RemoveOperation(lattice.Resolve(deepPoint, 11)).Inspect(deepPoint).Total == 1,
+    "split, held value and recompression");
+Console.WriteLine("PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view");
 Console.WriteLine($"PASS independent prevailing flow | {axial.RawBackingBytes} B axial | {full.RawBackingBytes} B full | signed roots | retained configuration");
 
 static void Check(bool passed, string name)

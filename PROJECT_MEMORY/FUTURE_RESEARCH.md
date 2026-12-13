@@ -20,7 +20,7 @@ The R2/R3 roadmap also includes independent component resolutions, adaptive cond
 
 ## Adaptive Hierarchical Flow Field
 
-AHFF.0 implements independently owned axis-factorized prevailing flow and measures it against equivalent full backing and narrow R2.4 controls. AHFF.1 adds immutable, exact, owner-local residuals and absolute overrides with explicit Float32 rounding and preserved authored operations. The next review should isolate compression of single-child routing paths. Track exact resolved values, later edits and snapshot sharing independently of approximate omission tolerances and quantization. Air and water can share a representation while keeping separate producers and evolution. [AHFF.0 report](../docs/AHFF.0.md) · [AHFF.1 report](../docs/AHFF.1.md) · [Authored AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) · [Comparison corpus](../docs/Wind-Baseline-Corpus.md)
+AHFF.0 implements independently owned axis-factorized prevailing flow and measures it against equivalent full backing and narrow R2.4 controls. AHFF.1 adds immutable, exact owner-local operations. AHFF.2A adds optional exact prefix compression and leaves the explicit layout as the default. Compare compact parent-local branching against dense and sparse controls in AHFF.2B. Value encoding and exact sharing remain AHFF.2C, with approximate accuracy and collapse postponed to AHFF.2D. Air and water can share a representation while keeping separate producers and evolution. [AHFF.2A report](../docs/AHFF.2A.md) · [Authored AHFF proposal](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) · [Comparison corpus](../docs/Wind-Baseline-Corpus.md)
 
 ## Spatial domain composition, merging and separation
 

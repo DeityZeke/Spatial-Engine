@@ -1,0 +1,15 @@
+{
+  "Checkpoint": "AHFF.2A earlier controls",
+  "Baseline": "e6972ab57fd3b696291f4ba24955da1e0f663bc5",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 900, "TotalSeconds": 480 },
+  "Jobs": { "A01": "Prevailing construction", "A02": "Prevailing and ownership", "A03": "Prevailing bulk", "A04": "Prevailing replay",
+    "A05": "Encoding", "API": "Occupancy", "W05": "Wind", "I01": "Integrated wind" },
+  "Campaign": [
+    { "Track": "flow", "Scene": "constant", "Sizes": [1000], "Profiles": ["frozen-uniform","uniform"] },
+    { "Track": "flow", "Scene": "matched-large", "Sizes": [1000], "Profiles": ["frozen-xyz","xyz","frozen-full","full"] },
+    { "Track": "flow", "Scene": "encoding", "Sizes": [4096], "Profiles": ["frozen-signed","signed"] },
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-compact-public","compact-public"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [10000], "Profiles": ["frozen-discrete","discrete"] },
+    { "Track": "wind-integrated", "Scene": "coherent4", "Sizes": [1000], "Profiles": ["frozen-split","split"] }
+  ]
+}

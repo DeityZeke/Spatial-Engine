@@ -28,7 +28,7 @@ internal sealed partial class Campaign
         var extent = new DomainPoint(64, 32, 128);
         var source = FlowSource.Uniform(lattice, LocalFlowBase, deep || broad ? null : region);
         var prevailing = new FlowField(source, ownership, maxDepth, maxDepth);
-        var local = new LocalFlowField(prevailing);
+        var local = new LocalFlowField(prevailing, FlowLayout(profile));
         CellAddress At(int x, int y, int z, int depth) => new(region.Root, new(x, y, z), depth);
         var owner = At(1, 1, 1, 2);
         var fine = At(19, 19, 19, 6);
@@ -48,6 +48,8 @@ internal sealed partial class Campaign
             "river" => [Absolute(At(1, 1, 0, 2), 0, 0, 8), Absolute(At(1, 1, 1, 2), 3, 0, 8),
                 Absolute(At(1, 1, 2, 2), 1, -5, 8), Absolute(At(1, 0, 2, 2), 0, 0, 7), Absolute(At(2, 0, 3, 2), 0, 0, 8),
                 Absolute(At(3, 2, 4, 3), 0, -11, 4), Delta(At(6, 2, 8, 4), -2, 0, 3)],
+            "environment" => [Delta(At(4, 2, 11, 4), -4, 0, 1), Delta(At(8, 4, 22, 5), 0, 1, 0),
+                Absolute(At(24, 16, 3, 5), 0, 0, 11), Delta(At(61, 28, 55, 6), 3, -2, 0)],
             _ => throw new ArgumentException($"Unknown local flow scene {scene}.")
         };
         if (profile != "empty") local = local.Apply(authored);
@@ -84,11 +86,12 @@ internal sealed partial class Campaign
             Storage = store, PointBytes = count * Unsafe.SizeOf<DomainPoint>(), AddressBytes = count * Unsafe.SizeOf<CellAddress>(),
             ContextBytes = count * Unsafe.SizeOf<LocalFlowIndex>(), OutputBytes = count * Unsafe.SizeOf<Vector3>() };
         ulong expectedBatch = FlowProof(expected);
-        MeasureApp(rows, "L01", "position", count, count, i => WindHash(Read(points[i])), i => WindHash(expected[i]), memory: memory);
+        var work = profile is "local" or "compressed" or "empty" ? ObserveRouting(local, points) : null;
+        MeasureApp(rows, "L01", "position", count, count, i => WindHash(Read(points[i])), i => WindHash(expected[i]), work, memory);
         MeasureApp(rows, "L01", "address", count, count, i => WindHash(ReadAddress(cells[i])), i => WindHash(expected[i]));
         MeasureApp(rows, "L02", "bulk-position", count, 12, _ => { ReadBulk(); return FlowProof(output); }, _ => expectedBatch);
         MeasureApp(rows, "L02", "bulk-address", count, 12, _ => { ReadAddresses(); return FlowProof(output); }, _ => expectedBatch);
-        if (profile is "local" or "empty")
+        if (profile is "local" or "compressed" or "empty")
         {
             MeasureApp(rows, "L01", "established", count, count, i => WindHash(local.SampleIndex(indices[i])), i => WindHash(expected[i]));
             MeasureApp(rows, "L02", "bulk-established", count, 12,
@@ -105,7 +108,7 @@ internal sealed partial class Campaign
             MeasureApp(rows, "L04", "construct-empty", count, 64,
                 _ => WindHash(new LocalFlowField(prevailing).Sample(points[0])), _ => WindHash(expected[0]), memory: memory);
 
-        if (scene == "river")
+        if (scene is "river" or "environment")
         {
             const int steps = 8;
             var moving = new DomainPoint[count];
@@ -113,7 +116,7 @@ internal sealed partial class Campaign
             var oracleTrajectory = moving.ToArray();
             Check(Replay(Read) == exact && moving.AsSpan().SequenceEqual(oracleTrajectory), "complete exact composed tracer positions");
             MeasureApp(rows, "L03", "composed-tracers", count, 8, _ => Replay(Read), _ => exact, new { Steps = steps, Observations = count * steps });
-            if (profile == "local")
+            if (profile is "local" or "compressed")
             {
                 ulong baselineProof = Replay(_ => LocalFlowBase);
                 MeasureApp(rows, "L03", "prevailing-tracers", count, 8, _ => Replay(prevailing.Sample), _ => baselineProof,
@@ -131,7 +134,7 @@ internal sealed partial class Campaign
             }
         }
 
-        if (scene == "mixed" && profile == "local")
+        if (scene == "mixed" && profile is "local" or "compressed")
         {
             var newBase = new Vector3(9, -1, 3);
             var newView = local.WithPrevailing(prevailing.WithSource(FlowSource.Uniform(lattice, newBase, region)));
@@ -191,7 +194,7 @@ internal sealed partial class Campaign
         int limit = scene switch { "density" => 4, "broad-build" => 30, _ => 8 };
         var source = FlowSource.Uniform(lattice, LocalFlowBase, ownership == 0 ? region : null);
         var p = new FlowField(source, ownership, limit, limit);
-        var empty = new LocalFlowField(p);
+        var empty = new LocalFlowField(p, FlowLayout(profile));
         var edits = new FlowEdit[count];
         for (int i = 0; i < edits.Length; i++)
         {
@@ -234,8 +237,25 @@ internal sealed partial class Campaign
         MeasureApp(rows, "L04", "build-and-read", count, repeats, _ => WindHash(profile == "dense"
             ? FlowSource.Full(lattice, region, new(4, 4, 4), denseData).Sample(point)
             : empty.Apply(edits).Sample(point)), _ => proof, memory: memory);
+        var sampleWork = field is null ? null : ObserveRouting(field, edits.Take(4096).Select(e => lattice.GetCenter(e.Address)));
         MeasureApp(rows, "L01", "authored-address", count, 4096, i => WindHash(dense?.SampleAtCenter(edits[i % count].Address)
-            ?? field!.SampleAtCenter(edits[i % count].Address)), i => WindHash(LocalFlowBase + edits[i % count].Value));
+            ?? field!.SampleAtCenter(edits[i % count].Address)), i => WindHash(LocalFlowBase + edits[i % count].Value), sampleWork);
+        if (scene == "clustered")
+        {
+            var change = edits[0] with { Value = new(-8, 2, 1) };
+            var diagnosed = field!.ApplyWithDiagnostics([change], out var work);
+            Check(diagnosed.Sample(point) == LocalFlowBase + change.Value, "large owner edit");
+            var diagnosticRuns = new List<object>(9);
+            for (int i = 0; i < 11; i++)
+            {
+                diagnosed = field.ApplyWithDiagnostics([change], out work);
+                if (i >= 2) diagnosticRuns.Add(FlowEditMetrics(work));
+            }
+            ulong replaced = Mix(WindHash(LocalFlowBase + change.Value), proof);
+            MeasureApp(rows, "L05", "replace-in-large-owner", count, 12, _ =>
+                Mix(WindHash(field.Apply([change]).Sample(point)), WindHash(field.Sample(point))), _ => replaced,
+                FlowEditMetrics(work), new { DiagnosticRuns = diagnosticRuns });
+        }
         if (scene != "replacement") return;
 
         var before = field!;
@@ -269,9 +289,11 @@ internal sealed partial class Campaign
             PathHistory = LocalFlowField.MeasureStorage([before, next]), EightHeld = LocalFlowField.MeasureStorage(historical),
             ManagedLiveExtraFullCopy = RetainedExtra(false), ManagedLiveExtraEightPathEdits = RetainedExtra(true) };
         ulong pair = Mix(WindHash(next.Sample(point)), WindHash(next.Sample(otherPoint)));
+        _ = before.ApplyWithDiagnostics([changed], out var pathWork);
         MeasureApp(rows, "L05", "rebuild-all", count, repeats, _ => ReadPair(empty.Apply(complete)), _ => pair, memory: editMemory);
         MeasureApp(rows, "L05", "rebuild-owner", count, 12, _ => ReadPair(before.Apply(ownerEdits)), _ => pair, memory: editMemory);
-        MeasureApp(rows, "L05", "replace-path", count, 12, _ => ReadPair(before.SetDelta(changed.Address, changed.Value)), _ => pair, memory: editMemory);
+        MeasureApp(rows, "L05", "replace-path", count, 12, _ => ReadPair(before.SetDelta(changed.Address, changed.Value)), _ => pair,
+            FlowEditMetrics(pathWork), editMemory);
         var insertion = new CellAddress(new(832811, -52, 9), default, ownership);
         var insertPoint = lattice.GetCenter(insertion);
         var inserted = before.SetAbsolute(insertion, Vector3.UnitY);
@@ -373,6 +395,5 @@ internal sealed partial class Campaign
         return result;
     }
 
-    private static long RawLocalBytes(LocalFlowStorage storage) => storage.OwnerKeyBytes + storage.DirectoryIndexBytes +
-        storage.OperationBytes + storage.ChildMaskBytes + storage.ChildReferenceBytes;
+    private static long RawLocalBytes(LocalFlowStorage storage) => storage.PayloadBytes;
 }

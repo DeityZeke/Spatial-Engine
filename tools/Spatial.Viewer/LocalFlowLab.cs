@@ -8,11 +8,13 @@ internal sealed partial class LocalFlowLab
     private static readonly DomainLattice Lattice = new(30, 6, 5, 7);
     private static readonly CellAddress Region = new(new(-1, 0, 0), default, 0);
     private static readonly Velocity BaseVelocity = new(6, 0, 2);
-    private static readonly string[] Presets = ["implicit", "broad", "fine", "nested", "calm", "absolute", "replacement", "river"];
+    private static readonly string[] Presets = ["implicit", "broad", "fine", "nested", "calm", "absolute", "replacement", "river", "deep", "split", "recompressed"];
+    private static readonly DomainPoint DeepProbe = new(-42.78125, 12, 45.40625);
     private static readonly int[] Sizes = [12, 24, 48];
     private static readonly Color DeltaColor = new("#e1a64c"), AbsoluteColor = new("#975bce");
     private readonly OptionButton _fixture = Options("Implicit", "Broad correction", "Fine correction", "Nested additions",
-        "Absolute calm", "Absolute + variation", "Prevailing replacement", "River and waterfall");
+        "Absolute calm", "Absolute + variation", "Prevailing replacement", "River and waterfall", "Isolated deep operation", "Divergent split", "Recompressed path");
+    private readonly OptionButton _layout = Options("Explicit", "Compressed");
     private readonly OptionButton _plane = Options("XZ", "XY", "YZ");
     private readonly OptionButton _display = Options("12 × 12", "24 × 24", "48 × 48");
     private readonly SpinBox _ownership = Spin(0, 30, 2), _max = Spin(0, 30, 8), _sampling = Spin(0, 30, 8), _editDepth = Spin(0, 30, 4);
@@ -21,11 +23,15 @@ internal sealed partial class LocalFlowLab
     private readonly CheckBox _compare = new() { Text = "Compare held view" };
     private readonly Label _status = new(), _probeInfo = new(), _trace = new(), _leftTitle = new();
     private readonly FlowLab.FlowPlot _left = new(), _right = new();
+    private readonly RoutePlot _routes = new();
+    private readonly Label _routing = new();
     private DomainPoint[] _points = [];
     private Velocity[] _comparison = [], _composed = [];
     private Color[] _colors = [];
-    private LocalFlowField _view = null!;
-    private LocalFlowField? _held;
+    private (LocalFlowField Explicit, LocalFlowField Compressed) _views;
+    private (LocalFlowField Explicit, LocalFlowField Compressed)? _history;
+    private LocalFlowField View => _layout.Selected == 1 ? _views.Compressed : _views.Explicit;
+    private LocalFlowField? Held => _layout.Selected == 1 ? _history?.Compressed : _history?.Explicit;
     private string? _configurationError;
     private DomainPoint _probe = new(-43, 11, 46);
     private bool _loading;
@@ -36,6 +42,7 @@ internal sealed partial class LocalFlowLab
         page.AddThemeConstantOverride("separation", 8);
         var settings = Row(page);
         Add(settings, "Authored fixture", _fixture);
+        Add(settings, "Local layout", _layout);
         Add(settings, "Ownership depth", _ownership);
         Add(settings, "Residual limit", _max);
         Add(settings, "Consumer depth", _sampling);
@@ -57,12 +64,15 @@ internal sealed partial class LocalFlowLab
         page.AddChild(_status);
         page.AddChild(_probeInfo);
         page.AddChild(_trace);
+        page.AddChild(_routing);
+        page.AddChild(_routes);
         var plots = Row(page);
         plots.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
         AddPlot(_left, _leftTitle);
         AddPlot(_right, new Label { Text = "Resolved velocity and applicable operations" });
         page.AddChild(new Label { Text = "Gold marks additions. Violet marks absolute overrides. Stronger tints indicate deeper operations. Select a cell to inspect or edit." });
-        _fixture.ItemSelected += _ => LoadFixture();
+        _fixture.ItemSelected += index => { if (index >= 8) Show(Presets[index]); else LoadFixture(); };
+        _layout.ItemSelected += _ => { if (!_loading) Render(); };
         _plane.ItemSelected += _ => { if (!_loading) Render(); };
         _display.ItemSelected += _ => { if (!_loading) Render(); };
         _slice.ValueChanged += _ => { if (!_loading) Render(); };
@@ -85,17 +95,24 @@ internal sealed partial class LocalFlowLab
 
     public void Show(string preset)
     {
+        bool explicitLayout = preset.EndsWith("-explicit", StringComparison.Ordinal);
+        if (explicitLayout) preset = preset[..^"-explicit".Length];
+        bool probeMiss = preset == "deep-miss";
+        if (probeMiss) preset = "deep";
         int selected = Array.IndexOf(Presets, preset);
         _loading = true;
         _fixture.Select(Math.Max(selected, 0));
+        _layout.Select(selected >= 8 && !explicitLayout ? 1 : 0);
         _ownership.Value = 2;
-        _max.Value = 8;
-        _sampling.Value = 8;
-        _editDepth.Value = 4;
+        _max.Value = selected >= 8 ? 30 : 8;
+        _sampling.Value = selected >= 8 ? 30 : 8;
+        _editDepth.Value = selected >= 8 ? 11 : 4;
         _display.Select(1);
         _plane.Select(preset == "river" ? 2 : 0);
         _slice.Value = preset is "fine" or "nested" or "absolute" ? .46875 : .375;
-        _probe = preset switch { "river" => new(-40, 9, 81), "fine" or "nested" or "absolute" => new(-38, 15, 46), _ => new(-43, 11, 46) };
+        _probe = preset switch { "river" => new(-40, 9, 81), "fine" or "nested" or "absolute" => new(-38, 15, 46),
+            "deep" or "split" or "recompressed" => DeepProbe, _ => new(-43, 11, 46) };
+        if (probeMiss) _probe = _probe with { X = _probe.X + Lattice.GetCellSize(30).X };
         _loading = false;
         LoadFixture();
     }
@@ -105,30 +122,37 @@ internal sealed partial class LocalFlowLab
         foreach (var preset in Presets)
         {
             Show(preset);
-            if (_view.OwnerCount == 0 != (preset == "implicit")) return false;
+            if (View.OwnerCount == 0 != (preset == "implicit")) return false;
             for (int i = 0; i < _points.Length; i++)
-                if (_composed[i] != _view.Evaluate(_points[i])) return false;
+                if (_composed[i] != _views.Explicit.Evaluate(_points[i]) || _composed[i] != _views.Compressed.Evaluate(_points[i])) return false;
         }
+        Show("deep");
+        var probe = Lattice.QuantizeToCenter(ProjectedProbe(), 30);
+        if (_views.Explicit.InspectTraversal(probe).Work.PhysicalNodes != 29 || View.InspectTraversal(probe).Work.SkippedLevels != 28) return false;
+        Edit(FlowEditKind.SetDelta);
+        if (View.Inspect(probe).Total != 2 || Held?.Inspect(probe).Total != 1) return false;
+        Edit(FlowEditKind.RemoveOperation);
+        if (View.InspectTraversal(probe).Work.SkippedLevels != 28 || Held?.Inspect(probe).Total != 2) return false;
         Show("calm");
         var position = ProjectedProbe();
-        if (_view.Sample(position) != Velocity.Zero) return false;
-        var old = _view;
+        if (View.Sample(position) != Velocity.Zero) return false;
+        var old = View;
         _ownership.Value = 1;
-        if (!ReferenceEquals(old, _view) || !_status.Text.StartsWith("Invalid", StringComparison.Ordinal)) return false;
+        if (!ReferenceEquals(old, View) || !_status.Text.StartsWith("Invalid", StringComparison.Ordinal)) return false;
         _ownership.Value = 2;
         _editDepth.Value = 1;
         Edit(FlowEditKind.SetDelta);
-        if (!ReferenceEquals(old, _view)) return false;
+        if (!ReferenceEquals(old, View)) return false;
         _editDepth.Value = 2;
         Edit(FlowEditKind.RemoveOperation);
-        if (_view.Sample(position) != BaseVelocity || old.Sample(position) != Velocity.Zero) return false;
+        if (View.Sample(position) != BaseVelocity || old.Sample(position) != Velocity.Zero) return false;
         Show("replacement");
-        if (_held is null || _view.Prevailing.Sample(position) == _held.Prevailing.Sample(position) ||
-            _view.Sample(position) != _held.Sample(position)) return false;
+        if (Held is not { } held || View.Prevailing.Sample(position) == held.Prevailing.Sample(position) ||
+            View.Sample(position) != held.Sample(position)) return false;
         Show("river");
         _display.Select(2);
         Render();
-        return _points.Length == 48 * 48 && _view.OwnerCount > 1;
+        return _points.Length == 48 * 48 && View.OwnerCount > 1;
     }
 
     private void LoadFixture()
@@ -142,8 +166,10 @@ internal sealed partial class LocalFlowLab
             var child = Descend(center, 3);
             var fine = Descend(child, 6);
             var delta = new Velocity(-3, -2, 1);
-            var empty = new LocalFlowField(prevailing);
-            var candidate = _fixture.Selected switch
+            var deep = Lattice.Resolve(DeepProbe, prevailing.MaximumResidualDepth);
+            int difference = Math.Max(0, deep.Depth - prevailing.OwnershipDepth - 6);
+            var fork = deep with { Local = deep.Local with { Z = deep.Local.Z ^ (1L << difference) } };
+            LocalFlowField Build(LocalFlowField empty) => _fixture.Selected switch
             {
                 1 => empty.SetDelta(center, delta),
                 2 => empty.SetDelta(fine, new(-8, 0, 9)),
@@ -152,13 +178,17 @@ internal sealed partial class LocalFlowLab
                 5 => empty.SetAbsolute(center, new(0, -2, 8)).SetDelta(child, new(2, 0, 1)).SetDelta(fine, new(0, -4, 2)),
                 6 => empty.SetAbsolute(center, new(-3, 2, 0)).SetDelta(Lattice.Resolve(new(-11, 12, 45), broad), delta),
                 7 => River(empty, broad),
+                8 => empty.SetAbsolute(deep, new(0, -8, 8)),
+                9 or 10 => empty.SetAbsolute(deep, new(0, -8, 8)).SetDelta(fork, new(-5, 2, -4)),
                 _ => empty
             };
-            var updated = _fixture.Selected == 6 ? Revised(candidate) : candidate;
-            _held = _fixture.Selected == 6 ? candidate : null;
-            _view = updated;
+            var candidate = (Explicit: Build(new LocalFlowField(prevailing)), Compressed: Build(new LocalFlowField(prevailing, LocalFlowLayout.Compressed)));
+            _views = candidate;
+            _history = null;
+            if (_fixture.Selected == 6) ChangeBoth(Revised, keepHistory: true);
+            if (_fixture.Selected == 10) ChangeBoth(view => view.RemoveOperation(fork), keepHistory: true);
             _configurationError = null;
-            _compare.SetPressedNoSignal(_fixture.Selected == 6);
+            _compare.SetPressedNoSignal(_history is not null);
             Render();
 
             CellAddress Descend(CellAddress address, int octant) => address.Depth < prevailing.MaximumResidualDepth ? Lattice.GetChild(address, octant) : address;
@@ -188,7 +218,7 @@ internal sealed partial class LocalFlowLab
         if (_loading) return;
         TryEdit(() =>
         {
-            _view = _view.WithPrevailing(new FlowField(_view.Prevailing.Source, (int)_ownership.Value, (int)_max.Value, (int)_sampling.Value));
+            ChangeBoth(view => view.WithPrevailing(new FlowField(view.Prevailing.Source, (int)_ownership.Value, (int)_max.Value, (int)_sampling.Value)));
             _configurationError = null;
             Render();
         }, configuration: true);
@@ -202,9 +232,7 @@ internal sealed partial class LocalFlowLab
             var address = Lattice.Resolve(ProjectedProbe(), (int)_editDepth.Value);
             var value = kind is FlowEditKind.SetAbsolute or FlowEditKind.SetDelta
                 ? new Velocity((float)_x.Value, (float)_y.Value, (float)_z.Value) : default;
-            var next = _view.Apply([new(address, kind, value)]);
-            if (!ReferenceEquals(next, _view)) _held = _view;
-            _view = next;
+            ChangeBoth(view => view.Apply([new(address, kind, value)]), keepHistory: true);
             Render();
         });
     }
@@ -214,12 +242,17 @@ internal sealed partial class LocalFlowLab
         if (_configurationError is not null) return;
         TryEdit(() =>
         {
-            var next = Revised(_view);
-            _held = _view;
-            _view = next;
+            ChangeBoth(Revised, keepHistory: true);
             _compare.SetPressedNoSignal(true);
             Render();
         });
+    }
+
+    private void ChangeBoth(Func<LocalFlowField, LocalFlowField> change, bool keepHistory = false)
+    {
+        var updated = (Explicit: change(_views.Explicit), Compressed: change(_views.Compressed));
+        if (keepHistory && !ReferenceEquals(updated.Explicit, _views.Explicit)) _history = _views;
+        _views = updated;
     }
 
     private static LocalFlowField Revised(LocalFlowField view)
@@ -250,16 +283,18 @@ internal sealed partial class LocalFlowLab
             _composed = new Velocity[_points.Length];
             _colors = new Color[_points.Length];
         }
-        var prevailing = _view.Prevailing;
-        bool held = _compare.ButtonPressed && _held is not null;
+        var view = View;
+        var prevailing = view.Prevailing;
+        var prior = _compare.ButtonPressed ? Held : null;
+        bool held = prior is not null;
         _leftTitle.Text = held ? "Resolved velocity in held view" : "Prevailing velocity";
         Span<FlowStep> steps = stackalloc FlowStep[31];
         for (int i = 0; i < _points.Length; i++)
         {
             var p = _points[i] = Point((i % grid + .5) / grid, (i / grid + .5) / grid, _slice.Value, _plane.Selected);
             var center = Lattice.QuantizeToCenter(p, prevailing.SamplingDepth);
-            var inspection = _view.Inspect(center, steps);
-            _comparison[i] = held ? _held!.Evaluate(p) : inspection.Prevailing;
+            var inspection = view.Inspect(center, steps);
+            _comparison[i] = prior?.Evaluate(p) ?? inspection.Prevailing;
             _composed[i] = inspection.Velocity;
             if (inspection.Total == 0) { _colors[i] = Colors.Transparent; continue; }
             var step = steps[inspection.Total - 1];
@@ -267,10 +302,10 @@ internal sealed partial class LocalFlowLab
                 (prevailing.MaximumResidualDepth - prevailing.OwnershipDepth + 1);
             _colors[i] = (step.Kind == FlowOperationKind.Additive ? DeltaColor : AbsoluteColor) with { A = alpha };
         }
-        var storage = LocalFlowField.MeasureStorage([_view]);
-        long payload = storage.OwnerKeyBytes + storage.DirectoryIndexBytes + storage.OperationBytes + storage.ChildMaskBytes + storage.ChildReferenceBytes;
-        _status.Text = _configurationError ?? $"Populated owners {_view.OwnerCount:N0}   |   {storage.OperationNodes:N0} operations   |   {storage.RoutingNodes:N0} routing nodes   |   " +
-            $"{payload:N0} B local payload   |   {prevailing.Source.RawBackingBytes} B prevailing";
+        var a = LocalFlowField.MeasureStorage([_views.Explicit]);
+        var b = LocalFlowField.MeasureStorage([_views.Compressed]);
+        _status.Text = _configurationError ?? $"Owners {view.OwnerCount:N0}   |   Operations {a.OperationNodes:N0}   |   Explicit {a.RoutingNodes:N0} routing / {a.PayloadBytes:N0} B   |   " +
+            $"Compressed {b.RoutingNodes:N0} routing + {b.CompressedPaths:N0} prefixes / {b.PayloadBytes:N0} B";
         _left.Set(_comparison, grid, _plane.Selected, prevailing.OwnershipDepth);
         _right.Set(_composed, grid, _plane.Selected, prevailing.OwnershipDepth, _colors);
         UpdateProbe();
@@ -279,9 +314,16 @@ internal sealed partial class LocalFlowLab
     private void UpdateProbe()
     {
         var p = ProjectedProbe();
-        var center = Lattice.QuantizeToCenter(p, _view.Prevailing.SamplingDepth);
+        var center = Lattice.QuantizeToCenter(p, View.Prevailing.SamplingDepth);
         Span<FlowStep> steps = stackalloc FlowStep[31];
-        var info = _view.Inspect(center, steps);
+        var explicitTrace = _views.Explicit.InspectTraversal(center, View.Layout == LocalFlowLayout.Explicit ? steps : default, _routes.Explicit);
+        var compressedTrace = _views.Compressed.InspectTraversal(center, View.Layout == LocalFlowLayout.Compressed ? steps : default, _routes.Compressed);
+        var info = View.Layout == LocalFlowLayout.Explicit ? explicitTrace.Observation : compressedTrace.Observation;
+        _routes.Set(explicitTrace.RouteWritten, compressedTrace.RouteWritten, View.Prevailing.OwnershipDepth, View.Prevailing.MaximumResidualDepth);
+        _routing.Text = $"Probe visits   Explicit {explicitTrace.Work.PhysicalNodes}   ·   Compressed {compressedTrace.Work.PhysicalNodes}   |   " +
+            $"Prefix hits {compressedTrace.Work.PrefixHits}   ·   Misses {compressedTrace.Work.PrefixMisses}   ·   Skipped levels {compressedTrace.Work.SkippedLevels}";
+        if (_compare.ButtonPressed && Held is { } held)
+            _routing.Text += $"   |   Held view {held.InspectTraversal(center).Work.PhysicalNodes} visits";
         var a = info.Owner;
         _probeInfo.Text = $"Owner d{a.Depth} ({a.Local.X}, {a.Local.Y}, {a.Local.Z})   |   Prevailing {Vector(info.Prevailing)}   |   Resolved {Vector(info.Velocity)}   |   " +
             (info.Total == 0 ? "Implicit at sample" : $"Deepest operation d{steps[info.Total - 1].Depth}");
@@ -307,11 +349,11 @@ internal sealed partial class LocalFlowLab
         return Point(uv.X, uv.Y, _slice.Value, _plane.Selected);
     }
 
-    private static Vector2 Projection(DomainPoint point, int plane) => plane switch
+    private static (double X, double Y) Projection(DomainPoint point, int plane) => plane switch
     {
-        0 => new((float)((point.X + 64) / 64), (float)(point.Z / 128)),
-        1 => new((float)((point.X + 64) / 64), (float)(1 - point.Y / 32)),
-        _ => new((float)(point.Z / 128), (float)(1 - point.Y / 32))
+        0 => ((point.X + 64) / 64, point.Z / 128),
+        1 => ((point.X + 64) / 64, 1 - point.Y / 32),
+        _ => (point.Z / 128, 1 - point.Y / 32)
     };
 
     private static DomainPoint Point(double s, double t, double fixedAxis, int plane)
@@ -360,5 +402,50 @@ internal sealed partial class LocalFlowLab
         var control = new OptionButton();
         foreach (string label in labels) control.AddItem(label);
         return control;
+    }
+
+    private sealed partial class RoutePlot : Control
+    {
+        private static readonly Color Ink = new("#dce9f4"), Tick = new("#495872"), Prefix = new("#73d8c8"), Miss = new("#dc8a72");
+        private int _explicitCount, _compressedCount, _owner, _max;
+        public FlowRouteStep[] Explicit { get; } = new FlowRouteStep[31];
+        public FlowRouteStep[] Compressed { get; } = new FlowRouteStep[31];
+
+        public RoutePlot() => CustomMinimumSize = new Vector2(0, 48);
+
+        public void Set(int explicitCount, int compressedCount, int owner, int max)
+        {
+            (_explicitCount, _compressedCount, _owner, _max) = (explicitCount, compressedCount, owner, max);
+            QueueRedraw();
+        }
+
+        public override void _Draw()
+        {
+            var font = GetThemeDefaultFont();
+            DrawString(font, new(0, 15), "Explicit", fontSize: 13, modulate: Ink);
+            DrawString(font, new(0, 37), "Compressed", fontSize: 13, modulate: Ink);
+            Row(Explicit.AsSpan(0, _explicitCount), 11);
+            Row(Compressed.AsSpan(0, _compressedCount), 33);
+            DrawString(font, new(Size.X - 59, 14), $"d{_max}", fontSize: 12, modulate: Ink);
+        }
+
+        private void Row(ReadOnlySpan<FlowRouteStep> row, float y)
+        {
+            float left = 104, right = Size.X - 70;
+            float X(int depth) => left + (right - left) * (depth - _owner) / Math.Max(1, _max - _owner);
+            DrawLine(new(left, y), new(right, y), Tick, 1);
+            foreach (var step in row)
+            {
+                float start = X(step.Depth);
+                if (step.Kind is FlowRouteKind.PrefixHit or FlowRouteKind.PrefixMiss)
+                {
+                    DrawLine(new(start, y), new(X(step.EndDepth), y), step.Kind == FlowRouteKind.PrefixHit ? Prefix : Miss, 4);
+                    continue;
+                }
+                float radius = step.Kind is FlowRouteKind.Operation or FlowRouteKind.Branch ? 5 : 2;
+                var color = step.Kind == FlowRouteKind.Operation ? DeltaColor : step.Kind == FlowRouteKind.Branch ? AbsoluteColor : Ink;
+                DrawCircle(new(start, y), radius, color);
+            }
+        }
     }
 }

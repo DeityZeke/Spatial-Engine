@@ -1,14 +1,18 @@
 # Current state and handoff
 
-Updated 2026-12-12.
+Updated 2026-12-13.
 
 ## Last completed work
+
+AHFF.2A reaches review. The optional `LocalFlowLayout.Compressed` stores owner-local coordinate prefixes for operation-free single-child routes. Explicit remains the default. Compression preserves authored cells and per-step Float32 rounding through depth 30. The 65,536-owner scattered fixture fell from 28.50 MiB to 8.00 MiB live, and isolated depth-30 hits fell from about 108 ns to 40 ns. Dense authored fixtures retained the same backing with a small read penalty. [AHFF.2A report](../docs/AHFF.2A.md) · [Residuals quick start](../docs/AHFF-Residuals-QuickStart.md)
+
+After review, investigate compact parent-local branch records using the dense 4,096-cell control and sparse forks. Keep prefix encoding fixed for the first comparison. Directory lookup and copying remain separate costs at large owner counts, and whole-owner validation remains substantial for large dense owners.
 
 AHFF.1 reaches review. `LocalFlowField` adds exact owner-local Float3 deltas and absolute overrides at every logical depth through 30. Float32 rounds after each additive step. An absolute operation starts a new inherited value, including explicit calm. Removal keeps descendants and subtree clearing removes them. Compatible prevailing replacement preserves authored operations and shares immutable backing. [AHFF.1 report](../docs/AHFF.1.md) · [Residuals quick start](../docs/AHFF-Residuals-QuickStart.md)
 
 All 127 correctness groups, 168 local-flow workers and 54 frozen-control workers passed. In the 1,024-operation fixture, full reconstruction cost about 160 µs, owner-local reconstruction 17.3 µs, and a path-local edit 0.90 µs. A broad depth-30 operation used 288 B live, while one isolated depth-8 operation used 800 B. Dense backing was faster for traversal and crossed below sparse live backing between 64 and 1,024 authored leaves in the 4,096-cell density fixture.
 
-For AHFF.2 after review, start with a compressed singleton routing path bounded by explicit operations. Prove splits, removals and parent/source replacements preserve operation order and intent. Sibling merges, local precision selection and adaptive collapse remain independent investigations.
+AHFF.1 is the frozen explicit hierarchy baseline for AHFF.2A. Sibling merging, local precision selection and adaptive collapse remain independent investigations.
 
 AHFF.0 reaches review with headless `Spatial.Flow`, independent project and binary consumers, and the separate Godot **AHFF** tab. Global uniform sources and bounded factorized or full fields share signed lattice addressing. Ownership depth, maximum residual depth and consumer sampling depth are independent subject to coverage. Ownership refinement shares immutable backing without allocating cells. Float3 is the default, Signed18 is the compact direction-and-speed candidate, and packed velocity remains experimental. [AHFF.0 report](../docs/AHFF.0.md) · [Quick start](../docs/AHFF-QuickStart.md)
 

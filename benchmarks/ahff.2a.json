@@ -1,0 +1,41 @@
+{
+  "Checkpoint": "AHFF.2A",
+  "Baseline": "e6972ab57fd3b696291f4ba24955da1e0f663bc5",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 1100, "TotalSeconds": 1200 },
+  "Jobs": { "L01": "Local sampling", "L02": "Local bulk", "L03": "Local consumers", "L04": "Construction", "L05": "Replacement",
+    "T01": "Routing depth and misses", "T02": "Singleton backing", "T03": "Split and recompression", "T04": "Prefix encoding" },
+  "Campaign": [
+    { "Track": "routing-flow", "Scene": "path-0", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "path-1", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "path-3", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "path-8", "Sizes": [64, 1000, 10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "path-15", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "path-20", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "path-30", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "routing-flow", "Scene": "encoding-8", "Sizes": [10000], "Profiles": ["prefix"] },
+    { "Track": "routing-flow", "Scene": "encoding-30", "Sizes": [10000], "Profiles": ["prefix"] },
+    { "Track": "routing-flow", "Scene": "split-edits", "Sizes": [64], "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "empty", "Sizes": [10000], "Profiles": ["frozen-empty", "empty", "compressed"] },
+    { "Track": "local-flow", "Scene": "miss", "Sizes": [10000], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "owner-delta", "Sizes": [10000], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "owner-absolute", "Sizes": [10000], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "fine", "Sizes": [10000], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "deep", "Sizes": [10000], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "nested", "Sizes": [10000], "Profiles": ["frozen-local", "local", "compressed", "dense"] },
+    { "Track": "local-flow", "Scene": "coherent", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "shuffled", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "mixed", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "broad", "Sizes": [10000], "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "environment", "Sizes": [10000], "Profiles": ["local", "compressed", "dense"] },
+    { "Track": "local-flow", "Scene": "river", "Sizes": [10000, 100000], "Profiles": ["frozen-local", "compressed", "dense"] },
+    { "Track": "local-flow", "Scene": "clustered", "Sizes": [64, 1024, 65536], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "scattered", "Sizes": [64, 1024, 65536], "Profiles": ["frozen-local", "local", "compressed"] },
+    { "Track": "local-flow", "Scene": "density", "Sizes": [1, 64, 256, 1024, 4096], "Profiles": ["frozen-local", "local", "compressed", "dense"] },
+    { "Track": "local-flow", "Scene": "replacement", "Sizes": [64, 1024], "Profiles": ["frozen-local", "local", "compressed"] }
+  ],
+  "Runtime": [
+    { "Track": "routing-flow", "Scene": "path-30", "Size": 10000, "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "mixed", "Size": 10000, "Profiles": ["local", "compressed"] },
+    { "Track": "local-flow", "Scene": "density", "Size": 4096, "Profiles": ["local", "compressed", "dense"] }
+  ]
+}

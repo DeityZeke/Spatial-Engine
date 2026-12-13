@@ -23,7 +23,9 @@ internal sealed class LocalFlowDirectory
         return index < 0 ? null : bucket[index].Root;
     }
 
-    public static LocalFlowDirectory? Replace(LocalFlowDirectory? before, Dictionary<GridPoint, LocalFlowNode?> staged)
+    public int BucketSize(GridPoint key) => GetBucket(BucketOf(key))?.Length ?? 0;
+
+    public static LocalFlowDirectory? Replace(LocalFlowDirectory? before, Dictionary<GridPoint, LocalFlowNode?> staged, LocalFlowEditWork? work)
     {
         var changes = new Change[staged.Count];
         int length = 0;
@@ -40,6 +42,11 @@ internal sealed class LocalFlowDirectory
             while (end < changes.Length && changes[end].Bucket == index) end++;
             var oldBucket = before?.GetBucket(index) ?? [];
             var next = Merge(oldBucket, changes.AsSpan(offset, end - offset));
+            if (work is not null)
+            {
+                work.TouchedBuckets++;
+                work.ReplacedBucketEntries += next?.Length ?? 0;
+            }
             replacements[index] = next;
             count = checked(count - oldBucket.Length + (next?.Length ?? 0));
             ulong bit = 1UL << index;

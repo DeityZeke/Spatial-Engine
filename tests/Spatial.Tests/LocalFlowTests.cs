@@ -4,12 +4,13 @@ using SpatialLab.Flow;
 
 internal static class LocalFlowTests
 {
-    public static void Precedence()
+    public static void Precedence() => Precedence(LocalFlowLayout.Explicit);
+    internal static void Precedence(LocalFlowLayout layout)
     {
         var lattice = new DomainLattice(9, 8, 6, 7);
         var root = new CellAddress(new(-1, 0, 1), default, 0);
         var p = new FlowField(FlowSource.Uniform(lattice, new(10, 0, 0), root), 2, 8, 8);
-        var empty = new LocalFlowField(p);
+        var empty = new LocalFlowField(p, layout);
         var owner = new CellAddress(root.Root, new(2, 1, 3), 2);
         var child = lattice.GetChild(owner, 6);
         var calm = lattice.GetChild(child, 3);
@@ -59,7 +60,8 @@ internal static class LocalFlowTests
         Check.Equal(p.SampleAtCenter(owner), zeroDelta.SampleAtCenter(owner));
     }
 
-    public static void ReplacementAndSampling()
+    public static void ReplacementAndSampling() => ReplacementAndSampling(LocalFlowLayout.Explicit);
+    internal static void ReplacementAndSampling(LocalFlowLayout layout)
     {
         var lattice = new DomainLattice(9, 6, 5, 8);
         var region = new CellAddress(new(-1, 0, 1), new(1, 1, 1), 1);
@@ -70,7 +72,7 @@ internal static class LocalFlowTests
         var prevailing = new FlowField(FlowSource.Uniform(lattice, new(10, 0, 0), region), 2, 8, 8);
         var aOwner = prevailing.ResolveOwnership(a);
         var bOwner = prevailing.ResolveOwnership(b);
-        var old = new LocalFlowField(prevailing).SetDelta(aOwner, new(-4, 0, 0)).SetAbsolute(bOwner, new(2, 0, 0));
+        var old = new LocalFlowField(prevailing, layout).SetDelta(aOwner, new(-4, 0, 0)).SetAbsolute(bOwner, new(2, 0, 0));
         var replacement = prevailing.WithSource(FlowSource.Uniform(lattice, new(15, 0, 0)));
         var current = old.WithPrevailing(replacement);
         Check.Equal(new Vector3(6, 0, 0), old.Sample(a));
@@ -116,22 +118,25 @@ internal static class LocalFlowTests
         Check.Equal(Vector3.One, output[1]);
     }
 
-    public static void NumericsAndDeepAddressing()
+    public static void NumericsAndDeepAddressing() => NumericsAndDeepAddressing(LocalFlowLayout.Explicit);
+    internal static void NumericsAndDeepAddressing(LocalFlowLayout layout)
     {
         var lattice = new DomainLattice(30, 8, 5, 10);
         var fineIndex = new GridPoint(DomainLattice.MinFinestCoordinate, DomainLattice.MaxFinestCoordinateExclusive - 1, -1);
         var address = lattice.ResolveFinest(fineIndex, 30);
         var p = new FlowField(FlowSource.Uniform(lattice, new(16777216, 0, 0)), 0, 30, 30);
-        var implicitField = new LocalFlowField(p);
+        var implicitField = new LocalFlowField(p, layout);
         var owner = p.ResolveOwnership(fineIndex);
         var nearParent = lattice.ResolveFinest(fineIndex, 29);
         var deep = implicitField.SetDelta(owner, Vector3.UnitX).SetDelta(nearParent, Vector3.UnitX).SetDelta(address, new(-16777216, 0, 0));
         Check.Equal(Vector3.Zero, deep.SampleAtCenter(address));
         Check.Equal(new Vector3(16777216, 0, 0), deep.SampleAtCenter(lattice.ResolveFinest(fineIndex with { X = fineIndex.X + 1 }, 30)));
         var backing = LocalFlowField.MeasureStorage([deep]);
-        Check.Equal(28L, backing.RoutingNodes);
+        bool compressed = layout == LocalFlowLayout.Compressed;
+        Check.Equal(compressed ? 0L : 28L, backing.RoutingNodes);
+        Check.Equal(compressed ? 28L : 0L, backing.SkippedLevels);
         Check.Equal(3L, backing.OperationNodes);
-        Check.Equal(30L, backing.ChildReferences);
+        Check.Equal(compressed ? 2L : 30L, backing.ChildReferences);
         Check.Equal(0L, LocalFlowField.MeasureStorage([implicitField]).OwnerEntries);
         var sign = deep.SetAbsolute(owner, new(-0f, 0, 0));
         Check.Equal(int.MinValue, BitConverter.SingleToInt32Bits(sign.SampleAtCenter(owner).X));
@@ -139,7 +144,7 @@ internal static class LocalFlowTests
         Check.Equal(0, BitConverter.SingleToInt32Bits(opposite.SampleAtCenter(owner).X));
         Check.Throws<ArgumentOutOfRangeException>(() => deep.SetDelta(address, new(float.NaN, 0, 0)));
         var magnitude = new Vector3(float.MaxValue, 0, 0);
-        var large = new LocalFlowField(p.WithSource(FlowSource.Uniform(lattice, magnitude)));
+        var large = new LocalFlowField(p.WithSource(FlowSource.Uniform(lattice, magnitude)), layout);
         Check.Throws<OverflowException>(() => large.SetDelta(address, magnitude));
         var valid = large.Apply([new(address, FlowEditKind.SetDelta, magnitude), new(address, FlowEditKind.SetAbsolute, -magnitude)]);
         Check.Equal(-magnitude, valid.SampleAtCenter(address));
@@ -153,12 +158,13 @@ internal static class LocalFlowTests
         Check.Equal(0, all.ClearSubtree(owner).OwnerCount);
     }
 
-    public static void Randomized()
+    public static void Randomized() => Randomized(LocalFlowLayout.Explicit);
+    internal static void Randomized(LocalFlowLayout layout)
     {
         const int depth = 5;
         var lattice = new DomainLattice(depth, 5, 4, 7);
         var prev = new FlowField(FlowSource.Uniform(lattice, new(4, -2, 8)), 1, depth, depth);
-        var field = new LocalFlowField(prev);
+        var field = new LocalFlowField(prev, layout);
         var map = new Dictionary<CellAddress, FlowEdit>();
         var random = new Random(1704);
         var history = new List<(LocalFlowField View, Dictionary<CellAddress, FlowEdit> Map)>();
@@ -211,13 +217,14 @@ internal static class LocalFlowTests
         }
     }
 
-    public static void Concurrent()
+    public static void Concurrent() => Concurrent(LocalFlowLayout.Explicit);
+    internal static void Concurrent(LocalFlowLayout layout)
     {
         var lattice = new DomainLattice(9, 5, 6, 7);
         var p = new FlowField(FlowSource.Uniform(lattice, Vector3.UnitZ), 2, 8, 8);
         var a = new CellAddress(new(-1, 0, 0), new(1, 1, 1), 2);
         var b = new CellAddress(new(197, -27, 1), new(1, 1, 1), 2);
-        var old = new LocalFlowField(p).SetAbsolute(a, Vector3.UnitX).SetDelta(b, Vector3.UnitX);
+        var old = new LocalFlowField(p, layout).SetAbsolute(a, Vector3.UnitX).SetDelta(b, Vector3.UnitX);
         var aPoint = lattice.GetCenter(a);
         var bPoint = lattice.GetCenter(b);
         var current = old;

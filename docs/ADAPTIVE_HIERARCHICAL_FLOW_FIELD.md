@@ -1,6 +1,6 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** AHFF.0 is accepted. AHFF.1 is implemented and ready for review.
+**Status:** AHFF.0 and AHFF.1 are accepted. AHFF.2A is implemented and ready for review.
 
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
 **Suggested project location:** `PROJECT_MEMORY/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md`  
@@ -22,7 +22,10 @@ Keep regional context depth, residual maximum depth, direction precision, veloci
 |---|---|
 | AHFF.0 | Prevailing representation, encoding and spatial contracts |
 | AHFF.1 | Sparse hierarchical overrides and residuals |
-| AHFF.2 | Adaptive accuracy, merging and compression |
+| AHFF.2A | Exact routing-path compression |
+| AHFF.2B | Compact branches and terminal representations |
+| AHFF.2C | Value encoding and exact information sharing |
+| AHFF.2D | Adaptive accuracy, approximate merging and residual collapse |
 | AHFF.3 | Staging, publication and independent consumers |
 | AHFF.4 | Optional local flow evolution and cross-region transport |
 | AHFF.5 | Occupancy-aware airflow |
@@ -36,6 +39,10 @@ Each checkpoint requires its own review and authorization.
 An owner may contain a sparse hierarchy of exact Float3 operations. A missing operation inherits, an additive operation modifies the incoming velocity, and an absolute operation replaces it. Absolute calm remains explicit. Apply operations in increasing logical depth with one Float32 rounding per addition. Every materialized intermediate velocity must be finite.
 
 An edit replaces the operation at its address. Removal preserves finer operations. Clearing a subtree removes every explicit operation in its region. Compatible prevailing replacement preserves the operation tree and validates the new inherited values. Earlier views retain their original authority and backing. Owner partitions with active local operations require explicit migration if their depth changes, which belongs to separate research. [AHFF.1 report](AHFF.1.md) · [Local operations quick start](AHFF-Residuals-QuickStart.md)
+
+### AHFF.2A exact routing compression
+
+An optional compressed layout represents operation-free single-child routing with owner-local coordinate prefixes and an endpoint at its original logical depth. Authored operations and branching junctions remain explicit boundaries. Prefix mismatch restores the inherited result. Immutable insertion splits at the first divergent or authored depth, and removal can rejoin adjacent routing prefixes. The explicit layout remains the default. Sparse paths save substantial backing and traversal, while dense and shallow fixtures keep the same operation structure and show read penalties. [AHFF.2A report](AHFF.2A.md)
 
 ---
 

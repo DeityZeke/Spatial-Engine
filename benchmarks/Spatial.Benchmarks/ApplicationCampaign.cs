@@ -46,6 +46,8 @@ internal sealed partial class Campaign
             MeasurePrevailingFlow(rows, profile, size, scene);
         else if (track == "local-flow")
             MeasureLocalFlow(rows, profile, size, scene);
+        else if (track == "routing-flow")
+            MeasureRoutingFlow(rows, profile, size, scene);
         else
             throw new ArgumentException($"Unknown application track {track}.");
 
