@@ -2,6 +2,8 @@
 
 SpatialLab is a headless sparse spatial kernel with a separate Godot laboratory. It compares explicit brick and tree storage with native uniform and inherited voxel authority. The kernel supports signed lattice addressing, immutable publications, bounded region and ray proofs, and optional aggregate observations. R1.7G3 completes the representation and correctness review for the provisional R1.8 foundation. See the [G3 review and configuration guide](docs/R1.7G3.md), [project proposal](SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) and [project memory](PROJECT_MEMORY/README.md).
 
+The Design Reference describes the project's enduring direction. The Adaptive Operating Band describes proposed research. Project memory tracks implementation and decisions, and checkpoint reports link to the measured evidence. [Design Reference](SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [Project memory](PROJECT_MEMORY/README.md)
+
 ## Build and test
 
 Run from the repository root with .NET SDK 11.0.101.
@@ -13,7 +15,7 @@ dotnet run --project tests/Spatial.Tests/Spatial.Tests.csproj -c Release --no-bu
 
 The test executable reports grouped checks and exits nonzero on failure. The headless solution builds the core, independent reference, tests and benchmarks with the base .NET SDK. The Godot viewer is a separate build.
 
-The optional headless `Spatial.Flow` project provides immutable prevailing flow and exact sparse local velocity operations over the shared lattice. The Godot **AHFF** tab exposes prevailing encodings and owner-local editing. [Prevailing quick start](docs/AHFF-QuickStart.md) · [Local flow quick start](docs/AHFF-Residuals-QuickStart.md) · [AHFF.1 report](docs/AHFF.1.md)
+The optional headless `Spatial.Flow` project provides immutable prevailing flow and exact sparse local velocity operations over the shared lattice. The Godot **AHFF** tab exposes prevailing encodings and owner-local editing. AHFF.2B compares exact direct records, owner-local depth masks and compact bounded storage. [Prevailing quick start](docs/AHFF-QuickStart.md) · [Local flow quick start](docs/AHFF-Residuals-QuickStart.md) · [AHFF.2B report](docs/AHFF.2B.md)
 
 ## Benchmark
 

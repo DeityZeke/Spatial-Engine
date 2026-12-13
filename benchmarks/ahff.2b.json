@@ -1,0 +1,19 @@
+{
+  "Checkpoint": "AHFF.2B",
+  "Baseline": "de90099eee0a5f6d37bced6afd6d952580e84e9a",
+  "Limits": { "WorkerSeconds": 90, "WorkingSetMiB": 950, "TotalSeconds": 900 },
+  "Jobs": { "P01": "Build and backing", "P02": "Validated point and bulk", "P03": "Authored iteration", "P04": "Immutable edits and retention", "P05": "Showcase consumer" },
+  "Campaign": [
+    { "Track": "direct-flow", "Scene": "showcase", "Sizes": [1,2,4,8,16,32,64,128], "Profiles": ["compressed","scan","mask"] },
+    { "Track": "direct-flow", "Scene": "showcase", "Sizes": [1,16], "Profiles": ["explicit","compact"] },
+    { "Track": "direct-flow", "Scene": "showcase", "Sizes": [64], "Profiles": ["compact"] },
+    { "Track": "direct-flow", "Scene": "anisotropic", "Sizes": [32], "Profiles": ["compressed","scan","mask"] },
+    { "Track": "direct-flow", "Scene": "depth30", "Sizes": [1,8], "Profiles": ["compressed","scan","mask"] },
+    { "Track": "direct-flow", "Scene": "scattered", "Sizes": [65536], "Profiles": ["compressed","scan"] },
+    { "Track": "direct-flow", "Scene": "dense", "Sizes": [4096], "Profiles": ["compressed","mask","compact","dense"] }
+  ],
+  "Runtime": [
+    { "Track": "direct-flow", "Scene": "showcase", "Size": 16, "Profiles": ["compressed","mask","compact"] },
+    { "Track": "direct-flow", "Scene": "showcase", "Size": 1, "Profiles": ["compressed","scan"] }
+  ]
+}

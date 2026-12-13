@@ -1,6 +1,6 @@
 # SpatialLab project memory
 
-Start with [Current state and handoff](HANDOFF.md) when resuming work. These notes preserve design rationale, small test cases, open questions and local setup details across conversations. The [v0.5 proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) is the current design and scope reference. Earlier revisions are available as [v0.4](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.4.md) and [v0.3](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.3.md).
+Start with the handoff when resuming work. Project memory records the current implementation, decisions, small test cases and local setup details. The Design Reference describes enduring project direction, the Adaptive Operating Band describes proposed research, and checkpoint reports contain measured evidence. The original project scope is preserved in the v0.5 proposal and its earlier revisions. [Current state and handoff](HANDOFF.md) · [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [v0.4](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.4.md) · [v0.3](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.3.md)
 
 | Note | Purpose |
 |---|---|
@@ -12,8 +12,8 @@ Start with [Current state and handoff](HANDOFF.md) when resuming work. These not
 | [Hierarchical arena-backed storage](HIERARCHICAL_ARENA_STORAGE.md) | Optional future storage, allocation, versioning and change-stream feasibility experiments |
 | [Context-derived exact spatial encoding](CONTEXT_DERIVED_ENCODING.md) | Relative positions, exact summary widths, axis projections, compact descriptors, boundaries and prepared ranges |
 | [Hierarchical component composition](COMPONENT_COMPOSITION.md) | R2/R3 component condensation, relative storage, rebasing and aggregate cache dependencies |
-| [Adaptive Hierarchical Flow Field](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) | [AHFF.0 prevailing flow](../docs/AHFF.0.md), [AHFF.1 local operations](../docs/AHFF.1.md) and [AHFF.2A exact routing compression](../docs/AHFF.2A.md) |
+| [Adaptive Hierarchical Flow Field](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md) | [AHFF.0 prevailing flow](../docs/AHFF.0.md), [AHFF.1 local operations](../docs/AHFF.1.md), [AHFF.2A exact routing compression](../docs/AHFF.2A.md) and [AHFF.2B direct records](../docs/AHFF.2B.md) |
 
 Update these notes after a material decision, completed checkpoint, useful experiment or change in local setup. Preserve the rationale and link to the relevant proposal, fixture, report or commit when available. Label estimates and ideas separately from measurements. If a decision changes, record the reason so the next review can recover the history.
 
-Last updated 2026-12-12.
+Last updated 2026-12-13.

@@ -276,7 +276,13 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Keep exact structural compression opt-in. Store three owner-local coordinate prefixes plus their logical length. Keep authored operations and branching junctions as endpoints. Support every logical depth through 30 with the AHFF.1 edit and numerical contracts.
 - Split at an authored ancestor or the first divergent child without materializing the existing route. Recombine single-child routing after removal, while sharing untouched endpoint references and directory buckets.
 - Keep the AHFF.1 explicit layout as the default and frozen control. Long isolated and scattered paths justify compression. Dense and shallow workloads can keep explicit routing and avoid the additional path test.
-- Evaluate compact branching as a separate representation experiment. Keep directory replacements, whole-owner finite validation, float precision and approximate collapse independently attributable. [AHFF.2A report](../docs/AHFF.2A.md)
+- Keep directory replacements, whole-owner finite validation, float precision and approximate collapse independently attributable. [AHFF.2A report](../docs/AHFF.2A.md)
+
+## AHFF.2B decisions pending review
+
+- Keep exact inline and contiguous records internal. The depth mask records actual authored depths for one owner. Logical eligibility and spatial applicability still follow the configured bounds and exact addresses.
+- Keep direct iteration as an authored-information operation. Effective coverage and simulation-unit iteration require their own semantics.
+- Preserve the public hierarchy choices. The direct representations reduced live memory, while hierarchy path reuse reduced immutable edit and historical costs. Measure a small active workload before selecting a compact branch or validation experiment. [AHFF.2B evidence](../docs/AHFF.2B.md)
 
 ## Open implementation decisions
 

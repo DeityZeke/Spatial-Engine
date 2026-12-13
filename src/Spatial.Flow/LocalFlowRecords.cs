@@ -242,6 +242,8 @@ internal sealed class LocalFlowValue(FlowOperationKind kind, Vector3 value, byte
     public readonly FlowOperationKind Kind = kind;
     public readonly Vector3 Value = value;
 
-    public Vector3 Compose(Vector3 inherited) => Kind == FlowOperationKind.Absolute ? Value : new(
-        inherited.X + Value.X, inherited.Y + Value.Y, inherited.Z + Value.Z);
+    public Vector3 Compose(Vector3 inherited) => Compose(Kind, Value, inherited);
+
+    internal static Vector3 Compose(FlowOperationKind kind, Vector3 value, Vector3 inherited) =>
+        kind == FlowOperationKind.Absolute ? value : new(inherited.X + value.X, inherited.Y + value.Y, inherited.Z + value.Z);
 }

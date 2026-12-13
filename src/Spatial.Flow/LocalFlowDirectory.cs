@@ -3,11 +3,11 @@ using System.Numerics;
 namespace SpatialLab.Flow;
 
 /// <summary>Immutable sparse buckets of signed owner keys. Only touched buckets are rebuilt.</summary>
-internal sealed class LocalFlowDirectory
+internal sealed class LocalFlowDirectory<T>
 {
     private const int BucketCount = 64;
-    internal readonly record struct Entry(GridPoint Key, LocalFlowNode Root);
-    private readonly record struct Change(int Bucket, GridPoint Key, LocalFlowNode? Root);
+    internal readonly record struct Entry(GridPoint Key, T Root);
+    private readonly record struct Change(int Bucket, GridPoint Key, T Root);
 
     public readonly ulong Mask;
     public readonly Entry[][] Buckets;
@@ -15,17 +15,18 @@ internal sealed class LocalFlowDirectory
 
     private LocalFlowDirectory(ulong mask, Entry[][] buckets, int count) => (Mask, Buckets, Count) = (mask, buckets, count);
 
-    public LocalFlowNode? Get(GridPoint key)
+    public T Get(GridPoint key)
     {
         var bucket = GetBucket(BucketOf(key));
-        if (bucket is null) return null;
+        if (bucket is null) return default!;
         int index = Find(bucket, key);
-        return index < 0 ? null : bucket[index].Root;
+        return index < 0 ? default! : bucket[index].Root;
     }
 
     public int BucketSize(GridPoint key) => GetBucket(BucketOf(key))?.Length ?? 0;
 
-    public static LocalFlowDirectory? Replace(LocalFlowDirectory? before, Dictionary<GridPoint, LocalFlowNode?> staged, LocalFlowEditWork? work)
+    public static LocalFlowDirectory<T>? Replace(LocalFlowDirectory<T>? before, Dictionary<GridPoint, T> staged,
+        Predicate<T> present, LocalFlowEditWork? work = null)
     {
         var changes = new Change[staged.Count];
         int length = 0;
@@ -41,7 +42,7 @@ internal sealed class LocalFlowDirectory
             int end = offset + 1;
             while (end < changes.Length && changes[end].Bucket == index) end++;
             var oldBucket = before?.GetBucket(index) ?? [];
-            var next = Merge(oldBucket, changes.AsSpan(offset, end - offset));
+            var next = Merge(oldBucket, changes.AsSpan(offset, end - offset), present);
             if (work is not null)
             {
                 work.TouchedBuckets++;
@@ -72,14 +73,15 @@ internal sealed class LocalFlowDirectory
         return (Mask & bit) == 0 ? null : Buckets[BitOperations.PopCount(Mask & (bit - 1))];
     }
 
-    private static Entry[]? Merge(Entry[] before, ReadOnlySpan<Change> changes)
+    private static Entry[]? Merge(Entry[] before, ReadOnlySpan<Change> changes, Predicate<T> present)
     {
         int size = before.Length;
         foreach (var change in changes)
         {
             bool existed = Find(before, change.Key) >= 0;
-            if (change.Root is null && existed) size--;
-            if (change.Root is not null && !existed) size++;
+            bool remains = present(change.Root);
+            if (!remains && existed) size--;
+            if (remains && !existed) size++;
         }
         if (size == 0) return null;
         var result = new Entry[size];
@@ -89,7 +91,7 @@ internal sealed class LocalFlowDirectory
             while (oldIndex < before.Length && Compare(before[oldIndex].Key, change.Key) < 0)
                 result[resultIndex++] = before[oldIndex++];
             if (oldIndex < before.Length && before[oldIndex].Key == change.Key) oldIndex++;
-            if (change.Root is { } root) result[resultIndex++] = new(change.Key, root);
+            if (present(change.Root)) result[resultIndex++] = new(change.Key, change.Root);
         }
         before.AsSpan(oldIndex).CopyTo(result.AsSpan(resultIndex));
         return result;

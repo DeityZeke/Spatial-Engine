@@ -1,6 +1,6 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** AHFF.0 and AHFF.1 are accepted. AHFF.2A is implemented and ready for review.
+**Status:** AHFF.0 through AHFF.2A are accepted. AHFF.2B is implemented and ready for review.
 
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
 **Suggested project location:** `PROJECT_MEMORY/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md`  
@@ -23,7 +23,7 @@ Keep regional context depth, residual maximum depth, direction precision, veloci
 | AHFF.0 | Prevailing representation, encoding and spatial contracts |
 | AHFF.1 | Sparse hierarchical overrides and residuals |
 | AHFF.2A | Exact routing-path compression |
-| AHFF.2B | Compact branches and terminal representations |
+| AHFF.2B | Direct records, operating depth masks and consumer-bounded addresses |
 | AHFF.2C | Value encoding and exact information sharing |
 | AHFF.2D | Adaptive accuracy, approximate merging and residual collapse |
 | AHFF.3 | Staging, publication and independent consumers |
@@ -43,6 +43,10 @@ An edit replaces the operation at its address. Removal preserves finer operation
 ### AHFF.2A exact routing compression
 
 An optional compressed layout represents operation-free single-child routing with owner-local coordinate prefixes and an endpoint at its original logical depth. Authored operations and branching junctions remain explicit boundaries. Prefix mismatch restores the inherited result. Immutable insertion splits at the first divergent or authored depth, and removal can rejoin adjacent routing prefixes. The explicit layout remains the default. Sparse paths save substantial backing and traversal, while dense and shallow fixtures keep the same operation structure and show read penalties. [AHFF.2A report](AHFF.2A.md)
+
+### AHFF.2B direct records and depth masks
+
+The internal comparison stores singletons inline and multiple authored operations in immutable ranges. An owner-local mask supplies populated logical depths for indexed point lookup. A compact exact key covers up to four refinements of the owner, including the 16 m to 1 m showcase. These layouts saved live memory and sped up authored iteration within busy owners. The hierarchies led the complete static tracer workload and shared more backing across edits to busy owners. Compact branching remains independently justified research. [AHFF.2B report](AHFF.2B.md) · [Adaptive Operating Band proposal](SPATIALLAB_ADAPTIVE_OPERATING_BAND.md)
 
 ---
 

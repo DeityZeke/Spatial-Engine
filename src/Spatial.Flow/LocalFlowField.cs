@@ -6,7 +6,7 @@ namespace SpatialLab.Flow;
 /// <summary>An immutable prevailing configuration and its sparse, owner-local velocity operations.</summary>
 public sealed class LocalFlowField
 {
-    private readonly LocalFlowDirectory? _owners;
+    private readonly LocalFlowDirectory<LocalFlowNode?>? _owners;
     private readonly LatticeQuantizer _quantizer;
     private readonly int _pathBits;
 
@@ -17,7 +17,7 @@ public sealed class LocalFlowField
         ArgumentOutOfRangeException.ThrowIfGreaterThan((uint)layout, (uint)LocalFlowLayout.Compressed);
     }
 
-    private LocalFlowField(FlowField prevailing, LocalFlowDirectory? owners, LocalFlowLayout layout)
+    private LocalFlowField(FlowField prevailing, LocalFlowDirectory<LocalFlowNode?>? owners, LocalFlowLayout layout)
     {
         Prevailing = prevailing;
         Layout = layout;
@@ -78,14 +78,16 @@ public sealed class LocalFlowField
         long start = work is null ? 0 : Stopwatch.GetTimestamp();
         foreach (var (key, root) in staged)
             if (root is not null) ValidateOwner(Prevailing, key, root, work);
-        if (work is null) return new(Prevailing, LocalFlowDirectory.Replace(_owners, staged, null), Layout);
+        if (work is null) return new(Prevailing, LocalFlowDirectory<LocalFlowNode?>.Replace(_owners, staged, Present), Layout);
         work.ValidationTicks = Stopwatch.GetTimestamp() - start;
         long allocated = GC.GetAllocatedBytesForCurrentThread();
         start = Stopwatch.GetTimestamp();
-        var directory = LocalFlowDirectory.Replace(_owners, staged, work);
+        var directory = LocalFlowDirectory<LocalFlowNode?>.Replace(_owners, staged, Present, work);
         work.DirectoryTicks = Stopwatch.GetTimestamp() - start;
         work.DirectoryAllocatedBytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
         return new(Prevailing, directory, Layout);
+
+        static bool Present(LocalFlowNode? root) => root is not null;
     }
 
     public LocalFlowField WithSamplingDepth(int depth) => depth == Prevailing.SamplingDepth ? this : new(Prevailing.WithSamplingDepth(depth), _owners, Layout);
@@ -105,7 +107,7 @@ public sealed class LocalFlowField
                 throw new ArgumentException("A different ownership partition requires migration.", nameof(replacement));
             foreach (var bucket in _owners.Buckets)
             foreach (var entry in bucket)
-                ValidateOwner(replacement, entry.Key, entry.Root);
+                ValidateOwner(replacement, entry.Key, entry.Root!);
         }
         return new(replacement, _owners, Layout);
     }
@@ -237,7 +239,7 @@ public sealed class LocalFlowField
                 if (!unique.Add(bucket)) continue;
                 buckets++;
                 entries += bucket.Length;
-                foreach (var entry in bucket) Count(entry.Root);
+                foreach (var entry in bucket) Count(entry.Root!);
             }
         }
         return new(fields, directories, buckets, bucketReferences, entries, routing, values, arrays, references)
@@ -263,6 +265,36 @@ public sealed class LocalFlowField
             arrays++;
             references += children.Length;
             foreach (var child in children) Count(child);
+        }
+    }
+
+    // Diagnostic/consumer experiment over authored operations, including overlapping parents and children.
+    internal void VisitOperations(Action<CellAddress, FlowOperationKind, Vector3> emit)
+    {
+        if (_owners is null) return;
+        foreach (var bucket in _owners.Buckets)
+        foreach (var entry in bucket)
+            Visit(entry.Root!, OwnerAddress(entry.Key, Prevailing.OwnershipDepth), emit);
+
+        static void Visit(LocalFlowNode node, CellAddress address, Action<CellAddress, FlowOperationKind, Vector3> emit)
+        {
+            if (node is LocalFlowPath path)
+            {
+                var p = path.Prefix;
+                var local = address.Local;
+                Visit(path.Endpoint, new(address.Root, new((local.X << p.Length) + p.X,
+                    (local.Y << p.Length) + p.Y, (local.Z << p.Length) + p.Z), address.Depth + p.Length), emit);
+                return;
+            }
+            if (node is LocalFlowValue operation) emit(address, operation.Kind, operation.Value);
+            int index = 0;
+            for (uint children = node.Mask; children != 0; children &= children - 1)
+            {
+                int octant = BitOperations.TrailingZeroCount(children);
+                var local = address.Local;
+                Visit(node.Children![index++], new(address.Root, new((local.X << 1) + (octant & 1),
+                    (local.Y << 1) + ((octant >> 1) & 1), (local.Z << 1) + (octant >> 2)), address.Depth + 1), emit);
+            }
         }
     }
 
@@ -330,16 +362,16 @@ public sealed class LocalFlowField
         }
     }
 
-    private static GridPoint OwnerKey(CellAddress owner) => new((owner.Root.X << owner.Depth) + owner.Local.X,
+    internal static GridPoint OwnerKey(CellAddress owner) => new((owner.Root.X << owner.Depth) + owner.Local.X,
         (owner.Root.Y << owner.Depth) + owner.Local.Y, (owner.Root.Z << owner.Depth) + owner.Local.Z);
 
-    private static CellAddress OwnerAddress(GridPoint key, int depth)
+    internal static CellAddress OwnerAddress(GridPoint key, int depth)
     {
         long mask = (1L << depth) - 1;
         return new(Shift(key, depth), new(key.X & mask, key.Y & mask, key.Z & mask), depth);
     }
 
-    private static GridPoint Shift(GridPoint value, int bits) => new(value.X >> bits, value.Y >> bits, value.Z >> bits);
+    internal static GridPoint Shift(GridPoint value, int bits) => new(value.X >> bits, value.Y >> bits, value.Z >> bits);
 
     private static void CheckCapacity(int input, int output)
     {
