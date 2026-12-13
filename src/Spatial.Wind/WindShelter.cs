@@ -114,6 +114,18 @@ public sealed class WindShelter
         return state == WindShelterState.Queried ? Apply(velocity, Observe(Origin(position), direction)) : Bypass(velocity, state);
     }
 
+    internal WindShelterSample SampleAtTimeTracked(DomainPoint position, double time, ref WindShelterWork work)
+    {
+        work.WindSamples++;
+        var velocity = ReadWind(position, time);
+        var state = GetDirection(velocity, out var direction);
+        if (state != WindShelterState.Queried) return Bypass(velocity, state);
+        work.RayQueries++;
+        var evidence = WindShelterLayer.Observe<WindShelterLayer.Tracked>(this, Origin(position), direction, ref work);
+        WindShelterLayer.Count(evidence, ref work);
+        return Apply(velocity, evidence);
+    }
+
     internal Vector3 ReadWind(DomainPoint position, double time) => BaseSampling == WindSampling.Direct
         ? Wind.Source.Read(position, time)
         : WindField.ReadQuantized(Wind.Source, _windQuantizer, position, time);

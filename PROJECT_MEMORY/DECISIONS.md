@@ -251,6 +251,12 @@ This note records decisions carried forward into [v0.5](../SPATIAL_ENGINE_PROJEC
 - Preserve independent spatial depth and use a contextual XYZ partition for preparation. Both geometry origins must be discrete. Final velocity also uses the applicable discrete source partition or constant-source equivalence. Refill final values across compatible time changes while retaining proof or correction plans.
 - Keep final velocity, correction, evidence and direct evaluation separately measurable. Explicitly hold wind time and occupancy publication independently. Use conservative publication invalidation until downstream query footprints justify narrower dependencies. [R2.3 report](../docs/R2.3.md)
 
+## R2.4 decisions
+
+- Keep current source time and acquired occupancy as independent defaults. Treat coarse clock ULPs as numerical limits and preserve directional proof when a path reaches the signed lattice boundary.
+- Keep single-direction preparation for shared direction and bounded exact per-cell preparation for spatially varying discrete wind. Preserve separate direction, coverage, replacement and final-hit counters. Optimize using measured geometry partition and coverage choices.
+- Freeze the independently usable query-driven wind component and preserve source, integration, geometry, publication and history evidence for separate AHFF comparisons. [R2.4 report](../docs/R2.4.md) · [Comparison corpus](../docs/Wind-Baseline-Corpus.md)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

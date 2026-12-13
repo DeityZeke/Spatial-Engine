@@ -10,7 +10,7 @@ internal sealed partial class WindShelterLab
     private const int Width = 64;
     private static readonly DomainLattice Lattice = new(9, 9, 9, 9);
     private static readonly Color Clear = new("#70DACA"), Sheltered = new("#FDB96F"), Unknown = new("#D2A4FA"), Solid = new("#697D9B");
-    private readonly OptionButton _scene = Choices(["Opening", "Finite wall", "Enclosure", "Unavailable", "Roof and floor", "Blocked route"], 0);
+    private readonly OptionButton _scene = Choices(["Opening", "Finite wall", "Enclosure", "Unavailable", "Roof and floor", "Blocked route", "Courtyard"], 0);
     private readonly OptionButton _source = Choices(["Constant", "Procedural", "Texture"], 0);
     private readonly OptionButton _backing = Choices(["16²", "64²", "256²"], 1);
     private readonly OptionButton _processing = Choices(["Direct", "Dense layer", "On-demand layer"], 2);
@@ -22,13 +22,15 @@ internal sealed partial class WindShelterLab
     private readonly SpinBox _depth = Spin(0, 9, 3, 1), _shelterDepth = Spin(0, 9, 7, 1), _inspection = Spin(0, 9, 9, 1);
     private readonly SpinBox _distance = Spin(0, 128, 28, 1), _multiplier = Spin(0, 1, .18, .01), _height = Spin(0, 15, 2.5, .5);
     private readonly SpinBox _time = Spin(-10000, 10000, 0, .01);
+    private readonly SpinBox _rate = Spin(0, 8, 1, .25);
     private readonly Button _stage = new() { Text = "Stage open" }, _publish = new() { Text = "Publish" }, _play = new() { Text = "Play" };
     private readonly Label _metrics = new(), _context = new(), _probeText = new();
     private readonly ShelterPlot _base = new(), _influenced = new();
     private readonly ShelterPlot _corrected = new();
     private readonly CheckButton _steering = new() { Text = "Local correction" }, _vertical = new() { Text = "Vertical" };
     private readonly SpinBox _directionDepth = Spin(0, 9, 8, 1), _radius = Spin(1, 64, 24, 1), _offset = Spin(1, 32, 8, 1), _strength = Spin(0, 1, .65, .05);
-    private readonly OptionButton _directionProcessing = Choices(["Direct", "Evidence", "Correction", "Final velocity"], 1);
+    private readonly OptionButton _directionProcessing = Choices(["Direct", "Single evidence", "Single correction", "Single final", "Per-cell evidence", "Per-cell final"], 1);
+    private readonly CheckButton _mixedHeights = new() { Text = "Mixed heights" };
     private readonly Label _directionMetrics = new();
     private readonly HBoxContainer _directionControls;
     private readonly VBoxContainer _correctionPanel;
@@ -60,11 +62,13 @@ internal sealed partial class WindShelterLab
         Add(row, "Distance", _distance); Add(row, "Attenuation", _falloff); Add(row, "Retained fraction", _multiplier);
         row = Row(page);
         Add(row, "Processing", _processing); Add(row, "Refresh", _refresh); Add(row, "Time (s)", _time);
+        Add(row, "Rate", _rate);
         row.AddChild(_play); row.AddChild(_stage); row.AddChild(_publish); row.AddChild(_steering);
         _directionControls = Row(page);
         Add(_directionControls, "Correction depth", _directionDepth); Add(_directionControls, "Radius", _radius);
         Add(_directionControls, "Offset", _offset); Add(_directionControls, "Strength", _strength);
         Add(_directionControls, "Preparation", _directionProcessing); _directionControls.AddChild(_vertical);
+        _directionControls.AddChild(_mixedHeights);
         page.AddChild(_context); page.AddChild(_metrics); page.AddChild(_directionMetrics); page.AddChild(_probeText);
         row = Row(page);
         row.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
@@ -83,7 +87,7 @@ internal sealed partial class WindShelterLab
         page.AddChild(new Label { Text = "Tracer particles wrap at the edges and can pass through solids. X right, Z down." });
 
         _base.Pick = _influenced.Pick = _corrected.Pick = location => { _probe = location; Redraw(); };
-        _scene.ItemSelected += _ => { RebuildGeometry(); Redraw(); };
+        _scene.ItemSelected += _ => { RebuildGeometry(); if (_source.Selected == 2) SetSource(); Redraw(); };
         _source.ItemSelected += _ => { SetSource(); Redraw(); };
         _backing.ItemSelected += _ => { SetSource(); Redraw(); };
         _angle.ValueChanged += _ => { SetSource(); Redraw(); };
@@ -92,7 +96,7 @@ internal sealed partial class WindShelterLab
         foreach (var spin in new[] { _shelterDepth, _inspection, _distance, _multiplier }) spin.ValueChanged += _ => { Invalidate(); Redraw(); };
         _falloff.ItemSelected += _ => { _layer = null; Invalidate(); Redraw(); };
         _processing.ItemSelected += _ => { _layer = null; Redraw(); };
-        _height.ValueChanged += _ => { ResetParticles(); Redraw(); };
+        _height.ValueChanged += _ => { if (!_mixedHeights.ButtonPressed) ResetParticles(); Redraw(); };
         _density.ItemSelected += _ => Redraw();
         _population.ItemSelected += _ => { ResetParticles(); Redraw(); };
         _time.ValueChanged += value =>
@@ -109,6 +113,7 @@ internal sealed partial class WindShelterLab
         _play.Pressed += () => { _playing = !_playing; _play.Text = _playing ? "Pause" : "Play"; };
         _steering.Toggled += _ => { ResetParticles(); Redraw(); };
         _vertical.Toggled += _ => { _directional = null; Redraw(); };
+        _mixedHeights.Toggled += _ => { ResetParticles(); Redraw(); };
         foreach (var spin in new[] { _directionDepth, _radius, _offset, _strength })
             spin.ValueChanged += _ => { _directional = null; Redraw(); };
         _directionProcessing.ItemSelected += _ => { _directionRegion = null; Redraw(); };
@@ -121,7 +126,8 @@ internal sealed partial class WindShelterLab
         _pending += seconds;
         if (_pending >= 1.0 / 60)
         {
-            Advance(Math.Min(_pending, .075));
+            double step = Math.Min(_pending, .075) * _rate.Value;
+            if (step > 0) Advance(step);
             _pending = 0;
         }
         _drawPending += seconds;
@@ -204,6 +210,50 @@ internal sealed partial class WindShelterLab
         return history && held.Correction.Z == 0 && blocked.Correction.Z == 0 && (blocked.Blocked & WindCandidate.Right) != 0 && above.Correction.Y < 0;
     }
 
+    public void ShowIntegrated(string preset)
+    {
+        _steering.SetPressedNoSignal(true);
+        _vertical.SetPressedNoSignal(true);
+        _mixedHeights.SetPressedNoSignal(preset == "mixed");
+        _scene.Select(6);
+        _source.Select(2);
+        _backing.Select(0);
+        _directionProcessing.Select(preset == "single" ? 1 : 5);
+        _depth.SetValueNoSignal(6);
+        _height.SetValueNoSignal(2.5);
+        _probe = new(40.5, 2.5, 23.5);
+        _population.Select(2);
+        _density.Select(1);
+        _refresh.Select(0);
+        _elapsed = 0;
+        SetSource();
+        RebuildGeometry();
+        if (preset == "held")
+        {
+            StageDoor();
+            PublishDoor();
+            _held = _closed;
+            _refresh.Select(1);
+            Invalidate();
+        }
+        ResetParticles();
+        for (int i = 0; i < 8; i++) Advance(1d / 60);
+        _time.SetValueNoSignal(_elapsed);
+        Redraw();
+    }
+
+    public bool VerifyIntegrated()
+    {
+        ShowIntegrated("single");
+        bool misses = _directionWork.DirectionMismatches > 0;
+        ShowIntegrated("mixed");
+        var model = Directional(Active());
+        var position = _probe with { Y = _height.Value };
+        return misses && _directionRegion is { DirectionBinding: WindDirectionBinding.PerCell, PreparedCount: > 0 } &&
+            _directionWork.FinalHits > 0 && _directionWork.CoverageMismatches == 0 &&
+            _directionRegion.SampleVelocity(model, position, _elapsed) == model.SampleVelocity(position, _elapsed);
+    }
+
     private void SetSource()
     {
         double angle = _angle.Value * Math.PI / 180;
@@ -225,8 +275,17 @@ internal sealed partial class WindShelterLab
         var values = new VelocityXZ[size * size];
         for (int z = 0, i = 0; z < size; z++)
         for (int x = 0; x < size; x++, i++)
-            values[i] = new(prevailing.X + (float)Math.Sin(x * Math.Tau / size) * 2,
+        {
+            if (_scene.Selected == 6)
+            {
+                double turn = Math.Sin((x + z / 3d) * Math.Tau / size) * 1.3;
+                float s = (float)Math.Sin(turn), c = (float)Math.Cos(turn);
+                float magnitude = .75f + .25f * (float)Math.Sin(z * Math.Tau / size);
+                values[i] = new((prevailing.X * c - prevailing.Z * s) * magnitude, (prevailing.X * s + prevailing.Z * c) * magnitude);
+            }
+            else values[i] = new(prevailing.X + (float)Math.Sin(x * Math.Tau / size) * 2,
                 prevailing.Z + (float)Math.Cos(z * Math.Tau / size));
+        }
         return WindSource.FromTexture(new(size, size, values), new(Width, Width, new(3, -2)), WindInterpolation.Bilinear);
     }
 
@@ -269,6 +328,16 @@ internal sealed partial class WindShelterLab
                 for (int x = 38; x < 44; x++) _world.StageCell(new(x, y, 26), true);
             }
         }
+        if (_scene.Selected == 6)
+        {
+            for (int y = 0; y < 7; y++)
+            for (int z = 11; z < 32; z++)
+                if (z is < 18 or >= 22 || y < 3) _world.StageCell(new(48, y, z), true);
+            for (int x = 44; x < 51; x++)
+            for (int z = 11; z < 32; z++) _world.StageCell(new(x, 7, z), true);
+            for (int x = 15; x < 24; x++)
+            for (int y = 0; y < 5; y++) _world.StageCell(new(x, y, 46), true);
+        }
         _held = _closed = _current = _world.Publish();
         _geometryTime = _elapsed;
         _isOpen = _staged = false;
@@ -278,7 +347,7 @@ internal sealed partial class WindShelterLab
 
     private void StageDoor()
     {
-        if (_scene.Selected != 0 || _staged) return;
+        if (_scene.Selected is not (0 or 6) || _staged) return;
         for (int y = 0; y < 4; y++)
         for (int z = 26; z < 38; z++) _world.StageCell(new(27, y, z), _isOpen);
         _staged = true;
@@ -299,7 +368,7 @@ internal sealed partial class WindShelterLab
 
     private void UpdateDoor()
     {
-        _stage.Disabled = _scene.Selected != 0 || _staged;
+        _stage.Disabled = _scene.Selected is not (0 or 6) || _staged;
         _stage.Text = _isOpen ? "Stage closed" : "Stage open";
         _publish.Disabled = !_staged;
     }
@@ -324,7 +393,8 @@ internal sealed partial class WindShelterLab
             new((float)_multiplier.Value, (WindShelterFalloff)_falloff.Selected));
     }
 
-    private DomainBounds ParticleBounds => new(new(0, _height.Value, 0), new(Width, _height.Value + .03125, Width));
+    private DomainBounds ParticleBounds => _mixedHeights.ButtonPressed ? new(default, new(Width, 12, Width)) :
+        new(new(0, _height.Value, 0), new(Width, _height.Value + .03125, Width));
 
     private WindDirectional Directional(WindShelter shelter) => _directional ??= new(shelter,
         new(_radius.Value, Math.Min(_offset.Value, _radius.Value), (int)_directionDepth.Value, (int)_inspection.Value, _vertical.ButtonPressed),
@@ -366,17 +436,28 @@ internal sealed partial class WindShelterLab
             _directionWork = default;
             WindDirectionalRegion? cache = null;
             int depth = Math.Max(3, Math.Max((int)_shelterDepth.Value, (int)_directionDepth.Value));
-            if (_directionProcessing.Selected == 3) depth = Math.Max(depth, _field.EvaluationDepth);
+            if (_directionProcessing.Selected is 3 or 5) depth = Math.Max(depth, _field.EvaluationDepth);
             if (_directionProcessing.Selected > 0)
             {
                 int edge = 1 << (depth - 3);
-                var mode = (WindDirectionalPreparation)(_directionProcessing.Selected - 1);
-                if (_directionRegion is null || _directionRegion.Mode != mode || _directionRegion.Capacity != edge * edge)
-                    _directionRegion = new(mode, edge * edge);
-                long y = Lattice.PrepareQuantization(depth).GetCellIndices(new(0, _height.Value, 0)).Y;
-                var reference = _field.Evaluate(new(32, _height.Value, 32), _sampleTime);
-                if (_directionRegion.TryBind(model, new(new(0, y, 0), edge, 1, edge), depth, reference, _sampleTime, out _directionWork))
-                    cache = _directionRegion;
+                var mode = _directionProcessing.Selected switch
+                {
+                    2 => WindDirectionalPreparation.Correction,
+                    3 or 5 => WindDirectionalPreparation.FinalVelocity,
+                    _ => WindDirectionalPreparation.Evidence
+                };
+                bool mixed = _mixedHeights.ButtonPressed;
+                int heights = mixed ? Math.Max(1, (int)Math.Ceiling(12 / Lattice.GetCellSize(depth).Y)) : 1;
+                int capacity = edge * edge * heights;
+                var binding = _directionProcessing.Selected >= 4 ? WindDirectionBinding.PerCell : WindDirectionBinding.Single;
+                if (_directionRegion is null || _directionRegion.Mode != mode || _directionRegion.Capacity != capacity || _directionRegion.DirectionBinding != binding)
+                    _directionRegion = new(mode, capacity, binding);
+                long y = mixed ? 0 : Lattice.PrepareQuantization(depth).GetCellIndices(new(0, _height.Value, 0)).Y;
+                var coverage = new WindDirectionalCoverage(new(0, y, 0), edge, heights, edge);
+                bool bound = binding == WindDirectionBinding.PerCell
+                    ? _directionRegion.TryBind(model, coverage, depth, _sampleTime, out _directionWork)
+                    : _directionRegion.TryBind(model, coverage, depth, _field.Evaluate(new(32, _height.Value, 32), _sampleTime), _sampleTime, out _directionWork);
+                if (bound) cache = _directionRegion;
             }
             WindAdvection.AdvanceDirectionalTracked(_correctedParticles, model, ParticleBounds, _sampleTime, step, cache, ref _directionWork);
             _directionMs = Stopwatch.GetElapsedTime(directionStart).TotalMilliseconds;
@@ -410,7 +491,8 @@ internal sealed partial class WindShelterLab
         _base.Set(slice, edge, samples, baseWinds, _baseParticles, probe, false);
         _influenced.Set(slice, edge, samples, baseWinds, _particles, probe, true);
         string stage = _staged ? " · door edit staged" : "";
-        _context.Text = $"Published geometry r{_current.Revision}  ·  sampled r{shelter.Occupancy.Revision}{stage}  ·  wind age {(_elapsed - time) * 1000:F0} ms  ·  horizontal attenuation";
+        string policy = _refresh.Selected switch { 1 => "held geometry", 2 => "held wind", 3 => "held wind and geometry", _ => "exact current" };
+        _context.Text = $"{policy}  ·  geometry r{_current.Revision}  ·  sampled r{shelter.Occupancy.Revision}{stage}  ·  wind age {(_elapsed - time) * 1000:F0} ms";
         _metrics.Text = $"Last step  wind {_work.WindSamples:N0}  ·  rays {_work.RayQueries:N0}  ·  hits {_work.Obstacles:N0}  ·  closest {_work.Closest:N0}  ·  misses {_work.KnownMisses:N0}  ·  unresolved {_work.Unresolved:N0}\n"
             + $"Layer  {_layer?.PreparedCount ?? 0:N0} cells  ·  {_work.Hits:N0} reused  ·  {_work.Invalidated:N0} invalidated  ·  {_work.Fallbacks:N0} fallbacks  ·  {_layer?.BackingBytes ?? 0:N0} B  ·  prep {_prepareMs:F2} / total {_particleMs:F2} ms";
         var evidence = probe.Sample.Evidence;
@@ -425,8 +507,8 @@ internal sealed partial class WindShelterLab
             _corrected.SetCorrection(corrected, rays, written, local);
             var correction = local.Correction;
             _probeText.Text += $"\n{local.Barrier}  ·  clear {local.Clear}  ·  blocked {local.Blocked}  ·  unresolved {local.Unresolved}  ·  correction ({correction.X:F2}, {correction.Y:F2}, {correction.Z:F2})";
-            _directionMetrics.Text = $"Local step  barrier {_directionWork.BarrierRays:N0}  ·  clearance {_directionWork.ClearanceRays:N0}  ·  point {_directionWork.PointProbes:N0}  ·  unresolved {_directionWork.Unresolved:N0}  ·  hits {_directionWork.Hits:N0}  ·  misses {_directionWork.Misses:N0}  ·  fallback {_directionWork.Fallbacks:N0}\n"
-                + $"Local preparation  {_directionRegion?.PreparedCount ?? 0:N0} cells  ·  {_directionRegion?.BackingBytes ?? 0:N0} B  ·  {_directionWork.Invalidated:N0} invalidated  ·  {_directionMs:F2} ms including integration";
+            _directionMetrics.Text = $"Local step  rays {_directionWork.Rays:N0}  ·  points {_directionWork.PointProbes:N0}  ·  unresolved {_directionWork.Unresolved:N0}  ·  hits {_directionWork.Hits:N0}  ·  final hits {_directionWork.FinalHits:N0}  ·  mismatches direction {_directionWork.DirectionMismatches:N0} / coverage {_directionWork.CoverageMismatches:N0}\n"
+                + $"Local preparation  {_directionRegion?.PreparedCount ?? 0:N0} / {_directionRegion?.Capacity ?? 0:N0} cells  ·  {_directionRegion?.BackingBytes ?? 0:N0} B  ·  {_directionWork.Invalidated:N0} invalidated  ·  {_directionMs:F2} ms including integration";
         }
 
     }
@@ -564,7 +646,7 @@ internal sealed partial class WindShelterLab
             for (int i = 0; i < _rayCount; i++)
             {
                 var step = _rays[i];
-                var color = step.Evidence?.Proof switch { RayProof.Hit => Sheltered, RayProof.Miss => Clear, _ => Unknown };
+                var color = step.DomainLimited ? Unknown : step.Evidence?.Proof switch { RayProof.Hit => Sheltered, RayProof.Miss => Clear, _ => Unknown };
                 var a = Project(step.Ray.Origin);
                 var b = Project(step.Ray.At(step.Ray.MaxParameter));
                 if (a.DistanceSquaredTo(b) < 1) DrawCircle(a, 6 + i % 3 * 2, color, false, 1.5f);

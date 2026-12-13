@@ -18,6 +18,6 @@ if ($LASTEXITCODE) { throw 'The directional guide build failed.' }
 $checks = @(& dotnet (Join-Path $guideDir 'bin/Release/net11.0/DirectionalGuide.dll'))
 if ($LASTEXITCODE -or $checks.Count -ne 6 -or @($checks | Where-Object { $_ -ne 'True' }).Count) { throw 'Directional guide checks failed.' }
 $integration = Get-Content -LiteralPath (Join-Path $out 'independent-shelter.json') -Raw | ConvertFrom-Json
-if ($integration.ProjectReference[-1] -notlike 'PASS local directional opening*') { throw 'Directional consumer check missing.' }
+if (!@($integration.ProjectReference | Where-Object { $_ -like 'PASS local directional opening*' }).Count) { throw 'Directional consumer check missing.' }
 $integration | Add-Member -NotePropertyName CompiledDirectionalQuickStart -NotePropertyValue $checks
 [IO.File]::WriteAllText((Join-Path $out 'independent-directional.json'), (($integration | ConvertTo-Json -Depth 8) + [char]10))

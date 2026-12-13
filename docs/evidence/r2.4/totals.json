@@ -1,0 +1,12 @@
+{
+    "PrimaryWorkers":  327,
+    "CanonicalWorkers":  303,
+    "RuntimeWorkers":  24,
+    "ProofKeys":  39,
+    "ExactComparisons":  68,
+    "FrozenWorkers":  84,
+    "FrozenPairs":  106,
+    "ResidentWorkers":  4,
+    "ResidentProofs":  6,
+    "CuratedCases":  78
+}

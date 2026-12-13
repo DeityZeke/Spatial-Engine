@@ -7,6 +7,7 @@ public enum WindShelterPreparation { Dense, OnDemand }
 public struct WindShelterWork
 {
     public long WindSamples, RayQueries, Hits, Misses, Fallbacks, Invalidated, Unresolved, Obstacles, Closest, KnownMisses;
+    public long PointProbes;
 }
 
 /// <summary>Experimental single-owner proof storage for a bounded XZ rectangle at one logical Y and exact upstream direction.</summary>
@@ -80,7 +81,7 @@ public sealed class WindShelterLayer
         else
         {
             for (int index = 0; index < area; index++)
-                Store(index, shelter.Observe(Center(index), _direction));
+                Store(index, Observe<Tracked>(shelter, Center(index), _direction, ref work));
             work.RayQueries = area;
         }
         _area = (int)area;
@@ -135,12 +136,12 @@ public sealed class WindShelterLayer
         if (direction != _direction || !MatchesGeometry(shelter) || !TryGetLocalIndex(position, out int index))
         {
             if (tracked) { work.Fallbacks++; work.RayQueries++; }
-            evidence = shelter.Observe(shelter.Origin(position), direction);
+            evidence = Observe<T>(shelter, shelter.Origin(position), direction, ref work);
         }
         else if (_codes[index] == Unprepared)
         {
             if (tracked) { work.Misses++; work.RayQueries++; }
-            evidence = shelter.Observe(Center(index), _direction);
+            evidence = Observe<T>(shelter, Center(index), _direction, ref work);
             Store(index, evidence);
         }
         else
@@ -163,6 +164,15 @@ public sealed class WindShelterLayer
 
     internal readonly struct Tracked;
     internal readonly struct Untracked;
+
+    internal static WindShelterEvidence Observe<T>(WindShelter shelter, DomainPoint origin, DomainPoint direction,
+        ref WindShelterWork work) where T : struct
+    {
+        if (typeof(T) != typeof(Tracked)) return shelter.Observe(origin, direction);
+        var evidence = shelter.Observe(origin, direction, out bool pointProbe);
+        if (pointProbe) work.PointProbes++;
+        return evidence;
+    }
 
     private bool MatchesGeometry(WindShelter shelter) =>
         _area != 0 && _geometry == shelter.Geometry && _view.SharesPublicationWith(shelter.Occupancy);

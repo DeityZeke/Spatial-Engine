@@ -25,10 +25,11 @@ public static class WindAdvection
         var extent = ValidateStep(bounds, elapsed);
         if (region is not null)
         {
+            var context = region.GetReadContext(wind, time);
             for (int i = 0; i < particles.Length; i++)
             {
                 var p = particles[i];
-                particles[i] = Step(p, region.ReadVelocity<T>(wind, p, time, ref work), bounds, extent, elapsed);
+                particles[i] = Step(p, region.ReadVelocity<T>(wind, p, time, context, ref work), bounds, extent, elapsed);
             }
             return;
         }
@@ -71,16 +72,7 @@ public static class WindAdvection
         for (int i = 0; i < particles.Length; i++)
         {
             var p = particles[i];
-            var sample = shelter.SampleAtTime(p, windTime);
-            if (typeof(T) == typeof(WindShelterLayer.Tracked))
-            {
-                work.WindSamples++;
-                if (sample.State == WindShelterState.Queried)
-                {
-                    work.RayQueries++;
-                    WindShelterLayer.Count(sample.Evidence, ref work);
-                }
-            }
+            var sample = typeof(T) == typeof(WindShelterLayer.Tracked) ? shelter.SampleAtTimeTracked(p, windTime, ref work) : shelter.SampleAtTime(p, windTime);
             particles[i] = Step(p, sample.Velocity, bounds, extent, elapsedSeconds);
         }
     }
@@ -212,10 +204,20 @@ public static class WindAdvection
         if (value >= min && value < max) return value;
         double offset = value - min;
         if (!double.IsFinite(offset))
-            throw new ArgumentOutOfRangeException(nameof(value), "Particle displacement exceeds the finite numerical range.");
+        {
+            if (!double.IsFinite(value))
+                throw new ArgumentOutOfRangeException(nameof(value), "Particle displacement exceeds the finite numerical range.");
+            offset = PositiveRemainder(value, width) - PositiveRemainder(min, width);
+        }
         offset %= width;
         double wrapped = offset < 0 ? max + offset : min + offset;
-        return wrapped < max ? wrapped : min;
+        return wrapped < max ? Math.Max(min, wrapped) : Math.BitDecrement(max);
+
+        static double PositiveRemainder(double input, double period)
+        {
+            double remainder = input % period;
+            return remainder < 0 ? period + remainder : remainder;
+        }
     }
 
     private static DomainPoint ValidateStep(DomainBounds bounds, double elapsed)

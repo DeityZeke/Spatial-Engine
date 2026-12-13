@@ -1,0 +1,32 @@
+{
+  "Checkpoint": "R2.4",
+  "Baseline": "ef4810071ec9d3568740bce1215ec5ba53072560",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 1800 },
+  "Jobs": { "I01": "Complete source, shelter and directional advection", "I02": "Independent readers during publication" },
+  "Campaign": [
+    { "Track": "wind-integrated", "Scene": "open", "Sizes": [64, 100000], "Profiles": ["continuous", "base", "baseprep"] },
+    { "Track": "wind-integrated", "Scene": "open", "Sizes": [1000000], "Profiles": ["base", "baseprep"] },
+    { "Track": "wind-integrated", "Scene": "building", "Sizes": [10000], "Profiles": ["base", "binary", "closest", "shelterprep", "horizontal", "direct", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "opening", "Sizes": [1000], "Profiles": ["binary", "horizontal", "direct", "single", "correction", "final"] },
+    { "Track": "wind-integrated", "Scene": "fixed", "Sizes": [64, 100000], "Profiles": ["direct", "single", "final", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "coherent2", "Sizes": [10000], "Profiles": ["direct", "single", "multi2", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "coherent4", "Sizes": [1000, 10000], "Profiles": ["direct", "single", "multi2", "multi4", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "interleaved4", "Sizes": [10000], "Profiles": ["direct", "single", "multi4", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "interleaved8", "Sizes": [10000], "Profiles": ["single", "multi4", "multi8", "cell", "cellfinal", "direct"] },
+    { "Track": "wind-integrated", "Scene": "smooth-discrete", "Sizes": [10000], "Profiles": ["direct", "single", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "smooth-continuous", "Sizes": [1000, 10000], "Profiles": ["direct", "single", "cell"] },
+    { "Track": "wind-integrated", "Scene": "rotate-slow", "Sizes": [10000], "Profiles": ["direct", "cell", "cellfinal", "holdwind"] },
+    { "Track": "wind-integrated", "Scene": "rotate-fast", "Sizes": [10000], "Profiles": ["direct", "cell", "cellfinal", "holdwind"] },
+    { "Track": "wind-integrated", "Scene": "reverse", "Sizes": [10000], "Profiles": ["direct", "single", "cell"] },
+    { "Track": "wind-integrated", "Scene": "magnitude-slow", "Sizes": [1000], "Profiles": ["cellfinal", "holdwind"] },
+    { "Track": "wind-integrated", "Scene": "magnitude-fast", "Sizes": [1000], "Profiles": ["cellfinal", "holdwind"] },
+    { "Track": "wind-integrated", "Scene": "mixed", "Sizes": [10000], "Profiles": ["direct", "singlelayer", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "door", "Sizes": [10000], "Profiles": ["direct", "cell", "cellfinal", "holdgeometry"] },
+    { "Track": "wind-integrated", "Scene": "distant", "Sizes": [10000], "Profiles": ["direct", "cell"] },
+    { "Track": "wind-integrated", "Scene": "broad", "Sizes": [10000], "Profiles": ["direct", "single", "cell", "cellfinal"] },
+    { "Track": "wind-integrated", "Scene": "concurrent", "Sizes": [1024], "Profiles": ["direct", "cell"] }
+  ],
+  "Runtime": [
+    { "Track": "wind-integrated", "Scene": "runtime", "Size": 10000, "Profiles": ["direct", "single", "final", "cellfinal"] }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+    "RuntimeMode":  "TieringOff",
+    "CoreSha256":  "656B9D4B69F02A04A653B0C72DC8FEA23EAD0B8832759A44BB392F8838D3D306",
+    "WindSha256":  "0A01BFCB88C9EF4749AC8A0B4BB2919DE47260B6F3C81D50E48F692D92B8E49C",
+    "Workers":  [
+                    {
+                        "Run":  1,
+                        "Data":  {
+                                     "Scene":  "coherent",
+                                     "Partition":  5,
+                                     "BackingBytes":  3136,
+                                     "PreparedCount":  64,
+                                     "Proof":  "3318F4CB0BF91E27",
+                                     "Rays":  336,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  79936,
+                                     "FirstNs":  [
+                                                     1741600,
+                                                     1734500,
+                                                     1716100,
+                                                     1698500,
+                                                     1712800
+                                                 ],
+                                     "NsPerStep":  [
+                                                       1670150,
+                                                       1663525,
+                                                       1663887.5,
+                                                       1656500,
+                                                       1661012.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  1,
+                        "Data":  {
+                                     "Scene":  "coherent",
+                                     "Partition":  7,
+                                     "BackingBytes":  200704,
+                                     "PreparedCount":  4065,
+                                     "Proof":  "3318F4CB0BF91E27",
+                                     "Rays":  21379,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  75935,
+                                     "FirstNs":  [
+                                                     5200900,
+                                                     5165400,
+                                                     6252300,
+                                                     5567300,
+                                                     5239000
+                                                 ],
+                                     "NsPerStep":  [
+                                                       2168037.5,
+                                                       2206687.5,
+                                                       2510337.5,
+                                                       2276825,
+                                                       2199850
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  1,
+                        "Data":  {
+                                     "Scene":  "interleaved",
+                                     "Partition":  5,
+                                     "BackingBytes":  3136,
+                                     "PreparedCount":  64,
+                                     "Proof":  "7D44A0F3F26F9798",
+                                     "Rays":  249750,
+                                     "DirectionReplacements":  50539,
+                                     "Hits":  29397,
+                                     "FirstNs":  [
+                                                     7864900,
+                                                     7795400,
+                                                     7891900,
+                                                     7839200,
+                                                     8123700
+                                                 ],
+                                     "NsPerStep":  [
+                                                       7386050,
+                                                       7378062.5,
+                                                       7411300,
+                                                       7442000,
+                                                       7547037.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  1,
+                        "Data":  {
+                                     "Scene":  "interleaved",
+                                     "Partition":  7,
+                                     "BackingBytes":  200704,
+                                     "PreparedCount":  3945,
+                                     "Proof":  "7D44A0F3F26F9798",
+                                     "Rays":  18853,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  76055,
+                                     "FirstNs":  [
+                                                     4858600,
+                                                     4830100,
+                                                     4860100,
+                                                     4833500,
+                                                     4830400
+                                                 ],
+                                     "NsPerStep":  [
+                                                       2141225,
+                                                       2154550,
+                                                       2140712.5,
+                                                       2134075,
+                                                       2136050
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  2,
+                        "Data":  {
+                                     "Scene":  "coherent",
+                                     "Partition":  7,
+                                     "BackingBytes":  200704,
+                                     "PreparedCount":  4065,
+                                     "Proof":  "3318F4CB0BF91E27",
+                                     "Rays":  21379,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  75935,
+                                     "FirstNs":  [
+                                                     5319400,
+                                                     5235400,
+                                                     5036900,
+                                                     4963600,
+                                                     4986100
+                                                 ],
+                                     "NsPerStep":  [
+                                                       2218350,
+                                                       2234937.5,
+                                                       2153225,
+                                                       2133850,
+                                                       2138662.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  2,
+                        "Data":  {
+                                     "Scene":  "coherent",
+                                     "Partition":  5,
+                                     "BackingBytes":  3136,
+                                     "PreparedCount":  64,
+                                     "Proof":  "3318F4CB0BF91E27",
+                                     "Rays":  336,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  79936,
+                                     "FirstNs":  [
+                                                     1745100,
+                                                     1753400,
+                                                     1737200,
+                                                     1821900,
+                                                     1719400
+                                                 ],
+                                     "NsPerStep":  [
+                                                       1689000,
+                                                       1671262.5,
+                                                       1652275,
+                                                       1681600,
+                                                       1650525
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  2,
+                        "Data":  {
+                                     "Scene":  "interleaved",
+                                     "Partition":  7,
+                                     "BackingBytes":  200704,
+                                     "PreparedCount":  3945,
+                                     "Proof":  "7D44A0F3F26F9798",
+                                     "Rays":  18853,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  76055,
+                                     "FirstNs":  [
+                                                     4929100,
+                                                     4963400,
+                                                     5009900,
+                                                     5094900,
+                                                     5008200
+                                                 ],
+                                     "NsPerStep":  [
+                                                       2150987.5,
+                                                       2184412.5,
+                                                       2239562.5,
+                                                       2205812.5,
+                                                       2183612.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  2,
+                        "Data":  {
+                                     "Scene":  "interleaved",
+                                     "Partition":  5,
+                                     "BackingBytes":  3136,
+                                     "PreparedCount":  64,
+                                     "Proof":  "7D44A0F3F26F9798",
+                                     "Rays":  249750,
+                                     "DirectionReplacements":  50539,
+                                     "Hits":  29397,
+                                     "FirstNs":  [
+                                                     8097400,
+                                                     7939100,
+                                                     8002400,
+                                                     8178000,
+                                                     7921500
+                                                 ],
+                                     "NsPerStep":  [
+                                                       7591125,
+                                                       7485487.5,
+                                                       7517225,
+                                                       7565650,
+                                                       7481437.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  3,
+                        "Data":  {
+                                     "Scene":  "coherent",
+                                     "Partition":  5,
+                                     "BackingBytes":  3136,
+                                     "PreparedCount":  64,
+                                     "Proof":  "3318F4CB0BF91E27",
+                                     "Rays":  336,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  79936,
+                                     "FirstNs":  [
+                                                     1710100,
+                                                     1722900,
+                                                     1709500,
+                                                     1702100,
+                                                     1697100
+                                                 ],
+                                     "NsPerStep":  [
+                                                       1659475,
+                                                       1672687.5,
+                                                       1654887.5,
+                                                       1642925,
+                                                       1638350
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  3,
+                        "Data":  {
+                                     "Scene":  "coherent",
+                                     "Partition":  7,
+                                     "BackingBytes":  200704,
+                                     "PreparedCount":  4065,
+                                     "Proof":  "3318F4CB0BF91E27",
+                                     "Rays":  21379,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  75935,
+                                     "FirstNs":  [
+                                                     5101000,
+                                                     5224800,
+                                                     5059300,
+                                                     5006200,
+                                                     5014600
+                                                 ],
+                                     "NsPerStep":  [
+                                                       2179100,
+                                                       2170537.5,
+                                                       2148587.5,
+                                                       2123212.5,
+                                                       2120162.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  3,
+                        "Data":  {
+                                     "Scene":  "interleaved",
+                                     "Partition":  5,
+                                     "BackingBytes":  3136,
+                                     "PreparedCount":  64,
+                                     "Proof":  "7D44A0F3F26F9798",
+                                     "Rays":  249750,
+                                     "DirectionReplacements":  50539,
+                                     "Hits":  29397,
+                                     "FirstNs":  [
+                                                     7985300,
+                                                     7977200,
+                                                     7968300,
+                                                     8032700,
+                                                     7977700
+                                                 ],
+                                     "NsPerStep":  [
+                                                       7535612.5,
+                                                       7468787.5,
+                                                       7576450,
+                                                       7569425,
+                                                       7574762.5
+                                                   ]
+                                 }
+                    },
+                    {
+                        "Run":  3,
+                        "Data":  {
+                                     "Scene":  "interleaved",
+                                     "Partition":  7,
+                                     "BackingBytes":  200704,
+                                     "PreparedCount":  3945,
+                                     "Proof":  "7D44A0F3F26F9798",
+                                     "Rays":  18853,
+                                     "DirectionReplacements":  0,
+                                     "Hits":  76055,
+                                     "FirstNs":  [
+                                                     4989400,
+                                                     4945100,
+                                                     4890600,
+                                                     4947700,
+                                                     4858200
+                                                 ],
+                                     "NsPerStep":  [
+                                                       2183225,
+                                                       2158800,
+                                                       2140025,
+                                                       2144275,
+                                                       2128875
+                                                   ]
+                                 }
+                    }
+                ]
+}

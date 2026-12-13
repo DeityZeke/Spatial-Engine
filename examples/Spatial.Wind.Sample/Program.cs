@@ -56,6 +56,7 @@ Ensure(particle[0] == new DomainPoint(-3, 0, 0), "analytical particle displaceme
 var weather = new WindField(lattice, WindSource.Procedural(new(new(4, 0, 1), new(2, 0, 1), .25, .25, 0)), 5);
 Ensure(weather.SampleSource(default, -1) == new Vector3(6, 0, 1), "independent earlier time");
 Console.WriteLine("PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.");
+if (args is ["--base-only"]) return;
 
 var room = new DomainLattice(7, 7, 7, 7);
 var occupancy = new OccupancyWorld(room, OccupancyProfile.Uniform);
@@ -108,6 +109,43 @@ Console.WriteLine("PASS optional shelter, exact bounded proof reuse, unpublished
     Ensure(preparation.SampleVelocity(after, doorwayEdge, 0) == local.Velocity &&
         preparation.SampleVelocity(after, doorwayEdge, 0) == local.Velocity && preparation.VelocityCount == 1, "prepared directional velocity");
     Console.WriteLine("PASS local directional opening, immutable closed view, and exact prepared velocity.");
+}
+
+{
+    var windMap = new WindTexture(4, 1, [new(8, 0), new(0, 6), new(-4, 0), new(0, -8)]);
+    var variable = WindSource.FromTexture(windMap, new(32, 32, new(2, 0)), WindInterpolation.Nearest);
+    var wind = new WindField(room, variable, 7);
+    var saved = occupancy.Acquire();
+    var directionGeometry = new WindDirectionalGeometry(12, 4, 7, 7, Vertical: true);
+    WindDirectional Build(WindField field, OccupancyView view, int depth, int inspection) =>
+        new(new(field, view, new(20, depth, inspection), new(.25f)), directionGeometry, new(.5f));
+    var local = Build(wind, saved, 7, 7);
+    var cache = new WindDirectionalRegion(WindDirectionalPreparation.FinalVelocity, 32, WindDirectionBinding.PerCell);
+    var coverage = new WindDirectionalCoverage(new(0, 2, 2), 32, 1, 1);
+    var exact = new WindRefreshCadence(0);
+    var weatherClock = new WindRefreshCadence(.25);
+    weatherClock.Select(0);
+    var timeChoice = weatherClock.Select(.125);
+    Ensure(timeChoice.IsHeld && exact.Select(.125).SampleTime == .125, "independent consumer time selection");
+    Ensure(cache.TryBind(local, coverage, 7, timeChoice.SampleTime, out _), "per-cell final binding");
+    DomainPoint[] requests = [new(2.5, 2.5, 2.5), new(10.5, 2.5, 2.5), new(17.5, 2.5, 2.5)];
+    WindDirectionalWork preparedWork = default;
+    foreach (var point in requests) Ensure(cache.SampleVelocity(local, point, 0) == local.SampleVelocity(point, 0), "varying direction exact parity");
+    foreach (var point in requests) cache.SampleVelocityTracked(local, point, 0, ref preparedWork);
+    Ensure(preparedWork.FinalHits == requests.Length, "multiple directions cached together");
+
+    occupancy.StageCell(doorway, true);
+    var withDoor = occupancy.Publish();
+    var changed = Build(wind.WithEvaluationDepth(5), withDoor, 6, 5);
+    var independent = new WindDirectionalRegion(WindDirectionalPreparation.Evidence, 16, WindDirectionBinding.PerCell);
+    Ensure(independent.TryBind(changed, new(new(8, 2, 2), 8, 1, 2), 7, .125, out _), "independent moved coverage and depths");
+    var sample = independent.Sample(changed, requests[1], .125);
+    Ensure(sample == changed.Sample(requests[1], .125) && ReferenceEquals(windMap, changed.Shelter.Wind.Source.TextureBacking), "runtime change preserves source identity");
+    Ensure(cache.SampleVelocity(local, requests[1], 0) == local.SampleVelocity(requests[1], 0) && !withDoor.SharesPublicationWith(saved),
+        "separate consumers retain coherent publications");
+    independent.Clear();
+    cache.Clear();
+    Console.WriteLine("PASS integrated wind stages, exact varying directions, independent cadence and retained publications.");
 }
 
 static void Ensure(bool condition, string context)

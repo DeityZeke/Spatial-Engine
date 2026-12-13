@@ -1,0 +1,14 @@
+{
+  "Checkpoint": "R2.4",
+  "Baseline": "ef4810071ec9d3568740bce1215ec5ba53072560",
+  "Limits": { "WorkerSeconds": 150, "WorkingSetMiB": 1200, "TotalSeconds": 900 },
+  "Jobs": { "API": "Published occupancy", "W05": "Ordinary advection", "Q01": "Quantization", "Q03": "Prepared wind", "S02": "R2.2 shelter", "D02": "R2.3 directional" },
+  "Campaign": [
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-lean-public", "lean-public", "frozen-compact-public", "compact-public", "frozen-uniform-public", "uniform-public"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [100000], "Profiles": ["frozen-discrete", "discrete", "frozen-bilinear", "bilinear"] },
+    { "Track": "wind-prepared", "Scene": "quantize", "Sizes": [1024], "Profiles": ["frozen-bilinear", "bilinear"] },
+    { "Track": "wind-prepared", "Scene": "particles-uniform", "Sizes": [100000], "Profiles": ["frozen-packed-5", "packed-5"] },
+    { "Track": "wind-shelter", "Scene": "uniform", "Sizes": [10000], "Profiles": ["frozen-direct-5-9-Compact", "direct-5-9-Compact", "frozen-linear-5-9-Compact", "linear-5-9-Compact", "frozen-lazy-5-9-Compact", "lazy-5-9-Compact"] },
+    { "Track": "wind-directional", "Scene": "uniform", "Sizes": [10000], "Profiles": ["frozen-vertical-5", "vertical-5", "frozen-evidence-5", "evidence-5", "frozen-correction-5", "correction-5", "frozen-final-5", "final-5"] }
+  ]
+}

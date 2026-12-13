@@ -1,0 +1,122 @@
+[
+    {
+        "Profile":  "Compact",
+        "Trials":  [
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  258480,
+                           "RetainedManagedDeltaBytes":  131216
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  252288,
+                           "RetainedManagedDeltaBytes":  131216
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  252288,
+                           "RetainedManagedDeltaBytes":  131216
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  252288,
+                           "RetainedManagedDeltaBytes":  131216
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  252288,
+                           "RetainedManagedDeltaBytes":  131216
+                       }
+                   ]
+    },
+    {
+        "Profile":  "Lean",
+        "Trials":  [
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  396288,
+                           "RetainedManagedDeltaBytes":  354848
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  396288,
+                           "RetainedManagedDeltaBytes":  354848
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  396288,
+                           "RetainedManagedDeltaBytes":  354848
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  396288,
+                           "RetainedManagedDeltaBytes":  354848
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  396288,
+                           "RetainedManagedDeltaBytes":  354848
+                       }
+                   ]
+    },
+    {
+        "Profile":  "Uniform",
+        "Trials":  [
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  158296,
+                           "RetainedManagedDeltaBytes":  135096
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  158208,
+                           "RetainedManagedDeltaBytes":  135096
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  158208,
+                           "RetainedManagedDeltaBytes":  135096
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  158208,
+                           "RetainedManagedDeltaBytes":  135096
+                       },
+                       {
+                           "Publications":  32,
+                           "HistoricalContextsReleased":  31,
+                           "DirectionalContexts":  32,
+                           "PublicationAndContextAllocBytes":  158208,
+                           "RetainedManagedDeltaBytes":  135096
+                       }
+                   ]
+    }
+]

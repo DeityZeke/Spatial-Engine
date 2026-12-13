@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Wind wraps half-open seams and refreshes correctly on extreme simulation clocks", WindIntegrationTests.SeamAndCadence),
+    ("Directional clearance is unresolved beyond the supported lattice while occupied witnesses survive", WindIntegrationTests.DomainLimitedProbes),
+    ("Failed wind preparations preserve explicit binding and partial fill contracts", WindIntegrationTests.BindingFailure),
+    ("Exact per-cell wind direction reuse validates time, source, coverage and publication", WindIntegrationTests.VaryingDirection),
     ("Directional wind preserves symmetry, bounded speed, recovery, calm and disabled paths", WindDirectionalTests.EdgesAndRecovery),
     ("Local paths respond to published doors, roofs, vertical clearance and blocked routes", WindDirectionalTests.OpeningsAndVertical),
     ("Directional probes preserve unresolved, signed, half-open and anisotropic occupancy evidence", WindDirectionalTests.EvidenceAndCoordinates),

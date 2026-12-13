@@ -24,12 +24,17 @@ public readonly record struct WindDirectionalSample(WindShelterSample Shelter, V
         WindDirectional.ToFloat((double)Velocity.Z - Shelter.Velocity.Z));
 }
 
-public readonly record struct WindDirectionalProbe(WindProbeKind Kind, WindCandidate Candidate, VoxelRay Ray, OccupancyRayResult? Evidence);
+public readonly record struct WindDirectionalProbe(WindProbeKind Kind, WindCandidate Candidate, VoxelRay Ray, OccupancyRayResult? Evidence)
+{
+    /// <summary>A miss beyond the supported lattice cannot establish complete directional clearance.</summary>
+    public bool DomainLimited { get; init; }
+}
 
 public struct WindDirectionalWork
 {
     public long WindSamples, ShelterRays, BarrierRays, ClearanceRays, PointProbes, Hits, Misses, Fallbacks, Invalidated,
         FinalInvalidated, Verified, KnownMisses, Unresolved, OutOfDomain;
+    public long FinalHits, DirectionMismatches, CoverageMismatches, ContextMismatches, Bypassed, DirectionReplacements;
     public readonly long Rays => ShelterRays + BarrierRays + ClearanceRays;
 }
 
@@ -189,22 +194,34 @@ public sealed class WindDirectional
     private OccupancyRayResult? Cast<T>(VoxelRay ray, RayQuery query, WindProbeKind kind, WindCandidate candidate,
         Span<WindDirectionalProbe> probes, ref int written, ref WindDirectionalWork work) where T : struct
     {
-        var p = ray.Origin;
-        bool supported = Math.Abs(p.X) <= _domainLimit.X && Math.Abs(p.Y) <= _domainLimit.Y && Math.Abs(p.Z) <= _domainLimit.Z;
+        bool supported = WithinClosedDomain(ray.Origin);
         OccupancyRayResult? result = supported ? Shelter.Occupancy.Cast(Shelter.Wind.Lattice.ToFinestRay(ray),
             query, Geometry.InspectionDepth, Geometry.MaxWorkPerRay) : null;
+        // A positive witness still proves obstruction within the lattice, even when the proposed endpoint is outside.
+        bool domainLimited = !supported || IsClear(result) && (!WithinClosedDomain(ray.At(ray.MaxParameter)) || StartsAlongUpperFace(ray));
         if (typeof(T) == typeof(Tracked))
         {
-            if (!supported) work.OutOfDomain++;
-            else if (candidate == WindCandidate.None) work.BarrierRays++;
-            else work.ClearanceRays++;
+            if (domainLimited) work.OutOfDomain++;
+            if (supported)
+            {
+                if (candidate == WindCandidate.None) work.BarrierRays++;
+                else work.ClearanceRays++;
+            }
             if (result is { Proof: RayProof.Hit }) work.Verified++;
-            else if (IsClear(result)) work.KnownMisses++;
+            else if (!domainLimited && IsClear(result)) work.KnownMisses++;
             else work.Unresolved++;
         }
-        if (!probes.IsEmpty) probes[written++] = new(kind, candidate, ray, result);
-        return result;
+        if (!probes.IsEmpty) probes[written++] = new(kind, candidate, ray, result) { DomainLimited = domainLimited };
+        return domainLimited ? null : result;
     }
+
+    private bool WithinClosedDomain(DomainPoint p) =>
+        Math.Abs(p.X) <= _domainLimit.X && Math.Abs(p.Y) <= _domainLimit.Y && Math.Abs(p.Z) <= _domainLimit.Z;
+
+    private bool StartsAlongUpperFace(VoxelRay ray) =>
+        ray.Origin.X == _domainLimit.X && ray.Direction.X >= 0 ||
+        ray.Origin.Y == _domainLimit.Y && ray.Direction.Y >= 0 ||
+        ray.Origin.Z == _domainLimit.Z && ray.Direction.Z >= 0;
 
     internal DirectionalPlan Plan(DirectionalObservation observation)
     {

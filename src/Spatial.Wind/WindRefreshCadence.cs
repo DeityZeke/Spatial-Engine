@@ -27,9 +27,18 @@ public struct WindRefreshCadence
     public WindSampleTime Select(double time, bool contextChanged = false)
     {
         WindSource.ValidateTime(time);
-        bool elapsed = IntervalSeconds == 0
-            ? BitConverter.DoubleToInt64Bits(time) != BitConverter.DoubleToInt64Bits(_sample)
-            : time > _sample && (time - _sample >= IntervalSeconds || time >= Math.BitDecrement(_sample + IntervalSeconds));
+        bool elapsed;
+        if (IntervalSeconds == 0)
+            elapsed = BitConverter.DoubleToInt64Bits(time) != BitConverter.DoubleToInt64Bits(_sample);
+        else
+        {
+            double age = time - _sample;
+            double deadline = _sample + IntervalSeconds;
+            double previous = Math.BitDecrement(deadline);
+            // Preserve ordinary scheduling boundaries without treating a coarse clock ULP as elapsed time.
+            elapsed = age > 0 && (age >= IntervalSeconds || time >= previous &&
+                deadline - previous <= IntervalSeconds * 1e-9);
+        }
         bool refresh = !_started || contextChanged || time < _lastRequest || elapsed;
         if (refresh)
         {
