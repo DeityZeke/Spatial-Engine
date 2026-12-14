@@ -9,6 +9,8 @@ internal struct SandboxSurfaceWork
 }
 
 internal readonly record struct SandboxFace(int X, int Y, int Z, int Side);
+internal readonly record struct SandboxSurfaceSample(GridPoint Region, RegionOccupancy Occupancy, int CellsVisited,
+    int NeighborTests, int Faces, long Started, long Finished, double? CpuMs, ulong? CpuCycles);
 internal readonly record struct SandboxBuffers<TVertex, TColor>(TVertex[] Vertices, TVertex[] Normals, TColor[] Colors, int[] Indices);
 
 internal interface ISandboxVertices<TVertex, TColor>
@@ -26,7 +28,8 @@ internal sealed class SandboxSurface
 
     public IReadOnlyList<SandboxFace> Faces => _faces;
 
-    public void Extract(OccupancyView view, GridBounds bounds, GridPoint key, ref SandboxSurfaceWork work)
+    public void Extract(OccupancyView view, GridBounds bounds, GridPoint key, ref SandboxSurfaceWork work,
+        Action<SandboxSurfaceSample>? report = null)
     {
         long start = Stopwatch.GetTimestamp();
         var region = view.Lattice.ResolveFinest(key, SandboxWorld.RegionDepth);
@@ -40,6 +43,7 @@ internal sealed class SandboxSurface
         }
 
         Array.Clear(_cells);
+        int occupied = Edge * Edge * Edge;
         if (classification == RegionOccupancy.Full)
         {
             for (int z = 0; z < Edge; z++)
@@ -48,6 +52,7 @@ internal sealed class SandboxSurface
         else
         {
             var copy = view.CopyOccupied(region, _coordinates);
+            occupied = copy.Written;
             work.Enumerations++;
             if (copy.Stop != OccupancyRegionStop.Complete)
                 throw new InvalidOperationException("The padded render-region read must fit all occupied cells.");
@@ -83,6 +88,7 @@ internal sealed class SandboxSurface
         }
         work.OccupancyTicks += Stopwatch.GetTimestamp() - start;
 
+        var cpuBefore = report is null ? default : SandboxWindowsTiming.ReadThread();
         start = Stopwatch.GetTimestamp();
         for (int z = 0; z < Edge; z++)
         for (int y = 0; y < Edge; y++)
@@ -98,7 +104,16 @@ internal sealed class SandboxSurface
                     _faces.Add(new(x, y, z, side));
             }
         }
-        work.SurfaceTicks += Stopwatch.GetTimestamp() - start;
+        long finish = Stopwatch.GetTimestamp();
+        work.SurfaceTicks += finish - start;
+        if (report is not null)
+        {
+            var cpuAfter = SandboxWindowsTiming.ReadThread();
+            int processed = classification == RegionOccupancy.Full ? occupied - (Edge - 2) * (Edge - 2) * (Edge - 2) : occupied;
+            report(new(key, classification, Edge * Edge * Edge, processed * 6, _faces.Count, start, finish,
+                (cpuAfter.Cpu100Ns - cpuBefore.Cpu100Ns) / 10_000d,
+                cpuAfter.Cycles >= cpuBefore.Cycles ? cpuAfter.Cycles - cpuBefore.Cycles : null));
+        }
     }
 
     public SandboxBuffers<TVertex, TColor> Build<TFactory, TVertex, TColor>(GridPoint key)

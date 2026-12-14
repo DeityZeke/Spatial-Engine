@@ -8,6 +8,8 @@ internal sealed class ActiveFlowWork
         DirectoryTicks, MutationTicks, CompositionTicks, VisibilityTicks, AdvanceBytes, PreparationBytes, MutationBytes, DirectoryBytes;
     public long Examined, Evolved, Retired, ChangedCells, InfluenceCells, AffectedOwners, SubmittedEdits,
         Mutations, ValidationPasses, ValidationOperations, CompositionNodes, CopiedEntries, Publications;
+    public bool CaptureAllocations;
+    public long ContributorBytes, WriterAuthorityBytes, HierarchyBytes, ValidationBytes, CompositionBytes, VisibilityBytes;
 }
 
 internal static class ActiveFlowValidation

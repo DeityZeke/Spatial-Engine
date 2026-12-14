@@ -107,17 +107,18 @@ internal sealed class SandboxEnvironment
         _historyCursor = Held = 0;
     }
 
-    public void Advance(double seconds)
+    public void Advance(double seconds, ActiveFlowWork? work = null)
     {
-        LastStep = Active.Advance(seconds, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_pending));
+        var edits = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_pending);
+        LastStep = work is null ? Active.Advance(seconds, edits) : Active.Advance(seconds, edits, work);
         _pending.Clear();
         Updates++;
     }
 
-    public void Publish()
+    public void Publish(ActiveFlowWork? work = null)
     {
         var before = Active.Acquire();
-        LastPublication = Active.Publish();
+        LastPublication = work is null ? Active.Publish() : Active.Publish(work);
         if (!LastPublication.Changed) return;
         Publications++;
         if (!_retain || _history.Length == 0) return;
@@ -125,6 +126,15 @@ internal sealed class SandboxEnvironment
         _heldSince[_historyCursor] = Stopwatch.GetTimestamp();
         _historyCursor = (_historyCursor + 1) % _history.Length;
         Held = Math.Min(Held + 1, _history.Length);
+    }
+
+    public object DiagnosticBacking()
+    {
+        var current = Active.Acquire();
+        var views = new List<ActiveFlowObservation> { current };
+        foreach (var held in _history) if (held is not null) views.Add(held);
+        return new { Current = ActiveFlowObservation.MeasureStorage([current]),
+            IncludingHeld = ActiveFlowObservation.MeasureStorage(views.ToArray()), Held };
     }
 
     public void Consume(double seconds)

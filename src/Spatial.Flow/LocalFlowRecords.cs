@@ -45,6 +45,7 @@ public sealed class LocalFlowEditWork
     public long HierarchyTicks { get; internal set; }
     public long HierarchyAllocatedBytes { get; internal set; }
     public long ValidationTicks { get; internal set; }
+    internal long ValidationAllocatedBytes { get; set; }
     public long DirectoryTicks { get; internal set; }
     public long DirectoryAllocatedBytes { get; internal set; }
 }

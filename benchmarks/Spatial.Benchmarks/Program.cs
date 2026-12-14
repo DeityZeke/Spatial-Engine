@@ -4,6 +4,18 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["sandbox.0-d-timer", var diagnosticManifest, var diagnosticOwnership, var diagnosticPacing])
+{
+    SandboxRuntimeDiagnostic.Timer(diagnosticManifest, int.Parse(diagnosticOwnership), diagnosticPacing);
+    return;
+}
+
+if (args is ["sandbox.0-d-recovery", var recoveryManifest, var recoveryOwnership])
+{
+    SandboxRuntimeDiagnostic.Recovery(recoveryManifest, int.Parse(recoveryOwnership));
+    return;
+}
+
 if (args is ["wsvt-worker", var wsvtManifest, var wsvtJob, var wsvtProfile, var wsvtOwnership])
 {
     WsvtEvidence.Run(wsvtManifest, wsvtJob, wsvtProfile, int.Parse(wsvtOwnership));

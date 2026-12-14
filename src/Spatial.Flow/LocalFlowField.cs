@@ -77,11 +77,13 @@ public sealed class LocalFlowField
             else staged[key] = after;
         }
         if (staged.Count == 0) return this;
+        long validationBytes = work is null ? 0 : GC.GetAllocatedBytesForCurrentThread();
         long start = work is null ? 0 : Stopwatch.GetTimestamp();
         foreach (var (key, root) in staged)
             if (root is not null) ValidateOwner(Prevailing, key, root, work);
         if (work is null) return new(Prevailing, LocalFlowDirectory<LocalFlowNode?>.Replace(_owners, staged, Present), Layout);
         work.ValidationTicks = Stopwatch.GetTimestamp() - start;
+        work.ValidationAllocatedBytes = GC.GetAllocatedBytesForCurrentThread() - validationBytes;
         long allocated = GC.GetAllocatedBytesForCurrentThread();
         start = Stopwatch.GetTimestamp();
         var directory = LocalFlowDirectory<LocalFlowNode?>.Replace(_owners, staged, Present, work);

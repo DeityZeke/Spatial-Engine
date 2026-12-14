@@ -75,6 +75,7 @@ public partial class SandboxLab : Node3D
     public override void _ExitTree()
     {
         if (_camera is not null) RenderingServer.FramePostDraw -= Presented;
+        _diagnostic?.Dispose();
         _process.Dispose();
         if (Input.MouseMode == Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Visible;
     }
@@ -272,18 +273,24 @@ public partial class SandboxLab : Node3D
 
     private long AdvanceOnce()
     {
+        var work = _diagnostic?.Work;
         long start = Stopwatch.GetTimestamp();
-        _environment.Advance(1 / _advanceHz);
+        long allocated = work is null ? 0 : GC.GetAllocatedBytesForCurrentThread();
+        _environment.Advance(1 / _advanceHz, work);
         _lastUpdate = Stopwatch.GetTimestamp() - start;
+        if (work is not null) _diagnostic!.WriterAllocation(true, GC.GetAllocatedBytesForCurrentThread() - allocated);
         RecordService(true, _lastUpdate);
         return _lastUpdate;
     }
 
     private long PublishOnce()
     {
+        var work = _diagnostic?.Work;
         long start = Stopwatch.GetTimestamp();
-        _environment.Publish();
+        long allocated = work is null ? 0 : GC.GetAllocatedBytesForCurrentThread();
+        _environment.Publish(work);
         _lastPublish = Stopwatch.GetTimestamp() - start;
+        if (work is not null) _diagnostic!.WriterAllocation(false, GC.GetAllocatedBytesForCurrentThread() - allocated);
         RecordService(false, _lastPublish);
         if (_environment.LastPublication.Changed) UpdateSources();
         return _lastPublish;

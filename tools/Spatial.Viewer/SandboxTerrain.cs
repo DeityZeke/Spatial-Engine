@@ -10,6 +10,7 @@ internal sealed class SandboxTerrain(Node3D parent)
     private readonly StandardMaterial3D _material = new() { VertexColorUseAsAlbedo = true, Roughness = .95f };
     private readonly Dictionary<GridPoint, (MeshInstance3D Node, int Faces)> _chunks = [];
     private readonly SandboxSurface _surface = new();
+    internal Action<SandboxSurfaceSample>? ReportSurface { get; set; }
 
     public int VisibleRegions => _chunks.Count;
     public int Faces { get; private set; }
@@ -34,7 +35,7 @@ internal sealed class SandboxTerrain(Node3D parent)
         SandboxSurfaceWork work = default;
         foreach (var key in world.Dirty)
         {
-            _surface.Extract(view, world.Bounds, key, ref work);
+            _surface.Extract(view, world.Bounds, key, ref work, ReportSurface);
             int count = _surface.Faces.Count;
             faces += count;
             long start = Stopwatch.GetTimestamp();

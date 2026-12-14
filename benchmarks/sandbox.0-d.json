@@ -1,0 +1,15 @@
+{
+  "StartingCommit": "ee47d8e982a3a906f245097a0bb93e1011b2a1e4",
+  "SourceManifest": "benchmarks/ahff.3a-e.json",
+  "WarmSeconds": 5,
+  "SustainedSeconds": 60,
+  "OrdinarySeconds": 45,
+  "RetirementSeconds": 12,
+  "Timer": { "PacedRepetitionsPerMode": 2, "UnpacedRepetitionsPerOwnership": 1, "ScopedMilliseconds": 1 },
+  "AllocationRunsPerOwnership": 1,
+  "RecoveryCyclesPerOwnership": 2,
+  "MeshReplays": 3,
+  "ReplacementRunsPerInvalidMeasurement": 1,
+  "ServiceTailMs": 2,
+  "SurfaceStallMs": 1
+}

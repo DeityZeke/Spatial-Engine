@@ -14,6 +14,7 @@
     <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
     <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
     <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
+    <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />
     <Compile Include="../../fixtures/OctreeWorkloads/*.cs" Link="OctreeWorkloads/%(Filename)%(Extension)" />

@@ -1,14 +1,16 @@
 # Current state and handoff
 
-Updated 2026-12-13.
+Updated 2026-12-14.
 
 ## Next development sequence
 
-**Sandbox.0-D is the authorized checkpoint.** Investigate the writer tail, allocations, memory recovery and occasional mesh stalls within the declared diagnostic caps. WSVT.0 was accepted at `ee47d8e`. Compact remains the default, W1 is a reference, W2 is experimental and W3 is deferred. [WSVT.0 decision](../docs/WSVT.0.md#decision-and-verification) · [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
+**Sandbox.0-D is complete for review.** The smallest supported follow-up is a separately authorized test of reusing the writer-private changed-source staging map. Sandbox.1 and Sandbox.2 remain future consumer checkpoints. WSVT.0 was accepted at `ee47d8e`. Compact remains the default, W1 is a reference, W2 is experimental and W3 is deferred. [Sandbox.0-D disposition](../docs/Sandbox.0-D.md#disposition-and-verification) · [WSVT.0 decision](../docs/WSVT.0.md#decision-and-verification) · [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
 
-Mixed-width upper hierarchies and adaptive backing remain research proposals. Contributor staging, validation and partitioning remain deferred pending attribution. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
+Mixed-width upper hierarchies and adaptive backing remain research proposals. Broader contributor staging, validation and partitioning remain deferred. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
 ## Last completed work
+
+Sandbox.0-D traced the retained console service p99 from 16.23–16.46 ms at default timer resolution to 3.40–3.49 ms with a scoped 1 ms request and higher CPU cost. Two writer staging entry-array types accounted for all sampled LOH allocations in the two Godot stress workers. Post-collection live memory returned to 1.54 MiB in all four sustained recovery cycles. Four reproduced 4.26–4.46 ms face-extraction stalls aligned with on-stack replacement JIT of the extractor on the calling thread. The tiering-disabled replay completed equivalent face work without those stalls. The historical 14.70 ms outlier remains unresolved. [Sandbox.0-D report](../docs/Sandbox.0-D.md)
 
 WSVT.0 shortened complete Sandbox edit-to-mesh time from 18.57 ms to 13.98 ms with W2. Its fixed T2 ray replay took 16.29 ms against Compact's 15.19 ms. The T0 ablation took 10.05 ms. Median publication latency for the 64-brick single-page edit was 14.6 µs for W2 and 70.1 µs for Compact. The replicated managed-history diagnostic measured 27,466 additional bytes for eight W2 predecessors and 26,722 for Compact. W1 remains a contiguous reference and Lean covers the sparse-control question behind the omitted W3. All 142 Release groups, 18 frozen workers, the independent integrations, and the W2 rendered replay passed. [WSVT.0 report](../docs/WSVT.0.md)
 

@@ -112,6 +112,8 @@ public sealed class ActiveLocalFlow
             start = end;
         }
 
+        bool allocationDetail = work is { CaptureAllocations: true };
+        long contributorStart = allocationDetail ? GC.GetAllocatedBytesForCurrentThread() : 0;
         var touched = new Dictionary<CellAddress, SortedDictionary<long, Vector3>>();
         foreach (var (id, next) in changed)
         {
@@ -130,6 +132,7 @@ public sealed class ActiveLocalFlow
             foreach (var velocity in members.Values) sum = RequireFinite(sum + velocity);
             outcomes.Add(cell, members.Count == 0 ? null : new(members, sum));
         }
+        long writerStart = allocationDetail ? GC.GetAllocatedBytesForCurrentThread() : 0;
         foreach (var (id, next) in changed)
         {
             _undoSources.TryAdd(id, FindSource(id));
@@ -146,6 +149,11 @@ public sealed class ActiveLocalFlow
             work.ChangedCells += touched.Count;
             work.StagingTicks += Stopwatch.GetTimestamp() - start;
             work.AdvanceBytes += GC.GetAllocatedBytesForCurrentThread() - allocated;
+            if (allocationDetail)
+            {
+                work.ContributorBytes += writerStart - contributorStart;
+                work.WriterAuthorityBytes += GC.GetAllocatedBytesForCurrentThread() - writerStart;
+            }
         }
         return new(examined, evolved, retired, touched.Count);
 
@@ -214,10 +222,13 @@ public sealed class ActiveLocalFlow
                 foreach (var edit in edits) next = Replace(next, new ReadOnlySpan<FlowEdit>(in edit), work);
             else next = Replace(next, CollectionsMarshal.AsSpan(edits), work);
 
+            bool allocationDetail = work is { CaptureAllocations: true };
+            long compositionStart = allocationDetail ? GC.GetAllocatedBytesForCurrentThread() : 0;
             start = work is null ? 0 : Stopwatch.GetTimestamp();
             foreach (var owner in owners)
                 ActiveFlowValidation.Check(before.Authored, next, owner, work);
             if (work is not null) work.CompositionTicks += Stopwatch.GetTimestamp() - start;
+            long visibilityStart = allocationDetail ? GC.GetAllocatedBytesForCurrentThread() : 0;
             start = work is null ? 0 : Stopwatch.GetTimestamp();
             var observation = new ActiveFlowObservation(before.Authored, next, checked(before.Revision + 1), SimulationSeconds);
             Volatile.Write(ref _published, observation);
@@ -226,6 +237,11 @@ public sealed class ActiveLocalFlow
             {
                 work.VisibilityTicks += Stopwatch.GetTimestamp() - start;
                 work.Publications++;
+                if (allocationDetail)
+                {
+                    work.CompositionBytes += visibilityStart - compositionStart;
+                    work.VisibilityBytes += GC.GetAllocatedBytesForCurrentThread() - visibilityStart;
+                }
             }
             return new(edits.Count, owners.Count, true);
         }
@@ -304,6 +320,11 @@ public sealed class ActiveLocalFlow
         work.HierarchyTicks += editWork.HierarchyTicks;
         work.DirectoryTicks += editWork.DirectoryTicks;
         work.DirectoryBytes += editWork.DirectoryAllocatedBytes;
+        if (work.CaptureAllocations)
+        {
+            work.HierarchyBytes += editWork.HierarchyAllocatedBytes;
+            work.ValidationBytes += editWork.ValidationAllocatedBytes;
+        }
         work.CopiedEntries += editWork.ReplacedBucketEntries;
         work.MutationTicks += editWork.TotalTicks;
         return next;

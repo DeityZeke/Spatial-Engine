@@ -265,9 +265,9 @@ internal static partial class ActiveFlowEvidence
     }
 
     internal static double Ms(long ticks) => ticks * (1000d / Stopwatch.Frequency);
-    private static long Due(long anchor, int i, int rate) => anchor + (long)i * Stopwatch.Frequency / rate;
+    internal static long Due(long anchor, int i, int rate) => anchor + (long)i * Stopwatch.Frequency / rate;
 
-    private static void WaitUntil(long due)
+    internal static void WaitUntil(long due)
     {
         for (long remaining; (remaining = due - Stopwatch.GetTimestamp()) > 0;)
         {

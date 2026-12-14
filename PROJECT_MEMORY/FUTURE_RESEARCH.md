@@ -4,7 +4,7 @@ The live sequence follows accepted AHFF.3A. Domain composition, structural physi
 
 ## Immediate sequence
 
-**Sandbox.0-D** is the bounded diagnostic checkpoint. Speculative occupancy representation work is paused. Practical consumers and applicable larger-scale validation guide subsequent foundational decisions. [Scale policy](../SPATIALLAB_DESIGN_REFERENCE.md#134-scale-validation)
+**Sandbox.0-D** completed the bounded diagnostic checkpoint. Speculative occupancy representation work is paused. Practical consumers and applicable larger-scale validation guide subsequent foundational decisions. [Runtime diagnostics](../docs/Sandbox.0-D.md) · [Scale policy](../SPATIALLAB_DESIGN_REFERENCE.md#134-scale-validation)
 
 **Sandbox.0** is accepted as the first integrated consumer. **WSVT.0** used its occupancy, edits, ray inputs and meshing behavior to test wide storage with virtual traversal. Compact remains the selected Sandbox profile. [Sandbox.0 report](../docs/Sandbox.0.md) · [WSVT.0 report](../docs/WSVT.0.md)
 
