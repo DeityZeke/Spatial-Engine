@@ -4,7 +4,7 @@ Updated 2026-12-13.
 
 ## Next development sequence
 
-**WSVT.0 is complete for review.** The fixed T2 candidates missed both primary benefit routes. Retain Compact for Sandbox.0 and keep Lean, Compact and Uniform as the supported runtime foundation. Consider a separately scoped W2 comparison if grouped edits, mesh preparation or dense occupancy becomes a primary consumer cost. [WSVT.0 decision](../docs/WSVT.0.md#decision-and-verification) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
+**Sandbox.0-D is the authorized checkpoint.** Investigate the writer tail, allocations, memory recovery and occasional mesh stalls within the declared diagnostic caps. WSVT.0 was accepted at `ee47d8e`. Compact remains the default, W1 is a reference, W2 is experimental and W3 is deferred. [WSVT.0 decision](../docs/WSVT.0.md#decision-and-verification) · [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
 
 Mixed-width upper hierarchies and adaptive backing remain research proposals. Contributor staging, validation and partitioning remain deferred pending attribution. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 

@@ -357,6 +357,8 @@ SpatialLab owns occupancy and supplies applicable component information. Godot h
 
 Wind and active-flow visualization provide the initial consumer candidates. Clouds, weather, light, water, heat, sound, semantic volumes and object membership are future additions to evaluate progressively. The first world is scoped to research instrumentation and depends on its own checkpoint brief. [Post-AHFF.3A sequence](PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
 
+Sandbox.0 is the accepted starting world. Develop the sandbox as a continuing research instrument alongside isolated laboratories. Prioritize concrete requirements exposed by practical consumers and larger-scale validation. Pause speculative occupancy representation work. Preserve existing experiments and their findings for reconsideration when a consumer exposes a requirement or a scale screen reveals a material cost. Demonstrated correctness defects and practical bottlenecks remain valid investigation targets. [Sandbox.0](docs/Sandbox.0.md) · [WSVT.0](docs/WSVT.0.md)
+
 ## 13. Performance ambition and external competitiveness
 
 We want to know whether our results can beat other approaches on memory, throughput, latency, filtering, traversal, retrieval, mutation and scaling while remaining clean and maintainable.
@@ -402,6 +404,20 @@ Use deterministic fixtures and independent correctness expectations, representat
 
 The strongest optimization may eliminate a query entirely. Reusing verified geometric observations for thousands of particles can be more valuable than marginally accelerating each ray. This is why integrated consumers matter.
 
+### 13.4 Scale validation
+
+**Develop small. Validate large. Investigate extremes selectively.**
+
+| Scale | Purpose |
+|---|---|
+| Standard | Ordinary correctness, development and representative consumer performance. |
+| Large | Bounded validation of foundational decisions and their scaling assumptions. |
+| Extreme | Explicitly justified capability boundaries, pathological behavior and scaling limits. |
+
+Screen each foundational decision at least once at a meaningful larger scale where applicable. Reuse deterministic fixtures and vary the dimensions that test the hypothesis, such as addressable extent, residency, locality, traversal length, heterogeneity or distributed work. Hold resident information and demand constant for an extent-independence test. Distribute activity and accesses to test general large-world traversal. Apply this policy to occupancy, wind, active flow and future consumers including lighting, weather, water and tagged volumes.
+
+A larger-scale screen can reveal a regression or reversal. Establish repeatability when the result will drive a decision, under matched authority, ownership and workload. An unfavorable result calls for review of the relevant assumption and its practical consequences. [Research roadmap](PROJECT_MEMORY/FUTURE_RESEARCH.md#immediate-sequence)
+
 ## 14. Evidence through AHFF.3A
 
 The following summarizes selected project measurements through the accepted AHFF.3A foundation. The checkpoint reports establish their conditions and limitations.
@@ -421,7 +437,7 @@ The evidence here compares SpatialLab revisions and project-authored controls. A
 
 The R1 public occupancy profiles and the independent query-driven R2 wind system remain usable. AHFF provides static authored velocity and an experimental model for local disturbances. [AHFF.2B report](docs/AHFF.2B.md) · [AHFF.3A report](docs/AHFF.3A.md)
 
-Extend active-flow evidence with larger analytical and materialized workloads and sustained runtime measurements, then build the first integrated sandbox. Use consumer workloads to prioritize API refinement, optimization and consolidation. Detailed next steps and experiment dispositions live in project memory. [Current handoff](PROJECT_MEMORY/HANDOFF.md#next-development-sequence) · [Experiment dispositions](PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md)
+The subsequent AHFF.3A-E, Sandbox.0 and WSVT.0 checkpoints provide the analytical, sustained runtime and first integrated-world evidence. Use the sandbox to prioritize API refinement, optimization and consolidation. [Current handoff](PROJECT_MEMORY/HANDOFF.md#next-development-sequence) · [Experiment dispositions](PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md)
 
 ## 15. Research discipline and anti-drift guardrails
 

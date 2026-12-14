@@ -312,6 +312,11 @@ This note records decisions carried forward from the original proposal and subse
 - Retain Compact for Sandbox.0. WSVT's primary configuration is the fixed summary-guided reader. Direct traversal and summary-free publication are measured ablations. Review any future configuration against one matched control across all required operations.
 - Keep W2 as a localized-publication experiment, W1 as a contiguous reference, and Lean as the sparse-brick control. Separate managed history measurements, structural backing counts and sustained process residency when evaluating retention. [WSVT.0 decision and evidence](../docs/WSVT.0.md#decision-and-verification)
 
+## Consumer development and scale validation
+
+- Develop small, validate large and investigate extremes selectively. Reuse deterministic fixtures and screen foundational assumptions at a meaningful larger scale where applicable. Choose the dimension of scale to match the question. [Scale policy](../SPATIALLAB_DESIGN_REFERENCE.md#134-scale-validation)
+- Pause speculative occupancy formats. Use integrated consumer evidence, material larger-scale results or demonstrated defects to justify changes. Keep Sandbox.1 and Sandbox.2 as separately authorized future work. [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

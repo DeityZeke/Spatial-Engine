@@ -4,9 +4,19 @@ The live sequence follows accepted AHFF.3A. Domain composition, structural physi
 
 ## Immediate sequence
 
-**AHFF.3A-E** measures analytical and hierarchical active flow at larger source populations and under paced sustained work. The findings warrant checking the full-activity retained-view tail, GC behavior and retirement memory in the application host. Those observations inform workload and storage choices. [AHFF.3A-E report](../docs/AHFF.3A-E.md)
+**Sandbox.0-D** is the bounded diagnostic checkpoint. Speculative occupancy representation work is paused. Practical consumers and applicable larger-scale validation guide subsequent foundational decisions. [Scale policy](../SPATIALLAB_DESIGN_REFERENCE.md#134-scale-validation)
 
 **Sandbox.0** is accepted as the first integrated consumer. **WSVT.0** used its occupancy, edits, ray inputs and meshing behavior to test wide storage with virtual traversal. Compact remains the selected Sandbox profile. [Sandbox.0 report](../docs/Sandbox.0.md) · [WSVT.0 report](../docs/WSVT.0.md)
+
+### Sandbox.1 — Extent independence and expanded-world validation
+
+The primary question is whether addressable extent can grow 1,000× without materially raising the cost of an unchanged local workload. Establish demand-driven render-region discovery first and avoid scanning all potential regions or unrelated residency. Build one reusable deterministic fixture for headless and interactive work, with dense, sparse and uniform information, distributed structures, underground spaces and long empty intervals. Vary residency, locality and historical ownership in targeted screens. Compare against a competent sparse chunk dictionary with appropriate dense binary chunks, arithmetic point access, conventional DDA and efficient local edits and iteration. Distinguish a current-state floor from a semantics- and ownership-matched control. Extent independence validates a sparse integration property under the measured workload.
+
+Pending separate authorization, include one supplemental WSVT.0 screen on that larger fixture using existing Compact, W1 and W2 code. Cover local and distributed points, short and long rays, heterogeneous residency, regional extraction, grouped local edits and managed backing. Use enough distributed work to exercise the larger working set. The favorable small-world direct traversal result is a hypothesis for this screen. Keep WSVT.0 dispositions and promotion thresholds in force. [WSVT.0 evidence](../docs/WSVT.0.md)
+
+### Sandbox.2 — Obstacle-responsive flow
+
+After the expanded sandbox foundation, investigate a small doorway experiment producing geometry-influenced flow that independent consumers can sample. Resolve the need using existing R2 wind and AHFF mechanisms where applicable. Keep component resolutions and publication cadences independent, bind occupancy and flow dependencies explicitly, and verify coherent cross-revision sampling, historical reproduction and unavailable coverage. Implementation requires its own authorization. [AHFF design](../docs/ADAPTIVE_HIERARCHICAL_FLOW_FIELD.md)
 
 Plan one comparison against an independently developed external implementation. Use fixed workloads and SpatialLab configurations, and state resolution, output fidelity, validation and read-view ownership on both sides. Keep its results distinct from the project's conventional controls. Maintain automated headless verification and inventory runtime reachability before removing historical or experimental implementations. These priorities run alongside the sandbox work. [Comparison principles](../SPATIALLAB_DESIGN_REFERENCE.md#132-comparative-evidence) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
