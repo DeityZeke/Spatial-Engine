@@ -34,6 +34,7 @@ public partial class LatticeViewer : Control
     private Control? _shelterPage;
     private Control? _activeFlowPage;
     private ActiveFlowLab? _activeFlowLab;
+    private SandboxLab? _sandbox;
     private int _x;
     private int _z;
 
@@ -62,6 +63,10 @@ public partial class LatticeViewer : Control
         margin.AddChild(page);
         page.AddChild(MakeLabel("SpatialLab", 34, Text));
         page.AddChild(MakeLabel("Spatial index comparison and voxel traversal", 17, Muted));
+        var sandboxButton = new Button { Text = "Open interactive sandbox", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        page.AddChild(sandboxButton);
+        sandboxButton.Pressed += OpenSandbox;
+        if (OS.GetCmdlineUserArgs().Contains("--sandbox")) Callable.From(OpenSandbox).CallDeferred();
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         page.AddChild(tabs);
         var doorPage = new VBoxContainer { Name = "Door corridor" };
@@ -523,6 +528,18 @@ public partial class LatticeViewer : Control
                 return;
             }
         }
+    }
+
+    internal void OpenSandbox()
+    {
+        Hide();
+        if (_sandbox is null)
+        {
+            _sandbox = GD.Load<PackedScene>("res://Sandbox.tscn").Instantiate<SandboxLab>();
+            _sandbox.BackToLaboratories = () => { _sandbox.SetOpen(false); Show(); };
+            AddChild(_sandbox);
+        }
+        else _sandbox.SetOpen(true);
     }
 
     private void Refresh()

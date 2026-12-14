@@ -1,0 +1,11 @@
+{
+  "Checkpoint": "Sandbox.0 protected consumer contracts",
+  "Baseline": "77d8263183836132c53f332a10286e91a26cd1f4",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 800, "TotalSeconds": 240 },
+  "Jobs": { "API": "Public occupancy boundary workload", "W05": "Wind particles", "A03": "Active flow consumer replay" },
+  "Campaign": [
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-compact-public", "compact-public"] },
+    { "Track": "wind", "Scene": "particles", "Sizes": [10000], "Profiles": ["frozen-discrete", "discrete"] },
+    { "Track": "active-flow", "Scene": "moving", "Sizes": [3], "Profiles": ["frozen-compressed", "compressed"] }
+  ]
+}

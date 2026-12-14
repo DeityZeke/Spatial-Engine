@@ -300,6 +300,13 @@ This note records decisions carried forward from the original proposal and subse
 - Develop independent test rooms and the integrated sandbox together. Keep Godot presentation and derived geometry downstream of SpatialLab authority. Let measured consumer work drive API refinement, optimization and consolidation.
 - Distinguish comparisons with frozen SpatialLab revisions, project-authored conventional controls and independently developed external implementations. Preserve losses as evidence. Use the disposition note to record when an experiment should be revisited or kept as a reference. [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
+## Sandbox.0 decisions
+
+- Use public Compact occupancy for the sandbox's in-session authority and 8³ regions for its derived render meshes. Keep classification, occupied enumeration and neighbor reads downstream of a coherent published view. Dirty only the regions incident to changed faces.
+- Use the closest-hit proof and the entry face for editing. The adjacent placement cell requires known-empty coverage. Keep visual selection, particles and geometry downstream of published authority.
+- Keep the occupancy-aware wind and authored-plus-active flow visualizations distinct. Step, publish and sample at independently selected cadences. Document the host's actual rates and retained observation lifetimes when comparing runtime results.
+- Keep R1-Wide as a future matched storage and traversal experiment. [Sandbox.0](../docs/Sandbox.0.md) · [R1-Wide](FUTURE_RESEARCH.md#r1-wide)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.
