@@ -1,0 +1,82 @@
+[build]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[viewer-Release]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[viewer-Debug]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[active]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+AHFF VIEWER PASS: configurations, signed samples, views and ownership.
+AHFF LOCAL VIEWER PASS: operations, coverage, replacement, layers and retained views.
+AHFF ACTIVE VIEWER PASS: staged evolution, movement, retained observations and tracers.
+[R18]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+[R24]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.
+PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.
+PASS local directional opening, immutable closed view, and exact prepared velocity.
+PASS integrated wind stages, exact varying directions, independent cadence and retained publications.
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[AHFF0]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected
+PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view
+PASS independent active flow | staged evolution | exact overlap and retirement | retained observations
+PASS independent prevailing flow | 60 B axial | 96 B full | signed roots | retained configuration
+[headless-48x32x48]
+PASS Sandbox.1A 27 checks
+[headless-64x32x64]
+PASS Sandbox.1A 27 checks
+[headless-128x64x128]
+PASS Sandbox.1A 27 checks
+[rendered]
+PASS Sandbox.1A 31 checks
+[clean]
+PASS sandbox rendered workload ordinary (2700 frames)
+[timer1]
+PASS sandbox rendered workload ordinary (2700 frames)
+[faces]
+PASS sandbox rendered workload ordinary (2700 frames)
+[standard-1]
+PASS sandbox rendered workload ordinary (2700 frames)
+[standard-2]
+PASS sandbox rendered workload ordinary (2700 frames)
+[standard-3]
+PASS sandbox rendered workload ordinary (2700 frames)
+[movement]
+PASS sandbox rendered workload movement (2700 frames)

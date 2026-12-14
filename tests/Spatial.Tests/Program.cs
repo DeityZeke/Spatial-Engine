@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Sandbox demand and face identities match exhaustive discovery across navigation and reversals", SandboxDemandTests.Movement),
+    ("Sandbox edits reconcile face neighbors, remote publications and simultaneous transitions", SandboxDemandTests.Edits),
+    ("Sandbox enclosed regions and unavailable neighbors preserve exact exposed faces", SandboxDemandTests.Coverage),
+    ("Sandbox local discovery stays bounded across extent, residency and teleport distance", SandboxDemandTests.Scaling),
     ("WSVT arithmetic slots, authority transitions, bounded reads and historical sharing", WsvtTests.Authority),
     ("WSVT direct, brick and summary rays agree with the independent geometric oracle", WsvtTests.Rays),
     ("WSVT publishes coherent observations to independent concurrent readers", WsvtTests.Concurrent),

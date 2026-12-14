@@ -12,6 +12,10 @@ public partial class SandboxLab
     private SandboxMeshWork _initialMesh;
     private readonly List<(SandboxEditResult Edit, long WindBinding, SandboxMeshWork Mesh, string Stage, long Submitted)> _renderPending = new(4);
     private readonly List<EditSample> _edits = new(160);
+    private readonly record struct RefreshSample(string Stage, double AtMs, SandboxMeshWork Work);
+    private readonly List<RefreshSample> _refreshes = new(192);
+    private readonly List<(long Start, long End)> _faceIntervals = [];
+    private SandboxWindowsTiming.TimerPeriod? _replayTimer;
     private readonly List<FrameSample> _frames = new(4096);
     private readonly List<ServiceSample> _service = new(8192);
     private readonly List<HostSample> _host = new(90);
@@ -59,9 +63,9 @@ public partial class SandboxLab
         }
         _run = Option("--sandbox-run");
         if (_run is null) return;
-        if (DisplayServer.GetName() == "headless" || _run is not ("ordinary" or "stress-current" or "stress-held"))
+        if (DisplayServer.GetName() == "headless" || _run is not ("ordinary" or "movement" or "stress-current" or "stress-held"))
         {
-            GD.PushError("Sandbox performance evidence requires a graphical host and ordinary, stress-current or stress-held.");
+            GD.PushError("Sandbox performance evidence requires a graphical host and ordinary, movement, stress-current or stress-held.");
             GetTree().Quit(1);
             return;
         }
@@ -74,7 +78,13 @@ public partial class SandboxLab
         }
         Engine.MaxFps = 60;
         DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
-        _pauseTrace = new();
+        if (!Arguments.Contains("--sandbox-clean")) _pauseTrace = new();
+        if (Arguments.Contains("--sandbox-overlap"))
+            _terrain.ReportSurface = sample =>
+            {
+                if (_measuring && !_retired) _faceIntervals.Add((sample.Started, sample.Finished));
+            };
+        _replayTimer = new(Arguments.Contains("--sandbox-timer1") ? 1u : 0u);
         if (Option("--sandbox-diagnostic") is { } mode)
         {
             if ((_run == "ordinary" && mode is not ("surface" or "surface-timer1")) ||
@@ -87,7 +97,7 @@ public partial class SandboxLab
             _diagnostic = new(mode);
             if (_diagnostic.ObserveSurface) _terrain.ReportSurface = sample => _diagnostic.RecordSurface(sample, _stage);
         }
-        if (_run != "ordinary")
+        if (_run is "stress-current" or "stress-held")
         {
             _advanceHz = _publishHz = 60;
             _environment.StartStress();
@@ -103,11 +113,11 @@ public partial class SandboxLab
         _runStart = Stopwatch.GetTimestamp();
         _utcStart = DateTime.UtcNow;
         _diagnostic?.Begin(_runStart, _utcStart);
-        _stage = _run == "ordinary" ? "A-navigation" : "stress";
+        _stage = _run switch { "ordinary" => "A-navigation", "movement" => "movement", _ => "stress" };
         _startSample = SampleHost(0);
         _host.Add(_startSample);
         _nextMemory = 1;
-        _nextAction = _run == "ordinary" ? _duration / 5 : 2;
+        _nextAction = _run switch { "ordinary" => _duration / 5, "movement" => 0, _ => 2 };
     }
 
     private void ReplayFrame()
@@ -121,7 +131,7 @@ public partial class SandboxLab
             _diagnostic?.End(_environment);
             _stage = "retirement";
             _retired = true;
-            if (_run != "ordinary") _environment.RetireStress();
+            if (_run is "stress-current" or "stress-held") _environment.RetireStress();
             _environment.RemoveManual();
             _environment.ClearHistory();
         }
@@ -136,7 +146,20 @@ public partial class SandboxLab
             _host.Add(SampleHost(seconds * 1000));
         }
         if (_retired) return;
-        if (_run == "ordinary")
+        if (_run == "movement")
+        {
+            if (seconds < _nextAction) return;
+            _nextAction += .5;
+            int index = _sequence++ % 6;
+            _stage = index < 3 ? "movement" : "teleport";
+            Vector3 destination = index switch
+            {
+                0 => new(31, 20, 29), 1 => new(32, 20, 29), 2 => new(40, 20, 40),
+                3 => new(-40, 20, -40), 4 => new(2048, 20, 2048), _ => new(24, 20, 29)
+            };
+            ViewFrom(destination, new(-4, 0, -1));
+        }
+        else if (_run == "ordinary")
         {
             string stage = (seconds / _duration) switch
             {
@@ -251,6 +274,7 @@ public partial class SandboxLab
         var end = DateTime.UtcNow;
         var activeFrames = _frames.Where(f => f.Stage != "retirement").ToArray();
         var activeService = _service.Where(s => s.Stage != "retirement").ToArray();
+        _replayTimer!.Dispose();
         var report = new
         {
             Workload = _run, Size = _size, StartedUtc = _utcStart, EndedUtc = end,
@@ -264,6 +288,9 @@ public partial class SandboxLab
                 .ToDictionary(x => x, System.Environment.GetEnvironmentVariable),
             FrameCap = Engine.MaxFps, Viewport = GetViewport().GetVisibleRect().Size.ToString(), _advanceHz, _publishHz, ConsumerHz,
             ConstructionMs = Ms(_constructionTicks), InitialMesh = _initialMesh, TickFrequency = Stopwatch.Frequency,
+            Refreshes = _refreshes, Timer = new { Scoped = Arguments.Contains("--sandbox-timer1"),
+                _replayTimer.Before, _replayTimer.During, _replayTimer.After },
+            FaceIntervals = _faceIntervals.Select(x => new { AtMs = Ms(x.Start - _runStart), DurationMs = Ms(x.End - x.Start) }).ToArray(),
             Summary = new
             {
                 Start = _startSample, SteadyEnd = _steadyEnd, Final = _host[^1],

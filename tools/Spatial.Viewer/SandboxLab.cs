@@ -76,6 +76,7 @@ public partial class SandboxLab : Node3D
     {
         if (_camera is not null) RenderingServer.FramePostDraw -= Presented;
         _diagnostic?.Dispose();
+        _replayTimer?.Dispose();
         _process.Dispose();
         if (Input.MouseMode == Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Visible;
     }
@@ -99,7 +100,8 @@ public partial class SandboxLab : Node3D
             _ => throw new ArgumentException("Use compact, w1 or w2 for --sandbox-occupancy.")
         });
         _constructionTicks = Stopwatch.GetTimestamp() - now;
-        _meshWork = _terrain.Refresh(_world);
+        _camera.LookAtFromPosition(new(24, 20, 29), new(-4, 0, -1), Vector3.Up);
+        _meshWork = _terrain.Refresh(_world, _camera.Position);
         _initialMesh = _meshWork;
         _environment?.Clear();
         _environment = new(_effects, _world, Option("--sandbox-run") == "stress-held" ? 8 : 0,
@@ -112,7 +114,6 @@ public partial class SandboxLab : Node3D
         UpdateSources();
         UpdateDoor(6);
         _advanceTime = _publishTime = _consumerTime = 0;
-        ViewFrom(new(24, 20, 29), new(-4, 0, -1));
         UpdateRegionOverlay();
         RefreshPick();
         UpdateHud(0);
@@ -196,6 +197,7 @@ public partial class SandboxLab : Node3D
         var min = SandboxTerrain.Position(_world.Bounds.Min) - new Vector3(16, 12, 16);
         var max = SandboxTerrain.Position(_world.Bounds.Max) + new Vector3(16, 35, 16);
         _camera.Position = next.Clamp(min, max);
+        RefreshTerrain();
         static int Down(Key key) => Input.IsPhysicalKeyPressed(key) ? 1 : 0;
     }
 
@@ -254,8 +256,7 @@ public partial class SandboxLab : Node3D
         long start = Stopwatch.GetTimestamp();
         _environment.UpdateOccupancy(_world.View);
         long windBinding = Stopwatch.GetTimestamp() - start;
-        _meshWork = _terrain.Refresh(_world);
-        if (_regions) UpdateRegionOverlay();
+        RefreshTerrain();
         RecordEdit(edit, windBinding);
     }
 
@@ -304,7 +305,20 @@ public partial class SandboxLab : Node3D
         return Math.Min(due, 3);
     }
 
-    private void ViewFrom(Vector3 position, Vector3 target) => _camera.LookAtFromPosition(position, target, Vector3.Up);
+    private void ViewFrom(Vector3 position, Vector3 target)
+    {
+        _camera.LookAtFromPosition(position, target, Vector3.Up);
+        RefreshTerrain();
+    }
+
+    private void RefreshTerrain()
+    {
+        var work = _terrain.Refresh(_world, _camera.Position);
+        if (work.Started == 0) return;
+        _meshWork = work;
+        if (_measuring) _refreshes.Add(new(_stage, Ms(work.Started - _runStart), work));
+        if (_regions) UpdateRegionOverlay();
+    }
 
     private void TogglePause()
     {
@@ -434,9 +448,9 @@ public partial class SandboxLab : Node3D
         string door = _doorBlocks switch { 0 => "Door open", 6 => "Door closed", _ => "Door partly open" };
         _target.Text = $"Target  {hit}   ·   {door}";
         _diagnostics.Text = $"{_world.Occupied:N0} occupied · revision {_world.View.Revision}\n" +
-            $"{_terrain.VisibleRegions} / {_size.Width * _size.Depth * _size.Height / 512} regions · {_terrain.Faces * 2:N0} triangles\n" +
-            $"{_meshWork.Regions} rebuilt · {_meshWork.UploadedVertices:N0} vertices\n" +
-            $"{Ms(_meshWork.OccupancyTicks + _meshWork.SurfaceTicks + _meshWork.BuildTicks + _meshWork.SubmitTicks):F2} ms last mesh CPU\n" +
+            $"{_terrain.Demanded} demanded · {_terrain.VisibleRegions} meshes · {_terrain.Faces * 2:N0} triangles\n" +
+            $"{_meshWork.Entered} in · {_meshWork.Left} out · {_meshWork.Retired} meshes retired\n" +
+            $"{_meshWork.Regions} checked · {Ms(_meshWork.Finished - _meshWork.Started):F2} ms last refresh\n" +
             $"{_queries:N0} aim rays · {_environment.WindRays:N0} wind rays\n" +
             $"{flow.ActiveCount} active · {flow.RepresentedCells} dynamic cells\n" +
             $"{flow.Acquire().DynamicOwners} owners · {_environment.Publications:N0} flow publishes\n" +
@@ -450,10 +464,9 @@ public partial class SandboxLab : Node3D
     {
         var mesh = (ImmediateMesh)_regionOverlay.Mesh;
         mesh.ClearSurfaces();
-        if (!_regions) return;
+        if (!_regions || _terrain.VisibleRegions == 0) return;
         mesh.SurfaceBegin(Mesh.PrimitiveType.Lines, LineMaterial());
-        foreach (var region in _world.Regions())
-            if (_terrain.MeshOf(region) is not null) Box(mesh, SandboxTerrain.Position(region), 8, new("#76d2db"));
+        foreach (var region in _terrain.PreparedKeys) Box(mesh, SandboxTerrain.Position(region), 8, new("#76d2db"));
         mesh.SurfaceEnd();
     }
 

@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
+    <Compile Include="../../tools/Spatial.Viewer/SandboxDemand.cs" Link="SandboxDemand.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />
     <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />

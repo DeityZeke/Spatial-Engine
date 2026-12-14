@@ -14,7 +14,7 @@ internal static partial class WsvtEvidence
         int warm = settings.SustainedWarmupSeconds * settings.SustainedHz;
         var world = new SandboxWorld(new(64, 32, 64), Layout(profile));
         var mesh = new MeshPass();
-        mesh.Dirty(world);
+        foreach (var key in world.Regions()) mesh.Region(world.View, world.Bounds, key);
         var rays = ReadSandboxRays(directory);
         var history = new OccupancyView[predecessors];
         var service = new long[count];

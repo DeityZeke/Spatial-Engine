@@ -1,0 +1,2627 @@
+[
+    {
+        "Name":  "clean",
+        "ScopedTimer":  false,
+        "TracedFaces":  0,
+        "ElapsedMs":  45014.0875,
+        "CpuMs":  3640.625,
+        "MiBPerSecond":  0.0702193097726768314474885223,
+        "Collections":  [
+                            0,
+                            0,
+                            0
+                        ],
+        "PauseMs":  0,
+        "InitialMs":  46.2881,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6714,
+                      "P99":  16.675,
+                      "Maximum":  16.7856
+                  },
+        "EditToDraw":  {
+                           "Count":  60,
+                           "Median":  0.8735,
+                           "P95":  3.0181,
+                           "P99":  5.8174,
+                           "Maximum":  5.8174
+                       },
+        "EditStages":  {
+                           "B-local":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8196,
+                                                        "P95":  3.9435,
+                                                        "P99":  3.9435,
+                                                        "Maximum":  3.9435
+                                                    },
+                                           "Rebuilt":  [
+                                                           1
+                                                       ]
+                                       },
+                           "C-seams":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8735,
+                                                        "P95":  5.0367,
+                                                        "P99":  5.0367,
+                                                        "Maximum":  5.0367
+                                                    },
+                                           "Rebuilt":  [
+                                                           2
+                                                       ]
+                                       },
+                           "D-door":  {
+                                          "Draw":  {
+                                                       "Count":  15,
+                                                       "Median":  1.2292,
+                                                       "P95":  5.8174,
+                                                       "P99":  5.8174,
+                                                       "Maximum":  5.8174
+                                                   },
+                                          "Rebuilt":  [
+                                                          2
+                                                      ]
+                                      },
+                           "E-environment":  {
+                                                 "Draw":  {
+                                                              "Count":  15,
+                                                              "Median":  0.8091,
+                                                              "P95":  0.9849,
+                                                              "P99":  0.9849,
+                                                              "Maximum":  0.9849
+                                                          },
+                                                 "Rebuilt":  [
+                                                                 1
+                                                             ]
+                                             }
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  60,
+                                      "Median":  0.1948,
+                                      "P95":  1.7981,
+                                      "P99":  4.8582,
+                                      "Maximum":  4.8582
+                                  },
+                        "Discovery":  {
+                                          "Count":  60,
+                                          "Median":  0.0001,
+                                          "P95":  0.0001,
+                                          "P99":  0.0002,
+                                          "Maximum":  0.0002
+                                      },
+                        "Reconcile":  {
+                                          "Count":  60,
+                                          "Median":  0.0019,
+                                          "P95":  0.0052,
+                                          "P99":  0.2204,
+                                          "Maximum":  0.2204
+                                      },
+                        "Occupancy":  {
+                                          "Count":  60,
+                                          "Median":  0.0293,
+                                          "P95":  0.0488,
+                                          "P99":  0.0773,
+                                          "Maximum":  0.0773
+                                      },
+                        "Surface":  {
+                                        "Count":  60,
+                                        "Median":  0.0067,
+                                        "P95":  0.0247,
+                                        "P99":  4.4479,
+                                        "Maximum":  4.4479
+                                    },
+                        "Build":  {
+                                      "Count":  60,
+                                      "Median":  0.0489,
+                                      "P95":  0.134,
+                                      "P99":  1.9801,
+                                      "Maximum":  1.9801
+                                  },
+                        "Submit":  {
+                                       "Count":  60,
+                                       "Median":  0.093,
+                                       "P95":  0.2331,
+                                       "P99":  1.7002,
+                                       "Maximum":  1.7002
+                                   },
+                        "Retirement":  {
+                                           "Count":  60,
+                                           "Median":  0.0001,
+                                           "P95":  0.0003,
+                                           "P99":  0.0011,
+                                           "Maximum":  0.0011
+                                       }
+                    },
+        "RefreshStages":  {
+                              "B-local":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1435,
+                                                            "P95":  0.8158,
+                                                            "P99":  0.8158,
+                                                            "Maximum":  0.8158
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0025,
+                                                                "P95":  0.2204,
+                                                                "P99":  0.2204,
+                                                                "Maximum":  0.2204
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.028,
+                                                                "P95":  0.0773,
+                                                                "P99":  0.0773,
+                                                                "Maximum":  0.0773
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0067,
+                                                              "P95":  0.0081,
+                                                              "P99":  0.0081,
+                                                              "Maximum":  0.0081
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0364,
+                                                            "P95":  0.0489,
+                                                            "P99":  0.0489,
+                                                            "Maximum":  0.0489
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0683,
+                                                             "P95":  0.4896,
+                                                             "P99":  0.4896,
+                                                             "Maximum":  0.4896
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0001,
+                                                                 "P95":  0.0004,
+                                                                 "P99":  0.0004,
+                                                                 "Maximum":  0.0004
+                                                             }
+                                          },
+                              "C-seams":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.2193,
+                                                            "P95":  4.3763,
+                                                            "P99":  4.3763,
+                                                            "Maximum":  4.3763
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0022,
+                                                                "P95":  0.0052,
+                                                                "P99":  0.0052,
+                                                                "Maximum":  0.0052
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0397,
+                                                                "P95":  0.0488,
+                                                                "P99":  0.0488,
+                                                                "Maximum":  0.0488
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0114,
+                                                              "P95":  4.1533,
+                                                              "P99":  4.1533,
+                                                              "Maximum":  4.1533
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0601,
+                                                            "P95":  0.1005,
+                                                            "P99":  0.1005,
+                                                            "Maximum":  0.1005
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.1038,
+                                                             "P95":  0.1237,
+                                                             "P99":  0.1237,
+                                                             "Maximum":  0.1237
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0001,
+                                                                 "P95":  0.0003,
+                                                                 "P99":  0.0003,
+                                                                 "Maximum":  0.0003
+                                                             }
+                                          },
+                              "D-door":  {
+                                             "Total":  {
+                                                           "Count":  15,
+                                                           "Median":  0.3587,
+                                                           "P95":  4.8582,
+                                                           "P99":  4.8582,
+                                                           "Maximum":  4.8582
+                                                       },
+                                             "Discovery":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0001,
+                                                               "P95":  0.0002,
+                                                               "P99":  0.0002,
+                                                               "Maximum":  0.0002
+                                                           },
+                                             "Reconcile":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0019,
+                                                               "P95":  0.0052,
+                                                               "P99":  0.0052,
+                                                               "Maximum":  0.0052
+                                                           },
+                                             "Occupancy":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0436,
+                                                               "P95":  0.0715,
+                                                               "P99":  0.0715,
+                                                               "Maximum":  0.0715
+                                                           },
+                                             "Surface":  {
+                                                             "Count":  15,
+                                                             "Median":  0.01,
+                                                             "P95":  4.4479,
+                                                             "P99":  4.4479,
+                                                             "Maximum":  4.4479
+                                                         },
+                                             "Build":  {
+                                                           "Count":  15,
+                                                           "Median":  0.1242,
+                                                           "P95":  1.9801,
+                                                           "P99":  1.9801,
+                                                           "Maximum":  1.9801
+                                                       },
+                                             "Submit":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1826,
+                                                            "P95":  1.7002,
+                                                            "P99":  1.7002,
+                                                            "Maximum":  1.7002
+                                                        },
+                                             "Retirement":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            }
+                                         },
+                              "E-environment":  {
+                                                    "Total":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.1013,
+                                                                  "P95":  0.1336,
+                                                                  "P99":  0.1336,
+                                                                  "Maximum":  0.1336
+                                                              },
+                                                    "Discovery":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0001,
+                                                                      "P95":  0.0001,
+                                                                      "P99":  0.0001,
+                                                                      "Maximum":  0.0001
+                                                                  },
+                                                    "Reconcile":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0016,
+                                                                      "P95":  0.0039,
+                                                                      "P99":  0.0039,
+                                                                      "Maximum":  0.0039
+                                                                  },
+                                                    "Occupancy":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0111,
+                                                                      "P95":  0.0159,
+                                                                      "P99":  0.0159,
+                                                                      "Maximum":  0.0159
+                                                                  },
+                                                    "Surface":  {
+                                                                    "Count":  15,
+                                                                    "Median":  0.0015,
+                                                                    "P95":  0.0022,
+                                                                    "P99":  0.0022,
+                                                                    "Maximum":  0.0022
+                                                                },
+                                                    "Build":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0229,
+                                                                  "P95":  0.0404,
+                                                                  "P99":  0.0404,
+                                                                  "Maximum":  0.0404
+                                                              },
+                                                    "Submit":  {
+                                                                   "Count":  15,
+                                                                   "Median":  0.0617,
+                                                                   "P95":  0.0864,
+                                                                   "P99":  0.0864,
+                                                                   "Maximum":  0.0864
+                                                               },
+                                                    "Retirement":  {
+                                                                       "Count":  15,
+                                                                       "Median":  0,
+                                                                       "P95":  0.0011,
+                                                                       "P99":  0.0011,
+                                                                       "Maximum":  0.0011
+                                                                   }
+                                                }
+                          },
+        "ReentryMs":  {
+                          "Count":  0
+                      },
+        "PeakPrepared":  136,
+        "Created":  0,
+        "Retired":  0,
+        "FinalPrepared":  136,
+        "Overlap":  null
+    },
+    {
+        "Name":  "timer1",
+        "ScopedTimer":  true,
+        "TracedFaces":  0,
+        "ElapsedMs":  45014.079600000005,
+        "CpuMs":  3984.375,
+        "MiBPerSecond":  0.0702200000524946787737941383,
+        "Collections":  [
+                            0,
+                            0,
+                            0
+                        ],
+        "PauseMs":  0,
+        "InitialMs":  47.3799,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6712,
+                      "P99":  16.6757,
+                      "Maximum":  16.7148
+                  },
+        "EditToDraw":  {
+                           "Count":  60,
+                           "Median":  0.8816,
+                           "P95":  3.2793,
+                           "P99":  5.4899,
+                           "Maximum":  5.4899
+                       },
+        "EditStages":  {
+                           "B-local":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8206,
+                                                        "P95":  3.9167,
+                                                        "P99":  3.9167,
+                                                        "Maximum":  3.9167
+                                                    },
+                                           "Rebuilt":  [
+                                                           1
+                                                       ]
+                                       },
+                           "C-seams":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8916,
+                                                        "P95":  5.0415,
+                                                        "P99":  5.0415,
+                                                        "Maximum":  5.0415
+                                                    },
+                                           "Rebuilt":  [
+                                                           2
+                                                       ]
+                                       },
+                           "D-door":  {
+                                          "Draw":  {
+                                                       "Count":  15,
+                                                       "Median":  1.2292,
+                                                       "P95":  5.4899,
+                                                       "P99":  5.4899,
+                                                       "Maximum":  5.4899
+                                                   },
+                                          "Rebuilt":  [
+                                                          2
+                                                      ]
+                                      },
+                           "E-environment":  {
+                                                 "Draw":  {
+                                                              "Count":  15,
+                                                              "Median":  0.8111,
+                                                              "P95":  1.4412,
+                                                              "P99":  1.4412,
+                                                              "Maximum":  1.4412
+                                                          },
+                                                 "Rebuilt":  [
+                                                                 1
+                                                             ]
+                                             }
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  60,
+                                      "Median":  0.2098,
+                                      "P95":  1.9697,
+                                      "P99":  4.6945,
+                                      "Maximum":  4.6945
+                                  },
+                        "Discovery":  {
+                                          "Count":  60,
+                                          "Median":  0.0001,
+                                          "P95":  0.0001,
+                                          "P99":  0.0002,
+                                          "Maximum":  0.0002
+                                      },
+                        "Reconcile":  {
+                                          "Count":  60,
+                                          "Median":  0.0019,
+                                          "P95":  0.0061,
+                                          "P99":  0.2176,
+                                          "Maximum":  0.2176
+                                      },
+                        "Occupancy":  {
+                                          "Count":  60,
+                                          "Median":  0.0296,
+                                          "P95":  0.0493,
+                                          "P99":  0.0615,
+                                          "Maximum":  0.0615
+                                      },
+                        "Surface":  {
+                                        "Count":  60,
+                                        "Median":  0.007,
+                                        "P95":  0.0252,
+                                        "P99":  4.3163,
+                                        "Maximum":  4.3163
+                                    },
+                        "Build":  {
+                                      "Count":  60,
+                                      "Median":  0.0471,
+                                      "P95":  0.1316,
+                                      "P99":  2.087,
+                                      "Maximum":  2.087
+                                  },
+                        "Submit":  {
+                                       "Count":  60,
+                                       "Median":  0.0973,
+                                       "P95":  0.2308,
+                                       "P99":  1.8837,
+                                       "Maximum":  1.8837
+                                   },
+                        "Retirement":  {
+                                           "Count":  60,
+                                           "Median":  0.0001,
+                                           "P95":  0.0003,
+                                           "P99":  0.0008,
+                                           "Maximum":  0.0008
+                                       }
+                    },
+        "RefreshStages":  {
+                              "B-local":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1504,
+                                                            "P95":  0.8049,
+                                                            "P99":  0.8049,
+                                                            "Maximum":  0.8049
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0021,
+                                                                "P95":  0.2176,
+                                                                "P99":  0.2176,
+                                                                "Maximum":  0.2176
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0296,
+                                                                "P95":  0.0424,
+                                                                "P99":  0.0424,
+                                                                "Maximum":  0.0424
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.007,
+                                                              "P95":  0.0106,
+                                                              "P99":  0.0106,
+                                                              "Maximum":  0.0106
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0357,
+                                                            "P95":  0.0471,
+                                                            "P99":  0.0471,
+                                                            "Maximum":  0.0471
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0717,
+                                                             "P95":  0.4845,
+                                                             "P99":  0.4845,
+                                                             "Maximum":  0.4845
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0001,
+                                                                 "P95":  0.0003,
+                                                                 "P99":  0.0003,
+                                                                 "Maximum":  0.0003
+                                                             }
+                                          },
+                              "C-seams":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.2293,
+                                                            "P95":  4.3895,
+                                                            "P99":  4.3895,
+                                                            "Maximum":  4.3895
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0024,
+                                                                "P95":  0.0061,
+                                                                "P99":  0.0061,
+                                                                "Maximum":  0.0061
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0407,
+                                                                "P95":  0.0493,
+                                                                "P99":  0.0493,
+                                                                "Maximum":  0.0493
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0119,
+                                                              "P95":  4.1431,
+                                                              "P99":  4.1431,
+                                                              "Maximum":  4.1431
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0645,
+                                                            "P95":  0.0788,
+                                                            "P99":  0.0788,
+                                                            "Maximum":  0.0788
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.1063,
+                                                             "P95":  0.1383,
+                                                             "P99":  0.1383,
+                                                             "Maximum":  0.1383
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0002,
+                                                                 "P95":  0.0007,
+                                                                 "P99":  0.0007,
+                                                                 "Maximum":  0.0007
+                                                             }
+                                          },
+                              "D-door":  {
+                                             "Total":  {
+                                                           "Count":  15,
+                                                           "Median":  0.3597,
+                                                           "P95":  4.6945,
+                                                           "P99":  4.6945,
+                                                           "Maximum":  4.6945
+                                                       },
+                                             "Discovery":  {
+                                                               "Count":  15,
+                                                               "Median":  0,
+                                                               "P95":  0.0001,
+                                                               "P99":  0.0001,
+                                                               "Maximum":  0.0001
+                                                           },
+                                             "Reconcile":  {
+                                                               "Count":  15,
+                                                               "Median":  0.002,
+                                                               "P95":  0.0065,
+                                                               "P99":  0.0065,
+                                                               "Maximum":  0.0065
+                                                           },
+                                             "Occupancy":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0454,
+                                                               "P95":  0.0615,
+                                                               "P99":  0.0615,
+                                                               "Maximum":  0.0615
+                                                           },
+                                             "Surface":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0107,
+                                                             "P95":  4.3163,
+                                                             "P99":  4.3163,
+                                                             "Maximum":  4.3163
+                                                         },
+                                             "Build":  {
+                                                           "Count":  15,
+                                                           "Median":  0.1282,
+                                                           "P95":  2.087,
+                                                           "P99":  2.087,
+                                                           "Maximum":  2.087
+                                                       },
+                                             "Submit":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1778,
+                                                            "P95":  1.8837,
+                                                            "P99":  1.8837,
+                                                            "Maximum":  1.8837
+                                                        },
+                                             "Retirement":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            }
+                                         },
+                              "E-environment":  {
+                                                    "Total":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0896,
+                                                                  "P95":  0.1242,
+                                                                  "P99":  0.1242,
+                                                                  "Maximum":  0.1242
+                                                              },
+                                                    "Discovery":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0001,
+                                                                      "P95":  0.0001,
+                                                                      "P99":  0.0001,
+                                                                      "Maximum":  0.0001
+                                                                  },
+                                                    "Reconcile":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0015,
+                                                                      "P95":  0.0027,
+                                                                      "P99":  0.0027,
+                                                                      "Maximum":  0.0027
+                                                                  },
+                                                    "Occupancy":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0106,
+                                                                      "P95":  0.015,
+                                                                      "P99":  0.015,
+                                                                      "Maximum":  0.015
+                                                                  },
+                                                    "Surface":  {
+                                                                    "Count":  15,
+                                                                    "Median":  0.0014,
+                                                                    "P95":  0.0021,
+                                                                    "P99":  0.0021,
+                                                                    "Maximum":  0.0021
+                                                                },
+                                                    "Build":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0215,
+                                                                  "P95":  0.0284,
+                                                                  "P99":  0.0284,
+                                                                  "Maximum":  0.0284
+                                                              },
+                                                    "Submit":  {
+                                                                   "Count":  15,
+                                                                   "Median":  0.0532,
+                                                                   "P95":  0.0791,
+                                                                   "P99":  0.0791,
+                                                                   "Maximum":  0.0791
+                                                               },
+                                                    "Retirement":  {
+                                                                       "Count":  15,
+                                                                       "Median":  0.0001,
+                                                                       "P95":  0.0008,
+                                                                       "P99":  0.0008,
+                                                                       "Maximum":  0.0008
+                                                                   }
+                                                }
+                          },
+        "ReentryMs":  {
+                          "Count":  0
+                      },
+        "PeakPrepared":  136,
+        "Created":  0,
+        "Retired":  0,
+        "FinalPrepared":  136,
+        "Overlap":  null
+    },
+    {
+        "Name":  "faces",
+        "ScopedTimer":  false,
+        "TracedFaces":  90,
+        "ElapsedMs":  45013.9591,
+        "CpuMs":  4000.000,
+        "MiBPerSecond":  0.0714020384832448563716760475,
+        "Collections":  [
+                            0,
+                            0,
+                            0
+                        ],
+        "PauseMs":  0,
+        "InitialMs":  47.5381,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6718,
+                      "P99":  16.6757,
+                      "Maximum":  16.6926
+                  },
+        "EditToDraw":  {
+                           "Count":  60,
+                           "Median":  0.9108,
+                           "P95":  3.0653,
+                           "P99":  5.4798,
+                           "Maximum":  5.4798
+                       },
+        "EditStages":  {
+                           "B-local":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8467,
+                                                        "P95":  4.4312,
+                                                        "P99":  4.4312,
+                                                        "Maximum":  4.4312
+                                                    },
+                                           "Rebuilt":  [
+                                                           1
+                                                       ]
+                                       },
+                           "C-seams":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.9346,
+                                                        "P95":  5.3931,
+                                                        "P99":  5.3931,
+                                                        "Maximum":  5.3931
+                                                    },
+                                           "Rebuilt":  [
+                                                           2
+                                                       ]
+                                       },
+                           "D-door":  {
+                                          "Draw":  {
+                                                       "Count":  15,
+                                                       "Median":  1.2733,
+                                                       "P95":  5.4798,
+                                                       "P99":  5.4798,
+                                                       "Maximum":  5.4798
+                                                   },
+                                          "Rebuilt":  [
+                                                          2
+                                                      ]
+                                      },
+                           "E-environment":  {
+                                                 "Draw":  {
+                                                              "Count":  15,
+                                                              "Median":  0.7848,
+                                                              "P95":  0.9998,
+                                                              "P99":  0.9998,
+                                                              "Maximum":  0.9998
+                                                          },
+                                                 "Rebuilt":  [
+                                                                 1
+                                                             ]
+                                             }
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  60,
+                                      "Median":  0.2178,
+                                      "P95":  1.7795,
+                                      "P99":  4.7197,
+                                      "Maximum":  4.7197
+                                  },
+                        "Discovery":  {
+                                          "Count":  60,
+                                          "Median":  0,
+                                          "P95":  0.0001,
+                                          "P99":  0.0002,
+                                          "Maximum":  0.0002
+                                      },
+                        "Reconcile":  {
+                                          "Count":  60,
+                                          "Median":  0.0021,
+                                          "P95":  0.0064,
+                                          "P99":  0.2177,
+                                          "Maximum":  0.2177
+                                      },
+                        "Occupancy":  {
+                                          "Count":  60,
+                                          "Median":  0.0307,
+                                          "P95":  0.0633,
+                                          "P99":  0.0857,
+                                          "Maximum":  0.0857
+                                      },
+                        "Surface":  {
+                                        "Count":  60,
+                                        "Median":  0.0072,
+                                        "P95":  0.024,
+                                        "P99":  4.4637,
+                                        "Maximum":  4.4637
+                                    },
+                        "Build":  {
+                                      "Count":  60,
+                                      "Median":  0.054,
+                                      "P95":  0.1324,
+                                      "P99":  2.0133,
+                                      "Maximum":  2.0133
+                                  },
+                        "Submit":  {
+                                       "Count":  60,
+                                       "Median":  0.0984,
+                                       "P95":  0.2345,
+                                       "P99":  1.6815,
+                                       "Maximum":  1.6815
+                                   },
+                        "Retirement":  {
+                                           "Count":  60,
+                                           "Median":  0.0001,
+                                           "P95":  0.0002,
+                                           "P99":  0.0006,
+                                           "Maximum":  0.0006
+                                       }
+                    },
+        "RefreshStages":  {
+                              "B-local":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1688,
+                                                            "P95":  1.3587,
+                                                            "P99":  1.3587,
+                                                            "Maximum":  1.3587
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0022,
+                                                                "P95":  0.2177,
+                                                                "P99":  0.2177,
+                                                                "Maximum":  0.2177
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0301,
+                                                                "P95":  0.0444,
+                                                                "P99":  0.0444,
+                                                                "Maximum":  0.0444
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0072,
+                                                              "P95":  0.0094,
+                                                              "P99":  0.0094,
+                                                              "Maximum":  0.0094
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0414,
+                                                            "P95":  0.0641,
+                                                            "P99":  0.0641,
+                                                            "Maximum":  0.0641
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0795,
+                                                             "P95":  0.4845,
+                                                             "P99":  0.4845,
+                                                             "Maximum":  0.4845
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0002,
+                                                                 "P95":  0.0002,
+                                                                 "P99":  0.0002,
+                                                                 "Maximum":  0.0002
+                                                             }
+                                          },
+                              "C-seams":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.2573,
+                                                            "P95":  4.7197,
+                                                            "P99":  4.7197,
+                                                            "Maximum":  4.7197
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0027,
+                                                                "P95":  0.0082,
+                                                                "P99":  0.0082,
+                                                                "Maximum":  0.0082
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.042,
+                                                                "P95":  0.0637,
+                                                                "P99":  0.0637,
+                                                                "Maximum":  0.0637
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0127,
+                                                              "P95":  4.4637,
+                                                              "P99":  4.4637,
+                                                              "Maximum":  4.4637
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.066,
+                                                            "P95":  0.1015,
+                                                            "P99":  0.1015,
+                                                            "Maximum":  0.1015
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.1137,
+                                                             "P95":  0.183,
+                                                             "P99":  0.183,
+                                                             "Maximum":  0.183
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0002,
+                                                                 "P95":  0.0006,
+                                                                 "P99":  0.0006,
+                                                                 "Maximum":  0.0006
+                                                             }
+                                          },
+                              "D-door":  {
+                                             "Total":  {
+                                                           "Count":  15,
+                                                           "Median":  0.3597,
+                                                           "P95":  4.6781,
+                                                           "P99":  4.6781,
+                                                           "Maximum":  4.6781
+                                                       },
+                                             "Discovery":  {
+                                                               "Count":  15,
+                                                               "Median":  0,
+                                                               "P95":  0.0002,
+                                                               "P99":  0.0002,
+                                                               "Maximum":  0.0002
+                                                           },
+                                             "Reconcile":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0018,
+                                                               "P95":  0.0049,
+                                                               "P99":  0.0049,
+                                                               "Maximum":  0.0049
+                                                           },
+                                             "Occupancy":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0444,
+                                                               "P95":  0.0857,
+                                                               "P99":  0.0857,
+                                                               "Maximum":  0.0857
+                                                           },
+                                             "Surface":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0102,
+                                                             "P95":  4.3133,
+                                                             "P99":  4.3133,
+                                                             "Maximum":  4.3133
+                                                         },
+                                             "Build":  {
+                                                           "Count":  15,
+                                                           "Median":  0.1229,
+                                                           "P95":  2.0133,
+                                                           "P99":  2.0133,
+                                                           "Maximum":  2.0133
+                                                       },
+                                             "Submit":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1788,
+                                                            "P95":  1.6815,
+                                                            "P99":  1.6815,
+                                                            "Maximum":  1.6815
+                                                        },
+                                             "Retirement":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            }
+                                         },
+                              "E-environment":  {
+                                                    "Total":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0848,
+                                                                  "P95":  0.1183,
+                                                                  "P99":  0.1183,
+                                                                  "Maximum":  0.1183
+                                                              },
+                                                    "Discovery":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0,
+                                                                      "P95":  0.0001,
+                                                                      "P99":  0.0001,
+                                                                      "Maximum":  0.0001
+                                                                  },
+                                                    "Reconcile":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0009,
+                                                                      "P95":  0.0024,
+                                                                      "P99":  0.0024,
+                                                                      "Maximum":  0.0024
+                                                                  },
+                                                    "Occupancy":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0097,
+                                                                      "P95":  0.0129,
+                                                                      "P99":  0.0129,
+                                                                      "Maximum":  0.0129
+                                                                  },
+                                                    "Surface":  {
+                                                                    "Count":  15,
+                                                                    "Median":  0.0015,
+                                                                    "P95":  0.0021,
+                                                                    "P99":  0.0021,
+                                                                    "Maximum":  0.0021
+                                                                },
+                                                    "Build":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0173,
+                                                                  "P95":  0.0282,
+                                                                  "P99":  0.0282,
+                                                                  "Maximum":  0.0282
+                                                              },
+                                                    "Submit":  {
+                                                                   "Count":  15,
+                                                                   "Median":  0.0518,
+                                                                   "P95":  0.0699,
+                                                                   "P99":  0.0699,
+                                                                   "Maximum":  0.0699
+                                                               },
+                                                    "Retirement":  {
+                                                                       "Count":  15,
+                                                                       "Median":  0.0001,
+                                                                       "P95":  0.0005,
+                                                                       "P99":  0.0005,
+                                                                       "Maximum":  0.0005
+                                                                   }
+                                                }
+                          },
+        "ReentryMs":  {
+                          "Count":  0
+                      },
+        "PeakPrepared":  136,
+        "Created":  0,
+        "Retired":  0,
+        "FinalPrepared":  136,
+        "Overlap":  {
+                        "Frames":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   },
+                        "Edits":  {
+                                      "Slow":  2,
+                                      "Intersecting":  0,
+                                      "SlowMs":  10.8729,
+                                      "PauseMs":  0
+                                  },
+                        "Preparation":  {
+                                            "Slow":  3,
+                                            "Intersecting":  0,
+                                            "SlowMs":  11.6709,
+                                            "PauseMs":  0
+                                        },
+                        "Faces":  {
+                                      "Slow":  2,
+                                      "Intersecting":  0,
+                                      "SlowMs":  8.7622,
+                                      "PauseMs":  0
+                                  },
+                        "Writer":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   }
+                    }
+    },
+    {
+        "Name":  "movement",
+        "ScopedTimer":  false,
+        "TracedFaces":  0,
+        "ElapsedMs":  45014.0738,
+        "CpuMs":  4218.750,
+        "MiBPerSecond":  1.1548847801814795976097591061,
+        "Collections":  [
+                            1,
+                            0,
+                            0
+                        ],
+        "PauseMs":  5.783,
+        "InitialMs":  47.341,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6717,
+                      "P99":  16.6775,
+                      "Maximum":  26.1068
+                  },
+        "EditToDraw":  {
+                           "Count":  0,
+                           "Median":  0,
+                           "P95":  0,
+                           "P99":  0,
+                           "Maximum":  0
+                       },
+        "EditStages":  {
+
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  75,
+                                      "Median":  0.7832,
+                                      "P95":  7.889,
+                                      "P99":  24.4122,
+                                      "Maximum":  24.4122
+                                  },
+                        "Discovery":  {
+                                          "Count":  75,
+                                          "Median":  0.0015,
+                                          "P95":  0.0065,
+                                          "P99":  0.0119,
+                                          "Maximum":  0.0119
+                                      },
+                        "Reconcile":  {
+                                          "Count":  75,
+                                          "Median":  0.0019,
+                                          "P95":  0.0097,
+                                          "P99":  0.0245,
+                                          "Maximum":  0.0245
+                                      },
+                        "Occupancy":  {
+                                          "Count":  75,
+                                          "Median":  0,
+                                          "P95":  0.7211,
+                                          "P99":  2.7436,
+                                          "Maximum":  2.7436
+                                      },
+                        "Surface":  {
+                                        "Count":  75,
+                                        "Median":  0,
+                                        "P95":  0.2916,
+                                        "P99":  7.7068,
+                                        "Maximum":  7.7068
+                                    },
+                        "Build":  {
+                                      "Count":  75,
+                                      "Median":  0,
+                                      "P95":  2.1571,
+                                      "P99":  7.6506,
+                                      "Maximum":  7.6506
+                                  },
+                        "Submit":  {
+                                       "Count":  75,
+                                       "Median":  0,
+                                       "P95":  4.7096,
+                                       "P99":  6.5523,
+                                       "Maximum":  6.5523
+                                   },
+                        "Retirement":  {
+                                           "Count":  75,
+                                           "Median":  0.2224,
+                                           "P95":  0.8905,
+                                           "P99":  1.0278,
+                                           "Maximum":  1.0278
+                                       }
+                    },
+        "RefreshStages":  {
+                              "movement":  {
+                                               "Total":  {
+                                                             "Count":  30,
+                                                             "Median":  0.2911,
+                                                             "P95":  0.3868,
+                                                             "P99":  1.0583,
+                                                             "Maximum":  1.0583
+                                                         },
+                                               "Discovery":  {
+                                                                 "Count":  30,
+                                                                 "Median":  0.0013,
+                                                                 "P95":  0.0052,
+                                                                 "P99":  0.007,
+                                                                 "Maximum":  0.007
+                                                             },
+                                               "Reconcile":  {
+                                                                 "Count":  30,
+                                                                 "Median":  0.0019,
+                                                                 "P95":  0.0119,
+                                                                 "P99":  0.0245,
+                                                                 "Maximum":  0.0245
+                                                             },
+                                               "Occupancy":  {
+                                                                 "Count":  30,
+                                                                 "Median":  0,
+                                                                 "P95":  0,
+                                                                 "P99":  0,
+                                                                 "Maximum":  0
+                                                             },
+                                               "Surface":  {
+                                                               "Count":  30,
+                                                               "Median":  0,
+                                                               "P95":  0,
+                                                               "P99":  0,
+                                                               "Maximum":  0
+                                                           },
+                                               "Build":  {
+                                                             "Count":  30,
+                                                             "Median":  0,
+                                                             "P95":  0,
+                                                             "P99":  0,
+                                                             "Maximum":  0
+                                                         },
+                                               "Submit":  {
+                                                              "Count":  30,
+                                                              "Median":  0,
+                                                              "P95":  0,
+                                                              "P99":  0,
+                                                              "Maximum":  0
+                                                          },
+                                               "Retirement":  {
+                                                                  "Count":  30,
+                                                                  "Median":  0.2886,
+                                                                  "P95":  0.3816,
+                                                                  "P99":  1.0278,
+                                                                  "Maximum":  1.0278
+                                                              }
+                                           },
+                              "teleport":  {
+                                               "Total":  {
+                                                             "Count":  45,
+                                                             "Median":  2.8259,
+                                                             "P95":  8.3772,
+                                                             "P99":  24.4122,
+                                                             "Maximum":  24.4122
+                                                         },
+                                               "Discovery":  {
+                                                                 "Count":  45,
+                                                                 "Median":  0.0015,
+                                                                 "P95":  0.0065,
+                                                                 "P99":  0.0119,
+                                                                 "Maximum":  0.0119
+                                                             },
+                                               "Reconcile":  {
+                                                                 "Count":  45,
+                                                                 "Median":  0.0019,
+                                                                 "P95":  0.0075,
+                                                                 "P99":  0.0142,
+                                                                 "Maximum":  0.0142
+                                                             },
+                                               "Occupancy":  {
+                                                                 "Count":  45,
+                                                                 "Median":  0.2237,
+                                                                 "P95":  0.7558,
+                                                                 "P99":  2.7436,
+                                                                 "Maximum":  2.7436
+                                                             },
+                                               "Surface":  {
+                                                               "Count":  45,
+                                                               "Median":  0.1038,
+                                                               "P95":  0.2933,
+                                                               "P99":  7.7068,
+                                                               "Maximum":  7.7068
+                                                           },
+                                               "Build":  {
+                                                             "Count":  45,
+                                                             "Median":  0.7234,
+                                                             "P95":  2.7476,
+                                                             "P99":  7.6506,
+                                                             "Maximum":  7.6506
+                                                         },
+                                               "Submit":  {
+                                                              "Count":  45,
+                                                              "Median":  1.5192,
+                                                              "P95":  4.7742,
+                                                              "P99":  6.5523,
+                                                              "Maximum":  6.5523
+                                                          },
+                                               "Retirement":  {
+                                                                  "Count":  45,
+                                                                  "Median":  0.2073,
+                                                                  "P95":  0.8905,
+                                                                  "P99":  0.9326,
+                                                                  "Maximum":  0.9326
+                                                              }
+                                           }
+                          },
+        "ReentryMs":  {
+                          "Count":  15,
+                          "Median":  7.7167,
+                          "P95":  24.4122,
+                          "P99":  24.4122,
+                          "Maximum":  24.4122
+                      },
+        "PeakPrepared":  136,
+        "Created":  2760,
+        "Retired":  2760,
+        "FinalPrepared":  136,
+        "Overlap":  {
+                        "Frames":  {
+                                       "Slow":  1,
+                                       "Intersecting":  0,
+                                       "SlowMs":  26.1068,
+                                       "PauseMs":  0
+                                   },
+                        "Edits":  {
+                                      "Slow":  0,
+                                      "Intersecting":  0,
+                                      "SlowMs":  0,
+                                      "PauseMs":  0
+                                  },
+                        "Preparation":  {
+                                            "Slow":  30,
+                                            "Intersecting":  1,
+                                            "SlowMs":  182.7904,
+                                            "PauseMs":  5.7889
+                                        },
+                        "Writer":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   }
+                    }
+    },
+    {
+        "Name":  "standard-1",
+        "ScopedTimer":  false,
+        "TracedFaces":  0,
+        "ElapsedMs":  45013.9368,
+        "CpuMs":  4328.125,
+        "MiBPerSecond":  0.0713027529453075963797949794,
+        "Collections":  [
+                            0,
+                            0,
+                            0
+                        ],
+        "PauseMs":  0,
+        "InitialMs":  47.4131,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6716,
+                      "P99":  16.6746,
+                      "Maximum":  16.7106
+                  },
+        "EditToDraw":  {
+                           "Count":  60,
+                           "Median":  0.8516,
+                           "P95":  2.8557,
+                           "P99":  5.2679,
+                           "Maximum":  5.2679
+                       },
+        "EditStages":  {
+                           "B-local":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8306,
+                                                        "P95":  3.9979,
+                                                        "P99":  3.9979,
+                                                        "Maximum":  3.9979
+                                                    },
+                                           "Rebuilt":  [
+                                                           1
+                                                       ]
+                                       },
+                           "C-seams":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8723,
+                                                        "P95":  4.9873,
+                                                        "P99":  4.9873,
+                                                        "Maximum":  4.9873
+                                                    },
+                                           "Rebuilt":  [
+                                                           2
+                                                       ]
+                                       },
+                           "D-door":  {
+                                          "Draw":  {
+                                                       "Count":  15,
+                                                       "Median":  1.0956,
+                                                       "P95":  5.2679,
+                                                       "P99":  5.2679,
+                                                       "Maximum":  5.2679
+                                                   },
+                                          "Rebuilt":  [
+                                                          2
+                                                      ]
+                                      },
+                           "E-environment":  {
+                                                 "Draw":  {
+                                                              "Count":  15,
+                                                              "Median":  0.783,
+                                                              "P95":  0.9823,
+                                                              "P99":  0.9823,
+                                                              "Maximum":  0.9823
+                                                          },
+                                                 "Rebuilt":  [
+                                                                 1
+                                                             ]
+                                             }
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  60,
+                                      "Median":  0.2021,
+                                      "P95":  1.4831,
+                                      "P99":  4.4784,
+                                      "Maximum":  4.4784
+                                  },
+                        "Discovery":  {
+                                          "Count":  60,
+                                          "Median":  0.0001,
+                                          "P95":  0.0001,
+                                          "P99":  0.0004,
+                                          "Maximum":  0.0004
+                                      },
+                        "Reconcile":  {
+                                          "Count":  60,
+                                          "Median":  0.0015,
+                                          "P95":  0.0059,
+                                          "P99":  0.2287,
+                                          "Maximum":  0.2287
+                                      },
+                        "Occupancy":  {
+                                          "Count":  60,
+                                          "Median":  0.0283,
+                                          "P95":  0.0508,
+                                          "P99":  0.0879,
+                                          "Maximum":  0.0879
+                                      },
+                        "Surface":  {
+                                        "Count":  60,
+                                        "Median":  0.0071,
+                                        "P95":  0.025,
+                                        "P99":  4.1542,
+                                        "Maximum":  4.1542
+                                    },
+                        "Build":  {
+                                      "Count":  60,
+                                      "Median":  0.0509,
+                                      "P95":  0.1363,
+                                      "P99":  1.8805,
+                                      "Maximum":  1.8805
+                                  },
+                        "Submit":  {
+                                       "Count":  60,
+                                       "Median":  0.0951,
+                                       "P95":  0.1844,
+                                       "P99":  1.3925,
+                                       "Maximum":  1.3925
+                                   },
+                        "Retirement":  {
+                                           "Count":  60,
+                                           "Median":  0.0001,
+                                           "P95":  0.0002,
+                                           "P99":  0.002,
+                                           "Maximum":  0.002
+                                       }
+                    },
+        "RefreshStages":  {
+                              "B-local":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1566,
+                                                            "P95":  0.8325,
+                                                            "P99":  0.8325,
+                                                            "Maximum":  0.8325
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0022,
+                                                                "P95":  0.2287,
+                                                                "P99":  0.2287,
+                                                                "Maximum":  0.2287
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0266,
+                                                                "P95":  0.0468,
+                                                                "P99":  0.0468,
+                                                                "Maximum":  0.0468
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0071,
+                                                              "P95":  0.0087,
+                                                              "P99":  0.0087,
+                                                              "Maximum":  0.0087
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0378,
+                                                            "P95":  0.0509,
+                                                            "P99":  0.0509,
+                                                            "Maximum":  0.0509
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0739,
+                                                             "P95":  0.5007,
+                                                             "P99":  0.5007,
+                                                             "Maximum":  0.5007
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0002,
+                                                                 "P95":  0.0003,
+                                                                 "P99":  0.0003,
+                                                                 "Maximum":  0.0003
+                                                             }
+                                          },
+                              "C-seams":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.217,
+                                                            "P95":  4.3118,
+                                                            "P99":  4.3118,
+                                                            "Maximum":  4.3118
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0004,
+                                                                "P99":  0.0004,
+                                                                "Maximum":  0.0004
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0017,
+                                                                "P95":  0.01,
+                                                                "P99":  0.01,
+                                                                "Maximum":  0.01
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0401,
+                                                                "P95":  0.0879,
+                                                                "P99":  0.0879,
+                                                                "Maximum":  0.0879
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0114,
+                                                              "P95":  4.0946,
+                                                              "P99":  4.0946,
+                                                              "Maximum":  4.0946
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0599,
+                                                            "P95":  0.0853,
+                                                            "P99":  0.0853,
+                                                            "Maximum":  0.0853
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.1079,
+                                                             "P95":  0.1553,
+                                                             "P99":  0.1553,
+                                                             "Maximum":  0.1553
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0002,
+                                                                 "P95":  0.002,
+                                                                 "P99":  0.002,
+                                                                 "Maximum":  0.002
+                                                             }
+                                          },
+                              "D-door":  {
+                                             "Total":  {
+                                                           "Count":  15,
+                                                           "Median":  0.3376,
+                                                           "P95":  4.4784,
+                                                           "P99":  4.4784,
+                                                           "Maximum":  4.4784
+                                                       },
+                                             "Discovery":  {
+                                                               "Count":  15,
+                                                               "Median":  0,
+                                                               "P95":  0.0001,
+                                                               "P99":  0.0001,
+                                                               "Maximum":  0.0001
+                                                           },
+                                             "Reconcile":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0013,
+                                                               "P95":  0.0045,
+                                                               "P99":  0.0045,
+                                                               "Maximum":  0.0045
+                                                           },
+                                             "Occupancy":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0452,
+                                                               "P95":  0.0594,
+                                                               "P99":  0.0594,
+                                                               "Maximum":  0.0594
+                                                           },
+                                             "Surface":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0101,
+                                                             "P95":  4.1542,
+                                                             "P99":  4.1542,
+                                                             "Maximum":  4.1542
+                                                         },
+                                             "Build":  {
+                                                           "Count":  15,
+                                                           "Median":  0.1203,
+                                                           "P95":  1.8805,
+                                                           "P99":  1.8805,
+                                                           "Maximum":  1.8805
+                                                       },
+                                             "Submit":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1563,
+                                                            "P95":  1.3925,
+                                                            "P99":  1.3925,
+                                                            "Maximum":  1.3925
+                                                        },
+                                             "Retirement":  {
+                                                                "Count":  15,
+                                                                "Median":  0,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            }
+                                         },
+                              "E-environment":  {
+                                                    "Total":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0881,
+                                                                  "P95":  0.1232,
+                                                                  "P99":  0.1232,
+                                                                  "Maximum":  0.1232
+                                                              },
+                                                    "Discovery":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0,
+                                                                      "P95":  0.0001,
+                                                                      "P99":  0.0001,
+                                                                      "Maximum":  0.0001
+                                                                  },
+                                                    "Reconcile":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0011,
+                                                                      "P95":  0.0035,
+                                                                      "P99":  0.0035,
+                                                                      "Maximum":  0.0035
+                                                                  },
+                                                    "Occupancy":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0103,
+                                                                      "P95":  0.0142,
+                                                                      "P99":  0.0142,
+                                                                      "Maximum":  0.0142
+                                                                  },
+                                                    "Surface":  {
+                                                                    "Count":  15,
+                                                                    "Median":  0.0014,
+                                                                    "P95":  0.0022,
+                                                                    "P99":  0.0022,
+                                                                    "Maximum":  0.0022
+                                                                },
+                                                    "Build":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0212,
+                                                                  "P95":  0.0302,
+                                                                  "P99":  0.0302,
+                                                                  "Maximum":  0.0302
+                                                              },
+                                                    "Submit":  {
+                                                                   "Count":  15,
+                                                                   "Median":  0.0519,
+                                                                   "P95":  0.0812,
+                                                                   "P99":  0.0812,
+                                                                   "Maximum":  0.0812
+                                                               },
+                                                    "Retirement":  {
+                                                                       "Count":  15,
+                                                                       "Median":  0.0001,
+                                                                       "P95":  0.0006,
+                                                                       "P99":  0.0006,
+                                                                       "Maximum":  0.0006
+                                                                   }
+                                                }
+                          },
+        "ReentryMs":  {
+                          "Count":  0
+                      },
+        "PeakPrepared":  136,
+        "Created":  0,
+        "Retired":  0,
+        "FinalPrepared":  136,
+        "Overlap":  {
+                        "Frames":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   },
+                        "Edits":  {
+                                      "Slow":  1,
+                                      "Intersecting":  0,
+                                      "SlowMs":  5.2679,
+                                      "PauseMs":  0
+                                  },
+                        "Preparation":  {
+                                            "Slow":  3,
+                                            "Intersecting":  0,
+                                            "SlowMs":  10.900199999999998,
+                                            "PauseMs":  0
+                                        },
+                        "Writer":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   }
+                    }
+    },
+    {
+        "Name":  "standard-2",
+        "ScopedTimer":  false,
+        "TracedFaces":  0,
+        "ElapsedMs":  45014.076199999996,
+        "CpuMs":  4312.50,
+        "MiBPerSecond":  0.0713032100906298347007472379,
+        "Collections":  [
+                            0,
+                            0,
+                            0
+                        ],
+        "PauseMs":  0,
+        "InitialMs":  47.9054,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6714,
+                      "P99":  16.6738,
+                      "Maximum":  16.7094
+                  },
+        "EditToDraw":  {
+                           "Count":  60,
+                           "Median":  0.8965,
+                           "P95":  2.8982,
+                           "P99":  5.39,
+                           "Maximum":  5.39
+                       },
+        "EditStages":  {
+                           "B-local":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.7813,
+                                                        "P95":  3.8639,
+                                                        "P99":  3.8639,
+                                                        "Maximum":  3.8639
+                                                    },
+                                           "Rebuilt":  [
+                                                           1
+                                                       ]
+                                       },
+                           "C-seams":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.89,
+                                                        "P95":  4.9624,
+                                                        "P99":  4.9624,
+                                                        "Maximum":  4.9624
+                                                    },
+                                           "Rebuilt":  [
+                                                           2
+                                                       ]
+                                       },
+                           "D-door":  {
+                                          "Draw":  {
+                                                       "Count":  15,
+                                                       "Median":  1.1918,
+                                                       "P95":  5.39,
+                                                       "P99":  5.39,
+                                                       "Maximum":  5.39
+                                                   },
+                                          "Rebuilt":  [
+                                                          2
+                                                      ]
+                                      },
+                           "E-environment":  {
+                                                 "Draw":  {
+                                                              "Count":  15,
+                                                              "Median":  0.8059,
+                                                              "P95":  1.0716,
+                                                              "P99":  1.0716,
+                                                              "Maximum":  1.0716
+                                                          },
+                                                 "Rebuilt":  [
+                                                                 1
+                                                             ]
+                                             }
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  60,
+                                      "Median":  0.2041,
+                                      "P95":  1.3825,
+                                      "P99":  4.631,
+                                      "Maximum":  4.631
+                                  },
+                        "Discovery":  {
+                                          "Count":  60,
+                                          "Median":  0.0001,
+                                          "P95":  0.0001,
+                                          "P99":  0.0002,
+                                          "Maximum":  0.0002
+                                      },
+                        "Reconcile":  {
+                                          "Count":  60,
+                                          "Median":  0.0017,
+                                          "P95":  0.0044,
+                                          "P99":  0.2212,
+                                          "Maximum":  0.2212
+                                      },
+                        "Occupancy":  {
+                                          "Count":  60,
+                                          "Median":  0.0266,
+                                          "P95":  0.0484,
+                                          "P99":  0.0621,
+                                          "Maximum":  0.0621
+                                      },
+                        "Surface":  {
+                                        "Count":  60,
+                                        "Median":  0.0066,
+                                        "P95":  0.0246,
+                                        "P99":  4.3018,
+                                        "Maximum":  4.3018
+                                    },
+                        "Build":  {
+                                      "Count":  60,
+                                      "Median":  0.052,
+                                      "P95":  0.1355,
+                                      "P99":  1.894,
+                                      "Maximum":  1.894
+                                  },
+                        "Submit":  {
+                                       "Count":  60,
+                                       "Median":  0.0923,
+                                       "P95":  0.1718,
+                                       "P99":  1.2651,
+                                       "Maximum":  1.2651
+                                   },
+                        "Retirement":  {
+                                           "Count":  60,
+                                           "Median":  0.0001,
+                                           "P95":  0.0002,
+                                           "P99":  0.0011,
+                                           "Maximum":  0.0011
+                                       }
+                    },
+        "RefreshStages":  {
+                              "B-local":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1431,
+                                                            "P95":  0.7966,
+                                                            "P99":  0.7966,
+                                                            "Maximum":  0.7966
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0019,
+                                                                "P95":  0.2212,
+                                                                "P99":  0.2212,
+                                                                "Maximum":  0.2212
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0265,
+                                                                "P95":  0.0475,
+                                                                "P99":  0.0475,
+                                                                "Maximum":  0.0475
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0066,
+                                                              "P95":  0.0091,
+                                                              "P99":  0.0091,
+                                                              "Maximum":  0.0091
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0352,
+                                                            "P95":  0.0593,
+                                                            "P99":  0.0593,
+                                                            "Maximum":  0.0593
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0661,
+                                                             "P95":  0.4775,
+                                                             "P99":  0.4775,
+                                                             "Maximum":  0.4775
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0001,
+                                                                 "P95":  0.0002,
+                                                                 "P99":  0.0002,
+                                                                 "Maximum":  0.0002
+                                                             }
+                                          },
+                              "C-seams":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.227,
+                                                            "P95":  4.3168,
+                                                            "P99":  4.3168,
+                                                            "Maximum":  4.3168
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0022,
+                                                                "P95":  0.0042,
+                                                                "P99":  0.0042,
+                                                                "Maximum":  0.0042
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0397,
+                                                                "P95":  0.0484,
+                                                                "P99":  0.0484,
+                                                                "Maximum":  0.0484
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0118,
+                                                              "P95":  4.1082,
+                                                              "P99":  4.1082,
+                                                              "Maximum":  4.1082
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0613,
+                                                            "P95":  0.1041,
+                                                            "P99":  0.1041,
+                                                            "Maximum":  0.1041
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.1004,
+                                                             "P95":  0.1256,
+                                                             "P99":  0.1256,
+                                                             "Maximum":  0.1256
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0002,
+                                                                 "P95":  0.0011,
+                                                                 "P99":  0.0011,
+                                                                 "Maximum":  0.0011
+                                                             }
+                                          },
+                              "D-door":  {
+                                             "Total":  {
+                                                           "Count":  15,
+                                                           "Median":  0.3459,
+                                                           "P95":  4.631,
+                                                           "P99":  4.631,
+                                                           "Maximum":  4.631
+                                                       },
+                                             "Discovery":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0001,
+                                                               "P95":  0.0001,
+                                                               "P99":  0.0001,
+                                                               "Maximum":  0.0001
+                                                           },
+                                             "Reconcile":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0015,
+                                                               "P95":  0.004,
+                                                               "P99":  0.004,
+                                                               "Maximum":  0.004
+                                                           },
+                                             "Occupancy":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0451,
+                                                               "P95":  0.0621,
+                                                               "P99":  0.0621,
+                                                               "Maximum":  0.0621
+                                                           },
+                                             "Surface":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0097,
+                                                             "P95":  4.3018,
+                                                             "P99":  4.3018,
+                                                             "Maximum":  4.3018
+                                                         },
+                                             "Build":  {
+                                                           "Count":  15,
+                                                           "Median":  0.1227,
+                                                           "P95":  1.894,
+                                                           "P99":  1.894,
+                                                           "Maximum":  1.894
+                                                       },
+                                             "Submit":  {
+                                                            "Count":  15,
+                                                            "Median":  0.159,
+                                                            "P95":  1.2651,
+                                                            "P99":  1.2651,
+                                                            "Maximum":  1.2651
+                                                        },
+                                             "Retirement":  {
+                                                                "Count":  15,
+                                                                "Median":  0,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            }
+                                         },
+                              "E-environment":  {
+                                                    "Total":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.091,
+                                                                  "P95":  0.1285,
+                                                                  "P99":  0.1285,
+                                                                  "Maximum":  0.1285
+                                                              },
+                                                    "Discovery":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0,
+                                                                      "P95":  0.0001,
+                                                                      "P99":  0.0001,
+                                                                      "Maximum":  0.0001
+                                                                  },
+                                                    "Reconcile":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0013,
+                                                                      "P95":  0.0067,
+                                                                      "P99":  0.0067,
+                                                                      "Maximum":  0.0067
+                                                                  },
+                                                    "Occupancy":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0107,
+                                                                      "P95":  0.0158,
+                                                                      "P99":  0.0158,
+                                                                      "Maximum":  0.0158
+                                                                  },
+                                                    "Surface":  {
+                                                                    "Count":  15,
+                                                                    "Median":  0.0014,
+                                                                    "P95":  0.002,
+                                                                    "P99":  0.002,
+                                                                    "Maximum":  0.002
+                                                                },
+                                                    "Build":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0234,
+                                                                  "P95":  0.0273,
+                                                                  "P99":  0.0273,
+                                                                  "Maximum":  0.0273
+                                                              },
+                                                    "Submit":  {
+                                                                   "Count":  15,
+                                                                   "Median":  0.0549,
+                                                                   "P95":  0.0761,
+                                                                   "P99":  0.0761,
+                                                                   "Maximum":  0.0761
+                                                               },
+                                                    "Retirement":  {
+                                                                       "Count":  15,
+                                                                       "Median":  0,
+                                                                       "P95":  0.0006,
+                                                                       "P99":  0.0006,
+                                                                       "Maximum":  0.0006
+                                                                   }
+                                                }
+                          },
+        "ReentryMs":  {
+                          "Count":  0
+                      },
+        "PeakPrepared":  136,
+        "Created":  0,
+        "Retired":  0,
+        "FinalPrepared":  136,
+        "Overlap":  {
+                        "Frames":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   },
+                        "Edits":  {
+                                      "Slow":  1,
+                                      "Intersecting":  0,
+                                      "SlowMs":  5.39,
+                                      "PauseMs":  0
+                                  },
+                        "Preparation":  {
+                                            "Slow":  3,
+                                            "Intersecting":  0,
+                                            "SlowMs":  11.073500000000001,
+                                            "PauseMs":  0
+                                        },
+                        "Writer":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   }
+                    }
+    },
+    {
+        "Name":  "standard-3",
+        "ScopedTimer":  false,
+        "TracedFaces":  0,
+        "ElapsedMs":  45014.0757,
+        "CpuMs":  3765.625,
+        "MiBPerSecond":  0.0713032108826399827643245377,
+        "Collections":  [
+                            0,
+                            0,
+                            0
+                        ],
+        "PauseMs":  0,
+        "InitialMs":  48.2524,
+        "Frame":  {
+                      "Count":  2700,
+                      "Median":  16.666,
+                      "P95":  16.6714,
+                      "P99":  16.6764,
+                      "Maximum":  16.6982
+                  },
+        "EditToDraw":  {
+                           "Count":  60,
+                           "Median":  0.8783,
+                           "P95":  2.8383,
+                           "P99":  5.5804,
+                           "Maximum":  5.5804
+                       },
+        "EditStages":  {
+                           "B-local":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8156,
+                                                        "P95":  3.8433,
+                                                        "P99":  3.8433,
+                                                        "Maximum":  3.8433
+                                                    },
+                                           "Rebuilt":  [
+                                                           1
+                                                       ]
+                                       },
+                           "C-seams":  {
+                                           "Draw":  {
+                                                        "Count":  15,
+                                                        "Median":  0.8756,
+                                                        "P95":  5.0443,
+                                                        "P99":  5.0443,
+                                                        "Maximum":  5.0443
+                                                    },
+                                           "Rebuilt":  [
+                                                           2
+                                                       ]
+                                       },
+                           "D-door":  {
+                                          "Draw":  {
+                                                       "Count":  15,
+                                                       "Median":  1.2467,
+                                                       "P95":  5.5804,
+                                                       "P99":  5.5804,
+                                                       "Maximum":  5.5804
+                                                   },
+                                          "Rebuilt":  [
+                                                          2
+                                                      ]
+                                      },
+                           "E-environment":  {
+                                                 "Draw":  {
+                                                              "Count":  15,
+                                                              "Median":  0.7954,
+                                                              "P95":  1.0096,
+                                                              "P99":  1.0096,
+                                                              "Maximum":  1.0096
+                                                          },
+                                                 "Rebuilt":  [
+                                                                 1
+                                                             ]
+                                             }
+                       },
+        "Refresh":  {
+                        "Total":  {
+                                      "Count":  60,
+                                      "Median":  0.1968,
+                                      "P95":  1.6909,
+                                      "P99":  4.7034,
+                                      "Maximum":  4.7034
+                                  },
+                        "Discovery":  {
+                                          "Count":  60,
+                                          "Median":  0.0001,
+                                          "P95":  0.0001,
+                                          "P99":  0.0002,
+                                          "Maximum":  0.0002
+                                      },
+                        "Reconcile":  {
+                                          "Count":  60,
+                                          "Median":  0.0018,
+                                          "P95":  0.0057,
+                                          "P99":  0.22,
+                                          "Maximum":  0.22
+                                      },
+                        "Occupancy":  {
+                                          "Count":  60,
+                                          "Median":  0.0279,
+                                          "P95":  0.051,
+                                          "P99":  0.0621,
+                                          "Maximum":  0.0621
+                                      },
+                        "Surface":  {
+                                        "Count":  60,
+                                        "Median":  0.0068,
+                                        "P95":  0.0261,
+                                        "P99":  4.3243,
+                                        "Maximum":  4.3243
+                                    },
+                        "Build":  {
+                                      "Count":  60,
+                                      "Median":  0.05,
+                                      "P95":  0.1433,
+                                      "P99":  1.8705,
+                                      "Maximum":  1.8705
+                                  },
+                        "Submit":  {
+                                       "Count":  60,
+                                       "Median":  0.0897,
+                                       "P95":  0.2267,
+                                       "P99":  1.5969,
+                                       "Maximum":  1.5969
+                                   },
+                        "Retirement":  {
+                                           "Count":  60,
+                                           "Median":  0.0001,
+                                           "P95":  0.0003,
+                                           "P99":  0.0004,
+                                           "Maximum":  0.0004
+                                       }
+                    },
+        "RefreshStages":  {
+                              "B-local":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1464,
+                                                            "P95":  0.7942,
+                                                            "P99":  0.7942,
+                                                            "Maximum":  0.7942
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0002,
+                                                                "P99":  0.0002,
+                                                                "Maximum":  0.0002
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0021,
+                                                                "P95":  0.22,
+                                                                "P99":  0.22,
+                                                                "Maximum":  0.22
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0279,
+                                                                "P95":  0.0405,
+                                                                "P99":  0.0405,
+                                                                "Maximum":  0.0405
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0068,
+                                                              "P95":  0.0099,
+                                                              "P99":  0.0099,
+                                                              "Maximum":  0.0099
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0362,
+                                                            "P95":  0.0501,
+                                                            "P99":  0.0501,
+                                                            "Maximum":  0.0501
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0692,
+                                                             "P95":  0.4778,
+                                                             "P99":  0.4778,
+                                                             "Maximum":  0.4778
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0001,
+                                                                 "P95":  0.0002,
+                                                                 "P99":  0.0002,
+                                                                 "Maximum":  0.0002
+                                                             }
+                                          },
+                              "C-seams":  {
+                                              "Total":  {
+                                                            "Count":  15,
+                                                            "Median":  0.2122,
+                                                            "P95":  4.3839,
+                                                            "P99":  4.3839,
+                                                            "Maximum":  4.3839
+                                                        },
+                                              "Discovery":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0001,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            },
+                                              "Reconcile":  {
+                                                                "Count":  15,
+                                                                "Median":  0.002,
+                                                                "P95":  0.0057,
+                                                                "P99":  0.0057,
+                                                                "Maximum":  0.0057
+                                                            },
+                                              "Occupancy":  {
+                                                                "Count":  15,
+                                                                "Median":  0.0393,
+                                                                "P95":  0.0536,
+                                                                "P99":  0.0536,
+                                                                "Maximum":  0.0536
+                                                            },
+                                              "Surface":  {
+                                                              "Count":  15,
+                                                              "Median":  0.0116,
+                                                              "P95":  4.1615,
+                                                              "P99":  4.1615,
+                                                              "Maximum":  4.1615
+                                                          },
+                                              "Build":  {
+                                                            "Count":  15,
+                                                            "Median":  0.0584,
+                                                            "P95":  0.1103,
+                                                            "P99":  0.1103,
+                                                            "Maximum":  0.1103
+                                                        },
+                                              "Submit":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0991,
+                                                             "P95":  0.1372,
+                                                             "P99":  0.1372,
+                                                             "Maximum":  0.1372
+                                                         },
+                                              "Retirement":  {
+                                                                 "Count":  15,
+                                                                 "Median":  0.0001,
+                                                                 "P95":  0.0004,
+                                                                 "P99":  0.0004,
+                                                                 "Maximum":  0.0004
+                                                             }
+                                          },
+                              "D-door":  {
+                                             "Total":  {
+                                                           "Count":  15,
+                                                           "Median":  0.3385,
+                                                           "P95":  4.7034,
+                                                           "P99":  4.7034,
+                                                           "Maximum":  4.7034
+                                                       },
+                                             "Discovery":  {
+                                                               "Count":  15,
+                                                               "Median":  0,
+                                                               "P95":  0.0001,
+                                                               "P99":  0.0001,
+                                                               "Maximum":  0.0001
+                                                           },
+                                             "Reconcile":  {
+                                                               "Count":  15,
+                                                               "Median":  0.002,
+                                                               "P95":  0.0061,
+                                                               "P99":  0.0061,
+                                                               "Maximum":  0.0061
+                                                           },
+                                             "Occupancy":  {
+                                                               "Count":  15,
+                                                               "Median":  0.0447,
+                                                               "P95":  0.0621,
+                                                               "P99":  0.0621,
+                                                               "Maximum":  0.0621
+                                                           },
+                                             "Surface":  {
+                                                             "Count":  15,
+                                                             "Median":  0.0101,
+                                                             "P95":  4.3243,
+                                                             "P99":  4.3243,
+                                                             "Maximum":  4.3243
+                                                         },
+                                             "Build":  {
+                                                           "Count":  15,
+                                                           "Median":  0.1219,
+                                                           "P95":  1.8705,
+                                                           "P99":  1.8705,
+                                                           "Maximum":  1.8705
+                                                       },
+                                             "Submit":  {
+                                                            "Count":  15,
+                                                            "Median":  0.1796,
+                                                            "P95":  1.5969,
+                                                            "P99":  1.5969,
+                                                            "Maximum":  1.5969
+                                                        },
+                                             "Retirement":  {
+                                                                "Count":  15,
+                                                                "Median":  0,
+                                                                "P95":  0.0001,
+                                                                "P99":  0.0001,
+                                                                "Maximum":  0.0001
+                                                            }
+                                         },
+                              "E-environment":  {
+                                                    "Total":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0961,
+                                                                  "P95":  0.1167,
+                                                                  "P99":  0.1167,
+                                                                  "Maximum":  0.1167
+                                                              },
+                                                    "Discovery":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0,
+                                                                      "P95":  0.0001,
+                                                                      "P99":  0.0001,
+                                                                      "Maximum":  0.0001
+                                                                  },
+                                                    "Reconcile":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0014,
+                                                                      "P95":  0.0056,
+                                                                      "P99":  0.0056,
+                                                                      "Maximum":  0.0056
+                                                                  },
+                                                    "Occupancy":  {
+                                                                      "Count":  15,
+                                                                      "Median":  0.0107,
+                                                                      "P95":  0.012,
+                                                                      "P99":  0.012,
+                                                                      "Maximum":  0.012
+                                                                  },
+                                                    "Surface":  {
+                                                                    "Count":  15,
+                                                                    "Median":  0.0015,
+                                                                    "P95":  0.0015,
+                                                                    "P99":  0.0015,
+                                                                    "Maximum":  0.0015
+                                                                },
+                                                    "Build":  {
+                                                                  "Count":  15,
+                                                                  "Median":  0.0226,
+                                                                  "P95":  0.0288,
+                                                                  "P99":  0.0288,
+                                                                  "Maximum":  0.0288
+                                                              },
+                                                    "Submit":  {
+                                                                   "Count":  15,
+                                                                   "Median":  0.0562,
+                                                                   "P95":  0.0744,
+                                                                   "P99":  0.0744,
+                                                                   "Maximum":  0.0744
+                                                               },
+                                                    "Retirement":  {
+                                                                       "Count":  15,
+                                                                       "Median":  0.0001,
+                                                                       "P95":  0.0004,
+                                                                       "P99":  0.0004,
+                                                                       "Maximum":  0.0004
+                                                                   }
+                                                }
+                          },
+        "ReentryMs":  {
+                          "Count":  0
+                      },
+        "PeakPrepared":  136,
+        "Created":  0,
+        "Retired":  0,
+        "FinalPrepared":  136,
+        "Overlap":  {
+                        "Frames":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   },
+                        "Edits":  {
+                                      "Slow":  2,
+                                      "Intersecting":  0,
+                                      "SlowMs":  10.6247,
+                                      "PauseMs":  0
+                                  },
+                        "Preparation":  {
+                                            "Slow":  3,
+                                            "Intersecting":  0,
+                                            "SlowMs":  11.183799999999998,
+                                            "PauseMs":  0
+                                        },
+                        "Writer":  {
+                                       "Slow":  0,
+                                       "Intersecting":  0,
+                                       "SlowMs":  0,
+                                       "PauseMs":  0
+                                   }
+                    }
+    }
+]

@@ -72,7 +72,7 @@ internal static partial class WsvtEvidence
         int passes = job == "M2" ? 8 : job == "M3" ? 60 : 24;
         var mesh = new MeshPass();
         var initialKeys = world.Regions().ToArray();
-        mesh.Dirty(world);
+        foreach (var key in initialKeys) mesh.Region(world.View, world.Bounds, key);
         mesh = new MeshPass();
         long bytes = GC.GetAllocatedBytesForCurrentThread();
         var complete = new long[passes];
@@ -94,7 +94,7 @@ internal static partial class WsvtEvidence
         long allocated = GC.GetAllocatedBytesForCurrentThread() - bytes;
         var proof = new MeshPass();
         var reference = new SandboxWorld(new(64, 32, 64), Layout(profile));
-        proof.Dirty(reference, true);
+        foreach (var key in initialKeys) proof.Region(reference.View, reference.Bounds, key, true);
         if (job != "M2") for (int i = 0; i < passes; i++)
         {
             _ = job == "M3" ? ReplayEdit(reference, i) : BatchEdit(reference, i);

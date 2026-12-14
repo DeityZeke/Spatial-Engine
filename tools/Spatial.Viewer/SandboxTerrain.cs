@@ -3,16 +3,21 @@ using Godot;
 using SpatialLab;
 
 internal readonly record struct SandboxMeshWork(int Regions, int Classifications, int Enumerations, int PointQueries,
-    int ExtractedFaces, int UploadedVertices, int UnavailableReads, long OccupancyTicks, long SurfaceTicks, long BuildTicks, long SubmitTicks);
+    int ExtractedFaces, int UploadedVertices, int UnavailableReads, long OccupancyTicks, long SurfaceTicks, long BuildTicks, long SubmitTicks,
+    int Demanded, int Entered, int Left, int Dirty, int Created, int Retired, int Prepared,
+    long DiscoveryTicks, long ReconcileTicks, long RetirementTicks, long Started, long Finished);
 
 internal sealed class SandboxTerrain(Node3D parent)
 {
     private readonly StandardMaterial3D _material = new() { VertexColorUseAsAlbedo = true, Roughness = .95f };
     private readonly Dictionary<GridPoint, (MeshInstance3D Node, int Faces)> _chunks = [];
     private readonly SandboxSurface _surface = new();
+    private readonly SandboxDemand _demand = new();
     internal Action<SandboxSurfaceSample>? ReportSurface { get; set; }
 
     public int VisibleRegions => _chunks.Count;
+    public int Demanded => _demand.Count;
+    public IEnumerable<GridPoint> PreparedKeys => _chunks.Keys;
     public int Faces { get; private set; }
     public Mesh? MeshOf(GridPoint key) => _chunks.TryGetValue(key, out var chunk) ? chunk.Node.Mesh : null;
 
@@ -20,34 +25,64 @@ internal sealed class SandboxTerrain(Node3D parent)
     {
         foreach (var (node, _) in _chunks.Values)
         {
-            parent.RemoveChild(node);
-            node.QueueFree();
+            Release(node);
         }
         _chunks.Clear();
+        _demand.Reconcile(default, Array.Empty<GridPoint>());
         Faces = 0;
     }
 
-    public SandboxMeshWork Refresh(SandboxWorld world)
+    private void Release(MeshInstance3D node)
     {
+        var mesh = node.Mesh;
+        node.Mesh = null;
+        mesh.Dispose();
+        parent.RemoveChild(node);
+        node.QueueFree();
+    }
+
+    public SandboxMeshWork Refresh(SandboxWorld world, Vector3 camera)
+    {
+        long started = Stopwatch.GetTimestamp();
+        var next = SandboxDemand.Around(new(camera.X, camera.Y, camera.Z), world.Bounds);
+        int dirty = world.Dirty.Count;
+        if (_demand.Window == next && dirty == 0) return default;
+        long discovered = Stopwatch.GetTimestamp();
+        _demand.Reconcile(next, world.Dirty);
+        long reconciled = Stopwatch.GetTimestamp();
+        int retired = 0, created = 0;
+        foreach (var key in _demand.Leave)
+        {
+            if (!_chunks.Remove(key, out var previous)) continue;
+            Faces -= previous.Faces;
+            Release(previous.Node);
+            retired++;
+        }
+        long retirement = Stopwatch.GetTimestamp() - reconciled;
         var view = world.View;
-        int regions = world.Dirty.Count, faces = 0;
+        int faces = 0;
         long build = 0, submission = 0;
         SandboxSurfaceWork work = default;
-        foreach (var key in world.Dirty)
+        foreach (var key in _demand.Prepare)
         {
             _surface.Extract(view, world.Bounds, key, ref work, ReportSurface);
             int count = _surface.Faces.Count;
             faces += count;
             long start = Stopwatch.GetTimestamp();
-            var data = count == 0 ? null : Build(key);
+            using var data = count == 0 ? null : Build(key);
             build += Stopwatch.GetTimestamp() - start;
             start = Stopwatch.GetTimestamp();
+            int before = _chunks.Count;
             Replace(key, data, count);
+            if (_chunks.Count > before) created++;
+            if (_chunks.Count < before) retired++;
             submission += Stopwatch.GetTimestamp() - start;
         }
         world.ClearDirty();
-        return new(regions, work.Classifications, work.Enumerations, work.PointQueries, faces, faces * 4, work.UnavailableReads,
-            work.OccupancyTicks, work.SurfaceTicks, build, submission);
+        return new(_demand.Prepare.Count, work.Classifications, work.Enumerations, work.PointQueries, faces, faces * 4,
+            work.UnavailableReads, work.OccupancyTicks, work.SurfaceTicks, build, submission, Demanded, _demand.Entered,
+            _demand.Leave.Count, dirty, created, retired, _chunks.Count, discovered - started, reconciled - discovered,
+            retirement, started, Stopwatch.GetTimestamp());
     }
 
     private Godot.Collections.Array Build(GridPoint key)
@@ -71,15 +106,16 @@ internal sealed class SandboxTerrain(Node3D parent)
             if (has)
             {
                 _chunks.Remove(key);
-                parent.RemoveChild(old.Node);
-                old.Node.QueueFree();
+                Release(old.Node);
             }
             return;
         }
         var mesh = new ArrayMesh();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, data);
         var node = has ? old.Node : new MeshInstance3D { Position = Position(key), MaterialOverride = _material };
+        var previous = node.Mesh;
         node.Mesh = mesh;
+        previous?.Dispose();
         if (!has) parent.AddChild(node);
         _chunks[key] = (node, faces);
         Faces += faces;

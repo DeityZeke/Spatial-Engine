@@ -48,9 +48,9 @@ internal sealed class SandboxWorld
             Occupied++;
         }
         Publish();
-        foreach (var key in Regions()) _dirty.Add(key);
     }
 
+    // Exhaustive reference for the finite regression and historical benchmark fixtures only.
     public IEnumerable<GridPoint> Regions()
     {
         for (long z = Bounds.Min.Z; z < Bounds.Max.Z; z += RegionEdge)

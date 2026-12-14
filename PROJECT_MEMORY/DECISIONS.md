@@ -315,7 +315,7 @@ This note records decisions carried forward from the original proposal and subse
 ## Consumer development and scale validation
 
 - Develop small, validate large and investigate extremes selectively. Reuse deterministic fixtures and screen foundational assumptions at a meaningful larger scale where applicable. Choose the dimension of scale to match the question. [Scale policy](../SPATIALLAB_DESIGN_REFERENCE.md#134-scale-validation)
-- Pause speculative occupancy formats. Use integrated consumer evidence, material larger-scale results or demonstrated defects to justify changes. Keep Sandbox.1 and Sandbox.2 as separately authorized future work. [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
+- Pause speculative occupancy formats. Use integrated consumer evidence, material larger-scale results or demonstrated defects to justify changes. Sandbox.1A uses a bounded camera box over the current Compact view. Prepared terrain owns only exposed meshes. Simulation, authority and held observations have independent lifetimes. Sandbox.1B and Sandbox.2 require separate authorization. [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
 
 ## Open implementation decisions
 
