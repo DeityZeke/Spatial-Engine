@@ -40,7 +40,7 @@ Updated 2026-12-13 after AHFF.3A acceptance. This note records selected mechanis
 
 | Mechanism | Disposition | Evidence, purpose and trigger |
 |---|---|---|
-| R1-Wide shallow occupancy with optional virtual ray groups | Deferred | Compare arithmetic point and bulk access, local publication and optional exact ray masks against Lean and Compact using the Sandbox.0 fixture. Preserve known-empty, unavailable and verified-hit semantics. [R1-Wide](FUTURE_RESEARCH.md#r1-wide) |
+| Wide Storage with Virtual Traversal | Experimental | WSVT.0 tests terminal occupancy with fixed arithmetic addressing and independently measured virtual traversal. Upper hierarchy and value fields remain deferred. [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md) |
 | Upward condensation, mixed-resolution evolution and hierarchical arenas | Deferred | Revisit on measurements of stable redundant detail, refinement churn or sustained allocation pressure. Define fidelity and lifetimes before permitting adaptation or backing reuse. [Operating Band proposal](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [Arena research](HIERARCHICAL_ARENA_STORAGE.md) |
 | Moving-domain transfers, generalized distribution and larger coupled laboratories | Deferred | Revisit with a named consumer, an explicit authority or delivery need, and an isolated proof fixture. [Ideas](IDEAS.md) · [Future research](FUTURE_RESEARCH.md) |
 | Frozen checkpoints and raw workers | Archived | Preserve their revisions, fixtures and raw evidence. Re-run targeted controls when semantics, dependencies or comparable performance need verification. [Occupancy report](../docs/R1.8.md) · [Wind corpus](../docs/Wind-Baseline-Corpus.md) · [AHFF.3A evidence](../docs/AHFF.3A.md#verification-and-reproduction) |

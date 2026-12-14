@@ -6,7 +6,7 @@ The live sequence follows accepted AHFF.3A. Domain composition, structural physi
 
 **AHFF.3A-E** measures analytical and hierarchical active flow at larger source populations and under paced sustained work. The findings warrant checking the full-activity retained-view tail, GC behavior and retirement memory in the application host. Those observations inform workload and storage choices. [AHFF.3A-E report](../docs/AHFF.3A-E.md)
 
-**Sandbox.0** is implemented as a small navigable, editable world with occupancy-derived surfaces, localized mesh refresh and independent wind and flow overlays. Use its query, update, meshing, render and allocation measurements to identify consumer-driven changes. [Sandbox.0 report](../docs/Sandbox.0.md)
+**Sandbox.0** is accepted as the first integrated consumer. **WSVT.0** uses its occupancy, edits, ray inputs and meshing behavior to test wide storage with virtual traversal. [Sandbox.0 report](../docs/Sandbox.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
 Plan one comparison against an independently developed external implementation. Use fixed workloads and SpatialLab configurations, and state resolution, output fidelity, validation and read-view ownership on both sides. Keep its results distinct from the project's conventional controls. Maintain automated headless verification and inventory runtime reachability before removing historical or experimental implementations. These priorities run alongside the sandbox work. [Comparison principles](../SPATIALLAB_DESIGN_REFERENCE.md#132-comparative-evidence) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
@@ -26,11 +26,9 @@ Develop the integrated sandbox alongside the individual consumer laboratories. I
 
 The R2/R3 roadmap also includes independent component resolutions, adaptive condensation, relative values and cache dependencies. [Hierarchical component composition and relative storage](COMPONENT_COMPOSITION.md)
 
-### R1-Wide
+### Wide Storage with Virtual Traversal
 
-Research a sparse regional directory with a fixed, shallow physical hierarchy, potentially mixed-width levels, arithmetic array indexing, uniform tiles and simple terminal backing. A 32³ region could expose 512 implicit 4³ ray groups. Each group could use one 64-bit mask over the query-relevant cells, with optional upper summaries for rejection. Point access and bulk enumeration can index the authoritative backing directly. Ray masks would derive from that backing and publish coherently with it.
-
-Match authority semantics including known-empty and unavailable coverage, closest-hit verification and retained observations. Compare the simplest viable version against Lean and Compact, with and without optional ray masks. Use Sandbox.0's local and boundary edits, occupied enumeration, meshing and selection rays. Record indexing and enumeration cost, mask construction and maintenance, complete edit-to-visible cost, ray work and resident and historical memory. Revisit when these fixtures isolate a benefit worth the added backing or publication cost. [Sandbox.0](../docs/Sandbox.0.md) · [R1.8 profiles](../docs/R1.8.md)
+WSVT formalizes the R1-Wide proposal. WSVT.0 fixes the terminal region at 32³ cells, a publication page at 16³, and a virtual traversal brick at 4³. Broader proposals include mixed-width upper levels and independent value backing. Revisit those only through a separately scoped checkpoint with consumer evidence. [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md) · [R1.8 profiles](../docs/R1.8.md)
 
 ## Adaptive Hierarchical Flow Field
 

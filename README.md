@@ -4,7 +4,7 @@ SpatialLab is an exploratory engineering project for efficient access to spatial
 
 The Design Reference describes the project's enduring direction. The Adaptive Operating Band describes proposed research. Project memory tracks implementation and decisions, and checkpoint reports link to the measured evidence. [Design Reference](SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [Project memory](PROJECT_MEMORY/README.md)
 
-**Sandbox.0** is a navigable, editable Godot world with SpatialLab occupancy, derived meshes, and independent wind and active-flow overlays. Open **Interactive sandbox** in the Godot laboratory. [Sandbox controls and evidence](docs/Sandbox.0.md) · [Development sequence](PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
+**Sandbox.0** is the accepted integrated consumer. Open **Interactive sandbox** in Godot to navigate and edit the world. **WSVT.0** is the authorized occupancy experiment for directly indexed wide storage and virtual traversal. Lean, Compact and Uniform remain the supported profiles. [Sandbox controls and evidence](docs/Sandbox.0.md) · [WSVT research specification](docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
 ## Build and test
 

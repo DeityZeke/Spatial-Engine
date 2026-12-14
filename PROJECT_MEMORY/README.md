@@ -2,7 +2,7 @@
 
 Start with the handoff when resuming work. Project memory records the current implementation, decisions, small test cases and local setup details. The Design Reference describes enduring project direction, the Adaptive Operating Band describes proposed research, and checkpoint reports contain measured evidence. The original project scope is preserved in the v0.5 proposal and its earlier revisions. [Current state and handoff](HANDOFF.md) · [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [v0.4](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.4.md) · [v0.3](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.3.md)
 
-Sandbox.0 is the latest implementation checkpoint. Its interactive Godot world exercises block edits, derived rendering, wind and active flow. The handoff records its host evidence and future research candidates. [Sandbox.0](../docs/Sandbox.0.md) · [Development sequence](HANDOFF.md#next-development-sequence)
+Sandbox.0 is accepted as the first integrated consumer. WSVT.0 formalizes the earlier R1-Wide proposal as a bounded occupancy experiment. The Design Reference governs the enduring architecture, and the Adaptive Operating Band describes consumer-specific physical specialization. [Development sequence](HANDOFF.md#next-development-sequence) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
 | Note | Purpose |
 |---|---|

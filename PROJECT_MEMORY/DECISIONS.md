@@ -305,7 +305,7 @@ This note records decisions carried forward from the original proposal and subse
 - Use public Compact occupancy for the sandbox's in-session authority and 8³ regions for its derived render meshes. Keep classification, occupied enumeration and neighbor reads downstream of a coherent published view. Dirty only the regions incident to changed faces.
 - Use the closest-hit proof and the entry face for editing. The adjacent placement cell requires known-empty coverage. Keep visual selection, particles and geometry downstream of published authority.
 - Keep the occupancy-aware wind and authored-plus-active flow visualizations distinct. Step, publish and sample at independently selected cadences. Document the host's actual rates and retained observation lifetimes when comparing runtime results.
-- Keep R1-Wide as a future matched storage and traversal experiment. [Sandbox.0](../docs/Sandbox.0.md) · [R1-Wide](FUTURE_RESEARCH.md#r1-wide)
+- Use the accepted Sandbox.0 replay to compare wide storage in WSVT.0. Keep 8³ render regions independent of publication and traversal granularity. [Sandbox.0](../docs/Sandbox.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
 ## Open implementation decisions
 

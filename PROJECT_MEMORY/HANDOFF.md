@@ -4,9 +4,9 @@ Updated 2026-12-13.
 
 ## Next development sequence
 
-**Sandbox.0 is complete and ready for review.** Open **Interactive sandbox** in the Godot laboratory. The scene retains in-session edits across laboratory switches and presents occupancy-derived geometry, upstream shelter and steering, and independent active flow. The report contains controls, headless and rendered replay commands, and CPU, allocation, GC, frame and edit measurements. [Sandbox.0](../docs/Sandbox.0.md)
+**WSVT.0 is the authorized experiment.** Sandbox.0 is accepted at `06630e90df379be740785ed5949cd8c54f4e9268`. Use it to compare fixed arithmetic occupancy backing, localized immutable publication and virtual ray traversal. The WSVT specification supplies the scope and decision gates. Lean, Compact and Uniform remain the supported runtime foundation. [Sandbox.0](../docs/Sandbox.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
-For follow-up, prioritize a paired host allocation and CPU trace if sustained high activity matters to the next consumer. Profile occasional mesh phase stalls before selecting an extractor or an occupancy read optimization. Contributor staging, validation and partitioning remain deferred pending attribution. R1-Wide is a separate future comparison with Lean and Compact on the sandbox fixtures. The narrow external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
+Mixed-width upper hierarchies and adaptive backing remain research proposals. Contributor staging, validation and partitioning remain deferred pending attribution. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
 ## Last completed work
 
