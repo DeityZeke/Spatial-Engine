@@ -310,7 +310,7 @@ internal sealed class ExpandedWorker
         long baseline = GC.GetTotalMemory(true);
         long before = GC.GetAllocatedBytesForCurrentThread();
         long construction = Stopwatch.GetTimestamp();
-        _world = new(scale, backend, seed);
+        _world = new(scale, backend, seed, legacyHash: true);
         double buildMs = Stopwatch.GetElapsedTime(construction).TotalMilliseconds;
         long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
         long live = GC.GetTotalMemory(true) - baseline;

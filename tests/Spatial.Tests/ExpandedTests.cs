@@ -108,9 +108,11 @@ internal static class ExpandedTests
         }
     }
 
-    public static void Publication()
+    public static void Publication() => CheckPublication(false);
+
+    internal static void CheckPublication(bool legacy)
     {
-        var chunks = new SandboxChunks(true);
+        var chunks = new SandboxChunks(true,legacy);
         chunks.Set(new(-1, 0, 0), PointOccupancy.Nonresident);
         chunks.Set(default, PointOccupancy.Occupied);
         var a = chunks.Publish();

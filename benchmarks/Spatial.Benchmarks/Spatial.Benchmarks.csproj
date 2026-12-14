@@ -15,6 +15,7 @@
     <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
     <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
     <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
+    <Compile Include="../../fixtures/SandboxStorage.cs" Link="SandboxStorage.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxDemand.cs" Link="SandboxDemand.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxExpanded.cs" Link="SandboxExpanded.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxChunks.cs" Link="SandboxChunks.cs" />

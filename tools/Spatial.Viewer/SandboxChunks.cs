@@ -2,7 +2,7 @@ using System.Numerics;
 using SpatialLab;
 
 // Conventional control. Only the published version copies edited chunks and directory buckets.
-internal sealed class SandboxChunks(bool published)
+internal sealed class SandboxChunks(bool published, bool legacyHash = false)
 {
     internal sealed class Chunk(ulong[]? bits = null)
     {
@@ -12,19 +12,22 @@ internal sealed class SandboxChunks(bool published)
         public Chunk Copy() => new(Bits.ToArray()) { Count = Count, Gaps = Gaps, Unknown = Unknown?.ToArray() };
     }
 
-    internal sealed class Directory(bool shared)
+    internal sealed class Directory(bool shared, bool legacy)
     {
         internal readonly Dictionary<GridPoint, Chunk>?[] Buckets = new Dictionary<GridPoint, Chunk>?[shared ? 256 : 1];
-        public int Index(GridPoint key) => key.GetHashCode() & (Buckets.Length - 1);
+        public bool LegacyHash => legacy;
+        public int Index(GridPoint key) => Buckets.Length == 1 ? 0 : legacy ? key.GetHashCode() & 255 :
+            RootPartitioning.Index(key, RootDirectoryMode.Hash256);
         public Chunk? Find(GridPoint key) => Buckets[Index(key)]?.GetValueOrDefault(key);
         public long Revision;
     }
 
-    private Directory _current = new(published);
+    private Directory _current = new(published, legacyHash);
     private readonly Dictionary<GridPoint, Chunk> _pending = [];
     public Directory Acquire() => Volatile.Read(ref _current);
     public int CopiedEntries { get; private set; }
     public int ChangedChunks { get; private set; }
+    public int StagingCapacity => _pending.Capacity;
     public static GridPoint Key(GridPoint p) => new(p.X >> 4, p.Y >> 4, p.Z >> 4);
     private static int Plane(GridPoint p) => (int)((p.X & 8) | ((p.Y & 8) << 1) | ((p.Z & 8) << 2) | (p.Z & 7));
     private static ulong Mask(GridPoint p) => 1UL << (int)((p.X & 7) + 8 * (p.Y & 7));
@@ -71,7 +74,7 @@ internal sealed class SandboxChunks(bool published)
             return _current;
         }
         if (_pending.Count == 0) return _current;
-        var next = new Directory(true) { Revision = _current.Revision + 1 };
+        var next = new Directory(true, legacyHash) { Revision = _current.Revision + 1 };
         _current.Buckets.CopyTo(next.Buckets, 0);
         ChangedChunks = _pending.Count;
         CopiedEntries = 0;

@@ -8,6 +8,8 @@ Open **Interactive sandbox** in Godot to navigate and edit the world. **Sandbox.
 
 ## Build and test
 
+See [Sandbox.1B-M](docs/Sandbox.1B-M.md) for the corrected dictionary partition comparison, sparse and terrain memory results and commands for regenerating the evidence.
+
 Run from the repository root with .NET SDK 11.0.101.
 
 ```powershell

@@ -10,7 +10,13 @@ The live sequence follows accepted AHFF.3A. Domain composition, structural physi
 
 ### Sandbox.1B — Expanded-world validation
 
-[Screen completed for review](../docs/Sandbox.1B.md). The three terrain implementations passed the structural extent screen through 1,000× per axis. Larger working sets exposed publication costs and linear empty traversal. Preserve the sparse dictionary controls and WSVT.0 dispositions. Direct traversal helped local rays, with no consistent distributed or long-gap advantage. Revisit traversal if a consumer repeatedly casts through long gaps. Revisit preparation if a concrete frame deadline requires dense teleportation. Measure equivalent retired states over longer sessions before drawing native lifetime conclusions. Preserve the 448 km precision case for any future presentation work.
+[Accepted at `8e4efb7`](../docs/Sandbox.1B.md). The three terrain implementations passed the structural extent screen through 1,000× per axis. Larger working sets exposed publication costs and linear empty traversal. Preserve the sparse dictionary controls and WSVT.0 dispositions. Direct traversal helped local rays, with no consistent distributed or long-gap advantage. Revisit traversal if a consumer repeatedly casts through long gaps. Revisit preparation if a concrete frame deadline requires dense teleportation. Measure equivalent retired states over longer sessions before drawing native lifetime conclusions. Preserve the 448 km precision case for any future presentation work.
+
+### Sandbox.1B-M — Storage characterization
+
+[Completed for review](../docs/Sandbox.1B-M.md). Retain Compact as the provisional integrated default. The mixed partition correction reduces copy concentration but local editing still depends on unrelated residency. The frozen adaptive dictionary saved live reader memory for the sparse mix and terrain. It has no matched writer or performance evidence. Revisit only for a real consumer with equivalent coverage, historical publication, workload and memory constraints.
+
+Keep dense geometry preparation and per-frame streaming budgets deferred until a transition deadline matters. Carry the 448 km presentation case into any origin rebasing proposal. Long-range empty-space acceleration needs a measured consumer. Preserve warm-up and crossover methodology as a separate concern where order effects could change decisions. Assess long-term managed and operating-system memory recovery over equivalent retired states. Keep staging-map reuse deferred until an integrated workload establishes a need.
 
 ### Sandbox.2 — Obstacle-responsive flow
 

@@ -1,5 +1,7 @@
 # Sandbox.1B — Expanded world and sparse controls
 
+**Accepted at `8e4efb7`.** [Sandbox.1B-M](Sandbox.1B-M.md) subsequently isolated partition hashing and characterized density, placement and ownership. The original timings and raw evidence below retain the low-byte partition selector. Use the accepted revision for historical reproduction.
+
 Started at `48fd1d143454885676db6c9f4f4ac193819d2539`. Accept [Sandbox.1A](Sandbox.1A.md) for bounded demand. Its two-cell scale check did not establish kernel latency, long-range skipping or resource reclamation. This screen compares three sparse implementations, then reuses the largest fixture for WSVT. No change to Spatial.Core or profile selection.
 
 ## Decision

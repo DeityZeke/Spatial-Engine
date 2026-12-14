@@ -2,6 +2,9 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Sandbox storage thresholds, exact densities, brick coverage and signed reads", StorageTests.Adaptive),
+    ("Sandbox extended residency preserves remote content, bounds and terrain features", StorageTests.Fixtures),
+    ("Sandbox original and mixed partitions preserve isolation, rollback, gaps and removal", StorageTests.Partitions),
     ("Expanded signed chunks, closest proofs and faces match independent bounded truth", ExpandedTests.Local),
     ("Expanded lanes, remote edits, historical isolation and teleportation agree", ExpandedTests.Distant),
     ("Published dictionary rollback, gap proofs and unchanged sharing", ExpandedTests.Publication),

@@ -14,6 +14,7 @@ internal readonly record struct SandboxSize(int Width, int Height, int Depth)
 }
 
 internal readonly record struct SandboxBlockEdit(GridPoint Cell, bool Occupied);
+internal readonly record struct SandboxChunkWork(int ChangedChunks, int CopiedEntries);
 internal readonly record struct SandboxEditResult(long Started, long MutationTicks, int Changed, int DirtyRegions);
 internal readonly record struct SandboxPick(RayProof Proof, QueryStop Stop, GridPoint? Hit, GridPoint? Placement);
 
@@ -30,13 +31,13 @@ internal sealed class SandboxWorld
     private readonly SandboxChunks? _chunks;
     private readonly WsvtTraversal _mode = WsvtTraversal.Summaries;
 
-    public SandboxWorld(int scale, string backend, GridPoint[] seed)
+    public SandboxWorld(int scale, string backend, GridPoint[] seed, bool legacyHash = false)
     {
         Bounds = SandboxExpanded.Bounds(scale);
         switch (backend)
         {
             case "compact": _world = new(Lattice, OccupancyProfile.Compact); break;
-            case "mutable": case "published": _chunks = new(backend == "published"); break;
+            case "mutable": case "published": _chunks = new(backend == "published", legacyHash); break;
             case "w1-t2": case "w2-t2": case "w1-t0": case "w2-t0":
                 _wide = new(Lattice, backend[1] == '1' ? WsvtLayout.Contiguous : WsvtLayout.Paged);
                 if (backend[^1] == '0') _mode = WsvtTraversal.Direct;
@@ -143,7 +144,7 @@ internal sealed class SandboxWorld
     internal SandboxRead Acquire() => _chunks is { } chunks ? new(chunks.Acquire(), Lattice, Bounds) :
         _wide is { } wide ? new(new OccupancyView(wide.Acquire()), _mode) : new(_world!.Acquire());
 
-    internal object Publication => _chunks is { } chunks ? new { chunks.ChangedChunks, chunks.CopiedEntries } :
+    internal object Publication => _chunks is { } chunks ? new SandboxChunkWork(chunks.ChangedChunks, chunks.CopiedEntries) :
         _wide is { } wide ? wide.LastPublication : ((TreeSnapshot)View.Backing).Publication;
 
     internal static SandboxPick Pick(SandboxRead view, GridBounds bounds, VoxelRay domainRay)

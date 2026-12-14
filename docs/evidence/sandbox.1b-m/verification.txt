@@ -1,0 +1,160 @@
+[build]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[viewer-Release]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[viewer-Debug]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[active]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+AHFF VIEWER PASS: configurations, signed samples, views and ownership.
+AHFF LOCAL VIEWER PASS: operations, coverage, replacement, layers and retained views.
+AHFF ACTIVE VIEWER PASS: staged evolution, movement, retained observations and tracers.
+[R18]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+[R24]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.
+PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.
+PASS local directional opening, immutable closed view, and exact prepared velocity.
+PASS integrated wind stages, exact varying directions, independent cadence and retained publications.
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[AHFF0]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected
+PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view
+PASS independent active flow | staged evolution | exact overlap and retirement | retained observations
+PASS independent prevailing flow | 60 B axial | 96 B full | signed roots | retained configuration
+[headless-48x32x48]
+PASS Sandbox.1A 27 checks
+[headless-64x32x64]
+PASS Sandbox.1A 27 checks
+[headless-128x64x128]
+PASS Sandbox.1A 27 checks
+[rendered]
+PASS Sandbox.1A 31 checks
+[expanded]
+PASS Sandbox.1B compact 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[verify-compact]
+PASS Sandbox.1B compact 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[verify-mutable]
+PASS Sandbox.1B mutable 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[verify-published]
+PASS Sandbox.1B published 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[lab]
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+[campaign]
+PASS edit-64-compact-1
+PASS edit-64-legacy-1
+PASS edit-64-mixed-1
+PASS edit-1024-compact-1
+PASS edit-1024-legacy-1
+PASS edit-1024-mixed-1
+PASS edit-8192-compact-1
+PASS edit-8192-legacy-1
+PASS edit-8192-mixed-1
+PASS edit-64-legacy-2
+PASS edit-64-mixed-2
+PASS edit-64-compact-2
+PASS edit-1024-legacy-2
+PASS edit-1024-mixed-2
+PASS edit-1024-compact-2
+PASS edit-8192-legacy-2
+PASS edit-8192-mixed-2
+PASS edit-8192-compact-2
+PASS edit-64-mixed-3
+PASS edit-64-compact-3
+PASS edit-64-legacy-3
+PASS edit-1024-mixed-3
+PASS edit-1024-compact-3
+PASS edit-1024-legacy-3
+PASS edit-8192-mixed-3
+PASS edit-8192-compact-3
+PASS edit-8192-legacy-3
+PASS memory-r8192-compact-1
+PASS memory-r8192-fixed-1
+PASS memory-r8192-adaptive-1
+PASS memory-r81920-compact-1
+PASS memory-r81920-fixed-1
+PASS memory-r81920-adaptive-1
+PASS memory-r819200-compact-1
+PASS memory-r819200-fixed-1
+PASS memory-r819200-adaptive-1
+PASS memory-c1-compact-1
+PASS memory-c1-fixed-1
+PASS memory-c1-adaptive-1
+PASS memory-c64-compact-1
+PASS memory-c64-fixed-1
+PASS memory-c64-adaptive-1
+PASS memory-s64-compact-1
+PASS memory-s64-fixed-1
+PASS memory-s64-adaptive-1
+PASS memory-c256-compact-1
+PASS memory-c256-fixed-1
+PASS memory-c256-adaptive-1
+PASS memory-s256-compact-1
+PASS memory-s256-fixed-1
+PASS memory-s256-adaptive-1
+PASS memory-c1024-compact-1
+PASS memory-c1024-fixed-1
+PASS memory-c1024-adaptive-1
+PASS memory-s1024-compact-1
+PASS memory-s1024-fixed-1
+PASS memory-s1024-adaptive-1
+PASS memory-c2048-compact-1
+PASS memory-c2048-fixed-1
+PASS memory-c2048-adaptive-1
+PASS memory-s2048-compact-1
+PASS memory-s2048-fixed-1
+PASS memory-s2048-adaptive-1
+PASS memory-c4096-compact-1
+PASS memory-c4096-fixed-1
+PASS memory-c4096-adaptive-1
+PASS memory-terrain-compact-1
+PASS memory-terrain-fixed-1
+PASS memory-terrain-adaptive-1
+PASS memory-r8192-compact-2
+PASS memory-r8192-fixed-2
+PASS memory-r8192-adaptive-2
+PASS memory-r819200-compact-2
+PASS memory-r819200-fixed-2
+PASS memory-r819200-adaptive-2
+PASS memory-s256-compact-2
+PASS memory-s256-fixed-2
+PASS memory-s256-adaptive-2
+PASS memory-terrain-compact-2
+PASS memory-terrain-fixed-2
+PASS memory-terrain-adaptive-2

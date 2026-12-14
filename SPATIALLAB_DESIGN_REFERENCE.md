@@ -420,6 +420,8 @@ A larger-scale screen can reveal a regression or reversal. Establish repeatabili
 
 [Sandbox.1B](docs/Sandbox.1B.md) separates empty extent, long traversal and distributed residency. Its measured 1,000× addressable scale did not change local demand. Long rays still crossed directory entries and a conventional published control exposed bucket-copy growth. Keep these tests separate when evaluating other consumers.
 
+[Sandbox.1B-M](docs/Sandbox.1B-M.md) separates occupied cells, represented bricks, partition distribution and historical sharing. Compare equivalent ownership graphs. Tracked backing omits metadata and can rank representations differently from live managed readers. Simple adaptive storage can reduce frozen reader cost. A change to the provisional Compact default requires a matched consumer.
+
 ## 14. Evidence through AHFF.3A
 
 The following summarizes selected project measurements through the accepted AHFF.3A foundation. The checkpoint reports establish their conditions and limitations.
