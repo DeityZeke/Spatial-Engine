@@ -1,0 +1,11 @@
+{
+  "Checkpoint": "WSVT.0 protected occupancy and consumer contracts",
+  "Baseline": "d6c0e5c272c18cb4cd1b438bd68b5e3277336e10",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 800, "TotalSeconds": 240 },
+  "Jobs": { "API": "Public occupancy on signed boundaries", "D02": "Occupancy-aware directional wind", "A03": "Active flow consumer replay" },
+  "Campaign": [
+    { "Track": "occupancy-api", "Scene": "boundary", "Sizes": [1024], "Profiles": ["frozen-compact-public", "compact-public"] },
+    { "Track": "wind-directional", "Scene": "uniform", "Sizes": [1000], "Profiles": ["frozen-final-5", "final-5"] },
+    { "Track": "active-flow", "Scene": "moving", "Sizes": [3], "Profiles": ["frozen-compressed", "compressed"] }
+  ]
+}

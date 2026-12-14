@@ -6,7 +6,7 @@ The live sequence follows accepted AHFF.3A. Domain composition, structural physi
 
 **AHFF.3A-E** measures analytical and hierarchical active flow at larger source populations and under paced sustained work. The findings warrant checking the full-activity retained-view tail, GC behavior and retirement memory in the application host. Those observations inform workload and storage choices. [AHFF.3A-E report](../docs/AHFF.3A-E.md)
 
-**Sandbox.0** is accepted as the first integrated consumer. **WSVT.0** uses its occupancy, edits, ray inputs and meshing behavior to test wide storage with virtual traversal. [Sandbox.0 report](../docs/Sandbox.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
+**Sandbox.0** is accepted as the first integrated consumer. **WSVT.0** used its occupancy, edits, ray inputs and meshing behavior to test wide storage with virtual traversal. Compact remains the selected Sandbox profile. [Sandbox.0 report](../docs/Sandbox.0.md) · [WSVT.0 report](../docs/WSVT.0.md)
 
 Plan one comparison against an independently developed external implementation. Use fixed workloads and SpatialLab configurations, and state resolution, output fidelity, validation and read-view ownership on both sides. Keep its results distinct from the project's conventional controls. Maintain automated headless verification and inventory runtime reachability before removing historical or experimental implementations. These priorities run alongside the sandbox work. [Comparison principles](../SPATIALLAB_DESIGN_REFERENCE.md#132-comparative-evidence) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
@@ -26,9 +26,11 @@ Develop the integrated sandbox alongside the individual consumer laboratories. I
 
 The R2/R3 roadmap also includes independent component resolutions, adaptive condensation, relative values and cache dependencies. [Hierarchical component composition and relative storage](COMPONENT_COMPOSITION.md)
 
+<a id="r1-wide"></a>
+
 ### Wide Storage with Virtual Traversal
 
-WSVT formalizes the R1-Wide proposal. WSVT.0 fixes the terminal region at 32³ cells, a publication page at 16³, and a virtual traversal brick at 4³. Broader proposals include mixed-width upper levels and independent value backing. Revisit those only through a separately scoped checkpoint with consumer evidence. [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md) · [R1.8 profiles](../docs/R1.8.md)
+WSVT formalizes the R1-Wide proposal. WSVT.0 fixed the terminal region at 32³ cells, a publication page at 16³, and a virtual traversal brick at 4³. W2 showed cheaper grouped edits and complete mesh preparation, with higher standalone regional cost and a slower T2 primary ray replay. The faster T0 ablation motivates testing a fixed direct configuration only if a named consumer warrants another comparison. Broader mixed-width upper levels and value backing remain separate proposals. [WSVT.0 report](../docs/WSVT.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
 ## Adaptive Hierarchical Flow Field
 

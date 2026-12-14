@@ -12,6 +12,7 @@ internal sealed class SandboxEnvironment
     private readonly DomainLattice _lattice;
     private readonly DomainBounds _particleBounds;
     private readonly WindField _prevailing;
+    private readonly Func<OccupancyView, OccupancyView>? _rayRecording;
     private readonly DomainPoint[] _wind = new DomainPoint[WindParticles], _flow = new DomainPoint[FlowParticles];
     private readonly DomainPoint[] _previousWind = new DomainPoint[WindParticles], _previousFlow = new DomainPoint[FlowParticles];
     private readonly Velocity[] _velocity = new Velocity[FlowParticles];
@@ -39,9 +40,10 @@ internal sealed class SandboxEnvironment
     public bool WindVisible { get => _windDisplay.Visible; set => _windDisplay.Visible = value; }
     public bool FlowVisible { get => _flowDisplay.Visible; set => _flowDisplay.Visible = value; }
 
-    public SandboxEnvironment(Node3D parent, SandboxWorld world, int predecessors)
+    public SandboxEnvironment(Node3D parent, SandboxWorld world, int predecessors, Func<OccupancyView, OccupancyView>? rayRecording = null)
     {
         _lattice = world.Lattice;
+        _rayRecording = rayRecording;
         _particleBounds = new(new(-20, 1.25, -14), new(20, 6, 14));
         _prevailing = new(_lattice, WindSource.Constant(new(5, 0, 0)), 4);
         Active = new(new LocalFlowField(new FlowField(FlowSource.Uniform(_lattice, new(2, 0, .4f)), 0, 4, 4), LocalFlowLayout.Compressed));
@@ -61,7 +63,7 @@ internal sealed class SandboxEnvironment
 
     public void UpdateOccupancy(OccupancyView view)
     {
-        _directional = BuildWind(view);
+        _directional = BuildWind(_rayRecording?.Invoke(view) ?? view);
         DoorWind = _directional.Sample(SandboxWorld.DoorProbe, _time);
     }
 

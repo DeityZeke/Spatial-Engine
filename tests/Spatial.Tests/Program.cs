@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("WSVT arithmetic slots, authority transitions, bounded reads and historical sharing", WsvtTests.Authority),
+    ("WSVT direct, brick and summary rays agree with the independent geometric oracle", WsvtTests.Rays),
+    ("WSVT publishes coherent observations to independent concurrent readers", WsvtTests.Concurrent),
+    ("Sandbox exposes the same face identities across signed WSVT render, page and region seams", WsvtTests.MeshSeams),
     ("Prevailing flow supports every axis mask, signed anisotropic full references, and finite composition", PrevailingFlowTests.AxesAndReference),
     ("Flow ownership is implicit through depth 30 and bounds every future residual address", PrevailingFlowTests.OwnershipAndBounds),
     ("Weighted, signed, sign-only and packed flow encodings preserve their numerical contracts", PrevailingFlowTests.Encoding),

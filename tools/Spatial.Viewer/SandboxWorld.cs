@@ -27,25 +27,27 @@ internal sealed class SandboxWorld
     public GridBounds Bounds { get; }
     public OccupancyView View { get; private set; }
     public int Occupied { get; private set; }
-    private readonly OccupancyWorld _world;
+    private readonly OccupancyWorld? _world;
+    private readonly WsvtWorld? _wide;
     private readonly HashSet<GridPoint> _dirty = [];
     public IReadOnlyCollection<GridPoint> Dirty => _dirty;
 
-    public SandboxWorld(SandboxSize size)
+    public SandboxWorld(SandboxSize size, WsvtLayout? experiment = null)
     {
         size.Validate();
         Bounds = size.Bounds;
-        _world = new(Lattice, OccupancyProfile.Compact);
+        if (experiment is { } layout) _wide = new(Lattice, layout);
+        else _world = new(Lattice, OccupancyProfile.Compact);
         for (long z = Bounds.Min.Z; z < Bounds.Max.Z; z++)
         for (long x = Bounds.Min.X; x < Bounds.Max.X; x++)
         for (long y = Bounds.Min.Y; y < Bounds.Max.Y; y++)
         {
             var cell = new GridPoint(x, y, z);
             if (!Seed(cell)) continue;
-            _world.StageCell(cell, true);
+            Stage(cell, true);
             Occupied++;
         }
-        View = _world.Publish();
+        Publish();
         foreach (var key in Regions()) _dirty.Add(key);
     }
 
@@ -75,8 +77,8 @@ internal sealed class SandboxWorld
             if ((View.GetCell(cell) == PointOccupancy.Occupied) != occupied) changed.Add(new(cell, occupied));
         if (changed.Count == 0) return default;
 
-        foreach (var edit in changed) _world.StageCell(edit.Cell, edit.Occupied);
-        View = _world.Publish();
+        foreach (var edit in changed) Stage(edit.Cell, edit.Occupied);
+        Publish();
         foreach (var edit in changed)
         {
             Occupied += edit.Occupied ? 1 : -1;
@@ -102,6 +104,14 @@ internal sealed class SandboxWorld
     }
 
     public SandboxPick Pick(VoxelRay domainRay) => Pick(View, Bounds, domainRay);
+
+    private void Stage(GridPoint cell, bool occupied)
+    {
+        if (_wide is { } wide) wide.StageCell(cell, occupied);
+        else _world!.StageCell(cell, occupied);
+    }
+
+    private void Publish() => View = _wide is { } wide ? new(wide.Publish()) : _world!.Publish();
 
     internal static SandboxPick Pick(OccupancyView view, GridBounds bounds, VoxelRay domainRay)
     {

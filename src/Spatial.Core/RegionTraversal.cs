@@ -42,7 +42,8 @@ internal sealed class RegionReadTrace
 
 internal static class RegionGeometry
 {
-    private static readonly ulong[] Axes = BuildAxes();
+    private static readonly ulong[] Axes = BuildAxes(false);
+    private static readonly ulong[] RowAxes = BuildAxes(true);
 
     public static bool Empty(GridBounds box) => box.Min.X >= box.Max.X || box.Min.Y >= box.Max.Y || box.Min.Z >= box.Max.Z;
 
@@ -75,7 +76,10 @@ internal static class RegionGeometry
         return high.X - low.X + 1 > budget / y / z;
     }
 
-    public static ulong Mask(GridBounds query, GridPoint min, int childShift, int step)
+    public static ulong Mask(GridBounds query, GridPoint min, int childShift, int step) => Mask(query, min, childShift, step, Axes);
+    public static ulong RowMask(GridBounds query, GridPoint min) => Mask(query, min, 0, 2, RowAxes);
+
+    private static ulong Mask(GridBounds query, GridPoint min, int childShift, int step, ulong[] axes)
     {
         var span = (1L << (childShift + step)) - 1;
         int x0 = (int)(Math.Clamp(query.Min.X - min.X, 0, span) >> childShift);
@@ -84,10 +88,10 @@ internal static class RegionGeometry
         int y1 = (int)(Math.Clamp(query.Max.Y - 1 - min.Y, 0, span) >> childShift);
         int z0 = (int)(Math.Clamp(query.Min.Z - min.Z, 0, span) >> childShift);
         int z1 = (int)(Math.Clamp(query.Max.Z - 1 - min.Z, 0, span) >> childShift);
-        return Axes[x0 * 4 + x1] & Axes[16 + y0 * 4 + y1] & Axes[32 + z0 * 4 + z1];
+        return axes[x0 * 4 + x1] & axes[16 + y0 * 4 + y1] & axes[32 + z0 * 4 + z1];
     }
 
-    private static ulong[] BuildAxes()
+    private static ulong[] BuildAxes(bool rowMajor)
     {
         var masks = new ulong[48];
         for (int low = 0; low < 4; low++)
@@ -96,7 +100,7 @@ internal static class RegionGeometry
         for (int y = 0; y < 4; y++)
         for (int x = 0; x < 4; x++)
         {
-            ulong bit = 1UL << TreeCoordinates.Morton(x, y, z);
+            ulong bit = 1UL << (rowMajor ? x | (y << 2) | (z << 4) : TreeCoordinates.Morton(x, y, z));
             if (x >= low && x <= high) masks[low * 4 + high] |= bit;
             if (y >= low && y <= high) masks[16 + low * 4 + high] |= bit;
             if (z >= low && z <= high) masks[32 + low * 4 + high] |= bit;
@@ -263,7 +267,7 @@ internal readonly struct RegionAny : IRegionVisitor
         occupied != 0 ? RegionStop.CallerStopped : RegionStop.Complete;
 }
 
-internal ref struct RegionCells(Span<GridPoint> storage) : IRegionVisitor
+internal ref struct RegionCells(Span<GridPoint> storage, bool rowMajor = false) : IRegionVisitor
 {
     private readonly Span<GridPoint> _storage = storage;
     public int Written { get; private set; }
@@ -287,7 +291,9 @@ internal ref struct RegionCells(Span<GridPoint> storage) : IRegionVisitor
         {
             if (Written == _storage.Length)
                 return RegionStop.OutputCapacity;
-            _storage[Written++] = TreeCoordinates.ChildMin(min, BitOperations.TrailingZeroCount(occupied), 0);
+            int bit = BitOperations.TrailingZeroCount(occupied);
+            _storage[Written++] = rowMajor ? new(min.X + (bit & 3), min.Y + ((bit >> 2) & 3), min.Z + (bit >> 4)) :
+                TreeCoordinates.ChildMin(min, bit, 0);
             occupied &= occupied - 1;
         }
         return RegionStop.Complete;

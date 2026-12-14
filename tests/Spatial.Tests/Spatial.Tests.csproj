@@ -3,6 +3,8 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
+    <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
     <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
     <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />

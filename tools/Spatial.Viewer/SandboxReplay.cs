@@ -25,6 +25,17 @@ public partial class SandboxLab
     private int _sequence;
     private bool _measuring, _retired;
     private HostSample _startSample, _steadyEnd;
+    private List<SandboxRayInput>? _rayInputs;
+    private readonly record struct SandboxRayInput(VoxelRay Ray, RayQuery Query, int? Depth, int Work, long Revision,
+        RayProof Proof, QueryStop Stop, GridPoint? Cell);
+
+    private OccupancyView RecordOccupancyRays(OccupancyView source) => new(new OccupancyRayRecording(source, AddRay));
+
+    private void AddRay(VoxelRay ray, RayQuery query, int? depth, int work, long revision, OccupancyRayResult result)
+    {
+        if (_rayInputs is not { Count: < 8192 } inputs || !_measuring || query != RayQuery.Closest) return;
+        inputs.Add(new(ray, query, depth, work, revision, result.Proof, result.Stop, result.Candidate?.Cell));
+    }
 
     private readonly record struct FrameSample(string Stage, double ElapsedMs, double GodotDeltaMs, double FrameMs, double ScriptMs,
         double SelectionMs, double UpdateMs, double PublishMs, double ConsumerMs, double HudMs);
@@ -75,6 +86,7 @@ public partial class SandboxLab
     private void BeginRun()
     {
         _measuring = true;
+        if (Option("--sandbox-ray-capture") is not null) _rayInputs = new(8192);
         _runStart = Stopwatch.GetTimestamp();
         _utcStart = DateTime.UtcNow;
         _stage = _run == "ordinary" ? "A-navigation" : "stress";
@@ -252,6 +264,8 @@ public partial class SandboxLab
             Pauses = _pauseTrace?.Summary(_utcStart, end), Hosts = _host, Frames = _frames, Services = _service, Edits = _edits
         };
         WriteJson(Option("--sandbox-output") ?? $"sandbox-{_run}.json", report);
+        if (Option("--sandbox-ray-capture") is { } rayPath && _rayInputs is not null)
+            WriteJson(rayPath, _rayInputs);
         _pauseTrace?.Dispose();
         _run = null;
         GD.Print($"PASS sandbox rendered workload {report.Workload} ({activeFrames.Length} frames)");

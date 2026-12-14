@@ -307,6 +307,11 @@ This note records decisions carried forward from the original proposal and subse
 - Keep the occupancy-aware wind and authored-plus-active flow visualizations distinct. Step, publish and sample at independently selected cadences. Document the host's actual rates and retained observation lifetimes when comparing runtime results.
 - Use the accepted Sandbox.0 replay to compare wide storage in WSVT.0. Keep 8³ render regions independent of publication and traversal granularity. [Sandbox.0](../docs/Sandbox.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
+## WSVT.0 decisions
+
+- Retain Compact for Sandbox.0. WSVT's primary configuration is the fixed summary-guided reader. Direct traversal and summary-free publication are measured ablations. Review any future configuration against one matched control across all required operations.
+- Keep W2 as a localized-publication experiment, W1 as a contiguous reference, and Lean as the sparse-brick control. Separate managed history measurements, structural backing counts and sustained process residency when evaluating retention. [WSVT.0 decision and evidence](../docs/WSVT.0.md#decision-and-verification)
+
 ## Open implementation decisions
 
 - SDK and viewer integration details, coordinate representation and accepted precision, root configuration and size rounding.

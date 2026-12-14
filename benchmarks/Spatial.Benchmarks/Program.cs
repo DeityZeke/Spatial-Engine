@@ -4,6 +4,12 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["wsvt-worker", var wsvtManifest, var wsvtJob, var wsvtProfile, var wsvtOwnership])
+{
+    WsvtEvidence.Run(wsvtManifest, wsvtJob, wsvtProfile, int.Parse(wsvtOwnership));
+    return;
+}
+
 if (args is ["ahff.3a-e-sustained", var sustainManifest, var sustainCase, var sustainSeconds])
 {
     ActiveFlowEvidence.RunSustained(sustainManifest, sustainCase, int.Parse(sustainSeconds));

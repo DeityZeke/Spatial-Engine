@@ -92,12 +92,17 @@ public partial class SandboxLab : Node3D
     {
         long now = Stopwatch.GetTimestamp();
         _terrain.Clear();
-        _world = new(_size);
+        _world = new(_size, Option("--sandbox-occupancy") switch
+        {
+            "w1" => WsvtLayout.Contiguous, "w2" => WsvtLayout.Paged, null or "compact" => null,
+            _ => throw new ArgumentException("Use compact, w1 or w2 for --sandbox-occupancy.")
+        });
         _constructionTicks = Stopwatch.GetTimestamp() - now;
         _meshWork = _terrain.Refresh(_world);
         _initialMesh = _meshWork;
         _environment?.Clear();
-        _environment = new(_effects, _world, Option("--sandbox-run") == "stress-held" ? 8 : 0);
+        _environment = new(_effects, _world, Option("--sandbox-run") == "stress-held" ? 8 : 0,
+            Option("--sandbox-ray-capture") is null ? null : RecordOccupancyRays);
         _environment.WindVisible = _windOn;
         _environment.FlowVisible = _flowOn;
         if (Option("--sandbox-run") is not ("stress-current" or "stress-held")) _environment.StartDemo();
@@ -206,7 +211,8 @@ public partial class SandboxLab : Node3D
         var pos = _camera.GlobalPosition;
         var prior = _pick;
         long start = Stopwatch.GetTimestamp();
-        _pick = _world.Pick(new(new(pos.X, pos.Y, pos.Z), new(facing.X, facing.Y, facing.Z), Reach));
+        VoxelRay ray = new(new(pos.X, pos.Y, pos.Z), new(facing.X, facing.Y, facing.Z), Reach);
+        _pick = _rayInputs is null ? _world.Pick(ray) : SandboxWorld.Pick(RecordOccupancyRays(_world.View), _world.Bounds, ray);
         _selectionTicks += Stopwatch.GetTimestamp() - start;
         _queries++;
         if (prior == _pick && _selection.Mesh is not null) return;
