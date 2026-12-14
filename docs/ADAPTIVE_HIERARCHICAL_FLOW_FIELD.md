@@ -1,6 +1,6 @@
 # Adaptive Hierarchical Flow Field (AHFF)
 
-**Status:** AHFF.0 through AHFF.2B are accepted. AHFF.3A is accepted as an experimental active-flow foundation.
+**Status:** AHFF.0 through AHFF.2B are accepted. AHFF.3A is accepted as an experimental active-flow foundation. AHFF.3A-E evidence is ready for review.
 
 **Relationship:** Independent follow-on to the existing SpatialLab R2 wind campaign.  
 **Scope:** A compact, independently owned, three-dimensional flow representation with optional sparse evolution, applicable to wind, water currents and other suitable directional transport workloads.
@@ -54,7 +54,7 @@ An experimental single-writer component keeps an immutable authored view and sta
 
 ### Next evidence and consumer checkpoints
 
-**AHFF.3A-E** extends the analytical and materialized comparison to larger source populations and varying spatial distributions, influence overlap and consumer demand. Measure sustained latency, allocation throughput, GC pauses, memory and retained observations under normal runtime conditions. Preserve each control's validation scope and report RMS and maximum fidelity errors where applicable. This evidence supersedes immediate contributor staging optimization in the development order.
+**AHFF.3A-E** measures the analytical and materialized crossover and sustained latency, allocation, GC, memory and retained observations. The owner-bucketed analytical control reduced irrelevant reads, with a workload-dependent cost for rebuilding and retaining snapshots. The fully active 60 Hz case with eight predecessors exposed writer tails to check in the application host. [Evidence report](AHFF.3A-E.md)
 
 **Sandbox.0** follows with a small navigable, editable world that visualizes existing wind and active flow. Godot derives and refreshes surfaces from SpatialLab occupancy. Its actual query, mesh, update and display workloads can justify narrowly scoped fixes. Implementation has its own checkpoint criteria. Staging, validation and storage experiments depend on the evidence these consumers produce. [Development sequence](../PROJECT_MEMORY/HANDOFF.md#next-development-sequence) · [Experiment dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md)
 

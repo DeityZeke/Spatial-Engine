@@ -1,0 +1,11 @@
+{
+  "Checkpoint": "AHFF.3A-E accepted active-flow controls",
+  "Baseline": "fe55eea15c7e2b832f6f55a43862f662049a36c7",
+  "Limits": { "WorkerSeconds": 60, "WorkingSetMiB": 800, "TotalSeconds": 300 },
+  "Jobs": { "A01": "Point and bulk", "A02": "Warm publication", "A03": "Consumer replay", "A04": "Matched backing and initial demand", "L01": "Authored sampling", "L02": "Authored bulk" },
+  "Campaign": [
+    { "Track": "active-flow", "Scene": "moving", "Sizes": [3], "Profiles": ["frozen-compressed","compressed"] },
+    { "Track": "active-flow", "Scene": "resident-1", "Sizes": [1024], "Profiles": ["frozen-compressed","compressed"] },
+    { "Track": "local-flow", "Scene": "deep", "Sizes": [1000], "Profiles": ["frozen-compressed","compressed"] }
+  ]
+}

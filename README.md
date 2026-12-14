@@ -4,7 +4,7 @@ SpatialLab is an exploratory engineering project for efficient access to spatial
 
 The Design Reference describes the project's enduring direction. The Adaptive Operating Band describes proposed research. Project memory tracks implementation and decisions, and checkpoint reports link to the measured evidence. [Design Reference](SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [Project memory](PROJECT_MEMORY/README.md)
 
-AHFF.3A is accepted as an experimental active-flow foundation. The next planned checkpoint, **AHFF.3A-E**, extends comparative and sustained-runtime evidence. **Sandbox.0** follows with a small navigable, editable world that develops alongside the independent labs. SpatialLab will own occupancy, and Godot will present derived surfaces and existing wind and active flow. [Development sequence](PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
+AHFF.3A is accepted as an experimental active-flow foundation. **AHFF.3A-E** extends comparative and sustained-runtime evidence and is ready for review. **Sandbox.0** remains the next implementation checkpoint, with a small navigable, editable world alongside the independent labs. SpatialLab will own occupancy, and Godot will present derived surfaces and existing wind and active flow. [Evidence extension](docs/AHFF.3A-E.md) · [Development sequence](PROJECT_MEMORY/HANDOFF.md#next-development-sequence)
 
 ## Build and test
 

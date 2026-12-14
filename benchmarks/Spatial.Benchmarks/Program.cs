@@ -4,6 +4,18 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["ahff.3a-e-sustained", var sustainManifest, var sustainCase, var sustainSeconds])
+{
+    ActiveFlowEvidence.RunSustained(sustainManifest, sustainCase, int.Parse(sustainSeconds));
+    return;
+}
+
+if (args is ["ahff.3a-e-cross", var crossManifest, var crossCase, var crossProfile])
+{
+    ActiveFlowEvidence.RunCross(crossManifest, crossCase, crossProfile);
+    return;
+}
+
 if (args is ["r1.7h-worker", var trackH, var profileH, var sizeH, var sceneH])
 {
     Campaign.RunApplication(trackH, profileH, int.Parse(sizeH), sceneH);

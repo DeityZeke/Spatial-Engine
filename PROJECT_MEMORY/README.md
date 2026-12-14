@@ -2,7 +2,7 @@
 
 Start with the handoff when resuming work. Project memory records the current implementation, decisions, small test cases and local setup details. The Design Reference describes enduring project direction, the Adaptive Operating Band describes proposed research, and checkpoint reports contain measured evidence. The original project scope is preserved in the v0.5 proposal and its earlier revisions. [Current state and handoff](HANDOFF.md) · [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [v0.4](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.4.md) · [v0.3](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.3.md)
 
-AHFF.3A is accepted. The live sequence is the AHFF.3A-E evidence extension, followed by Sandbox.0 as an integrated research world alongside the individual laboratories. The handoff supersedes earlier recommendations about which storage experiment should come next. [Development sequence](HANDOFF.md#next-development-sequence)
+AHFF.3A is accepted and its AHFF.3A-E evidence extension is ready for review. Sandbox.0 remains the next implementation checkpoint. The handoff records which measured runtime findings to carry into the integrated research world. [Evidence extension](../docs/AHFF.3A-E.md) · [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Note | Purpose |
 |---|---|

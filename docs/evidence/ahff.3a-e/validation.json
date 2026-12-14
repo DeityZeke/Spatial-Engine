@@ -1,0 +1,31 @@
+{
+    "StartingCommit":  "40f34e28bc347dff532de13e193429a416858f50",
+    "ImplementationBaseline":  "fe55eea15c7e2b832f6f55a43862f662049a36c7",
+    "ProtocolSHA256":  "F1F5F86D9E5285C6068DB6A028830F87C41AB018CB840CBE9D42CE3046D402F0",
+    "Sdk":  "11.0.101",
+    "CPU":  "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "OS":  "Microsoft Windows 10 Pro",
+    "Thresholds":  {
+                       "P99FractionOfPeriod":  0.10,
+                       "MaxPauseMs":  2,
+                       "HeapSlopeFloorBytesPerMinute":  65536,
+                       "HeapSlopeFractionPerMinute":  0.01,
+                       "RetirementFloorBytes":  1048576,
+                       "RetirementFraction":  0.10
+                   },
+    "Runtime":  {
+                    "DOTNET_gcServer":  "0",
+                    "DOTNET_gcConcurrent":  "1",
+                    "DOTNET_TieredCompilation":  "1",
+                    "DOTNET_TieredPGO":  "1",
+                    "DOTNET_ReadyToRun":  "1"
+                },
+    "CrossWorkers":  111,
+    "CrossoverCases":  12,
+    "SustainedWorkers":  21,
+    "PrimarySustainedWorkers":  18,
+    "FrozenWorkers":  18,
+    "FrozenPairs":  29,
+    "CrossoverBinary":  "9B049000EA01F9D6C15A8B960F5E6C431C1BDBFE0C6ADD9E1D70F69D4E43A7F0",
+    "SustainedBinary":  "1CA280267BEF6F443D5A74F7AB72F180B7CAFBC20A34CADEE03395BE631AA056"
+}

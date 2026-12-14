@@ -1,0 +1,30 @@
+{
+  "StartingCommit": "40f34e28bc347dff532de13e193429a416858f50",
+  "ImplementationBaseline": "fe55eea15c7e2b832f6f55a43862f662049a36c7",
+  "Trials": 3,
+  "Runtime": { "DOTNET_gcServer": "0", "DOTNET_gcConcurrent": "1", "DOTNET_TieredCompilation": "1", "DOTNET_TieredPGO": "1", "DOTNET_ReadyToRun": "1" },
+  "Thresholds": { "P99FractionOfPeriod": 0.10, "MaxPauseMs": 2, "HeapSlopeFloorBytesPerMinute": 65536, "HeapSlopeFractionPerMinute": 0.01, "RetirementFloorBytes": 1048576, "RetirementFraction": 0.10 },
+  "Cross": [
+    { "Id": "moving-512", "Shape": "moving", "Population": 3, "Active": 2, "QueriesPerStep": 512, "PublishEvery": 1, "Order": "shuffled", "Tracers": 256, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "moving-65536", "Shape": "moving", "Population": 3, "Active": 2, "QueriesPerStep": 65536, "PublishEvery": 1, "Order": "shuffled", "Tracers": 256, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "local-512", "Shape": "local", "Population": 64, "Active": 11, "QueriesPerStep": 512, "PublishEvery": 1, "Order": "shuffled", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "local-4096", "Shape": "local", "Population": 64, "Active": 11, "QueriesPerStep": 4096, "PublishEvery": 1, "Order": "shuffled", "Tracers": 0, "Profiles": ["list","bucket","compressed","explicit"] },
+    { "Id": "local-65536", "Shape": "local", "Population": 64, "Active": 11, "QueriesPerStep": 65536, "PublishEvery": 1, "Order": "shuffled", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "unrelated-1024", "Shape": "local", "Population": 1024, "Active": 11, "QueriesPerStep": 4096, "PublishEvery": 1, "Order": "shuffled", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "unrelated-10000", "Shape": "local", "Population": 10000, "Active": 11, "QueriesPerStep": 4096, "PublishEvery": 1, "Order": "shuffled", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "overlap-64", "Shape": "overlap", "Population": 64, "Active": 64, "QueriesPerStep": 4096, "PublishEvery": 1, "Order": "coherent", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "overlap-1024", "Shape": "overlap", "Population": 1024, "Active": 1024, "QueriesPerStep": 4096, "PublishEvery": 1, "Order": "coherent", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "distributed-65536", "Shape": "distributed", "Population": 1024, "Active": 1024, "QueriesPerStep": 65536, "PublishEvery": 1, "Order": "coherent", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "distributed-10000", "Shape": "distributed", "Population": 10000, "Active": 100, "QueriesPerStep": 4096, "PublishEvery": 1, "Order": "shuffled", "Tracers": 0, "Profiles": ["list","bucket","compressed"] },
+    { "Id": "moving-held-512", "Shape": "moving", "Population": 3, "Active": 2, "QueriesPerStep": 512, "PublishEvery": 4, "Order": "shuffled", "Tracers": 256, "Profiles": ["list","bucket","compressed"] }
+  ],
+  "Sustained": [
+    { "Id": "idle-20", "Shape": "idle", "Population": 0, "Active": 0, "Hz": 20, "History": 0, "ReaderQueries": 0, "Seconds": 60, "Trace": true },
+    { "Id": "sparse-20", "Shape": "clustered", "Population": 1024, "Active": 11, "Hz": 20, "History": 0, "ReaderQueries": 0, "Seconds": 60, "Trace": true },
+    { "Id": "cluster-reader-60", "Shape": "clustered", "Population": 64, "Active": 64, "Hz": 60, "History": 0, "ReaderQueries": 512, "Seconds": 60, "Trace": true },
+    { "Id": "full-current-60", "Shape": "clustered", "Population": 1024, "Active": 1024, "Hz": 60, "History": 0, "ReaderQueries": 0, "Seconds": 60, "Trace": true },
+    { "Id": "full-held-60", "Shape": "clustered", "Population": 1024, "Active": 1024, "Hz": 60, "History": 8, "ReaderQueries": 0, "Seconds": 60, "Trace": true },
+    { "Id": "moving-held-20", "Shape": "moving", "Population": 3, "Active": 2, "Hz": 20, "History": 8, "ReaderQueries": 0, "Seconds": 60, "Trace": true },
+    { "Id": "full-held-trace-off", "Shape": "clustered", "Population": 1024, "Active": 1024, "Hz": 60, "History": 8, "ReaderQueries": 0, "Seconds": 20, "Trace": false }
+  ]
+}
