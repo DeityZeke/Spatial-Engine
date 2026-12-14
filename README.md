@@ -4,7 +4,7 @@ SpatialLab is an exploratory engineering project for efficient access to spatial
 
 The Design Reference describes the project's enduring direction. The Adaptive Operating Band describes proposed research. Project memory tracks implementation and decisions, and checkpoint reports link to the measured evidence. [Design Reference](SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [Project memory](PROJECT_MEMORY/README.md)
 
-Open **Interactive sandbox** in Godot to navigate and edit the world. **Sandbox.1A** prepares terrain around the camera and reports current demand and mesh ownership in the sidebar. Compact remains the Sandbox default. Lean, Compact and Uniform remain the supported profiles. [Controls](docs/Sandbox.0.md) · [Terrain policy, evidence and verification](docs/Sandbox.1A.md) · [Runtime diagnostics](docs/Sandbox.0-D.md) · [WSVT.0 results](docs/WSVT.0.md)
+Open **Interactive sandbox** in Godot to navigate and edit the world. **Sandbox.1A** prepares terrain around the camera and reports current demand and mesh ownership in the sidebar. Choose **New expanded world** for [Sandbox.1B destinations and comparisons](docs/Sandbox.1B.md). Switching fixtures resets edits. Compact remains the Sandbox default. Lean, Compact and Uniform remain the supported profiles. [Controls](docs/Sandbox.0.md) · [Terrain policy, evidence and verification](docs/Sandbox.1A.md) · [Runtime diagnostics](docs/Sandbox.0-D.md) · [WSVT.0 results](docs/WSVT.0.md)
 
 ## Build and test
 

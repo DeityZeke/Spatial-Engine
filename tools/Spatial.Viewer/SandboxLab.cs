@@ -32,6 +32,13 @@ public partial class SandboxLab : Node3D
     {
         try
         {
+            _expanded = Arguments.Contains("--sandbox-expanded");
+            _terrainOnly = Arguments.Contains("--sandbox-terrain");
+            _backend = Option("--sandbox-occupancy") ?? "compact";
+            if (_backend is "mutable" or "published" && (!_expanded || !_terrainOnly || Option("--sandbox-ray-capture") is not null))
+                throw new ArgumentException("Dictionary controls require expanded terrain-only mode without wind ray capture.");
+            if (_expanded && _backend is not ("compact" or "mutable" or "published"))
+                throw new ArgumentException("Use compact, mutable or published for expanded terrain.");
             _size = ParseSize(Option("--sandbox-size") ?? "64x32x64");
         }
         catch (Exception error) when (error is ArgumentException or FormatException or OverflowException)
@@ -76,6 +83,7 @@ public partial class SandboxLab : Node3D
     {
         if (_camera is not null) RenderingServer.FramePostDraw -= Presented;
         _diagnostic?.Dispose();
+        _runtime?.Dispose();
         _replayTimer?.Dispose();
         _process.Dispose();
         if (Input.MouseMode == Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Visible;
@@ -94,7 +102,11 @@ public partial class SandboxLab : Node3D
     {
         long now = Stopwatch.GetTimestamp();
         _terrain.Clear();
-        _world = new(_size, Option("--sandbox-occupancy") switch
+        _destination = 0;
+        _destinations.Select(0);
+        _destinations.Visible = _expanded;
+        _fixture.Text = _expanded ? "Reset to original" : "New expanded world";
+        _world = _expanded ? new(1000, _backend, SandboxExpanded.Generate(true, 8192)) : new(_size, Option("--sandbox-occupancy") switch
         {
             "w1" => WsvtLayout.Contiguous, "w2" => WsvtLayout.Paged, null or "compact" => null,
             _ => throw new ArgumentException("Use compact, w1 or w2 for --sandbox-occupancy.")
@@ -105,13 +117,16 @@ public partial class SandboxLab : Node3D
         _initialMesh = _meshWork;
         _environment?.Clear();
         _environment = new(_effects, _world, Option("--sandbox-run") == "stress-held" ? 8 : 0,
-            Option("--sandbox-ray-capture") is null ? null : RecordOccupancyRays);
-        _environment.WindVisible = _windOn;
-        _environment.FlowVisible = _flowOn;
-        if (Option("--sandbox-run") is not ("stress-current" or "stress-held")) _environment.StartDemo();
-        _environment.Advance(0);
-        _environment.Publish();
-        UpdateSources();
+            Option("--sandbox-ray-capture") is null ? null : RecordOccupancyRays, _terrainOnly);
+        _environment.WindVisible = !_terrainOnly && _windOn;
+        _environment.FlowVisible = !_terrainOnly && _flowOn;
+        if (!_terrainOnly)
+        {
+            if (Option("--sandbox-run") is not ("stress-current" or "stress-held")) _environment.StartDemo();
+            _environment.Advance(0);
+            _environment.Publish();
+            UpdateSources();
+        }
         UpdateDoor(6);
         _advanceTime = _publishTime = _consumerTime = 0;
         UpdateRegionOverlay();
@@ -128,7 +143,7 @@ public partial class SandboxLab : Node3D
         RefreshPick();
         long ray = Stopwatch.GetTimestamp() - phase;
         long update = 0, publish = 0, consumer = 0;
-        if (!_paused)
+        if (!_paused && !_terrainOnly)
         {
             int steps = Due(ref _advanceTime, delta, _advanceHz);
             for (int i = 0; i < steps; i++) update += AdvanceOnce();
@@ -161,9 +176,9 @@ public partial class SandboxLab : Node3D
             switch (key.PhysicalKeycode)
             {
                 case Key.Escape: CaptureMouse(false); break;
-                case Key.F: PlaceDisturbance(); break;
-                case Key.G: MoveDisturbance(); break;
-                case Key.X: _environment.RemoveManual(); break;
+                case Key.F when !_terrainOnly: PlaceDisturbance(); break;
+                case Key.G when !_terrainOnly: MoveDisturbance(); break;
+                case Key.X when !_terrainOnly: _environment.RemoveManual(); break;
                 case Key.B: ChangeDoor(!DoorClosed); break;
                 case Key.P: TogglePause(); break;
                 case Key.R: ResetWorld(); break;
@@ -254,8 +269,8 @@ public partial class SandboxLab : Node3D
     {
         if (edit.Changed == 0) return;
         long start = Stopwatch.GetTimestamp();
-        _environment.UpdateOccupancy(_world.View);
-        long windBinding = Stopwatch.GetTimestamp() - start;
+        if (!_terrainOnly) _environment.UpdateOccupancy(_world.View);
+        long windBinding = _terrainOnly ? 0 : Stopwatch.GetTimestamp() - start;
         RefreshTerrain();
         RecordEdit(edit, windBinding);
     }
@@ -344,6 +359,14 @@ public partial class SandboxLab : Node3D
         _instructions = LabelFor("Click the world to fly · editing uses the center reticle", 14, Muted);
         header.AddChild(_instructions);
         header.AddChild(LabelFor("WASD move · Space / Ctrl rise / descend · Shift boost", 13, Muted));
+        _fixture = ButtonFor("", () => { _expanded = !_expanded; ResetWorld(); });
+        _fixture.Visible = !_terrainOnly && _backend == "compact";
+        _destinations = new OptionButton { FocusMode = Control.FocusModeEnum.None };
+        foreach (var site in SandboxExpanded.Destinations) _destinations.AddItem(site);
+        _destinations.ItemSelected += index => Visit((int)index);
+        Row(header, _fixture, _destinations, ButtonFor("Go", () => Visit(_destinations.Selected)));
+        _location = LabelFor("", 13, Teal);
+        header.AddChild(_location);
         var footer = Panel(new(22, -93), new(0, 1));
         _target = LabelFor("", 15, Ink);
         footer.AddChild(_target);
@@ -358,7 +381,7 @@ public partial class SandboxLab : Node3D
         _crosshair.HorizontalAlignment = HorizontalAlignment.Center;
         _crosshair.MouseFilter = Control.MouseFilterEnum.Ignore;
 
-        var sidebar = Panel(new(-326, 22), new(1, 0));
+        var sidebar = Panel(new(-356, 22), new(1, 0));
         sidebar.CustomMinimumSize = new(285, 0);
         sidebar.AddChild(LabelFor("Environment", 19, Ink));
         sidebar.AddChild(LabelFor("Prevailing + shelter + steering", 14, Teal));
@@ -371,6 +394,11 @@ public partial class SandboxLab : Node3D
         _pauseButton = ButtonFor("Pause", TogglePause);
         Row(sidebar, _pauseButton, ButtonFor("Step", SingleStep), ButtonFor("Publish", () => PublishOnce()));
         Row(sidebar, Rate("Update Hz", 20, value => _advanceHz = value), Rate("Publish Hz", 12, value => _publishHz = value));
+        if (_terrainOnly)
+        {
+            foreach (var child in sidebar.GetChildren()) ((Control)child).Hide();
+            sidebar.AddChild(LabelFor($"Terrain only · {_backend}", 18, Ink));
+        }
         _doorButton = ButtonFor("Open doorway", () => ChangeDoor(!DoorClosed));
         Row(sidebar, _doorButton, ButtonFor("Reset", ResetWorld));
         Row(sidebar, Toggle("Region bounds", false, on => { _regions = on; UpdateRegionOverlay(); }));
@@ -447,7 +475,10 @@ public partial class SandboxLab : Node3D
         string hit = _pick.Hit is { } p ? $"{p.X}, {p.Y}, {p.Z}" : _pick.Proof.ToString();
         string door = _doorBlocks switch { 0 => "Door open", 6 => "Door closed", _ => "Door partly open" };
         _target.Text = $"Target  {hit}   ·   {door}";
-        _diagnostics.Text = $"{_world.Occupied:N0} occupied · revision {_world.View.Revision}\n" +
+        var pos = _camera.Position;
+        _location.Text = (_expanded ? $"1,024,000 × 256,000 × 1,024,000 m · {SandboxExpanded.Destinations[_destination]}" :
+            $"{_size.Width} × {_size.Height} × {_size.Depth} m · Original") + $"\nX {pos.X:F2}    Y {pos.Y:F2}    Z {pos.Z:F2}";
+        _diagnostics.Text = $"{_world.Occupied:N0} occupied · revision {_world.Read.Revision}\n" +
             $"{_terrain.Demanded} demanded · {_terrain.VisibleRegions} meshes · {_terrain.Faces * 2:N0} triangles\n" +
             $"{_meshWork.Entered} in · {_meshWork.Left} out · {_meshWork.Retired} meshes retired\n" +
             $"{_meshWork.Regions} checked · {Ms(_meshWork.Finished - _meshWork.Started):F2} ms last refresh\n" +

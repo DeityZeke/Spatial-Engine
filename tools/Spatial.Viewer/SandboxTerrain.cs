@@ -5,7 +5,7 @@ using SpatialLab;
 internal readonly record struct SandboxMeshWork(int Regions, int Classifications, int Enumerations, int PointQueries,
     int ExtractedFaces, int UploadedVertices, int UnavailableReads, long OccupancyTicks, long SurfaceTicks, long BuildTicks, long SubmitTicks,
     int Demanded, int Entered, int Left, int Dirty, int Created, int Retired, int Prepared,
-    long DiscoveryTicks, long ReconcileTicks, long RetirementTicks, long Started, long Finished);
+    long DiscoveryTicks, long ReconcileTicks, long RetirementTicks, long Started, long Finished, long? ClassificationTicks);
 
 internal sealed class SandboxTerrain(Node3D parent)
 {
@@ -15,10 +15,12 @@ internal sealed class SandboxTerrain(Node3D parent)
     private readonly SandboxDemand _demand = new();
     internal Action<SandboxSurfaceSample>? ReportSurface { get; set; }
 
+    public int Capacity => _chunks.EnsureCapacity(0);
     public int VisibleRegions => _chunks.Count;
     public int Demanded => _demand.Count;
     public IEnumerable<GridPoint> PreparedKeys => _chunks.Keys;
     public int Faces { get; private set; }
+    public Vector3 Origin(GridPoint key) => _chunks[key].Node.GlobalPosition;
     public Mesh? MeshOf(GridPoint key) => _chunks.TryGetValue(key, out var chunk) ? chunk.Node.Mesh : null;
 
     public void Clear()
@@ -59,7 +61,7 @@ internal sealed class SandboxTerrain(Node3D parent)
             retired++;
         }
         long retirement = Stopwatch.GetTimestamp() - reconciled;
-        var view = world.View;
+        var view = world.Read;
         int faces = 0;
         long build = 0, submission = 0;
         SandboxSurfaceWork work = default;
@@ -82,7 +84,7 @@ internal sealed class SandboxTerrain(Node3D parent)
         return new(_demand.Prepare.Count, work.Classifications, work.Enumerations, work.PointQueries, faces, faces * 4,
             work.UnavailableReads, work.OccupancyTicks, work.SurfaceTicks, build, submission, Demanded, _demand.Entered,
             _demand.Leave.Count, dirty, created, retired, _chunks.Count, discovered - started, reconciled - discovered,
-            retirement, started, Stopwatch.GetTimestamp());
+            retirement, started, Stopwatch.GetTimestamp(), ReportSurface is null ? null : work.ClassificationTicks);
     }
 
     private Godot.Collections.Array Build(GridPoint key)

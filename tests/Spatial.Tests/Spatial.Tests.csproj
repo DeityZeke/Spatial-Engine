@@ -3,6 +3,8 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../tools/Spatial.Viewer/SandboxExpanded.cs" Link="SandboxExpanded.cs" />
+    <Compile Include="../../tools/Spatial.Viewer/SandboxChunks.cs" Link="SandboxChunks.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxDemand.cs" Link="SandboxDemand.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />

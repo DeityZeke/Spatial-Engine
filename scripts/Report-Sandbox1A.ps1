@@ -1,5 +1,6 @@
 [CmdletBinding()]
-param([string]$Directory = 'artifacts/sandbox.1a')
+param([string]$Directory = 'artifacts/sandbox.1a',
+      [string[]]$Names = @('clean','timer1','faces','movement','standard-1','standard-2','standard-3'))
 $ErrorActionPreference = 'Stop'
 
 function Get-Distribution([double[]]$Values) {
@@ -54,7 +55,7 @@ function Get-RefreshStats($Refreshes, [double]$TicksPerMs) {
     $result
 }
 
-$reports = foreach ($name in 'clean','timer1','faces','movement','standard-1','standard-2','standard-3') {
+$reports = foreach ($name in $Names) {
     $path = Join-Path $Directory "$name.json"
     if (Test-Path -LiteralPath "$path.gz") {
         $file = [IO.File]::OpenRead("$path.gz")

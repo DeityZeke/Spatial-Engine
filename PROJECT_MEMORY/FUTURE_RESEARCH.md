@@ -8,11 +8,9 @@ The live sequence follows accepted AHFF.3A. Domain composition, structural physi
 
 **Sandbox.0** is accepted as the first integrated consumer. **WSVT.0** used its occupancy, edits, ray inputs and meshing behavior to test wide storage with virtual traversal. Compact remains the selected Sandbox profile. [Sandbox.0 report](../docs/Sandbox.0.md) · [WSVT.0 report](../docs/WSVT.0.md)
 
-### Sandbox.1B — Extent independence and expanded-world validation (future)
+### Sandbox.1B — Expanded-world validation
 
-The primary question is whether addressable extent can grow approximately 1,000× per axis without materially raising the cost of an unchanged local workload. Reuse Sandbox.1A discovery in a deterministic fixture for headless and interactive work. Compare Compact against a competent sparse chunk dictionary with dense binary chunks, arithmetic point access, conventional DDA and efficient local edits and iteration. Distinguish a current-state performance floor from a semantics- and ownership-matched control. Several competent sparse implementations may achieve flat extent results. Prioritize long empty traversal and distributed residency for targeted follow-up. Select additional locality, history and consumer screens from actual findings.
-
-Pending separate authorization, include one supplemental WSVT.0 screen on that larger fixture using existing Compact, W1 and W2 code. Cover local and distributed points, short and long rays, heterogeneous residency, regional extraction, grouped local edits and managed backing. Use enough distributed work to exercise the larger working set. The favorable small-world direct traversal result is a hypothesis for this screen. Keep WSVT.0 dispositions and promotion thresholds in force. [WSVT.0 evidence](../docs/WSVT.0.md)
+[Screen completed for review](../docs/Sandbox.1B.md). The three terrain implementations passed the structural extent screen through 1,000× per axis. Larger working sets exposed publication costs and linear empty traversal. Preserve the sparse dictionary controls and WSVT.0 dispositions. Direct traversal helped local rays, with no consistent distributed or long-gap advantage. Revisit traversal if a consumer repeatedly casts through long gaps. Revisit preparation if a concrete frame deadline requires dense teleportation. Measure equivalent retired states over longer sessions before drawing native lifetime conclusions. Preserve the 448 km precision case for any future presentation work.
 
 ### Sandbox.2 — Obstacle-responsive flow
 

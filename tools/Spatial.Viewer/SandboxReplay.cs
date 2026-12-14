@@ -63,12 +63,14 @@ public partial class SandboxLab
         }
         _run = Option("--sandbox-run");
         if (_run is null) return;
-        if (DisplayServer.GetName() == "headless" || _run is not ("ordinary" or "movement" or "stress-current" or "stress-held"))
+        if (DisplayServer.GetName() == "headless" || _run is not ("ordinary" or "expanded" or "movement" or "stress-current" or "stress-held"))
         {
             GD.PushError("Sandbox performance evidence requires a graphical host and ordinary, movement, stress-current or stress-held.");
             GetTree().Quit(1);
             return;
         }
+        if ((_run == "expanded") != _expanded || _terrainOnly && !_expanded)
+            throw new ArgumentException("Match the expanded replay to the expanded fixture.");
         if (!double.TryParse(Option("--sandbox-seconds") ?? "45", System.Globalization.CultureInfo.InvariantCulture, out _duration) ||
             !double.IsFinite(_duration) || _duration is < 5 or > 180)
         {
@@ -84,6 +86,7 @@ public partial class SandboxLab
             {
                 if (_measuring && !_retired) _faceIntervals.Add((sample.Started, sample.Finished));
             };
+        if (_expanded && _pauseTrace is not null) _runtime = new(false,true);
         _replayTimer = new(Arguments.Contains("--sandbox-timer1") ? 1u : 0u);
         if (Option("--sandbox-diagnostic") is { } mode)
         {
@@ -113,7 +116,8 @@ public partial class SandboxLab
         _runStart = Stopwatch.GetTimestamp();
         _utcStart = DateTime.UtcNow;
         _diagnostic?.Begin(_runStart, _utcStart);
-        _stage = _run switch { "ordinary" => "A-navigation", "movement" => "movement", _ => "stress" };
+        _runtime?.Begin(_utcStart);
+        _stage = _run switch { "expanded" => "stationary", "ordinary" => "A-navigation", "movement" => "movement", _ => "stress" };
         _startSample = SampleHost(0);
         _host.Add(_startSample);
         _nextMemory = 1;
@@ -128,6 +132,7 @@ public partial class SandboxLab
         {
             _steadyEnd = SampleHost(seconds * 1000);
             _host.Add(_steadyEnd);
+            _runtime?.End(DateTime.UtcNow);
             _diagnostic?.End(_environment);
             _stage = "retirement";
             _retired = true;
@@ -146,7 +151,8 @@ public partial class SandboxLab
             _host.Add(SampleHost(seconds * 1000));
         }
         if (_retired) return;
-        if (_run == "movement")
+        if (_run == "expanded") ExpandedFrame(seconds);
+        else if (_run == "movement")
         {
             if (seconds < _nextAction) return;
             _nextAction += .5;
@@ -277,7 +283,11 @@ public partial class SandboxLab
         _replayTimer!.Dispose();
         var report = new
         {
-            Workload = _run, Size = _size, StartedUtc = _utcStart, EndedUtc = end,
+            Settings = new { Backend = _backend, Expanded = _expanded, TerrainOnly = _terrainOnly, _world.Bounds,
+                Seed = _expanded ? SandboxExpanded.SeedId : 0, _world.Occupied, Ownership = _backend == "mutable" ? "mutable" : "published",
+                PauseTrace = _pauseTrace is not null, FaceTrace = _terrain.ReportSurface is not null, Seconds = _duration, Arguments },
+            RuntimeEvents = _runtime?.Summary(), Native = _native,
+            Workload = _run, Size = _expanded ? new SandboxSize(1024000,256000,1024000) : _size, StartedUtc = _utcStart, EndedUtc = end,
             Godot = Engine.GetVersionInfo()["string"].AsString(), Device = RenderingServer.GetVideoAdapterName(),
             Renderer = RenderingServer.GetCurrentRenderingMethod(), Processor = OS.GetProcessorName(),
             Os = RuntimeInformation.OSDescription, Runtime = RuntimeInformation.FrameworkDescription,
@@ -293,6 +303,8 @@ public partial class SandboxLab
             FaceIntervals = _faceIntervals.Select(x => new { AtMs = Ms(x.Start - _runStart), DurationMs = Ms(x.End - x.Start) }).ToArray(),
             Summary = new
             {
+                ActiveScript = Stats(activeFrames.Select(f => f.ScriptMs)), DeadlineMisses = activeFrames.Count(f => f.FrameMs > 1000d/60),
+                ScriptOverruns = activeFrames.Count(f => f.ScriptMs > 1000d/60),
                 Start = _startSample, SteadyEnd = _steadyEnd, Final = _host[^1],
                 Frame = Stats(activeFrames.Select(f => f.FrameMs)), Update = Stats(activeService.Where(s => s.Update).Select(s => s.Milliseconds)),
                 Publish = Stats(activeService.Where(s => !s.Update).Select(s => s.Milliseconds)), EditToPostDraw = Stats(_edits.Select(e => e.UntilPostDrawMs))

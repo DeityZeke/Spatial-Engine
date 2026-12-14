@@ -4,11 +4,15 @@ Updated 2026-12-14.
 
 ## Next development sequence
 
-**Sandbox.1A is complete for acceptance review.** Sandbox.0-D is accepted at `e505590`. Expanded-world validation in Sandbox.1B and obstacle response in Sandbox.2 require separate authorization. WSVT.0 was accepted at `ee47d8e`. Compact remains the default, W1 is a reference, W2 is experimental and W3 is deferred. [Sandbox.1A](../docs/Sandbox.1A.md) · [WSVT.0 decision](../docs/WSVT.0.md#decision-and-verification) · [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
+**[Sandbox.1B](../docs/Sandbox.1B.md) is complete for acceptance review.** Sandbox.1A is accepted at `48fd1d1`. Sandbox.2 requires separate authorization. WSVT.0 was accepted at `ee47d8e`. Compact remains the default, W1 is a reference, W2 is experimental and W3 is deferred. [Sandbox.1A](../docs/Sandbox.1A.md) · [WSVT.0 decision](../docs/WSVT.0.md#decision-and-verification) · [Research roadmap](FUTURE_RESEARCH.md#immediate-sequence)
 
 Mixed-width upper hierarchies and adaptive backing remain research proposals. Broader contributor staging, validation and partitioning remain deferred. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
 ## Last completed work
+
+Sandbox.1B tested 1,024 × 256 × 1,024 m through 1,000× per axis. All three controls kept the local window at 2,025 candidates and 13,614 unedited home faces. No endpoint regression cleared the preregistered extent screen. At 368,119 cells Compact held 805,832 tracked bytes after mutation versus 4,653,232 published dictionary bytes. The dictionary generally executed binary operations faster. Long empty rays still probe each crossed root. Direct WSVT helped local rays only selectively. Keep both dictionaries as controls. [Plan](../docs/Sandbox.1B-plan.md) · [Evidence](../docs/evidence/sandbox.1b/)
+
+Choose **New expanded world** in Sandbox. Switching fixtures resets edits. Travel preserves them. At X=448 km a 1 cm float camera increment vanished while integer seam selection and editing passed. Integrated Compact prepared the first settlement in 26.32 ms, dominated by arrays and Godot submission. First home return was 9.03 ms. Do not conflate it with the earlier workload or infer a stable tail. Keep tiering and timer changes diagnostic. Recommend the separately scoped Sandbox.2 doorway test after acceptance. Reopen geometry budgeting only if the consumer needs uninterrupted dense entry.
 
 Sandbox.1A clips a 15 × 9 × 15 camera box, keeps only exposed meshes and immediately releases outgoing resources. The 16× and 1,000× per-axis structural fixtures both examined 1,350 candidates at floor level. Adding 256 remote regions or jumping 24 km preserved the same destination work. The clean ordinary replay had 16.675 ms frame p99 and 3.018 ms edit-to-draw p95. The first complete reentry took 24.412 ms without GC overlap. Carry first-entry and reentry latency separately into any larger comparison. All 146 Release groups and 31 rendered checks passed. [Report and launch correction](../docs/Sandbox.1A.md#gc-overlap-and-measurement-limits) · [Structural counts](../docs/evidence/sandbox.1a/structure.json)
 

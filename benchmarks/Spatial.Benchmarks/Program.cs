@@ -4,6 +4,12 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["sandbox.1b", var experiment, var backend1B, var level1B, var repeat1B, var output1B])
+{
+    ExpandedWorker.Run(experiment,backend1B,level1B,repeat1B,output1B);
+    return;
+}
+
 if (args is ["sandbox.0-d-timer", var diagnosticManifest, var diagnosticOwnership, var diagnosticPacing])
 {
     SandboxRuntimeDiagnostic.Timer(diagnosticManifest, int.Parse(diagnosticOwnership), diagnosticPacing);

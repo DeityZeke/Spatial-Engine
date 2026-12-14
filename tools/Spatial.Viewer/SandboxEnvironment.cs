@@ -40,7 +40,7 @@ internal sealed class SandboxEnvironment
     public bool WindVisible { get => _windDisplay.Visible; set => _windDisplay.Visible = value; }
     public bool FlowVisible { get => _flowDisplay.Visible; set => _flowDisplay.Visible = value; }
 
-    public SandboxEnvironment(Node3D parent, SandboxWorld world, int predecessors, Func<OccupancyView, OccupancyView>? rayRecording = null)
+    public SandboxEnvironment(Node3D parent, SandboxWorld world, int predecessors, Func<OccupancyView, OccupancyView>? rayRecording = null, bool terrainOnly = false)
     {
         _lattice = world.Lattice;
         _rayRecording = rayRecording;
@@ -53,7 +53,7 @@ internal sealed class SandboxEnvironment
         _flowDisplay = CreateParticles(parent, FlowParticles, new("#ffbc65"), .12f, .09f);
         WindAdvection.Initialize(_wind, _particleBounds, 713);
         WindAdvection.Initialize(_flow, _particleBounds, 291);
-        UpdateOccupancy(world.View);
+        if (!terrainOnly) UpdateOccupancy(world.View);
         Draw(_windDisplay, _wind, _wind);
         Draw(_flowDisplay, _flow, _flow);
     }

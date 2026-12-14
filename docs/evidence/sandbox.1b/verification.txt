@@ -1,0 +1,171 @@
+[build]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[viewer-Release]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[viewer-Debug]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[active]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+AHFF VIEWER PASS: configurations, signed samples, views and ownership.
+AHFF LOCAL VIEWER PASS: operations, coverage, replacement, layers and retained views.
+AHFF ACTIVE VIEWER PASS: staged evolution, movement, retained observations and tracers.
+[R18]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+[R24]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.
+PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.
+PASS local directional opening, immutable closed view, and exact prepared velocity.
+PASS integrated wind stages, exact varying directions, independent cadence and retained publications.
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+[AHFF0]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+PASS independent local flow | exact delta and calm | held source | bounded sampling | incompatible depth rejected
+PASS independent compressed flow | depth-30 prefix | exact split and recompression | immutable retained view
+PASS independent active flow | staged evolution | exact overlap and retirement | retained observations
+PASS independent prevailing flow | 60 B axial | 96 B full | signed roots | retained configuration
+[headless-48x32x48]
+PASS Sandbox.1A 27 checks
+[headless-64x32x64]
+PASS Sandbox.1A 27 checks
+[headless-128x64x128]
+PASS Sandbox.1A 27 checks
+[rendered]
+PASS Sandbox.1A 31 checks
+[expanded]
+PASS Sandbox.1B compact 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[verify-compact]
+PASS Sandbox.1B compact 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[verify-mutable]
+PASS Sandbox.1B mutable 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[verify-published]
+PASS Sandbox.1B published 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+[lab]
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+[headless-run]
+PASS A-1-compact-1
+PASS A-1-mutable-1
+PASS A-1-published-1
+PASS A-10-compact-1
+PASS A-10-mutable-1
+PASS A-10-published-1
+PASS A-100-compact-1
+PASS A-100-mutable-1
+PASS A-100-published-1
+PASS A-1000-compact-1
+PASS A-1000-mutable-1
+PASS A-1000-published-1
+PASS B-1000-compact-1
+PASS B-1000-mutable-1
+PASS B-1000-published-1
+PASS C-64-compact-1
+PASS C-64-mutable-1
+PASS C-64-published-1
+PASS C-1024-compact-1
+PASS C-1024-mutable-1
+PASS C-1024-published-1
+PASS C-8192-compact-1
+PASS C-8192-mutable-1
+PASS C-8192-published-1
+PASS C-8192-w1-t2-1
+PASS C-8192-w2-t2-1
+PASS C-8192-w1-t0-1
+PASS C-8192-w2-t0-1
+PASS A-1-mutable-2
+PASS A-1-published-2
+PASS A-1-compact-2
+PASS A-10-mutable-2
+PASS A-10-published-2
+PASS A-10-compact-2
+PASS A-100-mutable-2
+PASS A-100-published-2
+PASS A-100-compact-2
+PASS A-1000-mutable-2
+PASS A-1000-published-2
+PASS A-1000-compact-2
+PASS B-1000-mutable-2
+PASS B-1000-published-2
+PASS B-1000-compact-2
+PASS C-64-mutable-2
+PASS C-64-published-2
+PASS C-64-compact-2
+PASS C-1024-mutable-2
+PASS C-1024-published-2
+PASS C-1024-compact-2
+PASS C-8192-mutable-2
+PASS C-8192-published-2
+PASS C-8192-w1-t2-2
+PASS C-8192-w2-t2-2
+PASS C-8192-w1-t0-2
+PASS C-8192-w2-t0-2
+PASS C-8192-compact-2
+PASS A-1-published-3
+PASS A-1-compact-3
+PASS A-1-mutable-3
+PASS A-10-published-3
+PASS A-10-compact-3
+PASS A-10-mutable-3
+PASS A-100-published-3
+PASS A-100-compact-3
+PASS A-100-mutable-3
+PASS A-1000-published-3
+PASS A-1000-compact-3
+PASS A-1000-mutable-3
+PASS B-1000-published-3
+PASS B-1000-compact-3
+PASS B-1000-mutable-3
+PASS C-64-published-3
+PASS C-64-compact-3
+PASS C-64-mutable-3
+PASS C-1024-published-3
+PASS C-1024-compact-3
+PASS C-1024-mutable-3
+PASS C-8192-published-3
+PASS C-8192-w1-t2-3
+PASS C-8192-w2-t2-3
+PASS C-8192-w1-t0-3
+PASS C-8192-w2-t0-3
+PASS C-8192-compact-3
+PASS C-8192-mutable-3
+[render-run]
+PASS original
+PASS terrain-compact
+PASS terrain-mutable
+PASS terrain-published
+PASS integrated
+PASS timer1
+PASS diagnostic

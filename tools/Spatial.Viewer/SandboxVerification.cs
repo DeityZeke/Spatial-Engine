@@ -9,6 +9,12 @@ public partial class SandboxLab : Node3D
         try
         {
             if (!_paused) TogglePause();
+            if (_expanded)
+            {
+                await VerifyExpanded();
+                GetTree().Quit();
+                return;
+            }
             var checks = VerifyWorld();
             if (Arguments.Contains("--verify-sandbox-rendered")) await VerifyRendered(checks);
             if (Option("--sandbox-output") is { } output)

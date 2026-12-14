@@ -25,7 +25,32 @@ internal sealed class SandboxWorld
     public static readonly DomainPoint DoorProbe = new(-11.5, 2.5, -1.5);
     public DomainLattice Lattice { get; } = new(4, 4, 4, 4);
     public GridBounds Bounds { get; }
-    public OccupancyView View { get; private set; }
+    public SandboxRead Read { get; private set; }
+    public OccupancyView View => Read.Core;
+    private readonly SandboxChunks? _chunks;
+    private readonly WsvtTraversal _mode = WsvtTraversal.Summaries;
+
+    public SandboxWorld(int scale, string backend, GridPoint[] seed)
+    {
+        Bounds = SandboxExpanded.Bounds(scale);
+        switch (backend)
+        {
+            case "compact": _world = new(Lattice, OccupancyProfile.Compact); break;
+            case "mutable": case "published": _chunks = new(backend == "published"); break;
+            case "w1-t2": case "w2-t2": case "w1-t0": case "w2-t0":
+                _wide = new(Lattice, backend[1] == '1' ? WsvtLayout.Contiguous : WsvtLayout.Paged);
+                if (backend[^1] == '0') _mode = WsvtTraversal.Direct;
+                break;
+            default: throw new ArgumentException(nameof(backend));
+        }
+        foreach (var cell in seed)
+        {
+            if (!Contains(cell)) throw new ArgumentOutOfRangeException(nameof(seed));
+            Stage(cell, true);
+        }
+        Occupied = seed.Length;
+        Publish();
+    }
     public int Occupied { get; private set; }
     private readonly OccupancyWorld? _world;
     private readonly WsvtWorld? _wide;
@@ -69,12 +94,12 @@ internal sealed class SandboxWorld
         var desired = new Dictionary<GridPoint, bool>(edits.Length);
         foreach (var edit in edits)
         {
-            if (!Contains(edit.Cell) || View.GetCell(edit.Cell) == PointOccupancy.Nonresident) return default;
+            if (!Contains(edit.Cell) || Read.GetCell(edit.Cell) == PointOccupancy.Nonresident) return default;
             desired[edit.Cell] = edit.Occupied;
         }
         var changed = new List<SandboxBlockEdit>(desired.Count);
         foreach (var (cell, occupied) in desired)
-            if ((View.GetCell(cell) == PointOccupancy.Occupied) != occupied) changed.Add(new(cell, occupied));
+            if ((Read.GetCell(cell) == PointOccupancy.Occupied) != occupied) changed.Add(new(cell, occupied));
         if (changed.Count == 0) return default;
 
         foreach (var edit in changed) Stage(edit.Cell, edit.Occupied);
@@ -103,20 +128,28 @@ internal sealed class SandboxWorld
         return Edit(edits);
     }
 
-    public SandboxPick Pick(VoxelRay domainRay) => Pick(View, Bounds, domainRay);
+    public SandboxPick Pick(VoxelRay domainRay) => Pick(Read, Bounds, domainRay);
 
-    private void Stage(GridPoint cell, bool occupied)
+    internal void Stage(GridPoint cell, bool occupied)
     {
-        if (_wide is { } wide) wide.StageCell(cell, occupied);
+        if (_chunks is { } chunks) chunks.Set(cell, occupied ? PointOccupancy.Occupied : PointOccupancy.Empty);
+        else if (_wide is { } wide) wide.StageCell(cell, occupied);
         else _world!.StageCell(cell, occupied);
     }
 
-    private void Publish() => View = _wide is { } wide ? new(wide.Publish()) : _world!.Publish();
+    internal void Publish() => Read = _chunks is { } chunks ? new(chunks.Publish(), Lattice, Bounds) :
+        _wide is { } wide ? new(new OccupancyView(wide.Publish()), _mode) : new(_world!.Publish());
 
-    internal static SandboxPick Pick(OccupancyView view, GridBounds bounds, VoxelRay domainRay)
+    internal SandboxRead Acquire() => _chunks is { } chunks ? new(chunks.Acquire(), Lattice, Bounds) :
+        _wide is { } wide ? new(new OccupancyView(wide.Acquire()), _mode) : new(_world!.Acquire());
+
+    internal object Publication => _chunks is { } chunks ? new { chunks.ChangedChunks, chunks.CopiedEntries } :
+        _wide is { } wide ? wide.LastPublication : ((TreeSnapshot)View.Backing).Publication;
+
+    internal static SandboxPick Pick(SandboxRead view, GridBounds bounds, VoxelRay domainRay)
     {
         var ray = view.Lattice.ToFinestRay(domainRay);
-        var proof = view.Cast(ray, RayQuery.Closest);
+        var proof = view.Cast(ray);
         if (proof.Proof != RayProof.Hit || proof.Stop != QueryStop.Complete || proof.Candidate is not { } hit || !Inside(hit.Cell, bounds))
             return new(proof.Proof, proof.Stop, null, null);
 

@@ -5,6 +5,9 @@ using SpatialLab;
 internal struct SandboxSurfaceWork
 {
     public int Classifications, Enumerations, PointQueries, UnavailableReads;
+#if GODOT
+    public long ClassificationTicks;
+#endif
     public long OccupancyTicks, SurfaceTicks;
 }
 
@@ -28,13 +31,16 @@ internal sealed class SandboxSurface
 
     public IReadOnlyList<SandboxFace> Faces => _faces;
 
-    public void Extract(OccupancyView view, GridBounds bounds, GridPoint key, ref SandboxSurfaceWork work,
+    public void Extract(SandboxRead view, GridBounds bounds, GridPoint key, ref SandboxSurfaceWork work,
         Action<SandboxSurfaceSample>? report = null)
     {
         long start = Stopwatch.GetTimestamp();
         var region = view.Lattice.ResolveFinest(key, SandboxWorld.RegionDepth);
         var classification = view.Classify(region).Occupancy;
         work.Classifications++;
+#if GODOT
+        if (report is not null) work.ClassificationTicks += Stopwatch.GetTimestamp()-start;
+#endif
         _faces.Clear();
         if (classification == RegionOccupancy.Empty)
         {
@@ -73,8 +79,14 @@ internal sealed class SandboxSurface
         {
             var neighboring = new GridPoint(key.X + normal.X * Edge, key.Y + normal.Y * Edge, key.Z + normal.Z * Edge);
             if (!SandboxWorld.Inside(neighboring, bounds)) continue;
+#if GODOT
+            long prior = report is null ? 0 : Stopwatch.GetTimestamp();
+#endif
             var neighbor = view.Classify(view.Lattice.ResolveFinest(neighboring, SandboxWorld.RegionDepth)).Occupancy;
             work.Classifications++;
+#if GODOT
+            if (report is not null) work.ClassificationTicks += Stopwatch.GetTimestamp()-prior;
+#endif
             if (neighbor == RegionOccupancy.Empty) continue;
             int side = normal.X + normal.Y + normal.Z > 0 ? Edge : -1;
             for (int v = 0; v < Edge; v++)
@@ -167,7 +179,7 @@ internal sealed class SandboxSurface
         return new(((color >> 16) / 255f) * tint, (((color >> 8) & 255) / 255f) * tint, ((color & 255) / 255f) * tint);
     }
 
-    private static byte Read(OccupancyView view, GridPoint cell, ref SandboxSurfaceWork work)
+    private static byte Read(SandboxRead view, GridPoint cell, ref SandboxSurfaceWork work)
     {
         work.PointQueries++;
         return view.GetCell(cell) switch { PointOccupancy.Empty => 0, PointOccupancy.Occupied => 1, _ => 2 };

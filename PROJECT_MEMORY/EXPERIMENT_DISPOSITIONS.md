@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-13 after AHFF.3A acceptance. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-14 for Sandbox.1B review. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -16,6 +16,7 @@ Updated 2026-12-13 after AHFF.3A acceptance. This note records selected mechanis
 | Mechanism | Disposition | Evidence, purpose and trigger |
 |---|---|---|
 | **Compact** occupancy | Supported | Default provisional profile for sparse heterogeneous authority, localized immutable updates and bounded retained regional queries. Its current backing uses Wide64 compact pages and Hash256. [R1.8](../docs/R1.8.md) |
+| Sandbox sparse chunk dictionaries | Reference | Binary terrain controls with immediate or staged copy-on-write mutation. Reuse for terrain-only comparisons. Published reads and edits were generally faster than Compact, with substantially more sparse backing. Reconsider selection only under a defined consumer contract including history, coverage and actual memory limits. [Sandbox.1B](../docs/Sandbox.1B.md) |
 | **Lean** occupancy | Supported | Sparse brick grid for small or local directed reads and classification. Consult the profile capabilities before requesting retained regional count, copy or presence. [R1.8](../docs/R1.8.md) |
 | **Uniform** occupancy | Supported | Grouped overlay authority with packed terminals, exact summaries and Hash256. Supports inherited authority, aligned mixed-depth edits and retained regional queries. [R1.8](../docs/R1.8.md) |
 | Flat, Hash64 and rebuilt retained directories | Reference | Preserve flat and smaller partition counts for small, read-heavy, distributed-edit or whole-replacement workloads. Hash256 earned its place for localized publication and retained streams in the selected profiles. Revisit directory choice if sandbox churn, query selectivity, collisions or retention cost changes that trade-off. [R1.7H4](../docs/R1.7H4.md) · [R1.7H5](../docs/R1.7H5.md) |

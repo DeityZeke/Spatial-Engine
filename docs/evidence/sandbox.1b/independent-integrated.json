@@ -1,0 +1,67 @@
+{
+    "ProjectReference":  [
+                             "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                             "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                             "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                             "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.",
+                             "PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.",
+                             "PASS local directional opening, immutable closed view, and exact prepared velocity.",
+                             "PASS integrated wind stages, exact varying directions, independent cadence and retained publications."
+                         ],
+    "BinaryReference":  [
+                            "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                            "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                            "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                            "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection.",
+                            "PASS optional shelter, exact bounded proof reuse, unpublished opening, published miss and historical view.",
+                            "PASS local directional opening, immutable closed view, and exact prepared velocity.",
+                            "PASS integrated wind stages, exact varying directions, independent cadence and retained publications."
+                        ],
+    "CompiledQuickStart":  [
+                               "\u003c0.25, 0, 0.75\u003e",
+                               "\u003c0.265625, 0, 0.75\u003e",
+                               "\u003c0.75, 0, 0.125\u003e",
+                               "True",
+                               "\u003c0.265625, 0, 0.75\u003e"
+                           ],
+    "Dependencies":  [
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Wind.Sample/1.0.0",
+                         "Spatial.Wind/1.0.0.0"
+                     ],
+    "WindSha256":  "9D91B60137E305CC936D3C2C484F19112F70CB348DE822EEADF58F7EBD8B1F2A",
+    "CoreSha256":  "5AAE1918413058DB503191CA5A8D39CFD212C3CEA15692EDD32F4F9C63C14B18",
+    "CompiledShelterQuickStart":  [
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True",
+                                      "True"
+                                  ],
+    "CompiledDirectionalQuickStart":  [
+                                          "True",
+                                          "True",
+                                          "True",
+                                          "True",
+                                          "True",
+                                          "True"
+                                      ],
+    "BaseOnly":  [
+                     "Depth 9, discrete velocity \u003c0.265625, 0, 0.75\u003e, payload 32 B",
+                     "Depth 5, discrete velocity \u003c0.5, 0, 0.625\u003e, payload 32 B",
+                     "Depth 3, discrete velocity \u003c0.75, 0, 0.125\u003e, payload 32 B",
+                     "PASS independent wind, bounded sampling, exact regional reuse, held cadence and advection."
+                 ],
+    "CompiledIntegrationGuide":  [
+                                     "True",
+                                     "True",
+                                     "True",
+                                     "True",
+                                     "True",
+                                     "True",
+                                     "True",
+                                     "True"
+                                 ]
+}

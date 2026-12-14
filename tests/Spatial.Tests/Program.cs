@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Expanded signed chunks, closest proofs and faces match independent bounded truth", ExpandedTests.Local),
+    ("Expanded lanes, remote edits, historical isolation and teleportation agree", ExpandedTests.Distant),
+    ("Published dictionary rollback, gap proofs and unchanged sharing", ExpandedTests.Publication),
+    ("Every populated expanded region and shuffled closest hit matches independent truth", ExpandedTests.Distributed),
     ("Sandbox demand and face identities match exhaustive discovery across navigation and reversals", SandboxDemandTests.Movement),
     ("Sandbox edits reconcile face neighbors, remote publications and simultaneous transitions", SandboxDemandTests.Edits),
     ("Sandbox enclosed regions and unavailable neighbors preserve exact exposed faces", SandboxDemandTests.Coverage),

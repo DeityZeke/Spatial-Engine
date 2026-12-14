@@ -418,6 +418,8 @@ Screen each foundational decision at least once at a meaningful larger scale whe
 
 A larger-scale screen can reveal a regression or reversal. Establish repeatability when the result will drive a decision, under matched authority, ownership and workload. An unfavorable result calls for review of the relevant assumption and its practical consequences. [Research roadmap](PROJECT_MEMORY/FUTURE_RESEARCH.md#immediate-sequence)
 
+[Sandbox.1B](docs/Sandbox.1B.md) separates empty extent, long traversal and distributed residency. Its measured 1,000× addressable scale did not change local demand. Long rays still crossed directory entries and a conventional published control exposed bucket-copy growth. Keep these tests separate when evaluating other consumers.
+
 ## 14. Evidence through AHFF.3A
 
 The following summarizes selected project measurements through the accepted AHFF.3A foundation. The checkpoint reports establish their conditions and limitations.
