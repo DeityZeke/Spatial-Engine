@@ -24,15 +24,29 @@ public sealed class WindScene
         Geometry = World.Acquire();
     }
     public static WindScene Wall(int radius = 5, int gap = 0, int axis = 3, float speed = 1,
-        int wall = 3, bool twin = false, bool shut = false)
+        int wall = 3, bool twin = false, bool shut = false,int length = 17)
     {
-        WindScene s = new(new(-radius,-radius,2*radius+1,2*radius+1,17,axis),speed);
+        WindScene s = new(new(-radius,-radius,2*radius+1,2*radius+1,length,axis),speed);
         for (int y = -wall; y <= wall; y++)
         for (int x = -wall; x <= wall; x++)
             if (shut || y != 0 || (x != gap && (!twin || x != -gap))) s.Put(x,y,8,true);
         s.Closed = shut;
         s.Publish();
         return s;
+    }
+
+    public static WindScene Posts(int gap=2,int depth=1,int shift=0,int height=8,float speed=1)
+    {
+        WindScene scene=new(new(0,0,32,8,48),speed);
+        foreach(int x in new[]{13-gap,15+shift,17+gap})
+        for(int y=0;y<height;y++)
+        for(int z=8;z<8+depth;z++)
+        {
+            scene.Put(x,y,z,true);
+            scene.Put(x+1,y,z,true);
+        }
+        scene.Publish();
+        return scene;
     }
 
     public static readonly (int X,int Y,int Z)[] Holes = [(9,8,12),(32,16,32),(51,23,51)];
@@ -55,7 +69,7 @@ public sealed class WindScene
     public void Publish() => Geometry = World.Publish();
     public void Toggle(int screen = 1)
     {
-        var (x,y,z) = Box.Length == 17 ? (0,0,8) : Holes[screen];
+        var (x,y,z) = Box.Length != 64 ? (0,0,8) : Holes[screen];
         Put(x,y,z,Closed = !Closed);
         Publish();
     }

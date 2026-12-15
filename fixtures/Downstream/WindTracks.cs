@@ -31,6 +31,11 @@ public sealed class WindTracks
     public readonly List<Attempt> Incidents = [];
     public readonly List<float> Angles = [], WallTurns = [], GapTurns = [];
     public int FirstNewProbe;
+    public long MovingSamples;
+    public double Metres;
+    public int EditAt = -100;
+    public List<float> ExitTurns = [], EditTurns = [];
+    public int Horizon = 3840;
     public WindTracks(int population = 512)
     {
         this.population = population;
@@ -177,12 +182,16 @@ public sealed class WindTracks
             {
                 if (q.Z<scene.Box.Length && scene.Geometry.GetCell(new((int)MathF.Floor(q.X),(int)MathF.Floor(q.Y),(int)MathF.Floor(q.Z)))==PointOccupancy.Occupied)
                     AcceptedInvalid++;
+                Metres += (q-p).Length();
                 if (v.Length()>=.05f && (q-p).Length()>=.0004f)
                 {
+                    MovingSamples++;
                     if (point.LastDirection!=default)
                     {
                         float turn=Angle(point.LastDirection,v);
                         Angles.Add(turn);
+                        if(p.Z>=9 && p.Z<11) ExitTurns.Add(turn);
+                        if(Step-EditAt is >=0 and <12) EditTurns.Add(turn);
                         if(p.Z>=6.5f && p.Z<=7.01f) WallTurns.Add(turn);
                         if(p.Z>=7 && p.Z<8 && p.X>=0 && p.X<1 && p.Y>=0 && p.Y<1) GapTurns.Add(turn);
                         point.MaxTurn=Math.Max(point.MaxTurn,turn);
@@ -192,7 +201,7 @@ public sealed class WindTracks
                 else point.LastDirection=default;
             }
             point.Position=q;
-            if(Step>=3600) point.Moved+=(q-p).Length();
+            if(Step>=Horizon-240) point.Moved+=(q-p).Length();
             if(p.Z<8 && q.Z>=8)
             {
                 var cross=Vector3.Lerp(p,q,(8-p.Z)/(q.Z-p.Z));

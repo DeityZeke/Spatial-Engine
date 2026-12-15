@@ -79,6 +79,16 @@ public partial class LatticeViewer : Control
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
+        var continuity = new Button { Text = "Wind recovery" };
+        shortcuts.AddChild(continuity);
+        void OpenRecovery()
+        {
+            var lab = new WindRecoveryLab();
+            AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
+        continuity.Pressed += OpenRecovery;
+        if (OS.GetCmdlineUserArgs().Contains("--continuity")) Callable.From(OpenRecovery).CallDeferred();
         downstream.Pressed += OpenWind;
         if (OS.GetCmdlineUserArgs().Contains("--downstream")) Callable.From(OpenWind).CallDeferred();
         sandboxButton.Pressed += OpenSandbox;

@@ -27,7 +27,8 @@ public readonly record struct WindBox(int X, int Y, int Width, int Height, int L
 }
 
 public readonly record struct SweepOptions(BeamLayout Layout = BeamLayout.Merge, int Reach = 6,
-    int Schedule = 0, int ProofBudget = 16384, bool Audit = false, int Upstream = 0, bool BlendOnly = false, bool Detail = false)
+    int Schedule = 0, int ProofBudget = 16384, bool Audit = false, int Upstream = 0, bool BlendOnly = false, bool Detail = false,
+    int Spread = 0, bool Exterior = false)
 {
     public SweepOptions() : this(BeamLayout.Merge) { }
 }
@@ -39,6 +40,9 @@ public readonly record struct Route(int X, int Y, int Z, int Distance, double In
 public sealed class SweepWork
 {
     public long Cells, Queries, Classified, Masks, Visits, Splits, Merges, Sends, Updates, Gaps, Receivers, Writes;
+    public long Exchanges, Edges, MixTicks, InitializeTicks, WriteTicks;
+    public double Supplied, Damped, Transferred, ExchangeResidual, Expanded;
+    public List<WindPlane> Planes = [];
     public long Lookups, EarlySends;
     public double EarlyRejected, EarlySent;
     public double Prescribed, Outlet, Inaccessible, Capacity, Unresolved, TangentClip, Cancellation, AreaError;
@@ -98,11 +102,13 @@ public sealed class DownstreamWind
         if (box.Width is < 1 or > 64 || box.Height is < 1 or > 32 || box.Length is < 1 or > 64 ||
             box.X is < -1000000 or > 1000000 || box.Y is < -1000000 or > 1000000 ||
             Math.Abs((long)box.Axis) is not (1 or 3) || options.Reach is < 0 or > 6 ||
-            options.Upstream is < 0 or > 4 || (options.Upstream > 0 && (options.Reach != 6 || options.Layout != BeamLayout.Fine)) ||
+            options.Upstream is < 0 or > 4 || options.Spread is < 0 or > 16 ||
+            (options.Upstream > 0 && (options.Reach != 6 || options.Layout != BeamLayout.Fine && !options.BlendOnly)) ||
             options.ProofBudget is < 0 or > 16384 || p.X != 0 || p.Y != 0 || !(p.Z >= 0 && p.Z <= float.MaxValue/4))
             throw new ArgumentException("Unsupported solve or prevailing input.");
         work = new() { Prescribed = p.Z * (double)box.Area };
         var solver = new WindSweep(box, geometry, p.Z, options, work);
+        if (options.Detail) work.InitializeTicks = Stopwatch.GetTimestamp() - start;
         AirSample[] output = solver.Build();
         long built = Stopwatch.GetTimestamp();
         var view = new DownstreamView(geometry, flow, box, output);

@@ -140,6 +140,14 @@ internal partial class DownstreamLab : Control
     {
         if(batch||verify || input is not InputEventMouseButton {Pressed:true, ButtonIndex:MouseButton.Left} click) return;
         Vector2 p=(click.Position-Origin)/Zoom;
+        if(new Rect2(595,33,286,48).HasPoint(p))
+        {
+            var lab=new WindRecoveryLab();
+            GetParent().AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+            QueueFree();
+            return;
+        }
         for(int i=0;i<9;i++)
         {
             if(!ButtonBox(i).HasPoint(p)) continue;
@@ -178,6 +186,8 @@ internal partial class DownstreamLab : Control
         DrawSetTransform(Origin,0,Vector2.One*Zoom);
         LabelAt(36,37,"SPATIALLAB     /     SANDBOX  4A",15,cyan);
         LabelAt(34,81,"Downstream wind",35,ink);
+        DrawRect(new Rect2(595,33,286,48),new Color("20384e"));
+        LabelAt(618,65,"4B   Wind recovery   →",20,cyan);
         LabelAt(990,43,$"{run.Step/120d:00.0} s    /    32 s           {(auto?"AUTO   8 s close   ·   12 s open":"MANUAL DOOR")}",17,muted);
         LabelAt(990,79,$"Inflow   +Z   1 m/s         {(scene.Closed?"SEALED":"OPEN")}     /     {(paused?"PAUSED":"LIVE")}",18,scene.Closed?gold:cyan);
         string[] labels=[Modes[variant]+"   ›",smoke?"Smoke":"Streaklines",interpolate?"Interpolated":"Raw cells",duct?"Duct":"Free wall",

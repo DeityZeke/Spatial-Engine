@@ -185,7 +185,7 @@ static partial class Program
         CompareEpisode();
     }
 
-    static void CompareEpisode()
+    static void CompareEpisode(bool recovery=false)
     {
         foreach(bool edit in new[]{false,true})
         {
@@ -197,7 +197,7 @@ static partial class Program
                 for(int a=0;a<3;a++)
                 {
                     if(edit && tick%10==5) scenes[a].Toggle();
-                    scenes[a].Bind(new((BeamLayout)a));
+                    scenes[a].Bind(recovery ? Model((BeamLayout)a) : new((BeamLayout)a));
                     for(int j=0;j<12;j++) runs[a].Advance(scenes[a]);
                 }
                 for(int i=0;i<512;i++)
