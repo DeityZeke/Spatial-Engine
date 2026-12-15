@@ -16,6 +16,8 @@ static partial class Program
         {
             Directory.CreateDirectory(args[0]);
             directory=args[0];
+            if(args.Length>1 && args[1]=="local") { LocalChecks(); return; }
+            if(args.Length>1 && args[1]=="stalls") { AttributeStalls(); return; }
             if(args.Length > 1 && args[1]=="4b") { if(args.Length>2) Campaign(args); else RecoveryChecks(); return; }
             if(args.Length > 1) { Worker(args); return; }
         }

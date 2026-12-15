@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Godot;
 using SpatialLab;
 using SpatialLab.Flow;
+using SpatialLab.Downstream;
 using SpatialLab.Wind;
 using Velocity = System.Numerics.Vector3;
 
@@ -16,6 +17,11 @@ internal sealed class WindInterval
     public long Collision => 0;
     public long Hud => 0;
     public long ShadowRays, RootProbes, NodeVisits, ChildTests, TerminalLoads, LocalSteps;
+    public long Eligible, Adjusted, Recovery, Exchanges, Starts, Resets, Expired, Cut, Live, Fallback, CueWrites;
+    public long Candidates, GeometryRejected, Inactive, Equal, Tiny, Modified, RecoveryOnly, MixingPlanes, Scanned;
+    public long[] Magnitudes = [];
+    public long Scratch, InitTicks, WriteTicks;
+    public List<long>? BuildTimes, HandOff, Available;
     public int PeakBeams, OutletBeams;
     public long Rays => CyanRays + AmberRays;
     public long GeometryCalls => Rays + Regions + FineReads;
@@ -26,6 +32,35 @@ internal sealed class WindInterval
         if (work.Classified != 131072 || work.Writes != work.Classified || work.AreaError != 0 ||
             work.Failure != null || work.Queries < work.FineReads) throw new InvalidOperationException("Incomplete field");
         Builds++;
+        BuildTimes?.Add(work.PrepareTicks);
+        HandOff?.Add(work.PublishTicks);
+        Eligible+=work.EligibleApproach;
+        Adjusted+=work.Adjusted;
+        Recovery+=work.Recovery;
+        CueWrites+=work.CueWrites;
+        Exchanges+=work.Exchanges;
+        Starts+=work.Starts;
+        Resets+=work.Resets;
+        Expired+=work.Expired;
+        Cut+=work.Cut;
+        Live+=work.Live;
+        Scratch=work.ScratchBytes;
+        InitTicks+=work.InitializeTicks;
+        WriteTicks+=work.WriteTicks;
+        Candidates+=work.Candidates;
+        GeometryRejected+=work.GeometryRejected;
+        Inactive+=work.Inactive;
+        Equal+=work.Equal;
+        Tiny+=work.Tiny;
+        Modified+=work.Modified;
+        RecoveryOnly+=work.RecoveryOnly;
+        MixingPlanes+=work.MixingPlanes;
+        Scanned+=work.Scanned;
+        if(work.Magnitudes.Length>0)
+        {
+            if(Magnitudes.Length==0) Magnitudes=new long[6];
+            for(int i=0;i<6;i++) Magnitudes[i]+=work.Magnitudes[i];
+        }
         Regions += work.Queries - work.FineReads;
         FineReads += work.FineReads;
         Visits += work.Visits;
@@ -45,6 +80,7 @@ internal sealed class WindInterval
 
 internal struct WindTiming
 {
+    public bool WallOnly;
     public long Ticks;
     public long? Cpu100Ns;
     public ulong? Cycles;
@@ -53,13 +89,14 @@ internal struct WindTiming
 
     public void Start()
     {
-        _thread = SandboxWindowsTiming.ReadThread();
+        if(!WallOnly) _thread = SandboxWindowsTiming.ReadThread();
         _started = Stopwatch.GetTimestamp();
     }
 
     public void End()
     {
         Ticks += Stopwatch.GetTimestamp() - _started;
+        if(WallOnly) return;
         var end = SandboxWindowsTiming.ReadThread();
         Cpu100Ns = (Cpu100Ns ?? 0) + (end.Cpu100Ns - _thread.Cpu100Ns);
         Cycles = (Cycles ?? 0) + (end.Cycles - _thread.Cycles);
@@ -72,6 +109,7 @@ internal sealed partial class SandboxEnvironment
     {
         private readonly SandboxEnvironment _env;
         private readonly bool _adaptive, _responsive, _shared;
+        private readonly bool _smooth;
         private readonly SweepOptions _options;
         private DownstreamWind _wind = new();
         private readonly DomainPoint[] _points;
@@ -88,13 +126,22 @@ internal sealed partial class SandboxEnvironment
         private double _time;
         private static readonly int[] Directions = [1, 3, -1, -3, 1];
 
-        public WindStudy(SandboxEnvironment env, string model, int population, bool shared, bool trace)
+        public WindStudy(SandboxEnvironment env, string model, int population, bool shared, bool trace, bool detail=false)
         {
             _env = env;
-            _adaptive = model is "4A" or "4B";
+            _adaptive = model is not ("0" or "2");
+            _smooth = _adaptive && model is not ("4A" or "4B" or "raw");
             _shared = shared || _adaptive;
             _responsive = model == "2";
-            _options = model == "4B" ? new(BeamLayout.Merge, Upstream:2, BlendOnly:true, Spread:16, Exterior:true) : new();
+            _options = model switch
+            {
+                "4B" or "plane"=>new(Upstream:2,BlendOnly:true,Spread:16,Exterior:true),
+                "blend" or "local" or "raw" or "internal" or "split" =>
+                    new SweepOptions(model=="split"?BeamLayout.Split:BeamLayout.Merge,
+                        Upstream:2,BlendOnly:true,Spread:model=="blend"?0:16,Exterior:model!="internal"){Local=true},
+                _=>new()
+            };
+            _options=_options with {Detail=detail};
             if (trace && !_adaptive) _trace = new(0,0,expandUniformAny:false);
             _points = new DomainPoint[population];
             _velocity = new Velocity[population];
@@ -149,14 +196,17 @@ internal sealed partial class SandboxEnvironment
         {
             _interval = interval;
             _time += 1.0/30;
+            long prior=interval.Prepare.Ticks;
             interval.Prepare.Start();
             Bind(geometry, Directions[second/9]);
             DownstreamView? field = null;
             if (_adaptive)
             {
                 field = _wind.Bind(geometry,_uniform,_box,_options,out var work);
+                interval.Prepare.End();
                 if (work != null)
                 {
+                    interval.Available?.Add(interval.Prepare.Ticks-prior);
                     interval.Built(work);
                     _outlet = work.OutletBeams;
                 }
@@ -164,7 +214,7 @@ internal sealed partial class SandboxEnvironment
                 if (!field.Resolved) throw new InvalidOperationException("Wind publication");
                 interval.OutletBeams = _outlet;
             }
-            interval.Prepare.End();
+            else interval.Prepare.End();
             interval.Sample.Start();
             if (_adaptive)
             {
@@ -179,6 +229,11 @@ internal sealed partial class SandboxEnvironment
                     if (_air[i].State == AirState.Unresolved) throw new InvalidOperationException("Outside study volume");
                     if (_air[i].State == AirState.Solid) interval.SolidSamples++;
                     _velocity[i] = _air[i].Velocity;
+                    if (_smooth)
+                    {
+                        _velocity[i]=WindTracks.Smooth(field,_positions[i],_velocity[i],out bool fallback);
+                        if(fallback) interval.Fallback++;
+                    }
                 }
                 interval.FieldSamples += _points.Length;
             }
@@ -252,10 +307,21 @@ public partial class SandboxLab
         try
         {
             if (DisplayServer.GetName() != "headless" || _expanded || _terrainOnly || _backend != "compact" ||
-                _size != new SandboxSize(64,32,64) || mode is not ("forward" or "reverse" or "trace" or "check"))
+                _size != new SandboxSize(64,32,64) || mode is not ("forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
                 throw new ArgumentException("Use headless original Compact world and forward, reverse, trace or check.");
             var rows = new List<object>();
-            if (mode == "check") CheckWindVolume();
+            if (mode == "local-check") rows.Add(CheckLocalWorld());
+            else if (mode=="matrix")
+            {
+                foreach(string condition in new[]{"A","B","C"})
+                foreach(string model in new[]{"0","2","a3","blend","plane","local"})
+                    rows.Add(StudyCase(condition,model,512,true,false,detail:true));
+                foreach(string model in new[]{"0","2","raw","internal","split"})
+                    rows.Add(StudyCase("B",model,512,model is not ("0" or "2"),false,detail:true));
+                foreach(int size in new[]{2048,8192}) rows.Add(StudyCase("B","local",size,true,false,detail:true));
+            }
+            else if (mode.StartsWith("round")) LocalRound(mode,rows);
+            else if (mode == "check") CheckWindVolume();
             else if (mode == "trace")
             {
                 foreach (string control in new[]{"0","2"}) rows.Add(StudyCase("B",control,512,false,true));
@@ -329,17 +395,37 @@ public partial class SandboxLab
         GD.Print("Original edit schedule PASS 60 edits");
     }
 
-    private object StudyCase(string condition,string model,int population,bool shared,bool trace)
+    private object StudyCase(string condition,string model,int population,bool shared,bool trace,bool detail=false,bool timing=false)
     {
-        _studyActive = false;
-        ResetWorld();
+        if(timing || detail)
+        {
+            _world=new SandboxWorld(_size);
+            _environment=new(_effects,_world,0,reuseDisplays:_environment);
+            _environment.StartDemo();
+            _environment.Advance(0);
+            _environment.Publish();
+            UpdateDoor(6);
+        }
+        else
+        {
+            _studyActive = false;
+            ResetWorld();
+        }
         _studyActive = true;
         _studyEdits = 0;
         _stage = "A-navigation";
         _nextAction = 9;
-        var study = new SandboxEnvironment.WindStudy(_environment,model,population,shared,trace);
+        var study = new SandboxEnvironment.WindStudy(_environment,model,population,shared,trace,detail);
         var windows = Enumerable.Range(0,45).Select(_ => new WindInterval()).ToArray();
         var warm = new WindInterval();
+        if(timing || detail)
+            foreach(var w in windows)
+            {
+                w.BuildTimes=new(3);
+                w.HandOff=new(3);
+                w.Available=new(3);
+                w.Prepare.WallOnly=w.Sample.WallOnly=w.Integrate.WallOnly=w.SelectionCost.WallOnly=timing;
+            }
 
         void Step(int frame,WindInterval w,bool measuring)
         {
@@ -388,13 +474,17 @@ public partial class SandboxLab
         for(int i=0;i<3;i++) gc[i] = GC.CollectionCount(i)-gc[i];
         cpu = _process.TotalProcessorTime.Ticks-cpu;
         long edits = condition=="B" ? 60 : 0;
-        long builds = model is "4A" or "4B" ? 1+edits+(condition=="C"?4:0) : 0;
+        long builds = model is "0" or "2" ? 0 : 1+edits+(condition=="C"?4:0);
         if (_studyEdits!=edits || windows.Sum(w=>w.Builds)!=builds ||
             windows.Sum(w=>w.DirectSamples+w.FlowSamples+w.FieldSamples)!=1350L*population ||
             windows.Sum(w=>w.Reuse)!=(builds>0?1350-builds:0) ||
             windows.Any(w=>w.Frames!=60 || w.Batches!=30 || w.Updates!=20 || w.Publishes!=12 ||
                 trace && w.ShadowRays!=w.Rays)) throw new InvalidOperationException(
                     $"Invalid schedule {condition} {model} edits {_studyEdits} builds {windows.Sum(w=>w.Builds)}");
+        if(timing) return new LocalTrial(windows.Sum(w=>w.BuildTimes!.Sum()),windows.Sum(w=>w.Prepare.Ticks),
+            windows.Sum(w=>w.Sample.Ticks),elapsed,cpu,allocated,pause,gc,GC.GetGCMemoryInfo().GenerationInfo[3].SizeAfterBytes,
+            windows.SelectMany(w=>w.BuildTimes!).ToArray(),windows.SelectMany(w=>w.Available!).ToArray(),
+            windows.Sum(w=>w.HandOff!.Sum()),study.Checksum());
         GD.Print($"{condition} {model} {population} rays {windows.Sum(w=>w.Rays)} calls {windows.Sum(w=>w.GeometryCalls)}");
         return new {condition,model,population,shared=shared || builds>0,elapsed,cpu,allocated,pause,gc,
             checksum=study.Checksum(),windows};

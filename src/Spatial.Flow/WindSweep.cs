@@ -26,7 +26,8 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         {
             // Array payloads only, excluding headers, the published field and optional audit output.
             work.ScratchBytes = 8L*(solids.Length+halo.Length+3*exchange.Length)+occupied.Length+
-                (2*8+1+4*4+4*8)*n + 8L*(beams.Capacity+pieces.Capacity);
+                (2*8+1+4*4+4*8)*n + 8L*(beams.Capacity+pieces.Capacity+expiry.Length);
+            if (options.Detail || options.Audit) work.Magnitudes = new long[6];
             long evidenceStart = options.Detail ? Stopwatch.GetTimestamp() : 0;
             for (int z = 0; z < box.Length; z += 8)
                 for (int y = box.Y & ~7; y < box.Y + h; y += 8)
@@ -39,6 +40,20 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             for (int k = 0; k < box.Length;)
             {
                 long visitsBefore = work.Visits, edgesBefore = work.Edges;
+                if (options.Local)
+                {
+                    mixing = options.Spread > 0 && OpenWindows(k);
+                    if (occupied[k] || occupied[k+1] || mixing) Front(k);
+                    else
+                    {
+                        foreach (var tile in beams) Continue(tile,k,k+1);
+                        work.Gaps++;
+                    }
+                    if (options.Upstream > 0) LocalCue(k);
+                    TracePlane(k,k+1,visitsBefore,edgesBefore);
+                    k++;
+                    continue;
+                }
                 if (options.Spread > 0 && k > 0 && occupied[k-1])
                     for (int y = 0; y < h; y++)
                         if ((solids[(k-1)*h+y] & ~solids[k*h+y]) != 0) { lastExit = k; break; }
@@ -69,6 +84,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 k = end;
             }
             foreach (var tile in beams) work.Outlet += input[tile.Index]*tile.Side*tile.Side;
+            foreach (int until in expiry) if (until != 0) work.Live++;
             return field;
         }
         catch (Stop stop)

@@ -34,6 +34,7 @@ public readonly record struct SweepOptions(BeamLayout Layout = BeamLayout.Merge,
     int Spread = 0, bool Exterior = false)
 {
     public SweepOptions() : this(BeamLayout.Merge) { }
+    public bool Local { get; init; }
 }
 
 public readonly record struct Route(int X, int Y, int Z, int Distance, double Input, double Offer,
@@ -42,6 +43,10 @@ public readonly record struct Route(int X, int Y, int Z, int Distance, double In
 /// <summary>Optional diagnostic output. Nothing in this object is retained by the reader.</summary>
 public sealed class SweepWork
 {
+    public long EligibleApproach, Adjusted, CueWrites, Starts, Resets, Expired, Cut, Live, Recovery;
+    public long MixingPlanes, Scanned, Candidates, GeometryRejected, Inactive, Equal, Tiny, Modified, RecoveryOnly;
+    public long[] Magnitudes = [];
+    public List<WindEvent> Events = [];
     public long FineReads, NeighborChecks, BeamPlanes;
     public int PeakBeams, OutletBeams;
     public long Cells, Queries, Classified, Masks, Visits, Splits, Merges, Sends, Updates, Gaps, Receivers, Writes;
@@ -109,7 +114,7 @@ public sealed class DownstreamWind
             Math.Abs((long)box.Axis) is not (1 or 3) || options.Reach is < 0 or > 6 ||
             (box.Inlet & 7) != 0 || box.Inlet is < -1000000 or > 1000000 ||
             options.Upstream is < 0 or > 4 || options.Spread is < 0 or > 16 ||
-            (options.Upstream > 0 && (options.Reach != 6 || options.Layout != BeamLayout.Fine && !options.BlendOnly)) ||
+            (options.Upstream > 0 && (options.Reach != 6 || (options.Local || options.Layout != BeamLayout.Fine) && !options.BlendOnly)) ||
             options.ProofBudget is < 0 or > 16384 || p.X != 0 || p.Y != 0 || !(p.Z >= 0 && p.Z <= float.MaxValue/4))
             throw new ArgumentException("Unsupported solve or prevailing input.");
         work = new() { Prescribed = p.Z * (double)box.Area };

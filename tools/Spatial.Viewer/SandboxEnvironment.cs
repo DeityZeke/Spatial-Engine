@@ -46,7 +46,7 @@ internal sealed partial class SandboxEnvironment
     public bool WindVisible { get => _windDisplay.Visible; set => _windDisplay.Visible = value; }
     public bool FlowVisible { get => _flowDisplay.Visible; set => _flowDisplay.Visible = value; }
 
-    public SandboxEnvironment(Node3D parent, SandboxWorld world, int predecessors, Func<OccupancyView, OccupancyView>? rayRecording = null, bool terrainOnly = false)
+    public SandboxEnvironment(Node3D parent, SandboxWorld world, int predecessors, Func<OccupancyView, OccupancyView>? rayRecording = null, bool terrainOnly = false, SandboxEnvironment? reuseDisplays = null)
     {
         _lattice = world.Lattice;
         _rayRecording = rayRecording;
@@ -55,10 +55,11 @@ internal sealed partial class SandboxEnvironment
         Active = new(new LocalFlowField(new FlowField(FlowSource.Uniform(_lattice, new(2, 0, .4f)), 0, 4, 4), LocalFlowLayout.Compressed));
         _history = new ActiveFlowObservation?[predecessors];
         _heldSince = new long[predecessors];
-        _windDisplay = CreateParticles(parent, WindParticles, new("#74e6ed"), .09f, .17f);
-        _flowDisplay = CreateParticles(parent, FlowParticles, new("#ffbc65"), .12f, .09f);
+        _windDisplay = reuseDisplays?._windDisplay ?? CreateParticles(parent, WindParticles, new("#74e6ed"), .09f, .17f);
+        _flowDisplay = reuseDisplays?._flowDisplay ?? CreateParticles(parent, FlowParticles, new("#ffbc65"), .12f, .09f);
         WindAdvection.Initialize(_wind, _particleBounds, 713);
         WindAdvection.Initialize(_flow, _particleBounds, 291);
+        if (reuseDisplays != null) return;
         if (!terrainOnly) UpdateOccupancy(world.View);
         Draw(_windDisplay, _wind, _wind);
         Draw(_flowDisplay, _flow, _flow);

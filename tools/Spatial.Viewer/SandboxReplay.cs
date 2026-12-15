@@ -63,6 +63,8 @@ public partial class SandboxLab
     {
         if (Option("--sandbox-wind-study") is { } study)
         {
+            // This deterministic replay owns its ticks, including the frame pending after Quit.
+            SetProcess(false);
             Callable.From(() => RunWindStudy(study)).CallDeferred();
             return;
         }

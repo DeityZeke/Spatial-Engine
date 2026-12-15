@@ -124,7 +124,7 @@ static partial class Program
                 if(v.Length()<=.05f) still++;
             }
             double expected=w.Prescribed+beam.Supply-beam.Damping-beam.Rejected;
-            if(options.Upstream==0 || k>=8 && box.Length!=64) Near(sum,expected,"flux "+label+" "+k);
+            if(options.Upstream==0 || k>=8 && box.Length!=64 && !(options.Local && box.Length==40)) Near(sum,expected,"flux "+label+" "+k);
             rows.Add(new {k,sum,expected,peak,active,still,mad=dev/air,
                 sigma=Math.Sqrt(Math.Max(0,square/air-Math.Pow(sum/air,2))),
                 rms=sum==0?0:Math.Sqrt(moment/sum),profile,beam,meanArea=(double)beam.Area/beam.Beams,

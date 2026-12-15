@@ -20,14 +20,32 @@ internal sealed partial class WindSweep
         Array.Clear(exchange);
         Array.Clear(cueX);
         Array.Clear(cueY);
+        bool diagnostic=options.Detail || options.Audit;
+        work.MixingPlanes++;
+        work.Scanned+=n;
+        work.Candidates+=2*n-w-h;
+        if (options.Local) expiry.CopyTo(propagated,0);
+        long eligibleBefore=work.Edges+work.Inactive;
         bool Eligible(int i) => !Solid(i,k) && !Solid(i,k+1);
         void Pair(int i,int j,double[] cue)
         {
             if (!Eligible(j)) return;
+            if (options.Local && expiry[i]==0 && expiry[j]==0) { work.Inactive++; return; }
             work.Edges++;
             double difference = input[i]-input[j];
-            if (Math.Abs(difference) <= 1e-9) return;
+            if (Math.Abs(difference) <= 1e-9)
+            {
+                if (difference==0) work.Equal++; else work.Tiny++;
+                return;
+            }
             double transfer = difference/8;
+            if (diagnostic)
+                work.Magnitudes[Math.Abs(transfer) switch { <=1e-9=>0, <=1e-6=>1, <=1e-3=>2, <=.01=>3, <=.1=>4, _=>5 }]++;
+            if (options.Local)
+            {
+                propagated[i]=Math.Max(propagated[i],expiry[j]);
+                propagated[j]=Math.Max(propagated[j],expiry[i]);
+            }
             exchange[i] -= transfer;
             exchange[j] += transfer;
             cue[i] += transfer;
@@ -42,22 +60,51 @@ internal sealed partial class WindSweep
             if (i+w<n) Pair(i,i+w,cueY);
         }
 
+        work.GeometryRejected+=2*n-w-h-(work.Edges+work.Inactive-eligibleBefore);
+        Span<ulong> roof = stackalloc ulong[32];
+        if (options.Local)
+        {
+            ulong cover=0;
+            for (int y=h-1;y>=0;y--)
+            {
+                roof[y]=cover;
+                cover|=solids[k*h+y];
+            }
+        }
         bool exposed = options.Exterior && !occupied[k];
         int remaining = options.Spread-(k-lastExit);
         double residual = 0;
         for (int i=0;i<n;i++)
         {
             if (!Eligible(i)) continue;
+            if (options.Local)
+            {
+                if (propagated[i]!=expiry[i])
+                {
+                    if (expiry[i]==0) work.Starts++; else work.Resets++;
+                    expiry[i]=propagated[i];
+                }
+                if (expiry[i]==0) continue;
+                remaining=expiry[i]-k;
+                exposed=options.Exterior && (roof[i/w] & (1UL<<(i%w)))==0;
+            }
             double before = input[i], mixed = before+exchange[i];
             residual += mixed-before;
             if (before==0) work.Expanded += mixed;
             bool restore = exposed && mixed>0;
             double q = !restore ? mixed : remaining==1 ? speed : mixed+(speed-mixed)/remaining;
+            if (q!=mixed)
+            {
+                work.Recovery++;
+                if (exchange[i]==0 && cueX[i]==0 && cueY[i]==0) work.RecoveryOnly++;
+                Event("recovery",i,k,mixed,q,remaining);
+            }
             if (q > mixed) work.Supplied += q-mixed;
             else work.Damped += mixed-q;
             bool reset = restore && remaining==1;
             if (reset) cueX[i] = cueY[i] = 0;
             if (q==before && cueX[i]==0 && cueY[i]==0 && !(reset && changed[i])) continue;
+            work.Modified++;
             halo[i/w] |= 1UL << (i%w);
             input[i] = q;
             changed[i] = !reset;

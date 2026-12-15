@@ -27,6 +27,9 @@ internal partial class WindRecoveryLab : Control
     private double elapsed;
     private string folder="";
     private long prior;
+    private bool batchTrails;
+    private Vector2[] trailSegments=[];
+    private Color[] trailColors=[];
     private readonly List<double> frames=[];
     private readonly List<object> results=[], latency=[];
     private float Zoom=>Math.Min(Size.X/1440,Size.Y/930);
@@ -34,17 +37,26 @@ internal partial class WindRecoveryLab : Control
     private int Layer=>fixture switch { 2=>3,3=>1,_=>0 };
     private int Obstacle=>fixture==3?(reverse?21:10):reverse?39:8;
     private SweepOptions Options=>new(approach is 1 or 2?BeamLayout.Fine:BeamLayout.Merge,
-        Upstream:Math.Min(approach,2),BlendOnly:approach==3,Spread:span,Exterior:fixture is 0 or 2);
+        Upstream:Math.Min(approach,2),BlendOnly:approach==3,Spread:span,Exterior:fixture is 0 or 2)
+        { Local=local && approach is not (1 or 2) };
 
     public override void _Ready()
     {
         MouseFilter=MouseFilterEnum.Stop;
         var args=OS.GetCmdlineUserArgs();
+        local=args.Contains("--local-wind");
+        batchTrails=args.Contains("--batch-trails");
+        if(batchTrails)
+        {
+            trailSegments=new Vector2[238];
+            trailColors=new Color[119];
+        }
         folder=args.FirstOrDefault(s=>s.StartsWith("--wind-output="))?[14..]??"";
         verify=args.Contains("--check-recovery");
         batch=int.TryParse(args.FirstOrDefault(s=>s.StartsWith("--paced="))?[8..],out worker);
         if(batch) { Engine.MaxFps=60; fixture=3; }
         if(verify) Configure();
+        ConfigureIsolation(args);
         Reset();
     }
     private void Reset()
@@ -203,6 +215,7 @@ internal partial class WindRecoveryLab : Control
     public override async void _Process(double delta)
     {
         if(waiting) return;
+        if(isolate) { IsolateFrame(delta); return; }
         if(verify || batch)
         {
             if(run.Step==0) Check();
@@ -281,77 +294,116 @@ internal partial class WindRecoveryLab : Control
 
     public override void _Draw()
     {
+        long begin=isolate?Stopwatch.GetTimestamp():0;
+        if(isolate && isolationStage is 0 or 2 or 3) return;
         DrawRect(new(Vector2.Zero,Size),new("091524"));
         DrawSetTransform(Origin,0,Vector2.One*Zoom);
-        Caption(36,53,"Wind recovery",33,Ink);
-        Caption(335,49,"SPATIALLAB   /   4B",17,Water);
-        Caption(900,49,$"{(manual?"Manual":"Replay")}     {run.Step/120d:00.0} s   /   32 s       {(door==1?"Closed":door==2?"Partial":"Open")}     ·     {(pause?"Paused":"Live")}",19,Ink);
-        string[] labels=[Names[fixture]+"   ›",Approach[approach]+"   ›",span==0?"Spread off":$"Spread   {span} m",
-            smooth?"Interpolated":"Raw cells",smoke?"Smoke":"Streaklines",
-            fixture==3?(reverse?"Wind   −X":"Wind   +X"):(reverse?"Wind   −Z":"Wind   +Z"),
-            $"Speed   {speed} m/s",door==1?"Reopen":"Close gap",fixture==3?"Block jamb":"Workshop only",
-            pause?"Play":"Pause","Step   0.1 s","Restart","4A reference","Back"];
-        for(int i=0;i<labels.Length;i++)
+        if(!isolate || isolationStage>=5)
         {
-            var b=Button(i);
-            DrawRect(b,i==0?Water:new Color("20384e"));
-            DrawString(ThemeDB.FallbackFont,b.Position+new Vector2(0,27),labels[i],HorizontalAlignment.Center,b.Size.X,17,
-                i==0?new("0c202a"):i==8 && fixture!=3?Muted:Ink);
+            Caption(36,53,"Wind recovery",33,Ink);
+            Caption(335,49,Options.Local?"SPATIALLAB   /   4B-D   LOCAL":"SPATIALLAB   /   4B",17,Water);
+            Caption(900,49,$"{(manual?"Manual":"Replay")}     {run.Step/120d:00.0} s   /   32 s       {(door==1?"Closed":door==2?"Partial":"Open")}     ·     {(pause?"Paused":"Live")}",19,Ink);
+            string[] labels=[Names[fixture]+"   ›",Approach[approach]+"   ›",span==0?"Spread off":$"Spread   {span} m",
+                smooth?"Interpolated":"Raw cells",smoke?"Smoke":"Streaklines",
+                fixture==3?(reverse?"Wind   −X":"Wind   +X"):(reverse?"Wind   −Z":"Wind   +Z"),
+                $"Speed   {speed} m/s",door==1?"Reopen":"Close gap",fixture==3?"Block jamb":"Workshop only",
+                pause?"Play":"Pause","Step   0.1 s","Restart","4A reference","Back"];
+            for(int i=0;i<labels.Length;i++)
+            {
+                var b=Button(i);
+                DrawRect(b,i==0?Water:new Color("20384e"));
+                DrawString(ThemeDB.FallbackFont,b.Position+new Vector2(0,27),labels[i],HorizontalAlignment.Center,b.Size.X,17,
+                    i==0?new("0c202a"):i==8 && fixture!=3?Muted:Ink);
+            }
         }
+        long hudEnd=isolate?Stopwatch.GetTimestamp():0;
         var box=scene.Box;
         float dx=1328f/box.Length,dy=Math.Min(45,524f/box.Width);
         Vector2 Screen(V p)=>new(700+(reverse?-1:1)*(p.Z-box.Length*.5f)*dx,498-(p.X-box.X-box.Width*.5f)*dy);
-        Caption(36,218,fixture==3?"Workshop    /    horizontal slice at 2.5 m":Names[fixture]+"    /    horizontal slice",21,Ink);
-        Caption(852,216,"Still",16,Muted);
-        Caption(945,216,"Prevailing",16,Water);
-        Caption(1084,216,"Fast",16,Amber);
-        Caption(1175,216,reverse?"←   Upstream right":"Upstream left   →",17,Ink);
-        double max=0,flow=0;
-        for(int x=box.X;x<box.X+box.Width;x++) for(int k=0;k<box.Length;k++)
+        if(!isolate || isolationStage>=5)
         {
-            var a=scene.At(x,Layer,k);
-            var v=a.Velocity;
-            float scale=v.Z/speed;
-            var color=scale<=1?new Color("112035").Lerp(new("13505b"),scale):
-                new Color("176578").Lerp(new("ac6539"),Math.Min(1,(scale-1)*.65f));
-            var c=Screen(new(x+.5f,Layer+.5f,k+.5f));
-            DrawRect(new(c-new Vector2(dx,dy)/2,new(dx-.75f,dy-.75f)),a.State==AirState.Solid?new("8b9ca9"):color);
-            if(k==Obstacle) flow+=v.Z;
-            max=Math.Max(max,v.Length());
-            if(smoke || a.State==AirState.Solid) continue;
-            var dir=new Vector2((reverse?-1:1)*v.Z,-v.X);
-            if(dir.Length()<.02f) { DrawCircle(c,1.4f,Muted); continue; }
-            var u=dir.Normalized();
-            var l=Math.Min(dx,dy)*Math.Min(.42f,.26f*dir.Length()/speed);
-            var tip=c+u*l;
-            DrawLine(c-u*l,tip,new Color(Water,.62f),1.25f,true);
-            for(int sign=-1;sign<=1;sign+=2) DrawLine(tip,tip-u.Rotated(sign*.55f)*3,Water,1,true);
+            Caption(36,218,fixture==3?"Workshop    /    horizontal slice at 2.5 m":Names[fixture]+"    /    horizontal slice",21,Ink);
+            Caption(852,216,"Still",16,Muted);
+            Caption(945,216,"Prevailing",16,Water);
+            Caption(1084,216,"Fast",16,Amber);
+            Caption(1175,216,reverse?"←   Upstream right":"Upstream left   →",17,Ink);
+        }
+        double max=0,flow=0;
+        if(!isolate || isolationStage!=4)
+        {
+            for(int x=box.X;x<box.X+box.Width;x++) for(int k=0;k<box.Length;k++)
+            {
+                var a=scene.At(x,Layer,k);
+                var v=a.Velocity;
+                float scale=v.Z/speed;
+                var color=scale<=1?new Color("112035").Lerp(new("13505b"),scale):
+                    new Color("176578").Lerp(new("ac6539"),Math.Min(1,(scale-1)*.65f));
+                var c=Screen(new(x+.5f,Layer+.5f,k+.5f));
+                if(isolate && isolationStage==1)
+                {
+                    if(a.State==AirState.Solid) DrawRect(new(c-new Vector2(dx,dy)/2,new(dx-.75f,dy-.75f)),new("8b9ca9"));
+                    continue;
+                }
+                DrawRect(new(c-new Vector2(dx,dy)/2,new(dx-.75f,dy-.75f)),a.State==AirState.Solid?new("8b9ca9"):color);
+                if(k==Obstacle) flow+=v.Z;
+                max=Math.Max(max,v.Length());
+                if(smoke || a.State==AirState.Solid) continue;
+                var dir=new Vector2((reverse?-1:1)*v.Z,-v.X);
+                if(dir.Length()<.02f) { DrawCircle(c,1.4f,Muted); continue; }
+                var u=dir.Normalized();
+                var l=Math.Min(dx,dy)*Math.Min(.42f,.26f*dir.Length()/speed);
+                var tip=c+u*l;
+                DrawLine(c-u*l,tip,new Color(Water,.62f),1.25f,true);
+                for(int sign=-1;sign<=1;sign+=2) DrawLine(tip,tip-u.Rotated(sign*.55f)*3,Water,1,true);
+            }
         }
         int flying=0;
-        for(int i=0;i<run.Count;i++)
+        long gridEnd=isolate?Stopwatch.GetTimestamp():0;
+        if(!isolate || isolationStage is 4 or 6)
         {
-            var p=run.Points[i];
-            if(!p.Active) continue;
-            flying++;
-            if(Math.Abs(p.Position.Y-Layer-.5f)>.5f) continue;
-            var start=Screen(p.Position);
-            int length=Math.Min(119,run.Step/6-(p.Born+5)/6);
-            for(int j=0;j<length;j++)
+            for(int i=0;i<run.Count;i++)
             {
-                var old=trails[i,(run.Step/6+120-j)%120];
-                if(Math.Abs(old.Y-Layer-.5f)>.5f) break;
-                var end=Screen(old);
-                float alpha=1-j/120f;
-                if(smoke) DrawTextureRect(puff,new Rect2(start-Vector2.One*10,Vector2.One*20),false,new Color("e7f3ff",.115f*alpha));
-                else DrawLine(start,end,new Color(Amber,.21f*alpha),1.4f,true);
-                start=end;
+                var p=run.Points[i];
+                if(!p.Active) continue;
+                flying++;
+                if(Math.Abs(p.Position.Y-Layer-.5f)>.5f) continue;
+                var start=Screen(p.Position);
+                int length=Math.Min(119,run.Step/6-(p.Born+5)/6);
+                int segments=0;
+                for(int j=0;j<length;j++)
+                {
+                    var old=trails[i,(run.Step/6+120-j)%120];
+                    if(Math.Abs(old.Y-Layer-.5f)>.5f) break;
+                    var end=Screen(old);
+                    float alpha=1-j/120f;
+                    if(smoke) DrawTextureRect(puff,new Rect2(start-Vector2.One*10,Vector2.One*20),false,new Color("e7f3ff",.115f*alpha));
+                    else if(batchTrails)
+                    {
+                        trailSegments[segments*2]=start;
+                        trailSegments[segments*2+1]=end;
+                        trailColors[segments++]=new Color(Amber,.21f*alpha);
+                    }
+                    else DrawLine(start,end,new Color(Amber,.21f*alpha),1.4f,true);
+                    start=end;
+                }
+                if(segments>0) DrawMultilineColors(trailSegments.AsSpan(0,2*segments),trailColors.AsSpan(0,segments),1.4f,true);
+                if(!smoke) DrawCircle(Screen(p.Position),2.7f,Amber);
             }
-            if(!smoke) DrawCircle(Screen(p.Position),2.7f,Amber);
         }
-        DrawRect(new(36,783,1358,83),new("15283c"));
-        string[] titles=["Peak in slice","At obstacle / slice","Released","In flight","Blocked steps","Exact merges"];
-        string[] values=[$"{max:F2} m/s",$"{flow:F2} m³/s",run.Count.ToString(),flying.ToString(),run.Attempts.ToString(),scene.Last!.Merges.ToString()];
-        for(int i=0;i<6;i++) { Caption(52+i*224,810,titles[i],15,Muted); Caption(52+i*224,847,values[i],24,Ink); }
-        Caption(36,902,"Cycle scene, approach and spread above.    Gray cells are solid.    Automatic closure at 8 s, reopening at 12 s.    Restart restores replay.",16,Muted);
+        long tracksEnd=isolate?Stopwatch.GetTimestamp():0;
+        if(!isolate || isolationStage>=5)
+        {
+            DrawRect(new(36,783,1358,83),new("15283c"));
+            string[] titles=["Peak in slice","At obstacle / slice","Released","In flight","Blocked steps","Exact merges"];
+            string[] values=[$"{max:F2} m/s",$"{flow:F2} m³/s",run.Count.ToString(),flying.ToString(),run.Attempts.ToString(),scene.Last!.Merges.ToString()];
+            for(int i=0;i<6;i++) { Caption(52+i*224,810,titles[i],15,Muted); Caption(52+i*224,847,values[i],24,Ink); }
+            Caption(36,902,"Cycle scene, approach and spread above.    Gray cells are solid.    Automatic closure at 8 s, reopening at 12 s.    Restart restores replay.",16,Muted);
+        }
+        if(isolate)
+        {
+            gridCost=gridEnd-hudEnd;
+            particleCost=tracksEnd-gridEnd;
+            hudCost=hudEnd-begin+Stopwatch.GetTimestamp()-tracksEnd;
+        }
     }
 }
