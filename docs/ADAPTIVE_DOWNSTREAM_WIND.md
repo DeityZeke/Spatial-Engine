@@ -1,6 +1,6 @@
 # Adaptive downstream wind propagation
 
-**Research direction.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. Only 4A and its bounded upstream diagnostic are authorized. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. No routing rule, encoding, storage hierarchy or performance gain is established.
+**Research direction.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. [Sandbox.4A results](Sandbox.4A.md) are ready for review. Further experiments require separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. The bounded reference remains experimental. Later behavior and representation choices are open.
 
 The goal is a lightweight, persistent environmental simulation for games. Seek recognizable, reasonably accurate behavior at the lowest complete cost. High-precision computational fluid dynamics is outside this objective. Evaluate candidates in this order.
 
@@ -186,7 +186,7 @@ These are follow-ups to specific findings. Avoid a full matrix or a commitment t
 
 ### Upstream anticipation and conflicting routes
 
-The [4A amendment](Sandbox.4A-plan.md#a3-u-isolated-lookahead) isolates directional blending from moving a diminishing share of each remaining offer into a neighboring stream before obstruction. Keep upstream anticipation, lateral accessibility and downstream expansion or recovery distances independent. At finer resolutions distinguish physical reach from the computational step cap.
+The [4A amendment](Sandbox.4A-plan.md#a3-u-isolated-lookahead) isolates directional blending from moving a diminishing share of each remaining offer into a neighboring stream before obstruction. Keep upstream anticipation, lateral accessibility and downstream expansion or recovery distances independent. At finer resolutions distinguish physical reach from the computational step cap. [Observed results](Sandbox.4A.md#turning-and-upstream-anticipation) show the two-cell variants tying on sharp turns but differing on travel time. Both retain the coarse cancellations.
 
 Later, test whether longer routes can use spare capacity when the nearest opening saturates. Compare distance, available cross-section, remaining capacity and concentration with bounded deterministic allocation and independent accounting. Opposing contributions can yield a stationary coarse vector. Where interpolation leaves incompatible routes unresolved, consider directional conflict as a trigger for subcell refinement. Keep the signed and packed publication comparison in 4C.
 
