@@ -13,8 +13,8 @@ internal readonly record struct Corridor
             throw new ArgumentOutOfRangeException();
         Bits=bits; Blocks=blocks; Axis=axis; N=1<<Bits;
     }
-    public long Area => (long)N*N;
-    public long Exit => Axis>0 ? ((long)Blocks-1)*N : (1L-Blocks)*N;
+    public long Area => checked((long)N*N);
+    public long Exit => checked((Axis>0 ? Blocks-1L : 1L-Blocks)*N);
     public GridPoint Cell(int u,int v,long k)
     {
         long a=u-2L*N, b=v+N, z=Axis>0?k-N:N-1L-k;
@@ -28,21 +28,23 @@ internal struct Tile(int u,int v,int side)
     public int U=u,V=v,Side=side,First;
     public Outcome State;
     public bool Closed;
-    public readonly long Area => (long)Side*Side;
+    public readonly long Area => checked((long)Side*Side);
 }
 
 internal struct Counts
 {
-    public int Incoming,Active,Peak,Generated,Splits,Terminals,Merges,Depth;
-    public int Passes,Mixed,Visits,Classifications,Reads;
+    public int Depth;
+    public long Incoming,Active,Peak,Generated,Splits,Terminals,Terminations,Merges;
+    public long Passes,Mixed,Visits,BeamVisits,Classifications,Reads;
     public long Open,Blocked,Unknown,Skipped;
-    public readonly int Queries => Classifications+Reads;
-    public readonly int PeakBytes => Generated*Unsafe.SizeOf<Tile>();
-    public readonly int Leaves => Active+Terminals;
+    public readonly long Queries => checked(Classifications+Reads);
+    public readonly long PeakBytes => checked(Generated*Unsafe.SizeOf<Tile>());
+    public readonly long Leaves => checked(Active+Terminals);
+    public readonly long RemainingFragmentation => checked(Leaves-Incoming);
 }
 
 internal readonly record struct Step(string Kind,int Id,int U,int V,int Side,long K,int Level,int FirstChild,int Children,
-    long Area,int Active,int Records,int Terminal,int Merges,int Queries,int Visits,long Blocked,long Unknown,int Bytes);
+    long Area,long Active,long Records,long Terminal,long Merges,long Queries,long Visits,long Blocked,long Unknown,long Bytes);
 
 // Operational records live in a bounded reusable arena. Trace collection is optional and excluded from timing.
 internal sealed class Traversal
@@ -53,8 +55,8 @@ internal sealed class Traversal
     private int factor, order, budget;
     private List<Step>? events;
     private Counts c;
-    public int CapacityBytes => nodes.Length*Unsafe.SizeOf<Tile>();
-    public ReadOnlySpan<Tile> Records => nodes.AsSpan(0,c.Generated-c.Merges*factor*factor);
+    public long CapacityBytes => checked((long)nodes.Length*Unsafe.SizeOf<Tile>());
+    public ReadOnlySpan<Tile> Records => nodes.AsSpan(0,checked((int)(c.Generated-c.Merges*factor*factor)));
     public Traversal(int capacity=16384)
     {
         if(capacity is <1 or >131072) throw new ArgumentOutOfRangeException(nameof(capacity));
@@ -70,12 +72,15 @@ internal sealed class Traversal
             c.Merges,c.Queries,c.Visits,c.Blocked,c.Unknown,c.PeakBytes));
     }
 
-    public Counts Run(OccupancyView snapshot,Corridor space,int width,List<Step>? trace=null,int siblingOrder=0,int proofBudget=int.MaxValue)
+    public Counts Run(OccupancyView snapshot,Corridor space,int width,List<Step>? trace=null,int siblingOrder=0,
+        int proofBudget=int.MaxValue,Span<Counts> checkpoints=default)
     {
         if(width is not (1 or 2 or 4) || space.N==0 || snapshot.Lattice.MaxDepth!=space.Bits ||
             width==1 && space.N>64 || proofBudget<0) throw new ArgumentOutOfRangeException();
         view=snapshot; box=space; factor=width; events=trace; order=siblingOrder; budget=proofBudget;
-        int count=width==1?(int)space.Area:1;
+        if(!checkpoints.IsEmpty && (width==1 || checkpoints.Length!=box.Blocks))
+            throw new ArgumentException("One snapshot per adaptive root required",nameof(checkpoints));
+        int count=width==1?checked((int)space.Area):1;
         if(count>nodes.Length) throw new InvalidOperationException("Footprint budget");
         c=new(){Incoming=count,Generated=count,Active=count,Peak=count,Open=space.Area};
         if(width==1)
@@ -90,8 +95,12 @@ internal sealed class Traversal
         {
             nodes[0]=new(0,0,space.N);
             Emit("launch",0,0);
-            for(int block=0;block<space.Blocks && !nodes[0].Closed;block++)
-                Visit(0,(long)block*space.N,0);
+            for(int block=0;block<space.Blocks;block++)
+            {
+                if(!nodes[0].Closed) Visit(0,checked((long)block*space.N),0);
+                if(!checkpoints.IsEmpty) checkpoints[block]=c;
+                else if(nodes[0].Closed) break;
+            }
             Emit("exit",0,(long)space.Blocks*space.N);
         }
         return c;
@@ -100,12 +109,17 @@ internal sealed class Traversal
     private void Visit(int id,long k,int depth)
     {
         ref Tile t=ref nodes[id];
-        c.Visits++;
+        checked
+        {
+            c.Visits++;
+            // An inactive parent can prove a span for its descendants in one query.
+            if(t.State==Outcome.Open) c.BeamVisits++;
+        }
         var point=box.Cell(t.U,t.V,k);
         RegionOccupancy state;
         if(t.Side==1)
         {
-            c.Reads++;
+            checked { c.Reads++; }
             state=view.GetCell(point) switch
             {
                 PointOccupancy.Empty=>RegionOccupancy.Empty,
@@ -115,7 +129,7 @@ internal sealed class Traversal
         }
         else
         {
-            c.Classifications++;
+            checked { c.Classifications++; }
             var a=view.Lattice.ResolveFinest(point,box.Bits-BitOperations.Log2((uint)t.Side));
             var proof=view.Classify(a,maxWork:budget);
             if(proof.Stop==QueryStop.WorkBudget) { Close(id,k,Outcome.Unknown); return; }
@@ -123,8 +137,7 @@ internal sealed class Traversal
         }
         if(state==RegionOccupancy.Empty)
         {
-            c.Passes++;
-            c.Skipped+=t.Side;
+            checked { c.Passes++; c.Skipped+=t.Side; }
             Emit("pass",id,k);
             return;
         }
@@ -133,17 +146,16 @@ internal sealed class Traversal
             Close(id,k,state==RegionOccupancy.Full?Outcome.Blocked:Outcome.Unknown);
             return;
         }
-        c.Mixed++;
+        checked { c.Mixed++; }
         int side=t.Side/factor, count=factor*factor;
         if(t.State!=Outcome.Branch)
         {
             if(c.Generated>nodes.Length-count) throw new InvalidOperationException("Footprint budget");
             t.State=Outcome.Branch;
-            t.First=c.Generated;
+            t.First=checked((int)c.Generated);
             for(int j=0;j<count;j++)
-                nodes[c.Generated++]=new(t.U+j%factor*side,t.V+j/factor*side,side);
-            c.Splits++;
-            c.Active+=count-1;
+                nodes[t.First+j]=new(t.U+j%factor*side,t.V+j/factor*side,side);
+            checked { c.Generated+=count; c.Splits++; c.Active+=count-1; }
             c.Peak=Math.Max(c.Peak,c.Active);
             c.Depth=Math.Max(c.Depth,depth+1);
             Emit("split",id,k,count);
@@ -173,8 +185,11 @@ internal sealed class Traversal
             return;
         }
         t.State=outcome;
-        c.Active--; c.Terminals++; c.Open-=t.Area;
-        if(outcome==Outcome.Blocked) c.Blocked+=t.Area; else c.Unknown+=t.Area;
+        checked
+        {
+            c.Active--; c.Terminals++; c.Terminations++; c.Open-=t.Area;
+            if(outcome==Outcome.Blocked) c.Blocked+=t.Area; else c.Unknown+=t.Area;
+        }
         Emit(outcome==Outcome.Blocked?"block":"unknown",id,k);
     }
 
@@ -189,20 +204,22 @@ internal sealed class Traversal
             if(fresh.Classify(a).Occupancy!=RegionOccupancy.Empty) throw new InvalidOperationException("Missing clear proof");
         }
         view=fresh;
-        c.Classifications+=box.Blocks; c.Visits+=box.Blocks;
-        for(int id=c.Generated-1;id>=0;id--)
+        checked { c.Classifications+=box.Blocks; c.Visits+=box.Blocks; }
+        for(int id=checked((int)c.Generated)-1;id>=0;id--)
         {
             ref Tile t=ref nodes[id];
             if(t.State==Outcome.Branch)
             {
-                c.Active-=factor*factor-1;
-                c.Merges++;
+                checked { c.Active-=factor*factor-1; c.Merges++; }
                 Emit("merge",id,0,factor*factor);
             }
             else if(t.Closed)
             {
-                if(t.State==Outcome.Blocked) c.Blocked-=t.Area; else c.Unknown-=t.Area;
-                c.Open+=t.Area; c.Terminals--; c.Active++;
+                checked
+                {
+                    if(t.State==Outcome.Blocked) c.Blocked-=t.Area; else c.Unknown-=t.Area;
+                    c.Open+=t.Area; c.Terminals--; c.Active++;
+                }
                 c.Peak=Math.Max(c.Peak,c.Active);
                 Emit("restore",id,0);
             }

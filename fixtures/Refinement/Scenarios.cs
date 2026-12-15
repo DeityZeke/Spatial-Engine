@@ -15,14 +15,14 @@ internal sealed class Scenario
     public void Edit(Box shape,bool add=true)
     {
         var (u,v,k,s,missing)=shape;
-        if(u<0 || v<0 || u+s>Space.N || v+s>Space.N || k<0 || k+s>(long)Space.N*Space.Blocks ||
+        if(u<0 || v<0 || (long)u+s>Space.N || (long)v+s>Space.N || k<0 || (long)k+s>(long)Space.N*Space.Blocks ||
            s<1 || missing && (s!=4 || ((u|v|k)&3)!=0)) throw new ArgumentOutOfRangeException(nameof(shape));
         if(missing)
             World.StageRegion(World.Lattice.ResolveFinest(Space.Cell(u,v,k),Space.Bits-2),
                 add?OccupancyAuthority.Unavailable:OccupancyAuthority.Empty);
         else
             for(int z=0;z<s;z++) for(int y=0;y<s;y++) for(int x=0;x<s;x++)
-                World.StageCell(Space.Cell(u+x,v+y,k+z),add);
+                World.StageCell(Space.Cell(u+x,v+y,(long)k+z),add);
         if(add) Shapes.Add(shape); else Shapes.Remove(shape);
     }
 

@@ -13,6 +13,20 @@ if($Phase -in 'Verify','All'){
     dotnet $bin $out > "$out/structural.txt"
     if($LASTEXITCODE){throw 'Structural gates'}
     Get-Content "$out/structural.txt"
+    $samples=Get-Content -Raw -Encoding utf8 "$out/repeated.json" | ConvertFrom-Json
+    $table=foreach($row in $samples){
+        $c=$row.counters
+        [pscustomobject]@{
+            factor=$row.factor;block=$row.block;phase=$row.phase;initial=$c.Incoming
+            active=$c.Active;peakActive=$c.Peak;generated=$c.Generated;beamVisits=$c.BeamVisits
+            volumeVisits=$c.Visits;splits=$c.Splits;merges=$c.Merges;terminal=$c.Terminals
+            terminations=$c.Terminations;remainingFragmentation=$c.RemainingFragmentation
+            geometryQueries=$c.Queries;classifications=$c.Classifications;fineReads=$c.Reads
+            peakNodeBytes=$c.PeakBytes;arenaBytes=$row.arenaBytes;peakWorkingBufferBytes=$row.workingBytes
+            withSamplesBytes=$row.sampledBytes;open=$c.Open;blocked=$c.Blocked;unresolved=$c.Unknown
+        }
+    }
+    $table|Export-Csv "$out/repeated.csv" -NoTypeInformation -Encoding utf8
     dotnet build tools/Spatial.Viewer -c Debug -p:Optimize=true --nologo > "$out/viewer.txt"
     if($LASTEXITCODE){throw 'Godot build'}
 }

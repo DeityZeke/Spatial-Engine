@@ -63,7 +63,7 @@ internal static partial class Program
     static void Audit(List<Step> trace,Counts c,int f)
     {
         Dictionary<int,(int X,int Y,int Side)> owners=new(){{0,(0,0,trace[0].Side)}};
-        int active=1,terminal=0;
+        long active=1,terminal=0;
         foreach(var e in trace)
         {
             if(e.Kind=="split")
@@ -227,6 +227,7 @@ internal static partial class Program
         try { new Traversal().Run(sparse.World.Acquire(),sparse.Space,1); }
         catch(ArgumentOutOfRangeException) {refused=true;}
         Check(refused,"reject deep uniform allocation");
+        Repeated();
         VerifyReversal();
         Directions();
         Save("cases",results);

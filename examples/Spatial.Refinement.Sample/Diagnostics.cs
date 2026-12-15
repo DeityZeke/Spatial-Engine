@@ -28,7 +28,7 @@ internal static partial class Program
                 var counts=run.Run(view,s.Space,f,log);
                 var path=log.Where(e=>e.Kind is not ("launch" or "exit")).Select(e=>(e.U,e.V,e.K,e.Side)).ToArray();
                 Check(path.Length==counts.Queries,"trace correspondence");
-                int Probe()
+                long Probe()
                 {
                     int hits=0;
                     foreach(var p in path)
@@ -69,13 +69,13 @@ internal static partial class Program
         Save("diagnostic",rows);
         Console.WriteLine($"PASS diagnostic {rows.Count} batches");
 
-        void Measure(string label,int work,int f,Func<int> sample,int expected)
+        void Measure(string label,long work,int f,Func<long> sample,long expected)
         {
             void Batch()
             {
-                int total=0;
-                for(int j=0;j<256;j++) total+=sample();
-                Check(total==256*expected,"diagnostic result");
+                long total=0;
+                for(int j=0;j<256;j++) total=checked(total+sample());
+                Check(total==checked(256*expected),"diagnostic result");
             }
             long start=Stopwatch.GetTimestamp();
             do Batch(); while(Stopwatch.GetElapsedTime(start).TotalSeconds<.15);
