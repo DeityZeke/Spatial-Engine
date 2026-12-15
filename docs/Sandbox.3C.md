@@ -1,6 +1,6 @@
 # Sandbox.3C — Optional local thermal detail
 
-**Ready for acceptance as a structural and conservation experiment.** The 4 m field kept a 1 m insulating wall and a 1 m opening. It ran 12.2–13.4× faster than uniform 1 m in the wall workload and used 83.8% less live managed memory. **The single heated patch missed its accuracy targets.** It recovered 44.0% of the coarse source-mean error. Keep the uniform fine reference when local temperature fidelity matters.
+**Accepted at `26f8c70` for structure and conservation with numerical limitations.** The 4 m field kept a 1 m insulating wall and a 1 m opening. It ran 12.2–13.4× faster than uniform 1 m in the wall workload and used 83.8% less live managed memory. **The single heated patch missed its accuracy targets.** It recovered 44.0% of the coarse source-mean error. Keep the uniform fine reference when local temperature fidelity matters.
 
 Started on clean main at accepted [Sandbox.3B](Sandbox.3B.md) `5f7d04991c3cf684cdac327c870a76e14909673a`. [Plan](Sandbox.3C-plan.md) committed separately at `a4fa859fe3d9d6c618caed4c23ccabe8a93d0da2`. Tested implementation `314f05e54accbc432f38107ff756f2cdd72b8181`. [Environment](evidence/sandbox.3c/environment.json) · [Quick start](Thermal-QuickStart.md) · [Evidence](evidence/sandbox.3c/)
 
@@ -133,7 +133,7 @@ Wall fine recorded 26–40 collections per generation with 2.21–4.41 ms aggreg
 | Locality | Supported for mapping | Full edit locality is limited by the global stability reduction. Missing provenance requires complete classification. |
 | Simplicity | Supported | Ordinary reads stay independent of layout. No changes to Core, Wind, Flow or the accepted dense solvers. |
 
-The conventional directory sufficed. No evidence here requires deeper hierarchy, automatic gradients, local subcycling, sleeping or a storage redesign. After acceptance and separate authorization, start the [adaptive downstream wind](ADAPTIVE_DOWNSTREAM_WIND.md) comparison at its canonical 7 × 7 wall. Count represented area only once, aggregate contributions in deterministic order and test profiles separately from integrated flux. Geometry updates can be local while their influence propagates farther. Directional airflow needs its own balance and invalidation evidence.
+The conventional directory sufficed. No evidence here requires deeper hierarchy, automatic gradients, local subcycling, sleeping or a storage redesign. The [Sandbox.4A plan](Sandbox.4A-plan.md) starts with the canonical 7 × 7 wall for [adaptive downstream wind](ADAPTIVE_DOWNSTREAM_WIND.md). Execution requires separate authorization. Count represented area only once, aggregate contributions in deterministic order and test profiles separately from integrated flux. Geometry updates can be local while their influence propagates farther. Directional airflow needs its own balance and invalidation evidence.
 
 ## Verification and reproduction
 

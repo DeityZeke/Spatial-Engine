@@ -1,6 +1,6 @@
 # Adaptive downstream wind propagation
 
-**Research proposal only.** [Sandbox.3C](Sandbox.3C.md) awaits acceptance review. The next proposed experiment needs separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. No routing rule, encoding, storage hierarchy or performance gain is established.
+**Research proposal only.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. Execution requires separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. No routing rule, encoding, storage hierarchy or performance gain is established.
 
 The goal is a lightweight, persistent environmental simulation for games. Seek recognizable, reasonably accurate behavior at the lowest complete cost. High-precision computational fluid dynamics is outside this objective. Evaluate candidates in this order.
 
@@ -16,7 +16,7 @@ The goal is a lightweight, persistent environmental simulation for games. Seek r
 
 ## First bounded experiment
 
-Start with floating-point propagation and publication, two principal fixtures and a small passive tracer diagnostic. Keep the reference independent of [WSVT](WSVT.0.md) choices. Use one preregistered tracer population. Leave encoding, count sweeps and additional scenes for later decisions.
+Start 4A with floating-point propagation and publication, the canonical wall, a sparse efficiency fixture and a small passive tracer diagnostic. Keep the reference independent of [WSVT](WSVT.0.md) choices. Use one primary tracer population and isolate count sensitivity from headline timings. Leave the workshop to 4B and encoding to 4C.
 
 ### What travels and what a consumer reads
 
@@ -41,7 +41,7 @@ At a wall, inspect open tangent neighbors above, below and to either side. Compa
 
 **Interrupt even a clear path** when redirected contributions can reach it. At a bounded propagation front, pause the center, collect applicable arrivals, reduce in a deterministic order and resolve the outgoing velocity and represented area before continuing. Keep these interactions separate from occupancy. Compare reversed and shuffled input order. After a constriction, compare forward continuation with lateral redistribution into newly open space. Measure jet persistence and recovery toward the local equilibrium.
 
-Use staged comparisons to isolate direct shelter, adaptive forward termination, neighborhood interruption with local redirection, bounded accessibility propagation with coalescence, then expansion and recovery. Use the direct control and incomplete stages to isolate effects. They need not meet behavioral requirements for a complete downstream candidate. Record failures explicitly. Fewer rays or beams justify added complexity only if total work or latency improves.
+Use staged comparisons to isolate direct shelter, adaptive forward termination, neighborhood interruption with local redirection, bounded accessibility propagation with coalescence, then expansion and recovery in 4B. Use the direct control and incomplete stages to isolate effects. They need not meet behavioral requirements for a complete downstream candidate. Record failures explicitly. Fewer rays or beams justify added complexity only if total work or latency improves.
 
 ### Accounting and stability
 
@@ -54,9 +54,9 @@ Before implementation specify source injection and removal, contraction and rela
 ### Principal fixtures and independent expectations
 
 1. **Canonical 7 × 7 wall with central opening.** First isolate the opening in a duct. Then permit escape around all four edges. Send a broad, evenly spaced upstream sheet and deterministic lines aligned with the gap and exterior edges. Track approach, lateral and vertical turning, convergence, exterior bypass, concentrated passage, downstream plume expansion and gradual equalization. Require evidence that redirected arrivals influence the clear center before it exits. Test whether inner paths favor the gap, outer paths favor the edges and intermediate paths divide without hard-coded rings or separate searches per destination.
-2. **Existing workshop doorway.** Reuse its geometry, door operation and leeward probes. Compare shelter and recovery on either side under identical inflow. Preserve the direct control even where it lacks the proposed behavior.
+2. **Existing workshop doorway (4B).** Reuse its geometry, door operation and leeward probes. Compare shelter and recovery on either side under identical inflow. Preserve the direct control even where it lacks the proposed behavior.
 
-Replay open → closed → reopened at fixed simulation ticks in both fixtures. Record geometry revisions and wind observations. Preserve the positions and histories of particles already in flight across the edit. Continue them with the newly sampled field. New arrivals must respect the changed barrier immediately. Mark any particle overtaken by new solid geometry separately. Do not reset the plume or count particles already downstream as fresh crossings.
+Replay open → closed → reopened at fixed simulation ticks in both wall variants in 4A and at the workshop in 4B. Record geometry revisions and wind observations. Preserve the positions and histories of particles already in flight across the edit. Continue them with the newly sampled field. New arrivals must respect the changed barrier immediately. Mark any particle overtaken by new solid geometry separately. Do not reset the plume or count particles already downstream as fresh crossings.
 
 ### Three distinct consumers
 

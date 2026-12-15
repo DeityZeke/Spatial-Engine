@@ -38,22 +38,23 @@ Preserve direct shelter as a control for the [proposed downstream experiment](#e
 
 ### Sandbox.3C — Optional local detail
 
-[Results](../docs/Sandbox.3C.md) support structural and fixed fine detail in a coarse field. Each field can choose its own resolution independent of maximum address depth, simulation, observation and publication rates. Retain meaningful variation during condensation. One fixed source patch conserved energy but missed the mean and profile targets. The conventional representation sufficed for structure. No deeper tree requirement emerged.
+[Results](../docs/Sandbox.3C.md) accepted at `26f8c70` support structural and fixed fine detail in a coarse field. Each field can choose its own resolution independent of maximum address depth, simulation, observation and publication rates. Retain meaningful variation during condensation. One fixed source patch conserved energy but missed the mean and profile targets. The conventional representation sufficed for structure. No deeper tree requirement emerged.
 
 Carry represented area once, accumulate contributions deterministically, test resolution artifacts and measure downstream invalidation in any wind comparison. Thermal symmetry supplies no directional flow law.
 
-Defer gradient-driven refinement, deeper nesting, independent substeps, activation and sleeping, sparse thermal storage and dirty publication until specific accuracy or cost constraints warrant them. Preserve the original questions about 4³ alignment, analytical backgrounds, local departures and condensation. A diagnostic threshold cannot justify dropping transfers.
+Unscheduled thermal questions include refinement halos around concentrated sources, automatic physical-gradient refinement, improved coarse–fine reconstruction, incremental stability reduction and the refinement-density crossover against uniform fine execution. Defer deeper nesting, independent substeps, activation and sleeping, sparse thermal storage and dirty publication until specific accuracy or cost constraints warrant them. Preserve the original questions about 4³ alignment, analytical backgrounds, local departures and condensation. A diagnostic threshold cannot justify dropping transfers.
 
 ### Environmental research sequence
 
-Provisional order only. Further experiments require separate authorization. Keep the [downstream wind proposal](../docs/ADAPTIVE_DOWNSTREAM_WIND.md) as the single experiment design.
+The [downstream wind proposal](../docs/ADAPTIVE_DOWNSTREAM_WIND.md) gives the broader design. The [4A plan](../docs/Sandbox.4A-plan.md) sets the narrower review boundary. Every execution step requires separate authorization.
 
-1. **Sandbox.3C** is complete for review. Retain dense thermal controls and optional local fine detail.
-2. **[Adaptive downstream wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#first-bounded-experiment)** follows acceptance. Start with floating-point propagation, bounded neighborhood influence, coalescence, expansion and passive tracers. Separate duct and exterior escape at the 7 × 7 wall. Replay the workshop door. Check raw wind and attempted crossings before correction, then compare plume distributions and separate field, publication and transport delays.
-3. **[Wind publication](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#subsequent-representation-experiment)** compares floating point, signed components and a packed prevailing-relative record on the same responses. Keep working values in floating point. [Particle-count sensitivity](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#particle-count-sensitivity) and other optional investigations depend on measured needs.
-4. **Thermal advection** needs a transported quantity and its own energy ledger. Tracer paths can help validate routing.
-5. **[Persistent environmental smoke](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#future-environmental-integration)** would evolve independently of cosmetic particles and require field-level transport checks.
-6. **Workshop integration** would combine heat, smoke, chimney and doorway ventilation and exterior wind. Establish buoyancy, draft and conservation requirements before relying on these effects.
+1. **Sandbox.3C** is accepted with numerical limitations. Retain the uniform fine thermal reference.
+2. **[Sandbox.4A — Adaptive downstream wind](../docs/Sandbox.4A-plan.md)** is planning only. Review floating-point propagation, adaptive traversal, neighborhood interruption, accessibility, redistribution, beam coalescence, passive diagnostic streaklines and minimal smoke-style presentation.
+3. **Sandbox.4B** would examine downstream expansion, recovery, equalization, persistent disturbance lifetime if needed and full interactive workshop integration.
+4. **[Sandbox.4C — Wind publication](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#subsequent-representation-experiment)** compares floating point, signed components and packed prevailing-relative responses. Investigate quantization, fidelity, representation-specific invalidation and relaxation.
+5. **Sandbox.5 — Thermal advection** needs a transported quantity and its own energy ledger. Tracer paths can help validate routing.
+6. **[Sandbox.6 — Persistent environmental smoke](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#future-environmental-integration)** would evolve independently of cosmetic particles and require field-level transport checks.
+7. **Later integrated workshop demonstration** would combine heat, smoke, chimney and doorway ventilation and exterior wind. Establish buoyancy, draft and conservation requirements before relying on these effects.
 
 ### Other research priorities
 
