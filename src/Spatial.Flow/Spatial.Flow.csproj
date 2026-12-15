@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <Compile Include="../Spatial.Wind/HorizontalShelter.cs" Link="HorizontalShelter.cs" />
     <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
     <InternalsVisibleTo Include="Spatial.Benchmarks" />
     <InternalsVisibleTo Include="Spatial.Viewer" />

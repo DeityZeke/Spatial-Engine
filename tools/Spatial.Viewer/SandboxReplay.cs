@@ -16,6 +16,9 @@ public partial class SandboxLab
     private readonly List<RefreshSample> _refreshes = new(192);
     private readonly List<(long Start, long End)> _faceIntervals = [];
     private SandboxWindowsTiming.TimerPeriod? _replayTimer;
+    private readonly record struct BatchSample(string Stage, double StartMs, double ConsumerMs, double SampleMs,
+        double IntegrationMs, double PresentationMs, long TotalTracerRays, long Unresolved);
+    private readonly List<BatchSample> _batches = [];
     private readonly List<FrameSample> _frames = new(4096);
     private readonly List<ServiceSample> _service = new(8192);
     private readonly List<HostSample> _host = new(90);
@@ -29,6 +32,8 @@ public partial class SandboxLab
     private int _sequence;
     private bool _measuring, _retired;
     private HostSample _startSample, _steadyEnd;
+    private long _initialTracerQueries;
+    private object? _steadyBacking;
     private List<SandboxRayInput>? _rayInputs;
     private SandboxHostDiagnostic? _diagnostic;
     private readonly record struct SandboxRayInput(VoxelRay Ray, RayQuery Query, int? Depth, int Work, long Revision,
@@ -117,7 +122,9 @@ public partial class SandboxLab
         _utcStart = DateTime.UtcNow;
         _diagnostic?.Begin(_runStart, _utcStart);
         _runtime?.Begin(_utcStart);
+        if (_run == "ordinary") _batches.EnsureCapacity((int)(_duration * ConsumerHz) + 128);
         _stage = _run switch { "expanded" => "stationary", "ordinary" => "A-navigation", "movement" => "movement", _ => "stress" };
+        _initialTracerQueries = _environment.FlowQueries;
         _startSample = SampleHost(0);
         _host.Add(_startSample);
         _nextMemory = 1;
@@ -132,6 +139,7 @@ public partial class SandboxLab
         {
             _steadyEnd = SampleHost(seconds * 1000);
             _host.Add(_steadyEnd);
+            if (_run == "ordinary") _steadyBacking = _environment.DiagnosticBacking();
             _runtime?.End(DateTime.UtcNow);
             _diagnostic?.End(_environment);
             _stage = "retirement";
@@ -229,10 +237,10 @@ public partial class SandboxLab
             Ms(ray), Ms(update), Ms(publish), Ms(consumer), Ms(hud)));
     }
 
-    private void RecordService(bool update, long ticks)
+    private void RecordService(bool update, long start, long ticks)
     {
         if (!_measuring) return;
-        _service.Add(new(_stage, Ms(Stopwatch.GetTimestamp() - _runStart), update, Ms(ticks), update ? _environment.LastStep.Evolved : 0,
+        _service.Add(new(_stage, Ms(start + ticks - _runStart), update, Ms(ticks), update ? _environment.LastStep.Evolved : 0,
             update ? _environment.LastStep.Retired : 0, update ? 0 : _environment.LastPublication.SubmittedEdits,
             !update && _environment.LastPublication.Changed));
     }
@@ -283,6 +291,10 @@ public partial class SandboxLab
         _replayTimer!.Dispose();
         var report = new
         {
+            Implementation = Option("--sandbox-revision"), Responsive = _environment.Responsive,
+            Batches = _batches, FlowBacking = _steadyBacking, InitialTracerQueries = _initialTracerQueries,
+            WindSeed = 713, FlowSeed = 291, SandboxEnvironment.FlowParticles, SandboxEnvironment.WindParticles,
+            VSync = DisplayServer.WindowGetVsyncMode().ToString(),
             Settings = new { Backend = _backend, Expanded = _expanded, TerrainOnly = _terrainOnly, _world.Bounds,
                 Seed = _expanded ? SandboxExpanded.SeedId : 0, _world.Occupied, Ownership = _backend == "mutable" ? "mutable" : "published",
                 PauseTrace = _pauseTrace is not null, FaceTrace = _terrain.ReportSurface is not null, Seconds = _duration, Arguments },

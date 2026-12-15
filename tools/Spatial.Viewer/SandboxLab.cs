@@ -19,6 +19,7 @@ public partial class SandboxLab : Node3D
     private CheckButton _windToggle = null!, _flowToggle = null!;
     private SandboxPick _pick;
     private SandboxMeshWork _meshWork;
+    private CheckButton _shelterToggle = null!;
     private int _doorBlocks = 6;
     private bool _paused, _regions, _windOn = true, _flowOn = true;
     private bool DoorClosed => _doorBlocks == 6;
@@ -118,6 +119,7 @@ public partial class SandboxLab : Node3D
         _environment?.Clear();
         _environment = new(_effects, _world, Option("--sandbox-run") == "stress-held" ? 8 : 0,
             Option("--sandbox-ray-capture") is null ? null : RecordOccupancyRays, _terrainOnly);
+        _environment.Responsive = !_terrainOnly && _shelterToggle.ButtonPressed;
         _environment.WindVisible = !_terrainOnly && _windOn;
         _environment.FlowVisible = !_terrainOnly && _flowOn;
         if (!_terrainOnly)
@@ -154,7 +156,12 @@ public partial class SandboxLab : Node3D
             {
                 phase = Stopwatch.GetTimestamp();
                 _environment.Consume(1 / ConsumerHz);
-                consumer += Stopwatch.GetTimestamp() - phase;
+                long finished = Stopwatch.GetTimestamp();
+                consumer += finished - phase;
+                if (_measuring && !_retired && _run == "ordinary")
+                    _batches.Add(new(_stage, Ms(phase - _runStart), Ms(finished - phase), Ms(_environment.LastSampleTicks),
+                        Ms(_environment.LastIntegrationTicks), Ms(_environment.LastPresentationTicks),
+                        _environment.FlowQueries, _environment.Unresolved));
             }
         }
         long hud = 0;
@@ -295,7 +302,7 @@ public partial class SandboxLab : Node3D
         _environment.Advance(1 / _advanceHz, work);
         _lastUpdate = Stopwatch.GetTimestamp() - start;
         if (work is not null) _diagnostic!.WriterAllocation(true, GC.GetAllocatedBytesForCurrentThread() - allocated);
-        RecordService(true, _lastUpdate);
+        RecordService(true, start, _lastUpdate);
         return _lastUpdate;
     }
 
@@ -307,7 +314,7 @@ public partial class SandboxLab : Node3D
         _environment.Publish(work);
         _lastPublish = Stopwatch.GetTimestamp() - start;
         if (work is not null) _diagnostic!.WriterAllocation(false, GC.GetAllocatedBytesForCurrentThread() - allocated);
-        RecordService(false, _lastPublish);
+        RecordService(false, start, _lastPublish);
         if (_environment.LastPublication.Changed) UpdateSources();
         return _lastPublish;
     }
@@ -389,6 +396,12 @@ public partial class SandboxLab : Node3D
         _windToggle = Toggle("Wind", true, on => _environment.WindVisible = _windOn = on);
         _flowToggle = Toggle("Active flow", true, on => { _environment.FlowVisible = _flowOn = on; UpdateSources(); });
         Row(sidebar, _windToggle, _flowToggle);
+        _shelterToggle = Toggle("Shelter active flow", Arguments.Contains("--sandbox-responsive"), on =>
+        {
+            _environment.Responsive = on;
+            UpdateHud(0);
+        });
+        Row(sidebar, _shelterToggle);
         Row(sidebar, ButtonFor("Disturb (F)", PlaceDisturbance), ButtonFor("Move (G)", MoveDisturbance),
             ButtonFor("Remove (X)", () => _environment.RemoveManual()));
         _pauseButton = ButtonFor("Pause", TogglePause);
@@ -486,9 +499,26 @@ public partial class SandboxLab : Node3D
             $"{flow.ActiveCount} active · {flow.RepresentedCells} dynamic cells\n" +
             $"{flow.Acquire().DynamicOwners} owners · {_environment.Publications:N0} flow publishes\n" +
             $"{_environment.DoorWind.Shelter.Multiplier:P0} doorway wind multiplier\n" +
+            FlowReadout() +
             $"{Ms(_lastUpdate):F2} / {Ms(_lastPublish):F2} ms step / publish\n" +
             $"{delta * 1000:F1} ms frame · {Ms(_editLatency):F1} ms last visible edit\n" +
             $"{GC.GetTotalAllocatedBytes(false) / 1048576.0:F1} MiB allocated since host start";
+    }
+
+    private static readonly DomainPoint DoorLeft = new(-12.5, 2.5, -1.5), DoorRight = new(-12.5, 2.5, -.5);
+
+    private string FlowReadout()
+    {
+        if (_terrainOnly) return "";
+        var view = _environment.AcquireResponse();
+        string Read(DomainPoint position)
+        {
+            var result = _environment.Responsive ? view.Sample(position) : new SpatialLab.Flow.FlowSample(view.Flow.Sample(position), true);
+            return result.Resolved ? $"{result.Velocity.X:F1}, {result.Velocity.Z:F1}" : "unknown";
+        }
+        return $"Amber {(_environment.Responsive ? "sheltered" : "original")} · flow {view.Flow.Revision}\n" +
+            $"Door X,Z   {Read(DoorLeft)}   |   {Read(DoorRight)}\n" +
+            $"{_environment.FlowQueries:N0} tracer rays · {_environment.Unresolved} unresolved\n";
     }
 
     private void UpdateRegionOverlay()

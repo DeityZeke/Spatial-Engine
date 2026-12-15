@@ -15,6 +15,7 @@ internal sealed class SandboxEnvironment
     private readonly Func<OccupancyView, OccupancyView>? _rayRecording;
     private readonly DomainPoint[] _wind = new DomainPoint[WindParticles], _flow = new DomainPoint[FlowParticles];
     private readonly DomainPoint[] _previousWind = new DomainPoint[WindParticles], _previousFlow = new DomainPoint[FlowParticles];
+    private readonly FlowSample[] _responses = new FlowSample[FlowParticles];
     private readonly Velocity[] _velocity = new Velocity[FlowParticles];
     private readonly MultiMeshInstance3D _windDisplay, _flowDisplay;
     private readonly ActiveFlowObservation?[] _history;
@@ -36,6 +37,11 @@ internal sealed class SandboxEnvironment
     public long WindRays { get; private set; }
     public long WindTicks { get; private set; }
     public long FlowTicks { get; private set; }
+    public long FlowQueries { get; private set; }
+    public long Unresolved { get; private set; }
+    public long LastSampleTicks, LastIntegrationTicks, LastPresentationTicks;
+    public bool Responsive { get; set; }
+    public ResponsiveFlow AcquireResponse() => new(_directional.Shelter.Occupancy, Active.Acquire());
     public WindDirectionalSample DoorWind { get; private set; }
     public bool WindVisible { get => _windDisplay.Visible; set => _windDisplay.Visible = value; }
     public bool FlowVisible { get => _flowDisplay.Visible; set => _flowDisplay.Visible = value; }
@@ -139,6 +145,7 @@ internal sealed class SandboxEnvironment
 
     public void Consume(double seconds)
     {
+        LastSampleTicks = LastIntegrationTicks = LastPresentationTicks = 0;
         _time += seconds;
         if (WindVisible)
         {
@@ -155,12 +162,26 @@ internal sealed class SandboxEnvironment
         {
             _flow.CopyTo(_previousFlow, 0);
             long start = Stopwatch.GetTimestamp();
-            Active.Acquire().SamplePositions(_flow, _velocity);
+            if (Responsive)
+            {
+                FlowQueries += AcquireResponse().SamplePositions(_flow, _responses);
+                for (int i = 0; i < _responses.Length; i++)
+                {
+                    if (!_responses[i].Resolved) Unresolved++;
+                    _velocity[i] = _responses[i].Velocity;
+                }
+            }
+            else Active.Acquire().SamplePositions(_flow, _velocity);
+            long sampled = Stopwatch.GetTimestamp();
+            LastSampleTicks = sampled - start;
             for (int i = 0; i < _flow.Length; i++)
                 WindAdvection.AdvanceUniform(_flow.AsSpan(i, 1), _velocity[i], _particleBounds, seconds);
-            FlowTicks += Stopwatch.GetTimestamp() - start;
+            long integrated = Stopwatch.GetTimestamp();
+            LastIntegrationTicks = integrated - sampled;
+            FlowTicks += integrated - start;
             FlowSamples += _flow.Length;
             Draw(_flowDisplay, _flow, _previousFlow);
+            LastPresentationTicks = Stopwatch.GetTimestamp() - integrated;
         }
     }
 

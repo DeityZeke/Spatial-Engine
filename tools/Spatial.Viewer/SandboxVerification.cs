@@ -17,6 +17,7 @@ public partial class SandboxLab : Node3D
             }
             var checks = VerifyWorld();
             if (Arguments.Contains("--verify-sandbox-rendered")) await VerifyRendered(checks);
+            if (Arguments.Contains("--verify-response")) await VerifyResponse(checks);
             if (Option("--sandbox-output") is { } output)
                 WriteJson(output, new { Size = _size, Headless = DisplayServer.GetName() == "headless", Checks = checks });
             GD.Print($"PASS Sandbox.1A {checks.Count} checks");

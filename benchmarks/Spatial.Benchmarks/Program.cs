@@ -4,6 +4,12 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["sandbox.2", ..])
+{
+    ResponseWorker.Run(args);
+    return;
+}
+
 if (args is ["sandbox.1b-m", ..])
 {
     StorageWorker.Run(args);

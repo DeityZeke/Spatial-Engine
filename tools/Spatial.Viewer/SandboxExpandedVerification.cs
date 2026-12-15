@@ -106,6 +106,20 @@ public partial class SandboxLab
         await Save("edited");
         if (!_terrainOnly)
         {
+            if (Arguments.Contains("--verify-response"))
+            {
+                _shelterToggle.ButtonPressed = true;
+                Visit(6);
+                ChangeDoor(false);
+                SingleStep();
+                Visit(0);
+                Check(_environment.FlowQueries == SandboxEnvironment.FlowParticles &&
+                    _environment.AcquireResponse().Sample(DoorLeft).Velocity.X == 2 &&
+                    _environment.AcquireResponse().Geometry.SharesPublicationWith(_world.View), "Off-demand open at home");
+                ChangeDoor(true);
+                Check(_environment.AcquireResponse().Sample(DoorLeft).Velocity.X == .5f, "Expanded reclosure");
+                GD.Print("PASS responsive expanded remote edit, 192 queries and return");
+            }
             _fixture.EmitSignal(BaseButton.SignalName.Pressed);
             Check(!_expanded && _world.Bounds == _size.Bounds && !_destinations.Visible, "Original scene restored");
             _fixture.EmitSignal(BaseButton.SignalName.Pressed);

@@ -138,16 +138,8 @@ public sealed class WindShelter
         upstream = default;
         if (Geometry.Distance == 0 || Policy.ShelteredMultiplier == 1 && Policy.UnresolvedMultiplier == 1)
             return WindShelterState.Disabled;
-        double x = velocity.X, z = velocity.Z;
-        // Normalize a direction ratio so exact positive rescalings of the float components share one key.
-        double scale = Math.Max(Math.Abs(x), Math.Abs(z));
-        if (scale == 0) return WindShelterState.Calm;
-        x /= scale;
-        z /= scale;
-        double length = Math.Sqrt(x * x + z * z);
-        if (scale * length <= Policy.MinimumHorizontalSpeed) return WindShelterState.Calm;
-        upstream = new(x == 0 ? 0 : -x / length, 0, z == 0 ? 0 : -z / length);
-        return WindShelterState.Queried;
+        return HorizontalShelter.TryUpstream(velocity, Policy.MinimumHorizontalSpeed, out upstream)
+            ? WindShelterState.Queried : WindShelterState.Calm;
     }
 
     internal WindShelterEvidence Observe(DomainPoint origin, DomainPoint upstream) =>
@@ -165,7 +157,7 @@ public sealed class WindShelter
             multiplier = (float)(Policy.ShelteredMultiplier + (1.0 - Policy.ShelteredMultiplier) * Math.Clamp(distance / Geometry.Distance, 0, 1));
         else if (evidence.HasUnresolvedGeometry)
             multiplier = Policy.UnresolvedMultiplier;
-        return new(velocity, new(velocity.X * multiplier, velocity.Y, velocity.Z * multiplier), multiplier, WindShelterState.Queried, evidence);
+        return new(velocity, HorizontalShelter.Attenuate(velocity, multiplier), multiplier, WindShelterState.Queried, evidence);
     }
 
     internal static WindShelterSample Bypass(Vector3 velocity, WindShelterState state) => new(velocity, velocity, 1, state, default);

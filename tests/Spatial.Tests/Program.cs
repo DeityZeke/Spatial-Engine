@@ -2,6 +2,10 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Responsive flow interrupted doorway batches and retained dependencies", ResponsiveTests.Door),
+    ("Responsive binary proof, uncertain fallback and closest candidate behind gap", ResponsiveTests.Coverage),
+    ("Responsive upstream direction, signed boundaries and arbitrary edits", ResponsiveTests.Geometry),
+    ("Responsive independent clocks and failed publication rollback", ResponsiveTests.Cadence),
     ("Sandbox storage thresholds, exact densities, brick coverage and signed reads", StorageTests.Adaptive),
     ("Sandbox extended residency preserves remote content, bounds and terrain features", StorageTests.Fixtures),
     ("Sandbox original and mixed partitions preserve isolation, rollback, gaps and removal", StorageTests.Partitions),
