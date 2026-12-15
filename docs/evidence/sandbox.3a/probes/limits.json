@@ -1,0 +1,23 @@
+[
+  {
+    "h": 1,
+    "StableSeconds": 1.6666666666666667,
+    "AtLimit": 1,
+    "Above": 2,
+    "Substeps": 1
+  },
+  {
+    "h": 2,
+    "StableSeconds": 6.666666666666667,
+    "AtLimit": 1,
+    "Above": 2,
+    "Substeps": 1
+  },
+  {
+    "h": 4,
+    "StableSeconds": 26.666666666666668,
+    "AtLimit": 1,
+    "Above": 2,
+    "Substeps": 1
+  }
+]

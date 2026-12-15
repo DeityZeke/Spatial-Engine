@@ -1,0 +1,13 @@
+{
+    "Source":  [
+                   "PASS independent thermal reader | 20.9 and 20.1 C | mean 20.5 C | 1000 J retained"
+               ],
+    "Binary":  [
+                   "PASS independent thermal reader | 20.9 and 20.1 C | mean 20.5 C | 1000 J retained"
+               ],
+    "Dependencies":  [
+                         "ThermalExample/1.0.0",
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Thermal/1.0.0.0"
+                     ]
+}

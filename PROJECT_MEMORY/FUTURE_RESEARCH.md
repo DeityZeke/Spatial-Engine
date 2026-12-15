@@ -24,9 +24,20 @@ Keep dense geometry preparation and per-frame streaming budgets deferred until a
 
 ### Sandbox.2 — Obstacle-responsive flow
 
-[Sandbox.2](../docs/Sandbox.2.md) tests direct read-only upstream shelter over independently published inputs. Keep exact repeated rays separate from repeated cells or barriers. Revisit preparation only for measured repetition and a meaningful cost. Keep manual ownership of retained observations.
+[Sandbox.2](../docs/Sandbox.2.md) was accepted at `bd89e13`. It tests direct read-only upstream shelter over independently published inputs. Keep exact repeated rays separate from repeated cells or barriers. Revisit preparation only for measured repetition and a meaningful cost. Keep manual ownership of retained observations.
 
-The longer-term aim is a persistent, environmentally reactive world with independent spatial consumers, representations, resolutions and simulation and publication rates. A possible sequence after airflow is bounded heat diffusion followed by smoke transported by wind and affected by heat and geometry. Other questions include water and conservation, weather, material transmission, light and sound, overlapping semantic volumes, connectivity, analytical time dependence and sparse local deviations. Separate authority, analytical background, spatial evidence, evolving deviations and consumer preparation. Test spatial and temporal response, equilibrium, stability, conservation where applicable, accuracy against higher-fidelity references and complete amortized tick cost. Extract shared mechanisms only from demonstrated independent needs. No additional consumer is authorized.
+[Adaptive downstream wind propagation](../docs/ADAPTIVE_DOWNSTREAM_WIND.md) is an unimplemented proposal only. Weighted incoming area, geometry-driven refinement, boundary redistribution, funneling, recovery and invalidation all need verification. Preserve direct sampling.
+
+### Sandbox.3A — Dense thermal reference
+
+[Results](../docs/Sandbox.3A.md) preserve a homogeneous insulated control and [analytical tests](../tests/Spatial.Tests/ThermalTests.cs). Field evolution and ownership are independent. Every cell still participates in each exchange step.
+
+- **Sandbox.3B** could compare insulated and transmitting interfaces, material-specific heat capacities, interface conductance, doors, different occupancy and thermal resolutions and conserved energy when edits change material or air volume. Define where stored energy goes before editing. A solid need not be insulating.
+- **Sandbox.3C** could compare sparse locally dense value blocks, possible 4³ brick alignment, active and sleeping regions, dirty publication, local departures from analytical backgrounds and uniform condensation. Include managed ownership and publication, accuracy and conservation under approximation. Revisit for a demonstrated cost or scale requirement. A diagnostic threshold cannot justify dropping small transfers.
+
+Both require separate authorization.
+
+The longer-term aim is a persistent, environmentally reactive world with independent spatial consumers, representations, resolutions and simulation and publication rates. After bounded heat diffusion, a later experiment could examine smoke transported by wind and affected by heat and geometry. Other questions include water and conservation, weather, material transmission, light and sound, overlapping semantic volumes, connectivity, analytical time dependence and sparse local deviations. Separate authority, analytical background, spatial evidence, evolving deviations and consumer preparation. Test spatial and temporal response, equilibrium, stability, conservation where applicable, accuracy against higher-fidelity references and complete amortized tick cost. Extract shared mechanisms only from demonstrated independent needs. No additional consumer is authorized.
 
 Plan one comparison against an independently developed external implementation. Use fixed workloads and SpatialLab configurations, and state resolution, output fidelity, validation and read-view ownership on both sides. Keep its results distinct from the project's conventional controls. Maintain automated headless verification and inventory runtime reachability before removing historical or experimental implementations. These priorities run alongside the sandbox work. [Comparison principles](../SPATIALLAB_DESIGN_REFERENCE.md#132-comparative-evidence) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 

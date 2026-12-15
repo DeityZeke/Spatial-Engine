@@ -1,0 +1,482 @@
+[
+  {
+    "i": 1,
+    "SimulationSeconds": 2,
+    "Fast": 1,
+    "Slow": 0,
+    "VisibleSeconds": 0,
+    "Reading": 20
+  },
+  {
+    "i": 2,
+    "SimulationSeconds": 4,
+    "Fast": 2,
+    "Slow": 0,
+    "VisibleSeconds": 0,
+    "Reading": 20
+  },
+  {
+    "i": 3,
+    "SimulationSeconds": 6,
+    "Fast": 3,
+    "Slow": 0,
+    "VisibleSeconds": 0,
+    "Reading": 20
+  },
+  {
+    "i": 4,
+    "SimulationSeconds": 8,
+    "Fast": 4,
+    "Slow": 0,
+    "VisibleSeconds": 0,
+    "Reading": 20
+  },
+  {
+    "i": 5,
+    "SimulationSeconds": 10,
+    "Fast": 5,
+    "Slow": 1,
+    "VisibleSeconds": 10,
+    "Reading": 22.112037
+  },
+  {
+    "i": 6,
+    "SimulationSeconds": 12,
+    "Fast": 6,
+    "Slow": 1,
+    "VisibleSeconds": 10,
+    "Reading": 22.112037
+  },
+  {
+    "i": 7,
+    "SimulationSeconds": 14,
+    "Fast": 7,
+    "Slow": 1,
+    "VisibleSeconds": 10,
+    "Reading": 22.112037
+  },
+  {
+    "i": 8,
+    "SimulationSeconds": 16,
+    "Fast": 8,
+    "Slow": 1,
+    "VisibleSeconds": 10,
+    "Reading": 22.112037
+  },
+  {
+    "i": 9,
+    "SimulationSeconds": 18,
+    "Fast": 9,
+    "Slow": 1,
+    "VisibleSeconds": 10,
+    "Reading": 22.112037
+  },
+  {
+    "i": 10,
+    "SimulationSeconds": 20,
+    "Fast": 10,
+    "Slow": 2,
+    "VisibleSeconds": 20,
+    "Reading": 22.366658545043023
+  },
+  {
+    "i": 11,
+    "SimulationSeconds": 22,
+    "Fast": 11,
+    "Slow": 2,
+    "VisibleSeconds": 20,
+    "Reading": 22.366658545043023
+  },
+  {
+    "i": 12,
+    "SimulationSeconds": 24,
+    "Fast": 12,
+    "Slow": 2,
+    "VisibleSeconds": 20,
+    "Reading": 22.366658545043023
+  },
+  {
+    "i": 13,
+    "SimulationSeconds": 26,
+    "Fast": 13,
+    "Slow": 2,
+    "VisibleSeconds": 20,
+    "Reading": 22.366658545043023
+  },
+  {
+    "i": 14,
+    "SimulationSeconds": 28,
+    "Fast": 14,
+    "Slow": 2,
+    "VisibleSeconds": 20,
+    "Reading": 22.366658545043023
+  },
+  {
+    "i": 15,
+    "SimulationSeconds": 30,
+    "Fast": 15,
+    "Slow": 3,
+    "VisibleSeconds": 30,
+    "Reading": 22.559465796191002
+  },
+  {
+    "i": 16,
+    "SimulationSeconds": 32,
+    "Fast": 16,
+    "Slow": 3,
+    "VisibleSeconds": 30,
+    "Reading": 22.559465796191002
+  },
+  {
+    "i": 17,
+    "SimulationSeconds": 34,
+    "Fast": 17,
+    "Slow": 3,
+    "VisibleSeconds": 30,
+    "Reading": 22.559465796191002
+  },
+  {
+    "i": 18,
+    "SimulationSeconds": 36,
+    "Fast": 18,
+    "Slow": 3,
+    "VisibleSeconds": 30,
+    "Reading": 22.559465796191002
+  },
+  {
+    "i": 19,
+    "SimulationSeconds": 38,
+    "Fast": 19,
+    "Slow": 3,
+    "VisibleSeconds": 30,
+    "Reading": 22.559465796191002
+  },
+  {
+    "i": 20,
+    "SimulationSeconds": 40,
+    "Fast": 20,
+    "Slow": 4,
+    "VisibleSeconds": 40,
+    "Reading": 22.73394251968686
+  },
+  {
+    "i": 21,
+    "SimulationSeconds": 42,
+    "Fast": 21,
+    "Slow": 4,
+    "VisibleSeconds": 40,
+    "Reading": 22.73394251968686
+  },
+  {
+    "i": 22,
+    "SimulationSeconds": 44,
+    "Fast": 22,
+    "Slow": 4,
+    "VisibleSeconds": 40,
+    "Reading": 22.73394251968686
+  },
+  {
+    "i": 23,
+    "SimulationSeconds": 46,
+    "Fast": 23,
+    "Slow": 4,
+    "VisibleSeconds": 40,
+    "Reading": 22.73394251968686
+  },
+  {
+    "i": 24,
+    "SimulationSeconds": 48,
+    "Fast": 24,
+    "Slow": 4,
+    "VisibleSeconds": 40,
+    "Reading": 22.73394251968686
+  },
+  {
+    "i": 25,
+    "SimulationSeconds": 50,
+    "Fast": 25,
+    "Slow": 5,
+    "VisibleSeconds": 50,
+    "Reading": 22.89988534813025
+  },
+  {
+    "i": 26,
+    "SimulationSeconds": 52,
+    "Fast": 26,
+    "Slow": 5,
+    "VisibleSeconds": 50,
+    "Reading": 22.89988534813025
+  },
+  {
+    "i": 27,
+    "SimulationSeconds": 54,
+    "Fast": 27,
+    "Slow": 5,
+    "VisibleSeconds": 50,
+    "Reading": 22.89988534813025
+  },
+  {
+    "i": 28,
+    "SimulationSeconds": 56,
+    "Fast": 28,
+    "Slow": 5,
+    "VisibleSeconds": 50,
+    "Reading": 22.89988534813025
+  },
+  {
+    "i": 29,
+    "SimulationSeconds": 58,
+    "Fast": 29,
+    "Slow": 5,
+    "VisibleSeconds": 50,
+    "Reading": 22.89988534813025
+  },
+  {
+    "i": 30,
+    "SimulationSeconds": 60,
+    "Fast": 30,
+    "Slow": 6,
+    "VisibleSeconds": 60,
+    "Reading": 23.061379273390614
+  },
+  {
+    "i": 31,
+    "SimulationSeconds": 62,
+    "Fast": 31,
+    "Slow": 6,
+    "VisibleSeconds": 60,
+    "Reading": 23.061379273390614
+  },
+  {
+    "i": 32,
+    "SimulationSeconds": 64,
+    "Fast": 32,
+    "Slow": 6,
+    "VisibleSeconds": 60,
+    "Reading": 23.061379273390614
+  },
+  {
+    "i": 33,
+    "SimulationSeconds": 66,
+    "Fast": 33,
+    "Slow": 6,
+    "VisibleSeconds": 60,
+    "Reading": 23.061379273390614
+  },
+  {
+    "i": 34,
+    "SimulationSeconds": 68,
+    "Fast": 34,
+    "Slow": 6,
+    "VisibleSeconds": 60,
+    "Reading": 23.061379273390614
+  },
+  {
+    "i": 35,
+    "SimulationSeconds": 70,
+    "Fast": 35,
+    "Slow": 7,
+    "VisibleSeconds": 70,
+    "Reading": 23.22048287760959
+  },
+  {
+    "i": 36,
+    "SimulationSeconds": 72,
+    "Fast": 36,
+    "Slow": 7,
+    "VisibleSeconds": 70,
+    "Reading": 23.22048287760959
+  },
+  {
+    "i": 37,
+    "SimulationSeconds": 74,
+    "Fast": 37,
+    "Slow": 7,
+    "VisibleSeconds": 70,
+    "Reading": 23.22048287760959
+  },
+  {
+    "i": 38,
+    "SimulationSeconds": 76,
+    "Fast": 38,
+    "Slow": 7,
+    "VisibleSeconds": 70,
+    "Reading": 23.22048287760959
+  },
+  {
+    "i": 39,
+    "SimulationSeconds": 78,
+    "Fast": 39,
+    "Slow": 7,
+    "VisibleSeconds": 70,
+    "Reading": 23.22048287760959
+  },
+  {
+    "i": 40,
+    "SimulationSeconds": 80,
+    "Fast": 40,
+    "Slow": 8,
+    "VisibleSeconds": 80,
+    "Reading": 23.37828953413023
+  },
+  {
+    "i": 41,
+    "SimulationSeconds": 82,
+    "Fast": 41,
+    "Slow": 8,
+    "VisibleSeconds": 80,
+    "Reading": 23.37828953413023
+  },
+  {
+    "i": 42,
+    "SimulationSeconds": 84,
+    "Fast": 42,
+    "Slow": 8,
+    "VisibleSeconds": 80,
+    "Reading": 23.37828953413023
+  },
+  {
+    "i": 43,
+    "SimulationSeconds": 86,
+    "Fast": 43,
+    "Slow": 8,
+    "VisibleSeconds": 80,
+    "Reading": 23.37828953413023
+  },
+  {
+    "i": 44,
+    "SimulationSeconds": 88,
+    "Fast": 44,
+    "Slow": 8,
+    "VisibleSeconds": 80,
+    "Reading": 23.37828953413023
+  },
+  {
+    "i": 45,
+    "SimulationSeconds": 90,
+    "Fast": 45,
+    "Slow": 9,
+    "VisibleSeconds": 90,
+    "Reading": 23.535389689009598
+  },
+  {
+    "i": 46,
+    "SimulationSeconds": 92,
+    "Fast": 46,
+    "Slow": 9,
+    "VisibleSeconds": 90,
+    "Reading": 23.535389689009598
+  },
+  {
+    "i": 47,
+    "SimulationSeconds": 94,
+    "Fast": 47,
+    "Slow": 9,
+    "VisibleSeconds": 90,
+    "Reading": 23.535389689009598
+  },
+  {
+    "i": 48,
+    "SimulationSeconds": 96,
+    "Fast": 48,
+    "Slow": 9,
+    "VisibleSeconds": 90,
+    "Reading": 23.535389689009598
+  },
+  {
+    "i": 49,
+    "SimulationSeconds": 98,
+    "Fast": 49,
+    "Slow": 9,
+    "VisibleSeconds": 90,
+    "Reading": 23.535389689009598
+  },
+  {
+    "i": 50,
+    "SimulationSeconds": 100,
+    "Fast": 50,
+    "Slow": 10,
+    "VisibleSeconds": 100,
+    "Reading": 23.69210426784438
+  },
+  {
+    "i": 51,
+    "SimulationSeconds": 102,
+    "Fast": 51,
+    "Slow": 10,
+    "VisibleSeconds": 100,
+    "Reading": 23.69210426784438
+  },
+  {
+    "i": 52,
+    "SimulationSeconds": 104,
+    "Fast": 52,
+    "Slow": 10,
+    "VisibleSeconds": 100,
+    "Reading": 23.69210426784438
+  },
+  {
+    "i": 53,
+    "SimulationSeconds": 106,
+    "Fast": 53,
+    "Slow": 10,
+    "VisibleSeconds": 100,
+    "Reading": 23.69210426784438
+  },
+  {
+    "i": 54,
+    "SimulationSeconds": 108,
+    "Fast": 54,
+    "Slow": 10,
+    "VisibleSeconds": 100,
+    "Reading": 23.69210426784438
+  },
+  {
+    "i": 55,
+    "SimulationSeconds": 110,
+    "Fast": 55,
+    "Slow": 11,
+    "VisibleSeconds": 110,
+    "Reading": 23.848608220958106
+  },
+  {
+    "i": 56,
+    "SimulationSeconds": 112,
+    "Fast": 56,
+    "Slow": 11,
+    "VisibleSeconds": 110,
+    "Reading": 23.848608220958106
+  },
+  {
+    "i": 57,
+    "SimulationSeconds": 114,
+    "Fast": 57,
+    "Slow": 11,
+    "VisibleSeconds": 110,
+    "Reading": 23.848608220958106
+  },
+  {
+    "i": 58,
+    "SimulationSeconds": 116,
+    "Fast": 58,
+    "Slow": 11,
+    "VisibleSeconds": 110,
+    "Reading": 23.848608220958106
+  },
+  {
+    "i": 59,
+    "SimulationSeconds": 118,
+    "Fast": 59,
+    "Slow": 11,
+    "VisibleSeconds": 110,
+    "Reading": 23.848608220958106
+  },
+  {
+    "i": 60,
+    "SimulationSeconds": 120,
+    "Fast": 60,
+    "Slow": 12,
+    "VisibleSeconds": 120,
+    "Reading": 24.004997061760708
+  }
+]

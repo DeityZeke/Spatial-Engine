@@ -1,6 +1,6 @@
 # Sandbox.2 — Obstacle-responsive flow
 
-**Ready for acceptance as a read-only experiment.** The workshop door now changes the velocity sampled by independent callers and optionally by the amber tracers. Published flow remains valid across edits. In the ordinary Godot workload, direct upstream shelter added about 31 µs of amber sampling per 60 Hz tick. Keep it direct and optional.
+**Accepted at `bd89e13` as a read-only experiment.** The workshop door now changes the velocity sampled by independent callers and optionally by the amber tracers. Published flow remains valid across edits. In the ordinary Godot workload, direct upstream shelter added about 31 µs of amber sampling per 60 Hz tick. Keep it direct and optional.
 
 Started with clean main at accepted Sandbox.1B-M `fcd137b2cdf3cad8f9955ea589352774d252254b`. [Preregistration and capability table](Sandbox.2-plan.md) committed at `189a1a9113d3ef07a6412e85ac5d29e2f3bdc0b9`. Tested implementation `292565d632dd82c499ea2ba3fb6511b536b58f5d`. [Environment](evidence/sandbox.2/environment.json) · [Worker records](evidence/sandbox.2/workers/) · [Per-worker distributions](evidence/sandbox.2/timing.csv)
 
