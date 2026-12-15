@@ -361,7 +361,7 @@ Sandbox.0 is the accepted starting world. Develop the sandbox as a continuing re
 
 [Sandbox.2](docs/Sandbox.2.md) demonstrates a read-only composition. Bind published occupancy and active flow once, then request velocity and resolution status at each position. A proved obstruction suffices for binary attenuation. Closest distance still matters for steering and editing. Revisions are local to each authority. This result leaves stronger coupling, evolving write-back and conservation open. [Example](docs/Responsive-QuickStart.md)
 
-[Sandbox.3A](docs/Sandbox.3A.md) adds an independently owned evolving thermal reference. A heater controls future input. Transferred energy belongs to the field. Physical evolution uses a stable timestep independent of read or publication frequency. A bounded dense array shares the signed coordinate convention without requiring occupancy traversal. Material changes and geometry-dependent energy transfer remain open questions.
+[Sandbox.3A](docs/Sandbox.3A.md) adds an independently owned evolving thermal reference. A heater controls future input. Transferred energy belongs to the field. Physical evolution uses a stable timestep independent of read or publication frequency. A bounded dense array shares the signed coordinate convention without requiring occupancy traversal. [Sandbox.3B](docs/Sandbox.3B.md) explicitly maps a captured occupancy view to local thermal properties. Ideal interface edits alter future exchange. Material replacements account for signed exports and imports. Each thermal publication retains its own temperature conversion context.
 
 ## 13. Performance ambition and external competitiveness
 

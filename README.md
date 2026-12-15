@@ -8,7 +8,7 @@ Open **Interactive sandbox** in Godot to navigate and edit the world. **Sandbox.
 
 Enable **Shelter active flow** to compare amber tracers before and after opening the workshop with B. The two doorway probes show how separate paths respond to a partial opening. [Sandbox.2 experiment](docs/Sandbox.2.md) · [Independent sampling example](docs/Responsive-QuickStart.md)
 
-Choose **Open thermal lab** for the [Sandbox.3A thermal experiment](docs/Sandbox.3A.md). Press **Run**, click the slice and move or remove a heater. The insulated field retains deposited heat. [Independent thermal reader](docs/Thermal-QuickStart.md)
+Choose **Open thermal lab** for the [Sandbox.3A thermal experiment](docs/Sandbox.3A.md). Press **Run**, click the slice and move or remove a heater. The insulated field retains deposited heat. [Independent thermal reader](docs/Thermal-QuickStart.md) Select **Load partition** for [Sandbox.3B](docs/Sandbox.3B.md). Open the door, close it, remove the heater and replace the material under the probe.
 
 ## Build and test
 

@@ -1,0 +1,83 @@
+[
+  {
+    "h": 1,
+    "Substeps": 48,
+    "SimulationSeconds": 48,
+    "Dt": 1,
+    "StableSeconds": 1.6666666666666667,
+    "Revision": 12,
+    "Local": 21.48938318255529,
+    "Mean": 21.3631573309433,
+    "RmsRadius": 3.9336265015145493,
+    "RmsK": 0,
+    "sampled": -2.6193447411060333E-09,
+    "Balance": {
+      "InitialJ": 0,
+      "InjectedJ": 307200,
+      "BoundaryJ": 0,
+      "CurrentJ": 307200,
+      "MinCelsius": 20,
+      "MaxCelsius": 21.77279060928365,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 307200,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "h": 2,
+    "Substeps": 24,
+    "SimulationSeconds": 48,
+    "Dt": 2,
+    "StableSeconds": 6.666666666666667,
+    "Revision": 12,
+    "Local": 21.725179390169565,
+    "Mean": 21.699536105954188,
+    "RmsRadius": 3.9652618185532527,
+    "RmsK": 0.011728390616605402,
+    "sampled": -8.731149137020111E-10,
+    "Balance": {
+      "InitialJ": 0,
+      "InjectedJ": 307200,
+      "BoundaryJ": 0,
+      "CurrentJ": 307200,
+      "MinCelsius": 20,
+      "MaxCelsius": 21.725179390169565,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 307200,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "h": 4,
+    "Substeps": 24,
+    "SimulationSeconds": 48,
+    "Dt": 2,
+    "StableSeconds": 26.666666666666668,
+    "Revision": 12,
+    "Local": 22.45185754357395,
+    "Mean": 22.45185754357395,
+    "RmsRadius": 4.024315802165467,
+    "RmsK": 0.027985476272446946,
+    "sampled": -4.48198989033699E-09,
+    "Balance": {
+      "InitialJ": 0,
+      "InjectedJ": 307200,
+      "BoundaryJ": 0,
+      "CurrentJ": 307200.00000000006,
+      "MinCelsius": 20,
+      "MaxCelsius": 22.45185754357395,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 307200,
+      "ResidualJ": 5.820766091346741E-11,
+      "AbsoluteErrorJ": 5.820766091346741E-11,
+      "RelativeError": 1.8947806286936006E-16
+    }
+  }
+]

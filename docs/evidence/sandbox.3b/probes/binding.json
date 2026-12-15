@@ -1,0 +1,140 @@
+[
+  {
+    "Revision": 1,
+    "GeometryRevision": 0,
+    "SimulationSeconds": 1,
+    "Substeps": 1,
+    "Left": 31,
+    "Right": 15,
+    "Capacity": 1000,
+    "Balance": {
+      "InitialJ": 5000,
+      "InjectedJ": 1000,
+      "BoundaryJ": 0,
+      "CurrentJ": 6000,
+      "MinCelsius": 15,
+      "MaxCelsius": 31,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 6000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "Revision": 2,
+    "GeometryRevision": 1,
+    "SimulationSeconds": 2,
+    "Substeps": 2,
+    "Left": 22.25,
+    "Right": 22,
+    "Capacity": 4000,
+    "Balance": {
+      "InitialJ": 5000,
+      "InjectedJ": 2000,
+      "BoundaryJ": 0,
+      "CurrentJ": 17000,
+      "MinCelsius": 22,
+      "MaxCelsius": 22.25,
+      "ImportedJ": 16000,
+      "ExportedJ": 6000,
+      "ExpectedJ": 17000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "Revision": 3,
+    "GeometryRevision": 2,
+    "SimulationSeconds": 2,
+    "Substeps": 2,
+    "Left": 22.25,
+    "Right": 22,
+    "Capacity": 4000,
+    "Balance": {
+      "InitialJ": 5000,
+      "InjectedJ": 2000,
+      "BoundaryJ": 0,
+      "CurrentJ": 17000,
+      "MinCelsius": 22,
+      "MaxCelsius": 22.25,
+      "ImportedJ": 16000,
+      "ExportedJ": 6000,
+      "ExpectedJ": 17000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "Revision": 4,
+    "GeometryRevision": 3,
+    "SimulationSeconds": 2,
+    "Substeps": 2,
+    "Left": 19,
+    "Right": 19,
+    "Capacity": 1000,
+    "Balance": {
+      "InitialJ": 5000,
+      "InjectedJ": 2000,
+      "BoundaryJ": 0,
+      "CurrentJ": -2000,
+      "MinCelsius": 19,
+      "MaxCelsius": 19,
+      "ImportedJ": 14000,
+      "ExportedJ": 23000,
+      "ExpectedJ": -2000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "Revision": 5,
+    "GeometryRevision": 3,
+    "SimulationSeconds": 3,
+    "Substeps": 3,
+    "Left": 20,
+    "Right": 19,
+    "Capacity": 1000,
+    "Balance": {
+      "InitialJ": 5000,
+      "InjectedJ": 3000,
+      "BoundaryJ": 0,
+      "CurrentJ": -1000,
+      "MinCelsius": 19,
+      "MaxCelsius": 20,
+      "ImportedJ": 14000,
+      "ExportedJ": 23000,
+      "ExpectedJ": -1000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  },
+  {
+    "Revision": 1,
+    "GeometryRevision": 1,
+    "SimulationSeconds": 0,
+    "Substeps": 0,
+    "Left": 25,
+    "Right": 25,
+    "Capacity": 4000,
+    "Balance": {
+      "InitialJ": 10000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 40000,
+      "MinCelsius": 25,
+      "MaxCelsius": 25,
+      "ImportedJ": 40000,
+      "ExportedJ": 10000,
+      "ExpectedJ": 40000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    }
+  }
+]

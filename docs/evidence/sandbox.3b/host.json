@@ -1,0 +1,19 @@
+{
+    "Revision":  "f973df67c47d41573e0fb566eadbe52834b44164",
+    "Plan":  "acf99210e3f70158ffd876df209faa494a97cbb3",
+    "Frames":  1200,
+    "P99Ms":  16.6727,
+    "MaxMs":  16.6953,
+    "WallMs":  19999.199599999993,
+    "PauseMs":  1.9299999999999995,
+    "MaxPauseDeltaMs":  0.239,
+    "SlowFrames":  0,
+    "SlowWithPause":  0,
+    "LargePauseDeltas":  0,
+    "PauseIntervals":  12,
+    "Gen0":  12,
+    "Gen1":  12,
+    "Gen2":  12,
+    "AllocatedDelta":  105721088,
+    "Publications":  100
+}

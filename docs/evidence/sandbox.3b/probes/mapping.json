@@ -1,0 +1,104 @@
+[
+  {
+    "h": 1,
+    "error": 0,
+    "Control": {
+      "InitialJ": 640000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 640000,
+      "MinCelsius": 21.994197347922825,
+      "MaxCelsius": 28.005802652077175,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 640000,
+      "ResidualJ": 0,
+      "AbsoluteErrorJ": 0,
+      "RelativeError": 0
+    },
+    "Aligned": {
+      "InitialJ": 640000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 445870.7011261303,
+      "MinCelsius": 20,
+      "MaxCelsius": 28.005802652077175,
+      "ImportedJ": 0,
+      "ExportedJ": 194129.29887386964,
+      "ExpectedJ": 445870.70112613036,
+      "ResidualJ": -5.820766091346741E-11,
+      "AbsoluteErrorJ": 5.820766091346741E-11,
+      "RelativeError": 1.305482974468899E-16
+    },
+    "NarrowDoorAndThinWall": "resolved",
+    "Unavailable": "rejected"
+  },
+  {
+    "h": 2,
+    "error": 3.552713678800501E-15,
+    "Control": {
+      "InitialJ": 640000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 639999.9999999999,
+      "MinCelsius": 22.04144366252094,
+      "MaxCelsius": 27.95855633747906,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 640000,
+      "ResidualJ": -1.1641532182693481E-10,
+      "AbsoluteErrorJ": 1.1641532182693481E-10,
+      "RelativeError": 1.8189894035458566E-16
+    },
+    "Aligned": {
+      "InitialJ": 640000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 455183.0962762159,
+      "MinCelsius": 20,
+      "MaxCelsius": 27.95855633747906,
+      "ImportedJ": 0,
+      "ExportedJ": 184816.90372378394,
+      "ExpectedJ": 455183.0962762161,
+      "ResidualJ": -1.7462298274040222E-10,
+      "AbsoluteErrorJ": 1.7462298274040222E-10,
+      "RelativeError": 3.8363239797120407E-16
+    },
+    "NarrowDoorAndThinWall": "rejected",
+    "Unavailable": "rejected"
+  },
+  {
+    "h": 4,
+    "error": 3.552713678800501E-15,
+    "Control": {
+      "InitialJ": 640000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 640000.0000000002,
+      "MinCelsius": 22.266299006141125,
+      "MaxCelsius": 27.733700993858875,
+      "ImportedJ": 0,
+      "ExportedJ": 0,
+      "ExpectedJ": 640000,
+      "ResidualJ": 2.3283064365386963E-10,
+      "AbsoluteErrorJ": 2.3283064365386963E-10,
+      "RelativeError": 3.637978807091713E-16
+    },
+    "Aligned": {
+      "InitialJ": 640000,
+      "InjectedJ": 0,
+      "BoundaryJ": 0,
+      "CurrentJ": 494956.86360696814,
+      "MinCelsius": 20,
+      "MaxCelsius": 27.733700993858875,
+      "ImportedJ": 0,
+      "ExportedJ": 145043.13639303204,
+      "ExpectedJ": 494956.86360696796,
+      "ResidualJ": 1.7462298274040222E-10,
+      "AbsoluteErrorJ": 1.7462298274040222E-10,
+      "RelativeError": 3.5280444737718735E-16
+    },
+    "NarrowDoorAndThinWall": "rejected",
+    "Unavailable": "rejected"
+  }
+]
