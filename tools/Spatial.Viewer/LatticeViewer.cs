@@ -71,6 +71,16 @@ public partial class LatticeViewer : Control
         shortcuts.AddChild(sandboxButton);
         var thermalButton = new Button { Text = "Open thermal lab" };
         shortcuts.AddChild(thermalButton);
+        var downstream = new Button { Text = "Downstream wind" };
+        shortcuts.AddChild(downstream);
+        void OpenWind()
+        {
+            var lab = new DownstreamLab();
+            AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
+        downstream.Pressed += OpenWind;
+        if (OS.GetCmdlineUserArgs().Contains("--downstream")) Callable.From(OpenWind).CallDeferred();
         sandboxButton.Pressed += OpenSandbox;
         if (OS.GetCmdlineUserArgs().Contains("--sandbox")) Callable.From(OpenSandbox).CallDeferred();
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };

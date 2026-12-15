@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+    <Compile Include="../../fixtures/Downstream/*.cs" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
