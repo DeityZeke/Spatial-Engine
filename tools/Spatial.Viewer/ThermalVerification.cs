@@ -109,10 +109,44 @@ internal sealed partial class ThermalLab
             Reset();
             Require(_field.Acquire().Measure().CurrentJ==0 && !_open && !_conducting,"Partition reset");
             SwitchMode();
+            TogglePatch();
+            Require(_patch!.FineBlocks==0,"Coarse environment");
+            await CapturePatch("09-coarse");
+            ToggleLayer();
+            for (int i=0;i<10;i++) Step();
+            Require(_patch.FineBlocks==128 && _patch.Acquire().Sample(Exit)==20,"Physical wall");
+            await CapturePatch("10-wall");
+            ToggleGap();
+            for (int i=0;i<10;i++) Step();
+            Require(_patch.Acquire().Sample(Exit)>20,"Heat through narrow opening");
+            await CapturePatch("11-gap");
+            ToggleGap();
+            ToggleHeater();
+            ToggleLayer();
+            Require(_patch.DeferredBlocks>0 && _patch.Acquire().Measure().CurrentJ>0,"Preserve gradients");
+            await CapturePatch("12-deferred");
+            for (int i=0;i<500 && _patch.FineBlocks>0;i++) Advance();
+            Publish();
+            Refresh();
+            Require(_patch.FineBlocks==0,"Merge");
+            await CapturePatch("13-merged");
+            Reset();
+            Require(_patch!.FineBlocks==0 && _patch.SimulationSeconds==0,"Patch reset");
+            TogglePatch();
             tabs.CurrentTab = 0;
             File.WriteAllText(Path.Combine(path,render ? "rendered.json" : "headless.json"),JsonSerializer.Serialize(log));
-            GD.Print("THERMAL PASS: original, partition, passage, reclosure, material edits, reset and return");
+            GD.Print("THERMAL PASS: original, partition, passage, reclosure, material edits, local refinement, merge, reset and return");
             tree.Quit();
+
+            async Task CapturePatch(string stage)
+            {
+                var v = _patch!.Acquire();
+                var balance = v.Measure();
+                Require(balance.AbsoluteErrorJ < 1e-5,"Patch balance");
+                log.Add(new { stage,v.SimulationSeconds,v.Revision,v.GeometryRevision,v.Substeps,v.FineBlocks,v.DeferredBlocks,
+                    _patch.Merges,_patch.MaxMergeChangeK,Left=v.Sample(Entry),Right=v.Sample(Exit),balance });
+                await Render(stage);
+            }
 
             async Task Capture(string stage)
             {
@@ -122,6 +156,11 @@ internal sealed partial class ThermalLab
                 log.Add(new { stage,view.SimulationSeconds,view.Revision,view.Substeps,balance,_field.SourceCount,
                     Left=view.Sample(_world==null ? ThermalSlice.Left : West),Right=view.Sample(_world==null ? ThermalSlice.Right : East),
                     Box=view.Average(Region()),view.GeometryRevision,view.Partition,WestMean=view.Average(WestBox),EastMean=view.Average(EastBox) });
+                await Render(stage);
+            }
+
+            async Task Render(string stage)
+            {
                 if (!render) return;
                 await tabs.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
                 await tabs.ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);

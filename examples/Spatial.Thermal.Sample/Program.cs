@@ -29,4 +29,16 @@ if (air.Sample(left) != 21 || view.Sample(left) != 22 || view.Average(view.Grid.
     view.ExportedJ != 1000 || view.ImportedJ != 8000 || view.Measure().ResidualJ != 0)
     throw new InvalidOperationException();
 
-Console.WriteLine("PASS independent thermal reader | held air 21 C | replacement 22 C | 8000 J stored");
+var geometry = new ThermalGeometry();
+var local = new RefinedThermalField(new ThermalGrid(new(-4,0,0),2,1,1,4),
+    geometry.Acquire(), new(1000,100), new(4000,0,22));
+var original = local.Acquire();
+local.BindGeometry(geometry.Apply([new(new(-1,0,0),true)]));
+local.Advance(1);
+local.Publish();
+var snapshot = local.Acquire();
+if (snapshot.Sample(right) != 22 || original.Sample(right) != 20 ||
+    snapshot.Average(snapshot.Grid.Bounds) != 20 + 2d/128 || snapshot.Measure().CurrentJ != 8000)
+    throw new InvalidOperationException();
+
+Console.WriteLine("PASS independent thermal reader | dense and locally refined | 8000 J stored");

@@ -34,7 +34,19 @@ if (air.Sample(left) != 21 || view.Sample(left) != 22 || view.Average(view.Grid.
     view.ExportedJ != 1000 || view.ImportedJ != 8000 || view.Measure().ResidualJ != 0)
     throw new InvalidOperationException();
 
-Console.WriteLine("PASS independent thermal reader | held air 21 C | replacement 22 C | 8000 J stored");
+var geometry = new ThermalGeometry();
+var local = new RefinedThermalField(new ThermalGrid(new(-4,0,0),2,1,1,4),
+    geometry.Acquire(), new(1000,100), new(4000,0,22));
+var original = local.Acquire();
+local.BindGeometry(geometry.Apply([new(new(-1,0,0),true)]));
+local.Advance(1);
+local.Publish();
+var snapshot = local.Acquire();
+if (snapshot.Sample(right) != 22 || original.Sample(right) != 20 ||
+    snapshot.Average(snapshot.Grid.Bounds) != 20 + 2d/128 || snapshot.Measure().CurrentJ != 8000)
+    throw new InvalidOperationException();
+
+Console.WriteLine("PASS independent thermal reader | dense and locally refined | 8000 J stored");
 ```
 
 The two 1 m cells start at 20 °C. The left cell receives 1,000 J during the first second. After removal, 100 J crosses the shared face in the second interval. Retaining the first view keeps its original reading.
@@ -48,5 +60,13 @@ The second field maps known empty and occupied cells to two thermal materials. A
 Call `BindGeometry(world.Acquire())` at the chosen reconciliation boundary. It sees final published differences only. Pass `new ThermalPartition(0)` as the second argument to insulate an interior plane at x = 0 in a grid spanning that coordinate. Keep supplying it on each bind while closed. An optional opening uses lower and upper Y, then lower and upper Z in metres. Omit the partition to transmit. Publish even for paused edits. The grid describes the homogeneous control. Use `view.CapacityAt(point)` for mapped readings.
 
 Use 1 m isotropic occupancy. All cells in a 2 or 4 m thermal cube must agree. Mixed and unavailable coverage throw before mutation. [Geometry tests and interactive instructions](Sandbox.3B.md)
+
+## Keep local detail
+
+The third example uses a 4 m background aligned to multiples of four metres. The source of 1 m occupancy is a small Compact writer. Each mixed parent gets 64 leaves. The introduced insulating block retains 8,000 J. The mean over the 128 m³ box rises by 2/128 K. Reading a point or a volume works at either resolution.
+
+Use `ThermalGeometry.Apply` for serialized groups of edits and pass its result to `BindGeometry`. Only a matching previous publication permits a local update. For other occupancy writers pass their acquired view directly. This classifies the whole directory on a changed publication. Missing coverage throws. Only the final observed differences cause physical transactions.
+
+Pin a homogeneous block with `SetRefined(position,true)`. Releasing the pin permits merge when material is homogeneous and the temperature span is at most .01 K. Positive advances reconsider deferred blocks. Use `StableSeconds` on the writer for the current bound. Call `Publish` after edits to expose them to readers. Retained views reproduce their own topology. [Local detail experiment](Sandbox.3C.md)
 
 Run `dotnet run --project examples/Spatial.Thermal.Sample -c Release` or use [independent binary verification](../scripts/Check-Thermal.ps1).

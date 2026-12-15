@@ -9,6 +9,13 @@ internal sealed partial class ThermalLab
     private readonly Button _run = new(), _heater = new(), _second = new();
     private readonly Button _mode = new(), _wall = new(), _door = new(), _block = new();
     private readonly Label _sides = new(), _materials = new();
+    private readonly Button _patchMode = new(), _layer = new(), _gap = new(), _overlay = new();
+    private readonly Label _description = new();
+    private ThermalGeometry? _geometry;
+    private RefinedThermalField? _patch;
+    private bool _hasWall, _showGrid;
+    private static readonly DomainPoint Entry = new(.5,2.5,1.5), Exit = new(2.5,2.5,1.5);
+    private int SourceCount => _patch?.SourceCount ?? _field.SourceCount;
     private OccupancyWorld? _world;
     private bool _conducting, _open;
     private static readonly DomainPoint West = new(-.5,2.5,.5), East = new(.5,2.5,.5);
@@ -38,11 +45,12 @@ internal sealed partial class ThermalLab
         var header = Row();
         header.AddChild(new Label { Text = "Thermal field    " });
         ActionButton(header,_mode,SwitchMode);
-        Label("Synthetic materials   ·   1 m   ·   Conduction only",14,Muted);
+        ActionButton(header,_patchMode,TogglePatch);
+        Style(_description,14,Muted);
         var time = Row();
         ActionButton(time,_run,ToggleRun);
         ActionButton(time,new() { Text = "Step 2 s" },Step);
-        ActionButton(time,new() { Text = "Publish" },() => { _field.Publish(); Refresh(); });
+        ActionButton(time,new() { Text = "Publish" },() => { Publish(); Refresh(); });
         ActionButton(time,new() { Text = "Reset" },Reset);
         Label("20× speed   /   Advance 10 Hz   /   Publish 5 Hz",14,Muted);
         panel.AddChild(new HSeparator());
@@ -50,13 +58,17 @@ internal sealed partial class ThermalLab
         ActionButton(wall,_wall,ToggleWall);
         ActionButton(wall,_door,ToggleDoor);
         ActionButton(wall,_block,ToggleBlock);
+        var patches = Row();
+        ActionButton(patches,_layer,ToggleLayer);
+        ActionButton(patches,_gap,ToggleGap);
+        ActionButton(patches,_overlay,()=>{ _showGrid = !_showGrid; Refresh(); });
         Style(_materials,14,Muted);
         var row = Row();
         ActionButton(row,_heater,ToggleHeater);
         ActionButton(row,new() { Text = "Move to probe" },Move);
         row.AddChild(_watts);
         row.AddChild(new Label { Text = "W" });
-        _watts.ValueChanged += watts => { if (_on) { _field.SetPower(1,watts); Refresh(); } };
+        _watts.ValueChanged += watts => { if (_on) { if (_patch != null) _patch.SetPower(1,watts); else _field.SetPower(1,watts); Refresh(); } };
         ActionButton(Row(),_second,ToggleSecond);
         Style(_location,14,Muted);
         panel.AddChild(new HSeparator());
@@ -100,6 +112,46 @@ internal sealed partial class ThermalLab
         Reset();
     }
 
+    private void TogglePatch()
+    {
+        _geometry = _geometry == null ? new() : null;
+        _world = null;
+        Reset();
+    }
+
+    private void ToggleLayer()
+    {
+        _hasWall = !_hasWall;
+        _open = false;
+        var edits = new ThermalEdit[32*64];
+        int i = 0;
+        for (int z = -32; z < 32; z++)
+        for (int y = -8; y < 24; y++) edits[i++] = new(new(1,y,z),_hasWall);
+        _patch!.BindGeometry(_geometry!.Apply(edits));
+        Publish();
+        Refresh();
+    }
+
+    private void ToggleGap()
+    {
+        _open = !_open;
+        _patch!.BindGeometry(_geometry!.Apply([new(new(1,2,1),!_open)]));
+        Publish();
+        Refresh();
+    }
+
+    private void Publish()
+    {
+        if (_patch != null) _patch.Publish();
+        else _field.Publish();
+    }
+
+    private void Advance()
+    {
+        if (_patch != null) _patch.Advance(2);
+        else _field.Advance(2);
+    }
+
     private void ToggleDoor()
     {
         _open = !_open;
@@ -123,7 +175,7 @@ internal sealed partial class ThermalLab
     private void Rebind()
     {
         _field.BindGeometry(_world!.Acquire(),Partition);
-        _field.Publish();
+        Publish();
         Refresh();
     }
 
@@ -133,8 +185,18 @@ internal sealed partial class ThermalLab
         _ticks = 0;
         _due = 0;
         _cursor = _source = ThermalSlice.Left;
-        _conducting = _open = false;
-        if (_world != null)
+        _conducting = _open = _hasWall = false;
+        _showGrid = true;
+        _on = false;
+        _patch = null;
+        if (_geometry != null)
+        {
+            _geometry = new();
+            _field = null!;
+            _patch = new(new(new(-32,-8,-32),16,8,16,4),_geometry.Acquire(),new(1000,100),new(4000,0));
+            _cursor = _source = Entry;
+        }
+        else if (_world != null)
         {
             _world = new(new(4,4,4,4));
             _cursor = _source = West;
@@ -148,7 +210,12 @@ internal sealed partial class ThermalLab
 
     private void ToggleHeater()
     {
-        if (_on) _field.RemoveSource(1);
+        if (_patch != null)
+        {
+            if (_on) _patch.RemoveSource(1);
+            else _patch.RegisterSource(1,_source,_watts.Value);
+        }
+        else if (_on) _field.RemoveSource(1);
         else _field.RegisterSource(1,_source,_watts.Value);
         _on = !_on;
         Refresh();
@@ -157,13 +224,19 @@ internal sealed partial class ThermalLab
     private void Move()
     {
         _source = _cursor;
-        if (_on) _field.MoveSource(1,_source);
+        if (_on && _patch != null) _patch.MoveSource(1,_source);
+        else if (_on) _field.MoveSource(1,_source);
         Refresh();
     }
 
     private void ToggleSecond()
     {
-        if (_extra) _field.RemoveSource(2);
+        if (_patch != null)
+        {
+            if (_extra) _patch.RemoveSource(2);
+            else _patch.RegisterSource(2,_cursor,2000);
+        }
+        else if (_extra) _field.RemoveSource(2);
         else _field.RegisterSource(2,_cursor,2000);
         _extra = !_extra;
         _secondAt = _cursor;
@@ -175,9 +248,9 @@ internal sealed partial class ThermalLab
     private void Step()
     {
         _running = false;
-        _field.Advance(2);
+        Advance();
         _ticks++;
-        _field.Publish();
+        Publish();
         Refresh();
     }
 
@@ -191,8 +264,8 @@ internal sealed partial class ThermalLab
             for (int i = 0; i < 8 && _due >= 1; i++)
             {
                 _due--;
-                _field.Advance(2);
-                if (++_ticks % 2 == 0) _field.Publish();
+                Advance();
+                if (++_ticks % 2 == 0) Publish();
                 _dirty = true;
             }
         }
@@ -212,11 +285,22 @@ internal sealed partial class ThermalLab
         _heater.Text = _on ? "Remove A" : "Enable A";
         _second.Text = _extra ? "Remove B" : "Add B at probe  ·  2,000 W";
         _location.Text = $"A   X {_source.X:F1}   Z {_source.Z:F1}   ·   {(_on?_watts.Value:0)+(_extra?2000:0):N0} W total";
+        _mode.Visible = _patch == null;
+        _patchMode.Text = _patch == null ? "Local detail" : "Load original";
+        _description.Text = _patch == null ? "Synthetic materials   ·   1 m   ·   Conduction only"
+            : "Synthetic   ·   4 m / 1 m   ·   Conduction only";
+        _wall.GetParent<Control>().Visible = _world != null;
+        _layer.GetParent<Control>().Visible = _patch != null;
+        _materials.Visible = _sides.Visible = _patch != null || _world != null;
+        if (_patch != null)
+        {
+            RefreshPatch();
+            return;
+        }
         var view = _field.Acquire();
         ThermalSlice.Prepare(view,_slice);
         var ledger = view.Measure();
         _mode.Text = _world == null ? "Load partition" : "Load original";
-        _wall.GetParent<Control>().Visible = _materials.Visible = _sides.Visible = _world != null;
         if (_world != null)
         {
             bool solid = _world.Acquire().GetCell(CursorCell) == PointOccupancy.Occupied;
@@ -236,6 +320,29 @@ internal sealed partial class ThermalLab
         if (_world != null) _energy.Text += $"\nMaterial in   {view.ImportedJ:N1} J   /   out   {view.ExportedJ:N1} J";
         _status.Text = $"Solver   {_field.SimulationSeconds:F0} s   ·   {_field.Substeps} substeps\n" +
             $"Published   {view.SimulationSeconds:F0} s   ·   Revision {view.Revision}";
+        _plot.QueueRedraw();
+    }
+
+    private void RefreshPatch()
+    {
+        var field = _patch!;
+        var v = field.Acquire();
+        var ledger = v.Measure();
+        for (int z = 0; z < 64; z++)
+        for (int x = 0; x < 64; x++)
+            _slice[z*64+x] = v.Sample(new(x-31.5,2.5,z-31.5));
+        _layer.Text = _hasWall ? "Remove wall" : "Add 1 m wall";
+        _gap.Disabled = !_hasWall;
+        _gap.Text = _open ? "Seal gap" : "Open 1 m gap";
+        _overlay.Text = _showGrid ? "Hide grid" : "Show grid";
+        _materials.Text = $"{2048-v.FineBlocks:N0} coarse   ·   {64*v.FineBlocks:N0} fine   ·   {v.FineBlocks} patches\n" +
+            $"{v.DeferredBlocks} waiting for ΔT ≤ 0.01 K   ·   {field.Merges} merged";
+        _sides.Text = $"West / East    {v.Sample(Entry):F3}  /  {v.Sample(Exit):F3} °C";
+        _probe.Text = $"Point    {v.Sample(_cursor):F3} °C    /    Box    {v.Average(Region()):F3} °C";
+        _energy.Text = $"Input   {v.InjectedJ:N0} J   /   Stored   {ledger.CurrentJ:N1} J\n" +
+            $"Material in   {v.ImportedJ:N1} J   /   out   {v.ExportedJ:N1} J\nResidual   {ledger.ResidualJ:E2} J";
+        _status.Text = $"Solver   {field.SimulationSeconds:F0} s   ·   {field.Substeps} substeps\n" +
+            $"Published   {v.SimulationSeconds:F0} s   ·   Geometry {v.GeometryRevision}";
         _plot.QueueRedraw();
     }
 
@@ -294,6 +401,25 @@ internal sealed partial class ThermalLab
                 }
                 Caption(At(new(-6,2,-7)),"West");
                 Caption(At(new(2,2,-7)),"East");
+            }
+            if (Lab._patch != null)
+            {
+                var view = Lab._patch.Acquire();
+                for (int z = -32; z < 32; z++)
+                for (int x = -32; x < 32; x++)
+                {
+                    DomainPoint p = new(x,2,z);
+                    var corner = At(p);
+                    if (view.IsOccupied(p)) DrawRect(new(corner,Vector2.One*cell),new Color("#d9e1ea"));
+                    if (!Lab._showGrid) continue;
+                    int h = view.CellMetresAt(p);
+                    if (x%h==0 && z%h==0)
+                        DrawRect(new(corner,Vector2.One*(cell*h)),new Color(1,1,1,h==4?.12f:.35f),false,1);
+                    if (h==1 && x%4==0 && z%4==0)
+                        DrawRect(new(corner,Vector2.One*(4*cell)),Accent,false,1.5f);
+                }
+                Caption(At(new(-6,2,-7)),"West");
+                Caption(At(new(5,2,-7)),"East");
             }
             var box = Lab.Region();
             var lo = At(box.Min);

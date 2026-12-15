@@ -2,6 +2,12 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Patch unit-face oracle, tangential variation, directions, insulation and limits", ThermalTests.PatchSeams),
+    ("Patch split, material transfer, deferred and successful merge, interrupted history", ThermalTests.PatchTransitions),
+    ("Patch signed addressing, averages, local changes, gaps and full fallback", ThermalTests.PatchLocality),
+    ("Patch structural wall, narrow openings and integrated transfer", ThermalTests.PatchWall),
+    ("Patch source, common steps, profiles and representative coefficients", ThermalTests.PatchSource),
+    ("Patch sustained mixed edits, source overlap, independent cadence and population", ThermalTests.PatchHistory),
     ("Material mapping, aligned solids, mixed and unavailable coverage", ThermalTests.Mapping),
     ("Material exchange, heterogeneous stability, exponential and equilibrium", ThermalTests.Pair),
     ("Thermal partition, door width, offset and reclosure", ThermalTests.Doors),
