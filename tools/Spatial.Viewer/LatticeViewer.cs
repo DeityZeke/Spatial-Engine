@@ -88,6 +88,16 @@ public partial class LatticeViewer : Control
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
         continuity.Pressed += OpenRecovery;
+        var refinement = new Button { Text = "Ray refinement" };
+        shortcuts.AddChild(refinement);
+        void OpenRefinement()
+        {
+            var lab = new RefinementLab();
+            AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
+        refinement.Pressed += OpenRefinement;
+        if (OS.GetCmdlineUserArgs().Contains("--refinement")) Callable.From(OpenRefinement).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--continuity")) Callable.From(OpenRecovery).CallDeferred();
         downstream.Pressed += OpenWind;
         if (OS.GetCmdlineUserArgs().Contains("--downstream")) Callable.From(OpenWind).CallDeferred();
