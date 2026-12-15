@@ -1,0 +1,67 @@
+[
+  {
+    "mode": "uniform",
+    "area": 160,
+    "volume": 2304,
+    "limit": 1.6666666666666667,
+    "maxError": 0,
+    "flux": 0,
+    "gross": 0,
+    "SeamToFineJ": 0,
+    "residual": 0,
+    "LeafCount": 162,
+    "Substeps": 1
+  },
+  {
+    "mode": "inward",
+    "area": 160,
+    "volume": 2304,
+    "limit": 1.6666666666666667,
+    "maxError": 0,
+    "flux": 64000,
+    "gross": 64000,
+    "SeamToFineJ": 64000,
+    "residual": 0,
+    "LeafCount": 162,
+    "Substeps": 1
+  },
+  {
+    "mode": "outward",
+    "area": 160,
+    "volume": 2304,
+    "limit": 1.6666666666666667,
+    "maxError": 0,
+    "flux": -64000,
+    "gross": 64000,
+    "SeamToFineJ": -64000,
+    "residual": 9.313225746154785E-10,
+    "LeafCount": 162,
+    "Substeps": 1
+  },
+  {
+    "mode": "tangent",
+    "area": 160,
+    "volume": 2304,
+    "limit": 1.6666666666666667,
+    "maxError": 0,
+    "flux": 0,
+    "gross": 11440,
+    "SeamToFineJ": 0,
+    "residual": 0,
+    "LeafCount": 162,
+    "Substeps": 1
+  },
+  {
+    "mode": "insulated",
+    "area": 160,
+    "volume": 2304,
+    "limit": 1.6666666666666667,
+    "maxError": 0,
+    "flux": -400,
+    "gross": 5720,
+    "SeamToFineJ": -400,
+    "residual": 0,
+    "LeafCount": 162,
+    "Substeps": 1
+  }
+]

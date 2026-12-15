@@ -1,0 +1,19 @@
+{
+  "FineBlocks": 128,
+  "DeferredBlocks": 128,
+  "Merges": 0,
+  "Balance": {
+    "InitialJ": 675840000,
+    "InjectedJ": 0,
+    "BoundaryJ": 0,
+    "CurrentJ": 675805523.7383211,
+    "MinCelsius": 20,
+    "MaxCelsius": 30,
+    "ImportedJ": 0,
+    "ExportedJ": 34476.261678913994,
+    "ExpectedJ": 675805523.7383211,
+    "ResidualJ": 0,
+    "AbsoluteErrorJ": 0,
+    "RelativeError": 0
+  }
+}

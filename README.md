@@ -10,6 +10,8 @@ Enable **Shelter active flow** to compare amber tracers before and after opening
 
 Choose **Open thermal lab** for the [Sandbox.3A thermal experiment](docs/Sandbox.3A.md). Press **Run**, click the slice and move or remove a heater. The insulated field retains deposited heat. [Independent thermal reader](docs/Thermal-QuickStart.md) Select **Load partition** for [Sandbox.3B](docs/Sandbox.3B.md). Open the door, close it, remove the heater and replace the material under the probe.
 
+Select **Local detail** for [Sandbox.3C](docs/Sandbox.3C.md). Add a 1 m wall, run, open the gap and watch the east probe. Close the gap, remove the heater and wall, and watch the fine patches merge as temperature differences diminish.
+
 ## Build and test
 
 See [Sandbox.1B-M](docs/Sandbox.1B-M.md) for the corrected dictionary partition comparison, sparse and terrain memory results and commands for regenerating the evidence.

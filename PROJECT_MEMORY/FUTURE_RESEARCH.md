@@ -34,9 +34,15 @@ Keep dense geometry preparation and per-frame streaming budgets deferred until a
 
 ### Sandbox.3B — Material exchange
 
-[Results](../docs/Sandbox.3B.md) retain accepted 3A at `b27c80b` and add explicit mapping and signed material transfer. Require exact coverage and local accuracy gates before considering any coarse approximation. Preserve the slow full remap as a control for a future edit workload that actually exceeds budget. A future transport proposal would need an explicit transported quantity and boundary ledger. Conduction alone cannot validate advection.
+[Results](../docs/Sandbox.3B.md) accepted at `5f7d049` retain 3A at `b27c80b` and add explicit mapping and signed material transfer. Require exact coverage and local accuracy gates before considering any coarse approximation. Preserve the slow full remap as a control for a future edit workload that actually exceeds budget. A future transport proposal would need an explicit transported quantity and boundary ledger. Conduction alone cannot validate advection.
 
-- **Sandbox.3C** could compare sparse locally dense value blocks, possible 4³ brick alignment, active and sleeping regions, dirty publication, local departures from analytical backgrounds and uniform condensation. Include managed ownership and publication, accuracy and conservation under approximation. Revisit for a demonstrated cost or scale requirement. A diagnostic threshold cannot justify dropping small transfers.
+### Sandbox.3C — Optional local detail
+
+[Results](../docs/Sandbox.3C.md) support structural and fixed fine detail in a coarse field. Each field can choose its own resolution independent of maximum address depth, simulation, observation and publication rates. Retain meaningful variation during condensation. One fixed source patch conserved energy but missed the mean and profile targets. The conventional representation sufficed for structure. No deeper tree requirement emerged.
+
+After acceptance the intended next environmental investigation is [adaptive downstream wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md), beginning with the canonical 7 × 7 wall. Carry represented area once, accumulate contributions deterministically, test resolution artifacts and measure downstream invalidation. Thermal symmetry supplies no directional flow law.
+
+Defer gradient-driven refinement, deeper nesting, independent substeps, activation and sleeping, sparse thermal storage and dirty publication until specific accuracy or cost constraints warrant them. Preserve the original questions about 4³ alignment, analytical backgrounds, local departures and condensation. A diagnostic threshold cannot justify dropping transfers.
 
 Further experiments require separate authorization.
 

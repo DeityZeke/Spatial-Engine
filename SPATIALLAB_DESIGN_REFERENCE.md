@@ -363,6 +363,10 @@ Sandbox.0 is the accepted starting world. Develop the sandbox as a continuing re
 
 [Sandbox.3A](docs/Sandbox.3A.md) adds an independently owned evolving thermal reference. A heater controls future input. Transferred energy belongs to the field. Physical evolution uses a stable timestep independent of read or publication frequency. A bounded dense array shares the signed coordinate convention without requiring occupancy traversal. [Sandbox.3B](docs/Sandbox.3B.md) explicitly maps a captured occupancy view to local thermal properties. Ideal interface edits alter future exchange. Material replacements account for signed exports and imports. Each thermal publication retains its own temperature conversion context.
 
+**Optional local detail.** Each field can choose coarse, uniform or analytical background information and finer explicit detail where geometry, physical behavior or the application requires it. Maximum address depth sets available precision. Storage allocation, normal operating resolution and simulation frequency remain independent. Different fields can resolve the same location at different scales. Ordinary readers should get the applicable local result and valid coarser aggregates without knowing storage layout. Refinement and condensation must preserve declared semantics.
+
+Separate structural refinement, gradient-driven refinement, explicit consumer requests, simulation activation and sleeping, observation demand and publication frequency. [Sandbox.3C](docs/Sandbox.3C.md) tests only structural and fixed requested detail at a single subdivision. Its conserved exchanges still show local profile error. The experiment establishes no need for a general adaptive tree.
+
 ## 13. Performance ambition and external competitiveness
 
 We want to know whether our results can beat other approaches on memory, throughput, latency, filtering, traversal, retrieval, mutation and scaling while remaining clean and maintainable.

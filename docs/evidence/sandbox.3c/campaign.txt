@@ -1,0 +1,52 @@
+  Determining projects to restore...
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\Spatial.Core.csproj (in 0.9 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\Spatial.Flow.csproj (in 1 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\Spatial.Wind.csproj (in 1 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\Spatial.Thermal.csproj (in 1 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\Spatial.Reference.csproj (in 1 ms).
+  1 of 6 projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Release\net11.0\Spatial.Wind.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Release\net11.0\Spatial.Thermal.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Release\net11.0\Spatial.Flow.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Release\net11.0\Spatial.Reference.dll
+  Spatial.Benchmarks -> D:\MEGA\Godot Projects\Spatial Engine\benchmarks\Spatial.Benchmarks\bin\Release\net11.0\Spatial.Benchmarks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.27
+PASS wall-fine-0-1
+PASS wall-patch-0-1
+PASS source-coarse-0-1
+PASS source-fine-0-1
+PASS source-patch-1-1
+PASS physical-fine-0-1
+PASS physical-patch-1-1
+PASS distributed-patch-1-1
+PASS distributed-patch-8-1
+PASS distributed-patch-64-1
+PASS distributed-patch-256-1
+PASS source-patch-1-2
+PASS physical-fine-0-2
+PASS physical-patch-1-2
+PASS distributed-patch-1-2
+PASS distributed-patch-8-2
+PASS distributed-patch-64-2
+PASS distributed-patch-256-2
+PASS wall-fine-0-2
+PASS wall-patch-0-2
+PASS source-coarse-0-2
+PASS source-fine-0-2
+PASS distributed-patch-8-3
+PASS distributed-patch-64-3
+PASS distributed-patch-256-3
+PASS wall-fine-0-3
+PASS wall-patch-0-3
+PASS source-coarse-0-3
+PASS source-fine-0-3
+PASS source-patch-1-3
+PASS physical-fine-0-3
+PASS physical-patch-1-3
+PASS distributed-patch-1-3
