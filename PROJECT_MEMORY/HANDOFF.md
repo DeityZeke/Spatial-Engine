@@ -8,9 +8,17 @@ Updated 2026-12-15.
 
 **[Sandbox.4A](../docs/Sandbox.4A.md) accepted at `93c3dbb` with its limitations.** Artificial interruption, neighbor redistribution, competing paths, bounded concentration, explicit rejection, deterministic accumulation, structural coverage, independent observations, reduced beam visits and update latency are supported. Dynamic preparation improved with runtime drift. Geometry-aware interpolation helped off-center stagnation. Early upstream influence helped turns and Blend 2 matched Early 2 on sharp turns. Retain A3, Early 1, Early 2 and Blend 2. No independent merging advantage, integrated speedup, general particle reduction, universal cancellation resolution, physical conservation or downstream recovery established. [4B plan](../docs/Sandbox.4B-plan.md).
 
+**[Sandbox.4B](../docs/Sandbox.4B.md) is complete for review.** Plan `5b09a3c`, tested implementation `ea111ee`. Stop here. No procedural scaling, storage experiment or subsequent checkpoint is authorized.
+
 Mixed-width upper hierarchies and adaptive backing remain research proposals. Broader contributor staging, validation and partitioning remain deferred. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
 ## Last completed work
+
+Open **Wind recovery** or use `-- --continuity`. [Quick start](../docs/Downstream-QuickStart.md). Compare A3 spread off against Blend 2 with 16 m spread. Workshop replay closes at 8 s, reopens at 12 s, blocks the jamb at 16 s, restores it at 20 s and reverses at 24 s. Separate the constrained exchange from the external reservoir. The duct retained 4 m³/s and missed the 8 m doubling target. Post beams went 4 → 256 → 4 with authored recovery. Interpolated Blend 2 freed 288/500 grid releases, equal to interpolated A3. Center stalls and frequent raw fallback persist.
+
+176/176 Release groups, 2,132,448 new assertions, 4,300,438 original checks and matching replays. 15 canonical, five diagnostic and three rendered workers. Maximum workshop geometry plus rebuild 14.76 ms, achieved about 30 Hz under a 60 Hz cap. M dynamic preparation was 5.83–12.38% faster than the better fine control, below the 13.10% gate. No merge or integrated win. Static preparation drifted in 9/15. Dense output still costs 2 MiB per retained array on D. [Evidence](../docs/evidence/sandbox.4b/) · [Deferred directions](FUTURE_RESEARCH.md)
+
+## Earlier checkpoints
 
 **Sandbox.4A** adds **Downstream wind** to the viewer. Compare A3 → Early 1 → Early 2 with raw streaklines and replay the 8 s closure and 12 s reopening. One writer binds retained inputs. The experimental full rebuild preserves still shadows and constant jets. Gap speed rose from 1 to 4 m/s. The ducts rejected 45/49 and 221/225 m³/s. Free A transferred 4 through the gap and 110 outside. Four coarse cancellations trapped 16/80 intermediate sheet points. Interpolation freed off-center probes only. Early 2 and Blend 2 both reduced sharp turns from 668 to 48. Keep these as controls.
 

@@ -1,6 +1,6 @@
 # Adaptive downstream wind propagation
 
-**Research direction.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. [Sandbox.4A results](Sandbox.4A.md) are ready for review. Further experiments require separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. The bounded reference remains experimental. Later behavior and representation choices are open.
+**Research direction.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. [Sandbox.4A](Sandbox.4A.md) is accepted for bounded formation. [Sandbox.4B](Sandbox.4B.md) tests directional continuity, downstream transport and recovery. Its [preregistered plan](Sandbox.4B-plan.md) sets the current experimental boundary. Further experiments require separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. The bounded reference remains experimental. Later behavior and representation choices are open.
 
 The goal is a lightweight, persistent environmental simulation for games. Seek recognizable, reasonably accurate behavior at the lowest complete cost. High-precision computational fluid dynamics is outside this objective. Evaluate candidates in this order.
 
@@ -189,6 +189,20 @@ These are follow-ups to specific findings. Avoid a full matrix or a commitment t
 The [4A amendment](Sandbox.4A-plan.md#a3-u-isolated-lookahead) isolates directional blending from moving a diminishing share of each remaining offer into a neighboring stream before obstruction. Keep upstream anticipation, lateral accessibility and downstream expansion or recovery distances independent. At finer resolutions distinguish physical reach from the computational step cap. [Observed results](Sandbox.4A.md#turning-and-upstream-anticipation) show the two-cell variants tying on sharp turns but differing on travel time. Both retain the coarse cancellations.
 
 Later, test whether longer routes can use spare capacity when the nearest opening saturates. Compare distance, available cross-section, remaining capacity and concentration with bounded deterministic allocation and independent accounting. Opposing contributions can yield a stationary coarse vector. Where interpolation leaves incompatible routes unresolved, consider directional conflict as a trigger for subcell refinement. Keep the signed and packed publication comparison in 4C.
+
+### Sandbox.4B-S — Procedural obstacle and resolution scaling (deferred)
+
+Use the [4B post comparison](Sandbox.4B.md) as a small control. No procedural campaign is authorized. Preregister separate axes of variation so a larger inlet, finer resolution or a denser obstacle pattern cannot masquerade as a change in route efficiency.
+
+| Family | Independent changes and comparisons |
+|---|---|
+| Parallel posts | Vary count, width, gap, depth, height, incoming beam granularity and minimum local detail. Measure retained coarse travel as well as openings and exterior escape. |
+| Checkerboard of cubes and gaps | Vary pattern dimensions, cube size, physical wall dimensions, number of openings, occupied fraction and extrusion depth. In particular hold physical wall size and open fraction fixed while increasing pattern frequency. Look for simultaneous route competition, cancellation, stagnation and subdivision pressure. |
+| Repeated obstacle grids | Compare aligned and staggered rows, starting with 3 × 2, 3 × 3 and 4 × 4, then larger configurable arrangements. |
+| Channels and canyons | Extrude the same post entrances into longer passages. Separate entrance complexity from traversal length. |
+| Repeated splitting and recombination | Separate successive rows by clear reaches of varying length. Track initial, peak and residual beam counts and represented area after every row to distinguish recovery from cumulative fragmentation. |
+
+Repeat fixed physical geometry at different resolutions with comparable physical upstream, lateral and downstream distances. Report computational step caps separately. Compare trajectory continuity, opening flux, cancellation volume, time or distance to equalization, geometric response, memory and complete work per simulated second. Include exact coalescence and forced-fine controls. Preserve equivalent exposure and record externally supplied and removed transport. Only a measured trade-off could justify tolerant merging or an adaptive publication experiment. Keep 4C representation choices independent.
 
 ### Particle-count sensitivity
 
