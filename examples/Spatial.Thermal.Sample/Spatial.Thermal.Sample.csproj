@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ThermalBinaryDirectory)' == ''">
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ThermalBinaryDirectory)' != ''">
+    <Reference Include="Spatial.Core" HintPath="$(ThermalBinaryDirectory)/Spatial.Core.dll" />
+    <Reference Include="Spatial.Thermal" HintPath="$(ThermalBinaryDirectory)/Spatial.Thermal.dll" />
+  </ItemGroup>
+</Project>

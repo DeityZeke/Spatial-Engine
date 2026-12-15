@@ -6,6 +6,7 @@
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
     <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
     <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
     <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
     <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
     <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
@@ -14,6 +15,7 @@
     <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
     <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
     <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
+    <Compile Include="../../fixtures/ThermalSlice.cs" Link="ThermalSlice.cs" />
     <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
     <Compile Include="../../fixtures/SandboxStorage.cs" Link="SandboxStorage.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxDemand.cs" Link="SandboxDemand.cs" />

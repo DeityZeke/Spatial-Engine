@@ -1,0 +1,228 @@
+using Godot;
+using SpatialLab;
+using SpatialLab.Thermal;
+
+internal sealed partial class ThermalLab
+{
+    private readonly HBoxContainer _page;
+    private readonly Slice _plot;
+    private readonly Button _run = new(), _heater = new(), _second = new();
+    private readonly SpinBox _watts = new() { MinValue = 0, MaxValue = 10000, Step = 500, Value = 4000 };
+    private readonly Label _probe = new(), _energy = new(), _status = new(), _location = new();
+    private readonly double[] _slice = new double[64*64];
+    private ThermalField _field = null!;
+    private DomainPoint _cursor, _source;
+    private bool _on, _extra, _running, _dirty;
+    private double _due;
+    private int _ticks;
+    private static readonly Color Text = new("#e3eff6"), Muted = new("#acbfd3"), Accent = new("#73e2d2");
+
+    internal ThermalLab(HBoxContainer page)
+    {
+        _page = page;
+        page.AddThemeConstantOverride("separation",24);
+        _plot = new Slice { Lab=this, SizeFlagsHorizontal=Control.SizeFlags.ExpandFill, MouseDefaultCursorShape=Control.CursorShape.Cross };
+        page.AddChild(_plot);
+        var panel = new VBoxContainer { CustomMinimumSize = new(410,0) };
+        panel.AddThemeConstantOverride("separation",8);
+        page.AddChild(panel);
+        Label("Thermal field",23,Text);
+        Label("Insulated box  ·  1 m cells  ·  No terrain coupling",14,Muted);
+        var time = Row();
+        ActionButton(time,_run,ToggleRun);
+        ActionButton(time,new() { Text = "Step 2 s" },Step);
+        ActionButton(time,new() { Text = "Publish" },() => { _field.Publish(); Refresh(); });
+        ActionButton(time,new() { Text = "Reset" },Reset);
+        Label("20× speed   /   Advance 10 Hz   /   Publish 5 Hz",14,Muted);
+        panel.AddChild(new HSeparator());
+        Label("Heaters",18,Text);
+        var row = Row();
+        ActionButton(row,_heater,ToggleHeater);
+        ActionButton(row,new() { Text = "Move to probe" },Move);
+        row.AddChild(_watts);
+        row.AddChild(new Label { Text = "W" });
+        _watts.ValueChanged += watts => { if (_on) _field.SetPower(1,watts); };
+        ActionButton(Row(),_second,ToggleSecond);
+        Style(_location,14,Muted);
+        panel.AddChild(new HSeparator());
+        Label("Published temperatures",18,Text);
+        Style(_probe,17,Accent);
+        Style(_energy,15,Text);
+        Style(_status,14,Muted);
+        Label("Fixed nonlinear scale   ·   20–32 °C",14,Muted);
+        Label("Click the slice to move the probe.\nThe dashed box marks the 8 m cube average.",14,Muted);
+        Reset();
+
+        HBoxContainer Row()
+        {
+            var r = new HBoxContainer();
+            panel.AddChild(r);
+            return r;
+        }
+        void Style(Label label, int size, Color color)
+        {
+            label.AddThemeColorOverride("font_color",color);
+            label.AddThemeFontSizeOverride("font_size",size);
+            panel.AddChild(label);
+        }
+        void Label(string text, int size, Color color) => Style(new() { Text=text },size,color);
+        static void ActionButton(HBoxContainer r, Button b, Action action)
+        {
+            r.AddChild(b);
+            b.Pressed += action;
+        }
+    }
+
+    private void ToggleRun()
+    {
+        _running = !_running;
+        Refresh();
+    }
+
+    private void Reset()
+    {
+        _running = _extra = false;
+        _ticks = 0;
+        _due = 0;
+        _cursor = _source = ThermalSlice.Left;
+        _field = new(ThermalSlice.Grid(1));
+        _on = false;
+        _watts.Value = 4000;
+        ToggleHeater();
+    }
+
+    private void ToggleHeater()
+    {
+        if (_on) _field.RemoveSource(1);
+        else _field.RegisterSource(1,_source,_watts.Value);
+        _on = !_on;
+        Refresh();
+    }
+
+    private void Move()
+    {
+        _source = _cursor;
+        if (_on) _field.MoveSource(1,_source);
+        Refresh();
+    }
+
+    private void ToggleSecond()
+    {
+        if (_extra) _field.RemoveSource(2);
+        else _field.RegisterSource(2,_cursor,2000);
+        _extra = !_extra;
+        _secondAt = _cursor;
+        Refresh();
+    }
+
+    private DomainPoint _secondAt;
+
+    private void Step()
+    {
+        _running = false;
+        _field.Advance(2);
+        _ticks++;
+        _field.Publish();
+        Refresh();
+    }
+
+    public void Frame(double delta)
+    {
+        if (_running)
+        {
+            _due += delta*10;
+            // Limit work per display frame, carrying every pending advance into later frames.
+            for (int i = 0; i < 8 && _due >= 1; i++)
+            {
+                _due--;
+                _field.Advance(2);
+                if (++_ticks % 2 == 0) _field.Publish();
+                _dirty = true;
+            }
+        }
+        if (_dirty && _page.IsVisibleInTree()) Refresh();
+    }
+
+    private DomainBounds Region()
+    {
+        double x = Math.Clamp(_cursor.X,-28,28), z = Math.Clamp(_cursor.Z,-28,28);
+        return new(new(x-4,_cursor.Y-4,z-4),new(x+4,_cursor.Y+4,z+4));
+    }
+
+    private void Refresh()
+    {
+        _dirty = false;
+        _run.Text = _running ? "Pause" : "Run";
+        _heater.Text = _on ? "Remove A" : "Enable A";
+        _second.Text = _extra ? "Remove B" : "Add B at probe  ·  2,000 W";
+        _location.Text = $"A   X {_source.X:F1}   Z {_source.Z:F1}   ·   {_field.SourceCount} registered";
+        var view = _field.Acquire();
+        ThermalSlice.Prepare(view,_slice);
+        var ledger = view.Measure();
+        _probe.Text = $"Point    {view.Sample(_cursor):F3} °C    /    Box    {view.Average(Region()):F3} °C";
+        _energy.Text = $"Input     {ledger.InjectedJ:N0} J     /     Stored     {ledger.CurrentJ:N0} J\n" +
+            $"Residual   {ledger.ResidualJ:E2} J    ·    Peak   {ledger.MaxCelsius:F3} °C";
+        _status.Text = $"Solver   {_field.SimulationSeconds:F0} s   ·   {_field.Substeps} substeps\n" +
+            $"Published   {view.SimulationSeconds:F0} s   ·   Revision {view.Revision}";
+        _plot.QueueRedraw();
+    }
+
+    private sealed partial class Slice : Control
+    {
+        internal ThermalLab Lab = null!;
+        private static readonly Color[] Palette = [new("#192f50"),new("#147e9a"),new("#35d6c4"),new("#ffe487"),new("#ff9048"),new("#e44255")];
+        private static readonly double[] Stops = [20,20.05,20.25,21,24,32];
+        private Rect2 Area()
+        {
+            float edge = Math.Max(1,Math.Min(Size.X-40,Size.Y-90));
+            return new((Size.X-edge)/2,36,edge,edge);
+        }
+        private static Color Heat(double temperature)
+        {
+            int i = 0;
+            while (i < 4 && temperature > Stops[i+1]) i++;
+            return Palette[i].Lerp(Palette[i+1],(float)Math.Clamp((temperature-Stops[i])/(Stops[i+1]-Stops[i]),0,1));
+        }
+        public override void _GuiInput(InputEvent e)
+        {
+            if (e is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed:true } m) return;
+            var a = Area();
+            if (!a.HasPoint(m.Position)) return;
+            var pos = (m.Position-a.Position)/a.Size * 64;
+            Lab._cursor = new(Math.Floor(pos.X)-31.5,2.5,Math.Floor(pos.Y)-31.5);
+            Lab.Refresh();
+        }
+        public override void _Draw()
+        {
+            var a = Area();
+            float cell = a.Size.X/64;
+            Vector2 At(DomainPoint p) => a.Position+new Vector2((float)p.X+32,(float)p.Z+32)*cell;
+            void Caption(Vector2 p, string title) => DrawString(ThemeDB.FallbackFont,p,title,HorizontalAlignment.Left,-1,14,Text);
+            Caption(a.Position-new Vector2(0,12),$"XZ at Y = 2.5 m    ·    X →   Z ↓    ·    Probe ({Lab._cursor.X:F1}, {Lab._cursor.Z:F1})");
+            for (int z = 0; z < 64; z++)
+            for (int x = 0; x < 64; x++)
+                DrawRect(new(a.Position+new Vector2(x,z)*cell,Vector2.One*(cell+.1f)),Heat(Lab._slice[z*64+x]));
+            for (int i = 0; i <= 64; i+=8)
+            {
+                var line = new Color(1,1,1,i == 32 ? .22f : .08f);
+                DrawLine(a.Position+Vector2.Right*i*cell,a.End-Vector2.Right*(64-i)*cell,line);
+                DrawLine(a.Position+Vector2.Down*i*cell,a.End-Vector2.Down*(64-i)*cell,line);
+            }
+            var box = Lab.Region();
+            var lo = At(box.Min);
+            var hi = At(box.Max);
+            Vector2[] corners = [lo,new(hi.X,lo.Y),hi,new(lo.X,hi.Y)];
+            for (int i = 0; i < 4; i++) DrawDashedLine(corners[i],corners[(i+1)%4],Colors.White,1,4);
+            if (Lab._on) Caption(At(Lab._source)+new Vector2(-16,-11),"A");
+            if (Lab._extra) Caption(At(Lab._secondAt)+new Vector2(7,-11),"B");
+            DrawCircle(At(Lab._cursor),6,Colors.White,false,1.5f);
+            var start = a.Position+new Vector2(0,a.Size.Y+12);
+            for (int i = 0; i < 100; i++)
+                DrawRect(new(start+Vector2.Right*i*a.Size.X/100,new(a.Size.X/100+.2f,10)),
+                    Palette[i/20].Lerp(Palette[i/20+1],(i%20)/20f));
+            for (int i = 0; i < Stops.Length; i++)
+                Caption(start+new Vector2(a.Size.X*i/5-(i == 0 ? 0 : i == 5 ? 52 : 18),30),
+                    i == 5 ? "≥32 °C" : $"{Stops[i]:0.##} °C");
+        }
+    }
+}

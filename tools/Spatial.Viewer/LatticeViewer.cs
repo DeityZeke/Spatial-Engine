@@ -34,12 +34,14 @@ public partial class LatticeViewer : Control
     private Control? _shelterPage;
     private Control? _activeFlowPage;
     private ActiveFlowLab? _activeFlowLab;
+    private ThermalLab? _thermal;
     private SandboxLab? _sandbox;
     private int _x;
     private int _z;
 
     public override void _Process(double delta)
     {
+        _thermal?.Frame(delta);
         if (_windPage?.IsVisibleInTree() == true)
             _windLab?.Frame(delta);
         if (_shelterPage?.IsVisibleInTree() == true)
@@ -64,7 +66,11 @@ public partial class LatticeViewer : Control
         page.AddChild(MakeLabel("SpatialLab", 34, Text));
         page.AddChild(MakeLabel("Spatial index comparison and voxel traversal", 17, Muted));
         var sandboxButton = new Button { Text = "Open interactive sandbox", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        page.AddChild(sandboxButton);
+        var shortcuts = new HBoxContainer();
+        page.AddChild(shortcuts);
+        shortcuts.AddChild(sandboxButton);
+        var thermalButton = new Button { Text = "Open thermal lab" };
+        shortcuts.AddChild(thermalButton);
         sandboxButton.Pressed += OpenSandbox;
         if (OS.GetCmdlineUserArgs().Contains("--sandbox")) Callable.From(OpenSandbox).CallDeferred();
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
@@ -281,6 +287,21 @@ public partial class LatticeViewer : Control
             if (tab == 2) GetActiveFlowLab();
         };
         tabs.TabChanged += tab => { if (tab == 11 && flowTabs.CurrentTab == 0) GetFlowLab(); };
+
+        var thermalPage = new HBoxContainer { Name = "Thermal" };
+        tabs.AddChild(thermalPage);
+        thermalButton.Pressed += () => tabs.CurrentTab = thermalPage.GetIndex();
+        tabs.TabChanged += tab =>
+        {
+            if (tab == thermalPage.GetIndex()) _thermal ??= new ThermalLab(thermalPage);
+        };
+        var thermalArgs = OS.GetCmdlineUserArgs();
+        if (thermalArgs.Contains("--thermal") || thermalArgs.Contains("--verify-thermal"))
+        {
+            tabs.CurrentTab = thermalPage.GetIndex();
+            if (thermalArgs.Contains("--verify-thermal")) Callable.From(() => _thermal!.Verify(tabs)).CallDeferred();
+            return;
+        }
 
         foreach (string argument in OS.GetCmdlineUserArgs())
         {

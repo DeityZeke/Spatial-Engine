@@ -2,6 +2,13 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Thermal two-cell exponential, discrete solution, refinement and equilibrium", ThermalTests.Analytical),
+    ("Thermal persistent, moved, overlapping, adjusted and removed sources", ThermalTests.Sources),
+    ("Thermal decimal gather and partial volume averages", ThermalTests.Independent),
+    ("Thermal monotonicity, symmetry, bounds and sustained conservation", ThermalTests.Stability),
+    ("Thermal matched physical mode at three resolutions", ThermalTests.Resolution),
+    ("Thermal independent cadences, private advances and interrupted batches", ThermalTests.Publication),
+    ("Thermal signed boundaries, invalid requests and source contracts", ThermalTests.Invalid),
     ("Responsive flow interrupted doorway batches and retained dependencies", ResponsiveTests.Door),
     ("Responsive binary proof, uncertain fallback and closest candidate behind gap", ResponsiveTests.Coverage),
     ("Responsive upstream direction, signed boundaries and arbitrary edits", ResponsiveTests.Geometry),

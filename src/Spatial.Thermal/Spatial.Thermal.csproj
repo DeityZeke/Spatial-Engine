@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
+    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+  </ItemGroup>
+</Project>
