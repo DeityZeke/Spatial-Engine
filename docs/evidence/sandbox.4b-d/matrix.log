@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+A 0 512 rays 1956361 calls 1956361
+A 2 512 rays 2215561 calls 2215561
+A a3 512 rays 0 calls 14448
+A blend 512 rays 0 calls 14448
+A plane 512 rays 0 calls 14448
+A local 512 rays 0 calls 14448
+B 0 512 rays 1948575 calls 1948575
+B 2 512 rays 2207775 calls 2207775
+B a3 512 rays 0 calls 881144
+B blend 512 rays 0 calls 881144
+B plane 512 rays 0 calls 881144
+B local 512 rays 0 calls 881144
+C 0 512 rays 1842627 calls 1842627
+C 2 512 rays 2101827 calls 2101827
+C a3 512 rays 0 calls 72240
+C blend 512 rays 0 calls 72240
+C plane 512 rays 0 calls 72240
+C local 512 rays 0 calls 72240
+B 0 512 rays 1948575 calls 1948575
+B 2 512 rays 2207775 calls 2207775
+B raw 512 rays 0 calls 881144
+B internal 512 rays 0 calls 881144
+B split 512 rays 0 calls 881144
+B local 2048 rays 0 calls 881144
+B local 8192 rays 0 calls 881144
+WIND STUDY PASS matrix

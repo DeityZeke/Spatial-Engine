@@ -1,5 +1,11 @@
 # Downstream wind quick start
 
+## Sandbox.4B-D
+
+Launch the viewer with `-- --continuity --local-wind` and look for **4B-D LOCAL**. Compare Blend 2 at 16 m versus spread off and switch between raw cells and interpolation. Omit `--local-wind` for the frozen control. Early 1 and Early 2 retain their original plane algorithm. The workshop viewer still shows the bounded slice with exterior supply disabled. For outdoor evidence from the full signed world see the [activity map](evidence/sandbox.4b-d/terrain.svg) and [report](Sandbox.4B-D.md). Optional `--batch-trails` changes streakline submission only.
+
+For an explicitly open top use `new SweepOptions(Upstream: 2, BlendOnly: true, Spread: 16, Exterior: true) { Local = true }`. A roof blocks local external supply. Set `Exterior: false` for an unsupplied duct or if open-top exposure cannot be assumed.
+
 ## Sandbox.4B
 
 Open **Wind recovery** from the home screen, select **4B Wind recovery** from the original lab, or pass `-- --continuity` to Godot. The view starts with three posts and a horizontal slice. The camera stays fixed in world space when wind reverses. Arrows are raw cell velocities. Brighter warm cells mark faster streams. A gray cell is solid. The thin amber marks are diagnostic tracks.
