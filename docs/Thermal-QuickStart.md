@@ -21,11 +21,32 @@ if (warm.Sample(left) != 21 || readings[0] != 20.9 || readings[1] != 20.1 ||
     later.Average(later.Grid.Bounds) != 20.5 || later.Measure().CurrentJ != 1000)
     throw new InvalidOperationException();
 
-Console.WriteLine("PASS independent thermal reader | 20.9 and 20.1 C | mean 20.5 C | 1000 J retained");
+var world = new OccupancyWorld(new DomainLattice(4,4,4,4));
+var field = new ThermalField(later.Grid, world.Acquire(), new(1000,100), new(4000,50,22));
+field.RegisterSource(1, left, 1000);
+field.Advance(1);
+var air = field.Publish();
+world.StageCell(new(-2,0,0), true);
+field.BindGeometry(world.Publish());
+field.Publish();
+var view = field.Acquire();
+if (air.Sample(left) != 21 || view.Sample(left) != 22 || view.Average(view.Grid.Bounds) != 21 ||
+    view.ExportedJ != 1000 || view.ImportedJ != 8000 || view.Measure().ResidualJ != 0)
+    throw new InvalidOperationException();
+
+Console.WriteLine("PASS independent thermal reader | held air 21 C | replacement 22 C | 8000 J stored");
 ```
 
 The two 1 m cells start at 20 °C. The left cell receives 1,000 J during the first second. After removal, 100 J crosses the shared face in the second interval. Retaining the first view keeps its original reading.
 
-Serialize writer calls. Duplicate registration fails. `MoveSource`, `SetPower` and `RemoveSource` require a registered ID and affect future input only. `Acquire()` returns the last published observation, even during private advances. Bounds include their minimum and exclude their maximum. Boxes must be nonempty and contained, with fractional overlap weighted by volume. Check `Grid.StableSeconds` when choosing an interval. Split requests requiring more than 4,096 substeps. [Model and evidence](Sandbox.3A.md)
+Serialize writer calls. Duplicate registration fails. `MoveSource`, `SetPower` and `RemoveSource` require a registered ID and affect future input only. `Acquire()` returns the last published observation, even during private advances. Bounds include their minimum and exclude their maximum. Boxes must be nonempty and contained, with fractional overlap weighted by volume. Check `field.StableSeconds` after each geometry bind when choosing an interval. Split requests requiring more than 4,096 substeps. [Model and evidence](Sandbox.3A.md)
+
+## Add occupancy
+
+The second field maps known empty and occupied cells to two thermal materials. Arguments are volumetric heat capacity in J/(m³ K), conductivity in W/(m K) and optional incoming temperature in °C (default 20). Existing material starts at the initial field temperature. At placement, 1,000 J leaves with the warm air and 8,000 J enters with the block. The heater stays registered. The old view still uses the old capacity.
+
+Call `BindGeometry(world.Acquire())` at the chosen reconciliation boundary. It sees final published differences only. Pass `new ThermalPartition(0)` as the second argument to insulate an interior plane at x = 0 in a grid spanning that coordinate. Keep supplying it on each bind while closed. An optional opening uses lower and upper Y, then lower and upper Z in metres. Omit the partition to transmit. Publish even for paused edits. The grid describes the homogeneous control. Use `view.CapacityAt(point)` for mapped readings.
+
+Use 1 m isotropic occupancy. All cells in a 2 or 4 m thermal cube must agree. Mixed and unavailable coverage throw before mutation. [Geometry tests and interactive instructions](Sandbox.3B.md)
 
 Run `dotnet run --project examples/Spatial.Thermal.Sample -c Release` or use [independent binary verification](../scripts/Check-Thermal.ps1).

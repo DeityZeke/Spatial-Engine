@@ -16,6 +16,7 @@
     <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
     <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
     <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
+    <Compile Include="../../fixtures/ThermalSlab.cs" Link="ThermalSlab.cs" />
     <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
     <Compile Include="../../fixtures/ComparisonWorld.cs" Link="ComparisonWorld.cs" />
     <Compile Include="../../fixtures/LabScenario.cs" Link="LabScenario.cs" />

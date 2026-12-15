@@ -16,4 +16,17 @@ if (warm.Sample(left) != 21 || readings[0] != 20.9 || readings[1] != 20.1 ||
     later.Average(later.Grid.Bounds) != 20.5 || later.Measure().CurrentJ != 1000)
     throw new InvalidOperationException();
 
-Console.WriteLine("PASS independent thermal reader | 20.9 and 20.1 C | mean 20.5 C | 1000 J retained");
+var world = new OccupancyWorld(new DomainLattice(4,4,4,4));
+var field = new ThermalField(later.Grid, world.Acquire(), new(1000,100), new(4000,50,22));
+field.RegisterSource(1, left, 1000);
+field.Advance(1);
+var air = field.Publish();
+world.StageCell(new(-2,0,0), true);
+field.BindGeometry(world.Publish());
+field.Publish();
+var view = field.Acquire();
+if (air.Sample(left) != 21 || view.Sample(left) != 22 || view.Average(view.Grid.Bounds) != 21 ||
+    view.ExportedJ != 1000 || view.ImportedJ != 8000 || view.Measure().ResidualJ != 0)
+    throw new InvalidOperationException();
+
+Console.WriteLine("PASS independent thermal reader | held air 21 C | replacement 22 C | 8000 J stored");

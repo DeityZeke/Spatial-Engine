@@ -2,6 +2,12 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Material mapping, aligned solids, mixed and unavailable coverage", ThermalTests.Mapping),
+    ("Material exchange, heterogeneous stability, exponential and equilibrium", ThermalTests.Pair),
+    ("Thermal partition, door width, offset and reclosure", ThermalTests.Doors),
+    ("Thermal geometry ledger, coherence and retained capacities", ThermalTests.Binding),
+    ("Thermal sustained independent geometry and source ledger", ThermalTests.Transfers),
+    ("Thermal matched source support, resolution and physical coefficients", ThermalTests.Localized),
     ("Thermal two-cell exponential, discrete solution, refinement and equilibrium", ThermalTests.Analytical),
     ("Thermal persistent, moved, overlapping, adjusted and removed sources", ThermalTests.Sources),
     ("Thermal decimal gather and partial volume averages", ThermalTests.Independent),

@@ -2,7 +2,7 @@ using System.Text.Json;
 using SpatialLab;
 using SpatialLab.Thermal;
 
-internal static class ThermalTests
+internal static partial class ThermalTests
 {
     private static void Save(string file, object result)
     {
@@ -27,7 +27,8 @@ internal static class ThermalTests
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)
         {
-            double term = (view.Sample(g.Center(x,y,z))-20)*g.Capacity;
+            var position = g.Center(x,y,z);
+            double term = (view.Sample(position)-20)*view.CapacityAt(position);
             double next = sum+term;
             compensation += Math.Abs(sum) >= Math.Abs(term) ? (sum-next)+term : (term-next)+sum;
             sum = next;

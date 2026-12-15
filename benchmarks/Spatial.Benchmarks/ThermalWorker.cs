@@ -205,7 +205,7 @@ internal sealed class ThermalWorker
         return moves;
     }
 
-    private static object Bulk(int count, Action<int> operation)
+    internal static object Bulk(int count, Action<int> operation)
     {
         var us = new double[7];
         var bytes = new long[7];

@@ -3,7 +3,9 @@ namespace SpatialLab.Thermal;
 public readonly record struct ThermalBalance(double InitialJ, double InjectedJ, double BoundaryJ, double CurrentJ,
     double MinCelsius, double MaxCelsius)
 {
-    public double ExpectedJ => InitialJ + InjectedJ + BoundaryJ;
+    public double ImportedJ { get; init; }
+    public double ExportedJ { get; init; }
+    public double ExpectedJ => InitialJ + InjectedJ + ImportedJ - ExportedJ + BoundaryJ;
     public double ResidualJ => CurrentJ - ExpectedJ;
     public double AbsoluteErrorJ => Math.Abs(ResidualJ);
     public double? RelativeError => ExpectedJ == 0 ? null : AbsoluteErrorJ / Math.Abs(ExpectedJ);
@@ -13,6 +15,11 @@ public readonly record struct ThermalBalance(double InitialJ, double InjectedJ, 
 public sealed class ThermalView
 {
     private readonly double[] _energy;
+    private readonly double[]? _capacity;
+    public long? GeometryRevision { get; }
+    public ThermalPartition? Partition { get; }
+    public double ImportedJ { get; }
+    public double ExportedJ { get; }
     public ThermalGrid Grid { get; }
     public long Revision { get; }
     public double SimulationSeconds { get; }
@@ -20,9 +27,15 @@ public sealed class ThermalView
     public double InitialJ { get; }
     public double InjectedJ { get; }
 
-    internal ThermalView(ThermalGrid grid, double[] energy, long revision, double seconds, long steps, double initial, double injected)
+    internal ThermalView(ThermalGrid grid, double[] energy, long revision, double seconds, long steps, double initial, double injected,
+        ThermalMap? map, double imported, double exported)
     {
         Grid = grid;
+        _capacity = map?.Capacity;
+        GeometryRevision = map?.Geometry.Revision;
+        Partition = map?.Partition;
+        ImportedJ = imported;
+        ExportedJ = exported;
         _energy = (double[])energy.Clone();
         Revision = revision;
         SimulationSeconds = seconds;
@@ -31,8 +44,13 @@ public sealed class ThermalView
         InjectedJ = injected;
     }
 
-    private double Celsius(double energy) => ThermalGrid.ReferenceCelsius + energy / Grid.Capacity;
-    public double Sample(DomainPoint position) => Celsius(_energy[Grid.Locate(position)]);
+    private double Offset(int i) => _energy[i] / (_capacity?[i] ?? Grid.Capacity);
+    public double Sample(DomainPoint position) => ThermalGrid.ReferenceCelsius + Offset(Grid.Locate(position));
+    public double CapacityAt(DomainPoint position)
+    {
+        int i = Grid.Locate(position);
+        return _capacity?[i] ?? Grid.Capacity;
+    }
 
     public void SamplePositions(ReadOnlySpan<DomainPoint> positions, Span<double> results)
     {
@@ -61,10 +79,10 @@ public sealed class ThermalView
         {
             double w = Fraction(origin.X + (long)x*h, a.X,b.X) * Fraction(origin.Y + (long)y*h, a.Y,b.Y)
                 * Fraction(origin.Z + (long)z*h, a.Z,b.Z);
-            sum += _energy[Grid.Index(x,y,z)] * w;
+            sum += Offset(Grid.Index(x,y,z)) * w;
             weight += w;
         }
-        return Celsius(sum/weight);
+        return ThermalGrid.ReferenceCelsius + sum/weight;
 
         double Fraction(double start, double low, double high) =>
             (Math.Min(start + h,high) - Math.Max(start,low)) / (high-low);
@@ -74,15 +92,18 @@ public sealed class ThermalView
     public ThermalBalance Measure()
     {
         double total = 0, correction = 0, min = double.PositiveInfinity, max = double.NegativeInfinity;
-        foreach (double energy in _energy)
+        for (int i = 0; i < _energy.Length; i++)
         {
+            double energy = _energy[i];
+            double t = ThermalGrid.ReferenceCelsius + Offset(i);
             double term = energy - correction;
             double next = total + term;
             correction = (next - total) - term;
             total = next;
-            min = Math.Min(min,energy);
-            max = Math.Max(max,energy);
+            min = Math.Min(min,t);
+            max = Math.Max(max,t);
         }
-        return new(InitialJ, InjectedJ, 0, total, Celsius(min), Celsius(max));
+        return new(InitialJ, InjectedJ, 0, total, min, max)
+            { ImportedJ = ImportedJ, ExportedJ = ExportedJ };
     }
 }

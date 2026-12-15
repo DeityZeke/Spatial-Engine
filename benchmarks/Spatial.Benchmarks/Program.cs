@@ -4,6 +4,12 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using SpatialLab;
 
+if (args is ["sandbox.3b", ..])
+{
+    MaterialWorker.Run(args);
+    return;
+}
+
 if (args is ["sandbox.3a", ..])
 {
     ThermalWorker.Run(args);
