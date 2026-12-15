@@ -212,6 +212,30 @@ Use the [4B post comparison](Sandbox.4B.md) as a small control. No procedural ca
 
 Repeat fixed physical geometry at different resolutions with comparable physical upstream, lateral and downstream distances. Report computational step caps separately. Compare trajectory continuity, opening flux, cancellation volume, time or distance to equalization, geometric response, memory and complete work per simulated second. Include exact coalescence and forced-fine controls. Preserve equivalent exposure and record externally supplied and removed transport. Only a measured trade-off could justify tolerant merging or an adaptive publication experiment. Keep 4C representation choices independent.
 
+#### Deterministic large-world forest experiment
+
+Required in Sandbox.4B-S. Can adaptive wind travel through thousands of successive obstacles at bounded practical cost while preserving believable local shelter, opening flow and recovery? The [4B-R repeated-obstacle control](Sandbox.4B-R-repeat.md) isolates structural ownership. Environmental propagation requires its own measurements.
+
+Use deterministic seeds, stable tree identities and reproducible edit logs. Save generator parameters, occupied coverage and actual intersected obstacle counts. Grow nested prefixes so extending the forest preserves the existing geometry. Compare independent changes to the following dimensions.
+
+| Dimension | Controlled comparison |
+|---|---|
+| Width | Vary transverse span at fixed height, depth and density. Record inlet population. |
+| Height | Vary vertical span at fixed width and forest depth. Preserve canopy elevations. |
+| Traversal depth | Fix the cross-section, direction, resolution and incoming footprints while increasing the number of successive rows through thousands of obstacles. Include matched empty distances. |
+| Population and density | Sweep count within fixed bounds, then scale bounds at fixed density. Record overlap separately. |
+| Geometry complexity | Change trunks, branching and canopy detail separately with matched placement and measured projected blockage. |
+| Distribution | Compare aligned, staggered, seeded random and clustered arrangements at matched population. |
+| Minimum granularity | Hold physical geometry and interaction distances fixed. Record finest representable cross-section and lost detail. |
+| Forest and clearings | Alternate stands and clear gaps. Vary gap length and number of transitions independently. |
+| Established forest edits | Add, remove and restore individual trees and canopy patches after a stable baseline. Check current and retained observations. |
+
+Include adverse offsets that repeatedly expose fresh fine edges, alternating thin gaps and persistent occlusion. Record active and peak populations at every row and clearing, total generated beams and visits, splits, merges, terminations, remaining fragmentation, geometry calls and memory high water. Distinguish a stable plateau, continued growth, saturation at finest resolution and actual recovery. A drop caused by termination does not prove merging. Compare against the fixed inlet and record transmitted, lost and unresolved coverage.
+
+Before large runs, preregister numeric limits for memory, active and generated beams, elapsed time and work per update. Estimate worst-case storage before allocation and stop with an explicit incomplete result at the limit. Use bounded pilots and avoid impractical dense volumes. Where needed, measure streaming structural traversal separately from dense field construction and immutable publication. Report structural-only reach separately from the largest complete environmental run.
+
+Measure total wall and CPU cost, peak and retained memory, occupancy work, redistribution, beam management and publication independently, identifying nested timings. Pair costs with local wake, shelter, opening and recovery measurements against feasible fine controls. Keep regional vegetation density, directional permeability, coarse forest attenuation, geometry-aware aggregate response, consumer-driven exceptional refinement, runtime active-beam budgets, bounded working sets and graceful approximation under resource pressure as future investigations. Safety stops in the experiment confer no approximation policy.
+
 ### Particle-count sensitivity
 
 After fixing the wind field, compare **128, 512, 2,048 and 8,192** diagnostic points, optionally **32,768** as a denser sampling reference. Use nested deterministic releases with matched spatial and temporal coverage. Declare whether counts denote total releases or concurrent points and log both, plus actual particle steps. Hold duration, cameras and field updates fixed. Compare processing cost, opening concentration, downstream distributions, measurement stability and visual quality together. Normalize fractions by release cohort.
