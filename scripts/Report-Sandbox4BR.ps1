@@ -12,6 +12,9 @@ function Get-Median($values){
 }
 function Get-Total($values){($values |Measure-Object -Sum).Sum}
 function Get-Ratio($a,$b){ if($b){$a/$b} }
+function Format-Area($units,$inlet){
+    ([double]$units*256/$inlet).ToString('G17',[Globalization.CultureInfo]::InvariantCulture)
+}
 $cases=Read-Data cases
 $summary=foreach($r in $cases){
     $c=$r.c
@@ -21,10 +24,17 @@ $summary=foreach($r in $cases){
         uniformAnalytical=$r.uniform;expectedLeaves=$expected;observedLeaves=$c.Leaves;incoming=$c.Incoming
         active=$c.Active;peak=$c.Peak;records=$c.Generated;retiredParents=$c.Splits;terminal=$c.Terminals
         depth=$c.Depth;visits=$c.Visits;classifications=$c.Classifications;fine=$c.Reads;passes=$c.Passes
-        mixed=$c.Mixed;openM2=256*$c.Open/$r.uniform;blockedM2=256*$c.Blocked/$r.uniform
-        unresolvedM2=256*$c.Unknown/$r.uniform;nodeBytes=$c.PeakBytes;arenaBytes=$r.capacity}
+        mixed=$c.Mixed;openUnits=$c.Open;blockedUnits=$c.Blocked;unknownUnits=$c.Unknown
+        openM2=Format-Area $c.Open $r.uniform;blockedM2=Format-Area $c.Blocked $r.uniform
+        unresolvedM2=Format-Area $c.Unknown $r.uniform;nodeBytes=$c.PeakBytes;arenaBytes=$r.capacity}
 }
 Save-Data structural $summary
+foreach($r in Import-Csv "$out/structural.csv"){
+    if(([long]$r.openUnits+[long]$r.blockedUnits+[long]$r.unknownUnits) -ne [long]$r.uniformAnalytical -or
+        ([double]$r.openM2+[double]$r.blockedM2+[double]$r.unresolvedM2) -ne 256){
+        throw "Area export mismatch $($r.name)"
+    }
+}
 $series=foreach($r in $cases |Where-Object {$_.key -match '^single-\d+$' -and $_.f -gt 1}){
     $steps=Read-Data "$($r.key)-$($r.f)"
     $splits=@($steps|Where-Object Kind -eq 'split')
@@ -34,7 +44,7 @@ $series=foreach($r in $cases |Where-Object {$_.key -match '^single-\d+$' -and $_
         $mixed=@($direct|Where-Object Kind -eq 'split').Count
         $terminal=@($direct|Where-Object Kind -eq 'block').Count
         [pscustomobject]@{bits=$r.Bits;factor=$r.f;depth=$s.Level+1;parent=$s.Id;first=$s.FirstChild;last=$last-1
-            sideM=$s.Side*16/$r.N/$r.f;parentM2=$s.Area*256/$r.uniform;children=$s.Children;retired=1
+            sideM=$s.Side*16/$r.N/$r.f;parentM2=Format-Area $s.Area $r.uniform;children=$s.Children;retired=1
             homogeneous=$s.Children-$mixed-$terminal;mixed=$mixed;terminal=$terminal
             expected=1+($s.Level+1)*($s.Children-1);observed=$s.Active;afterDirectTerminal=$s.Active-$terminal
             queriesAtSplit=$s.Queries;visitsAtSplit=$s.Visits;bytesAtSplit=$s.Bytes;records=$s.Records}

@@ -1,0 +1,90 @@
+PASS 4B 2132448 assertions
+Archived 4B replay matched
+176/176 groups passed.
+PASS downstream 4300438 checks
+Archived 4A replay matched
+
+PASS responsive doorway transitions
+PASS Sandbox.1A 28 checks
+
+PASS responsive doorway transitions
+PASS Sandbox.1A 28 checks
+
+PASS responsive doorway transitions
+PASS Sandbox.1A 28 checks
+OpenGL API 3.3.0 NVIDIA 621.24 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+PASS responsive doorway transitions
+PASS Sandbox.1A 32 checks
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.24 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+PASS responsive expanded remote edit, 192 queries and return
+PASS Sandbox.1B compact 368119 points, 7 destinations, 6 seam edit pairs and remote reentry
+PASS Independent public readers observe coherent revisions during publication
+176/176 groups passed.
+R18 PASS
+R24 PASS
+AHFF0 PASS
+Response PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+[  66% ] loading_editor_layout | Loading plugin window layout...
+[  83% ] loading_editor_layout | Editor layout ready.
+[ DONE ] loading_editor_layout
+
+[ DONE ] dotnet_build_project
+
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+VIEWER PASS: occupancy, independent wind, shelter, directional and integrated scenes on fixture 0x4CBD1164F5BCAE0E.
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+AHFF VIEWER PASS: configurations, signed samples, views and ownership.
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+AHFF LOCAL VIEWER PASS: operations, coverage, replacement, layers and retained views.
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+AHFF ACTIVE VIEWER PASS: staged evolution, movement, retained observations and tracers.
+  Determining projects to restore...
+  Restored D:\MEGA\Godot Projects\Spatial Engine\artifacts\refine-reg-thermal\independent\ThermalExample.csproj (in 0.4 ms).
+  ThermalExample -> D:\MEGA\Godot Projects\Spatial Engine\artifacts\refine-reg-thermal\independent\bin\Release\net11.0\ThermalExample.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.13
+PASS independent thermal reader | dense and locally refined | 8000 J stored
+  Determining projects to restore...
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\Spatial.Flow.csproj (in 1 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\Spatial.Reference.csproj (in 1 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\Spatial.Wind.csproj (in 1 ms).
+  Restored D:\MEGA\Godot Projects\Spatial Engine\tools\Spatial.Viewer\Spatial.Viewer.csproj (in 35 ms).
+  2 of 6 projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Debug\net11.0\Spatial.Core.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Debug\net11.0\Spatial.Reference.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Debug\net11.0\Spatial.Flow.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Debug\net11.0\Spatial.Wind.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Debug\net11.0\Spatial.Thermal.dll
+  Spatial.Viewer -> D:\MEGA\Godot Projects\Spatial Engine\tools\Spatial.Viewer\.godot\mono\temp\bin\Debug\Spatial.Viewer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.30
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+THERMAL PASS: original, partition, passage, reclosure, material edits, local refinement, merge, reset and return
+OpenGL API 3.3.0 NVIDIA 621.24 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+THERMAL PASS: original, partition, passage, reclosure, material edits, local refinement, merge, reset and return
+WIND STUDY PASS local-check
+RECOVERY PASS headless
+RECOVERY PASS rendered
+PASS local 4515650 assertions
+PASS local attribution 5538 assertions
+Archived 4B-D replay matched

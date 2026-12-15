@@ -1,0 +1,20 @@
+﻿<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='412' font-family='Segoe UI, sans-serif' font-size='16' fill='#1b394a'>
+<rect width='100%' height='100%' fill='#f3f8fa'/><text x='30' y='40' font-size='24' font-weight='bold'>Elapsed microseconds per traversal</text>
+<text x='30' y='72'>Median of three round medians. Labels give binary depth in bits. See verdicts.csv for noise gates.</text>
+<text x='30' y='106' fill='#1465a7'>Binary</text><text x='125' y='106' fill='#ab4f14'>Wide</text>
+<text x='30' y='148'>cluster-6</text>
+<rect x='210' y='125' height='15' width='270.07' fill='#1465a7'/><text x='489.07' y='139'>5.784</text>
+<rect x='210' y='144' height='15' width='618.81' fill='#ab4f14'/><text x='837.81' y='158'>13.253</text>
+<text x='30' y='200'>single-14</text>
+<rect x='210' y='177' height='15' width='180.46' fill='#1465a7'/><text x='399.46' y='191'>3.865</text>
+<rect x='210' y='196' height='15' width='463.56' fill='#ab4f14'/><text x='682.56' y='210'>9.928</text>
+<text x='30' y='252'>broad-4</text>
+<rect x='210' y='229' height='15' width='74.94' fill='#1465a7'/><text x='293.94' y='243'>1.605</text>
+<rect x='210' y='248' height='15' width='69.2' fill='#ab4f14'/><text x='288.2' y='262'>1.482</text>
+<text x='30' y='304'>scatter-6</text>
+<rect x='210' y='281' height='15' width='308.68' fill='#1465a7'/><text x='527.68' y='295'>6.611</text>
+<rect x='210' y='300' height='15' width='645' fill='#ab4f14'/><text x='864' y='314'>13.814</text>
+<text x='30' y='356'>single-6</text>
+<rect x='210' y='333' height='15' width='78.86' fill='#1465a7'/><text x='297.86' y='347'>1.689</text>
+<rect x='210' y='352' height='15' width='196.39' fill='#ab4f14'/><text x='415.39' y='366'>4.206</text>
+</svg>
