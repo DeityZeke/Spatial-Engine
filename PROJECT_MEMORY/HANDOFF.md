@@ -10,7 +10,7 @@ Updated 2026-12-15.
 
 **[Sandbox.4B](../docs/Sandbox.4B.md) and its [original-world supplement](../docs/Sandbox.4B-Original.md) accepted at `4132969` with limitations.** Bounded formation, internal transverse exchange, explicit external accounting, obstruction, sampling, fragmentation and conditional recombination are supported. Upstream influence helps continuity and interpolation reduces stagnant volume but cancellation persists. Duct expansion missed doubling. Post recombination depended on external restoration. Dense floats remain a useful reference with condensation potential. No adaptive or merge performance win, sustained 60 FPS, pressure model or general physical conservation established. Terrain disabled both plane-wide anticipation and exterior recovery in the partial original replay.
 
-**[Sandbox.4B-D](../docs/Sandbox.4B-D.md) complete for review. Stop here.** Local eligibility is opt-in. Keep frozen controls and existing defaults. No scaling, sampler change, storage campaign or 4C authorized.
+**[Sandbox.4B-D](../docs/Sandbox.4B-D.md) accepted at `2ea281b` with limitations.** Local eligibility is opt-in. Keep frozen controls and existing defaults. Only [4B-R](../docs/Sandbox.4B-R-plan.md) is authorized. No procedural scaling, sampler change, storage campaign or 4C authorized.
 
 Mixed-width upper hierarchies and adaptive backing remain research proposals. Broader contributor staging, validation and partitioning remain deferred. The external baseline and runtime dependency inventory remain independent research tasks. [Research agenda](FUTURE_RESEARCH.md) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 
