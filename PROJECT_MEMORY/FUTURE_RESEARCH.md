@@ -26,7 +26,7 @@ Keep dense geometry preparation and per-frame streaming budgets deferred until a
 
 [Sandbox.2](../docs/Sandbox.2.md) was accepted at `bd89e13`. It tests direct read-only upstream shelter over independently published inputs. Keep exact repeated rays separate from repeated cells or barriers. Revisit preparation only for measured repetition and a meaningful cost. Keep manual ownership of retained observations.
 
-[Adaptive downstream wind propagation](../docs/ADAPTIVE_DOWNSTREAM_WIND.md) is an unimplemented proposal only. Weighted incoming area, geometry-driven refinement, boundary redistribution, funneling, recovery and invalidation all need verification. Preserve direct sampling. The canonical 7 × 7 wall separates duct and exterior escape, including neighborhood interruption, bounded accessibility propagation, beam coalescence, expansion and order independence.
+Preserve direct shelter as a control for the [proposed downstream experiment](#environmental-research-sequence). Existing tracers wrap and can cross walls. Their visual behavior cannot verify obstruction.
 
 ### Sandbox.3A — Dense thermal reference
 
@@ -40,13 +40,24 @@ Keep dense geometry preparation and per-frame streaming budgets deferred until a
 
 [Results](../docs/Sandbox.3C.md) support structural and fixed fine detail in a coarse field. Each field can choose its own resolution independent of maximum address depth, simulation, observation and publication rates. Retain meaningful variation during condensation. One fixed source patch conserved energy but missed the mean and profile targets. The conventional representation sufficed for structure. No deeper tree requirement emerged.
 
-After acceptance the intended next environmental investigation is [adaptive downstream wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md), beginning with the canonical 7 × 7 wall. Carry represented area once, accumulate contributions deterministically, test resolution artifacts and measure downstream invalidation. Thermal symmetry supplies no directional flow law.
+Carry represented area once, accumulate contributions deterministically, test resolution artifacts and measure downstream invalidation in any wind comparison. Thermal symmetry supplies no directional flow law.
 
 Defer gradient-driven refinement, deeper nesting, independent substeps, activation and sleeping, sparse thermal storage and dirty publication until specific accuracy or cost constraints warrant them. Preserve the original questions about 4³ alignment, analytical backgrounds, local departures and condensation. A diagnostic threshold cannot justify dropping transfers.
 
-Further experiments require separate authorization.
+### Environmental research sequence
 
-The longer-term aim is a persistent, environmentally reactive world with independent spatial consumers, representations, resolutions and simulation and publication rates. After bounded heat diffusion, a later experiment could examine smoke transported by wind and affected by heat and geometry. Other questions include water and conservation, weather, material transmission, light and sound, overlapping semantic volumes, connectivity, analytical time dependence and sparse local deviations. Separate authority, analytical background, spatial evidence, evolving deviations and consumer preparation. Test spatial and temporal response, equilibrium, stability, conservation where applicable, accuracy against higher-fidelity references and complete amortized tick cost. Extract shared mechanisms only from demonstrated independent needs. No additional consumer is authorized.
+Provisional order only. Further experiments require separate authorization. Keep the [downstream wind proposal](../docs/ADAPTIVE_DOWNSTREAM_WIND.md) as the single experiment design.
+
+1. **Sandbox.3C** is complete for review. Retain dense thermal controls and optional local fine detail.
+2. **[Adaptive downstream wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#first-bounded-experiment)** follows acceptance. Start with floating-point propagation, bounded neighborhood influence, coalescence, expansion and passive tracers. Separate duct and exterior escape at the 7 × 7 wall. Replay the workshop door. Check raw wind and attempted crossings before correction, then compare plume distributions and separate field, publication and transport delays.
+3. **[Wind publication](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#subsequent-representation-experiment)** compares floating point, signed components and a packed prevailing-relative record on the same responses. Keep working values in floating point. [Particle-count sensitivity](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#particle-count-sensitivity) and other optional investigations depend on measured needs.
+4. **Thermal advection** needs a transported quantity and its own energy ledger. Tracer paths can help validate routing.
+5. **[Persistent environmental smoke](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#future-environmental-integration)** would evolve independently of cosmetic particles and require field-level transport checks.
+6. **Workshop integration** would combine heat, smoke, chimney and doorway ventilation and exterior wind. Establish buoyancy, draft and conservation requirements before relying on these effects.
+
+### Other research priorities
+
+The longer-term aim is a persistent, environmentally reactive world with independent spatial consumers, representations, resolutions and simulation and publication rates. Other questions include water and conservation, weather, material transmission, light and sound, overlapping semantic volumes, connectivity, analytical time dependence and sparse local deviations. Separate authority, analytical background, spatial evidence, evolving deviations and consumer preparation. Test spatial and temporal response, equilibrium, stability, conservation where applicable, accuracy against higher-fidelity references and complete amortized tick cost. Extract shared mechanisms only from demonstrated independent needs. No additional consumer is authorized.
 
 Plan one comparison against an independently developed external implementation. Use fixed workloads and SpatialLab configurations, and state resolution, output fidelity, validation and read-view ownership on both sides. Keep its results distinct from the project's conventional controls. Maintain automated headless verification and inventory runtime reachability before removing historical or experimental implementations. These priorities run alongside the sandbox work. [Comparison principles](../SPATIALLAB_DESIGN_REFERENCE.md#132-comparative-evidence) · [Experiment dispositions](EXPERIMENT_DISPOSITIONS.md)
 

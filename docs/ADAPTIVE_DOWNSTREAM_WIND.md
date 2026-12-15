@@ -1,54 +1,222 @@
 # Adaptive downstream wind propagation
 
-**Unimplemented research proposal.** No acceptance, promotion or authorization to implement. [Sandbox.2](Sandbox.2.md) remains the direct upstream shelter control.
+**Research proposal only.** [Sandbox.3C](Sandbox.3C.md) awaits acceptance review. The next proposed experiment needs separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. No routing rule, encoding, storage hierarchy or performance gain is established.
 
-## Question
+The goal is a lightweight, persistent environmental simulation for games. Seek recognizable, reasonably accurate behavior at the lowest complete cost. High-precision computational fluid dynamics is outside this objective. Evaluate candidates in this order.
 
-Can a bounded region prepare downstream wind by spending most work on encountered geometry and active influence? Start with a coarse partition of the incoming wind-facing cross-section. Carry a finite beam or weighted area through each crossing so subdivision preserves represented input. Refine only intersected portions that need detail. Avoid launching a ray per child independent of coverage.
+1. **Structural correctness.** Exclude flow through sealed geometry and invalid diagonal corner cuts. Respect unavailable coverage. Bound propagation, amplification and the lifetime of invalidated answers. Require stable, deterministic results within declared tolerances.
+2. **Behavioral plausibility.** Look for shelter, deflection, convergence toward openings, concentration through narrow passages, downstream expansion, gradual equalization, dissipation of disturbances and recognizable responses to edits.
+3. **Numerical precision.** Measure the errors that remain. Approximate redistribution, slower updates, quantization, interpolation and temporal smoothing are eligible only within the preceding gates and consumer requirements.
 
-| Region evidence | Candidate behavior |
+**Evidence and limits**
+
+[Sandbox.2](Sandbox.2.md) supplies the direct upstream shelter control. A proved hit within its 8 m horizontal query scales horizontal velocity by 0.25. An unresolved query preserves the input with `Resolved=false`. This read-only response establishes neither redirection nor transport. Compare only overlapping semantics and identify deliberate differences. Keep [R2 wind](R2.4.md) independently usable.
+
+[AHFF.0](AHFF.0.md) compared prevailing encodings. [AHFF.1](AHFF.1.md) supports sparse authored additions and absolute overrides. [AHFF.3A](AHFF.3A.md) orders overlapping source contributions and publishes immutable observations. [Cadence tests](AHFF.3A-E.md) found trajectory differences with less frequent publication. These are controls for ownership, sampling and freshness. None validates a downstream flow law. Sandbox.3C preserved integrated thermal exchanges while missing local accuracy targets in a source fixture. Check wind profiles separately from integrated transport.
+
+## First bounded experiment
+
+Start with floating-point propagation and publication, two principal fixtures and a small passive tracer diagnostic. Keep the reference independent of [WSVT](WSVT.0.md) choices. Use one preregistered tracer population. Leave encoding, count sweeps and additional scenes for later decisions.
+
+### What travels and what a consumer reads
+
+**Transient state** can include beam direction and velocity, represented cross-sectional area, incoming contributions, accessibility and redistribution weights, accumulated influence, pending outgoing paths, flux accounts and relaxation values. Keep routing arithmetic, accumulation and evolving values in floating point. Never repeatedly snap intermediate directions to a codebook.
+
+**Published wind** gives an independent consumer the resultant velocity and applicable coverage at a position or over a defined region. Declare the support of a region answer. Several arrivals can contribute to one value. Publish a coherent observation tied to the applicable geometry, prevailing field, sources and time. Held observations retain their original inputs. Temporary paths and weights need not survive publication. In the later encoding comparison, quantize only at this boundary.
+
+### Adaptive traversal and interaction
+
+Partition the incoming wind-facing cross-section coarsely. Carry finite beams or weighted areas through crossings. Subdivide only affected intersections. For example, four 8 × 8 m children replace one 16 × 16 m beam and together represent 256 m². Count that input once. Check weight at split and recombination, continuity across resolution changes and directional openness. Equal solid fractions can hide different connectivity, including a complete wall.
+
+| Evidence | Candidate action |
 |---|---|
-| Fully empty | Continue coarsely while the beam and applicable direction remain valid. |
-| Fully solid | End blocked forward motion and resolve boundary influence without descent. |
-| Mixed | Refine affected intersections to a chosen logical depth. At the limit declare approximation or uncertainty. |
-| Unavailable | Keep explicit unresolved coverage. |
+| Fully empty | Advance coarsely only with valid direction, proved clearance of the swept footprint and relevant halo, and no pending interaction. |
+| Fully solid | End blocked forward motion without descent and resolve boundary influence. |
+| Mixed | Refine affected portions to a declared logical limit. Identify any approximation there. Leave unproved connectivity unresolved. |
+| Unavailable | Propagate uncertainty to dependent answers. Never assume a route is clear. |
 
-Test conservation of weight on splitting and recombination, continuity at resolution changes and directional openness. Equal solid fractions can hide different connectivity. A partly occupied tile can contain a complete wall.
+For axis-aligned travel, inspect two 3 × 3 planes centered here and one step forward. Pair the center, four tangent and four diagonal neighbors as open→open, open→blocked, blocked→open, blocked→blocked or unresolved. A clear center can have blocked neighbors. Compare direct probes with two 9-bit occupancy windows (18 bits total) or a 27-bit 3³ mask, each with separate availability evidence. Charge halo acquisition and brick and root crossings. Start with six face routes and continuous velocity. Diagonal observations alone cannot authorize movement through a corner.
 
-## Boundary and gap hypotheses
+At a wall, inspect open tangent neighbors above, below and to either side. Compare simple weights to one bounded forward-clearance probe per candidate along the original direction. Avoid recursive lookahead. A gap may initially carry little flow while a blocked face receives substantial input. Keep route accessibility separate from incoming flow. Test bounded neighbor influence so competing openings and exterior routes can share arrivals. Wide walls may cause stagnation, connected corners may allow wrapping and sealed pockets must terminate.
 
-At a wall, inspect open tangent neighbors above, below and to either side. Compare simple weights with one bounded forward-clearance probe per candidate, favoring open continuation along the original direction. Avoid recursive lookahead. Consider limited backward influence only with a physical rationale and termination bounds. Wide walls might produce stagnation, exposed edges or doors might redirect flow, and connected corners might allow wrapping. Sealed pockets must terminate.
+**Interrupt even a clear path** when redirected contributions can reach it. At a bounded propagation front, pause the center, collect applicable arrivals, reduce in a deterministic order and resolve the outgoing velocity and represented area before continuing. Keep these interactions separate from occupancy. Compare reversed and shuffled input order. After a constriction, compare forward continuation with lateral redistribution into newly open space. Measure jet persistence and recovery toward the local equilibrium.
 
-Keep compact axis encoding open. Start with six face choices. If justified, compare a larger signed neighborhood, with 26 nonzero combinations of −1, 0 and +1 across three axes. Another option keeps continuous velocity and discretizes neighbor selection and weights only. No direction count is established.
+Use staged comparisons to isolate direct shelter, adaptive forward termination, neighborhood interruption with local redirection, bounded accessibility propagation with coalescence, then expansion and recovery. Use the direct control and incomplete stages to isolate effects. They need not meet behavioral requirements for a complete downstream candidate. Record failures explicitly. Fewer rays or beams justify added complexity only if total work or latency improves.
 
-Investigate whether weighted arrivals through a contraction could raise local speed. Define accumulation, represented area, acceleration bounds, contraction and downstream relaxation rates separately. Measure jet persistence, lateral spreading and recovery toward prevailing conditions as the passage expands. Normalizing velocity or counting open neighbors cannot establish conservation. For a plane, integrate signed normal velocity times represented area and account for side paths and unresolved contributions. Funneling and recovery remain hypotheses.
+### Accounting and stability
 
-## Lifetime and evidence
+Declare the purpose of **each** rule. Accessibility weights rank routes. A normalized split may distribute heuristic influence. Cosmetic smoothing belongs to presentation. A conservative transfer must name its quantity, book equal and opposite amounts on the two sides and pass an independent ledger check. Neither normalized weights nor averaged velocities prove acceleration, mass balance or momentum balance.
 
-Separate static preparation from gust transport over time. Specify deterministic reduction of overlapping arrivals, introduction and removal of sources, direction changes, enclosed air, unvisited locations, reopened passages, stop rules and maximum propagation work. Track which downstream evidence a geometry change invalidates. A single edit can affect a long downstream path.
+For a plane with unit normal `n`, sum `(V · n) × A` over non-overlapping represented **plane** areas for signed volume per second. Account for orientation when mapping beam cross-sections onto that plane. Mass flux also needs density. Track input through refinement, solid termination, redirection, merging, expansion and retirement. Reconcile inlet, outlet, lateral escape, blocked and unresolved contributions, modeled storage changes, losses and amounts removed by caps in consistent units. Keep unknown transport explicit. Measure velocity profiles, signed flux, gap acceleration, lateral spread and recovery distance separately. Exponential decay alone supplies no conservation guarantee.
 
-Use empty space, a solid wall, an exposed lateral edge, an off-center door, a wide–narrow–wide corridor, a sealed room, a concavity, repeated obstacles, single-block insertion/removal and changing prevailing direction. Compare against direct Sandbox.2 queries where semantics overlap. Declare behavioral differences.
+Before implementation specify source injection and removal, contraction and relaxation rates, distance and iteration limits, branching and total work caps, stop rules and a finite speed ceiling for the **combined** prevailing response and adjustment. Check the resultant after accumulation and again after decoding. Log external input separately from any algorithmic gain or clipping. For a bounded input, require bounded output independent of recirculation count. Verify decay toward the appropriate equilibrium after forcing ends. Never recirculate a merged contribution as fresh external input.
 
-Count initiated rays or beams, refinements, solid terminations, empty traversals, visited and recomputed locations, neighbor probes and total propagation work. Record preparation and sampling costs, managed memory, edge profiles, gap acceleration, recovery distance, directional artifacts, signed inlet/outlet flux, unresolved coverage, convergence and termination. Vary unrelated volume independently before inferring a scaling law.
+### Principal fixtures and independent expectations
 
-## Neighborhood and interaction front
+1. **Canonical 7 × 7 wall with central opening.** First isolate the opening in a duct. Then permit escape around all four edges. Send a broad, evenly spaced upstream sheet and deterministic lines aligned with the gap and exterior edges. Track approach, lateral and vertical turning, convergence, exterior bypass, concentrated passage, downstream plume expansion and gradual equalization. Require evidence that redirected arrivals influence the clear center before it exits. Test whether inner paths favor the gap, outer paths favor the edges and intermediate paths divide without hard-coded rings or separate searches per destination.
+2. **Existing workshop doorway.** Reuse its geometry, door operation and leeward probes. Compare shelter and recovery on either side under identical inflow. Preserve the direct control even where it lacks the proposed behavior.
 
-For an axis-aligned beam, compare two 3 × 3 planes centered here and one step forward. Classify the center, four tangent and four diagonal positions as open→open, open→blocked, blocked→open, blocked→blocked or unresolved. A clear center can still be influenced by a blocked neighbor. Compare direct samples with 18-bit paired occupancy windows or a 27-bit 3³ volume plus availability evidence. Charge acquisition, halo and brick/root crossings. Skip hierarchically only when the entire swept footprint and relevant halo are proved clear and no interaction is pending. Keep the table's solid, mixed and depth-limit rules.
+Replay open → closed → reopened at fixed simulation ticks in both fixtures. Record geometry revisions and wind observations. Preserve the positions and histories of particles already in flight across the edit. Continue them with the newly sampled field. New arrivals must respect the changed barrier immediately. Mark any particle overtaken by new solid geometry separately. Do not reset the plume or count particles already downstream as fresh crossings.
 
-An arriving redirected contribution may interrupt a clear path. Test bounded propagation fronts that stop the center, collect all applicable arrivals, resolve magnitude and direction deterministically, then continue. Never mark occupancy for these derived events. Test reversing and shuffling input order.
+### Three distinct consumers
 
-Separate incoming flow from route accessibility. A clear gap can initially carry little flow. A blocked face can receive substantial flow. Compare immediate clearance, bounded weighted neighbor propagation, diffusion or attenuation, backward evidence from outlets and reusable directional geometry. Vary distance, area, onward clearance, alignment and resistance independently. Nearest need not carry most. Track separate invalidation for geometry and accumulated flow.
+| Consumer | Scope |
+|---|---|
+| Passive diagnostic tracers | First experiment. Massless points advected exclusively by sampled wind. No buoyancy, diffusion, turbulence, cosmetic smoothing, dissipation or feedback. |
+| Cosmetic presentation smoke | Optional visual pass over replayed results. Soft translucent particles, spatial and temporal interpolation, controlled variation, expansion and fading. No effect on measurements or wind. |
+| Persistent environmental smoke | Future field with its own quantity, sources and transport. Independent of particle visibility and camera presence. |
 
-## Canonical 7 × 7 wall
+Reuse the [Sandbox.2 particle harness](../tools/Spatial.Viewer/SandboxEnvironment.cs) where applicable. It seeds 320 cyan and 192 amber points (713 and 291), retains previous positions, batches amber samples, counts unresolved results, times sampling, integration and presentation separately and draws oriented MultiMesh instances. Its display toggles gate consumption. [WindAdvection](../src/Spatial.Wind/WindAdvection.cs) wraps positions and has no wall guard. [SandboxReplay](../tools/Spatial.Viewer/SandboxReplay.cs) already toggles the workshop door on an elapsed-time schedule.
 
-Leave the center open. First suppress exterior escape in a duct to isolate accumulation. Then expose all four edges to compete with the opening. Test whether edge paths favor the exterior, inner paths favor the gap and intermediate paths divide vertically and laterally, without independent searches or hard-coded rings. Check interruption of the center before it exits, coalescence, downstream spread, processing order and stale influence after closure and reopening. Additional controls include unequal twin gaps, vertical and horizontal slits and a barred fence.
+Reuse buffers, sample and timing paths, display and door actions. For measurement, advance independently of display, use the fixed tick schedule and track exits instead of wrapping points back into the population. Record identity, release time, path and exit or censoring reason. Before any collision correction, check the proposed swept segment against geometry and log attempted invalid crossings independently of accepted crossings. Flag unavailable segments separately and withhold unproved motion. Check raw face velocities too. A collision guard could otherwise conceal wind through a wall. Keep these additions local to the diagnostic.
 
-A 16 × 16 m beam could split into four 8 × 8 m beams. Track represented area and applicable normal flux from initial beams through refinement, solid termination, redirection, merged outflow, expansion and retirement. Collect narrow-gap arrivals before resolving outgoing speed. Neither velocity averaging nor normalized weights prove acceleration, mass balance or momentum balance. Reconcile inlet, outlet, lateral escape, blocked or unresolved influence and modeled storage or dissipation. Account for anything removed by caps. Treat results as a game heuristic unless stronger behavior is demonstrated.
+Run **raw cell lookup** alongside one common geometry-aware interpolation policy for all candidates. Test raw decoded wind before smoothing. Use identical deterministic releases, fixed seeds, initial positions, integration methods, timesteps, substeps and collision policies across candidates. Match observation times and geometry revisions. Compare each later encoding with the floating-point trajectory replay under the same sampling policy. Show pathlines tracing individual histories, streaklines from continuous release at fixed positions, and instantaneous velocity vectors with optional cell boundaries. Streaklines reveal convergence, recirculation, expansion and changes over time. Save matched captures or deterministic replays. No generic particle framework is needed.
 
-After a constriction, compare forward continuation with lateral redistribution into newly open space. Test storing deviations from analytical prevailing wind and distance-based recovery through verified open regions. Measure contraction and recovery separately. Exponential decay alone cannot guarantee flux conservation. Specify retirement thresholds and errors. Unvisited enclosures must not inherit unrestricted outdoor wind.
+### Invalidation and latency
 
-## Proposed progression and gates
+Separate static preparation from evolving gust transport. Track geometry dependencies of route accessibility separately from accumulated flow. A single edit can invalidate a long downstream path. Compare localized repair with full recomputation, preserve real distant effects and retire obsolete contributions. During a rebuild, flag affected current answers unresolved where validity is lost. Never present a held historical answer as current. Exhausted budgets cannot grant clearance or hide missed deadlines.
 
-Compare direct Sandbox.2 shelter, adaptive forward termination, neighborhood interruption with local redirection, bounded accessibility propagation with coalescence, then expansion and recovery. These stages are independent of WSVT configurations.
+**Set acceptable response budgets before implementing.** Specify work per update, maximum age, deadlines in simulated and elapsed time by distance, permitted unresolved duration and what constitutes a changed response or established plume. Compare whole-path evaluation in one update, incremental propagation over updates and time slicing under a work budget as needed. One cell per update over 5 m at 0.25 m takes 20 updates, or 2 s at 10 Hz. Finer detail must not silently change the required responsiveness.
 
-Require central influence, order-independent numerical results within a declared tolerance, bounded branching and termination, valid coverage and removal of obsolete downstream results. Count spatial and neighborhood lookups, interruptions, redirects, merges, accessibility iterations, observations and maximum invalidation distance alongside the original metrics. Measure velocity profiles and signed normal flux across planes. Fewer rays must reduce total work or latency to justify complexity. Independently increase unrelated empty volume at fixed geometry and surface complexity at fixed size. Compare local and downstream recomputation after one edit. Surface scaling and locality remain hypotheses. Preserve genuine distant effects.
+| Clock | Measure separately |
+|---|---|
+| Field response | Edit to geometry publication, then geometry publication to changed authoritative wind at each probe. Measure removal of invalid airflow after closure and arrival of new airflow after opening. Repeat from disturbance activation, removal and prevailing changes. |
+| Processing and publication | Record intentional modeled propagation delay, queued work, computation, result readiness and delay until consumers can acquire it. Measure cosmetic interpolation lag separately. |
+| Tracer transport | From geometry publication to the first newly released tracer reaching a downstream probe, and independently to an established plume. Record release lag and actual travel time. Report non-arrivals. |
+| Closure | From published closure to cessation of new crossings. Record attempts even if corrected. Distinguish lingering downstream particles from continued leakage. |
+
+Do not charge tracer flight time to the field solver or sum overlapping intervals.
+
+### Evidence and decision
+
+Before running, preregister geometry, release sites and rates, seeds, duration, sample times and planes, denominators, plume threshold, clocks, numerical tolerances and visual defect criteria. Fix these before seeing candidate results. The floating-point reference checks fidelity to the chosen algorithm. Use independent canonical expectations to judge the algorithm itself.
+
+- **Structural gates.** Check raw wind, sealed leakage, corner validity, coverage, bounded work and gain, termination, order independence within tolerance and timely invalidation. Report attempted crossings, actual crossings and unresolved paths separately. Investigate attempts against raw wind and integration error even when collisions prevented leakage.
+- **Behavior near obstacles.** Require central influence in the wall experiment. Give priority to particle distributions, centroid shift, spread, downstream plume width, opening throughput and fraction, exterior bypass fraction, transit-time distribution, residence time and directional bias. Track trapped, pending and exited cohorts. Count a first passage once per particle for fractions. Keep repeat passages and signed field flux separate. Supplement distributions with matched trajectory divergence, median and high-percentile displacement error after fixed durations.
+- **Visual review.** Look for refinement seams, axis-aligned streaks, angular snapping, flicker, persistent jitter, unexplained acceleration, passage through seals, unexplained permanent trapping, stale flow after edits and smoothing that erases narrow openings. Compare raw and interpolated replays before judging the optional presentation pass.
+
+### Complete costs across experiments
+
+Report absolute CPU and elapsed time for wind, tracer integration and presentation separately and together per update and per simulated second. Include preparation, propagation, geometry queries, branching, neighborhood inspection, redistribution, accumulation, relaxation, invalidation, rebuild, publication, encoding and decoding where applicable, and consumer sampling. Keep inclusive totals distinct from breakdowns.
+
+Count rays and beams created, split, merged, redirected and retired, solid terminations, empty traversals, refinements, interruptions, spatial lookups, neighbor probes, accessibility iterations, observations, visited and recomputed locations and maximum invalidation distance. Report managed allocations, GC and large-object activity where applicable, working and published bytes, peak temporary storage, publication copies and retained historical ownership.
+
+For adaptive storage report actual refined volume fraction, patch count and spatial distribution, payload, metadata, ownership, managed live memory and overhead per patch or block. Compare realistic geometry-driven refinement with illustrative low-refinement cases. Select the least expensive candidate meeting the structural, behavioral, numerical and consumer gates. No reduction in total cost follows from a nominal payload or a smaller path count alone.
+
+## Subsequent representation experiment
+
+Freeze the floating-point propagation output for each replay. Compare **three** publications of the same response at the same time with identical coverage, prevailing input, sampling policy and external disturbances. Use `V = alpha × P + D`, where `P` is independently evaluated prevailing wind, `alpha` is a wind-response multiplier and `D` is a local adjustment in m/s. Multiplication preserves continuous prevailing direction. The multiplier has no established pressure interpretation.
+
+The decomposition is nonunique. Have the reference supply the same unquantized response pair to every encoder. If only a resultant is available, preregister one common decomposition rule first, including zero prevailing wind. Keep independent disturbances distinguishable from prevailing response. Compare against the original resultant. Do not tune the decomposition independently for each format.
+
+| Publication | Candidate rule |
+|---|---|
+| Floating point | Retain the reference multiplier and three adjustment components at working precision. |
+| Three signed bytes + UInt8 multiplier | Predeclare a shared positive component bound `M` in m/s from the permitted adjustment envelope for the workload. Encode each component as nearest integer to `127 × Dᵢ / M`, clipped to −127…127. Reserve −128. Decode as `code × M / 127`. Charge scale metadata. |
+| Six direction bits + two reserved bits + UInt16 speed + UInt8 multiplier | Approximate the adjustment by `D = s × normalizedDirection` with a separate scalar speed. |
+
+For both compact records, round `64 × alpha` to the nearest integer and clip to 0…255. Fix nearest-rounding ties, direction tie order, range handling and the declared input envelope in advance. Count every saturation and report its error separately. Include coverage, geometry dependencies, scaling information and access costs for all three. Do not feed decoded values back into propagation.
+
+### Proposed unsigned 32-bit record
+
+| Bits, least significant first | Meaning |
+|---|---|
+| 0–1 | X adjustment, +X right and −X left |
+| 2–3 | Z adjustment, +Z forward and −Z backward |
+| 4–5 | Y adjustment, +Y up and −Y down |
+| 6–7 | Unassigned flags, write zero pending a concrete use |
+| 8–23 | UInt16 adjustment speed, 0.01 m/s per tick, 0–655.35 m/s |
+| 24–31 | UInt8 prevailing multiplier code, decoded as `code / 64` |
+
+The field convention above is local to this proposal. Vectors below use ordinary **(X, Y, Z)** order, independent of packing order and viewer orientation. For each axis `00` means absent, `01` positive, `10` negative and `11` invalid. Of 64 six-bit combinations, 27 are valid including stationary adjustment and 37 are reserved. Reject invalid states before lookup. Canonicalize zero speed to zero direction and require zero speed for a stationary adjustment.
+
+For nonzero adjustments, a candidate encoder chooses the unit direction with largest dot product with the input direction and rounds the input magnitude to speed ticks. Normalize a diagonal by the square root of its participating axis count so speed does not grow with that count. Consider a 64-entry table with invalid markers, opposite direction by swapping bits within each pair, popcount of valid direction bits for axis participation and signed neighbor offsets from those pairs. Offsets still require geometry checks. The maximum in-range nearest-rounding error of **0.005 m/s** applies only to scalar speed.
+
+| Multiplier code | 0 | 16 | 32 | 64 | 128 | 192 | 255 |
+|---|---|---|---|---|---|---|---|
+| Decoded alpha | 0 (fully attenuated) | 0.25 | 0.5 | 1 | 2 | 3 | 3.984375 |
+
+**Worked decodes.** Take `P = (0, 0, 8)` m/s except for the fan. These illustrate the arithmetic without prescribing opening speeds or routing.
+
+| Situation | Alpha code | Adjustment | Speed ticks | Resultant V (m/s) |
+|---|---:|---|---:|---|
+| Undisturbed outdoors | 64 | none | 0 | (0, 0, 8) |
+| Sheltered | 16 | none | 0 | (0, 0, 2) |
+| Sealed room without sources | 0 | none | 0 | (0, 0, 0) |
+| Narrow opening | 128 | none | 0 | (0, 0, 16) |
+| Deflection toward doorway | 32 | +X | 300 | (3, 0, 4) |
+| Expanding jet, left flank | 96 | −X | 200 | (−2, 0, 12) |
+| Upward disturbance | 64 | +Y | 150 | (0, 1.5, 8) |
+| Independent fan, P = (0, 0, 0) | 0 | −Z | 500 | (0, 0, −5) |
+
+The sum can point outside the 26 absolute directions. There is no fixed doubling of angular precision. With zero prevailing wind only the adjustment contributes. Unequal simultaneous lateral and vertical deflections remain difficult. Check the total norm `|alpha × P + D|` against the declared physical or game limit. The multiplier range alone cannot enforce it. If projection to the codebook introduces a forbidden wall-normal component, that result fails the raw field gate even when a corrected tracer would stay outside the wall.
+
+### Coverage, inheritance and fine detail
+
+Keep an analytical prevailing field plus sparse responses. Interpret each location using positive coverage evidence.
+
+| Knowledge | Possible representation |
+|---|---|
+| Known exposed and unmodified | Inherit prevailing wind without a local record while exposure remains valid. |
+| Known modified | Store the applicable response, including independent disturbances. |
+| Known sheltered or still | Preserve attenuation or an explicit uniform zero multiplier and zero adjustment for verified calm. |
+| Unresolved or unavailable | Report uncertainty. A missing record never proves exposure in an unvisited enclosure. |
+
+Condense uniform responses only when coverage, dependencies and future edit behavior agree. A relaxed response with alpha 1 and zero adjustment may retire only when inheritance is valid. Equality caused by rounding or a momentarily calm prevailing field is insufficient. Preserve optional fine information within normally coarse regions when geometry, disturbances, meaningful gradients or explicit consumer needs warrant it. No particular tree is required.
+
+One candidate 4 × 4 × 4 block has 64 × 4 = 256 payload bytes plus a 64-bit activity mask and a 64-bit dirty mask, **272 nominal bytes** before indexing, ownership, coverage and other overhead. Keep both masks separate from the reserved flags.
+
+### Numerical and behavioral comparisons
+
+Exercise axes, 10°, 22.5° and 45° deflections, full angular sweeps, unequal vertical and lateral components, mirrors, reversals, near-zero and zero prevailing wind, independent fans and disturbances, prevailing rotation and sealed rooms. Test repeated publication and decoding, long-duration drift, saturation frequency and relaxation convergence. Report magnitude, component and angular errors, treating zero-vector angle as undefined. Repeat the response, distribution and visual gates against the floating-point replay.
+
+Compare steady uniform and spatially varied fields at **1 m, 0.5 m and 0.25 m** with physical geometry, duration and release sites fixed. Measure whether interpolation and trajectory sampling across varying cells reduce observable error. Smaller identical cells cannot improve directional quantization in a uniform field.
+
+## Optional optimizations and investigations
+
+These are follow-ups to specific findings. Avoid a full matrix or a commitment to an implementation before the principal comparisons.
+
+### Routing, stability and scale
+
+- Keep small controls for empty space, a solid wall, an exposed edge, an off-center door, a wide–narrow–wide corridor, a sealed room, a concavity, repeated obstacles, one block inserted and removed, and prevailing direction changes. Additional scene candidates include unequal twin gaps, vertical and horizontal slits, barred fences, multiple windows, offset walls, L-shaped passages, a fireplace and chimney, and opposing openings.
+- Before accepting any rule that can feed back, stress closed circulation, repeated convergence and splitting, serial narrow passages and feedback paths. Apply long steady forcing, then remove it. Examine gain per cycle and residual flow over time. Reject upward ratcheting, even if a final clamp conceals it.
+- If face routes prove insufficient, compare 26 nonzero signed neighbor offsets with continuous velocity and discrete neighbor weights. Require connected clearance for the swept route. Explore diffusion or attenuation of accessibility, reusable directional geometry and backward evidence from outlets. Allow backward flow influence only with a physical rationale and termination bounds. Vary distance, area, onward clearance, alignment and resistance independently. The nearest exit need not carry most of the flow.
+- Test distance-based recovery of deviations from prevailing wind through verified open regions. Specify retirement thresholds and errors. Increase unrelated empty volume at fixed geometry, then surface complexity at fixed size. Compare local and downstream work after a single edit before inferring surface scaling or locality.
+- Consider contiguous or pooled patches only if actual ownership overhead warrants it. Preserve immutable reads and prevent reuse while historical observations still reference storage.
+
+### Particle-count sensitivity
+
+After fixing the wind field, compare **128, 512, 2,048 and 8,192** diagnostic points, optionally **32,768** as a denser sampling reference. Use nested deterministic releases with matched spatial and temporal coverage. Declare whether counts denote total releases or concurrent points and log both, plus actual particle steps. Hold duration, cameras and field updates fixed. Compare processing cost, opening concentration, downstream distributions, measurement stability and visual quality together. Normalize fractions by release cohort.
+
+Test three independent hypotheses. Beam coalescence may reduce propagation work. Natural focusing may preserve useful opening detail with fewer released particles. A lower population may reduce end-to-end particle cost. Check the exterior and plume tails for lost coverage. Evidence for one hypothesis cannot establish the others.
+
+### Relaxation and remaining encoding decisions
+
+For `0 < k ≤ 1`, one candidate floating-point rule for recovery toward undisturbed exposure is `alpha += (1 - alpha) × k`. Repeatedly rounding back to integer codes can stall below half a tick. For example, from code 63 toward 64 at k = 0.1, rounding 63.1 gives 63 again. Preserve higher-precision working state in the reference.
+
+Only if persistent working storage matters, compare this integer alternative for a fixed target and positive relaxation coefficient.
+
+```text
+difference = target - current
+if difference != 0 and relaxation > 0:
+    change = max(1, round(abs(difference) * relaxation))
+    current += sign(difference) * min(change, abs(difference))
+```
+
+Each active step closes a nonzero integer gap by at least one tick and at most the remaining distance. For unmodified exposed air the multiplier target is 64 and adjustment magnitude target is zero. Use the geometry-dependent equilibrium elsewhere, including a zero multiplier for sealed calm. Test convergence, overshoot, oscillation, retirement time, divergence from floating-point decay and visible steps near equilibrium. Compare any storage savings against the error in response time.
+
+Keep these decisions open until evidence from the three publications warrants another comparison.
+
+- Should adjustment magnitude be absolute or relative to prevailing speed, especially with independent fans? Should direction use world axes or a prevailing-aligned frame, and what happens at calm or reversal?
+- Does prevailing rotation require full routing invalidation? Can small speed changes reuse geometry responses without retaining stale contributions?
+- Is UInt16 speed precision justified? Does a separate influence scalar serve a demonstrated consumer operation?
+
+## Future environmental integration
+
+The [provisional sequence](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmental-research-sequence) places thermal advection after wind representation, followed by persistent environmental smoke and an integrated workshop demonstration. Reuse release fixtures, paths and probes where useful. Passive tracers can reveal transport routes. Conservative advection of energy or smoke quantity needs its own field-level accounting for interface transfers, sources, sinks, boundaries and stored totals.
+
+**Persistent smoke** could own quantity or density, source identities and emission rates, wind-driven transport, temperature-dependent buoyancy, obstruction, accumulation, ventilation and dissipation. Give it independent resolution, cadence and published sampling. It should evolve without a camera or visible particles. Visibility and lighting, NPC perception, breathing and air quality, contamination and visual smoke may consume it. Scale cosmetic particles independently with the camera.
+
+**Workshop demonstration.** A fireplace emits heat and smoke. Heated smoke rises, meets walls and ceilings and escapes through an open chimney. Blocking the chimney should cause accumulation. Opening a door or window changes ventilation and exterior wind influences the escaping plume. Extinguishing the fire ends new emissions while existing heat and smoke persist. Seek these outcomes through field interactions without scripted exceptions for particular openings or fires.
+
+Rising heated smoke requires a buoyancy mechanism. Predicting draft and compensating inflow may require pressure response or another validated ventilation model. Quantitative accumulation and clearance require conservative transport with explicit losses. The proposed wind multiplier, diagnostic particles and thermal conduction results establish none of these mechanisms.
