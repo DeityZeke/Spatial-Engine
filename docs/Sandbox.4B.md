@@ -4,6 +4,8 @@
 
 Start `93c3dbb81f111349f589727e126b50fbbde6d6de` (accepted [4A](Sandbox.4A.md)). [Frozen plan](Sandbox.4B-plan.md) `5b09a3c3acfee07f9d51a3b31da708b66364d5db`. [Tested implementation](evidence/sandbox.4b/revision.txt) `ea111ee5d452308eb7d8ea804d1d392c44c055a5`. [Quick start](Downstream-QuickStart.md) · [Evidence](evidence/sandbox.4b/)
 
+**Supplement.** [Original-world workload comparison](Sandbox.4B-Original.md) · [Interval dashboard](evidence/sandbox.4b/original/dashboard.html). The separate diagnostic uses three additional diagnostic workers. The original results and decisions below stand.
+
 ## Visual review
 
 Open **Wind recovery**. Compare A3 with spread disabled against Blend 2 and 16 m of spread. Streaklines and smoke display the same massless tracks. Switching interpolation affects consumption while the cell arrows continue to show raw velocity.

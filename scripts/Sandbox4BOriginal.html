@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wind work · SpatialLab</title>
+<style>
+*{box-sizing:border-box}body{background:#101923;color:#edf5f3;font:15px/1.5 system-ui;margin:0}
+main{max-width:1150px;margin:auto;padding:4vw 3vw}h1{font-size:clamp(24px,4vw,40px);margin:4px 0}
+h2{font-size:18px;margin:24px 0 8px}small,label,p{color:#afc4d2}b{color:#7ee5da}
+header,.filters,.cards{display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+header{justify-content:space-between}label{display:grid;gap:4px}
+select,input,button{font:inherit;background:#1b2e3d;border:1px solid #455766;color:white;border-radius:6px;padding:7px 10px}
+input{width:85px}button{background:#265d62;cursor:pointer}.cards{margin:22px 0 12px;gap:10px}
+article{flex:1;min-width:150px;padding:12px;background:#1b2e3d;border-radius:8px}
+strong{font-size:23px;display:block;color:#7ee5da;font-variant-numeric:tabular-nums}
+figure{margin:0}.chart{display:flex;align-items:end;gap:3px;height:120px;border-bottom:1px solid #536370;padding-top:5px;background:#142330}
+.bar{flex:1;background:#75d9d2;min-height:1px}.bar.edit{background:#ffbd69}.dim{opacity:.25}
+.axis{display:flex;justify-content:space-between;color:#afc4d2}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #2b404e;text-align:right;padding:6px 8px}th{color:#afc4d2;font-weight:500}th:first-child,td:first-child{text-align:left}
+</style>
+<main>
+<header><div><b>SPATIALLAB &nbsp; / &nbsp; SANDBOX.4B</b><h1>Wind work in the original world</h1></div><small>64 × 32 × 64 m · Compact · headless</small></header>
+<p>Fixed 45 s replay · 60 display steps/s · 20 environmental updates/s · 30 particle batches/s. Each interval includes its start and excludes its end.</p>
+<div class="filters">
+<label>Worker<select id="worker"><option>forward</option><option>reverse</option></select></label>
+<label>Scenario and consumer<select id="scenario"></select></label>
+<label>From (s)<input id="from" type="number" min="0" max="44" value="0"></label>
+<label>To (s)<input id="to" type="number" min="1" max="45" value="45"></label>
+<button id="reset">Reset interval</button>
+</div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<h2>Wind geometry calls per second</h2>
+<figure><div class="chart" id="chart"></div><div class="axis"><span>0 s</span><span>9</span><span>18</span><span>27</span><span>36</span><span>45 s</span></div></figure>
+<small id="legend"></small>
+<h2>Activity in the selected interval</h2>
+<div class="scroll"><table><thead><tr><th>Operation</th><th>Total</th><th>Per second</th><th>Per update</th><th>Per batch</th><th>Per display step</th></tr></thead><tbody id="counts"></tbody></table></div>
+<h2>Measured time in the selected interval</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Elapsed ms</th><th>Thread CPU ms</th><th>Million CPU cycles</th></tr></thead><tbody id="timing"></tbody></table></div>
+<p id="full"></p>
+<small>Thread CPU time has coarse resolution. A zero can mean less than one accounting tick. Phase probes add overhead. Geometry calls count rays, region classifications and fine reads individually. Their costs differ. Beam and neighbor work stays separate. The original periodic particles use no collision queries. The HUD and rendering are excluded.</small>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:3});
+const worker=el('worker'), menu=el('scenario'), start=el('from'), end=el('to');
+function list(){
+  const rows=data[worker.selectedIndex].rows;
+  menu.replaceChildren(...rows.map(r=>new Option(
+    ({A:'Static',B:'Ordinary edits',C:'Rotate'})[r.condition]+' · '+({'0':'Direct','2':'Shelter','4A':'4A','4B':'4B'})[r.model]+
+    (r.shared?' · uniform':' · native')+' · '+fmt(r.population))));
+  menu.selectedIndex=rows.findIndex(r=>r.condition==='B'&&r.model==='4B'); draw();
+}
+function draw(){
+  const run=data[worker.selectedIndex], r=run.rows[menu.selectedIndex];
+  const a=Math.max(0,Math.min(44,Math.floor(+start.value))), b=Math.max(a+1,Math.min(45,Math.floor(+end.value)));
+  start.value=a;end.value=b;
+  const w=r.windows.slice(a,b),sum=f=>w.reduce((s,v)=>s+f(v),0),n=k=>sum(v=>v[k]),peak=k=>Math.max(...w.map(v=>v[k]));
+  const card=(title,value)=>'<article><small>'+title+'</small><strong>'+fmt(value)+'</strong></article>';
+  el('cards').innerHTML=card('Wind rays / s',n('Rays')/w.length)+card('Geometry calls / s',n('GeometryCalls')/w.length)+
+    card('Dense lookups / s',n('FieldSamples')/w.length)+card('Field builds',n('Builds'))+card('Outlet beams at end',w[w.length-1].OutletBeams);
+  const max=Math.max(...r.windows.map(v=>v.GeometryCalls));
+  el('chart').innerHTML=r.windows.map((v,i)=>'<div title="'+i+' s · '+fmt(v.GeometryCalls)+' calls" class="bar'+(v.Edits?' edit':'')+(i<a||i>=b?' dim':'')+'" style="height:'+100*v.GeometryCalls/max+'%"></div>').join('');
+  el('legend').textContent='Amber marks geometry edits. Scale maximum '+fmt(max)+' calls/s. Peak post-plane beams on builds in selection '+fmt(peak('PeakBeams'))+'.';
+  const tr=values=>'<tr>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  const labels={CyanRays:'Cyan rays',AmberRays:'Amber rays',Regions:'Regional classifications',FineReads:'Fine reads',GeometryCalls:'Wind geometry calls',Visits:'Beam visits',BeamPlanes:'Beam-plane records',Splits:'Splits',Merges:'Merges',Neighbors:'Routing neighbor checks',Edges:'Exchange edges',DirectBindings:'Directional bindings',Builds:'Field builds',Reuse:'Unchanged binds',DirectSamples:'Directional samples',FlowSamples:'Amber flow samples',FieldSamples:'Dense lookups',SolidSamples:'Solid lookups',Writes:'Output writes',Collision:'Independent collisions',Selection:'Selection rays',Edits:'Edits'};
+  el('counts').innerHTML=Object.entries(labels).map(([k,title])=>tr([title,...[1,w.length,n('Updates'),n('Batches'),n('Frames')].map(d=>fmt(n(k)/d))])).join('');
+  el('timing').innerHTML=Object.entries({Prepare:'Wind bind and preparation',Sample:'Wind and flow sampling',Integrate:'Periodic integration',SelectionCost:'Navigation, edits and aim'}).map(([k,title])=>tr([title,fmt(sum(v=>v[k].Ticks)*1000/run.Frequency),fmt(sum(v=>v[k].Cpu100Ns)/10000),fmt(sum(v=>v[k].Cycles)/1e6)])).join('');
+  el('full').textContent='Whole 45 s replay · '+fmt(r.elapsed*1000/run.Frequency)+' ms elapsed · '+fmt(r.cpu/10000)+' ms process CPU · '+fmt(r.allocated/1048576)+' MiB allocated on replay thread · '+r.gc.join(' / ')+' collections (0 / 1 / 2) · '+fmt(r.pause/10000)+' ms paused.';
+}
+worker.onchange=list;menu.onchange=start.onchange=end.onchange=draw;
+el('reset').onclick=()=>{start.value=0;end.value=45;draw()};list();
+</script></html>

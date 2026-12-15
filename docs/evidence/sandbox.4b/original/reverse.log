@@ -1,0 +1,16 @@
+﻿Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+A 4B 512 rays 0 calls 14448
+A 4A 512 rays 0 calls 14448
+A 2 512 rays 2215561 calls 2215561
+A 0 512 rays 1956361 calls 1956361
+B 4B 512 rays 0 calls 881144
+B 4A 512 rays 0 calls 881144
+B 2 512 rays 2207775 calls 2207775
+B 0 512 rays 1948575 calls 1948575
+C 4B 512 rays 0 calls 72240
+C 4A 512 rays 0 calls 72240
+C 2 512 rays 2101827 calls 2101827
+C 0 512 rays 1842627 calls 1842627
+B 2 512 rays 2207775 calls 2207775
+WIND STUDY PASS reverse
