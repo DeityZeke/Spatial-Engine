@@ -2,6 +2,8 @@
 
 2026-12-15 · Complete for review · [Frozen plan](Sandbox.4B-R-plan.md) · [Open the lab](Refinement-QuickStart.md) · [Evidence](evidence/sandbox.4b-r/)
 
+[Repeated-obstacle supplement](Sandbox.4B-R-repeat.md) adds checked counters and a bounded clearing test after this checkpoint. The original measurements below remain unchanged.
+
 **The single-branch prediction held at every tested depth.** Seven wide refinements delivered 106 active footprints before one terminal obstruction. Binary reached exactly the same .9765625 mm detail with 43. Median traversal across the three principal round medians was 9.93 µs wide and 3.86 µs binary. At that resolution uniform coverage would require 268,435,456 columns. That uniform number is analytical.
 
 Keep the binary environmental control and Compact storage. Structural evidence supports proceeding to a separately authorized procedural scaling study. It does not establish environmental accuracy, millimetre-scale simulation cost or a universal subdivision policy.
