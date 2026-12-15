@@ -10,6 +10,8 @@ public enum BeamLayout { Fine, Split, Merge }
 /// <summary>Local travel is +Z. Signed permutations map the solve and input onto the same world grid.</summary>
 public readonly record struct WindBox(int X, int Y, int Width, int Height, int Length, int Axis = 3)
 {
+    // Signed coordinate of the inlet along the travel axis. The sweep indexes planes from zero.
+    public int Inlet { get; init; }
     public int Area => Width * Height;
     public Vector3 World(Vector3 p) => Axis switch
     {
@@ -20,7 +22,8 @@ public readonly record struct WindBox(int X, int Y, int Width, int Height, int L
     {
         3 => p, -3 => new(p.X,p.Y,-p.Z), 1 => new(-p.Z,p.Y,p.X), _ => new(p.Z,p.Y,-p.X)
     };
-    public GridPoint Cell(int x, int y, int z) => Axis switch
+    public GridPoint Cell(int x, int y, int z) => AbsoluteCell(x,y,z+Inlet);
+    private GridPoint AbsoluteCell(int x, int y, int z) => Axis switch
     {
         3 => new(x,y,z), -3 => new(x,y,-1-z), 1 => new(z,y,-1-x), _ => new(-1-z,y,x)
     };
@@ -39,6 +42,8 @@ public readonly record struct Route(int X, int Y, int Z, int Distance, double In
 /// <summary>Optional diagnostic output. Nothing in this object is retained by the reader.</summary>
 public sealed class SweepWork
 {
+    public long FineReads, NeighborChecks, BeamPlanes;
+    public int PeakBeams, OutletBeams;
     public long Cells, Queries, Classified, Masks, Visits, Splits, Merges, Sends, Updates, Gaps, Receivers, Writes;
     public long Exchanges, Edges, MixTicks, InitializeTicks, WriteTicks;
     public double Supplied, Damped, Transferred, ExchangeResidual, Expanded;
@@ -67,9 +72,9 @@ public sealed class DownstreamView
     {
         Vector3 p = Box.Local(position);
         if (!Resolved || !(p.X >= Box.X && p.X < Box.X + Box.Width && p.Y >= Box.Y &&
-            p.Y < Box.Y + Box.Height && p.Z >= 0 && p.Z < Box.Length)) return default;
+            p.Y < Box.Y + Box.Height && p.Z >= Box.Inlet && p.Z < Box.Inlet + Box.Length)) return default;
         return _values[(int)MathF.Floor(p.X) - Box.X + Box.Width *
-            ((int)MathF.Floor(p.Y) - Box.Y + Box.Height * (int)p.Z)];
+            ((int)MathF.Floor(p.Y) - Box.Y + Box.Height * ((int)MathF.Floor(p.Z)-Box.Inlet))];
     }
     public void SamplePositions(ReadOnlySpan<Vector3> points, Span<AirSample> results)
     {
@@ -102,6 +107,7 @@ public sealed class DownstreamWind
         if (box.Width is < 1 or > 64 || box.Height is < 1 or > 32 || box.Length is < 1 or > 64 ||
             box.X is < -1000000 or > 1000000 || box.Y is < -1000000 or > 1000000 ||
             Math.Abs((long)box.Axis) is not (1 or 3) || options.Reach is < 0 or > 6 ||
+            (box.Inlet & 7) != 0 || box.Inlet is < -1000000 or > 1000000 ||
             options.Upstream is < 0 or > 4 || options.Spread is < 0 or > 16 ||
             (options.Upstream > 0 && (options.Reach != 6 || options.Layout != BeamLayout.Fine && !options.BlendOnly)) ||
             options.ProofBudget is < 0 or > 16384 || p.X != 0 || p.Y != 0 || !(p.Z >= 0 && p.Z <= float.MaxValue/4))

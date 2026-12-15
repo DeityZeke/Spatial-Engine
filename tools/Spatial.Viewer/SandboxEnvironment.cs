@@ -5,7 +5,7 @@ using SpatialLab.Flow;
 using SpatialLab.Wind;
 using Velocity = System.Numerics.Vector3;
 
-internal sealed class SandboxEnvironment
+internal sealed partial class SandboxEnvironment
 {
     public const int WindParticles = 320, FlowParticles = 192, StressSources = 1_024;
     public static readonly DomainPoint DemoPoint = new(-10.5, 2.5, 3.5);
@@ -64,8 +64,9 @@ internal sealed class SandboxEnvironment
         Draw(_flowDisplay, _flow, _flow);
     }
 
-    public WindDirectional BuildWind(OccupancyView view) => new(
-        new WindShelter(_prevailing, view, new(8, 4, 4, RayQuery.Closest), new(.25f)), new(7, 2, 4, 4), new(.8f));
+    public WindDirectional BuildWind(OccupancyView view) => BuildWind(view, _prevailing);
+    private static WindDirectional BuildWind(OccupancyView view, WindField field) => new(
+        new WindShelter(field, view, new(8, 4, 4, RayQuery.Closest), new(.25f)), new(7, 2, 4, 4), new(.8f));
 
     public void UpdateOccupancy(OccupancyView view)
     {

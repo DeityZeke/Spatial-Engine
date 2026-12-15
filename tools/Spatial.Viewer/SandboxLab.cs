@@ -240,6 +240,7 @@ public partial class SandboxLab : Node3D
         _pick = _rayInputs is null ? _world.Pick(ray) : SandboxWorld.Pick(RecordOccupancyRays(_world.View), _world.Bounds, ray);
         _selectionTicks += Stopwatch.GetTimestamp() - start;
         _queries++;
+        if (_studyActive) return;
         if (prior == _pick && _selection.Mesh is not null) return;
         var mesh = (ImmediateMesh)_selection.Mesh!;
         mesh.ClearSurfaces();
@@ -275,6 +276,12 @@ public partial class SandboxLab : Node3D
     private void Apply(SandboxEditResult edit)
     {
         if (edit.Changed == 0) return;
+        if (_studyActive)
+        {
+            _studyEdits++;
+            _world.ClearDirty();
+            return;
+        }
         long start = Stopwatch.GetTimestamp();
         if (!_terrainOnly) _environment.UpdateOccupancy(_world.View);
         long windBinding = _terrainOnly ? 0 : Stopwatch.GetTimestamp() - start;
@@ -335,6 +342,7 @@ public partial class SandboxLab : Node3D
 
     private void RefreshTerrain()
     {
+        if (_studyActive) return;
         var work = _terrain.Refresh(_world, _camera.Position);
         if (work.Started == 0) return;
         _meshWork = work;

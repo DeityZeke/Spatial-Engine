@@ -61,6 +61,11 @@ public partial class SandboxLab
 
     private void StartAutomation()
     {
+        if (Option("--sandbox-wind-study") is { } study)
+        {
+            Callable.From(() => RunWindStudy(study)).CallDeferred();
+            return;
+        }
         if (Arguments.Contains("--verify-sandbox") || Arguments.Contains("--verify-sandbox-rendered"))
         {
             Callable.From(VerifyAutomation).CallDeferred();
@@ -173,28 +178,30 @@ public partial class SandboxLab
             };
             ViewFrom(destination, new(-4, 0, -1));
         }
-        else if (_run == "ordinary")
-        {
-            string stage = (seconds / _duration) switch
-            {
-                < .2 => "A-navigation", < .4 => "B-local", < .6 => "C-seams", < .8 => "D-door", _ => "E-environment"
-            };
-            if (_stage != stage)
-            {
-                _stage = stage;
-                _sequence = 0;
-                _nextAction = seconds;
-            }
-            if (stage == "A-navigation")
-                ViewFrom(new(20 + 4 * Mathf.Cos((float)seconds * .6f), 18, 21 + (float)seconds * .8f), new(-4, 0, -1));
-            else if (seconds >= _nextAction)
-                OrdinaryAction(seconds);
-        }
+        else if (_run == "ordinary") OrdinaryFrame(seconds);
         else if (seconds >= _nextAction)
         {
             _nextAction += 2;
             AimBlock(SandboxWorld.LocalEdit, (_sequence++ & 1) == 0);
         }
+    }
+
+    private void OrdinaryFrame(double seconds)
+    {
+        string stage = (seconds / _duration) switch
+        {
+            < .2 => "A-navigation", < .4 => "B-local", < .6 => "C-seams", < .8 => "D-door", _ => "E-environment"
+        };
+        if (_stage != stage)
+        {
+            _stage = stage;
+            _sequence = 0;
+            _nextAction = seconds;
+        }
+        if (stage == "A-navigation")
+            ViewFrom(new(20 + 4 * Mathf.Cos((float)seconds * .6f), 18, 21 + (float)seconds * .8f), new(-4, 0, -1));
+        else if (seconds >= _nextAction)
+            OrdinaryAction(seconds);
     }
 
     private void OrdinaryAction(double seconds)

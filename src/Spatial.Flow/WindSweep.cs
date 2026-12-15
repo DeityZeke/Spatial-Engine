@@ -98,6 +98,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             var state = RegionOccupancy.Unresolved;
             if (s == 1)
             {
+                work.FineReads++;
                 state = geometry.GetCell(grid) switch
                 {
                     PointOccupancy.Empty => RegionOccupancy.Empty,
@@ -227,12 +228,14 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
 
     private int Dist(int i,int d)
     {
+        work.NeighborChecks++;
         int j = Neighbor(i,d);
         return j < 0 ? Inf : distance[j];
     }
 
     private void Gather(int i)
     {
+        work.NeighborChecks += 4;
         double b = input[i];
         for (int slot = 0; slot < 4; slot++)
         {

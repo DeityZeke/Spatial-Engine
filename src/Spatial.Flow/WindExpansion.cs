@@ -88,6 +88,9 @@ internal sealed partial class WindSweep
 
     private void TracePlane(int start,int end,long visits,long edges)
     {
+        work.OutletBeams = beams.Count;
+        work.BeamPlanes += (end-start)*beams.Count;
+        work.PeakBeams = Math.Max(work.PeakBeams,beams.Count);
         if (!options.Audit) return;
         int a=0,b=0,c=0,d=0;
         foreach (var tile in beams)
