@@ -359,6 +359,8 @@ Wind and active-flow visualization provide the initial consumer candidates. Clou
 
 Sandbox.0 is the accepted starting world. Develop the sandbox as a continuing research instrument alongside isolated laboratories. Prioritize concrete requirements exposed by practical consumers and larger-scale validation. Pause speculative occupancy representation work. Preserve existing experiments and their findings for reconsideration when a consumer exposes a requirement or a scale screen reveals a material cost. Demonstrated correctness defects and practical bottlenecks remain valid investigation targets. [Sandbox.0](docs/Sandbox.0.md) · [WSVT.0](docs/WSVT.0.md)
 
+[Sandbox.2](docs/Sandbox.2.md) demonstrates a read-only composition. Bind published occupancy and active flow once, then request velocity and resolution status at each position. A proved obstruction suffices for binary attenuation. Closest distance still matters for steering and editing. Revisions are local to each authority. This result leaves stronger coupling, evolving write-back and conservation open. [Example](docs/Responsive-QuickStart.md)
+
 ## 13. Performance ambition and external competitiveness
 
 We want to know whether our results can beat other approaches on memory, throughput, latency, filtering, traversal, retrieval, mutation and scaling while remaining clean and maintainable.
@@ -420,7 +422,7 @@ A larger-scale screen can reveal a regression or reversal. Establish repeatabili
 
 [Sandbox.1B](docs/Sandbox.1B.md) separates empty extent, long traversal and distributed residency. Its measured 1,000× addressable scale did not change local demand. Long rays still crossed directory entries and a conventional published control exposed bucket-copy growth. Keep these tests separate when evaluating other consumers.
 
-[Sandbox.1B-M](docs/Sandbox.1B-M.md) separates occupied cells, represented bricks, partition distribution and historical sharing. Compare equivalent ownership graphs. Tracked backing omits metadata and can rank representations differently from live managed readers. Simple adaptive storage can reduce frozen reader cost. A change to the provisional Compact default requires a matched consumer.
+[Sandbox.1B-M](docs/Sandbox.1B-M.md) was accepted at `fcd137b` and separates occupied cells, represented bricks, partition distribution and historical sharing. Compare equivalent ownership graphs. Tracked backing omits metadata and can rank representations differently from live managed readers. Simple adaptive storage can reduce frozen reader cost. A change to the provisional Compact default requires a matched consumer.
 
 ## 14. Evidence through AHFF.3A
 

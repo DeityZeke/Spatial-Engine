@@ -1,0 +1,11 @@
+{
+    "Start":  "fcd137b2cdf3cad8f9955ea589352774d252254b",
+    "Plan":  "189a1a9113d3ef07a6412e85ac5d29e2f3bdc0b9",
+    "Implementation":  "292565d632dd82c499ea2ba3fb6511b536b58f5d",
+    "CPU":  "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "OS":  "10.0.19045.0",
+    "RAM":  33447096320,
+    "SDK":  "11.0.101",
+    "ConsoleWorkers":  33,
+    "HostWorkers":  5
+}

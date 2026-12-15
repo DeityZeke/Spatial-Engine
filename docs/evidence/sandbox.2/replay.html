@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Workshop doorway replay</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0b1b20; color:#eff7f6; font:16px system-ui,sans-serif }
+  main { max-width:1440px; margin:auto; padding:1rem }
+  header,nav { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; justify-content:space-between }
+  h1 { font-size:1.2rem; margin:.4rem 0 }
+  figure { margin:1rem 0 }
+  img { width:100%; height:auto; max-height:72vh; object-fit:contain; background:#071417 }
+  figcaption { margin:.65rem 0; line-height:1.5; color:#ffca80 }
+  button { font:inherit; background:#19373d; color:inherit; border:1px solid #52747a; padding:.4rem .85rem; border-radius:.4rem; cursor:pointer }
+  button:hover,button:focus-visible { border-color:#74e6ed }
+  input { width:100%; accent-color:#74e6ed }
+  small { color:#afc6c8 }
+</style>
+<main>
+<header><h1>SpatialLab · Workshop doorway</h1>
+<nav aria-label="Replay controls"><button id="previous">Previous</button><button id="play">Play</button><button id="next">Next</button></nav></header>
+<figure><img id="capture" width="1440" height="930" src="door/01-original.png" alt="Workshop doorway and amber tracer readout">
+<figcaption id="explanation" aria-live="polite"></figcaption></figure>
+<input id="position" type="range" min="0" max="6" value="0" aria-label="Captured stage">
+<small>Seven Godot captures from the same camera. Playback holds each stage for two seconds. The probes report horizontal X and Z velocity in m/s.</small>
+</main>
+<script>
+const stages = [
+  ['01-original','Original amber flow crosses the closed door. Both probes read (2, 0.4).'],
+  ['02-closed','Upstream shelter reduces both readings to (0.5, 0.1).'],
+  ['03-open','Opening all six cells restores (2, 0.4) without a flow publication.'],
+  ['04-partial','One block shelters the left probe. The right probe stays clear.'],
+  ['05-disturbed','A disturbance turns both upstream rays toward the wall. Both read (0.5, 1.5925).'],
+  ['06-moved','Moving the source away restores the split response.'],
+  ['07-restored','Closing the door and retiring the disturbance restores the original sheltered readings.']
+];
+const get = id => document.getElementById(id);
+let timer;
+function show(i) {
+  get('position').value = i;
+  get('capture').src = 'door/' + stages[i][0] + '.png';
+  get('explanation').textContent = (i+1) + ' / 7   ·   ' + stages[i][1];
+}
+function stop() {
+  clearInterval(timer);
+  timer = undefined;
+  get('play').textContent = 'Play';
+}
+function step(delta) {
+  stop();
+  show((Number(get('position').value) + delta + 7) % 7);
+}
+get('previous').onclick = () => step(-1);
+get('next').onclick = () => step(1);
+get('position').oninput = event => { stop(); show(Number(event.target.value)); };
+get('play').onclick = () => {
+  if (timer) return stop();
+  if (get('position').value === '6') show(0);
+  get('play').textContent = 'Pause';
+  timer = setInterval(() => {
+    const i = Number(get('position').value);
+    if (i === 6) stop();
+    else show(i+1);
+  }, 2000);
+};
+show(0);
+</script>
+</html>

@@ -1,0 +1,41 @@
+{
+    "ProjectReference":  [
+                             "PASS Compact signed scene, directed evidence, capabilities and retained views",
+                             "PASS Lean signed scene, directed evidence, capabilities and retained views",
+                             "PASS Uniform signed scene, directed evidence, capabilities and retained views",
+                             "PASS uniform wide authority, partial availability and ordered replacements",
+                             "Public integration passed on all three profiles."
+                         ],
+    "BinaryReference":  [
+                            "PASS Compact signed scene, directed evidence, capabilities and retained views",
+                            "PASS Lean signed scene, directed evidence, capabilities and retained views",
+                            "PASS Uniform signed scene, directed evidence, capabilities and retained views",
+                            "PASS uniform wide authority, partial availability and ordered replacements",
+                            "Public integration passed on all three profiles."
+                        ],
+    "QuickStart":  [
+                       "Revision 1: Occupied, Unresolved (Nonresident)",
+                       "Verified occupied cell GridPoint { X = 0, Y = 1, Z = 1 }. Earlier coverage is unresolved.",
+                       "Known occupied: 1, exact: True. Written: 1.",
+                       "Revision 2: Empty, held revision 1: Occupied"
+                   ],
+    "Dependencies":  [
+                         "Spatial.Core/1.0.0.0",
+                         "Spatial.Occupancy.Sample/1.0.0"
+                     ],
+    "KernelSha256":  "A5DFB590BC938DF7BCFCFB1DD109DD1C11823767686D8F400C8EDE7098202C70",
+    "SampleSource":  [
+                         {
+                             "Sha256":  "6E4D3C256CC4C9AB5B8BCE42E4D5C702D7DB66582B883ED0C1C45CE432CD0FAF",
+                             "Name":  "Program.cs"
+                         },
+                         {
+                             "Sha256":  "59349D2DBE8D1F94F1B385FC79137DF708618151C20BD425855FE52567D02470",
+                             "Name":  "QuickStart.cs"
+                         },
+                         {
+                             "Sha256":  "A169601A81270DBBC8557B50E93EE9AAEE47A5663AD9E8EA2011D7023F6163A8",
+                             "Name":  "Spatial.Occupancy.Sample.csproj"
+                         }
+                     ]
+}

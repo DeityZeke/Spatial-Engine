@@ -1,6 +1,6 @@
 # Sandbox.1B-M — Residency, density and conventional storage
 
-**Retain Compact as the provisional integrated default.** At 819,200 sparse locations it used 40% less live writer-plus-reader memory than the corrected fixed dictionary. A simple adaptive **frozen reader** used 57% less managed memory than Compact's frozen reader. At equal occupancy, moving cells between bricks could reverse the ranking. There is no matched writable, integrated adaptive result.
+**Accepted at `fcd137b`.** **Retain Compact as the provisional integrated default.** At 819,200 sparse locations it used 40% less live writer-plus-reader memory than the corrected fixed dictionary. A simple adaptive **frozen reader** used 57% less managed memory than Compact's frozen reader. At equal occupancy, moving cells between bricks could reverse the ranking. There is no matched writable, integrated adaptive result.
 
 The partition correction reduced the interior edit increase by 29% in the matched timing screen. The remaining increase was measurable for both Compact and the corrected dictionary. No consumer blocker emerged. After acceptance, seek separate authorization for the Sandbox.2 doorway experiment.
 

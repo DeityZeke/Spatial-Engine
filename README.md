@@ -6,6 +6,8 @@ The Design Reference describes the project's enduring direction. The Adaptive Op
 
 Open **Interactive sandbox** in Godot to navigate and edit the world. **Sandbox.1A** prepares terrain around the camera and reports current demand and mesh ownership in the sidebar. Choose **New expanded world** for [Sandbox.1B destinations and comparisons](docs/Sandbox.1B.md). Switching fixtures resets edits. Compact remains the Sandbox default. Lean, Compact and Uniform remain the supported profiles. [Controls](docs/Sandbox.0.md) · [Terrain policy, evidence and verification](docs/Sandbox.1A.md) · [Runtime diagnostics](docs/Sandbox.0-D.md) · [WSVT.0 results](docs/WSVT.0.md)
 
+Enable **Shelter active flow** to compare amber tracers before and after opening the workshop with B. The two doorway probes show how separate paths respond to a partial opening. [Sandbox.2 experiment](docs/Sandbox.2.md) · [Independent sampling example](docs/Responsive-QuickStart.md)
+
 ## Build and test
 
 See [Sandbox.1B-M](docs/Sandbox.1B-M.md) for the corrected dictionary partition comparison, sparse and terrain memory results and commands for regenerating the evidence.

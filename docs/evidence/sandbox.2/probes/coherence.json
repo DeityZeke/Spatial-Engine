@@ -1,0 +1,2566 @@
+{
+  "steps": [
+    {
+      "state": "closed A",
+      "Geometry": 1,
+      "Flow": 1,
+      "SimulationSeconds": 0,
+      "GeometryIsA": true,
+      "GeometryIsB": false,
+      "FlowIsA": true,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "interrupted A",
+      "Geometry": 1,
+      "Flow": 1,
+      "SimulationSeconds": 0,
+      "GeometryIsA": true,
+      "GeometryIsB": false,
+      "FlowIsA": true,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "open B",
+      "Geometry": 2,
+      "Flow": 1,
+      "SimulationSeconds": 0,
+      "GeometryIsA": false,
+      "GeometryIsB": true,
+      "FlowIsA": true,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "private",
+      "Geometry": 2,
+      "Flow": 1,
+      "SimulationSeconds": 0,
+      "GeometryIsA": false,
+      "GeometryIsB": true,
+      "FlowIsA": true,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "published C",
+      "Geometry": 2,
+      "Flow": 2,
+      "SimulationSeconds": 0.5,
+      "GeometryIsA": false,
+      "GeometryIsB": true,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "closed",
+      "Geometry": 3,
+      "Flow": 2,
+      "SimulationSeconds": 0.5,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1.5,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1.5,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1.5,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1.5,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "between",
+      "Geometry": 4,
+      "Flow": 2,
+      "SimulationSeconds": 0.5,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "partial",
+      "Geometry": 5,
+      "Flow": 2,
+      "SimulationSeconds": 0.5,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1.5,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1.5,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1.5,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1.5,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "closed published",
+      "Geometry": 6,
+      "Flow": 3,
+      "SimulationSeconds": 1,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 2,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 2,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 2,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 2,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 2,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 2,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "reversed",
+      "Geometry": 6,
+      "Flow": 4,
+      "SimulationSeconds": 1,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": -3,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": -3,
+              "Y": 0,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": -3,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": -3,
+              "Y": 0,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": -3,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": -0.75,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": -3,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": -0.75,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": -3,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": -0.75,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 1.513274595436034
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": -3,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": -0.75,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 1.513274595436034
+        }
+      ]
+    },
+    {
+      "state": "moved",
+      "Geometry": 6,
+      "Flow": 5,
+      "SimulationSeconds": 1,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 0,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 0,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "retired and remote edit",
+      "Geometry": 7,
+      "Flow": 6,
+      "SimulationSeconds": 1,
+      "GeometryIsA": false,
+      "GeometryIsB": false,
+      "FlowIsA": false,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 0,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 0,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 0,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 0,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "held A",
+      "Geometry": 1,
+      "Flow": 1,
+      "SimulationSeconds": 0,
+      "GeometryIsA": true,
+      "GeometryIsB": false,
+      "FlowIsA": true,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0.5099019516515143
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -2
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 0.25,
+          "Result": {
+            "Velocity": {
+              "X": 0.5,
+              "Y": 1,
+              "Z": 0.1
+            },
+            "Resolved": true
+          },
+          "Proof": "Hit",
+          "Barrier": {
+            "X": -14,
+            "Y": 2,
+            "Z": -1
+          },
+          "Clearance": 0
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    },
+    {
+      "state": "held B",
+      "Geometry": 2,
+      "Flow": 1,
+      "SimulationSeconds": 0,
+      "GeometryIsA": false,
+      "GeometryIsB": true,
+      "FlowIsA": true,
+      "AuthoredIsA": true,
+      "Distance": 8,
+      "ShelteredMultiplier": 0.25,
+      "MaxWork": 16384,
+      "probes": [
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -12.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -13.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -1.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        },
+        {
+          "Position": {
+            "X": -15.5,
+            "Y": 2.5,
+            "Z": -0.5
+          },
+          "Input": {
+            "X": 2,
+            "Y": 1,
+            "Z": 0.4
+          },
+          "Multiplier": 1,
+          "Result": {
+            "Velocity": {
+              "X": 2,
+              "Y": 1,
+              "Z": 0.4
+            },
+            "Resolved": true
+          },
+          "Proof": "Miss",
+          "Barrier": null,
+          "Clearance": null
+        }
+      ]
+    }
+  ],
+  "First": [
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    }
+  ],
+  "Interrupted": [
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    }
+  ],
+  "Replay": [
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0.1
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    }
+  ],
+  "Open": [
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    },
+    {
+      "Velocity": {
+        "X": 2,
+        "Y": 1,
+        "Z": 0.4
+      },
+      "Resolved": true
+    }
+  ]
+}

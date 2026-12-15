@@ -1,0 +1,127 @@
+{
+  "Gap": {
+    "Input": {
+      "X": -4,
+      "Y": 3,
+      "Z": 0
+    },
+    "DomainRay": {
+      "Origin": {
+        "X": -1.5,
+        "Y": 0.5,
+        "Z": 0.5
+      },
+      "Direction": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "MaxParameter": 8
+    },
+    "Evidence": {
+      "Proof": 2,
+      "Stop": 3,
+      "Candidate": null,
+      "EarlierGap": 0
+    },
+    "Multiplier": 1,
+    "Result": {
+      "Velocity": {
+        "X": -4,
+        "Y": 3,
+        "Z": 0
+      },
+      "Resolved": false
+    }
+  },
+  "Behind": {
+    "Input": {
+      "X": -4,
+      "Y": 3,
+      "Z": 0
+    },
+    "DomainRay": {
+      "Origin": {
+        "X": -1.5,
+        "Y": 0.5,
+        "Z": 0.5
+      },
+      "Direction": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "MaxParameter": 8
+    },
+    "Evidence": {
+      "Proof": 1,
+      "Stop": 0,
+      "Candidate": null,
+      "EarlierGap": 0
+    },
+    "Multiplier": 0.25,
+    "Result": {
+      "Velocity": {
+        "X": -1,
+        "Y": 3,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  "Closest": {
+    "Proof": 2,
+    "Stop": 3,
+    "Candidate": {
+      "Cell": {
+        "X": 4,
+        "Y": 0,
+        "Z": 0
+      },
+      "Interval": {
+        "Enter": 5.5,
+        "Exit": 6.5
+      }
+    },
+    "EarlierGap": 0
+  },
+  "Limited": {
+    "Input": {
+      "X": -4,
+      "Y": 3,
+      "Z": 0
+    },
+    "DomainRay": {
+      "Origin": {
+        "X": -1.5,
+        "Y": 0.5,
+        "Z": 0.5
+      },
+      "Direction": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "MaxParameter": 8
+    },
+    "Evidence": {
+      "Proof": 2,
+      "Stop": 2,
+      "Candidate": null,
+      "EarlierGap": 0
+    },
+    "Multiplier": 1,
+    "Result": {
+      "Velocity": {
+        "X": -4,
+        "Y": 3,
+        "Z": 0
+      },
+      "Resolved": false
+    }
+  },
+  "GapStatus": "Nonresident",
+  "BehindProof": "Hit",
+  "ClosestProof": "Unresolved",
+  "BudgetStop": "WorkBudget"
+}

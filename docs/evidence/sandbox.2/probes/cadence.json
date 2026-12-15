@@ -1,0 +1,596 @@
+[
+  {
+    "tick": 2,
+    "fast": true,
+    "slow": false,
+    "advances": 0,
+    "published": 0,
+    "Geometry": 3,
+    "Flow": 1,
+    "SimulationSeconds": 0,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 4,
+    "fast": true,
+    "slow": false,
+    "advances": 1,
+    "published": 0,
+    "Geometry": 5,
+    "Flow": 1,
+    "SimulationSeconds": 0,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 6,
+    "fast": true,
+    "slow": false,
+    "advances": 2,
+    "published": 1,
+    "Geometry": 7,
+    "Flow": 2,
+    "SimulationSeconds": 0.05,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.05,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 8,
+    "fast": true,
+    "slow": false,
+    "advances": 2,
+    "published": 1,
+    "Geometry": 9,
+    "Flow": 2,
+    "SimulationSeconds": 0.05,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.05,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 10,
+    "fast": true,
+    "slow": false,
+    "advances": 3,
+    "published": 3,
+    "Geometry": 11,
+    "Flow": 3,
+    "SimulationSeconds": 0.15000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.15,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 11,
+    "fast": false,
+    "slow": true,
+    "advances": 3,
+    "published": 3,
+    "Geometry": 12,
+    "Flow": 3,
+    "SimulationSeconds": 0.15000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 2,
+        "Y": 1.15,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 12,
+    "fast": true,
+    "slow": false,
+    "advances": 4,
+    "published": 3,
+    "Geometry": 13,
+    "Flow": 3,
+    "SimulationSeconds": 0.15000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.15,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 14,
+    "fast": true,
+    "slow": false,
+    "advances": 4,
+    "published": 3,
+    "Geometry": 15,
+    "Flow": 3,
+    "SimulationSeconds": 0.15000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.15,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 16,
+    "fast": true,
+    "slow": false,
+    "advances": 5,
+    "published": 5,
+    "Geometry": 17,
+    "Flow": 4,
+    "SimulationSeconds": 0.25,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.25,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 18,
+    "fast": true,
+    "slow": false,
+    "advances": 6,
+    "published": 5,
+    "Geometry": 19,
+    "Flow": 4,
+    "SimulationSeconds": 0.25,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.25,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 20,
+    "fast": true,
+    "slow": false,
+    "advances": 6,
+    "published": 6,
+    "Geometry": 21,
+    "Flow": 5,
+    "SimulationSeconds": 0.3,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.3,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 22,
+    "fast": true,
+    "slow": true,
+    "advances": 7,
+    "published": 6,
+    "Geometry": 23,
+    "Flow": 5,
+    "SimulationSeconds": 0.3,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.3,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 24,
+    "fast": true,
+    "slow": false,
+    "advances": 8,
+    "published": 6,
+    "Geometry": 25,
+    "Flow": 5,
+    "SimulationSeconds": 0.3,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.3,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 26,
+    "fast": true,
+    "slow": false,
+    "advances": 8,
+    "published": 8,
+    "Geometry": 27,
+    "Flow": 6,
+    "SimulationSeconds": 0.39999999999999997,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.4,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 28,
+    "fast": true,
+    "slow": false,
+    "advances": 9,
+    "published": 8,
+    "Geometry": 29,
+    "Flow": 6,
+    "SimulationSeconds": 0.39999999999999997,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.4,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 30,
+    "fast": true,
+    "slow": false,
+    "advances": 10,
+    "published": 10,
+    "Geometry": 31,
+    "Flow": 7,
+    "SimulationSeconds": 0.49999999999999994,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.5,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 32,
+    "fast": true,
+    "slow": false,
+    "advances": 10,
+    "published": 10,
+    "Geometry": 33,
+    "Flow": 7,
+    "SimulationSeconds": 0.49999999999999994,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.5,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 33,
+    "fast": false,
+    "slow": true,
+    "advances": 11,
+    "published": 10,
+    "Geometry": 34,
+    "Flow": 7,
+    "SimulationSeconds": 0.49999999999999994,
+    "sample": {
+      "Velocity": {
+        "X": 2,
+        "Y": 1.5,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 34,
+    "fast": true,
+    "slow": false,
+    "advances": 11,
+    "published": 10,
+    "Geometry": 35,
+    "Flow": 7,
+    "SimulationSeconds": 0.49999999999999994,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.5,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 36,
+    "fast": true,
+    "slow": false,
+    "advances": 12,
+    "published": 11,
+    "Geometry": 37,
+    "Flow": 8,
+    "SimulationSeconds": 0.5499999999999999,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.55,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 38,
+    "fast": true,
+    "slow": false,
+    "advances": 12,
+    "published": 11,
+    "Geometry": 39,
+    "Flow": 8,
+    "SimulationSeconds": 0.5499999999999999,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.55,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 40,
+    "fast": true,
+    "slow": false,
+    "advances": 13,
+    "published": 13,
+    "Geometry": 41,
+    "Flow": 9,
+    "SimulationSeconds": 0.65,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.65,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 42,
+    "fast": true,
+    "slow": false,
+    "advances": 14,
+    "published": 13,
+    "Geometry": 43,
+    "Flow": 9,
+    "SimulationSeconds": 0.65,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.65,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 44,
+    "fast": true,
+    "slow": true,
+    "advances": 14,
+    "published": 13,
+    "Geometry": 45,
+    "Flow": 9,
+    "SimulationSeconds": 0.65,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.65,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 46,
+    "fast": true,
+    "slow": false,
+    "advances": 15,
+    "published": 15,
+    "Geometry": 47,
+    "Flow": 10,
+    "SimulationSeconds": 0.7500000000000001,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.75,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 48,
+    "fast": true,
+    "slow": false,
+    "advances": 16,
+    "published": 15,
+    "Geometry": 49,
+    "Flow": 10,
+    "SimulationSeconds": 0.7500000000000001,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.75,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 50,
+    "fast": true,
+    "slow": false,
+    "advances": 16,
+    "published": 16,
+    "Geometry": 51,
+    "Flow": 11,
+    "SimulationSeconds": 0.8000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.8,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 52,
+    "fast": true,
+    "slow": false,
+    "advances": 17,
+    "published": 16,
+    "Geometry": 53,
+    "Flow": 11,
+    "SimulationSeconds": 0.8000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.8,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 54,
+    "fast": true,
+    "slow": false,
+    "advances": 18,
+    "published": 16,
+    "Geometry": 55,
+    "Flow": 11,
+    "SimulationSeconds": 0.8000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.8,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 55,
+    "fast": false,
+    "slow": true,
+    "advances": 18,
+    "published": 18,
+    "Geometry": 56,
+    "Flow": 12,
+    "SimulationSeconds": 0.9000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 2,
+        "Y": 1.9,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 56,
+    "fast": true,
+    "slow": false,
+    "advances": 18,
+    "published": 18,
+    "Geometry": 57,
+    "Flow": 12,
+    "SimulationSeconds": 0.9000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.9,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 58,
+    "fast": true,
+    "slow": false,
+    "advances": 19,
+    "published": 18,
+    "Geometry": 59,
+    "Flow": 12,
+    "SimulationSeconds": 0.9000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 1.9,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  },
+  {
+    "tick": 60,
+    "fast": true,
+    "slow": false,
+    "advances": 20,
+    "published": 20,
+    "Geometry": 61,
+    "Flow": 13,
+    "SimulationSeconds": 1.0000000000000002,
+    "sample": {
+      "Velocity": {
+        "X": 0.5,
+        "Y": 2,
+        "Z": 0
+      },
+      "Resolved": true
+    }
+  }
+]
