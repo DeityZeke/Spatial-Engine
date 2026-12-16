@@ -29,6 +29,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             // Array payloads only, excluding headers, the published field and optional audit output.
             work.ScratchBytes = 8L*(solids.Length+halo.Length+3*exchange.Length)+occupied.Length+
                 (2*8+1+4*4+4*8)*n + 8L*(beams.Capacity+pieces.Capacity+expiry.Length);
+            work.ScratchBytes+=24L*liveRows.Length;
             if (options.Detail || options.Audit) work.Magnitudes = new long[6];
             long evidenceStart = options.Detail ? Stopwatch.GetTimestamp() : 0;
             for (int z = 0; z < box.Length; z += 8)
@@ -45,7 +46,10 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 long visitsBefore = work.Visits, edgesBefore = work.Edges;
                 if (options.Local)
                 {
+                    if(probe is {Capture:true}) probe.Plane=k;
+                    long windowStart=options.Detail?Stopwatch.GetTimestamp():0;
                     mixing = options.Spread > 0 && OpenWindows(k);
+                    if(options.Detail) work.WindowTicks+=Stopwatch.GetTimestamp()-windowStart;
                     if (occupied[k] || occupied[k+1] || mixing) Front(k);
                     else if(uniform)
                     {
@@ -59,7 +63,13 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                         foreach (var tile in beams) Continue(tile,k,k+1);
                         work.Gaps++;
                     }
-                    if (options.Upstream > 0) LocalCue(k);
+                    if (options.Upstream > 0)
+                    {
+                        long beginCue=options.Detail?Stopwatch.GetTimestamp():0;
+                        LocalCue(k);
+                        if(options.Detail) work.CueTicks+=Stopwatch.GetTimestamp()-beginCue;
+                    }
+                    if(options.Audit) TraceState();
                     TracePlane(k,k+1,visitsBefore,edgesBefore);
                     if(probe!=null) Observe(k);
                     k++;
@@ -213,6 +223,8 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         {
             if ((halo[r]&bits) == 0) continue;
             if (s == 1) break;
+            if(probe?.MergeAt is {} merged && probe.Plane>0 &&
+                merged[(s==2?0:s==4?n:2*n)+i]==probe.Plane) probe.Resplits++;
             work.Splits++;
             int a = s/2;
             Split(new(i,a)); Split(new(i+a,a)); Split(new(i+a*w,a)); Split(new(i+a*w+a,a));
@@ -239,6 +251,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                     if (k+1 < box.Length && (solids[(k+1)*h+r] & (((1UL<<(2*s))-1)<<x)) != 0) goto blocked;
                 sizeAt[i] = 2*s;
                 sizeAt[i+s] = sizeAt[i+s*w] = sizeAt[i+s*w+s] = 0;
+                if(probe?.MergeAt is {} merged) merged[(s==1?0:s==2?n:2*n)+i]=k+1;
                 work.Merges++;
                 blocked:;
             }
@@ -361,6 +374,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             if (!updated) break;
             for (int a = 0; a < count; a++) distance[active[a]] = next[active[a]];
         }
+        if(options.Detail) work.AccessTicks+=Stopwatch.GetTimestamp()-routingStart;
         for (int r = options.Reach; r > 0; r--)
         for (int a = 0; a < count; a++)
         {

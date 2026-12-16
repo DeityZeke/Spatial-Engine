@@ -23,7 +23,7 @@ internal sealed partial class WindSweep
         bool diagnostic=options.Detail || options.Audit;
         work.MixingPlanes++;
         work.Scanned+=n;
-        work.Candidates+=2*n-w-h;
+        if(liveRows.Length==0) work.Candidates+=2*n-w-h;
         if (options.Local) expiry.CopyTo(propagated,0);
         long eligibleBefore=work.Edges+work.Inactive;
         bool Eligible(int i) => !Solid(i,k) && !Solid(i,k+1);
@@ -38,7 +38,7 @@ internal sealed partial class WindSweep
                 if (difference==0) work.Equal++; else work.Tiny++;
                 return;
             }
-            double transfer = difference/8;
+            double transfer = options.ExchangeDivisor==0 ? difference/8 : difference/options.ExchangeDivisor;
             if (diagnostic)
                 work.Magnitudes[Math.Abs(transfer) switch { <=1e-9=>0, <=1e-6=>1, <=1e-3=>2, <=.01=>3, <=.1=>4, _=>5 }]++;
             if (options.Local)
@@ -53,13 +53,37 @@ internal sealed partial class WindSweep
             work.Transferred += Math.Abs(transfer);
             work.Exchanges++;
         }
-        for (int i=0;i<n;i++)
+        long pairStart=options.Detail ? Stopwatch.GetTimestamp():0;
+        if(liveRows.Length!=0)
+        {
+            Discover(k);
+            if(options.Detail)
+            {
+                long now=Stopwatch.GetTimestamp();
+                work.CandidateTicks+=now-pairStart;
+                pairStart=now;
+            }
+            for(int y=0;y<h;y++)
+            {
+                ulong xEdges=ownersX[y],yEdges=ownersY[y];
+                for(ulong owners=xEdges|yEdges;owners!=0;owners&=owners-1)
+                {
+                    int x=System.Numerics.BitOperations.TrailingZeroCount(owners);
+                    int i=y*w+x;
+                    if((xEdges&(1UL<<x))!=0) Pair(i,i+1,cueX);
+                    if((yEdges&(1UL<<x))!=0) Pair(i,i+w,cueY);
+                }
+            }
+        }
+        else for (int i=0;i<n;i++)
         {
             if (!Eligible(i)) continue;
             if (i%w+1<w) Pair(i,i+1,cueX);
             if (i+w<n) Pair(i,i+w,cueY);
         }
 
+        long restoreStart=options.Detail ? Stopwatch.GetTimestamp():0;
+        long restored=work.Recovery;
         work.GeometryRejected+=2*n-w-h-(work.Edges+work.Inactive-eligibleBefore);
         Span<ulong> roof = stackalloc ulong[64];
         if (options.Local)
@@ -110,7 +134,14 @@ internal sealed partial class WindSweep
             changed[i] = !reset;
         }
         work.ExchangeResidual += Math.Abs(residual);
-        if (options.Detail) work.MixTicks += Stopwatch.GetTimestamp()-start;
+        if(work.Recovery!=restored) work.RestoringPlanes++;
+        if (options.Detail)
+        {
+            long now=Stopwatch.GetTimestamp();
+            work.MixTicks+=now-start;
+            work.PairTicks+=restoreStart-pairStart;
+            work.RestoreTicks+=now-restoreStart;
+        }
     }
 
     private AirSample Outgoing(int i,int k,double normal)

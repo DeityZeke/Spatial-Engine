@@ -9,15 +9,19 @@ internal static partial class Program
     }
     record Window(double Seconds,int N,double Full,double Prepare,double Publish,double Sample,double Cpu,
         double Bytes,long Live,long Loh,int G0,int G1,int G2,double Pause,double Value);
-    static void Timing(int round,long available)
+    static void Timing(int round,long available,bool scalar=false)
     {
         List<object> rows=[];
-        var order=(from c in Case.Principal from layout in new[]{"A","U1","U2","duplicate"} select (c,layout)).ToArray();
+        var variants=scalar?Variants(ShortDistance):new[]{"A","U1","U2","duplicate"}.Select(l=>
+            new Variant(l,l=="duplicate"?"A":l,16,SpatialLab.Flow.ScalarFilter.F0)).ToArray();
+        var order=(from c in scalar?PrincipalF:Case.Principal from v in variants select (c,v)).ToArray();
         for(int i=0;i<order.Length;i++)
         {
-            var (c,layout)=order[(5*i+round*7)%order.Length];
+            var (c,v)=order[scalar?(7*i+round*11)%order.Length:(5*i+round*7)%order.Length];
+            string layout=v.Label;
             var s=new World(c);
-            string algorithm=layout=="duplicate"?"A":layout;
+            List<double> latency=[];
+            bool recording=false;
             int batch=1;
             Window Run(double target)
             {
@@ -31,7 +35,8 @@ internal static partial class Program
                 {
                     for(int j=0;j<batch;j++)
                     {
-                        var x=new Solve(s,"E",algorithm,capture:false);
+                        var x=new Solve(s,"E",v.Layout,capture:false,spread:scalar?v.Distance:null,filter:v.Filter);
+                        if(recording) latency.Add(x.Ms+x.PublishMs);
                         prep+=x.Ms;pub+=x.PublishMs;
                         long t=Stopwatch.GetTimestamp();
                         sum+=x.Consume();
@@ -59,12 +64,14 @@ internal static partial class Program
                 if(last.All(v=>Math.Abs(v/Median(last)-1)<=.05)&&Math.Abs(last[2]/last[0]-1)<=.03)
                 {stable=true;break;}
             }
+            recording=scalar;
+            if(scalar) latency.Capacity=4096;
             for(int k=0;k<8;k++) windows.Add(Run(.25));
             var drift=Median(windows.TakeLast(3).Select(w=>w.Full))/Median(windows.Take(3).Select(w=>w.Full))-1;
             var full=Median(windows.Select(w=>w.Full));
-            rows.Add(new{c.Name,layout,batch,cold,pilot,warm,stable,windows,full,drift});
+            rows.Add(new{c.Name,layout,batch,cold,pilot,warm,stable,windows,full,drift,latency});
             Console.WriteLine($"{round} {c.Name} {layout} {full:F4} stable={stable} drift={drift:P1}");
         }
-        Save("round"+round,new{round,Host.Id,Environment.Version,available,World.Budget,rows});
+        Save((scalar?"scalar":"round")+round,new{round,Host.Id,Environment.Version,available,World.Budget,rows});
     }
 }

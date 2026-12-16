@@ -15,7 +15,8 @@ internal sealed class Solve
     internal readonly long Scratch;
     internal readonly double Balance;
     private DownstreamView? published;
-    internal Solve(World s,string mode,string layout,int slab=0,bool capture=true,AirSample[]? reference=null)
+    internal Solve(World s,string mode,string layout,int slab=0,bool capture=true,AirSample[]? reference=null,
+        int? spread=null,ScalarFilter filter=ScalarFilter.F0,int divisor=0)
     {
         var c=s.C;
         if(c.W>64 || c.H>64 || c.Cells>(slab==0?4194304:8388608) || slab<0)
@@ -27,9 +28,10 @@ internal sealed class Solve
         var w=Work=new(){Prescribed=c.W*c.H};
         bool mix=mode!="R";
         Options=new(layout=="U1"?BeamLayout.Fine:BeamLayout.Merge,Reach:c.Distance(6),
-            Upstream:mix?c.Distance(2):0,BlendOnly:true,Spread:mix?c.Distance(16):0,
-            Exterior:mode=="E"&&!c.Restricted,Detail:capture){Local=true};
+            Upstream:mix?c.Distance(2):0,BlendOnly:true,Spread:mix?(spread??c.Distance(16)):0,
+            Exterior:mode=="E"&&!c.Restricted,Detail:capture){Local=true,Filter=filter,ExchangeDivisor=divisor};
         Probe=new(slots,slab!=0,layout=="U2",capture,t){Reference=reference};
+        if(capture && spread.HasValue && layout=="A") Probe.MergeAt=new int[checked(3*s.Box.Area)];
         var sweep=new WindSweep(s.Box,s.Geometry,1,Options,w,Probe);
         w.InitializeTicks=Stopwatch.GetTimestamp()-t;
         Data=sweep.Build();
@@ -44,7 +46,7 @@ internal sealed class Solve
         Ms=Stopwatch.GetElapsedTime(t,built).TotalMilliseconds;
         Scratch=w.ScratchBytes-(layout=="U2"?4L*s.Box.Area:0)+(slab>0?Data.LongLength*16:0);
         Balance=w.Prescribed+w.Supplied-w.Damped-w.Inaccessible-w.Capacity-w.Outlet;
-        if(w.Writes!=c.Cells || Math.Abs(Balance)>Math.Max(1,w.Prescribed)*1e-6 || Probe.MaxError>1e-5
+        if(w.Negative!=0 || w.Writes!=c.Cells || Math.Abs(Balance)>Math.Max(1,w.Prescribed)*1e-6 || Probe.MaxError>1e-5
             || w.AreaError>1e-6 || (slab==0 && View==null))
             throw new InvalidOperationException($"Invalid solve {c.Name} {layout} {mode} balance {Balance} diff {Probe.MaxError}");
     }

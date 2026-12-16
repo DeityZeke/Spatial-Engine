@@ -35,6 +35,8 @@ public readonly record struct SweepOptions(BeamLayout Layout = BeamLayout.Merge,
 {
     public SweepOptions() : this(BeamLayout.Merge) { }
     public bool Local { get; init; }
+    internal ScalarFilter Filter { get; init; }
+    internal int ExchangeDivisor { get; init; }
 }
 
 public readonly record struct Route(int X, int Y, int Z, int Distance, double Input, double Offer,
@@ -43,6 +45,9 @@ public readonly record struct Route(int X, int Y, int Z, int Distance, double In
 /// <summary>Optional diagnostic output. Nothing in this object is retained by the reader.</summary>
 public sealed class SweepWork
 {
+    internal long CandidateTicks,PairTicks,RestoreTicks,WindowTicks,CueTicks,AccessTicks;
+    internal long MaskReads,MaskWrites,Enumerated,RestoringPlanes,Negative;
+    internal ulong TransitionHash;
     public long EligibleApproach, Adjusted, CueWrites, Starts, Resets, Expired, Cut, Live, Recovery;
     public long MixingPlanes, Scanned, Candidates, GeometryRejected, Inactive, Equal, Tiny, Modified, RecoveryOnly;
     public long[] Magnitudes = [];
@@ -109,6 +114,9 @@ public sealed class DownstreamWind
             source.Lattice != geometry.Lattice || geometry.Lattice.GetCellSize(geometry.Lattice.MaxDepth) != new DomainPoint(1,1,1))
             throw new ArgumentException("A uniform input on the same metre lattice is required.");
         Vector3 p = box.Local(flow.Sample(default));
+        if ((options.Filter!=ScalarFilter.F0 || options.ExchangeDivisor!=0) && !options.Local ||
+            options.ExchangeDivisor is not (0 or 4 or 6 or 8))
+            throw new ArgumentException("Unsupported scalar experiment");
         if (box.Width is < 1 or > 64 || box.Height is < 1 or > 32 || box.Length is < 1 or > 64 ||
             box.X is < -1000000 or > 1000000 || box.Y is < -1000000 or > 1000000 ||
             Math.Abs((long)box.Axis) is not (1 or 3) || options.Reach is < 0 or > 6 ||

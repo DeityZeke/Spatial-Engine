@@ -27,7 +27,7 @@ internal partial class ScalingLab : Control
     private ImageTexture map=null!;
     private Spec C=>world.C;
     private float Pitch=>(float)C.Pitch;
-    private int Y=>(int)(3/Pitch);
+    private int Y=>scalar && scene==0?5:scalar && scene==5?10:(int)(3/Pitch);
     private const int Count=96,History=16;
     private readonly Point[,] trails=new Point[Count,History];
     private readonly int[] ages=new int[Count];
@@ -43,6 +43,8 @@ internal partial class ScalingLab : Control
         TextureFilter=TextureFilterEnum.Nearest;
         folder=OS.GetCmdlineUserArgs().FirstOrDefault(x=>x.StartsWith("--scaling-check="))?.Split('=',2)[1];
         if(folder!=null) scene=0;
+        scalar=OS.GetCmdlineUserArgs().Contains("--scalar");
+        if(scalar) scene=0;
         Rebuild();
     }
     private void Rebuild()
@@ -50,7 +52,7 @@ internal partial class ScalingLab : Control
         int l=64<<depth;
         Spec c=new(Names[scene],"posts",32,16,l,Spacing:16>>density,Count:1+2*density,
             Size:1+width,Gap:1+gap,Pitch:fine ? .5 : 1,AlignPosts:true);
-        world=new(scene switch
+        world=scalar?ScalarWorld():new(scene switch
         {
             1=>c with{Kind="checker",Width=16,Size=1<<width,Restricted=true},
             2=>c with{Thickness=l/2},
@@ -58,7 +60,8 @@ internal partial class ScalingLab : Control
             5 or 6=>c with{Kind="forest",Form=1+width,ForestEnd=scene==5?l:l/2,Clearing=l/2},
             _=>c
         });
-        run=new(world,route?"R":"E",new[]{"A","U1","U2"}[layout]);
+        run=scalar?new Solve(world,"E",layout==0?"A":"U2",spread:Reach[reach],filter:(ScalarFilter)filter,divisor:strength==0?0:Divisors[strength]):
+            new(world,route?"R":"E",new[]{"A","U1","U2"}[layout]);
         using var image=Image.CreateEmpty(C.L,C.W,false,Image.Format.Rgba8);
         for(int k=0;k<C.L;k++) for(int x=0;x<C.W;x++)
         {
@@ -74,7 +77,7 @@ internal partial class ScalingLab : Control
     }
     private void Reset()
     {
-        reads=fallbacks=step=0;
+        sampleTicks=reads=fallbacks=step=0;
         elapsed=0;
         Array.Clear(ages);
         for(int i=0;i<Count;i++) Emit(i,true);
@@ -101,7 +104,9 @@ internal partial class ScalingLab : Control
         {
             var p=trails[i,(step-1)%History];
             if(ages[i]==0){Emit(i,true);continue;}
+            long t=scalar?Timer.GetTimestamp():0;
             var q=p+Sampling.Read(v,p,policy,ref reads,ref fallbacks)/(30*Pitch);
+            if(scalar) sampleTicks+=Timer.GetTimestamp()-t;
             if(q.Z>=C.L || WindTracks.Sweep(v,p,q)<=AirState.Solid){Emit(i,false);continue;}
             trails[i,step%History]=q;
             ages[i]=Math.Min(History,ages[i]+1);
@@ -135,7 +140,12 @@ internal partial class ScalingLab : Control
             using var capture=GetViewport().GetTexture().GetImage();
             if(capture.SavePng(Path.Combine(folder,C.Name+".png"))!=Error.Ok) throw new IOException();
         }
-        if(++scene<Names.Length)
+        if(scalar && ++shot<Shots.Length)
+        {
+            (scene,reach)=Shots[shot];frame=0;intervals.Clear();
+            Rebuild();busy=false;return;
+        }
+        if(!scalar && ++scene<Names.Length)
         {
             frame=0;intervals.Clear();
             depth=scene==6?2:0;
@@ -154,6 +164,10 @@ internal partial class ScalingLab : Control
     {
         if(folder!=null || e is not InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left} click) return;
         var p=(click.Position-Origin)/ScaleFactor;
+        if(SwitchLab.HasPoint(p))
+        {
+            scalar=!scalar;fine=route=false;layout=scene=0;policy=1;width=0;Rebuild();AcceptEvent();return;
+        }
         if(Graph.HasPoint(p))
         {
             cursor=Math.Clamp((int)((p.X-Graph.Position.X)*C.L/Graph.Size.X),0,C.L-1);
@@ -163,6 +177,7 @@ internal partial class ScalingLab : Control
         {
             if(!Button(i).HasPoint(p)) continue;
             AcceptEvent();
+            if(scalar && i is not (7 or 8)){ScalarButtons(i);return;}
             switch(i)
             {
                 case <7: scene=i;if(i<5)width%=3;break;
@@ -178,7 +193,7 @@ internal partial class ScalingLab : Control
             }
             Rebuild();return;
         }
-        if(new Rect2(1030,778,340,48).HasPoint(p)){policy=(policy+1)%3;Reset();}
+        if(new Rect2(1030,778,340,48).HasPoint(p)){policy=(policy+1)%(scalar?2:3);Reset();}
         if(new Rect2(1030,837,340,48).HasPoint(p)){cursor=C.L-1;QueueRedraw();}
         AcceptEvent();
     }
@@ -190,11 +205,16 @@ internal partial class ScalingLab : Control
         DrawRect(new(Vector2.Zero,Size),Bg);
         DrawSetTransform(Origin,0,Vector2.One*ScaleFactor);
         Text(36,53,"Wind scaling",34,Ink);
-        Text(300,49,"SPATIAL LAB    /    4B-S",16,Sea);
+        Text(300,49,scalar?"SPATIAL LAB    /    4B-F":"SPATIAL LAB    /    4B-S",16,Sea);
+        DrawRect(SwitchLab,Line);
+        Text(574,48,scalar?"Return to scaling":"Scalar recovery lab",18,Sea);
         Text(940,49,$"{C.Width} × {C.Height} × {C.Length} m     /     {Pitch:g} m cells     /     +Z   →",18,Soft);
         string[] labels=[..Names,"Home",paused?"Resume":"Pause",scene>=5?$"Spacing   {C.Spacing} m":scene==1?"—":$"Posts   {C.Count}",
             scene>=5?$"Form   F{C.Form}":$"Width   {C.Size} m",scene is 1 or >=5?"—":$"Gap   {C.Gap} m",
             $"Depth   {C.Length} m",$"Pitch   {Pitch:g} m",route?"R   Redirect":"E   Recovery",Layouts[layout]];
+        if(scalar) labels=[..ScalarNames,"Home",paused?"Resume":"Pause",
+            reach==0?"Recovery off":$"Reach   {Reach[reach]} m",$"Strength   1/{Divisors[strength]}",
+            $"Filter   {(ScalarFilter)filter}",Policies[policy],"Reset E16","Try 3 m",Layouts[layout]];
         for(int i=0;i<labels.Length;i++)
         {
             var b=Button(i);
@@ -218,7 +238,7 @@ internal partial class ScalingLab : Control
             }
             if(ages[i]>0) DrawCircle(Pos(trails[i,step%History]),2.6f,Gold);
         }
-        for(int x=1;x<C.W;x+=C.W/8) for(int k=1;k<C.L;k+=C.L/24)
+        for(int x=1;x<C.W;x+=Math.Max(1,C.W/8)) for(int k=1;k<C.L;k+=Math.Max(1,C.L/24))
         {
             var v=run.Data[(k*C.H+Y)*C.W+x].Velocity;
             var from=Pos(new(x+.5f,0,k+.5f));
@@ -227,7 +247,7 @@ internal partial class ScalingLab : Control
             DrawLine(from,to,new Color(Ink,.55f),1.2f);
             DrawLine(to,to-dir.Rotated(.65f)*3,Ink);
         }
-        Text(52,623,"Horizontal velocity    /    96 projected tracers    /    0.5 s history",16,Soft);
+        if(scalar) Counters(run.Work);else Text(52,623,"Horizontal velocity    /    96 projected tracers    /    0.5 s history",16,Soft);
         Text(52,670,layout==2?"Uniform lanes":"Active beams after merging",21,Ink);
         Text(632,668,"Click graph to inspect a plane",16,Sea);
         DrawRect(Graph,Bg);

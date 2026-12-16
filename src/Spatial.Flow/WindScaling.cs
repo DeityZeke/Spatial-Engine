@@ -16,6 +16,9 @@ internal sealed class ScalingProbe(int slab,bool stream,bool uniform,bool captur
     internal readonly List<FrontSample> Rows=[];
     internal AirSample[]? Reference;
     internal double MaxError;
+    internal int[]? MergeAt;
+    internal int Plane;
+    internal long Resplits;
 }
 
 internal readonly record struct FrontSample(int K,int Active,int Units,int Smallest,int Open,int Still,int Uniform,
@@ -30,6 +33,7 @@ internal sealed partial class WindSweep
         if((k&15)==0 && Stopwatch.GetElapsedTime(p.Start).TotalSeconds>60) throw new Stop("elapsed limit");
         if(!p.Capture) return;
         long start=Stopwatch.GetTimestamp();
+        TraceState();
         int units=uniform?n:0,smallest=uniform?1:8,area=uniform?n:0;
         foreach(var t in beams)
         {

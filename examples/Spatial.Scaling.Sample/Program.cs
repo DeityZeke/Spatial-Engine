@@ -102,6 +102,13 @@ internal static partial class Program
         switch(args[1])
         {
             case "report": Report();break;
+            case "behavior": RecoveryScreen();break;
+            case "fmatrix" or "long": FilterMatrix(args[1]=="long");break;
+            case "scalar1" or "scalar2" or "scalar3": Timing(args[1][^1]-'0',available,true);break;
+            case "select": SelectScalar();break;
+            case "freport": ScalarReport();break;
+            case "filters": FilterChecks();break;
+            case "baseline": Baseline();break;
             case "verify": Verify();break;
             case "fidelity": Resolution();Samplers();Simple();break;
             case "worlds" or "forest" or "obstacles" or "depth": Matrix(args[1]);break;

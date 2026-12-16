@@ -141,6 +141,12 @@ internal sealed partial class SandboxEnvironment
                         Upstream:2,BlendOnly:true,Spread:model=="blend"?0:16,Exterior:model!="internal"){Local=true},
                 _=>new()
             };
+            if(model.StartsWith("scalar-"))
+            {
+                var parts=model.Split('-');
+                _options=new SweepOptions(Upstream:2,BlendOnly:true,Spread:int.Parse(parts[2]),Exterior:true)
+                    {Local=true,Filter=Enum.Parse<ScalarFilter>(parts[1])};
+            }
             _options=_options with {Detail=detail};
             if (trace && !_adaptive) _trace = new(0,0,expandUniformAny:false);
             _points = new DomainPoint[population];
@@ -307,10 +313,11 @@ public partial class SandboxLab
         try
         {
             if (DisplayServer.GetName() != "headless" || _expanded || _terrainOnly || _backend != "compact" ||
-                _size != new SandboxSize(64,32,64) || mode is not ("forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
+                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
                 throw new ArgumentException("Use headless original Compact world and forward, reverse, trace or check.");
             var rows = new List<object>();
-            if (mode == "local-check") rows.Add(CheckLocalWorld());
+            if(mode.StartsWith("scalar-")) ScalarReplay(mode,rows);
+            else if (mode == "local-check") rows.Add(CheckLocalWorld());
             else if (mode=="matrix")
             {
                 foreach(string condition in new[]{"A","B","C"})

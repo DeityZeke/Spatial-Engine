@@ -11,6 +11,7 @@ internal sealed partial class WindSweep
     private bool OpenWindows(int k)
     {
         bool any = false;
+        if(liveRows.Length!=0) Array.Clear(liveRows);
         for (int i=0; i<n; i++)
         {
             if (expiry[i] != 0 && expiry[i] <= k) { expiry[i]=0; work.Expired++; }
@@ -25,6 +26,11 @@ internal sealed partial class WindSweep
                 work.Starts++;
             }
             any |= expiry[i]>k;
+            if(liveRows.Length!=0 && expiry[i]>k)
+            {
+                liveRows[i/w]|=1UL<<(i%w);
+                work.MaskWrites++;
+            }
         }
         return any;
     }
@@ -42,8 +48,8 @@ internal sealed partial class WindSweep
         {
             int obstacle=k+d+1;
             if (!occupied[obstacle]) continue;
-            int count=0;
-            for (int i=0; i<n; i++)
+            int count=filterCue?Project(k,obstacle):0;
+            if(!filterCue) for (int i=0; i<n; i++)
             {
                 distance[i]=0;
                 for (int z=k; z<=obstacle; z++)

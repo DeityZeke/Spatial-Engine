@@ -35,6 +35,16 @@ internal sealed class World
     internal static long Budget=2L<<30;
     private readonly long start=Stopwatch.GetTimestamp();
 
+    internal World(string name,Downstream.WindScene scene,bool restricted,bool posts=false)
+    {
+        Box=scene.Box;
+        C=new(name,posts?"posts":"wall",Box.Width,Box.Height,Box.Length,Restricted:restricted);
+        Store=scene.World;
+        Flow=scene.Flow;
+        Geometry=scene.Geometry;
+        End=9;
+    }
+
     public World(Case c)
     {
         C=c;
