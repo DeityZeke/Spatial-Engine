@@ -1,0 +1,23 @@
+Matched sparse
+Matched dense
+Matched heightForest
+Matched height16
+Matched height32
+STOP 128 m height extent
+STOP 256 m height extent
+Matched posts
+Matched repeatPosts
+Matched checker16
+Matched checker64
+Matched clearing
+Matched empty
+Matched flat
+Matched one
+Matched corners
+Matched alternating
+Matched blocked
+Matched repeatEdges
+Matched wall
+Matched ductFalse
+Matched ductTrue
+PASS 3494 checks, 280 profiles

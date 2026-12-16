@@ -29,6 +29,16 @@ Click **Scalar recovery lab** at the top of Wind scaling. To launch directly app
 
 For the [scalar study](Sandbox.4B-F.md), run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BF.ps1 -Phase All -Output artifacts/my-scalar-run` from the repository root. This includes visible capture and takes several minutes. Individual phases in order are Verify, Screen, Bench, Replay, Lab and Report. To regenerate the measured tables and plots alone, build the scaling sample in Release, copy [the archive](evidence/sandbox.4b-f/) into a new output directory and run Report there.
 
+## F2 window filters
+
+Append `--f2` after `--scaling` in the launch command. The [F2 study](Sandbox.4B-F2.md) uses the same seven presets. **Windows** cycles C → FXA → R → E → W → C. Every choice keeps both 4B-F filters. **Reset E16** selects FXA at 16 m, and **Try 3 m** selects C at 3 m. Hold Reach and Strength fixed while comparing implementations. Use the layout button to check direct uniform.
+
+![Sparse forest with F2 counters](evidence/sandbox.4b-f2/Sparse-16.png)
+
+The row under the slice shows whole-solve candidate visits while opening windows, live lanes before exchange, recovery candidates and actual adjustments. Lower visits should leave the field and tracer motion unchanged. At reach zero the local windows are disabled. The in-view preparation clock includes observation overhead.
+
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BF2.ps1 -Phase All -Output artifacts/my-f2-run` in a fresh directory from the repository root. The script runs Verify, Screen, Bench, Replay, Lab and Report in order. For offline regeneration, build `examples/Spatial.Scaling.Sample` in Release, copy the [archive](evidence/sandbox.4b-f2/) to a separate output directory and run only Report there. The script accepts `-Godot` for a different executable.
+
 ## Reproduce the earlier 4B-S study
 
 Use fresh output directories. Run the following from the root for all phases, including the three timed workers and a visible window.

@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Ordinary replay   /   build availability in ms</text><text x='36' y='68'>Median across 366 builds per entry per host. Excludes unchanged acquisitions.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>1.349</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>2.698</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>4.046</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>5.395</text>
+<text x='126' y='425' text-anchor='middle'>Host 1</text>
+<text x='509' y='425' text-anchor='middle'>Host 2</text>
+<text x='892' y='425' text-anchor='middle'>Host 3</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>FXA16</text>
+<rect fill='#168376' x='54' y='148.76875393406127' width='34' height='243.23124606593873'/>
+<rect fill='#168376' x='437' y='148.8667857357334' width='34' height='243.1332142642666'/>
+<rect fill='#168376' x='820' y='148.6037735849057' width='34' height='243.3962264150943'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>C16</text>
+<rect fill='#cb542d' x='90' y='195.77858936518987' width='34' height='196.22141063481013'/>
+<rect fill='#cb542d' x='473' y='198.76019074775525' width='34' height='193.23980925224475'/>
+<rect fill='#cb542d' x='856' y='198.6310756918944' width='34' height='193.3689243081056'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>FXA3</text>
+<rect fill='#3755b4' x='126' y='232.68397616542745' width='34' height='159.31602383457255'/>
+<rect fill='#3755b4' x='509' y='235.29975155638692' width='34' height='156.70024844361308'/>
+<rect fill='#3755b4' x='892' y='232.67202106766254' width='34' height='159.32797893233746'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>C3</text>
+<rect fill='#724baa' x='162' y='277.72600250445396' width='34' height='114.27399749554604'/>
+<rect fill='#724baa' x='545' y='279.04345427814565' width='34' height='112.95654572185435'/>
+<rect fill='#724baa' x='928' y='278.421789194371' width='34' height='113.578210805629'/>
+</g></svg>

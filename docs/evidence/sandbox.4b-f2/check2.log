@@ -1,0 +1,5 @@
+Alternating degree-four diagnostic /8 after 32 steps 1 1
+Alternating degree-four diagnostic /6 after 32 steps 1.0000000000000007 0.9999999999999996
+Alternating degree-four diagnostic /4 after 32 steps 2 0
+PASS scalar 3328955 checks
+PASS F2 7425211 checks

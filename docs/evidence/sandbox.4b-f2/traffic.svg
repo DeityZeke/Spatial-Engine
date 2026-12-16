@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Exchange and live scratch   /   MiB</text><text x='36' y='68'>Explicit clears and copies only. Includes extension scratch resets.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>7.395</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>14.79</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>22.19</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>29.58</text>
+<text x='126' y='425' text-anchor='middle'>16 m</text>
+<text x='509' y='425' text-anchor='middle'>32 m</text>
+<text x='892' y='425' text-anchor='middle'>64 m</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>FXA16</text>
+<rect fill='#168376' x='54' y='331.1509433962264' width='34' height='60.84905660377359'/>
+<rect fill='#168376' x='437' y='270.3018867924528' width='34' height='121.69811320754718'/>
+<rect fill='#168376' x='820' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>C16</text>
+<rect fill='#cb542d' x='90' y='332.5890043589488' width='34' height='59.410995641051215'/>
+<rect fill='#cb542d' x='473' y='313.89827096709337' width='34' height='78.10172903290663'/>
+<rect fill='#cb542d' x='856' y='313.89827096709337' width='34' height='78.10172903290663'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>FXA3</text>
+<rect fill='#3755b4' x='126' y='332.58188425700945' width='34' height='59.41811574299055'/>
+<rect fill='#3755b4' x='509' y='273.1637685140189' width='34' height='118.8362314859811'/>
+<rect fill='#3755b4' x='892' y='154.3275370280378' width='34' height='237.6724629719622'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>C3</text>
+<rect fill='#724baa' x='162' y='357.4705665725559' width='34' height='34.529433427444076'/>
+<rect fill='#724baa' x='545' y='357.4705665725559' width='34' height='34.529433427444076'/>
+<rect fill='#724baa' x='928' y='357.4705665725559' width='34' height='34.529433427444076'/>
+</g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>2,048 m traversal   /   ms</text><text x='36' y='68'>Single plain diagnostic per entry. Includes full output to a 16-plane ring.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>98.87</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>197.7</text>
+<path d='M96 198.49999999999997 H925' stroke='#ced9e6'/><text x='85' y='203.49999999999997' text-anchor='end'>296.6</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>395.5</text>
+<text x='126' y='425' text-anchor='middle'>8 m, H32</text>
+<text x='509' y='425' text-anchor='middle'>8 m, H64</text>
+<text x='892' y='425' text-anchor='middle'>2 m, H32</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>FXA16</text>
+<rect fill='#168376' x='54' y='148.6037735849057' width='34' height='243.3962264150943'/>
+<rect fill='#168376' x='437' y='187.68485676124502' width='34' height='204.31514323875498'/>
+<rect fill='#168376' x='820' y='158.9214879789275' width='34' height='233.0785120210725'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>C16</text>
+<rect fill='#cb542d' x='90' y='254.66401936910336' width='34' height='137.33598063089664'/>
+<rect fill='#cb542d' x='473' y='243.71116797874745' width='34' height='148.28883202125255'/>
+<rect fill='#cb542d' x='856' y='182.1568946828395' width='34' height='209.8431053171605'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>FXA3</text>
+<rect fill='#3755b4' x='126' y='333.6638802749791' width='34' height='58.33611972502092'/>
+<rect fill='#3755b4' x='509' y='295.8124943440071' width='34' height='96.18750565599288'/>
+<rect fill='#3755b4' x='892' y='251.0944398533466' width='34' height='140.9055601466534'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>C3</text>
+<rect fill='#724baa' x='162' y='363.1889437542149' width='34' height='28.811056245785096'/>
+<rect fill='#724baa' x='545' y='357.10915095970523' width='34' height='34.89084904029477'/>
+<rect fill='#724baa' x='928' y='280.0527335889351' width='34' height='111.9472664110649'/>
+</g></svg>

@@ -1,0 +1,35 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>sparse   /   preparation in ms</text><text x='36' y='68'>Three worker medians. See timing.csv for drift and summary.csv for decisions.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>1.254</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>2.508</text>
+<path d='M96 198.49999999999997 H925' stroke='#ced9e6'/><text x='85' y='203.49999999999997' text-anchor='end'>3.762</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>5.016</text>
+<text x='126' y='425' text-anchor='middle'>FXA</text>
+<text x='235.42857' y='425' text-anchor='middle'>repeat</text>
+<text x='344.85715' y='425' text-anchor='middle'>R</text>
+<text x='454.2857' y='425' text-anchor='middle'>E</text>
+<text x='563.7143' y='425' text-anchor='middle'>W</text>
+<text x='673.1429' y='425' text-anchor='middle'>C</text>
+<text x='782.5714' y='425' text-anchor='middle'>U</text>
+<text x='892' y='425' text-anchor='middle'>UC</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Recovery 16 m</text>
+<rect fill='#168376' x='90' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<rect fill='#168376' x='199.42857360839844' y='149.14175102422584' width='34' height='242.85824897577416'/>
+<rect fill='#168376' x='308.8571472167969' y='178.20372622325598' width='34' height='213.79627377674402'/>
+<rect fill='#168376' x='418.28570556640625' y='149.16938656387717' width='34' height='242.83061343612283'/>
+<rect fill='#168376' x='527.7142944335938' y='185.68702226391014' width='34' height='206.31297773608986'/>
+<rect fill='#168376' x='637.1428833007812' y='216.12718285451132' width='34' height='175.87281714548868'/>
+<rect fill='#168376' x='746.5714111328125' y='148.73376228952438' width='34' height='243.26623771047562'/>
+<rect fill='#168376' x='856' y='209.99461306800964' width='34' height='182.00538693199036'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Recovery 3 m</text>
+<rect fill='#cb542d' x='126' y='302.26506377673013' width='34' height='89.73493622326987'/>
+<rect fill='#cb542d' x='235.42857360839844' y='303.5899148447559' width='34' height='88.41008515524408'/>
+<rect fill='#cb542d' x='344.8571472167969' y='324.2420253771089' width='34' height='67.75797462289108'/>
+<rect fill='#cb542d' x='454.28570556640625' y='303.26354610020474' width='34' height='88.73645389979526'/>
+<rect fill='#cb542d' x='563.7142944335938' y='338.46314083908527' width='34' height='53.53685916091473'/>
+<rect fill='#cb542d' x='673.1428833007812' y='359.90222915912153' width='34' height='32.09777084087847'/>
+<rect fill='#cb542d' x='782.5714111328125' y='252.84640518846672' width='34' height='139.15359481153328'/>
+<rect fill='#cb542d' x='892' y='291.26545754446533' width='34' height='100.73454245553467'/>
+</g></svg>
