@@ -74,12 +74,13 @@ internal sealed partial class WindWebLab : Control
             authority=compare=true;axis=3;mode=2;speed=.25f;Choose(5);
             shots=["A0","A1","A2","MinusX","MinusZ","Expiry","Eligible","Calm","Door","E3","Pair","Variable","Gust"];
         }
+        if(OS.GetCmdlineUserArgs().Contains("--directional")) StartDirections();
         if(folder!=null) SetupShot();else Build();
     }
     private void Build()
     {
         inspected=-1;
-        var s=pairFixture?Eligibility.Pair(d,edited):WebFixtures.Make(Fixtures[fixture],edited,Directions[axis]);
+        var s=directional?DirectionScene():pairFixture?Eligibility.Pair(d,edited):WebFixtures.Make(Fixtures[fixture],edited,Directions[axis]);
         long t=Clock.GetTimestamp();
         source=s.Solve(d);
         web=new(source,raw:raw);
@@ -99,6 +100,7 @@ internal sealed partial class WindWebLab : Control
         selected=-1; isolate=false;
         mist.Visible=normalized && smoke;
         if(pairFixture) slice=0;
+        if(directional){slice=fixture==0?8:fixture==2?3:10;BindDirection();}
         if(normalized) BindWeather();
         ResetTracers();
         Aim();
@@ -169,12 +171,21 @@ internal sealed partial class WindWebLab : Control
     public override void _GuiInput(InputEvent input)
     {
         if(folder!=null) return;
+        if(directional && input is InputEventMouseMotion slide && slide.ButtonMask.HasFlag(MouseButtonMask.Left))
+        {
+            DirectionInput((slide.Position-Origin)/ScaleFactor,true);return;
+        }
         if(normalized && input is InputEventMouseMotion drag && drag.ButtonMask.HasFlag(MouseButtonMask.Left) &&
             SliderArea.HasPoint((drag.Position-Origin)/ScaleFactor)){WeatherClick((drag.Position-Origin)/ScaleFactor);return;}
         if(input is InputEventMouseMotion motion && motion.ButtonMask.HasFlag(MouseButtonMask.Right))
         { yaw-=motion.Relative.X*.008f;pitch+=motion.Relative.Y*.008f;Aim();return; }
         if(input is not InputEventMouseButton {Pressed:true} m) return;
         var p=(m.Position-Origin)/ScaleFactor;
+        if(m.ButtonIndex==MouseButton.Left)
+        {
+            if(directional){DirectionInput(p,false);return;}
+            if(!normalized && DirectionEntry.HasPoint(p)){StartDirections();Build();return;}
+        }
         if(authority && m.ButtonIndex==MouseButton.Left && view.HasPoint(p)){InspectAt(p-view.Position);return;}
         if(normalized && WeatherClick(p)) return;
         if(Toggle(13).HasPoint(p)){normalized=!normalized;Build();return;}
@@ -241,6 +252,7 @@ internal sealed partial class WindWebLab : Control
 
     private void SetupShot()
     {
+        if(directional){DirectionShot();return;}
         if(authority){AuthorityShot();return;}
         if(normalized){WeatherShot();return;}
         fixture=shot switch{0=>7,1=>1,4 or 5=>2,6=>3,7 or 15=>4,8=>5,9=>6,_=>0};
@@ -272,9 +284,10 @@ internal sealed partial class WindWebLab : Control
             return;
         }
         if(frame%2==0){WeatherStep();Advance();}
-        if(++frame<(normalized && smoke?72:10)) return;
+        if(++frame<(directional?60:normalized && smoke?72:10)) return;
         busy=true;
         bool rendered=DisplayServer.GetName()!="headless";
+        if(directional) evidence.Add(new{bearing,readerD,probe=FormatWind(directionView.Sample(probeD).Velocity),tickD});
         if(normalized) evidence.Add(new{candidate,weatherKind,speed,builds,changes,hits,samples,error,differences,queryCount});
         evidence.Add(new{scene=shots[shot],d,raw,web.Vertices,web.Edges,web.Spans,web.Payload,selected,
             shown=visible.Count,source.Work.Splits,source.Work.Merges});

@@ -159,7 +159,7 @@ internal sealed partial class WindWebLab
             }
         }
         frameLines.Upload(lines);bright.Upload(highlight);
-        particles.Visible=normalized || layers[12] && mode!=2 && !isolate;
+        particles.Visible=directional || normalized || layers[12] && mode!=2 && !isolate;
         drawMs=Clock.GetElapsedTime(t).TotalMilliseconds;
         QueueRedraw();
     }
@@ -182,6 +182,7 @@ internal sealed partial class WindWebLab
     }
     private void Advance()
     {
+        if(directional){AdvanceDirections();return;}
         if(normalized){AdvanceWeather();return;}
         Batch tracer=new();
         V Project(P p)=>new(p.Z-B.Inlet,p.Y-B.Y,p.X-B.X);

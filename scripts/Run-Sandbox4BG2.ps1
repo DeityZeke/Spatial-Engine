@@ -39,6 +39,9 @@ if($Phase -in 'Lab','All'){
     if($LASTEXITCODE -or !(Select-String -Quiet -Path "$out/$mode.log" -Pattern "WEB PASS $mode")){Get-Content "$out/$mode.log" -Tail 14;throw $mode}
     }
     if((Get-FileHash "$out/headless.json").Hash -ne (Get-FileHash "$out/rendered.json").Hash){throw 'Mismatch'}
+    $air=(New-Item -ItemType Directory "$out/air").FullName
+    & $Godot --path tools/Spatial.Viewer @flags --quit-after 1200 -- --wind-web --directional --air-probe "--web-check=$air" *> "$air/rendered.log"
+    if($LASTEXITCODE -or !(Select-String -Quiet -Path "$air/rendered.log" -Pattern 'WEB PASS rendered')){throw 'Air probe capture'}
 }
 if($Phase -in 'Report','All'){
     dotnet $bin $out reportD

@@ -15,13 +15,15 @@ internal sealed partial class WindWebLab
             DrawRect(r,active?Mint:Slate);
             Text(r.Position.X+10,r.Position.Y+23,s,15,active?Bg:Ink,r.Size.X-13);
         }
+        if(directional){DrawDirections();return;}
         if(normalized){DrawWeather();return;}
         Tab(Toggle(13),"G1 weather",true);
         Text(26,42,"Wind traversal web",29,Ink);
         Text(346,40,"SPATIAL LAB    /    G0",16,Mint);
         string direction=B.Axis switch{1=>"+X",-1=>"−X",3=>"+Z",_=>"−Z"};
         Text(650,40,$"{B.Width} × {B.Height} × {B.Length} m    /    travel {direction}    /    {source.Scene.Flow.Sample(default).Length():G3} m/s",17,Soft);
-        Text(1170,40,edited?"EDITED    /    FULL REBUILD":"REFERENCE   /   1 m",15,Gold);
+        Text(1020,40,edited?"EDITED":"REFERENCE   /   1 m",15,Gold);
+        Tab(DirectionEntry,"G2 directions",true);
         string[] labels=[..Names,"Home",$"Recovery  {d} m",raw?"Raw spans":"Condensed",
             new[]{"Glass + web","Wire only","Geometry","Solid + web"}[mode],
             new[]{"Resolution","Speed","Length","State"}[color],

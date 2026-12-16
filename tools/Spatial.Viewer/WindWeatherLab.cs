@@ -67,6 +67,7 @@ internal sealed partial class WindWebLab
     }
     void WeatherStep()
     {
+        if(directional){StepDirection();return;}
         if(normalized && weatherKind!=0 && weatherTick++%3==0)
             SetSpeed(WeatherRun.Strength(weatherKind,(weatherTick-1)/30d));
     }
