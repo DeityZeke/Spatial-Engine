@@ -1,0 +1,1 @@
+Initial diagnostic worker stopped in Fidelity.Resolution at Screen.cs line 126 with InvalidOperationException post symmetry. A different physical fixture inherited the posts identifier and triggered its 64 flux assertion. The original assertion remains in force on the original posts fixture.

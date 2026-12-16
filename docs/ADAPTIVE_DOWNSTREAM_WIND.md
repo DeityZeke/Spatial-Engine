@@ -1,6 +1,6 @@
 # Adaptive downstream wind propagation
 
-**Research direction.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. [Sandbox.4A](Sandbox.4A.md) is accepted for bounded formation. [Sandbox.4B](Sandbox.4B.md) and its [original-world supplement](Sandbox.4B-Original.md) are accepted with limitations. [4B-D](Sandbox.4B-D.md) is accepted at `2ea281b` with local eligibility opt-in. [4B-R](Sandbox.4B-R.md) isolates structural replication. The frozen plane-wide control remains available. Further experiments require separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. The bounded reference remains experimental. Later behavior and representation choices are open.
+**Research direction.** [Sandbox.3C](Sandbox.3C.md) is accepted with numerical limits. The [Sandbox.4A plan](Sandbox.4A-plan.md) narrows the first experiment to jet formation and passive tracers. The broader design below spans 4A–4C. [Sandbox.4A](Sandbox.4A.md) is accepted for bounded formation. [Sandbox.4B](Sandbox.4B.md) and its [original-world supplement](Sandbox.4B-Original.md) are accepted with limitations. [4B-D](Sandbox.4B-D.md) is accepted at `2ea281b` with local eligibility opt-in. [4B-R](Sandbox.4B-R.md) and its [supplement](Sandbox.4B-R-repeat.md) are accepted. [4B-S](Sandbox.4B-S.md) reports the scaling experiment for review. The frozen plane-wide control remains available. Further experiments require separate authorization. Its question is whether a bounded region can produce credible downstream wind by concentrating work near geometry and active influence. The bounded reference remains experimental. Later behavior and representation choices are open.
 
 The goal is a lightweight, persistent environmental simulation for games. Seek recognizable, reasonably accurate behavior at the lowest complete cost. High-precision computational fluid dynamics is outside this objective. Evaluate candidates in this order.
 
@@ -194,13 +194,17 @@ Later, test whether longer routes can use spare capacity when the nearest openin
 
 [4B-R](Sandbox.4B-R.md) completed the initial single-branch experiment below. The [lab](Refinement-QuickStart.md) uses Compact observations and keeps beam policy independent of storage. Localized detail favored binary subdivision. Broad mixed geometry remains inconclusive. Reuse the coverage oracle and structural counters. Environmental recombination additionally requires equal flow, state and compatible downstream evidence. Keep barrier-aware sampling, active exchange, incremental reconstruction and condensed publication deferred.
 
-### Sandbox.4B-S — Procedural obstacle and resolution scaling (deferred)
+<a id="sandbox4b-s--procedural-obstacle-and-resolution-scaling-deferred"></a>
+
+### Sandbox.4B-S — Procedural obstacle and resolution scaling
+
+The [frozen plan](Sandbox.4B-S-plan.md), [report](Sandbox.4B-S.md), [data](evidence/sandbox.4b-s/) and [interactive lab](Scaling-QuickStart.md) cover the first bounded comparison. The following research questions remain useful for replication. The 2 km forest result separates structural termination, continued environmental work on a narrow front and dense field ownership. E recovered after 16 clear metres with external restoration enabled. The direct uniform control stayed competitive. No default change follows. Keep one-sided interpolation experimental given the blocked steps. Test any future exchange mask against the matched direct and adaptive controls, with identical exposure, eligibility and terminal coverage.
 
 **Structural baseline from 4B-R.** Separate pure structural replication from redirection, exchange and recovery. Start with a single coarse beam crossing homogeneous space unsplit. Enter a mixed 4 × 4 × 4 block, retire the parent and create up to sixteen cardinal cross-sectional children. Refine only one affected branch at each subsequent depth. With complete sixteen-way replacements, no termination and no merging, expect 1 + 15r active beams after r operations. Track retired parents, new children, unchanged pass-throughs, terminations, represented area, additional branches and reverse merges. Remove obstacles deepest first and verify when unnecessary detail retires. Compare with the current binary split along each transverse axis under matched geometry and physical resolution.
 
 For a 4³ block the union of incoming boundary cells contains 16 for cardinal entry, 28 for two axes and 37 for three axes, by inclusion and exclusion of shared edges and the corner. Keep unique entry cells, physical faces, projected area and generated footprints separate. Do not assume equal projected weights. Horizontal cardinal and diagonal inputs are the eventual primary cases. Vertical movement remains relevant to redirected flow. This preserves a proposed diagnostic, with no diagonal implementation in 4B-D.
 
-Use the [4B post comparison](Sandbox.4B.md) as a small control. No procedural campaign is authorized. Preregister separate axes of variation so a larger inlet, finer resolution or a denser obstacle pattern cannot masquerade as a change in route efficiency.
+Use the [4B post comparison](Sandbox.4B.md) as a small control. The measured subset is frozen. Further work needs authorization. Preregister separate axes of variation so a larger inlet, finer resolution or a denser obstacle pattern cannot masquerade as a change in route efficiency.
 
 | Family | Independent changes and comparisons |
 |---|---|
@@ -214,7 +218,7 @@ Repeat fixed physical geometry at different resolutions with comparable physical
 
 #### Deterministic large-world forest experiment
 
-Required in Sandbox.4B-S. Can adaptive wind travel through thousands of successive obstacles at bounded practical cost while preserving believable local shelter, opening flow and recovery? The [4B-R repeated-obstacle control](Sandbox.4B-R-repeat.md) isolates structural ownership. Environmental propagation requires its own measurements.
+The [4B-S results](Sandbox.4B-S.md) address a bounded subset. Can adaptive wind travel through thousands of successive obstacles at bounded practical cost while preserving believable local shelter, opening flow and recovery? The [4B-R repeated-obstacle control](Sandbox.4B-R-repeat.md) isolates structural ownership. Environmental propagation requires its own measurements.
 
 Use deterministic seeds, stable tree identities and reproducible edit logs. Save generator parameters, occupied coverage and actual intersected obstacle counts. Grow nested prefixes so extending the forest preserves the existing geometry. Compare independent changes to the following dimensions.
 

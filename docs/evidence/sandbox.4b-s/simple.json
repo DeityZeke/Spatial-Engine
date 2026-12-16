@@ -1,0 +1,1 @@
+[{"shelter":false,"reads":0,"sum":4096,"costs":{"wall":0.0177,"cpuMs":0,"allocated":48,"live":17384544,"peakProcess":54906880,"loh":8388720,"gen0":0,"gen1":0,"gen2":0,"pauseMs":0}},{"shelter":true,"reads":92277,"sum":3494,"costs":{"wall":28.3235,"cpuMs":31.25,"allocated":48,"live":17387032,"peakProcess":57753600,"loh":8388720,"gen0":0,"gen1":0,"gen2":0,"pauseMs":0}}]

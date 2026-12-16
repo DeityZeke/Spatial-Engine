@@ -1,0 +1,17 @@
+empty64 4 ok
+forest64 4 ok
+empty128 1 ok
+forest128 1 ok
+empty256 1 ok
+forest256 1 ok
+empty512 1 ok
+forest512 1 ok
+empty1024 1 ok
+forest1024 1 ok
+empty2048 1 ok
+forest2048 1 ok
+wide-limit 0 front or output cap 128x32x128, dense bytes 8388608
+height 4 ok
+heightForest 4 ok
+volume-limit 0 front or output cap 64x64x2048, dense bytes 134217728
+staging-limit 0 staging cap at 125001 trees, 1000008 projected cell visits

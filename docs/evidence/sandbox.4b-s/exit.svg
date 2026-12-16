@@ -1,0 +1,25 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>From woodland to clearing</text><text x='36' y='68'>First 128 m wooded. I disables exterior supply and damping. Samples every 16 m.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>409.2</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>818.3</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>1227</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>1637</text>
+<text x='126' y='425' text-anchor='middle'>16</text>
+<text x='279.2' y='425' text-anchor='middle'>64</text>
+<text x='381.3333' y='425' text-anchor='middle'>96</text>
+<text x='483.46667' y='425' text-anchor='middle'>128</text>
+<text x='585.6' y='425' text-anchor='middle'>160</text>
+<text x='687.73334' y='425' text-anchor='middle'>192</text>
+<text x='789.86664' y='425' text-anchor='middle'>224</text>
+<text x='892' y='425' text-anchor='middle'>256</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>S</text>
+<polyline points='126.00,369.30 177.07,368.35 228.13,365.52 279.20,366.78 330.27,371.82 381.33,376.87 432.40,383.17 483.47,385.06 534.53,385.06 585.60,385.06 636.67,385.06 687.73,385.06 738.80,385.06 789.87,385.06 840.93,385.06 892.00,385.06' fill='none' stroke='#168376' stroke-width='2'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>R</text>
+<polyline points='126.00,312.23 177.07,295.68 228.13,285.75 279.20,283.86 330.27,283.86 381.33,282.91 432.40,282.91 483.47,281.02 534.53,281.02 585.60,281.02 636.67,281.02 687.73,281.02 738.80,281.02 789.87,281.02 840.93,281.02 892.00,281.02' fill='none' stroke='#cb542d' stroke-width='2'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>I</text>
+<polyline points='126.00,211.03 177.07,163.74 228.13,153.33 279.20,150.50 330.27,148.60 381.33,148.60 432.40,148.60 483.47,148.60 534.53,148.60 585.60,148.60 636.67,148.60 687.73,148.60 738.80,148.60 789.87,148.60 840.93,148.60 892.00,148.60' fill='none' stroke='#3755b4' stroke-width='2'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>E</text>
+<polyline points='126.00,212.45 177.07,201.57 228.13,208.66 279.20,203.94 330.27,195.90 381.33,188.33 432.40,211.03 483.47,211.03 534.53,386.96 585.60,386.96 636.67,386.96 687.73,386.96 738.80,386.96 789.87,386.96 840.93,386.96 892.00,386.96' fill='none' stroke='#724baa' stroke-width='2'/>
+</g></svg>
