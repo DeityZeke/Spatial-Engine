@@ -106,6 +106,10 @@ internal static partial class Program
             case "matrix2" or "long2": WindowsMatrix(args[1]=="long2");break;
             case "bench1" or "bench2" or "bench3": Timing(args[1][^1]-'0',available,true,true);break;
             case "renewal2": RenewalChecks();break;
+            case "resident1" or "resident2" or "resident3": WebMemory(args[1][^1]-'0');break;
+            case "webtime1" or "webtime2" or "webtime3": WebBench(args[1][^1]-'0');break;
+            case "webcheck": WebChecks(false);break;
+            case "webstream": WebChecks(true);break;
             case "report2": WindowsReport();break;
             case "report": Report();break;
             case "behavior": RecoveryScreen();break;

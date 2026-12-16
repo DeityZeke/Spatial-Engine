@@ -38,6 +38,7 @@ internal sealed partial class WindSweep
 
     private void Event(string kind,int i,int k,double before,double after,int steps)
     {
+        capture?.Emit(kind=="cue"?Mark.Cue:Mark.Restore,i,k,before:before,after:after,steps:steps);
         if (options.Audit) work.Events.Add(new(kind,box.Cell(box.X+i%w,box.Y+i/w,k),before,after,steps));
     }
 

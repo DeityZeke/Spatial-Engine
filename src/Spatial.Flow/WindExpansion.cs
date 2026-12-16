@@ -50,6 +50,7 @@ internal sealed partial class WindSweep
                 propagated[i]=Math.Max(propagated[i],expiry[j]);
                 propagated[j]=Math.Max(propagated[j],expiry[i]);
             }
+            capture?.Emit(Mark.Exchange,transfer>0?i:j,k,other:transfer>0?j:i,before:difference,after:Math.Abs(transfer));
             exchange[i] -= transfer;
             exchange[j] += transfer;
             cue[i] += transfer;

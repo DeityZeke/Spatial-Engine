@@ -3,7 +3,7 @@ using System.Diagnostics;
 
 namespace SpatialLab.Flow;
 
-internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, double speed, SweepOptions options, SweepWork work, ScalingProbe? probe=null)
+internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, double speed, SweepOptions options, SweepWork work, ScalingProbe? probe=null,WindCapture? capture=null)
 {
     private readonly int w = box.Width, h = box.Height, n = box.Area;
     private readonly ulong[] solids = new ulong[box.Height * box.Length];
@@ -40,6 +40,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             int initial = options.Layout == BeamLayout.Fine ? 1 : 8;
             for (int y = box.Y & -initial; !uniform && y < box.Y+h; y += initial)
                 for (int x = box.X & -initial; x < box.X+w; x += initial) Cover(x,y,initial);
+            if(capture!=null) foreach(var t in beams) capture.Emit(Mark.Inlet,t.Index,0,t.Side,before:speed);
             for (int k = 0; k < box.Length;)
             {
                 if(probe!=null && k==0) probe.Initial=uniform?n:beams.Count;
@@ -112,6 +113,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 TracePlane(k,end,visitsBefore,edgesBefore);
                 k = end;
             }
+            if(capture!=null) foreach(var t in beams) capture.Emit(Mark.Outlet,t.Index,box.Length,t.Side,before:input[t.Index]);
             if(uniform) { foreach(double q in input) work.Outlet+=q; }
             else foreach (var tile in beams) work.Outlet += input[tile.Index]*tile.Side*tile.Side;
             foreach (int until in expiry) if (until != 0) work.Live++;
@@ -119,6 +121,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         }
         catch (Stop stop)
         {
+            capture?.Emit(Mark.Unknown,0,0);
             work.Failure = stop.Message;
             work.Unresolved = work.Prescribed;
             work.Capacity = work.Inaccessible = work.Outlet = 0;
@@ -210,6 +213,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         Visit();
         int i = tile.Index, s = tile.Side;
         long writeStart = options.Detail ? Stopwatch.GetTimestamp() : 0;
+        capture?.Emit(Mark.Pass,i,start,s,before:input[i],steps:end-start);
         work.Windows?.Continuation(s);
         var sample = Value(0,0,input[i],changed[i]);
         for (int k = start; k < end; k++)
@@ -221,7 +225,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         if (options.Detail) work.WriteTicks += Stopwatch.GetTimestamp()-writeStart;
     }
 
-    private void Split(Tile tile)
+    private void Split(Tile tile,int k)
     {
         Visit();
         int i = tile.Index, s = tile.Side;
@@ -234,9 +238,10 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 merged[(s==2?0:s==4?n:2*n)+i]==probe.Plane) probe.Resplits++;
             if (work.Windows is {} stats && probe?.MergeAt is {} stamps)
                 stats.Split(stamps,(s==2?0:s==4?n:2*n)+i,probe.Plane,i,s,solids,w,h);
+            capture?.Emit(Mark.Split,i,k,s);
             work.Splits++;
             int a = s/2;
-            Split(new(i,a)); Split(new(i+a,a)); Split(new(i+a*w,a)); Split(new(i+a*w+a,a));
+            Split(new(i,a),k); Split(new(i+a,a),k); Split(new(i+a*w,a),k); Split(new(i+a*w+a,a),k);
             return;
         }
         pieces.Add(tile);
@@ -261,6 +266,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 sizeAt[i] = 2*s;
                 sizeAt[i+s] = sizeAt[i+s*w] = sizeAt[i+s*w+s] = 0;
                 if(probe?.MergeAt is {} merged) merged[(s==1?0:s==2?n:2*n)+i]=k+1;
+                capture?.Emit(Mark.Merge,i,k+1,2*s);
                 work.Merges++;
                 blocked:;
             }
@@ -322,7 +328,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             pieces.Clear();
             foreach (var t in beams)
                 if (options.Layout == BeamLayout.Fine) pieces.Add(t);
-                else Split(t);
+                else Split(t,k);
             beams.Clear();
             beams.AddRange(pieces);
             if(probe!=null)
@@ -353,6 +359,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             work.Writes++;
             if (Solid(i,k))
             {
+                capture?.Emit(Mark.Solid,i,k,before:input[i]);
                 work.Inaccessible += input[i];
                 input[i] = 0;
                 changed[i] = true;
@@ -398,6 +405,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 if (Dist(i,d) != r-1) continue;
                 work.Sends++;
                 sends[4*i+d] = total[i]/branches;
+                capture?.Emit(Mark.Send,i,k,other:Neighbor(i,d),before:total[i],after:sends[4*i+d],steps:r);
                 if (d < 2) dx += d == 0 ? -1 : 1;
                 else dy += d == 2 ? -1 : 1;
             }
@@ -427,6 +435,8 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 }
                 changed[i] = true;
             }
+            capture?.Emit(distance[i]==0?Mark.Lane:distance[i]==Inf?Mark.Stop:Mark.Interrupt,
+                i,k,before:total[i],after:passed,steps:distance[i]);
             Record(i,k,passed);
             input[i] = passed;
         }
