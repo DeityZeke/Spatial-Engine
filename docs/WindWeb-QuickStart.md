@@ -39,9 +39,22 @@ Choose **G1 weather** in the traversal lab, or append `--normalized` after `--wi
 
 ![Comparison with full reconstruction](evidence/sandbox.4b-g1/G1-error.png)
 
-Reproduce G1 in a new directory with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG1.ps1 -Phase All -Output artifacts/my-weather-study`. For offline charts copy the top-level archived JSON files into a fresh directory, build the scaling sample in Release and select `-Phase Report`. The following instructions reproduce G0.
+Reproduce G1 in a new directory with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG1.ps1 -Phase All -Output artifacts/my-weather-study`. For offline charts copy the top-level archived JSON files into a fresh directory, build the scaling sample in Release and select `-Phase Report`.
 
-## Reproduce
+## Recovery eligibility
+
+Open **G1A eligibility** from **G1 weather**, or use `-- --wind-web --normalized --eligibility` at the end of the launch command. [G1A results and limitations](Sandbox.4B-G1A.md).
+
+1. **−X failure** and **−Z failure** load the original workshop at 0.25 m/s with E16. Select **A0 Rebuild**, **A1 Unit** or **A2 Fed faces**. **Compare** measures against A0 at the current speed. Use **Manual** with the speed bar, **Ramp**, **Variable**, **Gust** or **Abrupt**. Change inlet, door, recovery and interpolation independently.
+2. Cycle **Error** through **Eligible** (restoration), **Expiry Δ**, **Still** and **Sharing Δ**. Height overlays use the selected slice. Shift-scroll changes height. Click a point in the slice to inspect incoming transport, net exchange, sharing, remaining lifetime before and after sharing, recovery supply or damping and final velocity. Click outside the domain to clear. A1 and A2 show internal values at unit strength. A0 uses actual strength. The final vector is in world m/s. Sky records exposure where the solver evaluated it.
+3. Select **Cutoff pair**. Compare A0 at the rounded Float32 value near 5e−10 with **Above cutoff**, then try A1, A2 and **Mirror**. The offline test uses adjacent Float64 inputs as well. Use **Workshop** to leave the pair.
+4. Turn off **Compare** for playback without the extra reference work. Smoke is cosmetic. The animated dots illustrate sampling. Use the separate swept sheet measurements for crossing claims. **G1 weather** and **G0 inspector** return to earlier controls.
+
+![Expiry differences with a selected workshop cell](evidence/sandbox.4b-g1a/Expiry.png)
+
+To regenerate the plots without running simulations, build the scaling sample in Release, copy [the archived JSON](evidence/sandbox.4b-g1a/) to a fresh directory and run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG1A.ps1 -Phase Report -Output artifacts/my-authority-study` using that directory. The full experiment uses `-Phase All` in a new directory.
+
+## Reproduce G0
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG0.ps1 -Phase All -Output artifacts/my-web-study

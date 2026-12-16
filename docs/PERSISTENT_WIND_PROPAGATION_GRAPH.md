@@ -4,6 +4,8 @@
 
 ## G1 evidence and continuation criteria
 
+[G1A](Sandbox.4B-G1A.md) adds an inexpensive unit-response control for uniform strength changes. Include its direct condensed reader in future comparisons. A change in eligibility changes the reference response. Match the policy before attributing a difference to traversal. Keep the diagnostic graph independently useful. No further graph compression is scheduled.
+
 [Normalized response](Sandbox.4B-G1.md) removed strength-only rebuilds in every cache. The web lost to simpler readers. Direct condensed output from finalized planes was exact on the tested solves. Global scaling was approximate and failed on ordinary E16 −X and −Z cases. Suppression of a tiny exchange can prevent shared expiry and later restoration. Test the policy separately. Never infer general superposition from a successful directional sample.
 
 Keep the graph as a runtime candidate only if future experiments demonstrate material incremental geometry repair savings, material dynamic propagation savings, or gust or disturbance capabilities beyond simpler delayed sampling, at acceptable complete ownership and maintenance costs. If those experiments show no meaningful advantage, retire it as a runtime representation. Preserve its independent diagnostic and visualization role. Exact response-run compression remains deferred until a justified workload needs this storage.

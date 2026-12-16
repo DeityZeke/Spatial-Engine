@@ -1,0 +1,15 @@
+Historical E16 pair recovered
+Historical E3 pair recovered
+dotnet : Unhandled exception. System.InvalidOperationException: expiry renewal
+At line:6 char:86
++ ... 'recorded'};dotnet $bin $out $worker $free *> "$out/$worker.log";if($ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep... expiry renewal:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at Program.Check(Boolean ok, String label) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 19
+   at Program.AuthorityThreshold() in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\AuthorityThreshold.cs:line 48
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 107
