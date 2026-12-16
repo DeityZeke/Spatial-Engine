@@ -24,7 +24,7 @@ internal sealed record WebCase(string Name,WindBox Box,OccupancyView Geometry,Ac
     }
     internal SweepOptions Options(int d)=>new SweepOptions(Upstream:2,BlendOnly:true,Spread:d,Exterior:!Restricted)
         {Local=true,Filter=ScalarFilter.FXA,Windows=WindowMode.C};
-    internal WebBuild Solve(int d,bool capture=true,bool streamed=false)
+    internal WebBuild Solve(int d,bool capture=true,bool streamed=false,bool structural=false)
     {
         var b=Box;
         if(b.Width is <1 or >64 || b.Height is <1 or >64 || b.Length is <1 or >2048 ||
@@ -34,7 +34,7 @@ internal sealed record WebCase(string Name,WindBox Box,OccupancyView Geometry,Ac
         WindCapture? log=capture?new(!streamed):null;
         var speed=b.Local(Flow.Sample(default)).Z;
         var work=new SweepWork{Prescribed=speed*b.Area};
-        var probe=new ScalingProbe(streamed?16:b.Length,streamed,false,streamed,start);
+        var probe=new ScalingProbe(streamed?16:b.Length,streamed,false,streamed,start){Structural=structural};
         var data=new WindSweep(b,Geometry,speed,Options(d),work,probe,log).Build();
         if(work.Failure is {} failure && failure!="unavailable") throw new Limit(failure);
         return new(this,new(Geometry,Flow,b,data),data,log,work,probe);

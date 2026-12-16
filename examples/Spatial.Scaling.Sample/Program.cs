@@ -104,6 +104,8 @@ internal static partial class Program
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;
+            case "authority1" or "authority2" or "authority3": WeatherTiming(args[1][^1]-'0',true);break;
+            case "thresholdA": AuthorityThreshold();break;
             case "weatherreport": WeatherReport();break;
             case "held": WeatherHolds();break;
             case "expiry": ExpiryScreen();break;

@@ -4,22 +4,24 @@ using System.Diagnostics;
 using System.Numerics;
 internal static partial class Program
 {
-    static void WeatherTiming(int round)
+    static void WeatherTiming(int round,bool authority=false)
     {
         var tape=WeatherRun.Tape();
         long start=Stopwatch.GetTimestamp();
         List<object> rows=[];
         foreach(int d in new[]{16,3})
         {
-            for(int m=0;m<5;m++) WeatherRun.Run(tape,m,d,2,seconds:4);
+            int count=authority?4:6;
+            for(int m=0;m<count-1;m++) WeatherRun.Run(tape,authority?Eligibility.Reader(m):m,d,2,seconds:4);
+            if(authority) WeatherRun.Run(tape,5,d,5,seconds:13);
             WeatherRun.Run(tape,4,d,5,seconds:13);
             foreach(int kind in new[]{0,2,5})
             for(int window=0;window<2;window++)
-            for(int i=0;i<6;i++)
+            for(int i=0;i<count;i++)
             {
                 if(Stopwatch.GetElapsedTime(start).TotalMinutes>10) throw new Limit("timing cap");
-                int id=((window==0?i:5-i)+2*round+kind)%6;
-                int mode=id%5;
+                int id=((window==0?i:count-1-i)+(authority?round:2*round)+kind)%count;
+                int mode=authority?Eligibility.Reader(id%3):id%5;
                 var cpu=Host.TotalProcessorTime;
                 var pause=GC.GetTotalPauseDuration();
                 int g0=GC.CollectionCount(0),g1=GC.CollectionCount(1),g2=GC.CollectionCount(2);
@@ -34,7 +36,7 @@ internal static partial class Program
                     g1=GC.CollectionCount(1)-g1,g2=GC.CollectionCount(2)-g2,stats});
                 Console.WriteLine($"E{d} W{kind} N{id} {ms:F2} ms");
             }
-            Save("weather"+round,rows);
+            Save((authority?"authority":"weather")+round,rows);
         }
     }
     static void WeatherDiagnostics()

@@ -35,14 +35,14 @@ internal sealed partial class SandboxEnvironment
 
 public partial class SandboxLab
 {
-    void WeatherReplay(int round,List<object> rows)
+    void WeatherReplay(int round,List<object> rows,bool authority=false)
     {
         using var proc=Process.GetCurrentProcess();
         foreach(int d in new[]{16,3})
         foreach(int kind in new[]{0,2,5})
-        for(int i=0;i<5;i++)
+        for(int i=0;i<(authority?3:5);i++)
         {
-            int mode=(i+round*2+kind)%5;
+            int mode=authority?Eligibility.Reader((i+round+kind)%3):(i+round*2+kind)%5;
             _studyActive=true;
             _world=new SandboxWorld(_size);
             _environment=new(_effects,_world,0,reuseDisplays:_environment);

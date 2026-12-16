@@ -52,6 +52,7 @@ internal sealed class DirectBlocks(WindBox b)
     }
 }
 
+// G1A adds 5 (structural direct) and 6 (structural dense). Mode 4 supplies A1.
 internal sealed class WeatherResponse
 {
     internal readonly WebCase Input;
@@ -67,9 +68,9 @@ internal sealed class WeatherResponse
         out WebBuild? writer,bool trace=false)
     {
         var b=scene.Box;
-        if(mode is <0 or >4 || d is not (3 or 16) || !(speed>=0 && speed<=40) ||
+        if(mode is <0 or >6 || d is not (3 or 16) || !(speed>=0 && speed<=40) ||
            b.Width is <1 or >64 || b.Height is <1 or >64 || b.Length is <1 or >2048 ||
-           b.Area*(long)b.Length>(mode==4?8388608:4194304) || World.Budget<(1536L<<20) ||
+           b.Area*(long)b.Length>(mode is 4 or 5?8388608:4194304) || World.Budget<(1536L<<20) ||
            Math.Abs(b.Axis) is not (1 or 3) || (b.Inlet&7)!=0 ||
            scene.Geometry.Lattice.GetCellSize(scene.Geometry.Lattice.MaxDepth)!=new DomainPoint(1,1,1))
             throw new Limit("weather input");
@@ -77,11 +78,11 @@ internal sealed class WeatherResponse
         var flow=FlowSource.Uniform(scene.Geometry.Lattice,b.World(new(0,0,Speed)));
         Input=scene with {Flow=new ActiveLocalFlow(new LocalFlowField(new FlowField(flow,0,4,4))).Acquire()};
         temporary=0;
-        if(mode==4)
+        if(mode is 4 or 5)
         {
             writer=null;
             var direct=new DirectBlocks(b);
-            var p=new ScalingProbe(4,true,false,false,Stopwatch.GetTimestamp()){FinalPlane=direct.Plane};
+            var p=new ScalingProbe(4,true,false,false,Stopwatch.GetTimestamp()){FinalPlane=direct.Plane,Structural=mode==5};
             work=new(){Prescribed=Speed*b.Area};
             new WindSweep(b,scene.Geometry,Speed,scene.Options(d),work,p).Build();
             if(work.Failure is {} failure && failure!="unavailable") throw new Limit(failure);
@@ -90,7 +91,7 @@ internal sealed class WeatherResponse
         }
         else
         {
-            writer=Input.Solve(d,trace||mode==3);
+            writer=Input.Solve(d,trace||mode==3,structural:mode==6);
             work=writer.Work;
             if(mode==2) Field=new BlockField(writer);
             else if(mode==3) Field=new WindWeb(writer);

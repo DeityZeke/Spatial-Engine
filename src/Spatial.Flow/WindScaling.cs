@@ -8,6 +8,8 @@ namespace SpatialLab.Flow;
 internal sealed class ScalingProbe(int slab,bool stream,bool uniform,bool capture,long start)
 {
     internal readonly int Slab=slab;
+    internal bool Structural {get;init;}
+    internal InfluenceAudit? Influence {get;init;}
     internal Action<int,int[],double[]>? InspectWindow { get; init; }
     internal Action<int,AirSample[]>? FinalPlane { get; init; }
     internal readonly bool Stream=stream, Uniform=uniform, Capture=capture;

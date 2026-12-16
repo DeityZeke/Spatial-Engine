@@ -52,6 +52,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                     mixing = options.Spread > 0 && OpenWindows(k);
                     if(options.Detail) work.WindowTicks+=Stopwatch.GetTimestamp()-windowStart;
                     work.Windows?.ObserveOpen(expiry,liveRows,k,w,filterWindows);
+                    probe?.Influence?.Start(k,input,expiry);
                     if (occupied[k] || occupied[k+1] || mixing) Front(k);
                     else if(uniform)
                     {
@@ -295,7 +296,19 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
     {
         work.NeighborChecks += 4;
         double b = input[i];
-        for (int slot = 0; slot < 4; slot++)
+        if(probe?.Influence is {Order:>0} audit)
+        {
+            Span<double> terms=stackalloc double[5];
+            terms[0]=b;
+            for(int slot=0;slot<4;slot++)
+            {
+                int d=box.Axis==1 && slot<2?slot^1:slot;
+                int j=Neighbor(i,d);
+                terms[slot+1]=j<0?0:sends[4*j+(d^1)];
+            }
+            b=audit.Fold(i,terms);
+        }
+        else for (int slot = 0; slot < 4; slot++)
         {
             int d = box.Axis == 1 && slot < 2 ? slot^1 : slot;
             int j = Neighbor(i,d);

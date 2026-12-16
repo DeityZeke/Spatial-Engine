@@ -9,6 +9,7 @@ internal sealed partial class WindSweep
 {
     private int lastExit = -100;
     private bool mixing;
+    private readonly bool structural=probe?.Structural==true;
     private readonly double[] exchange = options.Spread == 0 ? [] : new double[box.Area];
     private readonly double[] cueX = options.Spread == 0 ? [] : new double[box.Area];
     private readonly double[] cueY = options.Spread == 0 ? [] : new double[box.Area];
@@ -37,7 +38,17 @@ internal sealed partial class WindSweep
             if (options.Local && expiry[i]==0 && expiry[j]==0) { work.Inactive++; return; }
             work.Edges++;
             double difference = input[i]-input[j];
-            if (Math.Abs(difference) <= 1e-9)
+            // Structural sharing uses frozen upstream support, including equal fed
+            // lanes. Never refresh a deadline from the current plane here.
+            bool legacyTransfer=Math.Abs(difference)>1e-9;
+            bool share=structural ? input[i]>0 || input[j]>0 : legacyTransfer;
+            probe?.Influence?.Face(i,j,share);
+            if (options.Local && share)
+            {
+                propagated[i]=Math.Max(propagated[i],expiry[j]);
+                propagated[j]=Math.Max(propagated[j],expiry[i]);
+            }
+            if (structural ? difference==0 : !legacyTransfer)
             {
                 if (difference==0) work.Equal++; else work.Tiny++;
                 return;
@@ -45,11 +56,7 @@ internal sealed partial class WindSweep
             double transfer = options.ExchangeDivisor==0 ? difference/8 : difference/options.ExchangeDivisor;
             if (diagnostic)
                 work.Magnitudes[Math.Abs(transfer) switch { <=1e-9=>0, <=1e-6=>1, <=1e-3=>2, <=.01=>3, <=.1=>4, _=>5 }]++;
-            if (options.Local)
-            {
-                propagated[i]=Math.Max(propagated[i],expiry[j]);
-                propagated[j]=Math.Max(propagated[j],expiry[i]);
-            }
+            if(probe?.Influence?.Transfer is {} perturb) transfer=perturb(k,i,j,transfer);
             capture?.Emit(Mark.Exchange,transfer>0?i:j,k,other:transfer>0?j:i,before:difference,after:Math.Abs(transfer));
             exchange[i] -= transfer;
             exchange[j] += transfer;
@@ -154,6 +161,7 @@ internal sealed partial class WindSweep
             else work.Damped += mixed-q;
             bool reset = restore && remaining==1;
             work.Windows?.Eligibility(i,remaining,exposed,restore,reset,changed[i],exchange[i]);
+            probe?.Influence?.Recovery(i,expiry[i],exposed,restore,exchange[i],q-mixed);
             if (reset) cueX[i] = cueY[i] = 0;
             if (q==before && cueX[i]==0 && cueY[i]==0 && !(reset && changed[i])) return;
             work.Modified++;
