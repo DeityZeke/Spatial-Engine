@@ -3,6 +3,39 @@ using Godot;
 
 public partial class SandboxLab
 {
+    private void WindowReplay(int round,List<object> rows)
+    {
+        string[] labels=["FXA16","C3","repeat16","FXA3","C16","repeat3"];
+        Dictionary<int,double> checksums=new();
+        for(int j=0;j<labels.Length;j++)
+        {
+            var label=labels[(round*2+j)%labels.Length];
+            int distance=label.EndsWith("3")?3:16;
+            string model=$"scalar-FXA-{distance}"+(label.StartsWith("C")?"-C":"");
+            LocalTrial Run()
+            {
+                var trial=(LocalTrial)StudyCase("B",model,512,true,false,timing:true);
+                checksums.TryAdd(distance,trial.Checksum);
+                if(trial.Checksum!=checksums[distance] || trial.Builds.Length!=61)
+                    throw new InvalidOperationException("Consumer mismatch");
+                return trial;
+            }
+            var warm=new[]{Run(),Run()};
+            var trials=Enumerable.Range(0,6).Select(_=>Run()).ToArray();
+            rows.Add(new{label,warm,trials,live=GC.GetTotalMemory(false)});
+            GD.Print($"F2 replay {label}");
+        }
+        foreach(int d in new[]{16,3})
+        {
+            var opt=LocalWind with{Spread=d,Filter=ScalarFilter.FXA};
+            var workshop=CheckEnclosure(opt);
+            var candidate=CheckEnclosure(opt with{Windows=WindowMode.C});
+            if(System.Text.Json.JsonSerializer.Serialize(workshop)!=System.Text.Json.JsonSerializer.Serialize(candidate))
+                throw new InvalidOperationException("Workshop mismatch");
+            rows.Add(new{d,workshop});
+        }
+    }
+
     // The exact candidate and distance come from the console's sealed selection.
     private void ScalarReplay(string mode,List<object> rows)
     {

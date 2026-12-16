@@ -43,7 +43,8 @@ internal partial class ScalingLab : Control
         TextureFilter=TextureFilterEnum.Nearest;
         folder=OS.GetCmdlineUserArgs().FirstOrDefault(x=>x.StartsWith("--scaling-check="))?.Split('=',2)[1];
         if(folder!=null) scene=0;
-        scalar=OS.GetCmdlineUserArgs().Contains("--scalar");
+        f2=OS.GetCmdlineUserArgs().Contains("--f2");
+        scalar=f2 || OS.GetCmdlineUserArgs().Contains("--scalar");
         if(scalar) scene=0;
         Rebuild();
     }
@@ -60,7 +61,8 @@ internal partial class ScalingLab : Control
             5 or 6=>c with{Kind="forest",Form=1+width,ForestEnd=scene==5?l:l/2,Clearing=l/2},
             _=>c
         });
-        run=scalar?new Solve(world,"E",layout==0?"A":"U2",spread:Reach[reach],filter:(ScalarFilter)filter,divisor:strength==0?0:Divisors[strength]):
+        run=scalar?new Solve(world,"E",layout==0?"A":"U2",spread:Reach[reach],filter:(ScalarFilter)filter,divisor:strength==0?0:Divisors[strength],
+            windows:f2?Modes[windows]:WindowMode.FXA,profile:f2):
             new(world,route?"R":"E",new[]{"A","U1","U2"}[layout]);
         using var image=Image.CreateEmpty(C.L,C.W,false,Image.Format.Rgba8);
         for(int k=0;k<C.L;k++) for(int x=0;x<C.W;x++)
@@ -205,7 +207,7 @@ internal partial class ScalingLab : Control
         DrawRect(new(Vector2.Zero,Size),Bg);
         DrawSetTransform(Origin,0,Vector2.One*ScaleFactor);
         Text(36,53,"Wind scaling",34,Ink);
-        Text(300,49,scalar?"SPATIAL LAB    /    4B-F":"SPATIAL LAB    /    4B-S",16,Sea);
+        Text(300,49,scalar?(f2?"SPATIAL LAB    /    4B-F2":"SPATIAL LAB    /    4B-F"):"SPATIAL LAB    /    4B-S",16,Sea);
         DrawRect(SwitchLab,Line);
         Text(574,48,scalar?"Return to scaling":"Scalar recovery lab",18,Sea);
         Text(940,49,$"{C.Width} × {C.Height} × {C.Length} m     /     {Pitch:g} m cells     /     +Z   →",18,Soft);
@@ -214,7 +216,7 @@ internal partial class ScalingLab : Control
             $"Depth   {C.Length} m",$"Pitch   {Pitch:g} m",route?"R   Redirect":"E   Recovery",Layouts[layout]];
         if(scalar) labels=[..ScalarNames,"Home",paused?"Resume":"Pause",
             reach==0?"Recovery off":$"Reach   {Reach[reach]} m",$"Strength   1/{Divisors[strength]}",
-            $"Filter   {(ScalarFilter)filter}",Policies[policy],"Reset E16","Try 3 m",Layouts[layout]];
+            f2?$"Windows   {Modes[windows]}":$"Filter   {(ScalarFilter)filter}",Policies[policy],"Reset E16","Try 3 m",Layouts[layout]];
         for(int i=0;i<labels.Length;i++)
         {
             var b=Button(i);

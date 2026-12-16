@@ -10,6 +10,7 @@ internal sealed partial class WindSweep
 
     private bool OpenWindows(int k)
     {
+        if (filterWindows) return AdvanceWindows(k);
         bool any = false;
         if(liveRows.Length!=0) Array.Clear(liveRows);
         for (int i=0; i<n; i++)

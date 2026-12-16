@@ -16,7 +16,7 @@ internal sealed class Solve
     internal readonly double Balance;
     private DownstreamView? published;
     internal Solve(World s,string mode,string layout,int slab=0,bool capture=true,AirSample[]? reference=null,
-        int? spread=null,ScalarFilter filter=ScalarFilter.F0,int divisor=0)
+        int? spread=null,ScalarFilter filter=ScalarFilter.F0,int divisor=0,WindowMode windows=WindowMode.FXA,bool profile=false)
     {
         var c=s.C;
         if(c.W>64 || c.H>64 || c.Cells>(slab==0?4194304:8388608) || slab<0)
@@ -26,10 +26,11 @@ internal sealed class Solve
         if(estimate>World.Budget) throw new Limit($"solver memory {estimate}");
         long t=Stopwatch.GetTimestamp();
         var w=Work=new(){Prescribed=c.W*c.H};
+        if(profile) w.Windows=new(s.Box.Area,layout=="A");
         bool mix=mode!="R";
         Options=new(layout=="U1"?BeamLayout.Fine:BeamLayout.Merge,Reach:c.Distance(6),
             Upstream:mix?c.Distance(2):0,BlendOnly:true,Spread:mix?(spread??c.Distance(16)):0,
-            Exterior:mode=="E"&&!c.Restricted,Detail:capture){Local=true,Filter=filter,ExchangeDivisor=divisor};
+            Exterior:mode=="E"&&!c.Restricted,Detail:capture){Local=true,Windows=windows,Filter=filter,ExchangeDivisor=divisor};
         Probe=new(slots,slab!=0,layout=="U2",capture,t){Reference=reference};
         if(capture && spread.HasValue && layout=="A") Probe.MergeAt=new int[checked(3*s.Box.Area)];
         var sweep=new WindSweep(s.Box,s.Geometry,1,Options,w,Probe);

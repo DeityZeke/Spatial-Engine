@@ -7,7 +7,7 @@ public partial class SandboxLab
 {
     private static SweepOptions LocalWind => new SweepOptions(Upstream:2,BlendOnly:true,Spread:16,Exterior:true){Local=true};
 
-    private object CheckEnclosure()
+    private object CheckEnclosure(SweepOptions? options=null)
     {
         var world=new SandboxWorld(_size);
         var writer=new DownstreamWind();
@@ -30,7 +30,7 @@ public partial class SandboxLab
             var box=new WindBox(-32,-8,64,32,64,axis){Inlet=-32};
             var flow=new ActiveLocalFlow(new LocalFlowField(new FlowField(
                 FlowSource.Uniform(world.Lattice,box.World(new(0,0,5))),0,4,4))).Acquire();
-            var view=writer.Bind(world.View,flow,box,LocalWind with { Audit=true },out var work);
+            var view=writer.Bind(world.View,flow,box,(options??LocalWind) with { Audit=true },out var work);
             if(!view.Resolved || writer.Acquire()!=view || !view.Geometry.SharesPublicationWith(world.View) ||
                 (held!=null && held.Sample(entrance)!=original)) throw new InvalidOperationException("history");
             int aperture=0;

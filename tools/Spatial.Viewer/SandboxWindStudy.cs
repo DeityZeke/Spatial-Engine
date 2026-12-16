@@ -145,7 +145,8 @@ internal sealed partial class SandboxEnvironment
             {
                 var parts=model.Split('-');
                 _options=new SweepOptions(Upstream:2,BlendOnly:true,Spread:int.Parse(parts[2]),Exterior:true)
-                    {Local=true,Filter=Enum.Parse<ScalarFilter>(parts[1])};
+                    {Local=true,Filter=Enum.Parse<ScalarFilter>(parts[1]),
+                        Windows=parts.Length==4?Enum.Parse<WindowMode>(parts[3]):WindowMode.FXA};
             }
             _options=_options with {Detail=detail};
             if (trace && !_adaptive) _trace = new(0,0,expandUniformAny:false);
@@ -313,10 +314,11 @@ public partial class SandboxLab
         try
         {
             if (DisplayServer.GetName() != "headless" || _expanded || _terrainOnly || _backend != "compact" ||
-                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
+                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("windows1" or "windows2" or "windows3" or "forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
                 throw new ArgumentException("Use headless original Compact world and forward, reverse, trace or check.");
             var rows = new List<object>();
             if(mode.StartsWith("scalar-")) ScalarReplay(mode,rows);
+            else if (mode.StartsWith("windows")) WindowReplay(mode[^1]-'1',rows);
             else if (mode == "local-check") rows.Add(CheckLocalWorld());
             else if (mode=="matrix")
             {

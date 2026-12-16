@@ -11,7 +11,9 @@ internal partial class ScalingLab
     private static readonly int[] Reach=[0,1,2,3,4,8,16];
     private static readonly int[] Divisors=[8,6,4];
     private static readonly Rect2 SwitchLab=new(552,19,267,45);
-    private bool scalar;
+    private bool scalar,f2;
+    private static readonly WindowMode[] Modes=[WindowMode.FXA,WindowMode.R,WindowMode.E,WindowMode.W,WindowMode.C];
+    private int windows=4;
     private int strength,filter=3,reach=6,shot;
     private long sampleTicks;
     private static readonly (int Scene,int Index)[] Shots=[(0,6),(0,2),(0,3),(1,6),(1,3),(2,6),(2,3),
@@ -56,16 +58,24 @@ internal partial class ScalingLab
             case <7: scene=i;break;
             case 9: reach=(reach+1)%Reach.Length;break;
             case 10: strength=(strength+1)%3;break;
+            case 11 when f2: windows=(windows+1)%Modes.Length;break;
             case 11: filter=(filter+1)%4;break;
             case 12: policy=policy==0?1:0;Reset();return;
+            case 13 when f2: reach=6;strength=windows=layout=0;break;
             case 13: reach=6;strength=filter=0;layout=0;break;
-            case 14: reach=3;strength=0;filter=3;break;
+            case 14: windows=4;reach=3;strength=0;filter=3;break;
             case 15: layout=layout==0?2:0;break;
         }
         Rebuild();
     }
     private void Counters(SweepWork w)
     {
+        if(w.Windows is {} z)
+        {
+            long visits=Modes[windows].HasFlag(WindowMode.R)?z.RestoreVisits:w.Scanned;
+            Text(52,620,$"Window visits   {z.WindowVisits:N0}      Active   {z.Active:N0}      Recovery visits   {visits:N0}      Adjusted   {w.Recovery:N0}",16,Soft);
+            return;
+        }
         Text(52,620,$"Cue reads   {w.Lookups:N0}      Candidates   {w.Candidates:N0}      Restored   {w.Recovery:N0}      Sample / tick   {sampleTicks*1e6/System.Diagnostics.Stopwatch.Frequency/Math.Max(1,step):F1} µs",16,Soft);
     }
 }

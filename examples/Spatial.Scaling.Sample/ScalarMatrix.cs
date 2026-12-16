@@ -3,7 +3,7 @@ using SpatialLab.Scaling;
 
 internal static partial class Program
 {
-    record Variant(string Label,string Layout,int Distance,ScalarFilter Filter);
+    record Variant(string Label,string Layout,int Distance,ScalarFilter Filter,WindowMode Mode=WindowMode.FXA);
     static Variant[] Variants(int d)=>
     [
         new("F0","A",16,ScalarFilter.F0),new("repeat","A",16,ScalarFilter.F0),

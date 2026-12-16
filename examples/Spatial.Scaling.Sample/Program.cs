@@ -101,6 +101,10 @@ internal static partial class Program
         if(World.Budget<128L<<20) throw new Limit("available RAM");
         switch(args[1])
         {
+            case "baseline2": WindowsBaseline();break;
+            case "check2": WindowChecks();break;
+            case "matrix2" or "long2": WindowsMatrix(args[1]=="long2");break;
+            case "bench1" or "bench2" or "bench3": Timing(args[1][^1]-'0',available,true,true);break;
             case "report": Report();break;
             case "behavior": RecoveryScreen();break;
             case "fmatrix" or "long": FilterMatrix(args[1]=="long");break;

@@ -50,6 +50,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                     long windowStart=options.Detail?Stopwatch.GetTimestamp():0;
                     mixing = options.Spread > 0 && OpenWindows(k);
                     if(options.Detail) work.WindowTicks+=Stopwatch.GetTimestamp()-windowStart;
+                    work.Windows?.ObserveOpen(expiry,liveRows,k,w,filterWindows);
                     if (occupied[k] || occupied[k+1] || mixing) Front(k);
                     else if(uniform)
                     {
@@ -69,7 +70,12 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                         LocalCue(k);
                         if(options.Detail) work.CueTicks+=Stopwatch.GetTimestamp()-beginCue;
                     }
-                    if(options.Audit) TraceState();
+                    if(options.Audit)
+                    {
+                        if(filterExpiry && propagated.Any(end=>end!=0))
+                            throw new InvalidOperationException("Unconsumed contribution");
+                        TraceState();
+                    }
                     TracePlane(k,k+1,visitsBefore,edgesBefore);
                     if(probe!=null) Observe(k);
                     k++;
@@ -204,6 +210,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         Visit();
         int i = tile.Index, s = tile.Side;
         long writeStart = options.Detail ? Stopwatch.GetTimestamp() : 0;
+        work.Windows?.Continuation(s);
         var sample = Value(0,0,input[i],changed[i]);
         for (int k = start; k < end; k++)
         {
@@ -225,6 +232,8 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             if (s == 1) break;
             if(probe?.MergeAt is {} merged && probe.Plane>0 &&
                 merged[(s==2?0:s==4?n:2*n)+i]==probe.Plane) probe.Resplits++;
+            if (work.Windows is {} stats && probe?.MergeAt is {} stamps)
+                stats.Split(stamps,(s==2?0:s==4?n:2*n)+i,probe.Plane,i,s,solids,w,h);
             work.Splits++;
             int a = s/2;
             Split(new(i,a)); Split(new(i+a,a)); Split(new(i+a*w,a)); Split(new(i+a*w+a,a));

@@ -17,14 +17,18 @@ internal sealed partial class WindSweep
     private void Exchange(int k)
     {
         long start = options.Detail ? Stopwatch.GetTimestamp() : 0;
-        Array.Clear(exchange);
-        Array.Clear(cueX);
-        Array.Clear(cueY);
+        ClearExchange();
+        long cleared=work.Windows!=null?Stopwatch.GetTimestamp():0;
         bool diagnostic=options.Detail || options.Audit;
         work.MixingPlanes++;
         work.Scanned+=n;
         if(liveRows.Length==0) work.Candidates+=2*n-w-h;
-        if (options.Local) expiry.CopyTo(propagated,0);
+        if (options.Local && !filterExpiry) expiry.CopyTo(propagated,0);
+        if(work.Windows is {} profile) checked
+        {
+            profile.ClearTicks+=cleared-start;
+            profile.CopyTicks+=Stopwatch.GetTimestamp()-cleared;
+        }
         long eligibleBefore=work.Edges+work.Inactive;
         bool Eligible(int i) => !Solid(i,k) && !Solid(i,k+1);
         void Pair(int i,int j,double[] cue)
@@ -98,19 +102,41 @@ internal sealed partial class WindSweep
         bool exposed = options.Exterior && !occupied[k];
         int remaining = options.Spread-(k-lastExit);
         double residual = 0;
-        for (int i=0;i<n;i++)
+        if(filterRecovery)
         {
-            if (!Eligible(i)) continue;
+            RecoveryRows();
+            for(int y=0;y<h;y++)
+                for(ulong lanes=ownersX[y];lanes!=0;lanes&=lanes-1)
+                    Apply(y*w+System.Numerics.BitOperations.TrailingZeroCount(lanes),roof[y]);
+        }
+        else for(int i=0;i<n;i++) Apply(i,options.Local?roof[i/w]:0);
+
+        void Apply(int i,ulong cover)
+        {
+            if (!Eligible(i)) return;
             if (options.Local)
             {
-                if (propagated[i]!=expiry[i])
+                int end=propagated[i];
+                // Only eligible pair endpoints can receive a nonzero value.
+                // Clear even when the incoming maximum does not extend self.
+                if(filterExpiry && end!=0)
+                {
+                    propagated[i]=0;
+                    if(work.Windows is {} stats) checked { stats.Contributions++; }
+                }
+                if (end>expiry[i])
                 {
                     if (expiry[i]==0) work.Starts++; else work.Resets++;
-                    expiry[i]=propagated[i];
+                    if(filterWindows && expiry[i]==0)
+                    {
+                        liveRows[i/w]|=1UL<<(i%w);
+                        work.MaskWrites++;
+                    }
+                    expiry[i]=end;
                 }
-                if (expiry[i]==0) continue;
+                if (expiry[i]==0) return;
                 remaining=expiry[i]-k;
-                exposed=options.Exterior && (roof[i/w] & (1UL<<(i%w)))==0;
+                exposed=options.Exterior && (cover & (1UL<<(i%w)))==0;
             }
             double before = input[i], mixed = before+exchange[i];
             residual += mixed-before;
@@ -126,8 +152,9 @@ internal sealed partial class WindSweep
             if (q > mixed) work.Supplied += q-mixed;
             else work.Damped += mixed-q;
             bool reset = restore && remaining==1;
+            work.Windows?.Eligibility(i,remaining,exposed,restore,reset,changed[i],exchange[i]);
             if (reset) cueX[i] = cueY[i] = 0;
-            if (q==before && cueX[i]==0 && cueY[i]==0 && !(reset && changed[i])) continue;
+            if (q==before && cueX[i]==0 && cueY[i]==0 && !(reset && changed[i])) return;
             work.Modified++;
             halo[i/w] |= 1UL << (i%w);
             input[i] = q;
