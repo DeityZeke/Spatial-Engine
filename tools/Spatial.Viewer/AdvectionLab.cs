@@ -42,6 +42,13 @@ public partial class AdvectionLab : Control
         {
             try
             {
+                if(run=="check")
+                {
+                    _Draw();
+                    GD.Print("HEAT HOST EXIT PASS");
+                    GetTree().Quit();
+                    return;
+                }
                 var result=HeatWorkshop.Replay(int.Parse(run[^1..]));
                 File.WriteAllText(run+".json",JsonSerializer.Serialize(result,new JsonSerializerOptions{IncludeFields=true}));
                 GD.Print("HEAT HOST PASS");
@@ -240,6 +247,7 @@ public partial class AdvectionLab : Control
     }
     public override void _Draw()
     {
+        if(e==null) return; // Replay-only hosts quit without constructing a display field.
         actions.Clear();
         DrawRect(new(Vector2.Zero,Size),bg);
         DrawRect(new(0,0,1440,77),new Color("112337"));

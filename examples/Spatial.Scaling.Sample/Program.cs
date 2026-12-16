@@ -115,6 +115,8 @@ internal static partial class Program
             case "heatShop": HeatShop();break;
             case "heatTime1" or "heatTime2" or "heatTime3": HeatTime(args[1]);break;
             case "heatMemory1" or "heatMemory2": HeatMemory(args[1]);break;
+            case "heatProfile": HeatProfile();break;
+            case "heatReport": HeatReport();break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;
