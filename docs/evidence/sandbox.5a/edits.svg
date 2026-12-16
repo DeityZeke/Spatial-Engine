@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Replacement energy  /  cumulative kJ</text><text x='36' y='68'>T3 workshop. Replacement air and walls enter at 20 °C.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>10.87</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>21.75</text>
+<path d='M96 198.49999999999997 H925' stroke='#ced9e6'/><text x='85' y='203.49999999999997' text-anchor='end'>32.62</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>43.49</text>
+<text x='126' y='425' text-anchor='middle'>calm</text>
+<text x='253.66666' y='425' text-anchor='middle'>closed</text>
+<text x='381.3333' y='425' text-anchor='middle'>open</text>
+<text x='509' y='425' text-anchor='middle'>reverse</text>
+<text x='636.6666' y='425' text-anchor='middle'>removed</text>
+<text x='764.3333' y='425' text-anchor='middle'>shut</text>
+<text x='892' y='425' text-anchor='middle'>partial</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Imported</text>
+<rect fill='#168376' x='90' y='392' width='34' height='0'/>
+<rect fill='#168376' x='217.66665649414062' y='392' width='34' height='0'/>
+<rect fill='#168376' x='345.33331298828125' y='392' width='34' height='0'/>
+<rect fill='#168376' x='473' y='392' width='34' height='0'/>
+<rect fill='#168376' x='600.6666259765625' y='392' width='34' height='0'/>
+<rect fill='#168376' x='728.3333129882812' y='392' width='34' height='0'/>
+<rect fill='#168376' x='856' y='392' width='34' height='0'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Exported</text>
+<rect fill='#cb542d' x='126' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='253.66665649414062' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='381.33331298828125' y='268.5212274436327' width='34' height='123.47877255636729'/>
+<rect fill='#cb542d' x='509' y='268.5212274436327' width='34' height='123.47877255636729'/>
+<rect fill='#cb542d' x='636.6666259765625' y='268.5212274436327' width='34' height='123.47877255636729'/>
+<rect fill='#cb542d' x='764.3333129882812' y='169.68829247694933' width='34' height='222.31170752305067'/>
+<rect fill='#cb542d' x='892' y='148.60377358490567' width='34' height='243.39622641509433'/>
+</g></svg>

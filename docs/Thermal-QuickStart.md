@@ -70,3 +70,19 @@ Use `ThermalGeometry.Apply` for serialized groups of edits and pass its result t
 Pin a homogeneous block with `SetRefined(position,true)`. Releasing the pin permits merge when material is homogeneous and the temperature span is at most .01 K. Positive advances reconsider deferred blocks. Use `StableSeconds` on the writer for the current bound. Call `Publish` after edits to expose them to readers. Retained views reproduce their own topology. [Local detail experiment](Sandbox.3C.md)
 
 Run `dotnet run --project examples/Spatial.Thermal.Sample -c Release` or use [independent binary verification](../scripts/Check-Thermal.ps1).
+
+## Thermal advection lab
+
+Build the viewer from the repository root. Choose **Advection** on the SpatialLab home screen or launch directly.
+
+```powershell
+dotnet build tools/Spatial.Viewer -c Debug -p:Optimize=true
+& 'D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe' --path tools/Spatial.Viewer -- --thermal --advection
+```
+
+1. Select **Uniform**, set **Initial** to 50 °C and advance **T2**. Compare the drift and divergence layers with **T3** at the same speed. Model and fixture buttons restart the state. The T3 projection can visibly pause on edits. T2 can create impossible temperatures.
+2. In **Workshop**, choose T3, set 5 m/s toward −X, select a warm interior cell and press **Heat here**. Advance with the door shut, then open it. Reverse and try **Partial**. Click another air cell and use **Move here**, then **Remove 5 kW**. The lower right view advances the same controls with conduction alone. **Exterior** changes the reservoir now and the exterior initial state on reset. Door edits retain 3B replacement accounting.
+3. Select a cell on the main horizontal slice to inspect instantaneous outward rates. Wind and tracers show the original sampled input, volume and air heat rates use the selected thermal faces. Divergence is net outward volume rate divided by cell volume. Blue means negative, orange positive. Temperature uses a fixed 20–50 °C ramp. Read the numbers beyond saturation. All scenes require known coverage. Unknown data rejects setup.
+4. **Pulse** supports 1, 2 and 4 m in T0/T1. **Wall** uses insulated solids. **Seam** is a separate periodic 4 m to 1 m control with a shared 0.1 s step and at most 5 m/s. **Play** schedules one 0.1 s advance when due. **+ 0.1 s** steps manually. Pause before stepping to compare exact times.
+
+[Eight replay captures and results](Sandbox.5A.md#laboratory-and-verification) · [Frozen plan](Sandbox.5A-plan.md). This experiment uses internal APIs. The public conduction example above is unchanged.

@@ -1,0 +1,24 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Numerical diffusion at matched Courant number</text><text x='36' y='68'>Smooth pulse. Initial width σ = 6 m.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>2.185</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>4.37</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>6.556</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>8.741</text>
+<text x='126' y='425' text-anchor='middle'>4 m</text>
+<text x='509' y='425' text-anchor='middle'>2 m</text>
+<text x='892' y='425' text-anchor='middle'>1 m</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Final σ (m)</text>
+<rect fill='#168376' x='72' y='148.6037735849057' width='34' height='243.3962264150943'/>
+<rect fill='#168376' x='455' y='179.1561744476354' width='34' height='212.8438255523646'/>
+<rect fill='#168376' x='838' y='196.21215666472082' width='34' height='195.78784333527918'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Peak loss (K)</text>
+<rect fill='#cb542d' x='108' y='176.00140128612273' width='34' height='215.99859871387727'/>
+<rect fill='#cb542d' x='491' y='247.39030035863126' width='34' height='144.60969964136874'/>
+<rect fill='#cb542d' x='874' y='308.0583249624026' width='34' height='83.9416750375974'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>RMS (K)</text>
+<rect fill='#3755b4' x='144' y='326.4099047630932' width='34' height='65.59009523690679'/>
+<rect fill='#3755b4' x='527' y='353.0339336008368' width='34' height='38.966066399163196'/>
+<rect fill='#3755b4' x='910' y='370.3440765707902' width='34' height='21.655923429209793'/>
+</g></svg>

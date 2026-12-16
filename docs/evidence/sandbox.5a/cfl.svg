@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Substeps for one second  /  prevailing speed in m/s</text><text x='36' y='68'>Maximum used step is 1000 divided by bar height in ms. Each case advances a full second.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>119.8</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>239.6</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>359.3</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>479.1</text>
+<text x='126' y='425' text-anchor='middle'>0</text>
+<text x='253.66666' y='425' text-anchor='middle'>0.25</text>
+<text x='381.3333' y='425' text-anchor='middle'>1</text>
+<text x='509' y='425' text-anchor='middle'>5</text>
+<text x='636.6666' y='425' text-anchor='middle'>10</text>
+<text x='764.3333' y='425' text-anchor='middle'>20</text>
+<text x='892' y='425' text-anchor='middle'>40</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Air T1</text>
+<rect fill='#168376' x='79.57143020629883' y='391.46151277341795' width='21.214285' height='0.5384872265820491'/>
+<rect fill='#168376' x='207.23808670043945' y='391.46151277341795' width='21.214285' height='0.5384872265820491'/>
+<rect fill='#168376' x='334.9047431945801' y='390.92302554683585' width='21.214285' height='1.076974453164155'/>
+<rect fill='#168376' x='462.5714302062988' y='388.23058941392554' width='21.214285' height='3.769410586074457'/>
+<rect fill='#168376' x='590.2380561828613' y='384.99966605443313' width='21.214285' height='7.000333945566865'/>
+<rect fill='#168376' x='717.9047431945801' y='378.5378193354483' width='21.214285' height='13.462180664551681'/>
+<rect fill='#168376' x='845.5714302062988' y='365.07563867089664' width='21.214285' height='26.924361329103363'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Workshop T2</text>
+<rect fill='#cb542d' x='102.78571510314941' y='391.46151277341795' width='21.214285' height='0.5384872265820491'/>
+<rect fill='#cb542d' x='230.45237159729004' y='390.92302554683585' width='21.214285' height='1.076974453164155'/>
+<rect fill='#cb542d' x='358.11902809143066' y='388.7690766405076' width='21.214285' height='3.230923359492408'/>
+<rect fill='#cb542d' x='485.7857151031494' y='377.99933210886627' width='21.214285' height='14.00066789113373'/>
+<rect fill='#cb542d' x='613.4523410797119' y='364.5371514443146' width='21.214285' height='27.46284855568541'/>
+<rect fill='#cb542d' x='741.1190280914307' y='337.0743028886292' width='21.214285' height='54.92569711137082'/>
+<rect fill='#cb542d' x='868.7857151031494' y='282.68709300384035' width='21.214285' height='109.31290699615965'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>Workshop T3</text>
+<rect fill='#3755b4' x='126' y='391.46151277341795' width='21.214285' height='0.5384872265820491'/>
+<rect fill='#3755b4' x='253.66665649414062' y='390.92302554683585' width='21.214285' height='1.076974453164155'/>
+<rect fill='#3755b4' x='381.33331298828125' y='388.23058941392554' width='21.214285' height='3.769410586074457'/>
+<rect fill='#3755b4' x='509' y='375.3068959759559' width='21.214285' height='16.69310402404409'/>
+<rect fill='#3755b4' x='636.6666259765625' y='359.1522791784939' width='21.214285' height='32.84772082150607'/>
+<rect fill='#3755b4' x='764.3333129882812' y='326.84304558356985' width='21.214285' height='65.15695441643015'/>
+<rect fill='#3755b4' x='892' y='261.68609116713975' width='21.214285' height='130.31390883286025'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>Duct T3</text>
+<rect fill='#724baa' x='149.2142848968506' y='391.46151277341795' width='21.214285' height='0.5384872265820491'/>
+<rect fill='#724baa' x='276.8809413909912' y='390.3845383202538' width='21.214285' height='1.615461679746204'/>
+<rect fill='#724baa' x='404.54759788513184' y='385.5381532810152' width='21.214285' height='6.461846718984816'/>
+<rect fill='#724baa' x='532.2142848968506' y='361.3062280848222' width='21.214285' height='30.69377191517782'/>
+<rect fill='#724baa' x='659.8809108734131' y='331.1509433962264' width='21.214285' height='60.84905660377359'/>
+<rect fill='#724baa' x='787.5475978851318' y='270.3018867924528' width='21.214285' height='121.69811320754718'/>
+<rect fill='#724baa' x='915.2142848968506' y='148.60377358490567' width='21.214285' height='243.39622641509433'/>
+</g></svg>

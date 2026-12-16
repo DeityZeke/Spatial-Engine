@@ -57,3 +57,5 @@ Separate slow regional evolution, active storm updates, local transport, geometr
 | Budget exhaustion | Fixed CPU and storage caps, churn, cancellation, late inputs, retirement | Missed deadlines, maximum age, memory recovery, fallback quality and predictable failure |
 
 Before each experiment freeze a small subset, applicable tolerances, reference independence, worker counts and resource ceilings. Begin with an unobstructed gradient and one opening. Add interaction complexity only if those controls can distinguish candidate failure from reference error. No scheduling or physics choice is implied.
+
+[Sandbox.5A](Sandbox.5A.md) demonstrates why cached local velocity requires a separate transport test. Verify discrete volume balance, invariance to the energy zero, boundary exchange and directional errors even when the scalar ledger closes. Repeat on spatially varying inputs against an independent reference. Preserve [consumer-specific displacement and deferred scheduling](ADAPTIVE_DOWNSTREAM_WIND.md#deferred-directional-scheduling). No regional or storm capability follows from these tests.

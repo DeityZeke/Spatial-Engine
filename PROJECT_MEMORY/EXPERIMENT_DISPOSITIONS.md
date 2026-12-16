@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-15 for Sandbox.4B-R after acceptance of 4B-D at `2ea281b`. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-16 for Sandbox.5A after acceptance of G2 at `924ea96`. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -66,6 +66,10 @@ Updated 2026-12-15 for Sandbox.4B-R after acceptance of 4B-D at `2ea281b`. This 
 | [Fed-face expiry](../docs/Sandbox.4B-G1A.md) | Deferred behavior | A2 removes the absolute pair cutoff but changes four unit E16 fixtures materially. Require explicit acceptance of local recovery and transport changes. No sampling optimization justified by attribution alone. |
 | [Independent oblique wind](../docs/Sandbox.4B-G2.md) | Bounded reference | Projected face entry, symmetry and seals passed. Compare aperture response and approach to cardinal limits against an independent geometric control before attributing all differences to blends. |
 | [Directional cache](../docs/Sandbox.4B-G2.md) | D4 for directional experiments, D2 cost control | Intermediate RMS improved 45% / 42%. Both miss local gates. Synchronous demand rebuilding reduced edit costs but still stalls. Do not rely on weighted samples for conserved flux. |
+| [T1 balanced donor transport](../docs/Sandbox.5A.md) | Experimental reference | Preserves constants, heat and zero-wind behavior. Keep the diffusion and isolated 3C seam limits. |
+| [Direct A1 faces and D2/D4](../docs/Sandbox.5A.md) | Failed fixed-capacity transport | Revisit only with independent volume balance, offset invariance, local gates and explicit boundaries. Keep wind sampling and negative controls. |
+| [T3 projection](../docs/Sandbox.5A.md) | Diagnostic only | Revisit when corrected aperture behavior, face speed and edit latency pass bounded independent comparison. |
+| [F1 unit faces](../docs/Sandbox.5A.md) | Retain experimentally | Matched T2 advancement saved 66–86% elapsed time. Retest complete ownership and invalidation for any qualified replacement. |
 | [Environmental weather](../docs/ENVIRONMENTAL_WEATHER_RESEARCH.md) | Future research only | Compare regional cache selection against independent nonuniform spatial solutions before accepting local blending. |
 | [Direct wind blocks](../docs/Sandbox.4B-G1.md) | Exact output in tested cases | Prefer N4 where compact validated caches are useful. Four finalized planes, 1.94 MB E16 construction allocation versus 4.69 MB via dense. D2 at requested strength remains distinct from scaling a unit field. |
 | [Dynamic directional traversal](../docs/PERSISTENT_WIND_PROPAGATION_GRAPH.md) | Deferred | G1 did not establish a strength-only advantage. Retire runtime use if future repair, propagation and disturbance tests yield no meaningful advantage. Keep the inspector. Require a win over simpler cached responses after indexing, invalidation and history. No stream jumping or gust model selected. |

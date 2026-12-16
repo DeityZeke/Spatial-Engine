@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Artificial temperature change at 60 seconds  /  K</text><text x='36' y='68'>50 °C throughout with matching inflow, 0.25 m/s. Zero-height bars include values below display precision.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>144.6</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>289.3</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>433.9</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>578.5</text>
+<text x='126' y='425' text-anchor='middle'>empty</text>
+<text x='202.6' y='425' text-anchor='middle'>block</text>
+<text x='279.2' y='425' text-anchor='middle'>closed</text>
+<text x='355.8' y='425' text-anchor='middle'>wall</text>
+<text x='432.4' y='425' text-anchor='middle'>ordinary</text>
+<text x='509' y='425' text-anchor='middle'>door</text>
+<text x='585.6' y='425' text-anchor='middle'>posts</text>
+<text x='662.2' y='425' text-anchor='middle'>room</text>
+<text x='738.8' y='425' text-anchor='middle'>sparse</text>
+<text x='815.4' y='425' text-anchor='middle'>duct</text>
+<text x='892' y='425' text-anchor='middle'>E3</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>T2 direct</text>
+<rect fill='#168376' x='96.45454597473145' y='392' width='27.545454' height='0'/>
+<rect fill='#168376' x='173.05455207824707' y='364.3577710175373' width='27.545454' height='27.64222898246271'/>
+<rect fill='#168376' x='249.6545581817627' y='351.53716520728875' width='27.545454' height='40.46283479271125'/>
+<rect fill='#168376' x='326.2545337677002' y='356.91700577388906' width='27.545454' height='35.08299422611094'/>
+<rect fill='#168376' x='402.8545398712158' y='320.92429463040713' width='27.545454' height='71.07570536959287'/>
+<rect fill='#168376' x='479.45454597473145' y='320.9969501681815' width='27.545454' height='71.00304983181849'/>
+<rect fill='#168376' x='556.054521560669' y='383.0882586803144' width='27.545454' height='8.911741319685575'/>
+<rect fill='#168376' x='632.6545581817627' y='341.47354387462127' width='27.545454' height='50.52645612537873'/>
+<rect fill='#168376' x='709.2545337677002' y='239.93214574289513' width='27.545454' height='152.06785425710487'/>
+<rect fill='#168376' x='785.854570388794' y='148.60377358490567' width='27.545454' height='243.39622641509433'/>
+<rect fill='#168376' x='862.4545459747314' y='308.9775581461388' width='27.545454' height='83.02244185386121'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>T3 corrected</text>
+<rect fill='#cb542d' x='126' y='392' width='27.545454' height='0'/>
+<rect fill='#cb542d' x='202.60000610351562' y='391.9999999999563' width='27.545454' height='4.3712589103961363E-11'/>
+<rect fill='#cb542d' x='279.20001220703125' y='391.99999999988785' width='27.545454' height='1.1215206541237421E-10'/>
+<rect fill='#cb542d' x='355.79998779296875' y='391.9999999999421' width='27.545454' height='5.792344381916337E-11'/>
+<rect fill='#cb542d' x='432.3999938964844' y='391.9999999998759' width='27.545454' height='1.240891833731439E-10'/>
+<rect fill='#cb542d' x='509' y='391.9999999998281' width='27.545454' height='1.7189449863508344E-10'/>
+<rect fill='#cb542d' x='585.5999755859375' y='391.99999999997027' width='27.545454' height='2.972910806420259E-11'/>
+<rect fill='#cb542d' x='662.2000122070312' y='391.9999999999302' width='27.545454' height='6.980371836107224E-11'/>
+<rect fill='#cb542d' x='738.7999877929688' y='391.99999999995583' width='27.545454' height='4.416733645484783E-11'/>
+<rect fill='#cb542d' x='815.4000244140625' y='391.99999999991826' width='27.545454' height='8.174083632184193E-11'/>
+<rect fill='#cb542d' x='892' y='391.9999999998612' width='27.545454' height='1.3881162885809317E-10'/>
+</g></svg>
