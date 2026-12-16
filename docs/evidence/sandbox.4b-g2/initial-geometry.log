@@ -1,0 +1,14 @@
+dotnet : Unhandled exception. System.NotSupportedException: This profile does not support that region depth and
+authority.
+At line:10 char:1
++ dotnet $bin $out geometryD $free *> "$out/geometryD.log"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep... and authority.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at SpatialLab.OccupancyWorld.StageRegion(CellAddress address, OccupancyAuthority authority) in D:\MEGA\Godot
+Projects\Spatial Engine\src\Spatial.Core\OccupancyWorld.cs:line 80
+   at Program.GeometryD() in D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\GeometryD.cs:line
+120
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 104

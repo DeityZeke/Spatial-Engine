@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>45° versus independent transport</text><text x='36' y='68'>RMS velocity error at unit strength   |   D4 is an identity control here</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>0.08741</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>0.1748</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>0.2622</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>0.3496</text>
+<text x='126' y='425' text-anchor='middle'>block</text>
+<text x='381.3333' y='425' text-anchor='middle'>wall</text>
+<text x='636.6666' y='425' text-anchor='middle'>posts</text>
+<text x='892' y='425' text-anchor='middle'>ordinary</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>E16 D2</text>
+<rect fill='#168376' x='54' y='341.61908192767766' width='34' height='50.380918072322345'/>
+<rect fill='#168376' x='309.33331298828125' y='270.76968022117893' width='34' height='121.23031977882107'/>
+<rect fill='#168376' x='564.6666259765625' y='310.2765003592452' width='34' height='81.72349964075482'/>
+<rect fill='#168376' x='820' y='173.62752126805267' width='34' height='218.37247873194733'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>E16 D4</text>
+<rect fill='#cb542d' x='90' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='345.33331298828125' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='600.6666259765625' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='856' y='392' width='34' height='0'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>E3 D2</text>
+<rect fill='#3755b4' x='126' y='345.91731533876657' width='34' height='46.08268466123343'/>
+<rect fill='#3755b4' x='381.33331298828125' y='287.2832987881392' width='34' height='104.71670121186082'/>
+<rect fill='#3755b4' x='636.6666259765625' y='320.8984098046885' width='34' height='71.10159019531147'/>
+<rect fill='#3755b4' x='892' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>E3 D4</text>
+<rect fill='#724baa' x='162' y='392' width='34' height='0'/>
+<rect fill='#724baa' x='417.33331298828125' y='392' width='34' height='0'/>
+<rect fill='#724baa' x='672.6666259765625' y='392' width='34' height='0'/>
+<rect fill='#724baa' x='928' y='392' width='34' height='0'/>
+</g></svg>

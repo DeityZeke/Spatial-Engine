@@ -10,7 +10,7 @@
 
 Keep the graph as a runtime candidate only if future experiments demonstrate material incremental geometry repair savings, material dynamic propagation savings, or gust or disturbance capabilities beyond simpler delayed sampling, at acceptable complete ownership and maintenance costs. If those experiments show no meaningful advantage, retire it as a runtime representation. Preserve its independent diagnostic and visualization role. Exact response-run compression remains deferred until a justified workload needs this storage.
 
-Future Sandbox.4B-G2 should compare an independently calculated oblique environmental response against cardinal blending at matched speed. Check unobstructed resultant magnitude, directional superposition error, openings and funnels, opposing-route cancellation, smooth rotation and abrupt reversal. Four cardinal directions are supported today. Structural 26-direction mask tests do not establish environmental fidelity. Defer directional scheduling, predictive preparation, local repair, physical travelling gusts, stream jumping and parallel transmission.
+[Sandbox.4B-G2](Sandbox.4B-G2.md) compared cardinal and eight-direction blends against independent oblique transport. Eight cached responses improved intermediate RMS while retaining large local errors. Include simple demand rebuilding as a geometry-edit control for any future graph study. Structural 26-direction mask tests do not establish environmental fidelity. Defer directional scheduling, predictive preparation, local repair, physical travelling gusts, stream jumping and parallel transmission.
 
 ## Traversal generation and shared airspace
 

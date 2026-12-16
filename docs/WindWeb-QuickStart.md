@@ -54,6 +54,21 @@ Open **G1A eligibility** from **G1 weather**, or use `-- --wind-web --normalized
 
 To regenerate the plots without running simulations, build the scaling sample in Release, copy [the archived JSON](evidence/sandbox.4b-g1a/) to a fresh directory and run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG1A.ps1 -Phase Report -Output artifacts/my-authority-study` using that directory. The full experiment uses `-Phase All` in a new directory.
 
+## Directional wind
+
+Open **G2 directions** at the top of the G0 inspector or add `--directional` after `--wind-web` in the launch command. Use **G0 inspector** to return. [Findings and evidence](Sandbox.4B-G2.md).
+
+1. Drag the compass or click an angle preset. Travel is east at 0° and south at 90°. The compass stays world-aligned as you orbit. Drag **Inlet strength** or select **Calm**. **Manual** holds the current value. **Reverse** turns immediately by 180°.
+2. **D0 Solve** computes the selected oblique heading independently and uses prepared values on exact headings. **D1** and **D3** snap to the nearest of four or eight headings. **D2** and **D4** combine the enclosing headings. All eight remain resident in the inspector for instant comparisons. Only D0 and **Compare** need additional off-grid solves, which can slow playback.
+3. Choose **Slow**, **Moderate** or **Rapid** for a revolution in 60, 15 or 5 simulated seconds. **Oscillate** swings either side of the current heading. **Combined** rotates while varying strength. Try 45° followed by **Oscillate** and switch between D1 and D4.
+4. Switch workshop, wall or posts. Toggle the door on the workshop or aperture on the wall. Change recovery with **Recovery**. Use **G0 wireframe** to see the separate +Z topology. Gold arrows show the selected directional reader. Mint streaks come from eight fixed emitters. Toggle raw and interpolated tracer movement, streaklines and cosmetic smoke independently.
+5. Shift-scroll the height and click a point in the view. The panel shows raw world X Y Z components at the cell center. The top two vectors are unit responses with weights. Read the unclipped and published values in m/s and compare all four candidates. **Compare** adds D0 error and angles. The overlay button cycles vectors, error above 5% of the inlet, clamped samples and near-cancellation. Error dots range from gold to coral, clamps are pink and cancellation is blue.
+6. Try **Workshop**, 22.5°, 5 m/s, E16 and **Compare**. The initial interactive probe just outside the door gives a particularly large disagreement. Repeat with 67.5° and **Open door**. Use the [swept sheet evidence](evidence/sandbox.4b-g2/passage.csv) to judge passage quantitatively.
+
+![Eight-direction comparison at the workshop](evidence/sandbox.4b-g2/air/Eight.png)
+
+For an offline report build `examples/Spatial.Scaling.Sample` in Release, copy the top-level [archived JSON files](evidence/sandbox.4b-g2/) into a fresh directory, then run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG2.ps1 -Phase Report -Output artifacts/my-directional-study` with that directory. Full reproduction uses `-Phase All` with a separate empty directory and opens the capture windows. The paired headless and rendered sequence probes the closed door cell. A second rendered sequence probes adjacent air.
+
 ## Reproduce G0
 
 ```powershell

@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Opening and exterior partition</text><text x='36' y='68'>Absolute error in positive normal flow share, percentage points   |   Mean of intermediate headings</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>0.2126</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>0.4252</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>0.6378</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>0.8504</text>
+<text x='126' y='425' text-anchor='middle'>wall</text>
+<text x='381.3333' y='425' text-anchor='middle'>offset</text>
+<text x='636.6666' y='425' text-anchor='middle'>twin</text>
+<text x='892' y='425' text-anchor='middle'>duct</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>E16 D2</text>
+<rect fill='#168376' x='54' y='303.8263099493874' width='34' height='88.1736900506126'/>
+<rect fill='#168376' x='309.33331298828125' y='332.2938895409808' width='34' height='59.706110459019214'/>
+<rect fill='#168376' x='564.6666259765625' y='148.60377358490564' width='34' height='243.39622641509436'/>
+<rect fill='#168376' x='820' y='392' width='34' height='0'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>E16 D4</text>
+<rect fill='#cb542d' x='90' y='366.01336780653276' width='34' height='25.986632193467244'/>
+<rect fill='#cb542d' x='345.33331298828125' y='358.8187076626786' width='34' height='33.181292337321395'/>
+<rect fill='#cb542d' x='600.6666259765625' y='316.5016062511074' width='34' height='75.49839374889262'/>
+<rect fill='#cb542d' x='856' y='392' width='34' height='0'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>E3 D2</text>
+<rect fill='#3755b4' x='126' y='308.0244195359724' width='34' height='83.97558046402759'/>
+<rect fill='#3755b4' x='381.33331298828125' y='337.2143888263436' width='34' height='54.78561117365638'/>
+<rect fill='#3755b4' x='636.6666259765625' y='154.74022416233512' width='34' height='237.25977583766488'/>
+<rect fill='#3755b4' x='892' y='392' width='34' height='0'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>E3 D4</text>
+<rect fill='#724baa' x='162' y='365.56050137756523' width='34' height='26.43949862243477'/>
+<rect fill='#724baa' x='417.33331298828125' y='354.65022349054595' width='34' height='37.349776509454045'/>
+<rect fill='#724baa' x='672.6666259765625' y='315.0537803842877' width='34' height='76.94621961571232'/>
+<rect fill='#724baa' x='928' y='392' width='34' height='0'/>
+</g></svg>

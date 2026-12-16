@@ -1,0 +1,13 @@
+dotnet : Unhandled exception. System.InvalidOperationException: gain
+At line:10 char:1
++ dotnet $bin $out geometryD $free *> "$out/geometryD.log"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...Exception: gain:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at Program.Check(Boolean ok, String label) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 19
+   at Program.GeometryD() in D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\GeometryD.cs:line
+134
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 104
