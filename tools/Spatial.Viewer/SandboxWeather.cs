@@ -29,6 +29,18 @@ internal sealed partial class SandboxEnvironment
                 WindAdvection.AdvanceUniform(points.AsSpan(i,1),wind,bounds,1.0/30);
             }
         }
+        public void Advance(DirectionView v)
+        {
+            for(int i=0;i<points.Length;i++)
+            {
+                var q=points[i];
+                V p=new((float)q.X,(float)q.Y,(float)q.Z);
+                var a=v.Sample(p);
+                if(a.State==AirState.Unresolved) throw new InvalidOperationException("unavailable");
+                var wind=v.Smooth(p,a.Velocity);
+                WindAdvection.AdvanceUniform(points.AsSpan(i,1),wind,bounds,1.0/30);
+            }
+        }
         public double Sum()=>points.Sum(p=>p.X+p.Y+p.Z);
     }
 }

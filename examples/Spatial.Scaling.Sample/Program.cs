@@ -101,6 +101,12 @@ internal static partial class Program
         if(World.Budget<128L<<20) throw new Limit("available RAM");
         switch(args[1])
         {
+            case "geometryD": GeometryD();break;
+            case "accuracyD": AccuracyD(false);break;
+            case "forestD": AccuracyD(true);break;
+            case "motionD": MotionD();break;
+            case "retained1" or "retained2": RetainedD(args[1]);break;
+            case "directed1" or "directed2" or "directed3": TimingD(args[1][^1]-'0');break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;
