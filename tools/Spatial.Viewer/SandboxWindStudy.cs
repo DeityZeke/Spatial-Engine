@@ -4,6 +4,7 @@ using SpatialLab;
 using SpatialLab.Flow;
 using SpatialLab.Downstream;
 using SpatialLab.Wind;
+using SpatialLab.Scaling;
 using Velocity = System.Numerics.Vector3;
 
 // One-second buckets. Only populated in the headless study, never in ordinary interactive frames.
@@ -111,6 +112,8 @@ internal sealed partial class SandboxEnvironment
         private readonly bool _adaptive, _responsive, _shared;
         private readonly bool _smooth;
         private readonly SweepOptions _options;
+        private readonly int _webMode;
+        private WebField? _reader;
         private DownstreamWind _wind = new();
         private readonly DomainPoint[] _points;
         private readonly Velocity[] _positions, _velocity;
@@ -147,6 +150,13 @@ internal sealed partial class SandboxEnvironment
                 _options=new SweepOptions(Upstream:2,BlendOnly:true,Spread:int.Parse(parts[2]),Exterior:true)
                     {Local=true,Filter=Enum.Parse<ScalarFilter>(parts[1]),
                         Windows=parts.Length==4?Enum.Parse<WindowMode>(parts[3]):WindowMode.FXA};
+            }
+            if(model.StartsWith("web-"))
+            {
+                var parts=model.Split('-');
+                _webMode=int.Parse(parts[1]);
+                _options=new SweepOptions(Upstream:2,Spread:int.Parse(parts[2]),Exterior:true,BlendOnly:true)
+                    {Local=true,Filter=ScalarFilter.FXA,Windows=WindowMode.C};
             }
             _options=_options with {Detail=detail};
             if (trace && !_adaptive) _trace = new(0,0,expandUniformAny:false);
@@ -209,7 +219,21 @@ internal sealed partial class SandboxEnvironment
             DownstreamView? field = null;
             if (_adaptive)
             {
-                field = _wind.Bind(geometry,_uniform,_box,_options,out var work);
+                SweepWork? work=null;
+                if(_webMode==0) field = _wind.Bind(geometry,_uniform,_box,_options,out work);
+                else if(_reader==null || !_reader.Geometry.SharesPublicationWith(geometry) || _reader.Box!=_box)
+                {
+                    long start=Stopwatch.GetTimestamp();
+                    var scene=new WebCase("replay",_box,geometry,_uniform);
+                    var capture=scene.Solve(_options.Spread,_webMode!=1);
+                    WebField candidate=_webMode==1?new BlockField(capture):new WindWeb(capture,_webMode!=2);
+                    work=capture.Work;
+                    long ready=Stopwatch.GetTimestamp();
+                    Volatile.Write(ref _reader,candidate);
+                    work.PrepareTicks=ready-start;
+                    work.PublishTicks=Stopwatch.GetTimestamp()-ready;
+                    if(_webMode==4) _wind.Bind(geometry,_uniform,_box,_options,out _);
+                }
                 interval.Prepare.End();
                 if (work != null)
                 {
@@ -218,7 +242,7 @@ internal sealed partial class SandboxEnvironment
                     _outlet = work.OutletBeams;
                 }
                 else interval.Reuse++;
-                if (!field.Resolved) throw new InvalidOperationException("Wind publication");
+                if (_reader==null && !field!.Resolved) throw new InvalidOperationException("Wind publication");
                 interval.OutletBeams = _outlet;
             }
             else interval.Prepare.End();
@@ -230,7 +254,8 @@ internal sealed partial class SandboxEnvironment
                     var p = _points[i];
                     _positions[i] = new((float)p.X,(float)p.Y,(float)p.Z);
                 }
-                field!.SamplePositions(_positions,_air);
+                if(_reader==null) field!.SamplePositions(_positions,_air);
+                else for(int i=0;i<_positions.Length;i++) _air[i]=_reader.Sample(_positions[i]);
                 for (int i=0; i<_air.Length; i++)
                 {
                     if (_air[i].State == AirState.Unresolved) throw new InvalidOperationException("Outside study volume");
@@ -238,7 +263,18 @@ internal sealed partial class SandboxEnvironment
                     _velocity[i] = _air[i].Velocity;
                     if (_smooth)
                     {
-                        _velocity[i]=WindTracks.Smooth(field,_positions[i],_velocity[i],out bool fallback);
+                        bool fallback;
+                        _velocity[i]=_reader==null?WindTracks.Smooth(field!,_positions[i],_velocity[i],out fallback):
+                            _reader.Smooth(_positions[i],_velocity[i],out fallback);
+                        if(_webMode==4)
+                        {
+                            var dense=_wind.Acquire()!;
+                            var expected=dense.Sample(_positions[i]);
+                            var smooth=WindTracks.Smooth(dense,_positions[i],expected.Velocity,out bool f);
+                            if(!WebField.Equal(_air[i],expected) || f!=fallback ||
+                                !WebField.Equal(new(smooth,expected.State),new(_velocity[i],expected.State)))
+                                throw new System.IO.InvalidDataException("Web replay mismatch");
+                        }
                         if(fallback) interval.Fallback++;
                     }
                 }
@@ -278,6 +314,7 @@ internal sealed partial class SandboxEnvironment
         {
             // Keep warmed positions but charge a first binding and construction in every case.
             _wind = new();
+            _reader=null;
             _axis = 0;
         }
 
@@ -314,12 +351,28 @@ public partial class SandboxLab
         try
         {
             if (DisplayServer.GetName() != "headless" || _expanded || _terrainOnly || _backend != "compact" ||
-                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("windows1" or "windows2" or "windows3" or "forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
+                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("web" or "windows1" or "windows2" or "windows3" or "forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
                 throw new ArgumentException("Use headless original Compact world and forward, reverse, trace or check.");
             var rows = new List<object>();
             if(mode.StartsWith("scalar-")) ScalarReplay(mode,rows);
             else if (mode.StartsWith("windows")) WindowReplay(mode[^1]-'1',rows);
             else if (mode == "local-check") rows.Add(CheckLocalWorld());
+            else if(mode=="web")
+            {
+                foreach(int d in new[]{16,3}) foreach(string condition in new[]{"A","B"})
+                {
+                    double? expected=null;
+                    foreach(int id in new[]{0,1,2,3,4})
+                    {
+                        string name=id==0?$"scalar-FXA-{d}-C":$"web-{id}-{d}";
+                        var trial=(LocalTrial)StudyCase(condition,name,512,true,false,timing:true);
+                        expected??=trial.Checksum;
+                        if(trial.Checksum!=expected) throw new System.IO.InvalidDataException("Replay checksum");
+                        rows.Add(new{condition,d,id,trial});
+                        GD.Print($"WEB {condition} {name} {trial.Builds.Length} builds");
+                    }
+                }
+            }
             else if (mode=="matrix")
             {
                 foreach(string condition in new[]{"A","B","C"})

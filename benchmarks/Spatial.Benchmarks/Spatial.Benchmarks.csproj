@@ -24,6 +24,7 @@
     <Compile Include="../../tools/Spatial.Viewer/SandboxExpanded.cs" Link="SandboxExpanded.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxChunks.cs" Link="SandboxChunks.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
+    <Compile Include="../../fixtures/Scaling/SandboxSeed.cs" Link="SandboxSeed.cs" />
     <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />
     <Compile Include="../../fixtures/OctreeWorkloads/*.cs" Link="OctreeWorkloads/%(Filename)%(Extension)" />
   </ItemGroup>

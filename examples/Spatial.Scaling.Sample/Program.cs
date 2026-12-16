@@ -108,6 +108,8 @@ internal static partial class Program
             case "renewal2": RenewalChecks();break;
             case "resident1" or "resident2" or "resident3": WebMemory(args[1][^1]-'0');break;
             case "webtime1" or "webtime2" or "webtime3": WebBench(args[1][^1]-'0');break;
+            case "webaudit": WebAudit();break;
+            case "webreport": WebReport();break;
             case "webcheck": WebChecks(false);break;
             case "webstream": WebChecks(true);break;
             case "report2": WindowsReport();break;

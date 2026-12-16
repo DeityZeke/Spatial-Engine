@@ -134,13 +134,14 @@ internal static partial class Program
                 int solids=a.Data.Count(q=>q.State==AirState.Solid);
                 var lengths=p.Lengths.SelectMany((n,i)=>Enumerable.Repeat((double)i,n)).ToArray();
                 rows.Add(new{name,d,b,structure,solve,capture,blocks,s2,s3,solids,arrivals,p,
-                    rawBytes=log.Records.Capacity*40L,dense=a.Dense.PayloadBytes,simple=field.Payload,field.Mixed,field.Blocks,
+                    eventCapacity=log.Records.Capacity,rawBytes=log.Records.Capacity*(long)System.Runtime.CompilerServices.Unsafe.SizeOf<WindMark>(),dense=a.Dense.PayloadBytes,simple=field.Payload,field.Mixed,field.Blocks,
                     full=full.Payload,fullTopology=full.Topology,g.Payload,g.Vertices,g.Edges,g.Spans,g.Samples,g.VertexBytes,g.EdgeBytes,
                     g.MetaBytes,g.Topology,g.LookupBytes,g.ResponseBytes,weights=g.Transfers.Length*8L,
                     average=lengths.Average(),median=Median(lengths),maximum=lengths.Max()});
                 Console.WriteLine($"PASS {name} {b.Axis} E{d} V={g.Vertices} E={g.Edges} bytes={g.Payload}");
             }
-            catch(Limit ex){Console.WriteLine($"STOP {name} {d} {ex.Message}");rows.Add(new{name,d,stop=ex.Message});}
+            catch(Exception ex) when(ex is Limit || ex is InvalidOperationException { Message:"Event cap" })
+            { Console.WriteLine($"STOP {name} {d} {ex.Message}");rows.Add(new{name,d,stop=ex.Message});}
         }
         if(!stream)
         {

@@ -106,6 +106,16 @@ public partial class LatticeViewer : Control
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
         scaling.Pressed += OpenScaling;
+        var web=new Button{Text="Wind traversal web"};
+        shortcuts.AddChild(web);
+        void OpenWeb()
+        {
+            var lab=new WindWebLab();
+            AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
+        web.Pressed+=OpenWeb;
+        if(OS.GetCmdlineUserArgs().Contains("--wind-web")) Callable.From(OpenWeb).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--scaling")) Callable.From(OpenScaling).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--refinement")) Callable.From(OpenRefinement).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--continuity")) Callable.From(OpenRecovery).CallDeferred();

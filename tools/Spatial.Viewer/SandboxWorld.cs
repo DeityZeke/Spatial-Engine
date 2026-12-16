@@ -174,18 +174,12 @@ internal sealed class SandboxWorld
     public static bool Inside(GridPoint p, GridBounds b) => p.X >= b.Min.X && p.X < b.Max.X &&
         p.Y >= b.Min.Y && p.Y < b.Max.Y && p.Z >= b.Min.Z && p.Z < b.Max.Z;
     public static bool DoorCell(GridPoint p) => p.X == -14 && p.Y is >= 1 and <= 3 && p.Z is -2 or -1;
-    public static bool Workshop(GridPoint p) => p.X is >= -14 and <= -2 && p.Z is >= -9 and <= 6;
-    public static bool PumpHouse(GridPoint p) => p.X is >= 7 and <= 18 && p.Z is >= -14 and <= -5;
+    public static bool Workshop(GridPoint p) => SpatialLab.Scaling.SandboxSeed.Workshop(p);
+    public static bool PumpHouse(GridPoint p) => SpatialLab.Scaling.SandboxSeed.PumpHouse(p);
     public static bool Courtyard(GridPoint p) => p.Y == 0 && (p.X is >= -19 and <= 18 && p.Z is >= -3 and <= 1 ||
         p.X is >= 10 and <= 13 && p.Z is >= -5 and <= 9);
 
-    public static int Ground(GridPoint p)
-    {
-        if (p.X >= 20) return p.X >= 27 ? 4 : 2;
-        if (p.X < -19 && p.Z < -10) return p.Z < -22 ? 4 : 2;
-        if (p.Z < -20) return 2;
-        return 0;
-    }
+    public static int Ground(GridPoint p) => SpatialLab.Scaling.SandboxSeed.Ground(p);
 
     public static bool Seed(GridPoint p) => SpatialLab.Scaling.SandboxSeed.Seed(p);
 }
