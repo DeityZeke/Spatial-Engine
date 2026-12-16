@@ -1,0 +1,14 @@
+PASS wall 16 38376 faces + lattice
+PASS wall 3 9792 faces + lattice
+PASS sealed 16 2448 faces + lattice
+PASS sealed 3 2448 faces + lattice
+PASS ordinary 16 511650 faces + lattice
+PASS ordinary 3 166482 faces + lattice
+PASS posts 16 63432 faces + lattice
+PASS posts 3 9756 faces + lattice
+PASS sparse 16 638478 faces + lattice
+PASS sparse 3 58050 faces + lattice
+PASS dense 16 1405566 faces + lattice
+PASS dense 3 605160 faces + lattice
+PASS empty64 16 18 faces + lattice
+PASS empty64 3 18 faces + lattice

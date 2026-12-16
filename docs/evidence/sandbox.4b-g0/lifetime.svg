@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Build and repeated batches   /   projected ms</text><text x='36' y='68'>Ordinary E16. Measured phase medians, 512 random reads per batch.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>5.983</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>11.97</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>17.95</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>23.93</text>
+<text x='126' y='425' text-anchor='middle'>1</text>
+<text x='381.3333' y='425' text-anchor='middle'>10</text>
+<text x='636.6666' y='425' text-anchor='middle'>100</text>
+<text x='892' y='425' text-anchor='middle'>1000</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>S0</text>
+<rect fill='#168376' x='54' y='346.0901556090822' width='34' height='45.90984439091778'/>
+<rect fill='#168376' x='309.33331298828125' y='345.7007212618521' width='34' height='46.299278738147905'/>
+<rect fill='#168376' x='564.6666259765625' y='341.8063777895514' width='34' height='50.19362221044861'/>
+<rect fill='#168376' x='820' y='302.862943066544' width='34' height='89.137056933456'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>S1</text>
+<rect fill='#cb542d' x='90' y='338.58419811277065' width='34' height='53.41580188722935'/>
+<rect fill='#cb542d' x='345.33331298828125' y='338.0268531089038' width='34' height='53.97314689109618'/>
+<rect fill='#cb542d' x='600.6666259765625' y='332.45340307023577' width='34' height='59.546596929764235'/>
+<rect fill='#cb542d' x='856' y='276.7189026835555' width='34' height='115.28109731644452'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>S2</text>
+<rect fill='#3755b4' x='126' y='264.6738252031205' width='34' height='127.32617479687951'/>
+<rect fill='#3755b4' x='381.33331298828125' y='263.6718623346152' width='34' height='128.32813766538482'/>
+<rect fill='#3755b4' x='636.6666259765625' y='253.6522336495624' width='34' height='138.3477663504376'/>
+<rect fill='#3755b4' x='892' y='153.45594679903448' width='34' height='238.54405320096552'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>S3</text>
+<rect fill='#724baa' x='162' y='265.05576902320485' width='34' height='126.94423097679515'/>
+<rect fill='#724baa' x='417.33331298828125' y='264.00665194718414' width='34' height='127.99334805281586'/>
+<rect fill='#724baa' x='672.6666259765625' y='253.515481186977' width='34' height='138.484518813023'/>
+<rect fill='#724baa' x='928' y='148.6037735849057' width='34' height='243.3962264150943'/>
+</g></svg>

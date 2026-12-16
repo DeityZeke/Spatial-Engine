@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Empty passage   /   span count</text><text x='36' y='68'>8 × 8 m inlet. Independent of traversal length. 4096 m unsupported.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>0.265</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>0.53</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>0.795</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>1.06</text>
+<text x='126' y='425' text-anchor='middle'>empty16</text>
+<text x='317.5' y='425' text-anchor='middle'>empty64</text>
+<text x='509' y='425' text-anchor='middle'>empty256</text>
+<text x='700.5' y='425' text-anchor='middle'>empty1024</text>
+<text x='892' y='425' text-anchor='middle'>empty2048</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Retained</text>
+<rect fill='#168376' x='108' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<rect fill='#168376' x='299.5' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<rect fill='#168376' x='491' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<rect fill='#168376' x='682.5' y='148.60377358490567' width='34' height='243.39622641509433'/>
+<rect fill='#168376' x='874' y='148.60377358490567' width='34' height='243.39622641509433'/>
+</g></svg>
