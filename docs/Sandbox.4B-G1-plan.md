@@ -36,3 +36,7 @@ Received after the three frozen timing workers, scoped timings and initial numer
 - Defer independent lateral and recovery durations. Future G2 must compare an independent oblique solution with cardinal blending, unobstructed magnitude, directional superposition error, openings, funnels, cancellation, smooth rotation and abrupt reversal.
 - Only count existing response runs. Require material repair or transmission savings or new gust/disturbance capability beyond delayed sampling, with acceptable full maintenance and ownership, to keep pursuing a runtime graph. Retire that proposal if future tests show no meaningful advantage. Preserve inspection independently.
 - Prioritize unit response reuse, zero-query strength changes, direct output and complete consumer cost. No extra workers.
+
+## Ownership diagnostic clarification
+
+The first three ownership workers kept a discarded writer rooted at the second-reader measurement in the same method. Preserve those history columns as coexistence bounds. Use the remaining fourth independent memory worker to isolate construction in a non-inlined method before collecting reader-only history. Include the normal compacting GC LOH deltas. This is a lifetime diagnostic, with no change to the timing workers, ownership medians, candidates or decisions.
