@@ -15,6 +15,8 @@ internal sealed partial class WindWebLab
             DrawRect(r,active?Mint:Slate);
             Text(r.Position.X+10,r.Position.Y+23,s,15,active?Bg:Ink,r.Size.X-13);
         }
+        if(normalized){DrawWeather();return;}
+        Tab(Toggle(13),"G1 weather",true);
         Text(26,42,"Wind traversal web",29,Ink);
         Text(346,40,"SPATIAL LAB    /    G0",16,Mint);
         string direction=B.Axis switch{1=>"+X",-1=>"−X",3=>"+Z",_=>"−Z"};

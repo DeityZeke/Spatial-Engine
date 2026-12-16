@@ -102,6 +102,13 @@ internal static partial class Program
         switch(args[1])
         {
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
+            case "weathertests": WeatherTests();break;
+            case "edited-errors": WeatherEdits();break;
+            case "weatherreport": WeatherReport();break;
+            case "held": WeatherHolds();break;
+            case "expiry": ExpiryScreen();break;
+            case "corridor": WeatherLarge();break;
+            case "ownership1" or "ownership2" or "ownership3": WeatherMemory(args[1][^1]-'0');break;
             case "weatherdiag": WeatherDiagnostics();break;
             case "baseline2": WindowsBaseline();break;
             case "check2": WindowChecks();break;

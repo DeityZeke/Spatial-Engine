@@ -36,6 +36,15 @@ internal sealed partial class WindWebLab
             vertices.AddRange([a,a+u,a+u+v,a,a+u+v,a+v]);
             for(int i=0;i<6;i++) colors.Add(c);
         }
+        public void Puff(V p,V x,V y,float opacity)
+        {
+            for(int n=0;n<12;n++)
+            {
+                V Rim(int i)=>p+x*Mathf.Cos(i*Mathf.Tau/12)+y*Mathf.Sin(i*Mathf.Tau/12);
+                vertices.AddRange([p,Rim(n),Rim(n+1)]);
+                colors.AddRange([new Color(new Color("bbdadd"),opacity),new Color(new Color("abc8cf"),0),new Color(new Color("abc8cf"),0)]);
+            }
+        }
         public void Upload(MeshInstance3D node,bool faces=false)
         {
             var prior=node.Mesh;
@@ -142,7 +151,7 @@ internal sealed partial class WindWebLab
                 frameLines.Line(from-u-v,from-u+v,c);frameLines.Line(from-u+v,from+u+v,c);
                 frameLines.Line(from+u+v,from+u-v,c);frameLines.Line(from+u-v,from-u-v,c);
             }
-            if(span && layers[11])
+            if(span && layers[11] && !normalized)
             {
                 var q=B.Local(web.At(a.X,a.Y,a.K).Velocity);
                 var p=new V(a.K+.5f,a.Y+.5f,a.X+.5f);
@@ -150,7 +159,7 @@ internal sealed partial class WindWebLab
             }
         }
         frameLines.Upload(lines);bright.Upload(highlight);
-        particles.Visible=layers[12] && mode!=2 && !isolate;
+        particles.Visible=normalized || layers[12] && mode!=2 && !isolate;
         drawMs=Clock.GetElapsedTime(t).TotalMilliseconds;
         QueueRedraw();
     }
@@ -173,6 +182,7 @@ internal sealed partial class WindWebLab
     }
     private void Advance()
     {
+        if(normalized){AdvanceWeather();return;}
         Batch tracer=new();
         V Project(P p)=>new(p.Z-B.Inlet,p.Y-B.Y,p.X-B.X);
         tick=(tick+1)%16;

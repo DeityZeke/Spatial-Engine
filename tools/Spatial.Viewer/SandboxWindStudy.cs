@@ -351,10 +351,11 @@ public partial class SandboxLab
         try
         {
             if (DisplayServer.GetName() != "headless" || _expanded || _terrainOnly || _backend != "compact" ||
-                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("web" or "windows1" or "windows2" or "windows3" or "forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
+                _size != new SandboxSize(64,32,64) || !mode.StartsWith("scalar-") && mode is not ("weather1" or "weather2" or "weather3" or "web" or "windows1" or "windows2" or "windows3" or "forward" or "reverse" or "trace" or "check" or "local-check" or "matrix" or "round1" or "round2" or "round3"))
                 throw new ArgumentException("Use headless original Compact world and forward, reverse, trace or check.");
             var rows = new List<object>();
-            if(mode.StartsWith("scalar-")) ScalarReplay(mode,rows);
+            if(mode.StartsWith("weather")) WeatherReplay(mode[^1]-'0',rows);
+            else if(mode.StartsWith("scalar-")) ScalarReplay(mode,rows);
             else if (mode.StartsWith("windows")) WindowReplay(mode[^1]-'1',rows);
             else if (mode == "local-check") rows.Add(CheckLocalWorld());
             else if(mode=="web")

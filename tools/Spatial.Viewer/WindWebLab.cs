@@ -36,7 +36,7 @@ internal sealed partial class WindWebLab : Control
     private double ratio;
     private bool busy;
     private readonly List<object> evidence=[],render=[];
-    private readonly string[] shots=["Empty","Nested","Wall","Closed","Posts","Recombined","Checker","Original","Sparse","Dense","Branch","Inspector","Raw","Condensed","Exchange","Opposing"];
+    private string[] shots=["Empty","Nested","Wall","Closed","Posts","Recombined","Checker","Original","Sparse","Dense","Branch","Inspector","Raw","Condensed","Exchange","Opposing"];
     private Vector2 Origin=>(Size-new Vector2(1440,930)*ScaleFactor)/2;
     private float ScaleFactor=>Math.Min(Size.X/1440,Size.Y/930);
     private V Center=>new(B.Length*.5f,B.Height*.5f,B.Width*.5f);
@@ -53,12 +53,21 @@ internal sealed partial class WindWebLab : Control
         viewport.AddChild(new WorldEnvironment{Environment=new Godot.Environment{
             BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("0b1c2e")}});
         viewport.AddChild(camera);
+        mist.MaterialOverride=new StandardMaterial3D{ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,
+            VertexColorUseAsAlbedo=true,CullMode=BaseMaterial3D.CullModeEnum.Disabled,Transparency=BaseMaterial3D.TransparencyEnum.Alpha};
+        viewport.AddChild(mist);
         foreach(var node in new[]{lines,solids,highlight,particles})
         {
             node.MaterialOverride=new StandardMaterial3D{ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,
                 VertexColorUseAsAlbedo=true,CullMode=BaseMaterial3D.CullModeEnum.Disabled,
                 NoDepthTest=node==highlight,Transparency=node==solids?BaseMaterial3D.TransparencyEnum.Alpha:BaseMaterial3D.TransparencyEnum.Disabled};
             viewport.AddChild(node);
+        }
+        normalized=OS.GetCmdlineUserArgs().Contains("--normalized");
+        if(normalized)
+        {
+            shots=["G1-full","G1-dense","G1-blocks","G1-graph","G1-direct","G1-weather","G1-calm","G1-door","G1-error","G1-forest","G1-smoke"];
+            fixture=4;
         }
         if(folder!=null) SetupShot();else Build();
     }
@@ -82,6 +91,8 @@ internal sealed partial class WindWebLab : Control
         step=B.Length;
         slice=fixture switch{0=>5,2 or 5 or 6 or 8=>3,4=>10,3=>8,_=>-1};
         selected=-1; isolate=false;
+        mist.Visible=normalized && smoke;
+        if(normalized) BindWeather();
         ResetTracers();
         Aim();
         DrawScene();
@@ -151,13 +162,17 @@ internal sealed partial class WindWebLab : Control
     public override void _GuiInput(InputEvent input)
     {
         if(folder!=null) return;
+        if(normalized && input is InputEventMouseMotion drag && drag.ButtonMask.HasFlag(MouseButtonMask.Left) &&
+            SliderArea.HasPoint((drag.Position-Origin)/ScaleFactor)){WeatherClick((drag.Position-Origin)/ScaleFactor);return;}
         if(input is InputEventMouseMotion motion && motion.ButtonMask.HasFlag(MouseButtonMask.Right))
         { yaw-=motion.Relative.X*.008f;pitch+=motion.Relative.Y*.008f;Aim();return; }
         if(input is not InputEventMouseButton {Pressed:true} m) return;
         var p=(m.Position-Origin)/ScaleFactor;
+        if(normalized && WeatherClick(p)) return;
+        if(Toggle(13).HasPoint(p)){normalized=!normalized;Build();return;}
         if(view.HasPoint(p))
         {
-            if(m.ButtonIndex==MouseButton.Left) Pick(p-view.Position);
+            if(!normalized && m.ButtonIndex==MouseButton.Left) Pick(p-view.Position);
             if(m.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
             {
                 int sign=m.ButtonIndex==MouseButton.WheelUp?1:-1;
@@ -218,6 +233,7 @@ internal sealed partial class WindWebLab : Control
 
     private void SetupShot()
     {
+        if(normalized){WeatherShot();return;}
         fixture=shot switch{0=>7,1=>1,4 or 5=>2,6=>3,7 or 15=>4,8=>5,9=>6,_=>0};
         axis=shot==15?1:0;raw=shot==12;edited=shot==3;
         d=shot is 5 or 8?3:16;
@@ -243,13 +259,14 @@ internal sealed partial class WindWebLab : Control
             float Move(Key a,Key b)=>(Input.IsPhysicalKeyPressed(a)?1:0)-(Input.IsPhysicalKeyPressed(b)?1:0);
             V offset=new(Move(Key.D,Key.A),Move(Key.E,Key.Q),Move(Key.S,Key.W));
             if(offset!=V.Zero){focus+=camera.Basis*offset*(float)delta*zoom;Aim();}
-            if(!paused && (time+=delta)>=1d/30){time=0;Advance();}
+            if(!paused && (time+=delta)>=1d/30){time-=1d/30;time=Math.Min(time,.1);WeatherStep();Advance();}
             return;
         }
-        if(frame%2==0) Advance();
-        if(++frame<10) return;
+        if(frame%2==0){WeatherStep();Advance();}
+        if(++frame<(normalized && smoke?72:10)) return;
         busy=true;
         bool rendered=DisplayServer.GetName()!="headless";
+        if(normalized) evidence.Add(new{candidate,weatherKind,speed,builds,changes,hits,samples,error,differences,queryCount});
         evidence.Add(new{scene=shots[shot],d,raw,web.Vertices,web.Edges,web.Spans,web.Payload,selected,
             shown=visible.Count,source.Work.Splits,source.Work.Merges});
         if(rendered)
