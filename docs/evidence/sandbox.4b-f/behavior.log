@@ -1,0 +1,19 @@
+wall spread loss True
+wall
+wallClosed
+duct spread loss False
+duct
+ductClosed
+sparse
+dense
+posts spread loss True
+posts
+checker16 spread loss False
+checker16
+gap
+channel
+middle
+exit
+two
+shift
+Recovery checks 804

@@ -1,0 +1,1 @@
+Two fmatrix diagnostic stops in Exact comparing adaptive and uniform outlets. Identical state digest 663470981436753606. Outlet summed over adaptive tiles 2047.9999999999995 versus uniform lanes 2048. Match already enforces the registered signed tolerance for different layouts. Keep exact outlet equality for all same-layout filters, including direct uniform.

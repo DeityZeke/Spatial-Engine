@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Scalar phases  /  ms</text><text x='36' y='68'>64 x 32 x 2048 forest. Diagnostic subsets, continuation writes only. Excludes observer.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>40.62</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>81.24</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>121.9</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>162.5</text>
+<text x='126' y='425' text-anchor='middle'>geometry</text>
+<text x='235.42857' y='425' text-anchor='middle'>window</text>
+<text x='344.85715' y='425' text-anchor='middle'>cue</text>
+<text x='454.2857' y='425' text-anchor='middle'>exchange</text>
+<text x='563.7143' y='425' text-anchor='middle'>routing</text>
+<text x='673.1429' y='425' text-anchor='middle'>split</text>
+<text x='782.5714' y='425' text-anchor='middle'>merge</text>
+<text x='892' y='425' text-anchor='middle'>writesMs</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>F0</text>
+<rect fill='#168376' x='85.37499904632568' y='148.6037735849057' width='25.083334' height='243.3962264150943'/>
+<rect fill='#168376' x='194.80357265472412' y='358.2201372340264' width='25.083334' height='33.779862765973576'/>
+<rect fill='#168376' x='304.23214626312256' y='311.8268750768576' width='25.083334' height='80.17312492314238'/>
+<rect fill='#168376' x='413.66070461273193' y='209.77557683380917' width='25.083334' height='182.22442316619083'/>
+<rect fill='#168376' x='523.0892934799194' y='250.25157897419024' width='25.083334' height='141.74842102580976'/>
+<rect fill='#168376' x='632.5178823471069' y='373.88220222908353' width='25.083334' height='18.117797770916468'/>
+<rect fill='#168376' x='741.9464101791382' y='346.74512441057357' width='25.083334' height='45.25487558942643'/>
+<rect fill='#168376' x='851.3749990463257' y='378.86671253197557' width='25.083334' height='13.133287468024434'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>FXA</text>
+<rect fill='#cb542d' x='112.4583330154419' y='383.1080718881477' width='25.083334' height='8.89192811185228'/>
+<rect fill='#cb542d' x='221.88690662384033' y='349.5540126790621' width='25.083334' height='42.44598732093789'/>
+<rect fill='#cb542d' x='331.31548023223877' y='389.513461394298' width='25.083334' height='2.4865386057019805'/>
+<rect fill='#cb542d' x='440.74403858184814' y='270.3903344585475' width='25.083334' height='121.6096655414525'/>
+<rect fill='#cb542d' x='550.1726274490356' y='253.07110636948016' width='25.083334' height='138.92889363051984'/>
+<rect fill='#cb542d' x='659.6012163162231' y='373.56604549085296' width='25.083334' height='18.433954509147043'/>
+<rect fill='#cb542d' x='769.0297441482544' y='346.339884834499' width='25.083334' height='45.660115165501'/>
+<rect fill='#cb542d' x='878.4583330154419' y='378.86639494610085' width='25.083334' height='13.133605053899146'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>shortXA</text>
+<rect fill='#3755b4' x='139.5416669845581' y='383.344514571837' width='25.083334' height='8.65548542816299'/>
+<rect fill='#3755b4' x='248.97024059295654' y='357.91398445084786' width='25.083334' height='34.08601554915214'/>
+<rect fill='#3755b4' x='358.398814201355' y='389.5917463124033' width='25.083334' height='2.408253687596698'/>
+<rect fill='#3755b4' x='467.82737255096436' y='350.25206643157924' width='25.083334' height='41.74793356842076'/>
+<rect fill='#3755b4' x='577.2559614181519' y='376.0298767065163' width='25.083334' height='15.97012329348371'/>
+<rect fill='#3755b4' x='686.6845502853394' y='386.4295437583482' width='25.083334' height='5.5704562416518115'/>
+<rect fill='#3755b4' x='796.1130781173706' y='380.889416967727' width='25.083334' height='11.110583032272984'/>
+<rect fill='#3755b4' x='905.5416669845581' y='374.84004122707796' width='25.083334' height='17.15995877292204'/>
+</g></svg>

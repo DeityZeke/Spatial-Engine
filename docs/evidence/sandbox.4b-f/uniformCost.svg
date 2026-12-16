@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Adaptive and direct uniform  /  ms</text><text x='36' y='68'>Rebuild with 4,096 reads. Median of three sustained medians. All at 16 m.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>17.23</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>34.46</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>51.69</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>68.91</text>
+<text x='126' y='425' text-anchor='middle'>sparse</text>
+<text x='509' y='425' text-anchor='middle'>dense</text>
+<text x='892' y='425' text-anchor='middle'>heightForest</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>F0</text>
+<rect fill='#168376' x='54' y='367.44657221210434' width='34' height='24.553427787895657'/>
+<rect fill='#168376' x='437' y='346.2710094542648' width='34' height='45.7289905457352'/>
+<rect fill='#168376' x='820' y='150.05594985151978' width='34' height='241.94405014848022'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>FXA</text>
+<rect fill='#cb542d' x='90' y='375.0173054133625' width='34' height='16.98269458663748'/>
+<rect fill='#cb542d' x='473' y='358.0425129354327' width='34' height='33.95748706456732'/>
+<rect fill='#cb542d' x='856' y='246.57074122924482' width='34' height='145.42925877075518'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>U</text>
+<rect fill='#3755b4' x='126' y='367.1327366566512' width='34' height='24.86726334334878'/>
+<rect fill='#3755b4' x='509' y='350.326291263526' width='34' height='41.673708736474'/>
+<rect fill='#3755b4' x='892' y='148.6037735849057' width='34' height='243.3962264150943'/>
+<text x='734' y='106' fill='#724baa' font-weight='bold'>UXA</text>
+<rect fill='#724baa' x='162' y='374.59616045732616' width='34' height='17.403839542673836'/>
+<rect fill='#724baa' x='545' y='362.1635888128245' width='34' height='29.836411187175486'/>
+<rect fill='#724baa' x='928' y='242.98607195633613' width='34' height='149.01392804366387'/>
+</g></svg>

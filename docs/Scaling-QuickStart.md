@@ -15,7 +15,21 @@ dotnet build tools/Spatial.Viewer -c Debug -p:Optimize=true
 4. Choose posts, checker, channel, aligned or staggered rows, forest or clearing. Click a parameter to cycle its values. Forest spacing cycles 16, 8 and 4 m. Forms F1 through F4 add trunk variation, branches and crowns. Depth cycles 64, 128 and 256 m. Pitch toggles 1 and 0.5 m. A dash means the setting does not apply. Lab posts snap the left edge down to keep small gaps visible.
 5. Click **Sampling** for raw, existing smooth or experimental one-sided interpolation. This resets paths without rebuilding the field. Each of 96 tracers has a circular buffer of 16 positions with 30 Hz integration. They restart after a blocked step or exit. The lab illustrates behavior. Use the 120 Hz diagnostics in the [study](Sandbox.4B-S.md) for measurements. **Home** closes the lab.
 
-## Reproduce
+## Scalar recovery lab
+
+Click **Scalar recovery lab** at the top of Wind scaling. To launch directly append `--scalar` after `--scaling` in the command above. All seven scalar presets use 1 m cells and unit inflow.
+
+![Short downstream recovery](evidence/sandbox.4b-f/Posts-3.png)
+
+1. Choose **Posts**, then **Reset E16**. Click the graph near the wake. **Try 3 m** selects both exact filters and the shorter behavior. To isolate distance alone, keep the filter unchanged and click **Reach** to cycle through off, 1, 2, 3, 4, 8 and 16 m. Off keeps upstream anticipation.
+2. Compare **Wall** at 2 and 3 m with [16 m](evidence/sandbox.4b-f/Wall-16.png). Try **Duct** to disable external supply. Strength cycles 1/8, 1/6 and 1/4. The latter two are diagnostic, with oscillation possible at 1/4.
+3. Compare **Sparse**, **Dense**, **Clearing** and **Workshop**. Workshop copies the initial sandbox terrain into a rotated view with +X along the display axis, normalized to 1 m/s. Its slice at display y = 10.5 m corresponds to original y = 2.5 m. The ordinary replay separately uses 5 m/s and the complete edit schedule.
+4. **Filter** cycles F0, FX, FA and FXA. FX enumerates exchange edges. FA looks ahead by row. Cue counts change from individual lane probes to row words. Candidate counts change from all possible edges to active eligible edges. Transfers and field values should remain unchanged. Click **Adaptive** to compare U2.
+5. Raw and smooth switch tracer sampling only. The map and graph show the prepared field. **Pause** stops the bounded tracers. The sampling figure averages the timed reads for one tracer tick since reset. Preparation includes diagnostics. Use the Release evidence for comparisons.
+
+For the [scalar study](Sandbox.4B-F.md), run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BF.ps1 -Phase All -Output artifacts/my-scalar-run` from the repository root. This includes visible capture and takes several minutes. Individual phases in order are Verify, Screen, Bench, Replay, Lab and Report. To regenerate the measured tables and plots alone, build the scaling sample in Release, copy [the archive](evidence/sandbox.4b-f/) into a new output directory and run Report there.
+
+## Reproduce the earlier 4B-S study
 
 Use fresh output directories. Run the following from the root for all phases, including the three timed workers and a visible window.
 

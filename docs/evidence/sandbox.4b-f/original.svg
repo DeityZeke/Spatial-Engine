@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Original sandbox publication availability  /  ms</text><text x='36' y='68'>Median of 183 rebuilds per model per process. Tails and integrated costs in replay.csv.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>2.043</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>4.087</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>6.13</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>8.173</text>
+<text x='126' y='425' text-anchor='middle'>local</text>
+<text x='381.3333' y='425' text-anchor='middle'>scalar-FXA-16</text>
+<text x='636.6666' y='425' text-anchor='middle'>scalar-F0-16</text>
+<text x='892' y='425' text-anchor='middle'>scalar-FXA-3</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Round 1</text>
+<rect fill='#168376' x='72' y='152.59382390834355' width='34' height='239.40617609165645'/>
+<rect fill='#168376' x='327.33331298828125' y='234.34566194346598' width='34' height='157.65433805653402'/>
+<rect fill='#168376' x='582.6666259765625' y='153.7744242413861' width='34' height='238.2255757586139'/>
+<rect fill='#168376' x='838' y='289.34774804756563' width='34' height='102.65225195243437'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Round 2</text>
+<rect fill='#cb542d' x='108' y='148.60377358490564' width='34' height='243.39622641509436'/>
+<rect fill='#cb542d' x='363.33331298828125' y='231.62775582916214' width='34' height='160.37224417083786'/>
+<rect fill='#cb542d' x='618.6666259765625' y='149.81909745715532' width='34' height='242.18090254284468'/>
+<rect fill='#cb542d' x='874' y='288.6027702973035' width='34' height='103.3972297026965'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>Round 3</text>
+<rect fill='#3755b4' x='144' y='152.24027514550733' width='34' height='239.75972485449267'/>
+<rect fill='#3755b4' x='399.33331298828125' y='232.74522245455537' width='34' height='159.25477754544463'/>
+<rect fill='#3755b4' x='654.6666259765625' y='151.13543526164395' width='34' height='240.86456473835605'/>
+<rect fill='#3755b4' x='910' y='288.1766177706705' width='34' height='103.82338222932952'/>
+</g></svg>
