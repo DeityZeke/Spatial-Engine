@@ -96,6 +96,11 @@ internal sealed class BlockField : WebField
     internal readonly int Mixed;
     internal int Blocks=>blocks.Length;
     internal override long Payload=>blocks.LongLength*4+data.LongLength*16;
+    internal BlockField(WebCase scene,int[] descriptors,AirSample[] samples,int mixed):base(scene)
+    {
+        nx=(Box.Width+3)/4; ny=(Box.Height+3)/4;
+        blocks=descriptors; data=samples; Mixed=mixed;
+    }
     internal BlockField(WebBuild source):base(source.Scene)
     {
         if(!source.Dense.Resolved){ blocks=[];data=[];return; }

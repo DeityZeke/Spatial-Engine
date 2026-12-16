@@ -101,6 +101,8 @@ internal static partial class Program
         if(World.Budget<128L<<20) throw new Limit("available RAM");
         switch(args[1])
         {
+            case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
+            case "weatherdiag": WeatherDiagnostics();break;
             case "baseline2": WindowsBaseline();break;
             case "check2": WindowChecks();break;
             case "matrix2" or "long2": WindowsMatrix(args[1]=="long2");break;

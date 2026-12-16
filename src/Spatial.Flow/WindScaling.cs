@@ -8,6 +8,7 @@ namespace SpatialLab.Flow;
 internal sealed class ScalingProbe(int slab,bool stream,bool uniform,bool capture,long start)
 {
     internal readonly int Slab=slab;
+    internal Action<int,AirSample[]>? FinalPlane { get; init; }
     internal readonly bool Stream=stream, Uniform=uniform, Capture=capture;
     internal readonly long Start=start;
     internal int Initial;
@@ -31,6 +32,7 @@ internal sealed partial class WindSweep
     {
         var p=probe!;
         if((k&15)==0 && Stopwatch.GetElapsedTime(p.Start).TotalSeconds>60) throw new Stop("elapsed limit");
+        p.FinalPlane?.Invoke(k,field);
         if(!p.Capture) return;
         long start=Stopwatch.GetTimestamp();
         TraceState();
