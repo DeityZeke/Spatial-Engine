@@ -61,7 +61,7 @@ internal sealed partial class WindSweep
         }
 
         work.GeometryRejected+=2*n-w-h-(work.Edges+work.Inactive-eligibleBefore);
-        Span<ulong> roof = stackalloc ulong[32];
+        Span<ulong> roof = stackalloc ulong[64];
         if (options.Local)
         {
             ulong cover=0;
@@ -135,6 +135,11 @@ internal sealed partial class WindSweep
 
     private void TracePlane(int start,int end,long visits,long edges)
     {
+        if(uniform)
+        {
+            work.PeakBeams=work.OutletBeams=n;
+            return;
+        }
         work.OutletBeams = beams.Count;
         work.BeamPlanes += (end-start)*beams.Count;
         work.PeakBeams = Math.Max(work.PeakBeams,beams.Count);

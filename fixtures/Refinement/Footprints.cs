@@ -7,6 +7,7 @@ namespace SpatialLab.Refinement;
 internal readonly record struct Corridor
 {
     public readonly int Bits, Blocks, Axis, N;
+    public GridPoint Offset { get; init; }
     public Corridor(int bits, int blocks=2, int axis=3)
     {
         if (bits is <2 or >24 || bits%2!=0 || blocks is <1 or >256 || axis is not (-1 or 1 or -3 or 3))
@@ -18,7 +19,7 @@ internal readonly record struct Corridor
     public GridPoint Cell(int u,int v,long k)
     {
         long a=u-2L*N, b=v+N, z=Axis>0?k-N:N-1L-k;
-        return Math.Abs(Axis)==3 ? new(a,b,z) : new(z,b,a);
+        return new(checked(Offset.X+(Math.Abs(Axis)==3?a:z)),checked(Offset.Y+b),checked(Offset.Z+(Math.Abs(Axis)==3?z:a)));
     }
 }
 
@@ -36,6 +37,7 @@ internal struct Counts
     public int Depth;
     public long Incoming,Active,Peak,Generated,Splits,Terminals,Terminations,Merges;
     public long Passes,Mixed,Visits,BeamVisits,Classifications,Reads;
+    public long BlockPeak,OpenUnits;
     public long Open,Blocked,Unknown,Skipped;
     public readonly long Queries => checked(Classifications+Reads);
     public readonly long PeakBytes => checked(Generated*Unsafe.SizeOf<Tile>());
@@ -73,7 +75,7 @@ internal sealed class Traversal
     }
 
     public Counts Run(OccupancyView snapshot,Corridor space,int width,List<Step>? trace=null,int siblingOrder=0,
-        int proofBudget=int.MaxValue,Span<Counts> checkpoints=default)
+        int proofBudget=int.MaxValue,Span<Counts> checkpoints=default,Span<long> clock=default)
     {
         if(width is not (1 or 2 or 4) || space.N==0 || snapshot.Lattice.MaxDepth!=space.Bits ||
             width==1 && space.N>64 || proofBudget<0) throw new ArgumentOutOfRangeException();
@@ -82,7 +84,7 @@ internal sealed class Traversal
             throw new ArgumentException("One snapshot per adaptive root required",nameof(checkpoints));
         int count=width==1?checked((int)space.Area):1;
         if(count>nodes.Length) throw new InvalidOperationException("Footprint budget");
-        c=new(){Incoming=count,Generated=count,Active=count,Peak=count,Open=space.Area};
+        c=new(){Incoming=count,Generated=count,Active=count,Peak=count,Open=space.Area,OpenUnits=width==1?count:0};
         if(width==1)
         {
             for(int i=0;i<count;i++)
@@ -97,7 +99,9 @@ internal sealed class Traversal
             Emit("launch",0,0);
             for(int block=0;block<space.Blocks;block++)
             {
+                c.BlockPeak=c.Active;
                 if(!nodes[0].Closed) Visit(0,checked((long)block*space.N),0);
+                if(!clock.IsEmpty) clock[block]=System.Diagnostics.Stopwatch.GetTimestamp();
                 if(!checkpoints.IsEmpty) checkpoints[block]=c;
                 else if(nodes[0].Closed) break;
             }
@@ -157,6 +161,8 @@ internal sealed class Traversal
                 nodes[t.First+j]=new(t.U+j%factor*side,t.V+j/factor*side,side);
             checked { c.Generated+=count; c.Splits++; c.Active+=count-1; }
             c.Peak=Math.Max(c.Peak,c.Active);
+            c.BlockPeak=Math.Max(c.BlockPeak,c.Active);
+            if(side==1) c.OpenUnits=checked(c.OpenUnits+count);
             c.Depth=Math.Max(c.Depth,depth+1);
             Emit("split",id,k,count);
         }
@@ -188,6 +194,7 @@ internal sealed class Traversal
         checked
         {
             c.Active--; c.Terminals++; c.Terminations++; c.Open-=t.Area;
+            if(t.Side==1) c.OpenUnits--;
             if(outcome==Outcome.Blocked) c.Blocked+=t.Area; else c.Unknown+=t.Area;
         }
         Emit(outcome==Outcome.Blocked?"block":"unknown",id,k);
@@ -211,6 +218,7 @@ internal sealed class Traversal
             if(t.State==Outcome.Branch)
             {
                 checked { c.Active-=factor*factor-1; c.Merges++; }
+                if(t.Side==factor) c.OpenUnits=checked(c.OpenUnits-factor*factor);
                 Emit("merge",id,0,factor*factor);
             }
             else if(t.Closed)
@@ -221,6 +229,7 @@ internal sealed class Traversal
                     c.Open+=t.Area; c.Terminals--; c.Active++;
                 }
                 c.Peak=Math.Max(c.Peak,c.Active);
+                if(t.Side==1) c.OpenUnits=checked(c.OpenUnits+1);
                 Emit("restore",id,0);
             }
             t.State=Outcome.Open; t.Closed=false; t.First=0;

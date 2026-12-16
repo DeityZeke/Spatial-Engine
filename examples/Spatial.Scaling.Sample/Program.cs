@@ -1,0 +1,112 @@
+using System.Diagnostics;
+using System.Text.Json;
+using System.Numerics;
+using SpatialLab;
+using SpatialLab.Flow;
+using SpatialLab.Scaling;
+using SpatialLab.Downstream;
+
+internal static partial class Program
+{
+    static string output="";
+    static readonly Process Host=Process.GetCurrentProcess();
+    static readonly JsonSerializerOptions Json=new(){IncludeFields=true};
+    static void Save(string name,object item)=>File.WriteAllText(Path.Combine(output,name+".json"),JsonSerializer.Serialize(item,Json));
+    static int checks;
+    static void Check(bool ok,string label)
+    {
+        checks++;
+        if(!ok) throw new InvalidOperationException(label);
+    }
+    static void Match(SweepWork w,SweepWork a,bool beams)
+    {
+        bool Near(double x,double y)=>Math.Abs(x-y)<=1e-6*Math.Max(1,Math.Abs(x));
+        Check(Near(a.Outlet,w.Outlet)&&Near(a.Capacity,w.Capacity)&&Near(a.Inaccessible,w.Inaccessible)&&
+            Near(a.Supplied,w.Supplied)&&Near(a.Damped,w.Damped)&&a.Exchanges==w.Exchanges,"transport");
+        if(beams) Check(w.Splits==a.Splits && w.Merges==a.Merges && w.OutletBeams==a.OutletBeams,"topology");
+    }
+    static void Verify()
+    {
+        foreach(var c in Case.Principal.Concat([new Case("empty","empty"),new("random"),new("complex",Form:4),
+            new("seam",Length:128),new("thin","posts",16,8,32,Size:1,Pitch:.25)]))
+        foreach(string mode in new[]{"R","E"})
+        {
+            var s=new World(c);
+            var a=new Solve(s,mode,"A");
+            if(c.Kind=="empty") Check(a.Data.All(v=>v==new AirSample(Vector3.UnitZ,AirState.Exposed))
+                && a.Work.Splits==0 && a.Work.Recovery==0,"empty");
+            if(c.L<=64&&c.H<=32&&c.Pitch==1)
+            {
+                var old=new DownstreamWind().Bind(s.Geometry,s.Flow,s.Box,
+                    mode=="E"?a.Options with{Detail=false}:new SweepOptions(),out var oldWork);
+                Check(old.Resolved,"accepted reference");
+                Match(a.Work,oldWork!,true);
+                for(int k=0;k<c.L;k++) for(int y=0;y<c.H;y++) for(int x=0;x<c.W;x++)
+                {
+                    var expected=old.Sample(new(x+.5f,y+.5f,k+.5f));
+                    var v=a.Data[(k*c.H+y)*c.W+x];
+                    Check(expected.State==v.State && Vector3.Distance(expected.Velocity,v.Velocity)<=1e-5,"accepted sample");
+                }
+            }
+            foreach(string layout in new[]{"A","U1","U2"})
+            foreach(int slab in new[]{0,1,7,16})
+            {
+                var trial=new Solve(s,mode,layout,slab,reference:a.Data);
+                Match(trial.Work,a.Work,layout=="A");
+                Check(trial.Probe.Hash==a.Probe.Hash,"exact samples "+c.Name+layout);
+                if(layout=="A") Check(trial.Probe.Rows.Zip(a.Probe.Rows).All(p=>p.First.Active==p.Second.Active &&
+                    p.First.Merges==p.Second.Merges && p.First.Splits==p.Second.Splits),"seams");
+                var plain=new Solve(s,mode,layout,capture:false);
+                Check(plain.Data.AsSpan().SequenceEqual(a.Data),"uninstrumented");
+            }
+        }
+        var prefix=new World(new("start",Length:32));
+        var extended=new World(new("long",Length:128));
+        Check(prefix.Cells.SetEquals(extended.Cells.Where(p=>p.Z<32)),"nested forest");
+        Check(prefix.Trunks.SequenceEqual(extended.Trunks.Take(prefix.Trunks.Count)),"tree order");
+        foreach(var c in new[]{Case.Posts(),Case.Check(),new Case("trees")})
+        {
+            var s=new World(c);
+            var a=new Solve(s,"E","A");
+            for(int k=0;k<c.L;k++) for(int y=0;y<c.H;y++) for(int x=0;x<c.W;x++)
+                Check((a.Data[(k*c.H+y)*c.W+x].State==AirState.Solid)==s.Cells.Contains(new(x,y,k)),"independent geometry");
+            var u=new Solve(s,"E","U2");
+            foreach(var p in Sheet(c))
+            {
+                var q=p;var r=p;
+                for(int step=0;step<480;step++)
+                {
+                    long reads=0,fallbacks=0;
+                    var next=q+Sampling.Read(a.View!,q,1,ref reads,ref fallbacks)/120;
+                    var other=r+Sampling.Read(u.View!,r,1,ref reads,ref fallbacks)/120;
+                    Check(next==other,"matched particle transport");
+                    if(WindTracks.Sweep(a.View!,q,next)<=AirState.Solid) break;
+                    q=next;r=other;
+                }
+            }
+        }
+        var posts=WindScene.Posts();
+        posts.Bind(new SweepOptions(Upstream:2,BlendOnly:true,Spread:16,Exterior:true){Local=true});
+        var expectedPosts=new Solve(new World(Case.Posts()),"E","A");
+        for(int k=0;k<48;k++) for(int y=0;y<8;y++) for(int x=0;x<32;x++)
+            Check(posts.At(x,y,k)==expectedPosts.Data[(k*8+y)*32+x],"posts");
+        Console.WriteLine($"PASS scaling {checks} checks");
+    }
+
+    static void Main(string[] args)
+    {
+        output=Directory.CreateDirectory(args[0]).FullName;
+        long available=args.Length>2?long.Parse(args[2]):GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
+        World.Budget=Math.Min(2L<<30,Math.Min(available*35/100,available-(2L<<30)));
+        if(World.Budget<128L<<20) throw new Limit("available RAM");
+        switch(args[1])
+        {
+            case "report": Report();break;
+            case "verify": Verify();break;
+            case "fidelity": Resolution();Samplers();Simple();break;
+            case "worlds" or "forest" or "obstacles" or "depth": Matrix(args[1]);break;
+            case "1" or "2" or "3": Timing(int.Parse(args[1]),available);break;
+            default: throw new ArgumentException();
+        }
+    }
+}

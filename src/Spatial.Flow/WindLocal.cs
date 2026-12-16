@@ -81,7 +81,7 @@ internal sealed partial class WindSweep
                 int i=active[a];
                 if (distance[i]==Inf) continue;
                 work.EligibleApproach++;
-                var prior=field[k*n+i];
+                var prior=field[Offset(k)+i];
                 var v=box.Local(prior.Velocity);
                 if (v.Z<=0) continue;
                 int dx=0,dy=0,paths=0;
@@ -94,7 +94,7 @@ internal sealed partial class WindSweep
                 }
                 double blend=1.0/(1<<d), amount=blend*v.Z/paths;
                 var sample=Value(v.X*(1-blend)+amount*dx,v.Y*(1-blend)+amount*dy,v.Z*(1-blend),true);
-                field[k*n+i]=sample;
+                field[Offset(k)+i]=sample;
                 work.CueWrites++;
                 if (sample.Velocity==prior.Velocity) continue;
                 work.Adjusted++;

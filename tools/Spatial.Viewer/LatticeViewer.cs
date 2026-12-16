@@ -97,6 +97,16 @@ public partial class LatticeViewer : Control
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
         refinement.Pressed += OpenRefinement;
+        var scaling = new Button { Text = "Wind scaling" };
+        shortcuts.AddChild(scaling);
+        void OpenScaling()
+        {
+            var lab = new ScalingLab();
+            AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
+        scaling.Pressed += OpenScaling;
+        if (OS.GetCmdlineUserArgs().Contains("--scaling")) Callable.From(OpenScaling).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--refinement")) Callable.From(OpenRefinement).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--continuity")) Callable.From(OpenRecovery).CallDeferred();
         downstream.Pressed += OpenWind;

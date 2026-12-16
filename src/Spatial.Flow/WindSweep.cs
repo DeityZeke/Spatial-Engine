@@ -3,19 +3,21 @@ using System.Diagnostics;
 
 namespace SpatialLab.Flow;
 
-internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, double speed, SweepOptions options, SweepWork work)
+internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, double speed, SweepOptions options, SweepWork work, ScalingProbe? probe=null)
 {
     private readonly int w = box.Width, h = box.Height, n = box.Area;
     private readonly ulong[] solids = new ulong[box.Height * box.Length];
     private readonly bool[] occupied = new bool[box.Length + 1];
     private readonly ulong[] halo = new ulong[box.Height];
-    private readonly AirSample[] field = new AirSample[box.Area * box.Length];
+    private readonly AirSample[] field = new AirSample[checked(box.Area * (probe?.Slab ?? box.Length))];
     private readonly double[] input = new double[box.Area], total = new double[box.Area];
     private readonly bool[] changed = new bool[box.Area];
-    private readonly int[] distance = new int[box.Area], next = new int[box.Area], sizeAt = new int[box.Area];
+    private readonly int[] distance = new int[box.Area], next = new int[box.Area], sizeAt = new int[probe?.Uniform==true?0:box.Area];
     private readonly int[] active = new int[box.Area];
     private readonly double[] sends = new double[box.Area * 4];
-    private readonly List<Tile> beams = new(box.Area), pieces = new(box.Area);
+    private readonly bool uniform = probe?.Uniform==true;
+    private readonly List<Tile> beams = new(probe?.Uniform==true?0:box.Area), pieces = new(probe?.Uniform==true?0:box.Area);
+    private int Offset(int k)=>probe is {Stream:true} ? (k%probe.Slab)*n : k*n;
     private readonly record struct Tile(int Index, int Side);
     private const int Inf = 99;
 
@@ -35,15 +37,23 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             if (options.Detail) work.EvidenceTicks = Stopwatch.GetTimestamp()-evidenceStart;
             Array.Fill(input,speed);
             int initial = options.Layout == BeamLayout.Fine ? 1 : 8;
-            for (int y = box.Y & -initial; y < box.Y+h; y += initial)
+            for (int y = box.Y & -initial; !uniform && y < box.Y+h; y += initial)
                 for (int x = box.X & -initial; x < box.X+w; x += initial) Cover(x,y,initial);
             for (int k = 0; k < box.Length;)
             {
+                if(probe!=null && k==0) probe.Initial=uniform?n:beams.Count;
                 long visitsBefore = work.Visits, edgesBefore = work.Edges;
                 if (options.Local)
                 {
                     mixing = options.Spread > 0 && OpenWindows(k);
                     if (occupied[k] || occupied[k+1] || mixing) Front(k);
+                    else if(uniform)
+                    {
+                        int offset=Offset(k);
+                        for(int i=0;i<n;i++) field[offset+i]=Value(0,0,input[i],changed[i]);
+                        work.Writes+=n;
+                        work.Gaps++;
+                    }
                     else
                     {
                         foreach (var tile in beams) Continue(tile,k,k+1);
@@ -51,6 +61,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                     }
                     if (options.Upstream > 0) LocalCue(k);
                     TracePlane(k,k+1,visitsBefore,edgesBefore);
+                    if(probe!=null) Observe(k);
                     k++;
                     continue;
                 }
@@ -61,6 +72,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 if (!occupied[k] && !occupied[k+1] && options.Upstream > 0 && Anticipate(k))
                 {
                     TracePlane(k,k+1,visitsBefore,edgesBefore);
+                    if(probe!=null) Observe(k);
                     k++;
                     continue;
                 }
@@ -70,6 +82,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                     long begin = options.Detail ? Stopwatch.GetTimestamp() : 0;
                     Front(k);
                     TracePlane(k,k+1,visitsBefore,edgesBefore);
+                    if(probe!=null) Observe(k);
                     k++;
                     if (options.Detail) work.FrontTicks += Stopwatch.GetTimestamp()-begin;
                     continue;
@@ -83,7 +96,8 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 TracePlane(k,end,visitsBefore,edgesBefore);
                 k = end;
             }
-            foreach (var tile in beams) work.Outlet += input[tile.Index]*tile.Side*tile.Side;
+            if(uniform) { foreach(double q in input) work.Outlet+=q; }
+            else foreach (var tile in beams) work.Outlet += input[tile.Index]*tile.Side*tile.Side;
             foreach (int until in expiry) if (until != 0) work.Live++;
             return field;
         }
@@ -109,7 +123,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         if (Outside(x,y,z,s)) return;
         if (Inside(x,y,z,s))
         {
-            if (++work.Queries > 1<<20) throw new Stop("query budget");
+            if (++work.Queries > (probe==null?1<<20:64000000)) throw new Stop("query budget");
             var grid = box.Cell(x,y,z);
             var state = RegionOccupancy.Unresolved;
             if (s == 1)
@@ -156,7 +170,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
 
     private void Visit()
     {
-        if (++work.Visits > 1<<22) throw new Stop("beam budget");
+        if (++work.Visits > (probe==null?1<<22:64000000)) throw new Stop("beam budget");
     }
 
     private bool Solid(int i,int k) => k < box.Length && (solids[k*h+i/w] & (1UL<<(i%w))) != 0;
@@ -183,8 +197,8 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
         var sample = Value(0,0,input[i],changed[i]);
         for (int k = start; k < end; k++)
         {
-            if (s == 1) field[k*n+i] = sample;
-            else for (int r = 0; r < s; r++) field.AsSpan(k*n+i+r*w,s).Fill(sample);
+            if (s == 1) field[Offset(k)+i] = sample;
+            else for (int r = 0; r < s; r++) field.AsSpan(Offset(k)+i+r*w,s).Fill(sample);
         }
         work.Writes += (end-start)*s*s;
         if (options.Detail) work.WriteTicks += Stopwatch.GetTimestamp()-writeStart;
@@ -280,22 +294,37 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             for (int r = Math.Max(0,y-1); r <= Math.Min(h-1,y+1); r++) halo[r] |= bits;
         }
         if (mixing) Exchange(k);
-        pieces.Clear();
-        foreach (var t in beams)
-            if (options.Layout == BeamLayout.Fine) pieces.Add(t);
-            else Split(t);
-        beams.Clear();
-        beams.AddRange(pieces);
+        if(!uniform)
+        {
+            long splitStart=probe?.Capture==true?Stopwatch.GetTimestamp():0;
+            pieces.Clear();
+            foreach (var t in beams)
+                if (options.Layout == BeamLayout.Fine) pieces.Add(t);
+                else Split(t);
+            beams.Clear();
+            beams.AddRange(pieces);
+            if(probe!=null)
+            {
+                work.PeakBeams=Math.Max(work.PeakBeams,beams.Count);
+                if(probe.Capture) probe.SplitTicks+=Stopwatch.GetTimestamp()-splitStart;
+            }
+        }
         Array.Fill(distance,Inf);
         Array.Clear(sends);
         int count = 0, area = 0;
-        foreach (var t in beams)
+        for(int j=0;j<(uniform?n:beams.Count);j++)
         {
+            var t=uniform?new Tile(j,1):beams[j];
             int i = t.Index;
             area += t.Side*t.Side;
             if ((halo[i/w] & (1UL<<(i%w))) == 0)
             {
-                Continue(t,k,k+1);
+                if(uniform)
+                {
+                    field[Offset(k)+i]=Value(0,0,input[i],changed[i]);
+                    work.Writes++;
+                }
+                else Continue(t,k,k+1);
                 continue;
             }
             if (t.Side != 1) throw new InvalidOperationException();
@@ -305,7 +334,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 work.Inaccessible += input[i];
                 input[i] = 0;
                 changed[i] = true;
-                field[k*n+i] = new(default,AirState.Solid);
+                field[Offset(k)+i] = new(default,AirState.Solid);
                 continue;
             }
             work.Masks++;
@@ -352,7 +381,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
             double limit = Math.Min(total[i],4*speed);
             work.TangentClip += total[i]-limit;
             if (dx == 0 && dy == 0) work.Cancellation += total[i];
-            field[k*n+i] = Value(limit*dx/branches,limit*dy/branches,0,true);
+            field[Offset(k)+i] = Value(limit*dx/branches,limit*dy/branches,0,true);
         }
         for (int a = 0; a < count; a++)
         {
@@ -363,7 +392,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 Gather(i);
                 passed = Math.Min(total[i],4*speed);
                 work.Capacity += total[i]-passed;
-                field[k*n+i] = mixing ? Outgoing(i,k,passed) : Value(0,0,passed,changed[i]);
+                field[Offset(k)+i] = mixing ? Outgoing(i,k,passed) : Value(0,0,passed,changed[i]);
             }
             else
             {
@@ -371,7 +400,7 @@ internal sealed partial class WindSweep(WindBox box, OccupancyView geometry, dou
                 {
                     work.Inaccessible += input[i];
                     total[i] = input[i];
-                    field[k*n+i] = new(default,AirState.Still);
+                    field[Offset(k)+i] = new(default,AirState.Still);
                 }
                 changed[i] = true;
             }
