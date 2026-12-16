@@ -69,6 +69,40 @@ T2 imported 19620 and exported 21556.17 m³. Net reservoir energy −54.643 MJ l
 
 Only after T2 failed did the uniform worker run T3. Let B be outward incidence, q raw face averages. T3 solves BBᵀp = Bq by bounded conjugate gradients with zero exterior potential, then uses q − Bᵀp. This is a diagnostic minimum-change projection with unit face weights. All air faces participate, even those initially still. T3 took 549 iterations in the workshop, reduced RMS to 3.81e−14 s⁻¹ and net boundary imbalance to 3.47e−12 m³/s. Worst tested 60 s drift including offsets was 3.00e−9 K against 1e−6 K. The sealed interior had zero internal circulation and zero reservoir energy exchange in the dedicated heated-room control. This says little about general recirculation. Projection changes external exchange and raised a workshop face from a field-wide maximum of 4 to 4.387 m³/s per unit prevailing speed. The original input speed limit therefore cannot serve as the timestep rule.
 
+## Projection and strength reuse clarification
+
+This is a retrospective reading of the [frozen T3 choice](Sandbox.5A-plan.md) and archived runs. There was one correction candidate. The [implementation](../src/Spatial.Thermal/ThermalTransport.cs) uses a discrete potential for minimum squared change in volume flux. It does not recover physical pressure in pascals.
+
+### Compatibility and boundaries
+
+In the 1 m experiments each column of B has +1 at the first air cell and −1 at its neighbor, or only +1 on a reservoir face. Divergence is Bq divided by cell volume. The correction uses the transpose on precisely those faces, including initially zero flux. Solid and closed faces are absent, so the solve cannot open a path through them. Unequal cells would need a separately derived area, volume and gradient weighting.
+
+Disconnected regions form independent matrix blocks. Each closed region has zero component sum in Bq by internal cancellation, up to roundoff. Its constant potential is undetermined but cancels in Bᵀp. A fully isolated cell contributes zero. The implementation starts at zero, with no explicit component labeling, gauge fixing or incompatible right-hand-side repair. Reservoir-connected regions are anchored by exterior potential zero. Conjugate gradients stop at maximum absolute **recurrence** residual 1e−12 in unit-response volume-rate units or 800 iterations. The separate diagnostic re-sums corrected face rates. The largest recorded iteration count in the uniform series was 549. The cap alone does not guarantee convergence and the routine does not reject a capped finite iterate automatically.
+
+**T3 permits the two travel ends to exchange air with an adjustable reservoir.** The adjacent A1 velocities seed the rates. Only the exterior potential and incoming temperature are fixed. In the 0.25 m/s workshop the uncorrected inflow/outflow of 327.000/359.270 m³/s became 336.139/336.139 m³/s. Net outward flow fell from 32.270 to 3.47e−12 m³/s. This explicitly changes the supplied boundary flux. An application prescribing inlet or outlet *rates* needs a different constraint. Hold such faces fixed, include their contribution in the balance and check feasibility per connected region. If net prescribed flow cannot leave through an allowed outlet or enter explicit storage, reject that input or change the physical model. Subtracting its mean would erase the mismatch.
+
+| Workshop evidence | Direct T2 | Projected T3 |
+|---|---:|---:|
+| Peak divergence at 0.25 m/s, s⁻¹ | 0.546896 | 2.16e−13 |
+| RMS divergence, s⁻¹ | 0.014683 | 3.81e−14 |
+| 50 °C drift at 60 s, K | 159.38 | 2.78e−10 |
+| Independent heat discrepancy, J | 2.86e−6 | 6.68e−6 |
+| Reverse door outflow over 3 s at 5 m/s, m³ | 95.53 | 164.86 |
+| Median face preparation, ms | 7.73 | 407.07 |
+| Steady elapsed ms per simulated second at 1 / 5 m/s | 11.08 / 33.12 | 13.59 / 54.80 |
+
+[Uniform data](evidence/sandbox.5a/heatUniform.json) use `ordinary`, 50 °C, R = 20. The archived unit-strength sum of squared changes across all corrected faces is 434.66887. Its square root gives a whole-field Euclidean correction of 20.8487 m³/s at 1 m/s, or 5.2122 m³/s at 0.25 m/s. This norm is neither net boundary flow nor a per-face maximum. The [door sequence](evidence/sandbox.5a/heatShop.json) and increased maximum face speed show that satisfying the heat and volume gates leaves local ventilation accuracy unresolved.
+
+Preparation is the median of 12 initial face builds at the 1 m/s setting, including unit sampling and excluding upstream wind generation. See `initialFace` divided by 10000 in [round 1](evidence/sandbox.5a/heatTime1.json), [round 2](evidence/sandbox.5a/heatTime2.json) and [round 3](evidence/sandbox.5a/heatTime3.json), keys F1 and T3. [Memory A](evidence/sandbox.5a/heatMemory1.json) and [B](evidence/sandbox.5a/heatMemory2.json) both measured 3,248,736 additional retained bytes over T2, exactly 135,364 additional nonzero faces × 24 bytes on that fixture. Setup allocated 26,317,552 additional bytes cumulatively. The four solver double arrays alone require 4 MiB of temporary payload at 131072 cells. Allocation traffic and peak live storage differ.
+
+### What scaling established
+
+* In all four temperature/reference cases of `turn`, the aperture retained its unit coefficients when strength rose from 0.25 to 1 m/s. The independently summed peak divergence rose exactly fourfold from 2.49856e−13 to 9.99423e−13 s⁻¹. Inspect `times[].changed` at 1 and 10 s. The stored 224 iterations describe the original build. Reversal required a different response (218 iterations).
+* The [pulse check](../examples/Spatial.Scaling.Sample/HeatShop.cs) compared cached and freshly reconstructed **unit** faces and resulting cell temperatures exactly at 0.25, 1 and 5 m/s in each direction. The [offset rows](evidence/sandbox.5a/heatShop.json) show one build and 16336 samples throughout the forward sweep, two builds and 32672 samples after reversal. The recorded `difference` compares energy references, not caches.
+* In the changing-strength stage of [host 1](evidence/sandbox.5a/host1.json), [host 2](evidence/sandbox.5a/host2.json) and [host 3](evidence/sandbox.5a/host3.json), T3 performed zero face builds and zero wind reads during 20 calls and 80 numerical steps per host. The two simulated seconds cost 113.17–118.19 ms elapsed including publication and sampling. The timestep still follows scaled outgoing flow.
+
+Reuse is supported for a nonnegative scalar multiplying this normalized response with unchanged geometry, direction, recovery, face definitions and homogeneous potential conditions. No comparison against a separately solved nonlinear wind at every physical speed was made. A prescribed nonzero boundary contribution that does not scale with the wind would require separate treatment. The [future methods proposal](ENVIRONMENTAL_FLUID_METHODS.md#directional-composition-hypothesis) records the narrower directional superposition hypothesis.
+
 ## Workshop and directional controls
 
 [Workshop raw](evidence/sandbox.5a/heatShop.json) · [Door heat](evidence/sandbox.5a/door.svg) · [Reversal](evidence/sandbox.5a/reverse.svg) · [Replacement](evidence/sandbox.5a/edits.svg) · [Direct versus corrected](evidence/sandbox.5a/correction.svg)

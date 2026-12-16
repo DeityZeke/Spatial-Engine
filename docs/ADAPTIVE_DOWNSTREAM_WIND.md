@@ -297,6 +297,10 @@ The [provisional sequence](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmental-re
 
 Rising heated smoke requires a buoyancy mechanism. Predicting draft and compensating inflow may require pressure response or another validated ventilation model. Quantitative accumulation and clearance require conservative transport with explicit losses. The proposed wind multiplier, diagnostic particles and thermal conduction results establish none of these mechanisms.
 
+## Balanced transport as a separate consumer requirement
+
+[Sandbox.5A](Sandbox.5A.md#projection-and-strength-reuse-clarification) reused projected unit flux for strength-only changes with adjustable reservoir rates. The declared face set and boundary conditions matter. The [fluid methods proposal](ENVIRONMENTAL_FLUID_METHODS.md#directional-composition-hypothesis) records a future comparison of compatible global blends against spatial weighting and clamping. No new wind algorithm is implied.
+
 ## Deferred directional scheduling
 
 [G2](Sandbox.4B-G2.md) E16 D4 lazy rebuilding used 145 solves versus 488 eager. The maximum observed 16.39 ms lazy wait involved **two immediately required calculations**. Preparing only inactive headings opportunistically cannot remove that edit-time wait. [Thermal coupling](Sandbox.5A.md) also shows that wind availability and usable face transport have separate costs.

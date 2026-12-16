@@ -2,6 +2,8 @@
 
 **Research proposal, December 2026.** [Sandbox.4B-G0](Sandbox.4B-G0.md) tested fixed observations and geometry capture. Dynamic implementation remains deferred. A graph is one possible experiment. No cache, new transport, ownership contract or execution framework has been selected. See [adaptive downstream wind](ADAPTIVE_DOWNSTREAM_WIND.md), [local exposure](Sandbox.4B-D.md), [directional masks](Sandbox.4B-R.md), [scale](Sandbox.4B-S.md), [recovery](Sandbox.4B-F.md) and [scalar follow-up](Sandbox.4B-F2.md).
 
+Use [5A corrected unit faces](Sandbox.5A.md#projection-and-strength-reuse-clarification) as a simpler reuse control where transport is required. The [fluid methods proposal](ENVIRONMENTAL_FLUID_METHODS.md) separates connectivity from conservation. A graph repair would need to restore component compatibility and verify volume residuals even outside a locally changed route.
+
 ## G1 evidence and continuation criteria
 
 [G1A](Sandbox.4B-G1A.md) adds an inexpensive unit-response control for uniform strength changes. Include its direct condensed reader in future comparisons. A change in eligibility changes the reference response. Match the policy before attributing a difference to traversal. Keep the diagnostic graph independently useful. No further graph compression is scheduled.
