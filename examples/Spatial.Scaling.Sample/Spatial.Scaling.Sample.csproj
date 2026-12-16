@@ -2,6 +2,7 @@
   <PropertyGroup><OutputType>Exe</OutputType><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
     <Compile Include="../../fixtures/Downstream/*.cs" Link="Downstream/%(Filename)%(Extension)" />
     <Compile Include="../../fixtures/Scaling/*.cs" Link="Scaling/%(Filename)%(Extension)" />
     <Compile Include="../../fixtures/Refinement/Scenarios.cs" Link="Scenarios.cs" />

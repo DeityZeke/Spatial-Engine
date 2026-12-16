@@ -108,6 +108,13 @@ internal static partial class Program
             case "retained1" or "retained2": RetainedD(args[1]);break;
             case "directed1" or "directed2" or "directed3": TimingD(args[1][^1]-'0');break;
             case "reportD": ReportD();break;
+            case "heatCheck": HeatCheck();break;
+            case "heatUniform": HeatUniform();break;
+            case "heatStress": HeatStress();break;
+            case "heatAngles": HeatAngles();break;
+            case "heatShop": HeatShop();break;
+            case "heatTime1" or "heatTime2" or "heatTime3": HeatTime(args[1]);break;
+            case "heatMemory1" or "heatMemory2": HeatMemory(args[1]);break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;

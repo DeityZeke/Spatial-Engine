@@ -2,5 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
     <InternalsVisibleTo Include="Spatial.Benchmarks" />
+    <InternalsVisibleTo Include="Spatial.Scaling.Sample" />
+    <InternalsVisibleTo Include="Spatial.Viewer" />
   </ItemGroup>
 </Project>

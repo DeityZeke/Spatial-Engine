@@ -3,7 +3,7 @@ using System.Diagnostics;
 namespace SpatialLab.Thermal;
 
 /// <summary>Serialized writer. Only Acquire and publication reads are intended for concurrent readers.</summary>
-public sealed class ThermalField
+public sealed partial class ThermalField
 {
     public const int MaxSubsteps = 4096;
     private readonly record struct Heater(int Cell, double Watts);
@@ -98,7 +98,7 @@ public sealed class ThermalField
     public ThermalView Publish()
     {
         if (!_geometryChanged && _published.Substeps == Substeps) return _published;
-        var view = new ThermalView(Grid,_current,checked(_published.Revision+1),SimulationSeconds,Substeps,_initial,_injected,_map,_imported,_exported);
+        var view = new ThermalView(Grid,_current,checked(_published.Revision+1),SimulationSeconds,Substeps,_initial,_injected,_map,_imported,_exported,_boundaryJ);
         _geometryChanged = false;
         Volatile.Write(ref _published,view);
         return view;

@@ -15,6 +15,7 @@ public readonly record struct ThermalBalance(double InitialJ, double InjectedJ, 
 public sealed class ThermalView
 {
     private readonly double[] _energy;
+    private readonly double _boundaryJ;
     private readonly double[]? _capacity;
     public long? GeometryRevision { get; }
     public ThermalPartition? Partition { get; }
@@ -28,9 +29,10 @@ public sealed class ThermalView
     public double InjectedJ { get; }
 
     internal ThermalView(ThermalGrid grid, double[] energy, long revision, double seconds, long steps, double initial, double injected,
-        ThermalMap? map, double imported, double exported)
+        ThermalMap? map, double imported, double exported, double boundaryJ = 0)
     {
         Grid = grid;
+        _boundaryJ = boundaryJ;
         _capacity = map?.Capacity;
         GeometryRevision = map?.Geometry.Revision;
         Partition = map?.Partition;
@@ -103,7 +105,7 @@ public sealed class ThermalView
             min = Math.Min(min,t);
             max = Math.Max(max,t);
         }
-        return new(InitialJ, InjectedJ, 0, total, min, max)
+        return new(InitialJ, InjectedJ, _boundaryJ, total, min, max)
             { ImportedJ = ImportedJ, ExportedJ = ExportedJ };
     }
 }
