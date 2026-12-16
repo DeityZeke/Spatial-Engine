@@ -105,6 +105,11 @@ internal static partial class Program
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;
             case "authority1" or "authority2" or "authority3": WeatherTiming(args[1][^1]-'0',true);break;
+            case "perturb": AuthorityPerturb();break;
+            case "fieldsA": AuthorityFields();break;
+            case "sheets": AuthorityPaths();break;
+            case "access1" or "access2": AuthorityCost(args[1][^1]-'0');break;
+            case "reportA": AuthorityReport();break;
             case "thresholdA": AuthorityThreshold();break;
             case "weatherreport": WeatherReport();break;
             case "held": WeatherHolds();break;

@@ -69,11 +69,17 @@ internal sealed partial class WindWebLab : Control
             shots=["G1-full","G1-dense","G1-blocks","G1-graph","G1-direct","G1-weather","G1-calm","G1-door","G1-error","G1-forest","G1-smoke"];
             fixture=4;
         }
+        if(normalized && OS.GetCmdlineUserArgs().Contains("--eligibility"))
+        {
+            authority=compare=true;axis=3;mode=2;speed=.25f;Choose(5);
+            shots=["A0","A1","A2","MinusX","MinusZ","Expiry","Eligible","Calm","Door","E3","Pair","Variable","Gust"];
+        }
         if(folder!=null) SetupShot();else Build();
     }
     private void Build()
     {
-        var s=WebFixtures.Make(Fixtures[fixture],edited,Directions[axis]);
+        inspected=-1;
+        var s=pairFixture?Eligibility.Pair(d,edited):WebFixtures.Make(Fixtures[fixture],edited,Directions[axis]);
         long t=Clock.GetTimestamp();
         source=s.Solve(d);
         web=new(source,raw:raw);
@@ -92,6 +98,7 @@ internal sealed partial class WindWebLab : Control
         slice=fixture switch{0=>5,2 or 5 or 6 or 8=>3,4=>10,3=>8,_=>-1};
         selected=-1; isolate=false;
         mist.Visible=normalized && smoke;
+        if(pairFixture) slice=0;
         if(normalized) BindWeather();
         ResetTracers();
         Aim();
@@ -168,6 +175,7 @@ internal sealed partial class WindWebLab : Control
         { yaw-=motion.Relative.X*.008f;pitch+=motion.Relative.Y*.008f;Aim();return; }
         if(input is not InputEventMouseButton {Pressed:true} m) return;
         var p=(m.Position-Origin)/ScaleFactor;
+        if(authority && m.ButtonIndex==MouseButton.Left && view.HasPoint(p)){InspectAt(p-view.Position);return;}
         if(normalized && WeatherClick(p)) return;
         if(Toggle(13).HasPoint(p)){normalized=!normalized;Build();return;}
         if(view.HasPoint(p))
@@ -233,6 +241,7 @@ internal sealed partial class WindWebLab : Control
 
     private void SetupShot()
     {
+        if(authority){AuthorityShot();return;}
         if(normalized){WeatherShot();return;}
         fixture=shot switch{0=>7,1=>1,4 or 5=>2,6=>3,7 or 15=>4,8=>5,9=>6,_=>0};
         axis=shot==15?1:0;raw=shot==12;edited=shot==3;
