@@ -4,6 +4,31 @@ using System.Numerics;
 
 internal static partial class Program
 {
+    // Unlike the cut case below the expiring lane stays open. Only a
+    // transfer across the face can renew its window on this exact plane.
+    static void RenewalChecks()
+    {
+        foreach(int d in new[]{3,16})
+        {
+            var s=new WindScene(new(-1,0,2,1,48));
+            s.Put(-1,0,1,true);
+            s.Put(0,0,d+1,true);
+            s.Publish();
+            SweepWork? oracle=null;
+            foreach(var mode in Candidates.Prepend(WindowMode.FXA))
+            {
+                s.Bind(Profile(d,filter:ScalarFilter.FXA) with{Audit=true,Windows=mode});
+                var work=s.Last!;
+                oracle??=work;
+                Exact(oracle,work);
+                var e=work.Events.Single(e=>e.Kind=="recovery" && e.Cell==new SpatialLab.GridPoint(-1,0,d+2));
+                Check(e.Before==.875 && e.Steps==d && e.After==.875+.125/d && work.Expired>0,"recipient renewed at expiry");
+                Console.WriteLine($"{mode} E{d} at k={d+2} mixed={e.Before:R} restored={e.After:R} remaining={e.Steps}");
+            }
+        }
+        Console.WriteLine($"PASS simultaneous expiry {checks} checks");
+    }
+
     static void WindowChecks()
     {
         FilterChecks();
@@ -36,8 +61,8 @@ internal static partial class Program
         }
         foreach(int d in new[]{3,16})
         {
-            // The left exit expires just as its right neighbor opens. Subsequent
-            // obstructions cut active state and change sky cover over both.
+            // The left lane becomes solid at expiry as the right one opens.
+            // The roof also changes sky cover.
             WindScene narrow=new(new(-1,0,3,4,48));
             narrow.Put(-1,0,1,true);
             narrow.Put(0,0,1+d,true);

@@ -22,7 +22,7 @@ function Invoke-ScalingWorker($name){
     if($LASTEXITCODE){throw "Worker failed $name"}
 }
 if($Phase -in 'Screen','All'){
-    foreach($suite in 'baseline2','check2','matrix2','long2'){Invoke-ScalingWorker $suite}
+    foreach($suite in 'baseline2','check2','renewal2','matrix2','long2'){Invoke-ScalingWorker $suite}
 }
 if($Phase -in 'Bench','All'){
     foreach($round in 1..3){

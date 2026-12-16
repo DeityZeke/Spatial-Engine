@@ -105,6 +105,8 @@ internal static partial class Program
             case "check2": WindowChecks();break;
             case "matrix2" or "long2": WindowsMatrix(args[1]=="long2");break;
             case "bench1" or "bench2" or "bench3": Timing(args[1][^1]-'0',available,true,true);break;
+            case "renewal2": RenewalChecks();break;
+            case "report2": WindowsReport();break;
             case "report": Report();break;
             case "behavior": RecoveryScreen();break;
             case "fmatrix" or "long": FilterMatrix(args[1]=="long");break;
