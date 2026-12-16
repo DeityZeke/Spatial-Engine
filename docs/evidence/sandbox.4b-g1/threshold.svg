@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>One accepted exchange changes the downstream wake</text><text x='36' y='68'>Two lanes, E16. Normal speed behind the obstacle divided by inlet speed. Horizontal axis in metres.</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>0.265</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>0.53</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>0.795</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>1.06</text>
+<text x='126' y='425' text-anchor='middle'>0</text>
+<text x='200.12903' y='425' text-anchor='middle'>3</text>
+<text x='298.96774' y='425' text-anchor='middle'>7</text>
+<text x='397.80646' y='425' text-anchor='middle'>11</text>
+<text x='496.64517' y='425' text-anchor='middle'>15</text>
+<text x='595.4839' y='425' text-anchor='middle'>19</text>
+<text x='694.3226' y='425' text-anchor='middle'>23</text>
+<text x='793.1613' y='425' text-anchor='middle'>27</text>
+<text x='892' y='425' text-anchor='middle'>31</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Just below cutoff</text>
+<polyline points='126.00,148.60 150.71,148.60 175.42,148.60 200.13,392.00 224.84,392.00 249.55,392.00 274.26,392.00 298.97,392.00 323.68,392.00 348.39,392.00 373.10,392.00 397.81,392.00 422.52,392.00 447.23,392.00 471.94,392.00 496.65,392.00 521.35,392.00 546.06,392.00 570.77,392.00 595.48,392.00 620.19,392.00 644.90,392.00 669.61,392.00 694.32,392.00 719.03,392.00 743.74,392.00 768.45,392.00 793.16,392.00 817.87,392.00 842.58,392.00 867.29,392.00 892.00,392.00' fill='none' stroke='#168376' stroke-width='2'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Just above cutoff</text>
+<polyline points='126.00,148.60 150.71,148.60 175.42,148.60 200.13,392.00 224.84,392.00 249.55,319.74 274.26,308.33 298.97,296.92 323.68,285.51 348.39,274.10 373.10,262.70 397.81,251.29 422.52,239.88 447.23,228.47 471.94,217.06 496.65,205.65 521.35,194.24 546.06,182.83 570.77,171.42 595.48,160.01 620.19,148.60 644.90,148.60 669.61,148.60 694.32,148.60 719.03,148.60 743.74,148.60 768.45,148.60 793.16,148.60 817.87,148.60 842.58,148.60 867.29,148.60 892.00,148.60' fill='none' stroke='#cb542d' stroke-width='2'/>
+</g></svg>

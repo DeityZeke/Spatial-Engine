@@ -28,6 +28,19 @@ dotnet build tools/Spatial.Viewer -c Debug -p:Optimize=true
 - Dashboard bytes are array payload. Managed memory, allocation and timing controls are in the [report](Sandbox.4B-G0.md). Build includes the solve and trace. Display CPU covers mesh preparation and submission separately from GPU time. A depth describes the transverse size. Length comes from the endpoints.
 - Press **O** to export all indexed lines, including hidden layers, to a timestamped OBJ under Godot’s user data directory. Each vertex comment gives zero-based site ID, side and role flags. Coordinates are world metres. OBJ line indices are one-based, with groups by role. The file omits the response and lookup tables. [Sample export](evidence/sandbox.4b-g0/Wall.obj).
 
+## Normalized response
+
+Choose **G1 weather** in the traversal lab, or append `--normalized` after `--wind-web` in the launch command above. Choose **G0 inspector** to return. [Full findings and limits](Sandbox.4B-G1.md).
+
+1. Select **Workshop**, **Direct blocks**, **Variable**. Watch the speed, response ID, scalar changes, solves and geometry queries. Changes arrive every third tracer step. Select **Full solve** and compare the rebuild count. Switching reader resets its counters. Choose **Unit dense**, **Unit blocks** or **Unit graph** for the other cached representations.
+2. Drag the speed bar or use the presets. **Calm** sets zero. **Ramp**, **Gust** and **Abrupt** use simulation time. These are global changes with no travel delay. Pause freezes the clock. Compare raw and interpolated sampling and toggle cosmetic smoke over the same trails.
+3. Toggle the door or post, change recovery, or cycle the workshop inlet. Each input change replaces the response. A newly created fixture can restart its geometry revision at 1. The response number counts builds within a reader session. The wireframe is a separate G0 reference capture. Its build, optional full comparison and the selected reader have separate costs. Reader arrays exclude geometry, diagnostic objects and scratch.
+4. To see a failure, set workshop −Z, recovery 16 m, direct blocks, **0.25 m/s**, then turn **Compare** on. Coral points mark up to 5,000 cells beyond the 1% local tolerance. Peak error and bit/state differences cover the full volume. Gold arrows show the selected height. Use Shift-scroll to move it. The comparison solves again on each change and can slow the display.
+
+![Comparison with full reconstruction](evidence/sandbox.4b-g1/G1-error.png)
+
+Reproduce G1 in a new directory with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-Sandbox4BG1.ps1 -Phase All -Output artifacts/my-weather-study`. For offline charts copy the top-level archived JSON files into a fresh directory, build the scaling sample in Release and select `-Phase Report`. The following instructions reproduce G0.
+
 ## Reproduce
 
 ```powershell
