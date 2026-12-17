@@ -1,0 +1,67 @@
+# Post-smoke consolidation research
+
+Proposed only, 17 December 2026. Finish the meaningful [smoke experiments](ENVIRONMENTAL_SMOKE_RESEARCH.md) first. Review 6C and 6D after each and combine or omit redundant experiments. No architectural selection is implied. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+
+## Consolidation.1A | Architecture and dependency audit
+
+Trace references, public APIs and actual call sites in Spatial.Core, occupancy, object and bounds indexes, wind, active flow, balanced airflow and transport, heat, smoke, Godot, benchmarks and historical code. Inventory duplication, deprecated paths, unnecessary abstraction, consumer rules in shared foundations, unintended dependencies, implicit relationships and overlooked conventional controls. Identify who owns balanced air geometry, solve, rates, revision compatibility, invalidation, remapping, fallback, reader lifetime and cost. Check for hidden mandatory producers.
+
+Build and exercise isolated clients with heat alone, wind alone, smoke without either, each optional integration independently, and Core without environmental modules. Require library use without Godot and consumers with their own physical stores addressing the same lattice. Retain the dependency graph and failing examples.
+
+## Consolidation.1B | Matched baseline before cleanup
+
+Freeze build, hardware, runtime, seeds, requests, ownership, coverage and correctness gates before changing organization. Repeat on the same machine for each comparison. Historical runs guide fixture choice. Acquire a fresh baseline across every supported implementation.
+
+| Tier | Required coverage |
+|---|---|
+| Quick | Signed addressing, boundaries, mixed depths and odd levels, occupancy, point and neighbor reads, smoke tests for each consumer and basic edits |
+| Standard | Batch and coherent queries, rays and closest hits, classification, counts, enumeration, regional operations, object indexing, bounds, radius, frustum and nearest queries |
+| Extended | Sparse and dense populations, long empty traversal, construction, local and dispersed edits, publication, retained readers, idle and disabled costs, integrated workflows |
+| Historical | Pinned commands, runtime, datasets and expected results for comparison or recovery of superseded paths |
+
+Measure absolute complete latency, throughput, tails, allocation, reclamation, GC, live, peak and historical memory. Record initialization, CPU, steady and amortized costs, noise controls and failure traces independently.
+
+## Consolidation.1C | Competing microvoxel architecture
+
+Can a simpler block implementation retain SpatialLab's useful discoveries while lowering cost or complexity? Preserve pointID semantics, independent consumer pitch, immutable publication, retained history, exact coverage and query behavior. Compare competent implementations with matching mutation and reader contracts.
+
+| Candidate | Experiment |
+|---|---|
+| M0 | Current Spatial.Core implementations with independently useful mechanisms retained |
+| M1 | Conventional chunk directory with uniform, sparse and dense local states and efficient transitions |
+| M2 | Compact microvoxel blocks with inherited values, sparse overrides, activity masks and implicit regular connectivity |
+| M3 | Add individual justified hierarchy accelerators to M2 and measure each contribution |
+
+Test contiguous local arrays with AoS and SoA controls, compact descriptors, array ownership, palettes, adaptive operating bands, binary versus wide subdivision, virtual logical traversal, localized edits and copy-on-write. A proposed three-bit axis mask in a 4³ block would select 1 uniform value, 4 along one axis, 16 across two or 64 independent values. Test each orientation, lookup, mutation, promotion, conversion, selection, publication and churn cost before keeping it. Measure multi-axis residuals and compare full detail. Neither trees nor blocks receive a presumption of superiority.
+
+## Consolidation.1D | Environmental storage
+
+Compare conduction, moving heat, predictive refinement, smoke accumulation, condensation, ventilation, wind traversal, balanced air-to-heat transfers, geometry changes, dormancy and reactivation with matched fidelity. Keep local receiving detail ahead of narrow transfers. Repeat [6B's opening](Sandbox.6B.md) over one loaded slab with unrelated residency varied. Count actual touches, rebuilds, retained working memory, observation costs and changes in error. Compare implicit regular links to explicit mixed faces. Test equilibrium separately from through-flow simplification with delay, inventory and transient response controls.
+
+[6A-C](Sandbox.6A-C.md) ended accumulation at 1,024 s with 256 uniform meter records, 640 slabs in 160 groups and 6,144 fine records in 96 groups. The 7,040-record C3 owner used about 3.64 MB versus dense 590 KB. It retained 2,621,440 bytes of contact capacity. About 90% of used contacts connected like shapes. A reloaded 6B fixture has a different allocation history.
+
+| Hypothetical packed C3 payload | Bytes |
+|---|---:|
+| 512 descriptors × 16 | 8,192 |
+| 7,040 double masses | 56,320 |
+| 7,040 double deltas | 56,320 |
+| Two 64-bit masks per meter block | 8,192 |
+| Illustrative subtotal | 129,024 |
+
+This is arithmetic only. Boundary mapping, prediction, lookup, allocator slack, publication, temporary conversion and ownership are missing. Compare measured owners, peak storage, reactivation and many-region reclamation before drawing conclusions.
+
+## Consolidation.1E | Selection and cleanup
+
+Name fastest, lowest-memory and simplest adequate options per workload. Identify a general default, justified specializations, experimental paths and archival candidates. Mark superseded interfaces and preserve recoverable runnable snapshots, historical tests, data and commands. Separate production libraries, optional modules, experiments and benchmarks. Require demonstrated common needs from multiple consumers before proposing a universal framework.
+
+## Consolidation.1F | Repeat and explain
+
+Rerun 1B. Record capability regressions, any historical losses, whether selected implementations remain best supported for intended workloads, changes in memory, allocation and latency, and whether dependencies and implementation complexity improved. Isolate organization-only changes from algorithm changes and noise using separate commits and matched runs.
+
+## Consolidation.1G | Integrated demonstration and API review
+
+Consider a small editable workshop with fine multi-material geometry, excavation, doors and windows, heat, airflow and smoke. Show each independent resolution and its cost as geometry changes. Supply minimal standalone examples of each selected public API.
+
+## Rejection conditions and exit
+
+Reject a foundation requiring a record per address, shared physical layout, finest pitch for all consumers, global environmental refinement after fine edits, horizontal duplication of an altitude profile, cube-aligned logical membership, allocation of every intermediate depth or unrelated environmental systems. After verification and review, resume selected implementation polishing, light, water and the remaining environmental backlog.

@@ -1,5 +1,19 @@
 # Smoke laboratory
 
+## Ventilating an accumulated room
+
+Build as below and append `--vents` after `--smoke` for the C3 workshop. Or choose **Ventilation** in Smoke Lab. Switching from an incompatible legacy mode or legacy sync starts a fresh sealed workshop. C0 is dense, C1 cubic adaptive and C3 layered adaptive.
+
+1. Choose **1,024 s** for a sealed 2.5 m layer or **128 s** for a thinner start. Each jump restores canonical sources and settings, resets the outlet mask and pauses. **Reset** starts empty. Play from empty to see the entire accumulation. Use speed, pause and step (.025 s) to approach an event. The owner stops at 1,200 s.
+2. Choose **V1 Passive** or **V2 Local** and **Roof**. A preset immediately opens the displayed ports. Amber denotes closed and mint open. Adjust edge and minimum coordinates in meters. Ceiling X and Z start at −4, east wall Y starts at the floor. **Edit** cycles the selected port. Toggle it or **Seal all**. Overlaps are rejected. The wall exhausts to a clean sink. Only the roof has a visible exterior.
+3. To follow the [deep replay](Sandbox.6B.md), open at 1,024 s, stop sources at 1,040, seal at 1,088, reopen at 1,104 and inspect at 1,184. Manual inputs occur between updates. Use the [recorded matched sequence](evidence/sandbox.6b/index.html) for exact event timing.
+4. **Supply** cuts vertically through the selected opening and shows the top 25 cm from above. Gross in and return are opposing face rates from the room. Through and back cross the roof. Arrows show signed net transfers at the previous transport step, scaled separately in each view. Concentrations show the published result. Allow a step after changing selection. Raw, Wire, Changes, Section and Work inspect the interior. **Compare** synchronizes three representations and C3 with the other discharge law. Enabling sync resets the run. Then jump or play.
+5. Switch to **Sources / camera** for placement, motion, intensity, decay, inspection and fly controls without leaving the run. Selecting a legacy field, sync or whole top here resets into the original lab. Adjust opacity and exposure for the upper layer. **Clean view** hides controls until Esc. Outside sight lines use translucent cutaway walls. Smoke texture and lighting are cosmetic.
+
+The workshop uses six embedded, fixed laboratory starts. The [replay script](../scripts/Run-Sandbox6B.ps1) regenerates and checks them. These files are specific to this experiment.
+
+## Original lab
+
 Build the Godot .NET viewer, run SpatialLab and choose **Smoke lab** beside the title. To open directly from the repository root on the development machine, run
 
 ```powershell

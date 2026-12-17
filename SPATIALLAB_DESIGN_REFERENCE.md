@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.4 · 2026-12-16
+**Revision:** 1.5 · 2026-12-17
 
-**Status:** Design direction aligned after AHFF.3A acceptance
+**Status:** Maintained principles through Sandbox.6B
 
 **Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
 
@@ -236,6 +236,26 @@ An omitted component should impose no mandatory per-cell storage, periodic polli
 [Independent smoke](docs/Sandbox.6A.md) demonstrates a field that can advance using its own intrinsic rule and, where required, published occupancy alone. A source supplies quantity per time. The field owns accumulated quantity. Readers derive concentration using verified air volume and may project visual opacity independently. Keep escape, displacement, decay and retirement explicit. A coarse representation can preserve total quantity while shifting its spatial center. Verify both. Fewer records can still require more live storage once contacts and observation indexes are included.
 
 [Extended accumulation](docs/Sandbox.6A-C.md) tests the distinction between lattice address and represented shape. An owner can combine compatible horizontal samples while retaining independent heights. Verify half-open extent, normal distance, face area, ownership, local reactivation and distribution loss on each supported shape. Spatial uniformity in one direction does not establish uniformity in another, and uniform regions may still exchange quantity. Keep logical identity, geometric membership and hydraulic connectivity separate in [future container research](docs/ENVIRONMENTAL_WATER_VOLUMES.md).
+
+### 6.2.1 Spatial identity and field ownership
+
+**Logical address.** A pointID identifies a bounded volume at a logical depth in its domain, even without a record. It can address a location, parent, child, storage or inheritance site, or a voxel for a consumer. Subdivision permits more information about already addressable space.
+
+**Physical representation.** The lattice survives changes among octrees, Wide64 trees, microvoxel blocks, dictionaries, dense arrays, sparse directories, palettes, slabs and columns. A block implementation puts no microvoxel requirement on callers or unallocated addresses.
+
+**Directional resolution.** Keep detail on the axes that vary. Test uniform cubes, horizontal or vertical slabs, columns, rectangles, axis and plane profiles, detailed blocks, procedural backgrounds and sparse overrides. In 6A-C horizontal condensation preserved vertical smoke detail. Test other fields independently.
+
+**Altitude profiles.** Test inherited Y profiles for surface, above-obstacle, elevated and regional winds with band-specific speeds and directions. Compare procedural profiles with sparse terrain, fire, storm and obstacle overrides. AHFF.0 measured factorized fields. Altitude behavior remains a hypothesis.
+
+**Logical volumes.** Consumers define membership across subdivisions, hierarchy levels and storage boundaries. Lakes, reservoirs, smoke layers, rooms, air passages, clouds, administrative and influence regions may use shapes, lattice ranges, compressed spans, capacity profiles, boundaries or sparse membership.
+
+**Connectivity.** Try deriving block neighbors, consecutive profile layers, equal-pitch faces and regular mappings. Keep explicit links for irregular geometry, mixed pitch, transport rules or measured benefit. Count arithmetic, lookup, memory, repair and publication together.
+
+**Activity.** Decide condensation, permissible approximation, active transfer, sleep, publication and observation separately. Steady values can hide through-flow. Preserve transit time and future interaction. Establish receiving detail before a narrow transfer would erase its distribution.
+
+**Capacity.** Distinguish live information, reusable space, temporary retention, historical readers and reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure repeated activation, long sleep and many independent regions before choosing a reclamation policy.
+
+The section above supplies the final page of the [maintained principles](SpatialLab-Design-Principles.pdf). The [build script](scripts/Update-DesignPrinciples.ps1) retains the [original source PDF](docs/sources/Design-Principles-original.pdf) with its content credentials separately. The expanded edition is a derivative. [Ventilation](docs/Sandbox.6B.md) restored one meter family while rebuilding over 21,000 contacts. Measure computational locality independently of shape. [Consolidation](docs/POST_SMOKE_CONSOLIDATION.md) will compare alternative layouts after the remaining smoke work.
 
 ### 6.3 Share mechanisms after demonstrated need
 
