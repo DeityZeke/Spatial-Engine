@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Cumulative topology changes in C4</text><text x='36' y='68'>Seconds at observation  /  last four intervals expanded or compressed to equal spacing</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>34.45</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>68.9</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>103.4</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>137.8</text>
+<text x='126' y='425' text-anchor='middle'>1</text>
+<text x='182.74074' y='425' text-anchor='middle'>3</text>
+<text x='267.85187' y='425' text-anchor='middle'>6</text>
+<text x='352.96295' y='425' text-anchor='middle'>9</text>
+<text x='438.07407' y='425' text-anchor='middle'>12</text>
+<text x='523.1852' y='425' text-anchor='middle'>15</text>
+<text x='608.29626' y='425' text-anchor='middle'>18</text>
+<text x='693.4074' y='425' text-anchor='middle'>21</text>
+<text x='778.5185' y='425' text-anchor='middle'>24</text>
+<text x='863.62964' y='425' text-anchor='middle'>240</text>
+<text x='892' y='425' text-anchor='middle'>360</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Source splits</text>
+<polyline points='126.00,388.26 154.37,388.26 182.74,388.26 211.11,388.26 239.48,388.26 267.85,388.26 296.22,384.51 324.59,384.51 352.96,384.51 381.33,384.51 409.70,384.51 438.07,384.51 466.44,384.51 494.81,384.51 523.19,384.51 551.56,384.51 579.93,384.51 608.30,384.51 636.67,384.51 665.04,384.51 693.41,384.51 721.78,384.51 750.15,384.51 778.52,384.51 806.89,384.51 835.26,384.51 863.63,384.51 892.00,384.51' fill='none' stroke='#168376' stroke-width='2'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Transfer splits</text>
+<polyline points='126.00,378.89 154.37,356.43 182.74,350.81 211.11,345.19 239.48,322.73 267.85,320.85 296.22,268.43 324.59,257.20 352.96,245.96 381.33,212.26 409.70,199.16 438.07,184.18 466.44,176.69 494.81,176.69 523.19,165.45 551.56,163.58 579.93,157.97 608.30,157.97 636.67,157.97 665.04,157.97 693.41,157.97 721.78,156.09 750.15,156.09 778.52,156.09 806.89,156.09 835.26,156.09 863.63,156.09 892.00,156.09' fill='none' stroke='#cb542d' stroke-width='2'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>Merges</text>
+<polyline points='126.00,392.00 154.37,392.00 182.74,392.00 211.11,392.00 239.48,392.00 267.85,392.00 296.22,392.00 324.59,392.00 352.96,392.00 381.33,392.00 409.70,392.00 438.07,392.00 466.44,392.00 494.81,392.00 523.19,392.00 551.56,392.00 579.93,392.00 608.30,392.00 636.67,392.00 665.04,392.00 693.41,392.00 721.78,392.00 750.15,392.00 778.52,392.00 806.89,392.00 835.26,392.00 863.63,148.60 892.00,148.60' fill='none' stroke='#3755b4' stroke-width='2'/>
+</g></svg>

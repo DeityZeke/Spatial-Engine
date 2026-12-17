@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-16 for Sandbox.5B after acceptance of 5A with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-16 for Sandbox.5C after acceptance of 5B with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -71,7 +71,10 @@ Updated 2026-12-16 for Sandbox.5B after acceptance of 5A with limitations. This 
 | [T3 projection](../docs/Sandbox.5A.md#projection-and-strength-reuse-clarification) | Diagnostic only | Strength reuse verified on fixed faces with adjustable reservoirs. Revisit when corrected aperture behavior, face speed and edit latency pass bounded independent comparison. |
 | [F1 unit faces](../docs/Sandbox.5A.md) | Retain experimentally | Matched T2 advancement saved 66–86% elapsed time. Retest complete ownership and invalidation for any qualified replacement. |
 | [Fixed-rate fine and mixed air](../docs/Sandbox.5B.md) | Bounded experimental controls | Mixed passed local heat and volume gates and improved median channel cost with runtime drift. Keep the fine control. Revisit for independent velocity fidelity, edit reach and flat interior cost under uniform extension. |
-| [Pre-transfer heat detail](../docs/Sandbox.5B.md) | Isolated ordering result | One incoming face matched fine transfer with unchanged air. Require the original 3C heater test and predictive versus reactive controls before automation. |
+| [Pre-transfer heat detail](../docs/Sandbox.5B.md) | Isolated ordering result | One incoming face matched fine transfer with unchanged air. 5C adds bounded automatic controls. |
+| [Predictive thermal authority](../docs/Sandbox.5C.md) | Experimental | C4 improves local peak error over C3 and passes 3C. Preserve the fixed halo where placements are known. Revisit whole-contact rebuilding against identical transfer and history gates. |
+| [Implicit thermal background](../docs/Sandbox.5C.md) | Supported in the empty extension only | Require certified material coverage, edit invalidation and complete upstream scaling before generalizing. The port pipeline failed. |
+| [Prepared rates and future transportation](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | P0 experimental, P1–P4 deferred | Corrected rates support independent binding up to supplied pitch. Require measured delay or maintenance benefits over P0 with bounded history and conservation. |
 | [Fluid methods](../docs/ENVIRONMENTAL_FLUID_METHODS.md) | Future comparisons only | Require a specific consumer, explicit boundary ledger and a simpler control. Recheck discrete balance before using directional combinations for transport. |
 | [Environmental weather](../docs/ENVIRONMENTAL_WEATHER_RESEARCH.md) | Future research only | Compare regional cache selection against independent nonuniform spatial solutions before accepting local blending. |
 | [Direct wind blocks](../docs/Sandbox.4B-G1.md) | Exact output in tested cases | Prefer N4 where compact validated caches are useful. Four finalized planes, 1.94 MB E16 construction allocation versus 4.69 MB via dense. D2 at requested strength remains distinct from scaling a unit field. |

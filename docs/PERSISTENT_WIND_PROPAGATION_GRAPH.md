@@ -4,6 +4,8 @@
 
 Use [5A corrected unit faces](Sandbox.5A.md#projection-and-strength-reuse-clarification) as a simpler reuse control where transport is required. The [fluid methods proposal](ENVIRONMENTAL_FLUID_METHODS.md) separates connectivity from conservation. A graph repair would need to restore component compatibility and verify volume residuals even outside a locally changed route.
 
+The [P0–P4 transport proposal](ENVIRONMENTAL_TRANSPORT_NETWORK.md) compares this geometry web with balanced connections, aggregated movement, travelling changes and reusable coefficients. [5C](Sandbox.5C.md) reuses existing prepared rates through a narrow thermal adapter.
+
 ## G1 evidence and continuation criteria
 
 [G1A](Sandbox.4B-G1A.md) adds an inexpensive unit-response control for uniform strength changes. Include its direct condensed reader in future comparisons. A change in eligibility changes the reference response. Match the policy before attributing a difference to traversal. Keep the diagnostic graph independently useful. No further graph compression is scheduled.

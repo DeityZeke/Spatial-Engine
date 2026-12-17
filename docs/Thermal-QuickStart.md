@@ -98,3 +98,17 @@ Choose **Advection → Independent grids** on the home screen. After the viewer 
 Select **Play** or advance in 0.2 s increments. The first second heats a closed channel. The next step opens the 1 m aperture. At 5 s the next step reverses the two ports. At 9 s forcing stops and the opening closes. Use **Reset** to replay.
 
 The top slice outlines 4 m and 1 m air volumes. Color exaggerates the small signed outward rate imbalance at each heat cell. The lower slice shows 1 m heat cells on a fixed 20–40 °C scale, including the probe just east of the opening. Its readout compares with the synchronized dense air control. The signed aperture rate is positive to the right. This closed-start demonstration differs from the open-start quantitative pulse. [Results and captures](Sandbox.5B.md#laboratory-and-verification)
+
+## Predictive heater room
+
+Choose **Advection → Heater room** or launch directly after building the viewer.
+
+```powershell
+& 'D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe' --path tools/Spatial.Viewer -- --thermal --advection --room
+```
+
+Start in still air. Click **Turn on**, then **Play** or **+ 0.1 s**. Click the left slice to move the heater. Use **Raise Y** and **Lower Y** to inspect other heights. The ring appears at the heater's own slice. Click the wattage to cycle 100–1,600 W. Turn off or remove to watch the stored heat redistribute. Raise playback speed for retreat. The synthetic run stops at 360 s. Reset starts over.
+
+The left map colors actual heat volumes. Teal fill at right means activity in the latest step. Gold outlines preview requests from current transfers. Mint, blue and pink outline new splits, held branches and merges. Counts include all slices. Strategy or wind buttons restart. The fixed halo covers the two benchmark placements and stays put if you move elsewhere. **Circuit** adds a prescribed loop. In **5B channel** the right view outlines air, arrows show signed in-plane transfers above the display threshold, and heat events move to the left map. The visible 8 m window belongs to a 32 m channel. Heat stops at the supplied 1 m face pitch. Wind builds once per channel reset.
+
+[Results and captures](Sandbox.5C.md) · [Frozen protocol](Sandbox.5C-plan.md)

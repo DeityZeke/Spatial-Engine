@@ -367,6 +367,8 @@ Sandbox.0 is the accepted starting world. Develop the sandbox as a continuing re
 
 Separate structural refinement, gradient-driven refinement, explicit consumer requests, simulation activation and sleeping, observation demand and publication frequency. [Sandbox.3C](docs/Sandbox.3C.md) tests only structural and fixed requested detail at a single subdivision. Its conserved exchanges still show local profile error. The experiment establishes no need for a general adaptive tree.
 
+**Environmental dependencies in [Sandbox.5C](docs/Sandbox.5C.md).** The [audit](docs/Sandbox.5C-plan.md#design-and-dependency-audit) separates the occupancy publication, air preparer, rate snapshot, thermal authority and observer. A source owns future power. Only heat owns deposited energy. Thermal code accepts absent flow or signed subfaces with a geometry identity and declared pitch. Only the fixture references the [5B](docs/Sandbox.5B.md) producer. Heat topology changes require fresh donor bindings and stability checks. They leave the air solution intact. Changes to geometry invalidate old rates. Unknown material coverage rejects the transition. The measured heat prototype still rebuilds all resident contacts, scans leaves and copies snapshots. Its implicit background assumes known homogeneous air. The port control retains a complete partition and eager face lift. [Persistent transport](docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) remains a proposal.
+
 ## 13. Performance ambition and external competitiveness
 
 We want to know whether our results can beat other approaches on memory, throughput, latency, filtering, traversal, retrieval, mutation and scaling while remaining clean and maintainable.

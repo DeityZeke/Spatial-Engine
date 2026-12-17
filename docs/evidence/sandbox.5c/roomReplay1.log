@@ -1,0 +1,11 @@
+dotnet : Unhandled exception. System.InvalidOperationException: heat changed
+At line:7 char:1
++ dotnet $bin $out $name *> "$out/$name.log"; Get-Content "$out/$name.l ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...n: heat changed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at Program.RoomReplay(String name) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\RoomIntegration.cs:line 15
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 129

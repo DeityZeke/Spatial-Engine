@@ -1,6 +1,6 @@
 # Environmental fluid methods
 
-**Future research proposal · 16 December 2026.** Sandbox.5A remains the stopping point. The only measured transport and correction results cited here belong to the [thermal report](Sandbox.5A.md). The remaining entries are hypotheses and possible controls. No common fluid runtime, production solver or optimization is selected.
+**Future research proposal · 16 December 2026.** The original catalog was frozen at Sandbox.5A. The only measured transport and correction results cited here belong to the [thermal report](Sandbox.5A.md). See also the [5B channel](Sandbox.5B.md), [5C thermal refinement](Sandbox.5C.md) and [transport proposal](ENVIRONMENTAL_TRANSPORT_NETWORK.md). The remaining entries are hypotheses and possible controls. No common fluid runtime, production solver or optimization is selected.
 
 ## Choose the method by the consumer
 

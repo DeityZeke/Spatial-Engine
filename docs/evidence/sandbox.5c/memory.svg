@@ -1,0 +1,29 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Live managed storage before publication</text><text x='36' y='68'>KiB after collection  /  width in meters  /  implicit heat and complete channel are separate fixtures</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>485.9</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>971.9</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>1458</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>1944</text>
+<text x='126' y='425' text-anchor='middle'>Heat 128</text>
+<text x='279.2' y='425' text-anchor='middle'>Heat 256</text>
+<text x='432.4' y='425' text-anchor='middle'>Heat 512</text>
+<text x='585.6' y='425' text-anchor='middle'>Port 32</text>
+<text x='738.8' y='425' text-anchor='middle'>Port 64</text>
+<text x='892' y='425' text-anchor='middle'>Port 128</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Heat</text>
+<rect fill='#168376' x='90' y='376.3109328627345' width='34' height='15.68906713726551'/>
+<rect fill='#168376' x='243.20001220703125' y='376.3109328627345' width='34' height='15.68906713726551'/>
+<rect fill='#168376' x='396.3999938964844' y='376.3109328627345' width='34' height='15.68906713726551'/>
+<rect fill='#168376' x='549.5999755859375' y='378.9447881521366' width='34' height='13.055211847863404'/>
+<rect fill='#168376' x='702.7999877929688' y='371.83648972345486' width='34' height='20.16351027654514'/>
+<rect fill='#168376' x='856' y='361.8423569363454' width='34' height='30.157643063654575'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Air and adapter</text>
+<rect fill='#cb542d' x='126' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='279.20001220703125' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='432.3999938964844' y='392' width='34' height='0'/>
+<rect fill='#cb542d' x='585.5999755859375' y='328.7345885583802' width='34' height='63.26541144161979'/>
+<rect fill='#cb542d' x='738.7999877929688' y='268.690983567222' width='34' height='123.30901643277798'/>
+<rect fill='#cb542d' x='892' y='148.60377358490567' width='34' height='243.39622641509433'/>
+</g></svg>
