@@ -73,6 +73,8 @@ public sealed partial class SmokeField
         }
         foreach(var e in emitters.Values)
             if(next.Contains(e.P.Meter)) throw new InvalidOperationException("Remove covered emitter first");
+        if(boundary!=null)foreach(var tile in boundary.Tiles)
+            if(next.Contains(tile.P.Meter))throw new InvalidOperationException("Close covered outlet first");
         solids=next;geometry=view;
         if(pitch!=0)
         {
@@ -113,6 +115,7 @@ public sealed partial class SmokeField
 
     double Limit(int h)
     {
+        if(boundary!=null)return .8/(4*(Rise+(boundary.Law==Discharge.Local?1.2:0))+16*(.88*Spread+.18));
         double length=h*.25;
         return .8/(Rise/length+(.88*Spread+.18)/(length*length));
     }
@@ -127,8 +130,10 @@ public sealed partial class SmokeField
             if(++Steps>100000 || Evaluations>12_000_000_000L) throw new InvalidOperationException("Step budget");
             if(pitch==0) Prepare();
             double dt=LastStep=Math.Min(end-Seconds,Limit(pitch==0?minimum:pitch));
+            if(pitch!=0)DenseFlux(dt);
+            ExteriorStep(dt);
             long t=Start();
-            if(pitch!=0){DenseFlux(dt);t=Start();ApplyDense();}
+            if(pitch!=0)ApplyDense();
             else
             {
                 foreach(var n in leaves)
@@ -166,6 +171,7 @@ public sealed partial class SmokeField
             if(Decay>0 && Sources==0 && Total()<1e-7)
             {
                 retired+=Total();
+                if(boundary!=null)Array.Clear(boundary.Mass);
                 if(pitch!=0) Array.Clear(mass);
                 else foreach(var n in leaves) n.M=0;
             }
@@ -183,6 +189,7 @@ public sealed partial class SmokeField
         double total=0;
         if(pitch!=0) foreach(double m in mass) total+=m;
         else foreach(var n in leaves) total+=n.M;
+        if(boundary!=null)foreach(double m in boundary.Mass)total+=m;
         return total;
     }
     public SmokeView Publish()
@@ -196,6 +203,6 @@ public sealed partial class SmokeField
         }
         else foreach(var n in leaves)
             cells[slot++]=new(n.P,n.H,n.M,n.Active,Seconds-n.Born<.5 && n.H<16,n.Eligible,n.Slab);
-        return new(cells,solids,half,pitch,new(initial,issued,0,escaped,decayed,displaced,retired,Total()),Seconds,geometry);
+        return new(cells,solids,half,pitch,new(initial,issued,0,escaped,decayed,displaced,retired,Total()),Seconds,geometry,boundary?.Publish());
     }
 }

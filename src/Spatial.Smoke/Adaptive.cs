@@ -89,6 +89,7 @@ public sealed partial class SmokeField
             InteriorArea+=area;
             if(axis==1) low.Roof=false;
         }
+        PinOpenings();
         PeakRecords=Math.Max(PeakRecords,Records);PeakSites=Math.Max(sites,PeakSites);
         PeakEdges=Math.Max(PeakEdges,edges.Count);
         if(AuditEnabled){Rebuilds++;Rebuilt+=edges.Count;}
@@ -132,6 +133,7 @@ public sealed partial class SmokeField
                 }
             }
         }
+        PinOpenings();
         for(int pass=0;;pass++)
         {
             Connect();

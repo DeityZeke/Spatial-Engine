@@ -20,7 +20,7 @@ public sealed partial class SmokeField
         Array.Clear(delta);Array.Clear(active);
         double h=pitch*.25,area=h*h,inv=1/(h*area);
         int plane=side*side;
-        bool Closed(int i)=>i/side%side==side-1?!vent:blocked[i+side];
+        bool Closed(int i)=>i/side%side==side-1?!vent && (boundary==null||!boundary.Open[(i/1024)*32+i%32]):blocked[i+side];
         void Pair(int i,int j,bool up)
         {
             if(blocked[j]) return;

@@ -32,12 +32,15 @@ public sealed class SmokeView
     readonly HashSet<GridPoint> solids;
     readonly int half,pitch;
     public readonly Balance Ledger;
+    public readonly VentObservation? Ventilation;
+    public double RoomQuantity=>Ledger.Current-(Ventilation?.Inventory??0);
     public readonly double Seconds;
     public readonly OccupancyView? Geometry;
     public ReadOnlySpan<SmokeCell> Cells=>cells;
     internal SmokeView(SmokeCell[] data,HashSet<GridPoint> occupied,int radius,int h,
-        Balance balance,double seconds,OccupancyView? geometry)
+        Balance balance,double seconds,OccupancyView? geometry,VentObservation? ventilation=null)
     {
+        Ventilation=ventilation;
         cells=data;solids=occupied;half=radius;pitch=h;Ledger=balance;Seconds=seconds;Geometry=geometry;
         if(h>0 && occupied.Count==0) return;
         lookup=new(data.Length);
