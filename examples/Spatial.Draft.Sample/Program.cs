@@ -44,6 +44,8 @@ internal static partial class Program
 
             "sensitivity"=>Sensitivity(),"capture"=>Capture(),
             "temperatures"=>Temperatures(),"fireplace" or "fireplace2"=>Fireplace(),"shear"=>Shear(),
+            "price1" or "price2" or "price3"=>FireCosts(),"room1" or "room2" or "room3"=>FireHost(),
+            "memory1" or "memory2"=>FireMemory(),
             "roles"=>Roles(),"meter"=>Meter(),"cost1" or "cost2" or "cost3"=>Costs(),
             "host1" or "host2" or "host3"=>Integrated(),"live1" or "live2"=>Live(),
             _=>throw new ArgumentException(task)};
