@@ -66,7 +66,20 @@ static partial class Program
     {
         switch(id)
         {
-            case "checks":Checks();break;
+            case "integration":Integration();break;
+            case "memory":Memory();break;
+            case "checks":
+                Checks();
+                Local(false);Local(true);Masks();Integration();Edits();Mixed();Distance(false);
+                Log(new{kind="registration",cases=jobs.Count});jobs.Clear();
+                break;
+            case "local":Local(false);break;
+            case "threshold":Local(true);break;
+            case "masks":Masks();break;
+            case "edits":Edits();break;
+            case "distance":Distance(false);break;
+            case "structure":Distance(true);break;
+            case "mixed":Mixed();break;
             default:throw new ArgumentException(id);
         }
     }
