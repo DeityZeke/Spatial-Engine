@@ -25,6 +25,9 @@ static partial class Program
     internal static readonly GridBounds Bounds=new(new(-2097152,-2097152,-2097152),new(2097152,2097152,2097152));
     static void Register(string id){
         switch(id){
+            case "checks":Verify();break;
+            case "lookup":Lookup();break;
+            case "queries":Queries();break;
             case "scratch":Scratch();break;
             default:throw new ArgumentException(id);
         }
