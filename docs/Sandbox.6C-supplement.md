@@ -1,0 +1,3 @@
+# 6C | Supplemental checks
+
+After the original four behavioral launches including the failed outdoor launch, preserve all observations and gates. Use a targeted diagnostic for a single continuous W2 compatible concentration-one chamber, including positive unit speed, calm and negative unit speed for one second each. Verify opposing port signs, zero calm movement, constant concentration within 1e−7 and withdrawal upon interior geometry replacement. Also replay W2 at unit speed over both full ports to match the 4 m³/s lower and arched inputs by total flow. The original W2 at 2 m/s passes twice their volume. Keep both results distinct. No additional model, thresholds or worker allowance.
