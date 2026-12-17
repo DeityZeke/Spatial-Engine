@@ -151,8 +151,10 @@ public sealed partial class SmokeField
                 var a=f.A;var b=f.B;
                 if(a.M==0 && b.M==0) continue;
                 double gradient=(a.C-b.C)/f.Distance;
-                double q=f.Area*(f.Up?Rise*a.C/(1+b.C/1.5)+.09*gradient:
+                double q=f.Area*(f.Up?(a.C==0?Rise:LocalRise(a.P,a.H,a.Height))*a.C/(1+b.C/1.5)+.09*gradient:
                     Spread*(a.Roof||b.Roof?.22:.035+.15*Math.Min(1,(a.C+b.C)*.25))*gradient);
+                if(f.Up&&ShearMixing&&gradient!=0)
+                    q+=f.Area*Mixing(new(Math.Max(a.P.X,b.P.X),b.P.Y,Math.Max(a.P.Z,b.P.Z)),Math.Min(a.H,b.H))*gradient;
                 if(Drift!=null||ProbeY.HasValue)q=AdaptiveRate(a,b,f.Up,f.Area,q);
                 if(mode==SmokeMode.Adaptive && Math.Abs(a.C-b.C)>.06)
                 {

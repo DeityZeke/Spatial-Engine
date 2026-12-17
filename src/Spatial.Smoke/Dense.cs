@@ -26,8 +26,9 @@ public sealed partial class SmokeField
             if(blocked[j]) return;
             Evaluations++;
             double a=mass[i]*inv,b=mass[j]*inv;
-            double flux=up?Rise*a/(1+b/1.5)+.09*(a-b)/h:
+            double flux=up?(Temperature==null||a==0?Rise:LocalRise(Position(i),pitch,pitch))*a/(1+b/1.5)+.09*(a-b)/h:
                 Spread*(Closed(i)||Closed(j)?.22:.035+.15*Math.Min(1,(a+b)*.25))*(a-b)/h;
+            if(up&&ShearMixing&&a!=b)flux+=Mixing(Position(j),1)*(a-b)/h;
             if(Drift!=null||ProbeY.HasValue)
             {
                 int axis=up?1:j-i==1?0:2;
@@ -54,7 +55,7 @@ public sealed partial class SmokeField
             if(y+1<side) Pair(i,i+side,true);
             else if(vent && mass[i]>0)
             {
-                double loss=dt*Rise*mass[i]/h;
+                double loss=dt*LocalRise(Position(i),pitch,pitch)*mass[i]/h;
                 delta[i]-=loss;escaped+=loss;
                 if(loss>0){Transfers++;active[i]=true;}
             }

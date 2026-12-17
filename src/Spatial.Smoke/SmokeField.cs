@@ -115,10 +115,11 @@ public sealed partial class SmokeField
 
     double Limit(int h)
     {
-        if(Drift!=null)return .8/(4*(Rise+Drift.OutgoingBound)+16*(.88*Spread+.18));
-        if(boundary!=null)return .8/(4*(Rise+(boundary.Law==Discharge.Local?1.2:0))+16*(.88*Spread+.18));
+        double maxRise=Temperature==null?Rise:Rise*Math.Max(1,Influence(Temperature.MaximumCelsius));
+        if(Drift!=null)return .8/(4*(maxRise+Drift.OutgoingBound)+16*(.88*Spread+.18+(ShearMixing?.36:0)));
+        if(boundary!=null)return .8/(4*(maxRise+(boundary.Law==Discharge.Local?1.2:0))+16*(.88*Spread+.18));
         double length=h*.25;
-        return .8/(Rise/length+(.88*Spread+.18)/(length*length));
+        return .8/(maxRise/length+(.88*Spread+.18)/(length*length));
     }
 
     public void Advance(double duration)
@@ -150,7 +151,7 @@ public sealed partial class SmokeField
                     n.M+=dt*n.Change;
                     if(vent && n.P.Y+n.Height==32)
                     {
-                        double loss=dt*Rise*n.C*n.Area;
+                        double loss=dt*(n.C==0?Rise:LocalRise(n.P,n.H,n.Height))*n.C*n.Area;
                         escaped+=loss;n.M-=loss;
                         if(loss>0){Transfers++;n.Active=true;}
                     }

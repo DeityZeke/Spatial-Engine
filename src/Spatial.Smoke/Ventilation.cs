@@ -144,7 +144,7 @@ public sealed partial class SmokeField
             if(tile.Outside>=0)
             {
                 double other=m[tile.Outside]*64;
-                rate+=Rise*a/(1+other/1.5)+.36*(a-other);
+                rate+=LocalRise(tile.P)*a/(1+other/1.5)+.36*(a-other);
             }
             else
             {
@@ -176,7 +176,7 @@ public sealed partial class SmokeField
         {
             double a=m[i]*64,c=m[j]*64;
             if(a==0&&c==0)return;
-            double rate=vertical?Rise*a/(1+c/1.5)+.36*(a-c):
+            double rate=vertical?LocalRise(new(i%32-16,i/1024+32,i/32%32-16))*a/(1+c/1.5)+.36*(a-c):
                 4*Spread*(.035+.15*Math.Min(1,(a+c)*.25))*(a-c);
             if(!vertical&&Drift!=null)
                 rate+=Carry(new(j%32-16,j/1024+32,j/32%32-16),j-i==1?0:2,1,1,a,c);
@@ -197,7 +197,7 @@ public sealed partial class SmokeField
             if(i+1024<m.Length)Pair(i,i+1024,true);
             else
             {
-                double loss=dt*4*Rise*m[i];d[i]-=loss;b.Outer+=loss;escaped+=loss;
+                double loss=dt*4*LocalRise(new(i%32-16,i/1024+32,i/32%32-16))*m[i];d[i]-=loss;b.Outer+=loss;escaped+=loss;
                 if(loss>0)Transfers++;
             }
         }
