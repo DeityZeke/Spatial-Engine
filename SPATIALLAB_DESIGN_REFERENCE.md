@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.6 · 2026-12-17
+**Revision:** 1.7 · 2026-12-17
 
-**Status:** Maintained principles through Sandbox.6C
+**Status:** Maintained principles through Sandbox.6D
 
 **Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
 
@@ -292,6 +292,12 @@ These are user-supplied inspirations for original experiments. They imply no kno
 | Physical simulations | Establish reference outcomes for heat transfer, fluid movement, atmospheric behavior, light propagation, material interaction, pressure, buoyancy and conservation. |
 
 Candidate causal chains include fire spreading as vegetation dries in wind, heat melting ice into water, electricity interacting with conductive water, smoke escaping in wind or attenuating light, rain increasing wetness outside shelter and fire driving upward air movement. Measure delay, consistency after edits, resource use and discrepancy from the intended outcome. Preserve separate authority for material properties and interacting fields.
+
+### 6.2.3 Environmental observations and transport
+
+[Sandbox.6D](docs/Sandbox.6D.md) exercised four different relationships. A source registered independent watts and smoke units per second. A published Celsius reading changed the smoke owner's intrinsic rise. Shared-face transfers withdrew and deposited the same smoke quantity. A separate carrier correction balanced air volumes. None required joint mutable simulation state. The two energy and quantity ledgers belong to their respective owners. Never count a temperature sample as transferred heat.
+
+Test suitability separately from availability. In [6C](docs/Sandbox.6C.md) the raw wind response could be sampled and preserved total smoke accounting while corrupting a uniform tracer. An independent consumer may need a different observation or a balanced carrier for the operation it intends. Keep missing support visible, bind topology-dependent inputs to compatible geometry and retain old answers for held readers. Define the acceptable age of each observation before reducing publication cadence.
 
 ### 6.3 Share mechanisms after demonstrated need
 

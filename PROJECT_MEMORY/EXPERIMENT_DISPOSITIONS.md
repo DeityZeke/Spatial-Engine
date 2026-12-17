@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-17 for Sandbox.6C after acceptance of 6B with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-17 for Sandbox.6D after acceptance of 6C with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -90,7 +90,10 @@ Updated 2026-12-17 for Sandbox.6C after acceptance of 6B with limitations. This 
 | [Raw A1 / D2 / D4](../docs/Sandbox.6C.md) | Unsuitable as uncorrected bulk carriers | Local concentration drift despite ledger closure. Require uniform and boundary consistency after correction. Preserve independent visual wind behavior. |
 | [C3 under wind](../docs/Sandbox.6C.md) | Qualified | Faster than C0 for the matched lower stream with more owner memory. Keep the shear export miss at 3.25 s as a regression during consolidation. |
 | [Water membership](../docs/ENVIRONMENTAL_WATER_VOLUMES.md) | Proposed | Separate hydraulic connection tests and explicit displacement before sharing geometric methods. |
-| [Smoke coupling and alternate layers](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) | Deferred | Separately qualify 6D thermal contributions. No pressure or wind claim from intrinsic rise. |
+| [6D H1](../docs/Sandbox.6D.md) | Optional gameplay influence | Multiplies existing rise and preserves H0. Real source resolution matters. Revisit H2 only for age-dependent behavior in the same local air. No energy exchange. |
+| [6D W3](../docs/Sandbox.6D.md) | Diagnostic only | Local vertical exchange missed the gap and fresh capture objectives. Revisit only for a quantified shear requirement. No suction or turbulence claim. |
+| [6D publication](../docs/Sandbox.6D.md) | Carry into audit | 5 Hz retained final state and reduced traffic. Check freshness requirements and charge missed observation opportunities. Preserve 40 Hz control. |
+| [Alternate layers](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) | Deferred | Require a new stratification or storage need. |
 | [Persistent transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | Deferred | Compete with D2 and the simpler compatible control on capability or complete cost including maintenance and ownership. |
 | [Implicit thermal background](../docs/Sandbox.5C.md) | Supported in the empty extension only | Require certified material coverage, edit invalidation and complete upstream scaling before generalizing. The port pipeline failed. |
 | [Prepared rates and future transportation](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | P0 experimental, P1–P4 deferred | Corrected rates support independent binding up to supplied pitch. Require measured delay or maintenance benefits over P0 with bounded history and conservation. |

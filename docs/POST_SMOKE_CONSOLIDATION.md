@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-Proposed only, 17 December 2026. Finish the meaningful [smoke experiments](ENVIRONMENTAL_SMOKE_RESEARCH.md) first. Review 6C and 6D after each and combine or omit redundant experiments. No architectural selection is implied. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+Proposed only, 17 December 2026. [6D](Sandbox.6D.md) completes the proposed principal smoke experiments subject to review. Recommend the dependency audit as the next decision. No architectural selection is implied. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -20,6 +20,13 @@ Freeze build, hardware, runtime, seeds, requests, ownership, coverage and correc
 | Historical | Pinned commands, runtime, datasets and expected results for comparison or recovery of superseded paths |
 
 Measure absolute complete latency, throughput, tails, allocation, reclamation, GC, live, peak and historical memory. Record initialization, CPU, steady and amortized costs, noise controls and failure traces independently.
+
+### Environmental fixtures to freeze before cleanup
+
+* Archive the [6C](Sandbox.6C.md) restored room, lower 2 m/s draft, high route, arch, chimney first and last arrival and the failed shear and raw uniformity checks. Include geometry revision changes and retained readers.
+* [6D](Sandbox.6D.md) adds the same low stream with 0–16 m/s sensitivity, fixed-area separation, clean air established before emission, fixed sources across the stream and 8 s allowance. Keep cumulative capture distinct from late discharge.
+* Preserve real 4 m, 1 m and locally refined thermal readings with .25 m smoke. Measure H0/H1 with independent sources, W1 and compatible W2. Distinguish the cost of applying an influence, transferring a conserved quantity and balancing the carrier. No hidden mutable state or mandatory producer.
+* Replay the integrated fireplace history, separate enabled, idle and disabled ownership, one and two rooms, the 40/5 Hz publication comparison at fixed advancement, local aperture edits, invalidation, contact reconstruction, capacity and dense exterior work. Require matched freshness when comparing alternatives. Compare conventional implicit neighbors and simpler source controls before adding infrastructure.
 
 ## Consolidation.1C | Competing microvoxel architecture
 

@@ -1,5 +1,25 @@
 # Smoke laboratory
 
+## Fire lab
+
+From the repository root run
+
+```powershell
+dotnet build tools/Spatial.Viewer -p:Optimize=true
+& 'D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe' --path tools/Spatial.Viewer --resolution 1440x930 -- --smoke --fire
+```
+
+Or select **Fire lab** in Smoke Lab. Presets restore a paused scene. **Play**, **Step**, speed, reset, **Jump +3 s**, free camera and **Clean** (Esc to return) work across presets. **6C Wind** returns to the previous workshop.
+
+* **Fireplace** starts empty. Play through 32 s. At 1 s the controller turns on smoke and heat. At 13–15 s wind and both openings come on in sequence. The draft strengthens at 18 s, the fire goes out at 21, openings close at 24 and reopen at 26. Flow reverses at 28. Toggle **Script on** to manual before replacing scheduled events.
+* **Draft first** starts clean with both ports open. Run briefly, then enable smoke. Try X = 3 m, Y = 1.375 m and 12 m/s. Sweep the emitter laterally using Z. **Inside** starts at the higher position. **Speed sweep** increases speed every 3 s in one continuous history. See the [independent starts](evidence/sandbox.6d/capture.csv) for matched measurements.
+* **Smoke** and **Heat** independently register or remove the emitter and heater. Adjust rates separately. **Extinguish** in the lower controls removes both, preserves the fields and cancels scripted events. The preset with that name runs a six-second fire. **Hot** and **Cooled** use synthetic air, independent of the real heater. **Input** cycles real, hot and cold. H0 ignores air temperature. H1 samples it. **Sync H0 / H1** resets C0, C1 and two C3 runs, with the lower left C3 always H0. For a comparison keep the other lanes on H1.
+* **Shear** enables optional mixing. Toggle it independently. W1 prescribes a narrow jet, W2 balances the whole pair. Door and window are independent. **Accumulated** and **Roof** restore historical smoke with fresh ambient heat. Use **Hatch** in Roof. **Chimney** shelters the shaft and stops emission at six seconds. **Y bands** allows heading and profile edits.
+* **Heat** shows sampled air, smoke dots and real thermal boundaries over the smoke grid. Select the adjacent display control to cycle temperature, gradient and upward preference. Wheel moves the cut. Gradient is a clipped finite difference at the edges. Rise uses local probe and overhead concentration. **Wire**, **Changes** and **Work** inspect smoke subdivision and activity. **Wind** overlays vectors and passive dots for the sampled stream, with dots omitted in the shaft and roof. Dots are visual probes only. **Raw** shows concentration or the hatch supply view. Strong opacity can hide thin details.
+* Capture tracks intended wall export over emitted quantity in clean wall scenarios. The dashboard shows the latest smoke tick, heat update and wind binding in ms. Heat uses a fixed patch around the initial emitter. Moving the fire can leave it on coarse support. The heat map shows a separate conducting box. Wind does not carry heat here.
+
+[6D results](Sandbox.6D.md) · [Matched frames](evidence/sandbox.6d/index.html)
+
 ## Wind and cross-drafts
 
 From the repository root run
