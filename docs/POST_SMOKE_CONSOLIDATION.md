@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -12,7 +12,7 @@ The [build and runtime maps](Consolidation.1A-Dependencies.md) distinguish the u
 
 ## Consolidation.1B | Matched baseline before cleanup
 
-Start with the [coverage manifest](Consolidation.1B-Benchmark-Inventory.md) after review and separate authorization.
+The [coverage manifest](Consolidation.1B-Benchmark-Inventory.md) was sampled under the [plan](Consolidation.1B-plan.md). [Actual coverage](evidence/consolidation.1b/coverage.csv) includes 24 measured groups, three verified only and two deferred. Keep the [baseline and runner](../scripts/Consolidation1B/README.md) for later repeats. The strongest first tests are a conventional writable sparse control in 1C and zero exterior ownership in 1D. [Measured ceilings and rejection tests](Consolidation.1B-Opportunities.md) qualify the longer research agenda below.
 
 Freeze build, hardware, runtime, seeds, requests, ownership, coverage and correctness gates before changing organization. Repeat on the same machine for each comparison. Historical runs guide fixture choice. Acquire a fresh baseline across every supported implementation.
 

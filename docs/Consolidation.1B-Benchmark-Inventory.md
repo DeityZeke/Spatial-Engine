@@ -2,7 +2,7 @@
 
 [1A assessment](Consolidation.1A.md) · [Method](../SpatialLab-Experiment-Method.md) · [Campaign order](POST_SMOKE_CONSOLIDATION.md) · [Proposed competitors](Consolidation.1A-Simplification.md)
 
-**No campaign run or authorized here.** This is a coverage manifest. The last column names missing comparisons, including implementations that would require later approval. Measure existing paths before any significant reorganization. Preserve unavailable capabilities as explicit gaps. A disabled test, a historical result and a current pass are three different outcomes.
+**Original planning manifest.** See [actual coverage](evidence/consolidation.1b/coverage.csv) and [current results](Consolidation.1B.md). This is a coverage manifest. The last column names missing comparisons, including implementations that would require later approval. Measure existing paths before any significant reorganization. Preserve unavailable capabilities as explicit gaps. A disabled test, a historical result and a current pass are three different outcomes.
 
 ## Command and source key
 
@@ -58,4 +58,4 @@ Predeclare seeds, operation lists, error gates, memory/time caps, worker repeats
 
 Freeze a **fresh pre-cleanup baseline** on the same machine with matched methods for every supported path. Separate cold initialization, warmed queries, steady advancement and amortized lifetime. Record wall, CPU, tails, worst step, work counts, resident/temporary/history bytes, allocation traffic, GC counts and pauses, reclamation and output error. Keep inclusive workload and exclusive parts separate. Compare fixed work as unrelated capacity grows and growing work at fixed capacity. Rank eligible implementations by workload and measured trade-offs. Include the simplest adequate control before endorsing complexity.
 
-Use A as the repeatable reference in 1F. Compare organization-only revisions to A, algorithm-only to their unchanged parent, then test interactions. Repeat controls alongside each change. Report regressions and uncertainty as well as wins. A missing writable control, unsupported guarantee or unmatched numerical model leaves that comparison open. The manifest is ready for plan review. Worker selection, launch validation and acceptance thresholds still belong to 1B.
+Use A as the repeatable reference in 1F. Compare organization-only revisions to A, algorithm-only to their unchanged parent, then test interactions. Repeat controls alongside each change. Report regressions and uncertainty as well as wins. A missing writable control, unsupported guarantee or unmatched numerical model leaves that comparison open. See the [frozen plan](Consolidation.1B-plan.md) for worker selection, launch validation and acceptance thresholds.

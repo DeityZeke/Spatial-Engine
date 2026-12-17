@@ -1,10 +1,10 @@
 # Future SpatialLab research
 
-The live sequence is paused for Consolidation.1A review. Domain composition, structural physics, query-driven spatial computing and hierarchical rendering remain longer-term research. The handoff records checkpoint boundaries. [Current handoff](HANDOFF.md#next-development-sequence) · [Original moving domains proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#62-construction-in-moving-domains-future-consumer)
+The live sequence is paused for [Consolidation.1B review](../docs/Consolidation.1B.md). Domain composition, structural physics, query-driven spatial computing and hierarchical rendering remain longer-term research. The handoff records checkpoint boundaries. [Current handoff](HANDOFF.md#next-development-sequence) · [Original moving domains proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#62-construction-in-moving-domains-future-consumer)
 
 ## Immediate sequence
 
-Review the [architectural audit](../docs/Consolidation.1A.md) before authorizing a [matched 1B baseline](../docs/Consolidation.1B-Benchmark-Inventory.md). Keep [A, B and C](../docs/MICROVOXEL_FIRST_ARCHITECTURE.md) open. Prioritize matching writable controls and distinguishing ownership, regular contact maintenance, sampling and publication costs.
+The [audit](../docs/Consolidation.1A.md) is accepted. Preserve [Path A and its measured baseline](../docs/evidence/consolidation.1b/baseline.json). If authorized, compare writable sparse chunks first in 1C, with equal clipping, coverage and retained versions. Keep [B and C](../docs/MICROVOXEL_FIRST_ARCHITECTURE.md) independently testable. For 1D isolate dry exterior scans, publication topology, contact capacity and influence requests. Follow the [ranked falsifiers](../docs/Consolidation.1B-Opportunities.md). Restore [missing comparisons](../docs/evidence/consolidation.1b/coverage.csv) before retiring capabilities.
 
 **Future neighboring airflow influence.** [Induced motion proposal](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#neighboring-airflow-influence-and-induced-movement) tests bounded attraction and downstream movement in connected weak-flow neighbors independently of smoke. Keep W3 diagnostic. Require balance, replacement routes, calm and unknown handling, order independence, and measured extraction across 6C/6D controls. No physics work in consolidation.
 

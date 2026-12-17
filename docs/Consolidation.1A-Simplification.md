@@ -2,6 +2,8 @@
 
 [Audit and priorities](Consolidation.1A.md) · [Ownership](Consolidation.1A-Dependencies.md) · [Experimental inventory](Consolidation.1B-Benchmark-Inventory.md) · [Path C](MICROVOXEL_FIRST_ARCHITECTURE.md)
 
+**1B follow-up.** [Ranked evidence and falsifiers](Consolidation.1B-Opportunities.md) now quantify dry exterior work, regular contact families, ownership, staging and publication. The earlier ordering below records pre-measurement expectations.
+
 ## Ten simpler approaches to test first
 
 Ranked by concrete work exposed, ability to isolate a single change and cost of disproving the idea. Several were considered individually. Their application to a different owner or combination is the open question. These are predictions. The last column describes a future stop test. No optimization ran here.
