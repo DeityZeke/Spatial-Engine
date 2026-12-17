@@ -267,10 +267,16 @@ public partial class HybridLab:Control
         try{
             bool rendered=DisplayServer.GetName()!="headless";
             var states=new List<object>();
-            for(scene=0;scene<12;scene++){
+            for(int preset=0;preset<Scenes.Length;preset++){
+                scene=preset;
                 original=false;Reset();
                 if(scene==6)for(int j=0;j<7;j++)Next();
                 if(scene==11)Next();
+                if(scene is 4 or 9 or 10){
+                    frame--;Probe();
+                    states.Add(new{scene,frame,Read.Revision,held=Read.Measure(),answer});
+                    frame++;Probe();
+                }
                 compare=scene==2;
                 foreach(bool control in new[]{true,false}){
                     original=control;Probe();
