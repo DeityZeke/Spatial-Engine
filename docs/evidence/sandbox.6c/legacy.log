@@ -1,0 +1,63 @@
+C0 verified
+C1 verified
+C3 verified
+PASS starts 115
+deep Passive 2
+deep Local 2
+PASS deep 64859
+quarter Passive 2
+half Passive 2
+meter Passive 2
+offset Passive 2
+mirror Passive 2
+high Passive 2
+low Passive 2
+both Passive 2
+pair Passive 2
+unequal Passive 2
+closed Passive 2
+meter Passive 1.9402
+meter Passive 7.7608
+meter Passive 15.522
+meter Passive 0.5
+quarter Local 2
+half Local 2
+meter Local 2
+offset Local 2
+mirror Local 2
+high Local 2
+low Local 2
+both Local 2
+pair Local 2
+unequal Local 2
+closed Local 2
+meter Local 2.6224
+meter Local 10.49
+meter Local 20.979
+meter Local 0.5
+PASS ports 18323
+PASS ventChecks 1697
+0 Passive deep
+0 Passive halfStep
+0 Passive meter
+0 Passive pair
+0 Passive single
+0 Local deep
+0 Local halfStep
+0 Local meter
+0 Local pair
+0 Local single
+3 Passive deep
+3 Passive halfStep
+3 Passive meter
+3 Passive pair
+3 Passive single
+3 Local deep
+3 Local halfStep
+3 Local meter
+3 Local pair
+3 Local single
+PASS supply 23405
+Matched deep 978 rows excluding timers
+Matched ports 836 rows excluding timers
+Matched supply 1876 rows excluding timers

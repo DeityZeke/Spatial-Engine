@@ -1,0 +1,16 @@
+dotnet : Unhandled exception. System.ArithmeticException: Invalid carrier
+At line:9 char:2
++  dotnet $bin $out $case 2>&1 |Tee-Object -FilePath "$out/$case.log"
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...Invalid carrier:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at SpatialLab.Smoke.SmokeField.Carry(Site p, Int32 axis, Int32 w, Int32 h, Double a, Double b) in D:\MEGA\Godot
+Projects\Spatial Engine\src\Spatial.Smoke\SmokeDrift.cs:line 56
+   at SpatialLab.Smoke.SmokeField.DenseFlux(Double dt) in D:\MEGA\Godot Projects\Spatial
+Engine\src\Spatial.Smoke\Dense.cs:line 52
+   at SpatialLab.Smoke.SmokeField.Advance(Double duration) in D:\MEGA\Godot Projects\Spatial
+Engine\src\Spatial.Smoke\SmokeField.cs:line 135
+   at Program.Outdoor() in D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Draft.Sample\Program.cs:line 291
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Draft.Sample\Program.cs:line 43

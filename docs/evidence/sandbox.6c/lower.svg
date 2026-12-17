@@ -1,0 +1,65 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='398' viewBox='0 0 900 398'>
+<rect width='900' height='398' fill='#0b1827'/><g font-family='Segoe UI,sans-serif' font-size='14' fill='#b6cbdc'><text x='26' y='34' font-size='21' fill='white'>C0   /   Low and near-layer export in U</text>
+<path d='M88 333h770' stroke='#263e51'/><text x='78' y='338' text-anchor='end'>0</text><text x='88' y='357' text-anchor='middle'>0</text>
+<path d='M88 273h770' stroke='#263e51'/><text x='78' y='278' text-anchor='end'>0.8341</text><text x='280.5' y='357' text-anchor='middle'>3</text>
+<path d='M88 213h770' stroke='#263e51'/><text x='78' y='218' text-anchor='end'>1.668</text><text x='473' y='357' text-anchor='middle'>6</text>
+<path d='M88 153h770' stroke='#263e51'/><text x='78' y='158' text-anchor='end'>2.502</text><text x='665.5' y='357' text-anchor='middle'>9</text>
+<path d='M88 93h770' stroke='#263e51'/><text x='78' y='98' text-anchor='end'>3.336</text><text x='858' y='357' text-anchor='middle'>12</text>
+<text x='473' y='384' text-anchor='middle'>Time since opening in seconds</text>
+<text x='88' y='69' fill='#70ddc3'>Near</text>
+<polyline fill='none' stroke='#70ddc3' stroke-width='2.2' points='152.17,323.33 216.33,283.78 280.50,236.34 344.67,194.28 408.83,164.57 473.00,147.93 537.17,136.85 601.33,127.35 665.50,118.41 729.67,109.77 793.83,101.32 858.00,93.00'/>
+<circle fill='#70ddc3' r='3.5' cx='152.17' cy='323.33'/>
+<circle fill='#70ddc3' r='3.5' cx='216.33' cy='283.78'/>
+<circle fill='#70ddc3' r='3.5' cx='280.50' cy='236.34'/>
+<circle fill='#70ddc3' r='3.5' cx='344.67' cy='194.28'/>
+<circle fill='#70ddc3' r='3.5' cx='408.83' cy='164.57'/>
+<circle fill='#70ddc3' r='3.5' cx='473.00' cy='147.93'/>
+<circle fill='#70ddc3' r='3.5' cx='537.17' cy='136.85'/>
+<circle fill='#70ddc3' r='3.5' cx='601.33' cy='127.35'/>
+<circle fill='#70ddc3' r='3.5' cx='665.50' cy='118.41'/>
+<circle fill='#70ddc3' r='3.5' cx='729.67' cy='109.77'/>
+<circle fill='#70ddc3' r='3.5' cx='793.83' cy='101.32'/>
+<circle fill='#70ddc3' r='3.5' cx='858.00' cy='93.00'/>
+<text x='238' y='69' fill='#ffbe70'>One-cell gap</text>
+<polyline fill='none' stroke='#ffbe70' stroke-width='2.2' points='152.17,329.61 216.33,300.05 280.50,265.23 344.67,237.01 408.83,221.47 473.00,215.88 537.17,213.31 601.33,211.34 665.50,209.52 729.67,207.77 793.83,206.06 858.00,204.38'/>
+<circle fill='#ffbe70' r='3.5' cx='152.17' cy='329.61'/>
+<circle fill='#ffbe70' r='3.5' cx='216.33' cy='300.05'/>
+<circle fill='#ffbe70' r='3.5' cx='280.50' cy='265.23'/>
+<circle fill='#ffbe70' r='3.5' cx='344.67' cy='237.01'/>
+<circle fill='#ffbe70' r='3.5' cx='408.83' cy='221.47'/>
+<circle fill='#ffbe70' r='3.5' cx='473.00' cy='215.88'/>
+<circle fill='#ffbe70' r='3.5' cx='537.17' cy='213.31'/>
+<circle fill='#ffbe70' r='3.5' cx='601.33' cy='211.34'/>
+<circle fill='#ffbe70' r='3.5' cx='665.50' cy='209.52'/>
+<circle fill='#ffbe70' r='3.5' cx='729.67' cy='207.77'/>
+<circle fill='#ffbe70' r='3.5' cx='793.83' cy='206.06'/>
+<circle fill='#ffbe70' r='3.5' cx='858.00' cy='204.38'/>
+<text x='388' y='69' fill='#ac9afa'>Lower</text>
+<polyline fill='none' stroke='#ac9afa' stroke-width='2.2' points='152.17,332.75 216.33,328.41 280.50,325.87 344.67,325.52 408.83,325.49 473.00,325.49 537.17,325.48 601.33,325.48 665.50,325.48 729.67,325.48 793.83,325.48 858.00,325.48'/>
+<circle fill='#ac9afa' r='3.5' cx='152.17' cy='332.75'/>
+<circle fill='#ac9afa' r='3.5' cx='216.33' cy='328.41'/>
+<circle fill='#ac9afa' r='3.5' cx='280.50' cy='325.87'/>
+<circle fill='#ac9afa' r='3.5' cx='344.67' cy='325.52'/>
+<circle fill='#ac9afa' r='3.5' cx='408.83' cy='325.49'/>
+<circle fill='#ac9afa' r='3.5' cx='473.00' cy='325.49'/>
+<circle fill='#ac9afa' r='3.5' cx='537.17' cy='325.48'/>
+<circle fill='#ac9afa' r='3.5' cx='601.33' cy='325.48'/>
+<circle fill='#ac9afa' r='3.5' cx='665.50' cy='325.48'/>
+<circle fill='#ac9afa' r='3.5' cx='729.67' cy='325.48'/>
+<circle fill='#ac9afa' r='3.5' cx='793.83' cy='325.48'/>
+<circle fill='#ac9afa' r='3.5' cx='858.00' cy='325.48'/>
+<text x='538' y='69' fill='#65beff'>W2</text>
+<polyline fill='none' stroke='#65beff' stroke-width='2.2' points='152.17,333.00 216.33,332.97 280.50,332.83 344.67,332.64 408.83,332.53 473.00,332.49 537.17,332.48 601.33,332.48 665.50,332.47 729.67,332.47 793.83,332.47 858.00,332.46'/>
+<circle fill='#65beff' r='3.5' cx='152.17' cy='333.00'/>
+<circle fill='#65beff' r='3.5' cx='216.33' cy='332.97'/>
+<circle fill='#65beff' r='3.5' cx='280.50' cy='332.83'/>
+<circle fill='#65beff' r='3.5' cx='344.67' cy='332.64'/>
+<circle fill='#65beff' r='3.5' cx='408.83' cy='332.53'/>
+<circle fill='#65beff' r='3.5' cx='473.00' cy='332.49'/>
+<circle fill='#65beff' r='3.5' cx='537.17' cy='332.48'/>
+<circle fill='#65beff' r='3.5' cx='601.33' cy='332.48'/>
+<circle fill='#65beff' r='3.5' cx='665.50' cy='332.47'/>
+<circle fill='#65beff' r='3.5' cx='729.67' cy='332.47'/>
+<circle fill='#65beff' r='3.5' cx='793.83' cy='332.47'/>
+<circle fill='#65beff' r='3.5' cx='858.00' cy='332.46'/>
+</g></svg>
