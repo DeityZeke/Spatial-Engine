@@ -34,6 +34,7 @@ internal static class PortProjection
         for(int i=0;i<count;i++)
         {
             int root=Root(i);
+            parent[i]=root; // Path halving alone can leave intermediate parents in the ledger.
             if(size[root]++==0) components++;
             if(imposed!=null) sum[root]+=imposed[i];
         }
