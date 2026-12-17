@@ -57,8 +57,16 @@ public partial class AdvectionLab : Control
             catch(Exception ex){GD.PushError(ex.ToString());GetTree().Quit(1);}
             return;
         }
+        if(args.Contains("--opening")) { OpenChannel(); return; }
         Reset();
         if(dir!=null){testing=true;Callable.From(()=>Verify(dir)).CallDeferred();}
+    }
+    void OpenChannel()
+    {
+        playing=false;
+        var child=new OpeningLab{Standalone=e==null};
+        AddChild(child);
+        child.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
     }
     void Reset()
     {
@@ -253,6 +261,7 @@ public partial class AdvectionLab : Control
         DrawRect(new(0,0,1440,77),new Color("112337"));
         LabelAt(30,31,"SPATIALLAB    /    THERMAL ADVECTION",15,mint);
         LabelAt(30,61,caption,22);
+        ButtonAt(844,21,197,"Independent grids",OpenChannel);
         ButtonAt(1054,21,97,playing?"Pause":"Play",()=>playing=!playing,playing);
         ButtonAt(1158,21,89,"+ 0.1 s",Step);
         ButtonAt(1254,21,82,"Reset",Reset);
