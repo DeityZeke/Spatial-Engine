@@ -1,0 +1,19 @@
+dotnet : Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.
+At line:3 char:191
++ ... t/$name.json")){throw 'existing'};dotnet $bin $out $name 2>&1 | Tee-O ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...divide by zero.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at SpatialLab.Smoke.SmokeField.Index(Site p) in D:\MEGA\Godot Projects\Spatial
+Engine\src\Spatial.Smoke\Dense.cs:line 14
+   at SpatialLab.Smoke.SmokeField.ExteriorStep(Double dt) in D:\MEGA\Godot Projects\Spatial
+Engine\src\Spatial.Smoke\Ventilation.cs:line 137
+   at SpatialLab.Smoke.SmokeField.Advance(Double duration) in D:\MEGA\Godot Projects\Spatial
+Engine\src\Spatial.Smoke\SmokeField.cs:line 134
+   at Program.<VentReplays>g__Run|66_0(String name, Discharge law, Int32 duration, Double input, Int32 seed,
+<>c__DisplayClass66_0&) in D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Smoke.Sample\VentReplays.cs:line 117
+   at Program.VentReplays(Boolean full) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\VentReplays.cs:line 150
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\Program.cs:line 37
