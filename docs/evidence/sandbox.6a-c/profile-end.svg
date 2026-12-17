@@ -1,0 +1,111 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='398' viewBox='0 0 900 398'>
+<rect width='900' height='398' fill='#0b1827'/><g font-family='Segoe UI,sans-serif' font-size='14' fill='#b6cbdc'><text x='26' y='34' font-size='21' fill='white'>Mean concentration at 1024 s • U/m³</text>
+<path d='M88 333h770' stroke='#263e51'/><text x='78' y='338' text-anchor='end'>0</text><text x='88' y='357' text-anchor='middle'>0</text>
+<path d='M88 273h770' stroke='#263e51'/><text x='78' y='278' text-anchor='end'>7.805</text><text x='280.5' y='357' text-anchor='middle'>1.9688</text>
+<path d='M88 213h770' stroke='#263e51'/><text x='78' y='218' text-anchor='end'>15.61</text><text x='473' y='357' text-anchor='middle'>3.9375</text>
+<path d='M88 153h770' stroke='#263e51'/><text x='78' y='158' text-anchor='end'>23.42</text><text x='665.5' y='357' text-anchor='middle'>5.9062</text>
+<path d='M88 93h770' stroke='#263e51'/><text x='78' y='98' text-anchor='end'>31.22</text><text x='858' y='357' text-anchor='middle'>7.875</text>
+<text x='473' y='384' text-anchor='middle'>Height (m)</text>
+<text x='88' y='69' fill='#70ddc3'>C0</text>
+<polyline fill='none' stroke='#70ddc3' stroke-width='2.2' points='100.22,332.90 124.67,332.71 149.11,332.74 173.56,332.76 198.00,332.78 222.44,332.78 246.89,332.79 271.33,332.79 295.78,332.80 320.22,332.80 344.67,332.80 369.11,332.81 393.56,332.81 418.00,332.81 442.44,332.81 466.89,332.81 491.33,332.81 515.78,332.81 540.22,332.80 564.67,332.77 589.11,332.63 613.56,332.03 638.00,329.74 662.44,323.24 686.89,310.28 711.33,290.65 735.78,265.46 760.22,236.02 784.67,203.38 809.11,168.33 833.56,131.41 858.00,93.00'/>
+<circle fill='#70ddc3' r='3.5' cx='100.22' cy='332.90'/>
+<circle fill='#70ddc3' r='3.5' cx='124.67' cy='332.71'/>
+<circle fill='#70ddc3' r='3.5' cx='149.11' cy='332.74'/>
+<circle fill='#70ddc3' r='3.5' cx='173.56' cy='332.76'/>
+<circle fill='#70ddc3' r='3.5' cx='198.00' cy='332.78'/>
+<circle fill='#70ddc3' r='3.5' cx='222.44' cy='332.78'/>
+<circle fill='#70ddc3' r='3.5' cx='246.89' cy='332.79'/>
+<circle fill='#70ddc3' r='3.5' cx='271.33' cy='332.79'/>
+<circle fill='#70ddc3' r='3.5' cx='295.78' cy='332.80'/>
+<circle fill='#70ddc3' r='3.5' cx='320.22' cy='332.80'/>
+<circle fill='#70ddc3' r='3.5' cx='344.67' cy='332.80'/>
+<circle fill='#70ddc3' r='3.5' cx='369.11' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='393.56' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='418.00' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='442.44' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='466.89' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='491.33' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='515.78' cy='332.81'/>
+<circle fill='#70ddc3' r='3.5' cx='540.22' cy='332.80'/>
+<circle fill='#70ddc3' r='3.5' cx='564.67' cy='332.77'/>
+<circle fill='#70ddc3' r='3.5' cx='589.11' cy='332.63'/>
+<circle fill='#70ddc3' r='3.5' cx='613.56' cy='332.03'/>
+<circle fill='#70ddc3' r='3.5' cx='638.00' cy='329.74'/>
+<circle fill='#70ddc3' r='3.5' cx='662.44' cy='323.24'/>
+<circle fill='#70ddc3' r='3.5' cx='686.89' cy='310.28'/>
+<circle fill='#70ddc3' r='3.5' cx='711.33' cy='290.65'/>
+<circle fill='#70ddc3' r='3.5' cx='735.78' cy='265.46'/>
+<circle fill='#70ddc3' r='3.5' cx='760.22' cy='236.02'/>
+<circle fill='#70ddc3' r='3.5' cx='784.67' cy='203.38'/>
+<circle fill='#70ddc3' r='3.5' cx='809.11' cy='168.33'/>
+<circle fill='#70ddc3' r='3.5' cx='833.56' cy='131.41'/>
+<circle fill='#70ddc3' r='3.5' cx='858.00' cy='93.00'/>
+<text x='238' y='69' fill='#ffbe70'>C1</text>
+<polyline fill='none' stroke='#ffbe70' stroke-width='2.2' points='100.22,332.90 124.67,332.71 149.11,332.74 173.56,332.76 198.00,332.78 222.44,332.78 246.89,332.79 271.33,332.79 295.78,332.80 320.22,332.80 344.67,332.80 369.11,332.81 393.56,332.81 418.00,332.81 442.44,332.81 466.89,332.81 491.33,332.80 515.78,332.80 540.22,332.80 564.67,332.78 589.11,332.63 613.56,332.03 638.00,329.74 662.44,323.24 686.89,310.28 711.33,290.65 735.78,265.46 760.22,236.02 784.67,203.38 809.11,168.33 833.56,131.41 858.00,93.00'/>
+<circle fill='#ffbe70' r='3.5' cx='100.22' cy='332.90'/>
+<circle fill='#ffbe70' r='3.5' cx='124.67' cy='332.71'/>
+<circle fill='#ffbe70' r='3.5' cx='149.11' cy='332.74'/>
+<circle fill='#ffbe70' r='3.5' cx='173.56' cy='332.76'/>
+<circle fill='#ffbe70' r='3.5' cx='198.00' cy='332.78'/>
+<circle fill='#ffbe70' r='3.5' cx='222.44' cy='332.78'/>
+<circle fill='#ffbe70' r='3.5' cx='246.89' cy='332.79'/>
+<circle fill='#ffbe70' r='3.5' cx='271.33' cy='332.79'/>
+<circle fill='#ffbe70' r='3.5' cx='295.78' cy='332.80'/>
+<circle fill='#ffbe70' r='3.5' cx='320.22' cy='332.80'/>
+<circle fill='#ffbe70' r='3.5' cx='344.67' cy='332.80'/>
+<circle fill='#ffbe70' r='3.5' cx='369.11' cy='332.81'/>
+<circle fill='#ffbe70' r='3.5' cx='393.56' cy='332.81'/>
+<circle fill='#ffbe70' r='3.5' cx='418.00' cy='332.81'/>
+<circle fill='#ffbe70' r='3.5' cx='442.44' cy='332.81'/>
+<circle fill='#ffbe70' r='3.5' cx='466.89' cy='332.81'/>
+<circle fill='#ffbe70' r='3.5' cx='491.33' cy='332.80'/>
+<circle fill='#ffbe70' r='3.5' cx='515.78' cy='332.80'/>
+<circle fill='#ffbe70' r='3.5' cx='540.22' cy='332.80'/>
+<circle fill='#ffbe70' r='3.5' cx='564.67' cy='332.78'/>
+<circle fill='#ffbe70' r='3.5' cx='589.11' cy='332.63'/>
+<circle fill='#ffbe70' r='3.5' cx='613.56' cy='332.03'/>
+<circle fill='#ffbe70' r='3.5' cx='638.00' cy='329.74'/>
+<circle fill='#ffbe70' r='3.5' cx='662.44' cy='323.24'/>
+<circle fill='#ffbe70' r='3.5' cx='686.89' cy='310.28'/>
+<circle fill='#ffbe70' r='3.5' cx='711.33' cy='290.65'/>
+<circle fill='#ffbe70' r='3.5' cx='735.78' cy='265.46'/>
+<circle fill='#ffbe70' r='3.5' cx='760.22' cy='236.02'/>
+<circle fill='#ffbe70' r='3.5' cx='784.67' cy='203.38'/>
+<circle fill='#ffbe70' r='3.5' cx='809.11' cy='168.33'/>
+<circle fill='#ffbe70' r='3.5' cx='833.56' cy='131.41'/>
+<circle fill='#ffbe70' r='3.5' cx='858.00' cy='93.00'/>
+<text x='388' y='69' fill='#ac9afa'>C3</text>
+<polyline fill='none' stroke='#ac9afa' stroke-width='2.2' points='100.22,332.90 124.67,332.71 149.11,332.74 173.56,332.76 198.00,332.78 222.44,332.78 246.89,332.79 271.33,332.79 295.78,332.80 320.22,332.80 344.67,332.80 369.11,332.81 393.56,332.81 418.00,332.81 442.44,332.81 466.89,332.81 491.33,332.80 515.78,332.80 540.22,332.80 564.67,332.78 589.11,332.63 613.56,332.02 638.00,329.74 662.44,323.24 686.89,310.28 711.33,290.65 735.78,265.46 760.22,236.02 784.67,203.39 809.11,168.33 833.56,131.41 858.00,93.00'/>
+<circle fill='#ac9afa' r='3.5' cx='100.22' cy='332.90'/>
+<circle fill='#ac9afa' r='3.5' cx='124.67' cy='332.71'/>
+<circle fill='#ac9afa' r='3.5' cx='149.11' cy='332.74'/>
+<circle fill='#ac9afa' r='3.5' cx='173.56' cy='332.76'/>
+<circle fill='#ac9afa' r='3.5' cx='198.00' cy='332.78'/>
+<circle fill='#ac9afa' r='3.5' cx='222.44' cy='332.78'/>
+<circle fill='#ac9afa' r='3.5' cx='246.89' cy='332.79'/>
+<circle fill='#ac9afa' r='3.5' cx='271.33' cy='332.79'/>
+<circle fill='#ac9afa' r='3.5' cx='295.78' cy='332.80'/>
+<circle fill='#ac9afa' r='3.5' cx='320.22' cy='332.80'/>
+<circle fill='#ac9afa' r='3.5' cx='344.67' cy='332.80'/>
+<circle fill='#ac9afa' r='3.5' cx='369.11' cy='332.81'/>
+<circle fill='#ac9afa' r='3.5' cx='393.56' cy='332.81'/>
+<circle fill='#ac9afa' r='3.5' cx='418.00' cy='332.81'/>
+<circle fill='#ac9afa' r='3.5' cx='442.44' cy='332.81'/>
+<circle fill='#ac9afa' r='3.5' cx='466.89' cy='332.81'/>
+<circle fill='#ac9afa' r='3.5' cx='491.33' cy='332.80'/>
+<circle fill='#ac9afa' r='3.5' cx='515.78' cy='332.80'/>
+<circle fill='#ac9afa' r='3.5' cx='540.22' cy='332.80'/>
+<circle fill='#ac9afa' r='3.5' cx='564.67' cy='332.78'/>
+<circle fill='#ac9afa' r='3.5' cx='589.11' cy='332.63'/>
+<circle fill='#ac9afa' r='3.5' cx='613.56' cy='332.02'/>
+<circle fill='#ac9afa' r='3.5' cx='638.00' cy='329.74'/>
+<circle fill='#ac9afa' r='3.5' cx='662.44' cy='323.24'/>
+<circle fill='#ac9afa' r='3.5' cx='686.89' cy='310.28'/>
+<circle fill='#ac9afa' r='3.5' cx='711.33' cy='290.65'/>
+<circle fill='#ac9afa' r='3.5' cx='735.78' cy='265.46'/>
+<circle fill='#ac9afa' r='3.5' cx='760.22' cy='236.02'/>
+<circle fill='#ac9afa' r='3.5' cx='784.67' cy='203.39'/>
+<circle fill='#ac9afa' r='3.5' cx='809.11' cy='168.33'/>
+<circle fill='#ac9afa' r='3.5' cx='833.56' cy='131.41'/>
+<circle fill='#ac9afa' r='3.5' cx='858.00' cy='93.00'/>
+</g></svg>

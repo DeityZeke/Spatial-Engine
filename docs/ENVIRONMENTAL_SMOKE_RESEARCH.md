@@ -1,6 +1,6 @@
 # Environmental smoke research
 
-[Sandbox.6A](Sandbox.6A.md) established independent intrinsic movement in a bounded gameplay model. Its upper layer remained thin, and coarsening during late clearance moved the centroid outside its gate. Keep S0 as a fine reference and S2 as an adaptive experiment. Preserve both findings during further comparisons. All items below require separate authorization.
+[Sandbox.6A](Sandbox.6A.md) established independent intrinsic movement in a bounded gameplay model. Its upper layer remained thin, and coarsening during late clearance moved the centroid outside its gate. Keep S0 as a fine reference and S2 as an adaptive experiment. Preserve both findings during further comparisons. [6A-C](Sandbox.6A-C.md) extended the sealed run to 1,024 s. C3 condensed horizontal slabs with independent quarter-meter heights and improved the late tail. It still retained considerable contact capacity and increased local concentration error. Keep C0 and C1 controls for future work. All subsequent experiments require separate authorization.
 
 ## 6B | Ventilation and internally generated movement
 
@@ -18,6 +18,10 @@ Compare hot and cooled smoke, thermal buoyancy, rising heat plumes, ceiling accu
 
 ## Alternative layers
 
-A horizontally uniform layer may still have a steep vertical gradient. Compare wide shallow regions, vertical profiles and analytical layer descriptions separately against cubic S2 and dense S0. Retain localized detail near a narrow live plume. Check interface area, mixed geometry, signed support, concentration peaks, source movement, time to descend, mass during conversion, long-tail errors, memory and complete cost. Record the information necessary to identify genuine horizontal uniformity before replacing detail. No anisotropic representation is selected.
+A horizontally uniform layer may still have a steep vertical gradient. C3 used only meter-wide, quarter-meter-deep horizontal planes. Compare larger shallow regions, more general vertical profiles and analytical descriptions separately against C3, cubic S2 and dense S0. Retain localized detail near a narrow live plume. Check interface area, mixed geometry, signed support, concentration peaks, source movement, time to descend, mass during conversion, long-tail errors, memory and complete cost. Record the information necessary to identify genuine horizontal uniformity before replacing detail. No anisotropic production representation is selected.
+
+## C4 | Logical accumulation
+
+Documentation only. Investigate one logical accumulated volume with stable identity, upper and lower boundaries, total quantity and a normalized analytical vertical profile or tested representative concentration. Integrate partial membership by elevation. Subtract the support and mass of explicit plume, interface and interaction regions from bulk authority. Split before localized deposits or obstructions and rejoin by summation after distribution checks. Test transitions, overlapping influences, vertical moments, nonuniform bands, local sampling, displacement, held views and complete costs against C0 and C3. A centroid cannot distinguish a uniform distribution from separated symmetric bands. Compare membership and elevation queries with [future water containers](ENVIRONMENTAL_WATER_VOLUMES.md). Keep pressure, saturation, connectivity and source rules specific to the consumer.
 
 [Roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md) · [Dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) · [Laboratory](Smoke-QuickStart.md)

@@ -1,0 +1,13 @@
+dotnet : Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+At line:3 char:72
++ ... f($LASTEXITCODE){throw 'build'};dotnet $bin $out shapes2 2>&1|Tee-Obj ...
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...s of the array.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at Program.Center(Double[] p) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\Accumulation.cs:line 29
+   at Program.Manufactured() in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\AccumulationChecks.cs:line 68
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\Program.cs:line 38

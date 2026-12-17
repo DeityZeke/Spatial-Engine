@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-16 for Sandbox.6A after acceptance of 5D with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-16 for Sandbox.6A-C after acceptance of 6A with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -82,6 +82,9 @@ Updated 2026-12-16 for Sandbox.6A after acceptance of 5D with limitations. This 
 | [S0 intrinsic smoke](../docs/Sandbox.6A.md) | Fine reference | Retain the independent dense neighbor calculation and analytical checks. Reference behavior passed for the specified gameplay room. |
 | [S1 meter and S3 halo](../docs/Sandbox.6A.md) | Low-cost controls | Cheap but missed local, plume or layer gates. Revisit for explicitly lower fidelity only. |
 | [S2 predictive smoke](../docs/Sandbox.6A.md) | Qualified experiment | Material replay gain and bounded short clear extent. Higher room memory and late clearance centroid failure. Require measured adjacency cost, seam and tail checks before broader selection. |
+| [C2 cubic interior](../docs/Sandbox.6A-C.md) | Park | Zero forced central merges. Revisit only for a distinct loaded distribution with small vertical variation and measured benefit. |
+| [C3 horizontal profiles](../docs/Sandbox.6A-C.md) | Qualified for review | Reduced records and late cost while preserving tail height against C0. Greater local error, excess retained capacity, global rebuild and only 2.5 m natural depth. Compare before using outside these bounds. |
+| [Water membership](../docs/ENVIRONMENTAL_WATER_VOLUMES.md) | Proposed | Separate hydraulic connection tests and explicit displacement before sharing geometric methods. |
 | [Smoke coupling and alternate layers](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) | Deferred | Separately qualify 6B boundaries, 6C movement and 6D thermal contributions. No pressure or wind claim from intrinsic rise. |
 | [Persistent transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | Deferred | Compete with D2 and the simpler compatible control on capability or complete cost including maintenance and ownership. |
 | [Implicit thermal background](../docs/Sandbox.5C.md) | Supported in the empty extension only | Require certified material coverage, edit invalidation and complete upstream scaling before generalizing. The port pipeline failed. |

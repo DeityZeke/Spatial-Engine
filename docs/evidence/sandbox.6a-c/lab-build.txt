@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Debug\net11.0\Spatial.Core.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Debug\net11.0\Spatial.Reference.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Debug\net11.0\Spatial.Thermal.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Debug\net11.0\Spatial.Flow.dll
+  Spatial.Smoke -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Smoke\bin\Debug\net11.0\Spatial.Smoke.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Debug\net11.0\Spatial.Wind.dll
+  Spatial.Viewer -> D:\MEGA\Godot Projects\Spatial Engine\tools\Spatial.Viewer\.godot\mono\temp\bin\Debug\Spatial.Viewer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.08

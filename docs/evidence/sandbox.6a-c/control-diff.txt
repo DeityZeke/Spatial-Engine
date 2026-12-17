@@ -1,0 +1,55 @@
+diff --git a/src/Spatial.Smoke/Adaptive.cs b/src/Spatial.Smoke/Adaptive.cs
+index 46f9751..322be11 100644
+--- a/src/Spatial.Smoke/Adaptive.cs
++++ b/src/Spatial.Smoke/Adaptive.cs
+@@ -43,6 +43,7 @@ public sealed partial class SmokeField
+         if(n.Kids!=null || n.H==1 || n.Solid || sites+64>262144 || Splits>=100000)
+             throw new InvalidOperationException("Split limit or invalid support");
+         long t=Start();
++        ObserveSplit(n);
+         n.Kids=new Node[64];sites+=64;Splits++;
+         int h=n.H/4;
+         for(int i=0;i<64;i++) n.Kids[i]=new(Child(n.P,i,h),h,Seconds){M=n.M/64};
+@@ -84,6 +85,7 @@ public sealed partial class SmokeField
+         }
+         PeakRecords=Math.Max(PeakRecords,Records);PeakSites=Math.Max(sites,PeakSites);
+         PeakEdges=Math.Max(PeakEdges,edges.Count);
++        if(AuditEnabled){Rebuilds++;Rebuilt+=edges.Count;}
+         dirty=false;
+         End(Phase.Connect,t);
+     }
+@@ -166,6 +168,7 @@ public sealed partial class SmokeField
+     void Merge()
+     {
+         long t=Start();
++        if(AuditEnabled) InspectGroups();
+         foreach(var p in branches)
+         {
+             if(Seconds-p.Born<1.5-1e-10 || mode==SmokeMode.Halo && p.H==16) continue;
+@@ -180,6 +183,7 @@ public sealed partial class SmokeField
+                 incoming+=n.Incoming;peak=Math.Max(peak,n.Incoming);
+             }
+             if(high-low>.001 || .05*incoming>1e-8 && .05*(64*peak-incoming)>.004*p.Volume) continue;
++            ObserveMerge(p,total);
+             p.Kids=null;sites-=64;p.M=total;p.Active=activeHere;p.Eligible=true;
+             Merges++;dirty=true;
+             Held:;
+diff --git a/src/Spatial.Smoke/SmokeField.cs b/src/Spatial.Smoke/SmokeField.cs
+index b6e613c..5e0a396 100644
+--- a/src/Spatial.Smoke/SmokeField.cs
++++ b/src/Spatial.Smoke/SmokeField.cs
+@@ -115,12 +115,12 @@ public sealed partial class SmokeField
+
+     public void Advance(double duration)
+     {
+-        if(!(duration>0 && Seconds+duration<=90.00000001 && Rise>=0 && Rise<=4 && Spread>=0 &&
++        if(!(duration>0 && Seconds+duration<=1200.00000001 && Rise>=0 && Rise<=4 && Spread>=0 &&
+             Spread<=3 && Decay>=0 && Decay<=4)) throw new ArgumentOutOfRangeException();
+         double end=Seconds+duration;
+         while(end-Seconds>1e-12)
+         {
+-            if(++Steps>6000 || Evaluations>2_000_000_000) throw new InvalidOperationException("Step budget");
++            if(++Steps>100000 || Evaluations>12_000_000_000L) throw new InvalidOperationException("Step budget");
+             if(pitch==0) Prepare();
+             double dt=LastStep=Math.Min(end-Seconds,Limit(pitch==0?minimum:pitch));
+             long t=Start();

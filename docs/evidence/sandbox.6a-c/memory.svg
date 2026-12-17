@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='398' viewBox='0 0 900 398'>
+<rect width='900' height='398' fill='#0b1827'/><g font-family='Segoe UI,sans-serif' font-size='14' fill='#b6cbdc'><text x='26' y='34' font-size='21' fill='white'>Manufactured • live owner MB</text>
+<path d='M88 333h770' stroke='#263e51'/><text x='78' y='338' text-anchor='end'>0</text><text x='88' y='357' text-anchor='middle'>0</text>
+<path d='M88 273h770' stroke='#263e51'/><text x='78' y='278' text-anchor='end'>1.442</text><text x='280.5' y='357' text-anchor='middle'>96</text>
+<path d='M88 213h770' stroke='#263e51'/><text x='78' y='218' text-anchor='end'>2.883</text><text x='473' y='357' text-anchor='middle'>192</text>
+<path d='M88 153h770' stroke='#263e51'/><text x='78' y='158' text-anchor='end'>4.325</text><text x='665.5' y='357' text-anchor='middle'>288</text>
+<path d='M88 93h770' stroke='#263e51'/><text x='78' y='98' text-anchor='end'>5.767</text><text x='858' y='357' text-anchor='middle'>384</text>
+<text x='473' y='384' text-anchor='middle'>Filled volume (m³)   /   fixed 64 m² plane</text>
+<text x='88' y='69' fill='#70ddc3'>C0</text>
+<polyline fill='none' stroke='#70ddc3' stroke-width='2.2' points='152.17,308.41 216.33,308.41 344.67,308.41 473.00,308.41 601.33,308.41 858.00,308.41'/>
+<circle fill='#70ddc3' r='3.5' cx='152.17' cy='308.41'/>
+<circle fill='#70ddc3' r='3.5' cx='216.33' cy='308.41'/>
+<circle fill='#70ddc3' r='3.5' cx='344.67' cy='308.41'/>
+<circle fill='#70ddc3' r='3.5' cx='473.00' cy='308.41'/>
+<circle fill='#70ddc3' r='3.5' cx='601.33' cy='308.41'/>
+<circle fill='#70ddc3' r='3.5' cx='858.00' cy='308.41'/>
+<text x='238' y='69' fill='#ffbe70'>C1</text>
+<polyline fill='none' stroke='#ffbe70' stroke-width='2.2' points='152.17,281.05 216.33,301.57 344.67,271.52 473.00,216.97 601.33,212.72 858.00,102.34'/>
+<circle fill='#ffbe70' r='3.5' cx='152.17' cy='281.05'/>
+<circle fill='#ffbe70' r='3.5' cx='216.33' cy='301.57'/>
+<circle fill='#ffbe70' r='3.5' cx='344.67' cy='271.52'/>
+<circle fill='#ffbe70' r='3.5' cx='473.00' cy='216.97'/>
+<circle fill='#ffbe70' r='3.5' cx='601.33' cy='212.72'/>
+<circle fill='#ffbe70' r='3.5' cx='858.00' cy='102.34'/>
+<text x='388' y='69' fill='#ac9afa'>C2</text>
+<polyline fill='none' stroke='#ac9afa' stroke-width='2.2' points='152.17,281.05 216.33,301.57 344.67,271.52 473.00,216.97 601.33,212.72 858.00,102.34'/>
+<circle fill='#ac9afa' r='3.5' cx='152.17' cy='281.05'/>
+<circle fill='#ac9afa' r='3.5' cx='216.33' cy='301.57'/>
+<circle fill='#ac9afa' r='3.5' cx='344.67' cy='271.52'/>
+<circle fill='#ac9afa' r='3.5' cx='473.00' cy='216.97'/>
+<circle fill='#ac9afa' r='3.5' cx='601.33' cy='212.72'/>
+<circle fill='#ac9afa' r='3.5' cx='858.00' cy='102.34'/>
+<text x='538' y='69' fill='#65beff'>C3</text>
+<polyline fill='none' stroke='#65beff' stroke-width='2.2' points='152.17,300.22 216.33,300.22 344.67,268.84 473.00,212.95 601.33,206.06 858.00,93.00'/>
+<circle fill='#65beff' r='3.5' cx='152.17' cy='300.22'/>
+<circle fill='#65beff' r='3.5' cx='216.33' cy='300.22'/>
+<circle fill='#65beff' r='3.5' cx='344.67' cy='268.84'/>
+<circle fill='#65beff' r='3.5' cx='473.00' cy='212.95'/>
+<circle fill='#65beff' r='3.5' cx='601.33' cy='206.06'/>
+<circle fill='#65beff' r='3.5' cx='858.00' cy='93.00'/>
+</g></svg>

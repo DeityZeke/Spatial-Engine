@@ -1,0 +1,13 @@
+dotnet : Unhandled exception. System.InvalidOperationException: structural preservation
+At line:3 char:128
++ ... pes','disturb','owner1','owner2'){dotnet $bin $out $name 2>&1|Tee-Obj ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...al preservation:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at Program.Check(Boolean condition, String msg) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\Program.cs:line 15
+   at Program.Manufactured() in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\AccumulationChecks.cs:line 48
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Smoke.Sample\Program.cs:line 37

@@ -1,0 +1,92 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+Godot_v4.7.2-stable_mono_win64_console.exe : ERROR: Condition
+"!actions.custom_samplers.has(function->arguments[j].tex_builtin)" is true. Continuing.
+At line:3 char:114
++ ... $out).Path; & $godot --headless --path tools/Spatial.Viewer --quit-af ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Conditio...ue. Continuing.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at: _dump_node_code (servers/rendering/shader_compiler.cpp:1329)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [1] void Godot.ShaderMaterial.SetShader(Godot.Shader)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ShaderMaterial.cs:63)
+       [2] void Godot.ShaderMaterial.set_Shader(Godot.Shader)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ShaderMaterial.cs:27)
+       [3] void SmokeLab._Ready() (D:\MEGA\Godot Projects\Spatial Engine\tools\Spatial.Viewer\SmokeLab.cs:45)
+       [4] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
+       [5] bool Godot.CanvasItem.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/CanvasItem.cs:1845)
+       [6] bool Godot.Control.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Control.cs:4029)
+       [7] bool SmokeLab.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (D:\MEGA\Godot Projects\Spatial Engine\to
+ols\Spatial.Viewer\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.ScriptMethodsGenerator\Smok
+eLab_ScriptMethods.generated.cs:248)
+       [8] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint,
+Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int,
+Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**,
+System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerato
+rs.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_3_912(nint, nint, nint, Godot.NativeInterop.godot_bool, int)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:8061)
+       [11] void Godot.Node.AddChild(Godot.Node, bool, Godot.Node+InternalMode)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:848)
+       [12] void LatticeViewer+<>c__DisplayClass34_0.<_Ready>g__OpenSmoke|0() (D:\MEGA\Godot Projects\Spatial
+Engine\tools\Spatial.Viewer\LatticeViewer.cs:75)
+       [13] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs,
+Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [14] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**,
+int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+ERROR: Condition "!actions.custom_samplers.has(function->arguments[j].tex_builtin)" is true. Continuing.
+   at: _dump_node_code (servers/rendering/shader_compiler.cpp:1329)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [1] void Godot.ShaderMaterial.SetShader(Godot.Shader)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ShaderMaterial.cs:63)
+       [2] void Godot.ShaderMaterial.set_Shader(Godot.Shader)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ShaderMaterial.cs:27)
+       [3] void SmokeLab._Ready() (D:\MEGA\Godot Projects\Spatial Engine\tools\Spatial.Viewer\SmokeLab.cs:45)
+       [4] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
+       [5] bool Godot.CanvasItem.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/CanvasItem.cs:1845)
+       [6] bool Godot.Control.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Control.cs:4029)
+       [7] bool SmokeLab.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&,
+Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (D:\MEGA\Godot Projects\Spatial Engine\to
+ols\Spatial.Viewer\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.ScriptMethodsGenerator\Smok
+eLab_ScriptMethods.generated.cs:248)
+       [8] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint,
+Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int,
+Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**,
+System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerato
+rs.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_3_912(nint, nint, nint, Godot.NativeInterop.godot_bool, int)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:8061)
+       [11] void Godot.Node.AddChild(Godot.Node, bool, Godot.Node+InternalMode)
+(/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:848)
+       [12] void LatticeViewer+<>c__DisplayClass34_0.<_Ready>g__OpenSmoke|0() (D:\MEGA\Godot Projects\Spatial
+Engine\tools\Spatial.Viewer\LatticeViewer.cs:75)
+       [13] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs,
+Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [14] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**,
+int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+LAYERS PASS headless
+SMOKE EXIT
+Exit 0
