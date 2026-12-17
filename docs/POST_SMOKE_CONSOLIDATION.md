@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -49,7 +49,11 @@ Can a simpler block implementation retain SpatialLab's useful discoveries while 
 
 Test contiguous local arrays with AoS and SoA controls, compact descriptors, array ownership, palettes, adaptive operating bands, binary versus wide subdivision, virtual logical traversal, localized edits and copy-on-write. A proposed three-bit axis mask in a 4³ block would select 1 uniform value, 4 along one axis, 16 across two or 64 independent values. Test each orientation, lookup, mutation, promotion, conversion, selection, publication and churn cost before keeping it. Measure multi-axis residuals and compare full detail. Neither trees nor blocks receive a presumption of superiority.
 
-## Consolidation.1D | Environmental storage
+## Consolidation.1D | Independent Microvoxel-First Architecture
+
+Proposed next after independent review. Keep Path A, simplification B and the [writable conventional controls](Consolidation.1C-L.md) in competition with [independent C](MICROVOXEL_FIRST_ARCHITECTURE.md). Start with exact signed identity, inherited uniform regions and retained coverage. Match aligned and offset reads, edits and ordered consumer output. No intervening optimization checkpoint is planned. [External comparisons](EXTERNAL_BENCHMARKING.md) remain optional later research.
+
+## Future environmental storage
 
 Compare conduction, moving heat, predictive refinement, smoke accumulation, condensation, ventilation, wind traversal, balanced air-to-heat transfers, geometry changes, dormancy and reactivation with matched fidelity. Keep local receiving detail ahead of narrow transfers. Repeat [6B's opening](Sandbox.6B.md) over one loaded slab with unrelated residency varied. Count actual touches, rebuilds, retained working memory, observation costs and changes in error. Compare implicit regular links to explicit mixed faces. Test equilibrium separately from through-flow simplification with delay, inventory and transient response controls.
 

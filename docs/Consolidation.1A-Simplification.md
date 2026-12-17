@@ -6,6 +6,8 @@
 
 **[1C evidence](Consolidation.1C.md).** Tightly clipped A3 recovered the outside approach disadvantage. Inline singleton ownership and C2 direct masks have positive evidence. Preserve A3 classification and Compact enumeration as controls. Try an 8³ octant-packed reader first on checker, sparse and doorway workloads. Reject if the 64-row cost merely moves to conversion, or publication and history erase the gain. Separately try shrinking the 8,419-slot retained staging table after bulk initialization, rejecting repeated growth spikes. Reconsider acceleration only with measured coarse emptiness, including adjacent off-ray geometry as a negative control.
 
+**[1C-L follow-up](Consolidation.1C-L.md).** Metadata alone solves singleton and whole-chunk class. L2 nested words and one sparse lower bound solve most of the remaining 8³ penalty. Keep the simpler linear row reader for offsets and bounded prefixes. Reuse optional cached material words only while the source observation remains valid. Check any future simplification against the 3,840↔3,841 transition, ordered outputs and full terrain workloads. The retained table released 370,304 B in isolation. Separate bulk construction and bounded capacity remain proposals. No extra optimization checkpoint.
+
 ## Ten simpler approaches to test first
 
 Ranked by concrete work exposed, ability to isolate a single change and cost of disproving the idea. Several were considered individually. Their application to a different owner or combination is the open question. These are predictions. The last column describes a future stop test. No optimization ran here.
