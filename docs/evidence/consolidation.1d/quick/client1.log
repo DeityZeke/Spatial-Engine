@@ -1,0 +1,1 @@
+PASS shared ticks GridPoint { X = 257, Y = 258, Z = 259 }, occupancy Sample { Value = Occupied, SourceDepth = 6 }, heat 42, wind 0

@@ -1,0 +1,3 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"memory1","ok","0","d63864da3bb1a55282abb2b27966f30c41c0cc29","94609408","1.0520153","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1D/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""memory"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1d\memory/memory1.jsonl"""
+"memory2","ok","0","d63864da3bb1a55282abb2b27966f30c41c0cc29","97923072","1.0144993","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1D/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""memory"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1d\memory/memory2.jsonl"""

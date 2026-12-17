@@ -1,0 +1,40 @@
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)
+ERROR: Condition "!res" is true. Returning: false
+   at: create_frustum_points (servers/rendering/rendering_light_culler.cpp:682)

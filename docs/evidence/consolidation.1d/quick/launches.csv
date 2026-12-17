@@ -1,0 +1,4 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"checks1","ok","0","d63864da3bb1a55282abb2b27966f30c41c0cc29","79257600","0.7700135","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1D/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""checks"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1d\quick/checks1.jsonl"""
+"preflight1","ok","0","d63864da3bb1a55282abb2b27966f30c41c0cc29","182296576","0.8870898","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1D/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""preflight"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1d\quick/preflight1.jsonl"""
+"client1","ok","0","d63864da3bb1a55282abb2b27966f30c41c0cc29","0","0.2094964","dotnet ""experiments/Micro.Sample/bin/Release/net11.0/Micro.Sample.dll"""

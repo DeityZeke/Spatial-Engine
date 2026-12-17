@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Local layouts</title>
+<style>
+:root{--ink:#122b37;--muted:#4f6673;--sea:#006f69;--line:#d4dfe3;--paper:#f2f6f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+header{background:#102d3d;color:white;padding:30px 5vw 0}h1{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.035em;margin:7px 0 10px}
+small,.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#6bd8c9}
+nav{display:flex;gap:8px;overflow:auto;margin-top:24px}button,select,input{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:inherit;background:white}
+nav button{background:transparent;border:none;border-radius:5px 5px 0 0;color:#c3d8e4;white-space:nowrap;padding:11px 16px}
+button.on{background:var(--paper);color:var(--ink);font-weight:700}
+main{width:min(94%,1480px);margin:22px auto 80px}.panel{border-radius:10px;background:white;border:1px solid var(--line);padding:20px;margin:16px 0;overflow:auto}
+h2{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}p{max-width:100ch;color:var(--muted);margin:8px 0 14px}
+a{color:var(--sea)}header a{color:#96eee0}label{font-size:13px;font-weight:600;display:grid;gap:5px}.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{border-bottom:1px solid #e3ebed;padding:8px 10px;text-align:right}th{background:#edf3f5;color:#365460;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}tr:hover td{background:#f5faf9}.bar{min-width:150px;width:26%}.bar b{display:block;height:12px;background:#13877c;border-radius:2px}.dup b{background:#9eabb4}
+.warn{color:#984700;background:#fff2dc}.ok{color:var(--sea)}.dim{color:var(--muted)}svg{max-width:100%;min-width:540px;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}.cols .panel{margin:0}
+#matrix td{white-space:normal;text-align:left;vertical-align:top}#matrix th{text-align:left}
+footer{font-size:13px;color:var(--muted)}.scroll{max-height:60vh;overflow:auto}
+</style></head>
+<body><header><small>SpatialLab / Consolidation.1D</small><h1>Microvoxel architecture</h1>
+<div id="strap"></div><nav id="nav"></nav></header><main><div id="main"></div>
+<footer>Local evidence · <a href="baseline.json">Machine baseline</a> · <a href="workers.csv">Individual workers</a> · <a href="pairs.csv">Paired results</a> · <a href="screens.csv">Decision screens</a> · <a href="../../Consolidation.1D.md">Results and limits</a></footer></main>
+<script>
+const D=/*DATA*/, R=D.results, $=id=>document.getElementById(id), labels=['Compare','Regions','Masks','Ownership','Scale','Detail','Consumers','Quality'];
+const distinct=a=>[...new Set(a)],fmt=x=>!Number.isFinite(x)?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:3});
+const panel=(title,note,body)=>'<section class="panel"><h2>'+title+'</h2><p>'+note+'</p>'+body+'</section>';
+function table(cols,rows){return '<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const pick=(id,label,values,sel)=>'<label>'+label+'<select id="'+id+'">'+values.map(v=>'<option '+(v===sel?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+const bar=(v,max,dup=false)=>'<div class="bar '+(dup?'dup':'')+'"><b style="width:'+Math.max(.3,100*v/max)+'%"></b></div>';
+const items=kind=>D.facts.filter(f=>f.item.kind===kind);
+$('strap').innerHTML=R.length+' measurements · '+D.runs.filter(r=>r.state==='ok').length+' successful launches tracked · '+D.errors.length+' failed attempts preserved';
+function page(i){
+$('nav').innerHTML=labels.map((l,j)=>'<button class="'+(i===j?'on':'')+'" onclick="page('+j+')">'+l+'</button>').join('');
+let out=$('main');
+if(i===0){
+if(!R.length){out.innerHTML=panel('No timed operations','Select the relevant diagnostic tab for this run.','');return}
+out.innerHTML=panel('Compare one workload','Medians across independent processes. Gray bars repeat an identical control. A difference is descriptive until the noise, fidelity and capability checks pass. A dash means no direct duplicate. CPU may include reset work.','<div class="controls" id="filters"></div>')+'<div id="chart"></div>';
+function filters(f='queries',op='class8',s='checker',ref='L2'){
+let families=distinct(R.map(r=>r.family));if(!families.includes(f))f=families[0];
+let ops=distinct(R.filter(r=>r.family===f).map(r=>r.op));if(!ops.includes(op))op=ops[0];
+let rows=R.filter(r=>r.family===f&&r.op===op),scenes=distinct(rows.map(r=>r.scene));if(!scenes.includes(s))s=scenes[0];
+let a=rows.filter(r=>r.scene===s).sort((x,y)=>x.ns-y.ns);if(!a.some(r=>r.model===ref))ref=a[0].model;
+$('filters').innerHTML=pick('family','Family',families,f)+pick('op','Operation',ops,op)+pick('scene','Fixture',scenes,s)+pick('ref','Compare against',a.map(r=>r.model),ref);
+for(let key of ['family','op','scene','ref'])$(key).onchange=()=>filters($('family').value,$('op').value,$('scene').value,$('ref').value);
+let max=a.at(-1).ns,base=a.find(r=>r.model===ref).ns;
+$('chart').innerHTML=panel(s+' · '+op,'Times in ns per operation or named replay. Range spans worker medians. Drift is the largest absolute within-worker shift. An unstable row includes a failed warm-up or drift beyond 20%.',table(['Implementation','Relative time','ns','Δ ns','Δ %','Range ns','B/op','Noise %','Drift %','Workers'],a.map(r=>[r.model,bar(r.ns,max,r.model.includes('dup')),fmt(r.ns),fmt(r.ns-base),fmt((r.ns/base-1)*100),fmt(r.min)+' – '+fmt(r.max),fmt(r.bytes),fmt(r.noise),'<span class="'+(r.stable?'ok':'warn')+'">'+fmt(r.drift)+'</span>',r.n])))+
+panel('Individual results','Each column represents a fresh process. First-call cost is sensitive to shared compilation and ordering.',table(['Implementation','First ns','Worker medians in ns','CPU ms/op'],a.map(r=>[r.model,fmt(r.coldNs),r.perWorker.map(fmt).join(' · '),r.cpuMs.toPrecision(4)])));
+}filters();return}
+function curve(title,note,keys,lines){
+let colors=['#007569','#4966a0','#b65816','#903f70','#455360','#159ccd','#b0463a'];
+let max=Math.max(...lines.flatMap(l=>l[1]).filter(Number.isFinite),.001);
+let x=k=>60+k*512/Math.max(1,keys.length-1),y=v=>214-180*v/max;
+let svg='<svg viewBox="0 0 610 260"><g stroke="#d9e3e7">';
+for(let t=0;t<=4;t++)svg+='<path d="M60 '+y(max*t/4)+'H580"/><text stroke="none" fill="#4f6673" x="54" text-anchor="end" y="'+(4+y(max*t/4))+'">'+fmt(max*t/4)+'</text>';
+svg+='</g>'+keys.map((k,j)=>'<text x="'+x(j)+'" y="240" text-anchor="middle">'+k+'</text>').join('');
+lines.forEach(([name,v],j)=>{let color=colors[j%colors.length];svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.4" points="'+v.map((n,k)=>x(k)+','+y(n)).join(' ')+'"/>'+v.map((n,k)=>'<circle fill="'+color+'" cx="'+x(k)+'" cy="'+y(n)+'" r="4"><title>'+name+' · '+keys[k]+' · '+fmt(n)+'</title></circle>').join('')});
+return panel(title,note,svg+'</svg>'+lines.map(([l],j)=>'<strong style="color:'+colors[j%colors.length]+'">'+l+'</strong>').join(' &nbsp; ')+table(['Case',...keys],lines.map(([l,v])=>[l,...v.map(fmt)])))}
+const row=(f,s,o,m)=>R.find(r=>r.family===f&&r.scene===s&&r.op===o&&r.model===m);
+const block=(f,op,scenes,models,factor=1)=>models.map(m=>[m,scenes.map(s=>row(f,s,op,m)?.ns/factor)]).filter(l=>l[1].every(Number.isFinite));
+
+
+const models=['L0','L2','C','Cells'];
+const facts=(kind,family)=>items(kind).filter(x=>x.family===family&&x.worker==1).map(x=>x.item);
+const matrix=(title,note,f,s,models,cols,k=1)=>panel(title,note,table(['Model',...cols],models.map(m=>[m,...cols.map(o=>fmt(row(f,s,o,m)?.ns/k))])));
+if(i===1){
+let keys=['single','hole','brick64','eight','spread64','checker','forest'];
+out.innerHTML=curve('8³ classification','ns across eight octants. Cells disables ranked bricks. C is adaptive Path C.',keys,block('queries','class8',keys,['A3',...models]))+
+matrix('Checker','ns per request. Presence may stop before a complete count.','queries','checker',models,['points','class4','class8','count8','presence8','copy16','copy512'])+
+panel('Selected storage','First query worker. Bytes are local encoded payload only.',table(['Fixture','Model','Form','Occupied','Full bricks','Mixed','Holes','Payload B','Gaps B'],facts('layout','queries').map(t=>[t.scene,t.m,['Absent','Uniform','Single','Cells','Ranked','Dense'][t.info.Form],t.info.BaseCount,t.full,t.mixed,t.info.Holes,t.info.Payload,t.info.Coverage])));return}
+if(i===2){
+let keys=['aligned','one','two','three','seam','negative','spread64','mixed'];
+out.innerHTML=curve('4³ occupancy and coverage','ns including output assembly. One, two and three refer to misaligned axes.',keys,[...block('masks','direct',keys,models),...block('masks','assembled',keys,['L2']).map(a=>['L2 assembled',a[1]])])+
+matrix('Three-axis offset','ns per mask. Dashes mark unsupported comparisons.','masks','three',models,['direct','assembled','points64']);return}
+if(i===3){
+let section=(title,kind,keys,test=()=>true)=>panel(title,'Managed bytes from separate workers. Columns overlap. Trim retires L2 staging once.',table(['Run',...keys],items(kind).filter(x=>test(x.item)).map(({worker,item:t})=>[worker,...keys.map(k=>typeof t[k]==='number'?fmt(t[k]):String(t[k]))])));
+out.innerHTML=section('Sparse ownership','size',['m','n','live','reader','traffic','staging'],t=>t.scene==='roots')+
+section('History after eight edits','retention',['m','held','added','reclaimed','residual'])+
+section('Burst and contraction','growth',['m','i','fill','staged','bulk','idle','slots'])+
+section('Local distributions','size',['scene','m','filled','live','reader','traffic'],t=>t.scene!=='roots');return}
+if(i===4){
+let keys=[1,16,256,4096,16384,65536],s=keys.map(n=>'sites'+n);
+out.innerHTML=['change','lookup','idle'].map(op=>curve(op+' by resident population','ns per operation, categorical population axis.',keys,block('scale',op,s,['L2','C']))).join('')+
+matrix('Publication','ns including conversions where required. Isolated phases use independent writers.','changes','roots256',['A3',...models],['stage','publish','acquire','brick','seam','burst']);return}
+if(i===5){
+let keys=Array.from({length:15},(_,k)=>k);
+out.innerHTML=curve('Descending branch','ns per call, logical depths from 16 m to 1/1024 m.',keys,['cycle','stage','publish','sample'].map(o=>[o,keys.map(d=>row('detail','depth'+d,o,'C')?.ns)]).filter(a=>a[1].every(Number.isFinite)))+
+panel('One filled volume','Tracked arrays and traffic from the first detail worker.',table(['Depth','Width m','Roots','Base B','Fine records','Traffic B'],facts('branch','detail').map(t=>[t.d,t.edge,t.storage.Regions,t.storage.ValueBytes,t.storage.FineRecords,t.traffic])))+
+panel('Independent integer fields','Axis bits XYZ. Corrected replicated ownership, first audit worker. Live bytes include the writer.',table(['Axes','Encoding','Payload B','Live B','Iterate ns','Promote ns','Restore ns'],facts('fields','audit').map(t=>[t.mask.toString(2).padStart(3,'0'),t.pack,t.payload,t.live,...['iterate','promote','restore'].map(o=>fmt(row('detail','axis'+t.mask,o,t.pack)?.ns))])));return}
+if(i===6){
+out.innerHTML=['ordinary','resident'].map(s=>matrix(s+' workload','µs per CPU operation. A3 uses points in materials256. No thermal evolution.','consumers',s,['A0','A3','L0','L2','C'],['doorsMesh','materials256','materials-copy','materials-direct','complete'],1000)).join('')+
+matrix('Distant internal gap with near distractors','µs. Mode suffixes 0 direct, 1 bounds, 2 coarse. Edit rows include publication and the indicated query count.','rays','near1048576',['L20','L21','L22','C0','C1','C2'],['cast','edit0','edit1','edit8'],1000);return}
+out.innerHTML=panel('Evidence quality','Five windows per worker. Check the report for unsupported semantics and gate decisions.',table(['Worker','State','Seconds','Peak MiB','Revision'],D.runs.map(r=>[r.id,r.state,r.seconds,fmt(+r.peak/1048576),r.revision.slice(0,8)])))+
+panel('Unstable comparisons','Exclude these from claims.',table(['Fixture','Model','Operation','ns','Drift %'],R.filter(r=>!r.stable).map(r=>[r.scene,r.model,r.op,fmt(r.ns),fmt(r.drift)])));
+}page(0)
+</script></body></html>

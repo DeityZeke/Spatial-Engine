@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored D:\MEGA\Godot Projects\Spatial Engine\experiments\Micro.Sample\Micro.Sample.csproj (in 2 ms).
+  2 of 3 projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Micro -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Spatial.Micro\bin\Release\net11.0\Spatial.Micro.dll
+  Micro.Sample -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Micro.Sample\bin\Release\net11.0\Micro.Sample.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.33

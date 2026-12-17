@@ -101,6 +101,11 @@ foreach(string csv in Directory.GetFiles(root,"launches.csv",SearchOption.AllDir
         if(state!="ok"){errors.Add(id+" in "+Path.GetFileName(directory));continue;}
         string file=Path.Combine(directory,id+".jsonl");
         int i=id[^1]-'0';
+        if(id=="client1" && !File.Exists(file)){
+            if(!File.ReadAllText(Path.Combine(directory,id+".log")).Contains("PASS shared ticks"))
+                throw new InvalidDataException("Missing micro client result");
+            continue;
+        }
         if(id.StartsWith("transferChecks")||id.StartsWith("controls")||id.StartsWith("visual"))continue;
         if(id.StartsWith("fire")||id.StartsWith("transfer")){
             bool fire=id.StartsWith("fire");
