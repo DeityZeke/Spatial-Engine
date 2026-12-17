@@ -36,6 +36,7 @@ internal static partial class Program
     {
         System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
         task=args[1];
+        if(task=="fireReport"){FireReport(args[0]);return;}
         if(task=="report"){Report(args[0]);return;}
         string path=Path.Combine(Directory.CreateDirectory(args[0]).FullName,task+".json");
         if(File.Exists(path))throw new IOException("Use a fresh output directory");
@@ -46,6 +47,7 @@ internal static partial class Program
             "temperatures"=>Temperatures(),"fireplace" or "fireplace2"=>Fireplace(),"shear"=>Shear(),
             "price1" or "price2" or "price3"=>FireCosts(),"room1" or "room2" or "room3"=>FireHost(),
             "memory1" or "memory2"=>FireMemory(),
+            "riseProbe"=>RiseProbe(),
             "roles"=>Roles(),"meter"=>Meter(),"cost1" or "cost2" or "cost3"=>Costs(),
             "host1" or "host2" or "host3"=>Integrated(),"live1" or "live2"=>Live(),
             _=>throw new ArgumentException(task)};
