@@ -1,6 +1,6 @@
 # Logical water containers | research proposal
 
-Deferred after [Sandbox.6A-C](Sandbox.6A-C.md). No water solver or shared volume runtime. See the [design principles](../SpatialLab-Design-Principles.pdf), [fluid methods](ENVIRONMENTAL_FLUID_METHODS.md), [transport networks](ENVIRONMENTAL_TRANSPORT_NETWORK.md), [smoke proposals](ENVIRONMENTAL_SMOKE_RESEARCH.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+Deferred. The [connected reservoir comparison](ENVIRONMENTAL_TRANSPORT_NETWORK.md#emergent-reservoirs-and-moving-segments) covers pipes, shared finite supply and lakes feeding channels. Water still owns hydraulic eligibility, free volume, head, displacement, splitting and transfer. Test these against local movement before sharing storage. No water solver or shared volume runtime. See the [design principles](../SpatialLab-Design-Principles.pdf), [fluid methods](ENVIRONMENTAL_FLUID_METHODS.md), [transport networks](ENVIRONMENTAL_TRANSPORT_NETWORK.md), [smoke proposals](ENVIRONMENTAL_SMOKE_RESEARCH.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Hypothesis
 

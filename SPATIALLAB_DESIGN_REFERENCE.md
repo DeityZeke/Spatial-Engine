@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.5 · 2026-12-17
+**Revision:** 1.6 · 2026-12-17
 
-**Status:** Maintained principles through Sandbox.6B
+**Status:** Maintained principles through Sandbox.6C
 
 **Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
 
@@ -255,7 +255,43 @@ An omitted component should impose no mandatory per-cell storage, periodic polli
 
 **Capacity.** Distinguish live information, reusable space, temporary retention, historical readers and reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure repeated activation, long sleep and many independent regions before choosing a reclamation policy.
 
-The section above supplies the final page of the [maintained principles](SpatialLab-Design-Principles.pdf). The [build script](scripts/Update-DesignPrinciples.ps1) retains the [original source PDF](docs/sources/Design-Principles-original.pdf) with its content credentials separately. The expanded edition is a derivative. [Ventilation](docs/Sandbox.6B.md) restored one meter family while rebuilding over 21,000 contacts. Measure computational locality independently of shape. [Consolidation](docs/POST_SMOKE_CONSOLIDATION.md) will compare alternative layouts after the remaining smoke work.
+The section above supplies page 11 of the [maintained principles](SpatialLab-Design-Principles.pdf). The [build script](scripts/Update-DesignPrinciples.ps1) retains the [original source PDF](docs/sources/Design-Principles-original.pdf) with its content credentials separately. The expanded edition is a derivative. [Ventilation](docs/Sandbox.6B.md) restored one meter family while rebuilding over 21,000 contacts. Measure computational locality independently of shape. [Consolidation](docs/POST_SMOKE_CONSOLIDATION.md) will compare alternative layouts after the remaining smoke work.
+
+### 6.2.2 Reactive worlds and moving domains
+
+**Purpose.** Support a lightweight, persistent, reactive world in which independent systems produce complex, believable outcomes together. Use the simplest model that reproduces the important observable effects of physics at substantially reduced cost. Measure both cost and fidelity.
+
+**Acceptance.** Protect structure, state integrity and causal order. Set behavioral, temporal, visual and numerical accuracy for each consumer. Where useful compare a conventional gameplay approximation, the proposed model and a higher-fidelity physical or numerical reference on matched scenes.
+
+**Influence.** Let consumers read relevant spatial properties without knowing the producer. Wind can bend smoke. A conserved exchange also requires named donors, receivers, amounts, time and compatible boundaries. Avoid counting the same movement twice. Keep separate clocks and publications.
+
+**Identity.** A pointID remains a stable local address in its domain. Logical volume identity, backing storage and moving content have separate lifetimes. A volume can overlap different world addresses over time. A transform can move local voxel geometry without rewriting those voxels globally.
+
+**Motion.** Support static, expanding, contracting, translating, rotating and deforming volumes as research cases. Test splits, merges and nested independent domains. Treat coordinate parenting, overlap, ownership and physical attachment separately.
+
+**Queries.** Publish broad-phase bounds and transform with the geometry version. Find candidate domains in world space and sample in local coordinates. Transform directions as well as positions and account for changing gravity-relative orientation. Test edits, entry, exit and separation with held readers.
+
+**Transfers.** Define the transfer surface, frame, ownership transition and time for cross-domain exchange. Publish coherent revisions. Distinguish a mixed reservoir, an ordered segment, a moving distribution, a geometric domain and a propagating wind disturbance.
+
+**Integrated test.** A moving ship has local voxel rooms, heat and smoke, a damaged hull admitting water, a chimney discharging into exterior wind and weather, and nested cargo or vehicles. Require independent state and observable continuity across domain boundaries.
+
+These principles supply page 12. Moving domains remain future research. The [smoke experiment](docs/Sandbox.6C.md) tests optional influence. The [transport proposal](docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md#emergent-reservoirs-and-moving-segments) owns the future segment comparison. No general reaction framework is implied.
+
+#### Application inspirations and future tests
+
+These are user-supplied inspirations for original experiments. They imply no knowledge of proprietary implementations.
+
+| Inspiration | Observable test |
+|---|---|
+| Teardown | Excavate fine multi-material geometry locally. Verify separated voxel structures move independently. |
+| Space Engineers | Move object-local grids across large distances. Verify local simulation continues as structures connect or separate. |
+| Minecraft | Test simple addressing and low-cost local block rules for emergent interactions. |
+| Historical RedPower and BluePower-style mods | Build multiblock fluid or gas containers and pipes. Test competing inlets, outlets, connected reservoirs, steam, resources and electrical energy distribution. |
+| Valheim | Compare shelter and exposure under wind, wetness, heat and cold. Test smoke accumulation, ventilation and gameplay consequences. |
+| The Legend of Zelda: Tears of the Kingdom | Test dry vegetation ignition with wind and updrafts, freezing, melting and conduction across materials. Change region, elevation, weather and time. |
+| Physical simulations | Establish reference outcomes for heat transfer, fluid movement, atmospheric behavior, light propagation, material interaction, pressure, buoyancy and conservation. |
+
+Candidate causal chains include fire spreading as vegetation dries in wind, heat melting ice into water, electricity interacting with conductive water, smoke escaping in wind or attenuating light, rain increasing wetness outside shelter and fire driving upward air movement. Measure delay, consistency after edits, resource use and discrepancy from the intended outcome. Preserve separate authority for material properties and interacting fields.
 
 ### 6.3 Share mechanisms after demonstrated need
 

@@ -50,6 +50,12 @@ Compare conduction, moving heat, predictive refinement, smoke accumulation, cond
 
 This is arithmetic only. Boundary mapping, prediction, lookup, allocator slack, publication, temporary conversion and ownership are missing. Compare measured owners, peak storage, reactivation and many-region reclamation before drawing conclusions.
 
+### Preserve the 6B repair and 6C influence workloads
+
+Reproduce [6B](Sandbox.6B.md) from C3 at 1,024 s. Pulse a single .25 m roof tile at (−14,31,−14) for .025 s and close for 12 s. Four slab records in one meter family became 64 fine records. All 7,100 leaves participated and 21,816 contacts were reconstructed. Total through recondensation reached 43,452, with the restored group back in slab form at 1.5 s. Compare implicit connectivity and microvoxel candidates on the identical vertical profile, first transfer, post-close trajectory, cost of unrelated work and held observations. Keep continuous and reloaded owners separate. C3's contact allocation depended on the lifetime high-water mark. The 4 m dense exterior could cost as much as or more than the adaptive interior. Repeat with fixed local motion and varied empty height.
+
+[6C](Sandbox.6C.md) adds a prescribed lower stream, direct interception, vertical arch, raw environmental divergence and a balanced 1 m lift into .25 m smoke. Preserve the shear discrepancy. Audit repeated sampling and the reference to the scaling executable required to use its research-only projection. Compare the [future segment and reservoir proposals](ENVIRONMENTAL_TRANSPORT_NETWORK.md#emergent-reservoirs-and-moving-segments) only after consumer need and baseline review. Use [application scenarios and moving domains](../SPATIALLAB_DESIGN_REFERENCE.md#622-reactive-worlds-and-moving-domains) for API review.
+
 ## Consolidation.1E | Selection and cleanup
 
 Name fastest, lowest-memory and simplest adequate options per workload. Identify a general default, justified specializations, experimental paths and archival candidates. Mark superseded interfaces and preserve recoverable runnable snapshots, historical tests, data and commands. Separate production libraries, optional modules, experiments and benchmarks. Require demonstrated common needs from multiple consumers before proposing a universal framework.

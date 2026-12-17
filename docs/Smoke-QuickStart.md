@@ -1,5 +1,21 @@
 # Smoke laboratory
 
+## Wind and cross-drafts
+
+From the repository root run
+
+```powershell
+dotnet build tools/Spatial.Viewer -p:Optimize=true
+& 'D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe' --path tools/Spatial.Viewer --resolution 1440x930 -- --smoke --draft
+```
+
+Or select **Wind** at the upper left in Smoke Lab. **6B** returns to the ventilation workshop. Each preset, jump or sync change restores the scene, pauses, and selects prescribed W1 (Still starts off). **Wind** in the middle tab strip shows air over smoke. **Air only** hides concentration. Arrows indicate projected direction and saturate in length. Dots mark out-of-plane motion. Change the cut with the wheel. **Clean** hides controls until Esc. Use **Sources** for the original placement, flow, decay and camera controls. Keep the four-cell source inside chimney air.
+
+* Compare **Low draft**, **Near layer**, **Direct** and **Arch** after 12 s. Low draft loads the 1,024 s room, stops emission and opens west and east. Direct raises both ports. Arch prescribes a path rising into smoke and returning to the low outlet. Neither a door nor a window alone drives the prescribed stream. **Sealed** starts with both closed. Toggle West and East independently. **Reversal** flips after 12 s. Watch air even when the ceiling hardly moves.
+* Choose **Sync + W0** first for matched C0, C1, C3 without wind and C3 with the chosen input. Change the model after sync. W1 uses a prescribed stream, W2 a balanced carrier, D2/D4 raw environmental velocity consumed through W1. W2 and the raw adapters are available on meter-aligned opposing wall scenes. W1 indoor and W2 use the X component. Raw fields can accumulate artificial concentrations.
+* Compare **Still**, **Crosswind**, **Y bands**, **Smooth**, **Shear** and **Chimney**. Base speed scales the entire profile. Heading rotates in the XZ plane from +X. Rotate advances 3° at 10 Hz. Gust oscillates between 30% and 100% over 4 s. Manual Reverse changes velocity immediately. For the interrupted shaft test remove the source at 2 s. **Roof** loads the deep hatch with crosswind above it. Its Wind view shows the X projection over the exterior and the earlier measured transfer overlay.
+* For repeatable timings and exact updates see the [archived matched views](evidence/sandbox.6c/index.html) and [findings](Sandbox.6C.md). Captures use scripted stepping. The viewer displays the achieved rate separately from the requested rate.
+
 ## Ventilating an accumulated room
 
 Build as below and append `--vents` after `--smoke` for the C3 workshop. Or choose **Ventilation** in Smoke Lab. Switching from an incompatible legacy mode or legacy sync starts a fresh sealed workshop. C0 is dense, C1 cubic adaptive and C3 layered adaptive.

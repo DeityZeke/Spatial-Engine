@@ -2,6 +2,28 @@
 
 Deferred after [Sandbox.5D](Sandbox.5D.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
 
+## Emergent reservoirs and moving segments
+
+Future comparison after the remaining meaningful smoke work. [6B](Sandbox.6B.md) established that passive escape and resupply work without explicit reservoirs. [6C](Sandbox.6C.md) provides chimney arrival and cross-draft controls. Introduce a further representation only to reduce complete work or ownership, support long routes and connected supply, or address a demonstrated consumer blocker.
+
+**Emergence.** Start with ordinary local smoke rise, dispersion and optional wind. An owner may recognize connected compatible accumulation, measure variation and future demand, then promote it under explicit eligibility and hysteresis. A single logical reservoir can retain nonuniform vertical concentration, total quantity, membership, multiple source and outlet connections, boundary interfaces and detailed exceptions. Verify gradients, capacity, connectivity and inventory across growth, shrinkage, division, merging and dissolution back to local propagation. Compare promotion and reactivation costs with continued local movement.
+
+**Connected supply.** Treat each connection as independently changeable. Test two rooms sharing a passage, a chimney feeding an upper room, multiple fires supplying one layer, containers connected by pipes and a lake supplying a channel and downstream reservoir. Debit a shared finite donor once. Limit each transfer by physical support, available quantity, receiver capacity and rate. Track competing demand, transit time and inventory in flight. Invalidation must account for already moving content. Remote availability cannot be assumed instantaneous.
+
+**Ordered movement.** In a long chimney, compatible material might travel as variable-length intervals. Example lengths of .75, .25, .50, .75 and .25 m can be addressed by their endpoints. Store start, end, area, direction, speed, quantity, concentration or profile, inlet and outlet conditions, reference time, connectivity and applicable influences. Preserve identity and gaps as intervals stretch, shrink, split, merge or separate under intermittent input. Advance analytically to the next relevant event only with bounded error, causal dependencies and correct first and final arrivals.
+
+Mixing within a reservoir differs from order within a segment. Both differ from rigid domain motion, an independently moving distribution or the delay of a wind disturbance along a path. Smoke, water, electricity and wind require separate laws for conservation, velocity and transit. See [moving domains](../SPATIALLAB_DESIGN_REFERENCE.md#622-reactive-worlds-and-moving-domains) and [logical water containers](ENVIRONMENTAL_WATER_VOLUMES.md).
+
+| Future transport trial | Representation |
+|---|---|
+| T0 | Fine local propagation |
+| T1 | Adaptive cubic and layered transport |
+| T2 | Variable-length ordered segments |
+| T3 | Segments feeding connected reservoirs |
+| T4 | Analytical or event-driven advancement of eligible segments |
+
+Use 4, 16, 64 and 256 m chimneys with fixed compatible segment counts. Vary continuous and interrupted sources, multiple ports and emitters, obstruction in transit, branches, mergers, disconnection, reservoir formation and dissolution, and varying external influences. Measure end-to-end cost, representation overhead, sampling, transitions, conservation, local profiles, front timing, first and final arrivals. Include a fixed-length control as fragmentation grows. Reassess in [Consolidation.1D](POST_SMOKE_CONSOLIDATION.md#consolidation1d--environmental-storage).
+
 ## What should persist?
 
 1. **Geometry.** A connection's two half-open lattice addresses include domain, origin, depth, oriented face and subface footprint. Use publication identity to distinguish versions. Reuse [G0](PERSISTENT_WIND_PROPAGATION_GRAPH.md) route bounds, masks and unchanged stretches as possible geometry inputs. G0 records directional traversal and interaction. Its branching and recombination do not establish volume balance, residence times or reversible paths. A long corridor can skip intermediate geometry tests only while all relevant contacts, edits and consumer overlaps remain discoverable.
