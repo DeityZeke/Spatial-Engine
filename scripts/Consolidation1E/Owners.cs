@@ -118,6 +118,7 @@ static partial class Program
             case "detail":FineJobs();break;
             case "regional":Regional();break;
             case "queries":QueryJobs();break;
+            case "audit":Audit();break;
             case "checks":StateChecks();Differential();ReplacementChecks();break;
             case "changes":Singles();break;
             case "matrix":Matrix(false);break;
