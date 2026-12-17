@@ -9,6 +9,7 @@
     <Compile Include="../../scripts/Consolidation1CL/Layouts.cs" Link="ChunkLab/Layouts.cs" />
     <Compile Include="../../fixtures/Draft/*.cs" Link="Draft/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../docs/evidence/sandbox.6b/C*-*.br" LogicalName="%(Filename)%(Extension)" />
+    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
     <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
     <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
