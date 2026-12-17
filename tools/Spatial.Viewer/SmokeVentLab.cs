@@ -30,7 +30,7 @@ public partial class SmokeLab
     {
         if(i>=ports.Length)return default;
         var p=ports[i];
-        return new(p.U/4f,p.V/4f,p.Size/4f,(p.Face==Surface.Ceiling?1:2)*(IsOpen(i)?1:-1));
+        return new(p.U/4f,p.V/4f,p.Size/4f,(p.Face==Surface.Ceiling?1:p.Face==Surface.East?2:3)*(IsOpen(i)?1:-1));
     }
     Outlet SelectedFlow()
     {

@@ -11,6 +11,7 @@ uniform vec3 source;
 uniform bool emitting;
 uniform float extinction;
 uniform bool workshop;
+uniform bool chimney;
 uniform float light_gain;
 uniform vec4 port_a;
 uniform vec4 port_b;
@@ -18,7 +19,7 @@ uniform vec4 port_b;
 vec3 marker(vec3 c,vec3 ray,vec4 port) {
     if(port.w==0.)return c;
     bool top=abs(port.w)<1.5;
-    float t=top?(4.-eye.y)/(ray.y+.000001):(4.-eye.x)/(ray.x+.000001);
+    float t=top?(4.-eye.y)/(ray.y+.000001):((abs(port.w)>2.5?-4.:4.)-eye.x)/(ray.x+.000001);
     vec3 p=eye+t*ray;
     vec2 st=top?p.xz:vec2(p.y+4.,p.z);
     vec2 ed=abs(st-port.xy-port.z*.5);
@@ -80,11 +81,21 @@ void fragment(){
             if(trans<.004)break;
         }
         color=light+trans*backdrop;
+        if(chimney){
+            vec2 side=(vec2(1.)-eye.xz)*inv.xz;
+            vec2 other=(vec2(-1.)-eye.xz)*inv.xz;
+            vec2 near_s=min(side,other);
+            float t=max(near_s.x,near_s.y);
+            vec3 q=eye+t*ray;
+            if(t>0.&&t<=min(max(side.x,other.x),max(side.y,other.y))&&q.y<1.&&q.y>=-4.)
+                color=mix(color,vec3(.35,.62,.71),q.y>.92?.92:.16);
+        }
         if(emitting){
             float d=length(eye+ray*clamp(dot(source-eye,ray),start,end)-source);
             color+=vec3(1.,.52,.11)*exp(-12.*d)*(.4+.6*trans);
         }
     }
+    if(!workshop)color*=light_gain;
     if(workshop){
         color*=light_gain;
         float t=(4.-eye.y)*inv.y;
