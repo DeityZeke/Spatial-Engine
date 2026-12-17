@@ -122,6 +122,14 @@ internal static partial class Program
             case "portTime1" or "portTime2" or "portTime3": PortTime(args[1]);break;
             case "portFinal": PortFinal();break;
             case "portReport": PortReport();break;
+            case "roomChecks": RoomChecks();break;
+            case "roomSlab": RoomSlab();break;
+            case "roomAccuracy": RoomAccuracy();break;
+            case "roomTime1" or "roomTime2" or "roomTime3": RoomTime(args[1]);break;
+            case "roomReplay1" or "roomReplay2" or "roomReplay3": RoomReplay(args[1]);break;
+            case "roomMemory1" or "roomMemory2": RoomMemory(args[1]);break;
+            case "roomFaces": RoomFaces();break;
+            case "roomReport": RoomReport();break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;

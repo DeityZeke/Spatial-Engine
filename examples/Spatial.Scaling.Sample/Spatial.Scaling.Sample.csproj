@@ -4,6 +4,8 @@
     <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
     <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
     <Compile Include="../../fixtures/Downstream/*.cs" Link="Downstream/%(Filename)%(Extension)" />
+    <Compile Include="../../fixtures/ThermalSlab.cs" Link="ThermalSlab.cs" />
+    <Compile Include="../../fixtures/RefinementFixture.cs" Link="RefinementFixture.cs" />
     <Compile Include="../../fixtures/Scaling/*.cs" Link="Scaling/%(Filename)%(Extension)" />
     <Compile Include="../../fixtures/Refinement/Scenarios.cs" Link="Scenarios.cs" />
     <Compile Include="../../fixtures/Refinement/Footprints.cs" Link="Footprints.cs" />
