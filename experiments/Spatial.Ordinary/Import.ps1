@@ -21,7 +21,7 @@ $code=@(
     (Read-Section "$src/PartitionedRootDirectory.cs" 'internal enum RootDirectoryMode' '// Logical per-snapshot')
     (Read-Section $chunks 'internal enum EncodingPolicy' 'internal sealed partial class ChunkView').Replace('internal enum Travel','public enum Travel')
     (Read-Section $layout 'internal enum LocalOrder' 'internal sealed partial class ChunkWriter')
-    (Read-Section $layout 'internal sealed class QueryWork' 'internal sealed partial class ChunkView')
+    (Read-Section $layout 'internal sealed class QueryWork' 'internal sealed partial class ChunkView').Replace('unknown==null&&Exceptions==1','unknown==null&&Exceptions==1&&!Dense')
     'public sealed partial class Snapshot {'
     (Read-Section $chunks '    private static void Validate(' '    internal OccupiedCells Copy')
     (Read-Section $layout '    private (ulong bits,ulong gaps) Aligned(')
