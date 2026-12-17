@@ -43,7 +43,7 @@ internal static partial class Program
             foreach(var row in Rows(Data("room"+i)))
             {
                 bool extra=row.TryGetProperty("other",out var second);
-                hosts.Add(Csv(i,extra?second.ToString():S(row,"key"),extra?"scaling":S(row,"stage"),N(row,"ms"),N(row,"cpu"),N(row,"traffic"),N(row,"bind")*scale));
+                hosts.Add(Csv(i,extra?second.ToString():S(row,"key"),extra?"scaling":S(row,"stage"),N(row,"ms"),extra?"":N(row,"cpu"),N(row,"traffic"),extra?"":N(row,"bind")*scale));
             }
         }
         File.WriteAllLines(FileAt("costs.csv"),costs);
@@ -80,6 +80,13 @@ internal static partial class Program
         }
         File.WriteAllLines(FileAt("transport.csv"),results);
         File.WriteAllLines(FileAt("capture.csv"),efficiency);
+        foreach(var r in Rows(Data("riseProbe")))
+        {
+            string prefix=$"{S(r,"pos")},3,{N(r,"speed")},";
+            var archived=efficiency.Single(l=>l.StartsWith(prefix,StringComparison.Ordinal)).Split(',');
+            if(Math.Abs(double.Parse(archived[3])-N(r,"capture"))>1e-10||Math.Abs(double.Parse(archived[5])-N(r,"late"))>1e-10)
+                throw new InvalidDataException("Diagnostic drift");
+        }
         var frames=Load("rendered");
         if(frames.GetRawText()!=Load("headless").GetRawText())throw new InvalidDataException("Lab changed");
         var html=new StringBuilder("""
