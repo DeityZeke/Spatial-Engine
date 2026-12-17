@@ -63,8 +63,20 @@ public partial class LatticeViewer : Control
         var page = new VBoxContainer();
         page.AddThemeConstantOverride("separation", 14);
         margin.AddChild(page);
-        page.AddChild(MakeLabel("SpatialLab", 34, Text));
+        var heading=new HBoxContainer();
+        page.AddChild(heading);
+        heading.AddChild(MakeLabel("SpatialLab", 34, Text));
         page.AddChild(MakeLabel("Spatial index comparison and voxel traversal", 17, Muted));
+        var smoke=new Button{Text="Smoke lab",SizeFlagsHorizontal=SizeFlags.ShrinkEnd};
+        heading.AddChild(smoke);
+        void OpenSmoke()
+        {
+            var lab=new SmokeLab();
+            AddChild(lab);
+            lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
+        smoke.Pressed+=OpenSmoke;
+        if(OS.GetCmdlineUserArgs().Contains("--smoke")) Callable.From(OpenSmoke).CallDeferred();
         var sandboxButton = new Button { Text = "Open interactive sandbox", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         var shortcuts = new HBoxContainer();
         page.AddChild(shortcuts);
