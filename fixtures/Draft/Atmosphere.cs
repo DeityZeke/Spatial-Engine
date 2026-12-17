@@ -55,7 +55,7 @@ internal static class Atmosphere
     internal sealed class Local(object support,string kind,double speed,double degrees=0,int mask=3,
         double inlet=0,double[]? dense=null,int shelter=0)
         :SmokeDrift(support,Math.Abs(speed)*(kind switch{
-            "arch"=>4,"converge" or "diverge"=>2,"bands" or "smooth" or "shear" or "table"=>3,
+            "arch"=>4,"converge" or "diverge"=>2,"smooth" or "shear"=>6,"bands" or "table"=>3,
             _=>Math.Abs(Math.Cos(degrees*Math.PI/180))+Math.Abs(Math.Sin(degrees*Math.PI/180))}),inlet)
     {
         readonly double dx=Math.Cos(degrees*Math.PI/180)*speed,dz=Math.Sin(degrees*Math.PI/180)*speed;

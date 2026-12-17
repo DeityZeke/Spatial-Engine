@@ -36,7 +36,6 @@ internal static partial class Program
     {
         System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
         task=args[1];
-        
         string path=Path.Combine(Directory.CreateDirectory(args[0]).FullName,task+".json");
         if(File.Exists(path))throw new IOException("Use a fresh output directory");
         object data=task switch{
@@ -264,6 +263,7 @@ internal static partial class Program
         foreach(string name in new[]{"still","slow","constant","brisk","fast","strong","bands","smooth","shear",
             "reverse","pulses","shaftStill","shaft","shaftBands","shelter","exposed","upstream","hatchStill","hatch"})
         {
+            Console.WriteLine(name);
             bool shaft=name.StartsWith("shaft"),hatch=name.StartsWith("hatch");
             double strength=name switch{"still" or "shaftStill" or "hatchStill"=>0,"slow"=>.25,"brisk" or "hatch"=>2,"fast"=>4,"strong"=>8,_=>1};
             string kind=name switch{"bands" or "shaftBands"=>"bands","smooth" or "shear"=>name,"shelter"=>"lee","hatch"=>"roof",_=>"constant"};
