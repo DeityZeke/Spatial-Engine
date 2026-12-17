@@ -159,6 +159,9 @@ One word does not encode every component, every field value or every coverage st
 
 ## 5. Logical spatial language versus physical implementation
 
+**Derivable spatial information.** Regular arrangements imply dimensions, containment, addresses, neighbors, internal connections and possible traversal order. Derive these when measurement shows lower complete cost than explicit storage and upkeep. Keep explicit relationships where irregularity, movement, edits, exceptional connectivity or measured speed warrant them. Logical addressability, physical storage, simulation activity and publication are separate decisions.
+
+
 Keep these responsibilities conceptually distinct. They are not a requirement to build five abstraction layers or mandatory interfaces.
 
 ```text
