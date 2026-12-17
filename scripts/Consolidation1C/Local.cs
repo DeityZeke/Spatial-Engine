@@ -1,4 +1,4 @@
-using ChunkLab;
+﻿using ChunkLab;
 namespace Baseline;
 static partial class Program
 {
@@ -45,7 +45,7 @@ static partial class Program
                 if(threshold)
                 {
                     var b=view.Chunks!.Find(default);
-                    Log(new{kind="shape",scene,m,b.Kind,b.Bytes,b.Count,b.Exceptions});
+                    Log(new{kind="shape",scene,m,state=b.Kind,b.Bytes,b.Count,b.Exceptions});
                     continue;
                 }
                 foreach(var a in regions)
