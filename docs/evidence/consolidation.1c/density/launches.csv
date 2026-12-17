@@ -1,0 +1,3 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"density1","ok","0","1d787866303e6114b19ff594d131f316ae2f37b4","34426880","0.5149504","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""density"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1c\density/density1.jsonl"""
+"density2","ok","0","1d787866303e6114b19ff594d131f316ae2f37b4","31334400","0.4190288","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""density"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1c\density/density2.jsonl"""

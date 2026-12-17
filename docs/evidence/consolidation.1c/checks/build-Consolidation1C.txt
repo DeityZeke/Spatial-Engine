@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Release\net11.0\Spatial.Thermal.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Release\net11.0\Spatial.Wind.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Release\net11.0\Spatial.Reference.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Release\net11.0\Spatial.Flow.dll
+  Spatial.Smoke -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Smoke\bin\Release\net11.0\Spatial.Smoke.dll
+D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\Owners.cs(2,1): error CS8915: A global using directive must precede all non-global using directives. [D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\Chunks.csproj]
+
+Build FAILED.
+
+D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\Owners.cs(2,1): error CS8915: A global using directive must precede all non-global using directives. [D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\Chunks.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:00.72

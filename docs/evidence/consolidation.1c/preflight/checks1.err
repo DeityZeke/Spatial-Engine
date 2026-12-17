@@ -1,0 +1,13 @@
+Unhandled exception. System.InvalidOperationException: Members 'Kind' and 'kind' on type '<>f__AnonymousType4`7[System.String,System.String,System.String,System.String,System.Int32,System.UInt16,System.Int32]' cannot both bind with parameter 'kind' in the deserialization constructor.
+   at System.Text.Json.ThrowHelper.ThrowInvalidOperationException_MultiplePropertiesBindToConstructorParameters(Type parentType, String parameterName, String firstMatchName, String secondMatchName)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo.ConfigureConstructorParameters()
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo.Configure()
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo.<EnsureConfigured>g__ConfigureSynchronized|219_0()
+   at System.Text.Json.JsonSerializerOptions.GetTypeInfoInternal(Type type, Boolean ensureConfigured, Nullable`1 ensureNotNull, Boolean resolveIfMutable, Boolean fallBackToNearestAncestorType)
+   at System.Text.Json.JsonSerializerOptions.GetTypeInfoForRootType(Type type, Boolean fallBackToNearestAncestorType)
+   at System.Text.Json.JsonSerializerOptions.TryGetPolymorphicTypeInfoForRootType(Object rootValue, JsonTypeInfo& polymorphicTypeInfo)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Serialize(Utf8JsonWriter writer, T& rootValue, Object rootValueBoxed)
+   at System.Text.Json.JsonSerializer.WriteString[TValue](TValue& value, JsonTypeInfo`1 jsonTypeInfo)
+   at Baseline.Program.Local(Boolean threshold) in D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\Local.cs:line 48
+   at Baseline.Program.Register(String id) in D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\Owners.cs:line 73
+   at Baseline.Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1C\obj\Host.cs:line 36
