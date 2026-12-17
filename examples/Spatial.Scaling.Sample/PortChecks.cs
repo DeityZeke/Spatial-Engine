@@ -100,6 +100,13 @@ internal static partial class Program
 
             if(name=="Mixed")
             {
+                // The original fixed probe had no positive transfer. Keep x=-4,
+                // choose the strongest incoming face before any thermal injection.
+                var incoming=a.Rates.Where(f=>f.Axis==1 && f.B>=0 && f.Q>0 &&
+                    o.Heat.Center(f.A).X==-4.5).OrderByDescending(f=>f.Q).ThenBy(f=>f.A).First();
+                left=incoming.A;
+                heater=o.Heat.Center(left);
+                receive=o.Heat.Center(incoming.B);
                 var patch=new RefinedThermalField(coarse,o.World.Geometry,new(1000,0),new(4000,0));
                 var mapping=patch.LastWork;
                 var flux=o.Flux;
@@ -121,7 +128,7 @@ internal static partial class Program
                 var fine=new HeatExperiment(o.Heat.Scene,p=>p==heater?50:20);
                 fine.Field.Transport(a.Bind(fine),1,dt,20);
                 double measured=1000*(fine.Field.Celsius(left+1)-20);
-                Record("look ahead",new{initial,before=before.LeafCount,split=split.LeafCount,patch.Splits,patch.Merges,
+                Record("look ahead",new{heater,receive,incoming.Q,initial,before=before.LeafCount,split=split.LeafCount,patch.Splits,patch.Merges,
                     patch.SplitResidualJ,pre=pre.Limit,post=post.Limit,dt,expected,measured,step.ToReceiver,step.Transfers,
                     energy=after.Measure(),a.Samples,o.Builds,unknowns=a.Leaves.Count,mapping,work});
                 Check(expected>0 && Math.Abs(measured-step.ToReceiver)<=1e-7 && Math.Abs(expected-measured)<=1e-7 &&
