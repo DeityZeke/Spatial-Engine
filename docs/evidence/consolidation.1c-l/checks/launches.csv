@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"checks1","ok","0","167178b25714613be4b81585b18d61e768fddfc7","51363840","0.8230829","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1CL/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""checks"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1c-l\checks/checks1.jsonl"""
