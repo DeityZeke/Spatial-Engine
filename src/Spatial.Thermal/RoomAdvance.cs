@@ -49,12 +49,17 @@ internal sealed partial class RoomHeat
         // Parent-first traversal permits at most one level of retreat per update.
         foreach(var p in branches)
         {
+            if(Locality==2 && ((Site)p).Blocked && !local!.Reset) continue;
+            if(Work!=null) Work.Condensation++;
+            if(Locality==2) ((Site)p).Blocked=true;
+            if(halo!=null && p.H==minH*4 && halo.Contains(p.P)) {HeldSource++;continue;}
             var children=p.Children!;
             bool solid=children[0].Solid;
             double low=double.PositiveInfinity,high=double.NegativeInfinity,e=0;
             bool active=false;
             foreach(var c in children)
             {
+                if(Work!=null) Work.ChildChecks++;
                 if(c.Children!=null) { HeldNested++;goto Keep; }
                 if(c.Solid!=solid) { HeldMixed++;goto Keep; }
                 if(c.Source) { HeldSource++;goto Keep; }
@@ -64,9 +69,10 @@ internal sealed partial class RoomHeat
                 active|=c.Active;
             }
             if(high-low>.009) { HeldSpan++;goto Keep; }
-            if(Seconds-p.Born<2) { HeldYoung++;goto Keep; }
+            if(Seconds-p.Born<2) { HeldYoung++;if(Locality==2) ((Site)p).Blocked=false;goto Keep; }
             double mean=e/(Volume(p)*(solid?wall:air).VolumetricCapacity);
             MaxDisturbance=Math.Max(MaxDisturbance,Math.Max(high-mean,mean-low));
+            if(local!=null) foreach(Site c in children) Retire(c);
             p.Children=null;p.E=e;p.Solid=solid;p.Active=active;p.Pending=false;p.Source=false;
             count-=63;Merges++;dirty=true;
             if(Trace) Events.Add((p.P,p.H,"merge"));
@@ -93,6 +99,7 @@ internal sealed partial class RoomHeat
         {
             n.Active=delta[n.Slot]!=0;
             n.E+=delta[n.Slot];
+            if(Locality==2 && n.Active && ((Site)n).Parent is {} parent) parent.Blocked=false;
         }
         foreach(var (p,w) in heaters.Values)
         {
@@ -105,6 +112,7 @@ internal sealed partial class RoomHeat
         if(speed==0 || streams.Count==0) return;
         t=Start();
         foreach(var n in leaves) temp[n.Slot]=n.E/n.C;
+        if(Audit!=null) Audit(this,double.NegativeInfinity);
         foreach(var r in streams)
         {
             double e=(r.From<0?Reservoir-20:temp[r.From])*air.VolumetricCapacity*dt*speed*r.Q;
@@ -128,6 +136,7 @@ internal sealed partial class RoomHeat
             bool adaptive=mode>=3;
             long t=Start();
             bool input=false;
+            if(halo!=null && sourceChanged) EstablishHalo();
             foreach(var n in leaves) n.Source=false;
             foreach(var (p,w) in heaters.Values)
             {
@@ -152,12 +161,21 @@ internal sealed partial class RoomHeat
             if(adaptive)
             {
                 t=Start();
-                Predict(Math.Min(.1,Math.Min(Stable,remaining)));
+                double horizon=Math.Min(.1,Math.Min(Stable,remaining));
+                if(Locality==2) Eligibility(horizon);
+                else
+                {
+                    Predict(horizon);
+                    if(Work!=null) Work.Prediction+=count;
+                }
+                if(Audit!=null) Audit(this,horizon);
+                if(halo!=null) requests.Clear();
                 End(Phase.Predict,t);
                 if(mode==4) ApplyRequests();
             }
             LastStep=Math.Min(Stable,remaining);
             if(!(LastStep>0)) throw new ArithmeticException();
+            if(Audit!=null) Audit(this,-LastStep);
             Commit(LastStep);
             Seconds+=LastStep;remaining-=LastStep;
             if(!adaptive) continue;
@@ -167,6 +185,7 @@ internal sealed partial class RoomHeat
             Condense();
             End(Phase.Merge,t);
             Rebuild();
+            Audit?.Invoke(this,0);
         }
     }
 

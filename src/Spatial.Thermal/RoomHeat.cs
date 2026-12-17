@@ -5,7 +5,7 @@ namespace SpatialLab.Thermal;
 // Sandbox.5C only. A branch is an address container, never a heat owner.
 internal sealed partial class RoomHeat
 {
-    sealed class Node(RoomPoint p,int h,bool solid,double born)
+    class Node(RoomPoint p,int h,bool solid,double born)
     {
         internal readonly RoomPoint P=p;
         internal readonly int H=h;
@@ -46,10 +46,14 @@ internal sealed partial class RoomHeat
 
     internal RoomHeat(int candidate,RoomPoint min,RoomPoint max,OccupancyView occupancy,
         int finest=1,bool implicitAir=false,bool trace=false,ThermalMaterial? empty=null,
-        ThermalMaterial? solid=null,double start=20)
+        ThermalMaterial? solid=null,double start=20,int locality=0)
     {
         if(candidate is <0 or >4 || finest is not (1 or 4) || min.Block(16)!=min ||
             max.Block(16)!=max || !min.Inside(min,max) || !double.IsFinite(start)) throw new ArgumentException();
+        if(locality is <0 or >3 || locality!=0 && candidate!=4) throw new ArgumentException();
+        Locality=locality;
+        if(locality is 1 or 2) local=new();
+        if(locality==3) halo=[];
         lo=min;hi=max;mode=candidate;minH=finest;geometry=occupancy;Trace=trace;
         air=empty??new(1000,100);wall=solid??new(4000,0);
         air.Validate();wall.Validate();
@@ -91,7 +95,7 @@ internal sealed partial class RoomHeat
 
     void AddRoot(RoomPoint p,ulong mask)
     {
-        var n=new Node(p,16,mask==ulong.MaxValue,Seconds);
+        var n=Make(p,16,mask==ulong.MaxValue,null);
         roots.Add(p,n);
         if(++count>160000) throw new InvalidOperationException("Leaf cap");
         dirty=true;
@@ -112,6 +116,7 @@ internal sealed partial class RoomHeat
         if(background) throw new InvalidOperationException("Implicit fixture requires unchanged air");
         var masks=roots.Values.Select(n=>(n,mask:MaterialMask(next,n.P))).ToArray();
         flow=null;geometry=next;
+        if(local!=null) foreach(var n in leaves) Retire((Site)n);
         foreach(var (root,mask) in masks)
         {
             if(root.Children==null && mask!=0 && mask!=ulong.MaxValue) Split(root,"material");
@@ -149,10 +154,14 @@ internal sealed partial class RoomHeat
     {
         if(n.Children!=null || n.H<=minH || count+63>160000) throw new InvalidOperationException("Invalid split");
         int h=n.H/4;
+        if(local!=null) Retire((Site)n);
         n.Children=new Node[64];
         for(int i=0;i<64;i++)
-            n.Children[i]=new(n.P.Offset(i%4*h,i/4%4*h,i/16*h),h,n.Solid,Seconds)
-                {E=n.E/64,Active=n.Active,Source=n.Source};
+        {
+            var c=Make(n.P.Offset(i%4*h,i/4%4*h,i/16*h),h,n.Solid,n);
+            c.E=n.E/64;c.Active=n.Active;c.Source=n.Source;
+            n.Children[i]=c;
+        }
         n.E=0;n.Born=Seconds;
         count+=63;dirty=true;
         switch(reason)
@@ -175,9 +184,15 @@ internal sealed partial class RoomHeat
     internal void Heater(long id,RoomPoint p,double watts)
     {
         if(!double.IsFinite(watts) || watts<0 || watts>1e9 || Find(p)==null) throw new ArgumentException();
+        if(!heaters.TryGetValue(id,out var old) || old.P!=p || (old.W>0)!=(watts>0)) SourceEvent();
         heaters[id]=(p,watts);
     }
-    internal bool Remove(long id)=>heaters.Remove(id);
+    internal bool Remove(long id)
+    {
+        if(!heaters.Remove(id)) return false;
+        SourceEvent();
+        return true;
+    }
     internal RoomView Publish()
     {
         var data=new RoomCell[count];

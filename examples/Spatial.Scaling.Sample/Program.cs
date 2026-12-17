@@ -130,6 +130,13 @@ internal static partial class Program
             case "roomMemory1" or "roomMemory2": RoomMemory(args[1]);break;
             case "roomFaces": RoomFaces();break;
             case "roomReport": RoomReport();break;
+            case "localExact": LocalExact();LocalChurn();break;
+            case "localChurn": LocalChurn();break;
+            case "localPolicy": LocalPolicy();break;
+            case "localTime1" or "localTime2" or "localTime3": LocalTime(args[1]);break;
+            case "localScale1" or "localScale2": LocalScale(args[1]);break;
+            case "localAir1" or "localAir2": LocalAir(args[1]);break;
+            case "localReport": LocalReport();break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;

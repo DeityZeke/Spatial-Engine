@@ -11,9 +11,9 @@ internal static class HeaterRoom
     internal static readonly RoomPoint First=new(3,3,3),Second=new(20,4,4),End=new(32,32,32);
     internal static readonly OccupancyView Empty=new ThermalGeometry().Acquire();
 
-    internal static RoomHeat Create(int mode,bool trace=false,ThermalMaterial? material=null)
+    internal static RoomHeat Create(int mode,bool trace=false,ThermalMaterial? material=null,int locality=0)
     {
-        var h=new RoomHeat(mode,default,End,Empty,trace:trace,empty:material);
+        var h=new RoomHeat(mode,default,End,Empty,trace:trace,empty:material,locality:locality);
         if(mode==2)
         {
             Halo(h,First);Halo(h,Second);
@@ -61,11 +61,11 @@ internal static class HeaterRoom
         checked((int)g.Origin.Z+i/g.Width/g.Height)*4);
     internal static RoomFlow Adapt(PortAir air)=>new(air.Geometry,4,air.Rates.Select(r=>
         new RoomRoute(At(air.Domain,r.A),r.B<0?default:At(air.Domain,r.B),r.Q,r.B<0)));
-    internal static RoomHeat ChannelHeat(PortAir air,int mode=4,bool trace=true,double start=20)
+    internal static RoomHeat ChannelHeat(PortAir air,int mode=4,bool trace=true,double start=20,int locality=0)
     {
         int extent=air.Domain.Width*2;
         var heat=new RoomHeat(mode,new(-extent,-16,-16),new(extent,16,16),air.Geometry,4,
-            trace:trace,start:start){Reservoir=start};
+            trace:trace,start:start,locality:locality){Reservoir=start};
         if(mode==2)
             for(int x=-32;x<=16;x+=16) heat.Refine(new(x,0,0),4);
         return heat;

@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace SpatialLab.Thermal;
 
 internal sealed partial class RoomHeat
@@ -40,7 +42,12 @@ internal sealed partial class RoomHeat
         {
             temp=new double[count];delta=new double[count];
         }
-        foreach(var a in leaves)
+        if(local!=null)
+        {
+            if(Trace && Work!=null) Work.IndexTicks+=Stopwatch.GetTimestamp()-t;
+            Repair();
+        }
+        else foreach(var a in leaves)
         for(int axis=0;axis<3;axis++)
         for(int sign=-1;sign<=1;sign+=2)
         {
@@ -50,6 +57,19 @@ internal sealed partial class RoomHeat
             double g=a.K==0 || b.K==0 ? 0 : (a.H*a.H/16d)/(a.H/(8*a.K)+b.H/(8*b.K));
             contacts.Add(new(a.Slot,b.Slot,g));
             a.Sum+=g;b.Sum+=g;
+        }
+        if(Trace && Work!=null)
+        {
+            Work.Global+=count;
+            Work.Stability+=count;
+            Work.Packed+=contacts.Count;
+            if(local==null)
+            {
+                Work.Probes+=6L*count;
+                Work.Removed+=Work.Prior;
+                Work.Created+=contacts.Count;
+                Work.Prior=contacts.Count;
+            }
         }
         Rebuilds++;
         End(Phase.Connect,t);
@@ -76,6 +96,7 @@ internal sealed partial class RoomHeat
             flow=observation;
             Map();
         }
+        if(local!=null) local.Reset=true;
         speed=strength;
     }
 
@@ -87,6 +108,7 @@ internal sealed partial class RoomHeat
         if(flow!=null)
         {
             Bindings++;
+            if(Trace && Work!=null) Work.Routes+=flow.Routes.Length;
             foreach(var r in flow.Routes)
             {
                 int a=Find(r.A)!.Slot,b=r.Exterior?-1:Find(r.B)!.Slot;

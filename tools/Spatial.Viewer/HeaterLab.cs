@@ -14,6 +14,12 @@ public partial class HeaterLab : Control
     RoomPoint heater;
     bool on,placed,playing,testing;
     int mode=4,wind,slice,tick,rate=1,power=800;
+    int locality;
+    bool network;
+    readonly HashSet<(RoomPoint P,int H)> considered=[];
+    HashSet<RoomHeat.Identity> live=[],retired=[],added=[];
+    long maintenance,priorPrediction;
+    static readonly string[] LocalNames=["L0   Full","L1   Local","L2   Eligibility","L3   Halo"];
     long splits,merges;
     double clock,cost;
     readonly List<(Rect2,Action)> buttons=[];
@@ -35,7 +41,11 @@ public partial class HeaterLab : Control
     {
         air=wind==2?Channel(32):null;
         flow=air!=null?Adapt(air):wind==1?Circuit():null;
-        h=air!=null?ChannelHeat(air,mode):Create(mode,true);
+        if(mode!=4) locality=0;
+        h=air!=null?ChannelHeat(air,mode,locality:locality):Create(mode,true,locality:locality);
+        live=h.Identities().ToHashSet();retired.Clear();added.Clear();considered.Clear();
+        maintenance=0;
+        h.Work=new();
         h.Bind(flow,1);
         heater=air==null?First:new(-22,2,2);
         slice=heater.Y;placed=true;on=playing=false;
@@ -52,9 +62,27 @@ public partial class HeaterLab : Control
     void Step()
     {
         if(tick>=3600) { playing=false;return; }
+        considered.Clear();
+        h.Work=new(){Prior=h.Contacts};
+        priorPrediction=0;
+        h.Audit=network?(field,dt)=>{
+            if(dt<=0) return;
+            field.InspectPrediction(considered,field.Work!.Prediction-priorPrediction==field.Count);
+            priorPrediction=field.Work.Prediction;
+        }:null;
+        long before=h.Ticks[(int)RoomHeat.Phase.Connect];
         long s=h.SourceSplits+h.TransferSplits,m=h.Merges,t=Stopwatch.GetTimestamp();
         h.Advance(.1);
         cost=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
+        maintenance=h.Ticks[(int)RoomHeat.Phase.Connect]-before+h.Work.RetireTicks;
+        retired.Clear();added.Clear();
+        if(h.Work.Packed!=0)
+        {
+            var next=h.Identities().ToHashSet();
+            retired=live.Except(next).ToHashSet();
+            added=next.Except(live).ToHashSet();
+            live=next;
+        }
         splits=h.SourceSplits+h.TransferSplits-s;merges=h.Merges-m;
         tick++;
         QueueRedraw();
@@ -98,13 +126,23 @@ public partial class HeaterLab : Control
         DrawLine(b,b-d.Rotated(.55f)*6,ink,2);
         DrawLine(b,b-d.Rotated(-.55f)*6,ink,2);
     }
+    void Connections(IEnumerable<RoomHeat.Identity> edges,Color color,float width)
+    {
+        foreach(var e in edges)
+        {
+            if(!InSlice(e.P,e.H) || !InSlice(e.Q,e.K)) continue;
+            var a=Clip(574,e.P,e.H).GetCenter();
+            var b=Clip(574,e.Q,e.K).GetCenter();
+            DrawLine(a,b,color,width);
+        }
+    }
     public override void _Draw()
     {
         if(h==null) return;
         buttons.Clear();
         DrawRect(new(Vector2.Zero,Size),bg);
-        Text(32,35,"SPATIALLAB    /    5C     •     HEATER ROOM",16,mint);
-        Text(32,74,$"{h.Seconds:F1} s     /     {Strategies[mode]}     /     {Winds[wind]}",26);
+        Text(32,35,"SPATIALLAB    /    5C-L   •     HEATER ROOM",16,mint);
+        Text(32,74,$"{h.Seconds:F1} s     /     {(mode==4?LocalNames[locality]:Strategies[mode])}     /     {Winds[wind]}",26);
         Button(577,28,95,playing?"Pause":"Play",()=>playing=!playing,playing);
         Button(681,28,100,"+ 0.1 s",()=>{playing=false;Step();});
         Button(790,28,101,$"Rate  {rate}×",()=>rate=rate==16?1:rate*2);
@@ -114,8 +152,8 @@ public partial class HeaterLab : Control
         Button(1280,28,126,"Back",()=>{if(Standalone) GetParent().QueueFree();else QueueFree();});
         Text(32,116,"TEMPERATURE     /     click to place or move",17);
         Text(32,146,$"XZ slice     Y = {(slice+.5)/4:F3} m     •     X from {West/4} to {West/4+8} m",16,muted);
-        Text(574,116,air==null?"ACTIVITY     /     refinement":"AIR     /     independent ownership",17);
-        Text(574,146,air==null?"Teal cells exchanged heat in the last step":"Teal outlines mark air volumes. Arrows show flow.",16,muted);
+        Text(574,116,network?"CONTACTS    /    in-plane links":air==null?"ACTIVITY     /     refinement":"AIR     /     independent ownership",17);
+        Text(574,146,network?"Gray preserved    •    mint new    •    pink retired":air==null?"Teal cells exchanged heat in the last step":"Teal outlines mark air volumes. Arrows show flow.",16,muted);
 
         var v=h.Publish();
         var stone=new Color("566272");
@@ -129,13 +167,21 @@ public partial class HeaterLab : Control
             DrawRect(r,c.Solid?stone:c.Active?new Color("166275"):new Color("10283e"));
             if(air==null) DrawRect(r,new Color("3a8190"),false,1);
         }
-        if(air!=null)
+        if(network)
+        {
+            Connections(live.Where(e=>!added.Contains(e)),new Color("81a5be"),1);
+            Connections(retired,pink,3);
+            Connections(added,mint,2);
+            foreach(var (p,size) in considered)
+                if(InSlice(p,size)) DrawCircle(Clip(574,p,size).GetCenter(),2,gold);
+        }
+        else if(air!=null)
             foreach(var leaf in air.Leaves)
             {
                 var p=At(air.Domain,leaf.Cell);
                 if(InSlice(p,leaf.Width*4)) DrawRect(Clip(574,p,leaf.Width*4),mint,false,2);
             }
-        if(flow!=null)
+        if(!network && flow!=null)
         foreach(var r in flow.Routes)
         {
             int size=flow.Pitch;
@@ -145,7 +191,7 @@ public partial class HeaterLab : Control
             if(r.Rate<0) (a,b)=(b,a);
             Arrow(a,a.Lerp(b,.78f));
         }
-        int panel=air==null?574:32;
+        int panel=network?32:air==null?574:32;
         foreach(var (p,size,kind) in h.Events)
             if(InSlice(p,size)) DrawRect(Clip(panel,p,size).Grow(-2),kind=="merge"?pink:kind=="hold"?blue:mint,false,kind=="hold"?1:3);
         var pending=h.Preview(.1);
@@ -198,9 +244,16 @@ public partial class HeaterLab : Control
             int w=i;
             Button(914+i*140,784,132,Winds[i],()=>{wind=w;Reset();},wind==i);
         }
-        Text(32,868,"The heater starts off. Move it while running or pause and step. Click the wattage to cycle power. Strategy and flow changes restart the experiment.",17);
-        Text(32,901,air==null?"Insulated 8 m cube   /   synthetic coefficients   /   positive X right, positive Z down   /   arrows show prescribed circulation when selected.":
-            "Window into the 32 m channel   /   minimum heat width 1 m   /   grey walls are sealed   /   counters cover the entire channel.",16,muted);
+        for(int i=0;i<4;i++)
+        {
+            int k=i;
+            Button(32+i*134,841,126,LocalNames[i],()=>{mode=4;locality=k;Reset();},mode==4 && i==locality);
+        }
+        Button(577,841,163,network?"Show activity":"Show contacts",()=>network=!network,network);
+        var work=h.Work!;
+        Text(761,863,$"Kept {live.Count-added.Count}    New {added.Count}    Retired {retired.Count}    Built {work.Created}    Repair {maintenance*1000d/Stopwatch.Frequency:F3} ms",15,mint);
+        Text(32,908,network?"Gold dots mark prediction checks. Blue boxes at left mark held branches.":"Turn on, then play or step. Click the left slice to move the source.",15,muted);
+        Text(761,908,$"Unchanged slots visited {work.Global-work.NewSites}    Prediction {work.Prediction}    Merge checks {work.Condensation}",15,muted);
     }
 
     async void Verify(string path)
@@ -210,8 +263,10 @@ public partial class HeaterLab : Control
             bool rendered=DisplayServer.GetName()!="headless";
             string name=rendered?"rendered":"headless";
             List<object> frames=[];
-            foreach(var (w,m,n,label) in new[]{(0,4,12,"predict"),(0,3,18,"react"),(1,2,30,"loop"),(2,4,40,"channel")})
+            foreach(var (w,m,n,label) in new[]{(0,4,12,"predict"),(0,3,18,"react"),(1,2,30,"loop"),(2,4,40,"channel"),(0,4,13,"links"),(0,4,13,"dirty"),(0,4,21,"halo")})
             {
+                locality=label switch{"links"=>1,"dirty"=>2,"halo"=>3,_=>0};
+                network=locality!=0;
                 wind=w;mode=m;Reset();
                 if(w==0 && m==4 && h.Count!=8) throw new ArithmeticException();
                 on=true;UpdateSource();
