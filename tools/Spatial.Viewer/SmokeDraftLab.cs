@@ -155,8 +155,12 @@ public partial class SmokeLab
             ButtonAt(32,604,124,"Jump 128",()=>DraftStart(scene,128));
             ButtonAt(162,604,124,"Jump 1024",()=>DraftStart(scene));
         }
+        if(scene=="hatch")LabelAt(32,670,"Upper air   /   X projection",15,sub);
+        else
+        {
         ButtonAt(32,650,124,"Air only",()=>{onlyAir=!onlyAir;layer=7;},onlyAir);
         ButtonAt(162,650,124,horizontal?"Plan":"Section",()=>{horizontal=!horizontal;layer=7;});
+        }
         ButtonAt(32,690,254,compare?"Exit sync  •  reset":"Sync + W0   •   reset",()=>{
             compare=!compare;DraftStart(scene);layer=compare?6:0;},compare);
         Adjust(734,$"Opacity   {opacity:F2}",d=>opacity=Math.Clamp(opacity+.02f*d,.01f,2));
@@ -167,7 +171,7 @@ public partial class SmokeLab
     void DraftInfo()
     {
         LabelAt(1106,747,$"{(windOn?provider:"W0")}    /    {actualSpeed:F2}    •    {angle:F0}°",17,mint);
-        LabelAt(1106,776,$"Step samples   {f.Samples:N0} total",15,sub);
+        LabelAt(1106,776,$"Face samples   {f.Samples:N0} total",15,sub);
         if(WallScene)
         {
             double west=0,east=0;
@@ -186,6 +190,23 @@ public partial class SmokeLab
     }
     void DraftVectors()
     {
+        if(scene=="hatch")
+        {
+            SupplyDiagram();
+            if(f.Drift is {} air)
+                for(int j=0;j<4;j++)for(int i=0;i<8;i++)
+                {
+                    Site p=new(i*4-16,32+4*j,0);
+                    Vector2 dir=new((float)air.Normal(p,0,1,1),0);
+                    if(dir.Length()<.01f)continue;
+                    Vector2 at=new(370+i*52,370-j*52),s=dir.Normalized();
+                    DrawLine(at-s*16,at+s*16,panel,5);
+                    DrawLine(at-s*16,at+s*16,mint,2);
+                    DrawLine(at+s*16,at+s*10+Vector2.Up*4,mint,2);
+                    DrawLine(at+s*16,at+s*10+Vector2.Down*4,mint,2);
+                }
+            return;
+        }
         if(!onlyAir)Slice(v,X,Y,S,1);
         else foreach(var cell in v.Cells)
         {
@@ -200,7 +221,13 @@ public partial class SmokeLab
             Site p=horizontal?new(i-16,slice,j-16):new(i-16,j,slice-16);
             if(v.Read(p,out _)!=Coverage.Air)continue;
             Vector2 vel=new((float)flow.Normal(p,0,1,1),-(float)flow.Normal(p,horizontal?2:1,1,1));
-            float length=vel.Length();if(length<.002f)continue;
+            float length=vel.Length();
+            if(length<.002f)
+            {
+                double normal=flow.Normal(p,horizontal?1:2,1,1);
+                if(Math.Abs(normal)>.002)DrawCircle(new(X+i*S,Y+(32-j)*S),4,normal>0?mint:amber);
+                continue;
+            }
             Vector2 dir=vel/length,mid=new(X+i*S,Y+(32-j)*S);
             Vector2 b=mid+dir*(float)(18*length/(.6+length)),a=2*mid-b;
             foreach(float weight in new[]{5f,2.5f})

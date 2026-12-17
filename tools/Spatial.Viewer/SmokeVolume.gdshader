@@ -11,6 +11,7 @@ uniform vec3 source;
 uniform bool emitting;
 uniform float extinction;
 uniform bool workshop;
+uniform bool wall_ports;
 uniform bool chimney;
 uniform float light_gain;
 uniform vec4 port_a;
@@ -104,5 +105,6 @@ void fragment(){
         if(roof&&t>0.&&rim<=4.&&rim>3.955)color=mix(color,vec3(.42,.69,.79),.82);
         color=marker(marker(color,ray,port_a),ray,port_b);
     }
+    if(wall_ports)color=marker(marker(color,ray,port_a),ray,port_b);
     COLOR=vec4(color,1.);
 }

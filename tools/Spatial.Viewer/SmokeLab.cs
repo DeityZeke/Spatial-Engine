@@ -187,6 +187,7 @@ public partial class SmokeLab:Control
             surface.SetData(32,1536,false,Image.Format.Rf,pixels);texture.Update(surface);upload=false;
         }
         var e=sources.GetValueOrDefault(selected);
+        fog.SetShaderParameter("wall_ports",draft&&WallScene);
         fog.SetShaderParameter("chimney",draft&&scene=="shaft");
         fog.SetShaderParameter("workshop",workshop&&(!draft||scene=="hatch"));
         fog.SetShaderParameter("light_gain",workshop?exposure:1f);
@@ -466,6 +467,7 @@ public partial class SmokeLab:Control
         if(layer==0)Volume();
         else if(layer==2&&wire3d)Wire();
         else if(layer==7){if(draft)DraftVectors();else SupplyDiagram();}
+        else if(layer==1&&draft&&scene=="hatch")SupplyDiagram();
         else if(layer==6)
         {
             if(!compare)ButtonAt(X+188,Y+342,360,"Start synchronized run  •  reset all",()=>{compare=true;if(draft){DraftStart(scene);layer=6;}else {lane=1;ResetLab();}},true);
