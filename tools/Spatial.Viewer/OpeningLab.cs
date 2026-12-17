@@ -16,6 +16,7 @@ public partial class OpeningLab : Control
     {
         MouseFilter=MouseFilterEnum.Stop;
         Reset();
+        if(OS.GetCmdlineUserArgs().Contains("--transport")) OpenTransfers();
         string? path=OS.GetCmdlineUserArgs().FirstOrDefault(a=>a.StartsWith("--opening-check="))?.Split('=',2)[1];
         if(path!=null) { testing=true;Callable.From(()=>Verify(path)).CallDeferred(); }
     }
@@ -55,13 +56,14 @@ public partial class OpeningLab : Control
     {
         if(!playing || testing) return;
         clock+=delta;
-        if(clock>=.2){clock-=.2;Step();}
+        if(clock>=.2){clock-=.2;if(transport) MoveHeat();else Step();}
     }
     public override void _GuiInput(InputEvent ev)
     {
         if(testing || ev is not InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left} click) return;
         foreach(var (rect,action) in buttons)
             if(rect.HasPoint(click.Position)){action();QueueRedraw();return;}
+        if(transport) PickConnection(click.Position);
     }
     void Caption(int x,int y,string text,int size=17,Color? color=null)=>
         DrawString(ThemeDB.FallbackFont,new(x,y),text,HorizontalAlignment.Left,-1,size,color??ink);
@@ -78,6 +80,8 @@ public partial class OpeningLab : Control
         if(mixed==null) return;
         buttons.Clear();
         DrawRect(new(Vector2.Zero,Size),new Color("091626"));
+        if(transport){DrawTransfers();return;}
+        Command(788,"Transfers",OpenTransfers);
         Caption(50,36,"SPATIALLAB    /    5B     •     INDEPENDENT AIR AND HEAT",15,mint);
         Caption(50,77,Stage,27);
         Command(910,playing?"Pause":"Play",()=>{if(tick==50) Reset();playing=!playing;});
@@ -160,5 +164,5 @@ public partial class OpeningLab : Control
         }
         catch(Exception ex){GD.PushError(ex.ToString());GetTree().Quit(1);}
     }
-    public override void _ExitTree(){if(testing) GD.Print("OPENING EXIT");}
+    public override void _ExitTree(){if(testing) GD.Print(transport?"TRANSPORT EXIT":"OPENING EXIT");}
 }

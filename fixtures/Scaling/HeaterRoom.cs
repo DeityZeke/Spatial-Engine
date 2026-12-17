@@ -47,14 +47,19 @@ internal static class HeaterRoom
         return new(Empty,1,routes);
     }
 
-    internal static PortAir Channel(int width)
+    internal static PortAir Channel(int width,int method=0)
+    {
+        return new(ChannelScene(width),new(new(-width/2,-4,-4),width,8,8),1,true,transfer:method);
+    }
+
+    internal static WebCase ChannelScene(int width)
     {
         var world=new WindScene(new(-4,-4,8,8,width,1){Inlet=-width/2},1,4);
         for(int y=-4;y<4;y++)
         for(int z=-4;z<4;z++)
             if(y!=0 || z!=0) world.World.StageCell(new(0,y,z),true);
         world.Publish();
-        return new(WebCase.Scene("port",world,true),new(new(-width/2,-4,-4),width,8,8),1,true);
+        return WebCase.Scene("port",world,true);
     }
     internal static RoomPoint At(ThermalGrid g,int i)=>new(
         checked((int)g.Origin.X+i%g.Width)*4,checked((int)g.Origin.Y+i/g.Width%g.Height)*4,

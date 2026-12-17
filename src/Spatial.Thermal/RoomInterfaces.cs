@@ -84,15 +84,16 @@ internal sealed partial class RoomHeat
         {
             if(observation!=null)
             {
-                if(background || !geometry.SharesPublicationWith(observation.Geometry) ||
+                if(observation.Bounds is {} box && (box.Min!=lo || box.Max!=hi) || background!=observation.ClosedIsland || !geometry.SharesPublicationWith(observation.Geometry) ||
                     observation.Pitch>minH || observation.Pitch is not (1 or 4))
                     throw new InvalidOperationException("Incompatible airflow");
                 foreach(var r in observation.Routes)
                 {
-                    if(!double.IsFinite(r.Rate) || Find(r.A) is not {Solid:false} ||
+                    if(background && r.Exterior || !double.IsFinite(r.Rate) || Find(r.A) is not {Solid:false} ||
                         !r.Exterior && Find(r.B) is not {Solid:false}) throw new InvalidOperationException("Blocked route");
                 }
             }
+            endpoints=null;
             flow=observation;
             Map();
         }
@@ -109,7 +110,8 @@ internal sealed partial class RoomHeat
         {
             Bindings++;
             if(Trace && Work!=null) Work.Routes+=flow.Routes.Length;
-            foreach(var r in flow.Routes)
+            if(flow.Supply!=null) MapSupplied(flow);
+            else foreach(var r in flow.Routes)
             {
                 int a=Find(r.A)!.Slot,b=r.Exterior?-1:Find(r.B)!.Slot;
                 if(a==b) continue;

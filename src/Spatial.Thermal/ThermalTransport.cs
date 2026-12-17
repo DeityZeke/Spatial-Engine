@@ -9,6 +9,25 @@ internal sealed class AirFlux
 {
     internal readonly ThermalMap Map;
     internal readonly AirFace[] Active;
+    internal readonly int Used;
+    internal ReadOnlySpan<AirFace> Faces=>Active.AsSpan(0,Used);
+
+    // Final consumer-owned buffer. No duplicate builder list for a dense sink.
+    internal AirFlux(ThermalMap map,AirFace[] owned,int used,int inspected)
+    {
+        Map=map;Active=owned;Used=used;Inspected=inspected;
+        long t=Stopwatch.GetTimestamp();
+        var outgoing=new double[map.Capacity.Length];
+        foreach(var f in Faces)
+        {
+            if(map.Occupied[f.A] || f.B>=0 && map.Occupied[f.B] ||
+               !double.IsFinite(f.Q) || Math.Abs(f.Axis) is <1 or >3) throw new ArgumentException();
+            if(f.Q>0) outgoing[f.A]+=f.Q;
+            if(f.Q<0 && f.B>=0) outgoing[f.B]-=f.Q;
+        }
+        foreach(double rate in outgoing) MaxOut=Math.Max(MaxOut,rate);
+        LimitTicks=Stopwatch.GetTimestamp()-t;
+    }
     internal readonly double MaxOut;
     internal readonly int Inspected, Iterations;
     internal readonly double CorrectionSquared;
@@ -25,6 +44,7 @@ internal sealed class AirFlux
                 throw new ArgumentException("Invalid air interface.");
         if (correct) (Iterations, CorrectionSquared) = Project(faces,n);
         Active = faces.FindAll(f => f.Q != 0).ToArray();
+        Used=Active.Length;
         long start = Stopwatch.GetTimestamp();
         var outgoing = new double[n];
         foreach (var f in Active)
@@ -121,7 +141,7 @@ public sealed partial class ThermalField
         double bound = Limit(flux,speed);
         if (!(seconds >= 0 && double.IsFinite(seconds+SimulationSeconds) && outside >= -273.15 &&
             double.IsFinite(outside) && double.IsFinite(reference))) throw new ArgumentOutOfRangeException();
-        if (speed == 0 || flux.Active.Length == 0 || seconds == 0) return Advance(seconds,work?.Thermal);
+        if (speed == 0 || flux.Used == 0 || seconds == 0) return Advance(seconds,work?.Thermal);
         double count = Math.Ceiling(seconds/bound);
         if (!(count >= 1 && count <= MaxSubsteps)) throw new ArgumentOutOfRangeException(nameof(seconds));
         int steps = (int)count;
@@ -136,7 +156,7 @@ public sealed partial class ThermalField
             if (Advance(dt,work?.Thermal) != 1) throw new ArithmeticException("Inconsistent split.");
             if (work != null) start = Stopwatch.GetTimestamp();
             _current.CopyTo(_next,0);
-            foreach (var f in flux.Active)
+            foreach (var f in flux.Faces)
             {
                 double volume = f.Q*speed*dt;
                 int donor = volume > 0 ? f.A : f.B;

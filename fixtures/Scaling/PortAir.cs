@@ -8,7 +8,7 @@ namespace SpatialLab.Scaling;
 
 // Thermal-independent air partition on the published one-metre lattice.
 // Only the lift and its address map have a slot at every fine cell.
-internal sealed class PortAir
+internal sealed partial class PortAir
 {
     internal readonly record struct Leaf(int Cell,int Width,Vector3 Velocity);
     readonly record struct Tile(int Cell,int Axis,int Width);
@@ -32,7 +32,7 @@ internal sealed class PortAir
     static readonly Local[] LocalLinks=LocalFaces();
 
     internal PortAir(WebCase scene,ThermalGrid domain,int axis,bool adaptive,bool adjustable=false,
-        bool sealedEnds=false,bool stop=false,int cap=1400)
+        bool sealedEnds=false,bool stop=false,int cap=1400,int transfer=0,int circuit=0)
     {
         Domain=domain;
         Geometry=scene.Geometry;
@@ -100,9 +100,29 @@ internal sealed class PortAir
         BoundaryTicks=Stopwatch.GetTimestamp()-t;
         t=Stopwatch.GetTimestamp();
         var edges=links.ToArray();
+        if(circuit!=0)
+        {
+            if(!stop || adaptive || w!=8 || h!=4 || domain.Depth!=4 || Math.Abs(circuit)!=1)
+                throw new ArgumentException("Requires the fine closed test circuit");
+            // Known divergence-free rectangle, mirrored by changing its sign.
+            for(int i=0;i<edges.Length;i++)
+            {
+                var tile=tiles[i];
+                double q=(tile.Cell,tile.Axis) switch{(3,0) or (4,1)=>circuit,(11,0) or (3,1)=>-circuit,_=>0};
+                edges[i]=edges[i] with{Q=q};
+            }
+        }
         Solve=PortProjection.Balance(Leaves.Count,edges,cap);
         ProjectionTicks=Stopwatch.GetTimestamp()-t;
         t=Stopwatch.GetTimestamp();
+        if(transfer!=0)
+        {
+            Method=transfer;
+            Imbalance=[];
+            KeepConnections(tiles,edges);
+            LiftTicks=Stopwatch.GetTimestamp()-t;
+            return;
+        }
         Imbalance=new double[domain.Count];
         Lift(tiles,edges);
         if(!adjustable && !sealedEnds && !stop &&
@@ -271,6 +291,7 @@ internal sealed class PortAir
     internal AirFlux Bind(HeatExperiment e)
     {
         var g=e.Grid;
+        if(Method!=0) throw new InvalidOperationException("Use consumer binding");
         if(!Geometry.SharesPublicationWith(e.Field.Materials.Geometry) || g.Origin!=Domain.Origin ||
             (g.Width,g.Height,g.Depth,g.CellMetres)!=(w,h,Domain.Depth,1))
             throw new InvalidOperationException("Incompatible thermal input");

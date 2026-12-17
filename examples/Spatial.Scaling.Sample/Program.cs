@@ -137,6 +137,13 @@ internal static partial class Program
             case "localScale1" or "localScale2": LocalScale(args[1]);break;
             case "localAir1" or "localAir2": LocalAir(args[1]);break;
             case "localReport": LocalReport();break;
+            case "transferChecks": TransferChecks();break;
+            case "transferAir1" or "transferAir2": TransferAir(args[1]);break;
+            case "transferShop": TransferShop();break;
+            case "transferTime1" or "transferTime2" or "transferTime3": TransferTime(args[1]);break;
+            case "transferMemory1" or "transferMemory2": TransferMemory(args[1]);break;
+            case "transferReport": TransferReport();break;
+            case "transferReader": TransferReader();break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;

@@ -115,7 +115,7 @@ internal sealed partial class RoomHeat
     {
         if(background) throw new InvalidOperationException("Implicit fixture requires unchanged air");
         var masks=roots.Values.Select(n=>(n,mask:MaterialMask(next,n.P))).ToArray();
-        flow=null;geometry=next;
+        endpoints=null;flow=null;geometry=next;
         if(local!=null) foreach(var n in leaves) Retire((Site)n);
         foreach(var (root,mask) in masks)
         {

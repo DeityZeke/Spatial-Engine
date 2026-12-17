@@ -20,6 +20,11 @@ internal readonly record struct RoomRoute(RoomPoint A,RoomPoint B,double Rate,bo
 // The producer supplies balanced, signed subfaces and the geometry they belong to.
 internal sealed class RoomFlow(OccupancyView geometry,int pitch,IEnumerable<RoomRoute> routes)
 {
+    internal bool ClosedIsland {get;init;}
+    internal bool RememberEndpoints {get;init;}
+    internal (RoomPoint Min,RoomPoint Max)? Bounds {get;init;}
+    // A prepared producer can stream rates for the consumer's current support.
+    internal Action<Func<RoomPoint,int>,Action<RoomRoute>>? Supply { get; init; }
     readonly RoomRoute[] data=routes.Where(r=>r.Rate!=0).ToArray();
     internal ReadOnlySpan<RoomRoute> Routes=>data;
     internal readonly OccupancyView Geometry=geometry;
