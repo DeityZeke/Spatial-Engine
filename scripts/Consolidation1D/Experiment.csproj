@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Same friend access as the existing measurement host, separate output and dependencies. -->
+  <PropertyGroup>
+    <AssemblyName>Spatial.Benchmarks</AssemblyName>
+    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
+    <ProjectReference Include="../../src/*/*.csproj" />
+    <Compile Include="../../fixtures/**/*.cs" />
+    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+    <Compile Include="../Consolidation1CL/Layouts.cs;../Consolidation1CL/Integration.cs" />
+    <Compile Include="../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs" />
+    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs" />
+  </ItemGroup>
+  <Target Name="PrepareCases" BeforeTargets="BeforeCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
+  </Target>
+</Project>
