@@ -2,13 +2,17 @@ namespace SpatialLab.Smoke;
 
 public sealed partial class SmokeField
 {
-    sealed class Node(Site p,int h,double born)
+    sealed class Node(Site p,int h,double born,bool slab=false)
     {
         internal readonly Site P=p;
         internal readonly int H=h;
-        internal readonly double Area=h*h/16d,Volume=h*h*h/64d;
+        internal readonly double Area=h*h/16d,Volume=h*h*(slab?1:h)/64d;
+        internal readonly bool Slab=slab;
+        internal int Height=>Slab?1:H;
+        internal int Size(int axis)=>axis==1?Height:H;
+        internal double FaceArea(int axis)=>axis==1?Area:H*Height/16d;
         internal double Born=born,M,C,Change,Incoming,Peak;
-        internal bool Solid,Roof,Active,Wanted,Source,Eligible;
+        internal bool Solid,Roof,Active,Wanted,Source,Eligible,Forced;
         internal Node[]? Kids;
     }
     readonly record struct Face(Node A,Node B,double Area,double Distance,bool Up);
@@ -34,19 +38,21 @@ public sealed partial class SmokeField
     Node? Find(Site p)
     {
         if(!roots.TryGetValue(p.Align(16),out var n)) return null;
-        while(n.Kids!=null) n=n.Kids[p.Offset(n.P,n.H/4)];
+        while(n.Kids!=null) n=n.Kids[n.Kids.Length==4?p.Y-n.P.Y:p.Offset(n.P,n.H/4)];
         return n;
     }
 
     void Split(Node n)
     {
+        if(n.Slab){Restore(n);return;}
         if(n.Kids!=null || n.H==1 || n.Solid || sites+64>262144 || Splits>=100000)
             throw new InvalidOperationException("Split limit or invalid support");
         long t=Start();
+        ObserveSplit(n);
         n.Kids=new Node[64];sites+=64;Splits++;
         int h=n.H/4;
         for(int i=0;i<64;i++) n.Kids[i]=new(Child(n.P,i,h),h,Seconds){M=n.M/64};
-        n.M=0;n.Born=Seconds;
+        n.Forced=false;n.M=0;n.Born=Seconds;
         dirty=true;End(Phase.Split,t);
     }
     void Gather(Node n)
@@ -58,8 +64,8 @@ public sealed partial class SmokeField
         }
         else if(!n.Solid)
         {
-            minimum=Math.Min(minimum,n.H);
-            n.Roof=!(vent && n.P.Y+n.H==32);
+            minimum=Math.Min(minimum,n.Height);
+            n.Roof=!(vent && n.P.Y+n.Height==32);
             leaves.Add(n);
         }
     }
@@ -74,16 +80,18 @@ public sealed partial class SmokeField
         for(int axis=0;axis<3;axis++)
         for(int sign=-1;sign<=1;sign+=2)
         {
-            var b=Find(a.P.Shift(axis,sign<0?-1:a.H));
-            if(b==null || b.Solid || b.H<a.H || a.H==b.H && sign<0) continue;
+            var b=Find(a.P.Shift(axis,sign<0?-1:a.Size(axis)));
+            double area=a.FaceArea(axis);
+            if(b==null || b.Solid || b.FaceArea(axis)<area || b.FaceArea(axis)==area && sign<0) continue;
             if(edges.Count>=1200000) throw new InvalidOperationException("Contact budget");
             var low=sign<0?b:a;var high=sign<0?a:b;
-            edges.Add(new(low,high,a.Area,(a.H+b.H)/8d,axis==1));
-            InteriorArea+=a.Area;
+            edges.Add(new(low,high,area,(a.Size(axis)+b.Size(axis))/8d,axis==1));
+            InteriorArea+=area;
             if(axis==1) low.Roof=false;
         }
         PeakRecords=Math.Max(PeakRecords,Records);PeakSites=Math.Max(sites,PeakSites);
         PeakEdges=Math.Max(PeakEdges,edges.Count);
+        if(AuditEnabled){Rebuilds++;Rebuilt+=edges.Count;}
         dirty=false;
         End(Phase.Connect,t);
     }
@@ -142,7 +150,11 @@ public sealed partial class SmokeField
                 double gradient=(a.C-b.C)/f.Distance;
                 double q=f.Area*(f.Up?Rise*a.C/(1+b.C/1.5)+.09*gradient:
                     Spread*(a.Roof||b.Roof?.22:.035+.15*Math.Min(1,(a.C+b.C)*.25))*gradient);
-                if(mode==SmokeMode.Adaptive && Math.Abs(a.C-b.C)>.06) a.Wanted=b.Wanted=true;
+                if(mode==SmokeMode.Adaptive && Math.Abs(a.C-b.C)>.06)
+                {
+                    a.Wanted|=NeedsDetail(a,b,f.Up);
+                    b.Wanted|=NeedsDetail(b,a,f.Up);
+                }
                 if(q==0) continue;
                 moved++;a.Change-=q;b.Change+=q;
                 a.Active=b.Active=true;
@@ -155,7 +167,7 @@ public sealed partial class SmokeField
             requests.Clear();
             if(mode==SmokeMode.Adaptive)
                 foreach(var n in leaves)
-                    if(n.H>1 && (n.Wanted || .05*n.Incoming>1e-8 && .05*(64*n.Peak-n.Incoming)>.004*n.Volume))
+                    if(n.H>1 && Request(n))
                         requests.Add(n);
             End(Phase.Inspect,t);
             if(requests.Count==0 || pass==2){Transfers+=moved;break;}
@@ -166,9 +178,11 @@ public sealed partial class SmokeField
     void Merge()
     {
         long t=Start();
+        if(AuditEnabled) InspectGroups();
         foreach(var p in branches)
         {
             if(Seconds-p.Born<1.5-1e-10 || mode==SmokeMode.Halo && p.H==16) continue;
+            if(p.H==4 && Policy!=Condensation.Cubic && CondenseInterior(p)) continue;
             double low=double.PositiveInfinity,high=0,total=0,incoming=0,peak=0;
             bool activeHere=false;
             foreach(var n in p.Kids!)
@@ -180,6 +194,7 @@ public sealed partial class SmokeField
                 incoming+=n.Incoming;peak=Math.Max(peak,n.Incoming);
             }
             if(high-low>.001 || .05*incoming>1e-8 && .05*(64*peak-incoming)>.004*p.Volume) continue;
+            ObserveMerge(p,total);
             p.Kids=null;sites-=64;p.M=total;p.Active=activeHere;p.Eligible=true;
             Merges++;dirty=true;
             Held:;

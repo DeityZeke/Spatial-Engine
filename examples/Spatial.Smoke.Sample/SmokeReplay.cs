@@ -11,12 +11,12 @@ internal static partial class Program
         foreach(var c in view.Cells)
         {
             for(int z=c.P.Z+16;z<c.P.Z+16+c.H;z++)
-            for(int y=c.P.Y;y<c.P.Y+c.H;y++)
+            for(int y=c.P.Y;y<c.P.Y+c.Height;y++)
             for(int x=c.P.X+16;x<c.P.X+16+c.H;x++)
             {
                 int i=x+32*y+1024*z;
                 if(size[i]!=0) throw new ArithmeticException("overlapping leaves");
-                size[i]=c.H;a[i]=c.Concentration;
+                size[i]=c.Slab?-4:c.H;a[i]=c.Concentration;
             }
         }
         return a;

@@ -8,6 +8,7 @@ public sealed partial class SmokeField
     readonly int half,pitch;
     readonly bool vent,trace;
     readonly SmokeMode mode;
+    public Condensation Policy {get;}
     readonly SortedList<int,(Site P,double Q)> emitters=[];
     HashSet<GridPoint> solids=[];
     OccupancyView? geometry;
@@ -33,10 +34,13 @@ public sealed partial class SmokeField
     long Start()=>trace?Stopwatch.GetTimestamp():0;
     void End(Phase p,long t){if(trace) Ticks[(int)p]+=Stopwatch.GetTimestamp()-t;}
 
-    public SmokeField(SmokeMode mode,bool openTop=false,int widthMeters=8,OccupancyView? occupancy=null,bool diagnostics=false)
+    public SmokeField(SmokeMode mode,bool openTop=false,int widthMeters=8,OccupancyView? occupancy=null,bool diagnostics=false,Condensation policy=Condensation.Cubic)
     {
         if(!Enum.IsDefined(mode) || widthMeters is <8 or >2048 || widthMeters%8!=0 ||
             widthMeters>8 && (mode!=SmokeMode.Adaptive || occupancy!=null)) throw new ArgumentException();
+        if(!Enum.IsDefined(policy) || policy!=Condensation.Cubic && (mode!=SmokeMode.Adaptive || widthMeters!=8))
+            throw new ArgumentException("Policies require a bounded adaptive room");
+        Policy=policy;
         half=2*widthMeters;this.mode=mode;vent=openTop;trace=diagnostics;
         pitch=mode switch{SmokeMode.Fine=>1,SmokeMode.Meter=>4,_=>0};
         if(pitch!=0) InitDense();
@@ -90,7 +94,7 @@ public sealed partial class SmokeField
                 if(cube.Kids!=null)
                 {
                     foreach(var n in cube.Kids) displaced+=n.M;
-                    cube.Kids=null;sites-=64;
+                    sites-=cube.Kids.Length;cube.Kids=null;
                 }
                 displaced+=cube.M;cube.M=0;
             }
@@ -115,12 +119,12 @@ public sealed partial class SmokeField
 
     public void Advance(double duration)
     {
-        if(!(duration>0 && Seconds+duration<=90.00000001 && Rise>=0 && Rise<=4 && Spread>=0 &&
+        if(!(duration>0 && Seconds+duration<=1200.00000001 && Rise>=0 && Rise<=4 && Spread>=0 &&
             Spread<=3 && Decay>=0 && Decay<=4)) throw new ArgumentOutOfRangeException();
         double end=Seconds+duration;
         while(end-Seconds>1e-12)
         {
-            if(++Steps>6000 || Evaluations>2_000_000_000) throw new InvalidOperationException("Step budget");
+            if(++Steps>100000 || Evaluations>12_000_000_000L) throw new InvalidOperationException("Step budget");
             if(pitch==0) Prepare();
             double dt=LastStep=Math.Min(end-Seconds,Limit(pitch==0?minimum:pitch));
             long t=Start();
@@ -130,7 +134,7 @@ public sealed partial class SmokeField
                 foreach(var n in leaves)
                 {
                     n.M+=dt*n.Change;
-                    if(vent && n.P.Y+n.H==32)
+                    if(vent && n.P.Y+n.Height==32)
                     {
                         double loss=dt*Rise*n.C*n.Area;
                         escaped+=loss;n.M-=loss;
@@ -191,7 +195,7 @@ public sealed partial class SmokeField
                 cells[slot++]=new(Position(i),pitch,mass[i],active[i],false,false);
         }
         else foreach(var n in leaves)
-            cells[slot++]=new(n.P,n.H,n.M,n.Active,Seconds-n.Born<.5 && n.H<16,n.Eligible);
-        return new(cells,solids,half,pitch,new(0,issued,0,escaped,decayed,displaced,retired,Total()),Seconds,geometry);
+            cells[slot++]=new(n.P,n.H,n.M,n.Active,Seconds-n.Born<.5 && n.H<16,n.Eligible,n.Slab);
+        return new(cells,solids,half,pitch,new(initial,issued,0,escaped,decayed,displaced,retired,Total()),Seconds,geometry);
     }
 }

@@ -32,6 +32,14 @@ internal static partial class Program
         System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
         switch(task)
         {
+            case "alternatives": Extended(true);break;
+            case "cost1" or "cost2" or "cost3": Costs();break;
+            case "layerReport": LayerReport();break;
+            case "shapes3" or "shapes2" or "shapes": Manufactured();break;
+            case "tail": TailComparison();break;
+            case "disturb": Disturb();break;
+            case "owner1" or "owner2": Ownership();break;
+            case "controls": Extended(false);break;
             case "checks": Tests();break;
             case "plume" or "room" or "features": Integrated();break;
             case "symmetry": Symmetry();break;
@@ -57,7 +65,7 @@ internal static partial class Program
         double sum=0;
         foreach(var c in v.Cells)
         {
-            if(!(c.Mass>=0) || c.P.Align(c.H)!=c.P) throw new ArithmeticException();
+            if(!(c.Mass>=0) || (c.Slab?(c.P.X%4!=0 || c.P.Z%4!=0):c.P.Align(c.H)!=c.P)) throw new ArithmeticException();
             sum+=c.Concentration*c.Volume;
         }
         double err=Math.Abs(l.Initial+l.Emitted+l.Imported-l.Escaped-l.Dissipated-l.Displaced-l.Retired-sum);

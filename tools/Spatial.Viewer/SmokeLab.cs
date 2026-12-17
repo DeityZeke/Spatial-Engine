@@ -5,291 +5,564 @@ using Stopwatch=System.Diagnostics.Stopwatch;
 
 public partial class SmokeLab:Control
 {
-    readonly Color ink=new("f2f6fb"),sub=new("aec2cf"),mint=new("72e4c8"),amber=new("ffbd72"),
-        panel=new("122334"),slate=new("243d50"),line=new("30546a");
-    const int X=84,Y=146,S=20;
-    readonly Rect2 square=new(X,Y,640,640);
+    readonly Color ink=new("eaf3fb"),sub=new("a0b5c9"),mint=new("5ee2c2"),amber=new("ffbe70"),
+        panel=new("112131"),slate=new("20364a"),line=new("30495f"),purple=new("bf9afa"),blue=new("68bafc");
+    const int X=324,Y=124,S=23;
+    readonly Rect2 square=new(X,Y,S*32,S*32);
     readonly List<(Rect2 Rect,Action Run)> buttons=[];
     readonly record struct Emitter(int X,int Y,int Z,double Rate,bool On);
     readonly SortedDictionary<int,Emitter> sources=[];
-    SmokeMode mode=SmokeMode.Adaptive;
+    readonly List<SmokeField> peers=[];
     SmokeField f=null!;
     SmokeView v=null!;
-    int selected,next,layer,slice=16,speed=1;
-    bool playing,adding,open,testing;
-    double simMs,drawMs,depth,clock;
-    string stage="";
-    readonly int[] counts=new int[4];
+    int selected,next,layer,slice=16,lane=1,speed=2,filter;
+    bool playing,adding,open,testing,horizontal,compare,overlays=true,wire3d,placing;
+    double simMs,drawMs,depth,clock,elapsed,achieved,advanced,peak,centroid,rate;
+    long substeps;
+    string stage="",inspection="";
+    readonly int[] counts=new int[5];
     readonly double[] cover=new double[32],profile=new double[32];
-    readonly float[] column=new float[1024];
-    readonly byte[] pixels=new byte[4096];
+    readonly double[] speeds=[.25,.5,1,2,4,8,16,32];
+    readonly string[] lanes=["C0   Fine","C1   S2","C2   Interior","C3   Slabs","S1   Meter","S3   Halo"];
+    readonly string[] tabs=["Volume","Raw","Wire","Changes","Section","Work","Compare"];
+    readonly Queue<double[]> history=[];
+    readonly float[] density=new float[32768];
+    readonly byte[] pixels=new byte[32768*4];
     TextureRect cloud=null!;
     ShaderMaterial fog=null!;
     ImageTexture texture=null!;
     Image surface=null!;
-
+    Vector3 eye,front,right,up;
+    float yaw=.39f,elevation=.19f,radius=16.5f,opacity=.84f;
+    bool orbit=true,walls=true,roof=true;
+    bool flying,rotating;
     public override void _Ready()
     {
         MouseFilter=MouseFilterEnum.Stop;
-        // Only the display uses noise. Optical depth is a column integral of published mass.
-        surface=Image.CreateEmpty(32,32,false,Image.Format.Rf);
+        surface=Image.CreateEmpty(32,1024,false,Image.Format.Rf);
         texture=ImageTexture.CreateFromImage(surface);
-        fog=new(){Shader=new Shader{Code="""
-            shader_type canvas_item;
-            uniform float phase;
-            float hash(vec2 p) {
-                vec3 p3=fract(vec3(p.xyx)*.1031);
-                p3+=dot(p3,p3.yzx+33.33);
-                return fract((p3.x+p3.y)*p3.z);
-            }
-            float noise(vec2 p) {
-                vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-                return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
-                    mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);
-            }
-            float billow(vec2 p){
-                return noise(p)*.5+noise(2.07*p)*.27+noise(4.23*p)*.15+noise(8.5*p)*.08;
-            }
-            void fragment() {
-                vec2 p=UV*9.+vec2(.08,.63)*phase;
-                vec2 shift=vec2(billow(p),billow(p+29.))-.5;
-                float n=billow(1.65*p+shift*3.);
-                vec2 uv=clamp(UV+shift*.075,vec2(.001),vec2(.999));
-                float c=texture(TEXTURE,uv).r;
-                float a=1.-exp(-c*.84*(.35+n*1.45));
-                vec3 tint=mix(vec3(.30,.38,.47),vec3(.90,.94,.96),n+.12*(1.-UV.y));
-                COLOR=vec4(tint,a);
-            }
-            """}};
-        cloud=new(){Texture=texture,Material=fog,Position=square.Position,Size=square.Size,
-            TextureFilter=TextureFilterEnum.Linear,MouseFilter=MouseFilterEnum.Ignore};
-        AddChild(cloud);
+        fog=new();
+        if(DisplayServer.GetName()!="headless")
+            fog.Shader=new Shader{Code=Godot.FileAccess.GetFileAsString("res://SmokeVolume.gdshader")};
+        cloud=new(){Texture=texture,Material=fog,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
+            Position=square.Position,Size=square.Size,TextureFilter=TextureFilterEnum.Linear,
+            MouseFilter=MouseFilterEnum.Ignore};
+        AddChild(cloud);cloud.Size=square.Size;
         ResetLab();
-        var arg=OS.GetCmdlineUserArgs().FirstOrDefault(s=>s.StartsWith("--smoke-check="));
-        if(arg!=null){testing=true;Callable.From(()=>VerifySmoke(arg.Split('=',2)[1])).CallDeferred();}
+        var arg=OS.GetCmdlineUserArgs().FirstOrDefault(s=>s.StartsWith("--smoke-check=")||s.StartsWith("--layers-check="));
+        if(arg!=null)
+        {
+            testing=true;
+            if(arg.StartsWith("--layers-check="))Callable.From(()=>VerifyLayers(arg.Split('=',2)[1])).CallDeferred();
+            else Callable.From(()=>VerifySmoke(arg.Split('=',2)[1])).CallDeferred();
+        }
     }
-
+    SmokeField Create(int key)=>new(key switch{0=>SmokeMode.Fine,4=>SmokeMode.Meter,5=>SmokeMode.Halo,_=>SmokeMode.Adaptive},
+        open,policy:key is 2 or 3?(Condensation)(key-1):0){AuditEnabled=overlays};
     void ResetLab()
     {
-        playing=adding=false;clock=simMs=0;next=1;selected=0;
-        f=new(mode,open);sources.Clear();
-        SetEmitter(new(0,1,0,2,true));
-        Refresh();
+        playing=adding=placing=false;clock=simMs=advanced=elapsed=achieved=0;next=1;selected=0;
+        stage=inspection="";history.Clear();peers.Clear();substeps=0;
+        if(compare)for(int i=0;i<4;i++)peers.Add(Create(i));
+        else peers.Add(Create(lane));
+        f=peers[compare?lane:0];sources.Clear();
+        SetEmitter(new(0,1,0,2,true));Refresh();
     }
     void SetEmitter(Emitter e)
     {
         sources[selected]=e;
+        foreach(var owner in peers)
         for(int i=0;i<4;i++)
         {
             int key=4*selected+i;
-            if(e.On) f.Set(key,new(e.X-1+i%2,e.Y,e.Z-1+i/2),e.Rate/4);
-            else f.Remove(key);
+            if(e.On) owner.Set(key,new(e.X-1+i%2,e.Y,e.Z-1+i/2),e.Rate/4);
+            else owner.Remove(key);
         }
+        rate=sources.Values.Sum(s=>s.On?s.Rate:0);
     }
     void RemoveSelected()
     {
-        if(!sources.Remove(selected)) return;
-        for(int i=0;i<4;i++) f.Remove(4*selected+i);
-        selected=sources.Keys.FirstOrDefault();
+        if(!sources.Remove(selected))return;
+        foreach(var owner in peers)for(int i=0;i<4;i++)owner.Remove(4*selected+i);
+        selected=sources.Keys.FirstOrDefault();rate=sources.Values.Sum(s=>s.On?s.Rate:0);
     }
-    void Tick()
+    void SelectLane(int index)
     {
-        if(f.Seconds>=89.999){playing=false;return;}
-        long t=Stopwatch.GetTimestamp();
-        f.Advance(.1);
+        lane=index;
+        if(compare&&index<4){f=peers[index];history.Clear();inspection="";Refresh();}
+        else {compare=false;ResetLab();}
+    }
+    void Pause(){playing=false;clock=0;achieved=0;}
+    void Advance(int ticks)
+    {
+        long t=Stopwatch.GetTimestamp(),steps=f.Steps;
+        int done=0;
+        for(;done<ticks;done++)
+        {
+            if(f.Seconds>=1199.999||peers.Any(o=>o.Splits>99400||o.Evaluations>=11_990_000_000L||o.Steps>=99990))
+            {Pause();stage="Safety limit reached • state retained";break;}
+            foreach(var o in peers)o.Advance(.025);
+        }
+        substeps=f.Steps-steps;
         simMs=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
+        advanced+=done*.025;
         Refresh();
     }
+    void Step(){Pause();Advance(1);}
     public override void _Process(double dt)
     {
-        if(!playing || testing) return;
-        clock+=Math.Min(dt,.1)*speed;
-        if(clock>=.1){clock-=.1;Tick();}
+        if(testing)return;
+        if(!orbit&&flying)
+        {
+            float Axis(Key a,Key b)=>(Input.IsKeyPressed(a)?1:0)-(Input.IsKeyPressed(b)?1:0);
+            eye+=(front*Axis(Key.W,Key.S)+right*Axis(Key.D,Key.A)+Vector3.Up*Axis(Key.E,Key.Q))*(float)dt*4;
+            QueueRedraw();
+        }
+        if(!playing)return;
+        elapsed+=dt;
+        if(elapsed>=.5){achieved=advanced/elapsed;elapsed=advanced=0;}
+        clock=Math.Min(.6,clock+Math.Min(.1,dt)*speeds[speed]);
+        int ticks=Math.Min(24,(int)(clock/.025));
+        if(ticks==0)return;
+        clock-=ticks*.025;Advance(ticks);
     }
     void Refresh()
     {
-        v=f.Publish();
-        QueueRedraw();
-    }
-    void Inspect()
-    {
-        Array.Clear(counts);Array.Clear(column);Array.Clear(cover);Array.Clear(profile);
+        v=f.Publish();inspection="";
+        Array.Clear(counts);Array.Clear(cover);Array.Clear(profile);
+        double moment=0;peak=0;
         foreach(var c in v.Cells)
         {
-            counts[c.H==16?0:c.H==4?1:2]++;
-            if(c.Active) counts[3]++;
-            if(c.Mass==0) continue;
-            for(int y=c.P.Y;y<c.P.Y+c.H;y++)
+            counts[c.Slab?4:c.H==16?0:c.H==4?1:2]++;
+            if(c.Active)counts[3]++;
+            if(c.Mass==0)continue;
+            peak=Math.Max(peak,c.Concentration);
+            moment+=c.Mass*(c.P.Y+c.Height*.5)/4;
+            for(int y=c.P.Y;y<c.P.Y+c.Height;y++)
             {
-                if(c.Concentration>=.1) cover[y]+=c.H*c.H/1024d;
+                if(c.Concentration>=.1)cover[y]+=c.H*c.H/1024d;
                 profile[y]+=c.Concentration*c.H*c.H/1024;
-                for(int x=c.P.X+16;x<c.P.X+16+c.H;x++)
-                    column[(31-y)*32+x]+=(float)(c.Concentration*c.H/4);
             }
         }
+        centroid=moment/Math.Max(v.Ledger.Current,1e-25);
         depth=.25*cover.Reverse().TakeWhile(k=>k>=.5).Count();
-        cloud.Visible=layer==0;
-        if(!cloud.Visible) return;
-        Buffer.BlockCopy(column,0,pixels,0,pixels.Length);
-        surface.SetData(32,32,false,Image.Format.Rf,pixels);
-        texture.Update(surface);
-        fog.SetShaderParameter("phase",(float)f.Seconds);
+        if(overlays)
+        {
+            history.Enqueue([f.Records,counts[2],depth,v.Ledger.Current,simMs]);
+            if(history.Count>126)history.Dequeue();
+        }
+        upload=true;QueueRedraw();
     }
-
-    void LabelAt(int x,int y,string s,int size=17,Color? tint=null)=>
+    bool upload;
+    void Camera()
+    {
+        right=new(MathF.Cos(yaw),0,-MathF.Sin(yaw));
+        front=new(-MathF.Sin(yaw)*MathF.Cos(elevation),-MathF.Sin(elevation),-MathF.Cos(yaw)*MathF.Cos(elevation));
+        up=right.Cross(front);
+        if(orbit)eye=-radius*front;
+    }
+    void Volume()
+    {
+        if(fog.Shader==null)return;
+        if(upload)
+        {
+            Array.Clear(density);
+            foreach(var c in v.Cells)
+            for(int z=c.P.Z+16;z<c.P.Z+16+c.H;z++)
+            for(int y=c.P.Y;y<c.P.Y+c.Height;y++)
+                Array.Fill(density,(float)c.Concentration,c.P.X+16+32*y+1024*z,c.H);
+            Buffer.BlockCopy(density,0,pixels,0,pixels.Length);
+            surface.SetData(32,1024,false,Image.Format.Rf,pixels);texture.Update(surface);upload=false;
+        }
+        var e=sources.GetValueOrDefault(selected);
+        fog.SetShaderParameter("eye",eye);fog.SetShaderParameter("forward_dir",front);
+        fog.SetShaderParameter("right_dir",right);fog.SetShaderParameter("up_dir",up);
+        fog.SetShaderParameter("walls",walls);fog.SetShaderParameter("roof",roof&&!open);
+        fog.SetShaderParameter("phase",(float)f.Seconds);fog.SetShaderParameter("extinction",opacity);
+        fog.SetShaderParameter("source",new Vector3(e.X/4f,(e.Y+.5f)/4-4,e.Z/4f));
+        fog.SetShaderParameter("emitting",e.On);
+    }
+    void ResetCamera(){orbit=true;radius=16.5f;yaw=.39f;elevation=.19f;}
+    void LabelAt(int x,int y,string s,int size=16,Color? tint=null)=>
         DrawString(ThemeDB.FallbackFont,new(x,y),s,HorizontalAlignment.Left,-1,size,tint??ink);
     void ButtonAt(int x,int y,int w,string label,Action click,bool on=false)
     {
-        var rect=new Rect2(x,y,w,36);
-        buttons.Add((rect,click));
-        DrawRect(rect,on?mint:slate);
-        DrawString(ThemeDB.FallbackFont,new(x,y+24),label,HorizontalAlignment.Center,w,16,on?new Color("102433"):ink);
+        var rect=new Rect2(x,y,w,32);
+        buttons.Add((rect,click));DrawRect(rect,on?mint:slate);
+        DrawString(ThemeDB.FallbackFont,new(x,y+22),label,HorizontalAlignment.Center,w,15,on?panel:ink);
     }
-    void Adjust(int y,string caption,string value,Action<int> change)
+    void Adjust(int y,string caption,Action<int> change)
     {
-        LabelAt(830,y+24,caption);LabelAt(1095,y+24,value,17,mint);
-        ButtonAt(1260,y,56,"−",()=>change(-1));ButtonAt(1326,y,56,"+",()=>change(1));
+        LabelAt(36,y+22,caption,15);
+        ButtonAt(208,y,36,"−",()=>change(-1));ButtonAt(250,y,36,"+",()=>change(1));
+    }
+    void Pick(Vector2 point)
+    {
+        int x=(int)((point.X-X)/S)-16,y=31-(int)((point.Y-Y)/S);
+        var p=horizontal?new Site(x,slice,y-16):new Site(x,y,slice-16);
+        if(placing)
+        {
+            if(adding||sources.Count==0)
+            {
+                if(sources.Count>=12)return;
+                selected=next++;
+            }
+            var e=sources.GetValueOrDefault(selected,new(0,1,0,2,true));
+            SetEmitter(e with{X=Math.Clamp(p.X,-15,15),Y=p.Y,Z=Math.Clamp(p.Z,-15,15)});
+            adding=placing=false;
+        }
+        else if(v.Read(p,out var cell)==Coverage.Air)
+            inspection=$"Ticks {cell.P.X}, {cell.P.Y}, {cell.P.Z}    •    {cell.H/4d:g} × {cell.Height/4d:g} × {cell.H/4d:g} m    •    {cell.Mass:g4} U    •    c {cell.Concentration:g4}";
     }
     public override void _GuiInput(InputEvent ev)
     {
-        if(testing || ev is not InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left} m) return;
-        foreach(var b in buttons) if(b.Rect.HasPoint(m.Position)){b.Run();QueueRedraw();return;}
-        if(!square.HasPoint(m.Position)) return;
-        int x=Math.Clamp((int)Math.Round((m.Position.X-X)/S)-16,-15,15);
-        int y=31-(int)((m.Position.Y-Y)/S);
-        if(adding || sources.Count==0)
+        if(testing)return;
+        if(ev is InputEventMouseMotion move && rotating)
         {
-            if(sources.Count>=12) return;
-            selected=next++;adding=false;
+            yaw-=move.Relative.X*.006f;elevation=Math.Clamp(elevation+move.Relative.Y*.006f,-1.56f,1.56f);QueueRedraw();
         }
-        var e=sources.GetValueOrDefault(selected,new(0,1,0,2,true));
-        SetEmitter(e with{X=x,Y=y,Z=Math.Clamp(slice-16,-15,15)});
-        QueueRedraw();
+        if(ev is not InputEventMouseButton m)return;
+        if(m.ButtonIndex==MouseButton.Right)
+        {
+            flying=rotating=m.Pressed&&square.HasPoint(m.Position);return;
+        }
+        if(!m.Pressed)return;
+        if(m.ButtonIndex==MouseButton.Left)
+        {
+            foreach(var b in buttons)if(b.Rect.HasPoint(m.Position)){b.Run();QueueRedraw();return;}
+            if(square.HasPoint(m.Position)&&layer!=0&&layer!=6&&!(layer==2&&wire3d)){Pick(m.Position);QueueRedraw();}
+        }
+        if(square.HasPoint(m.Position)&&m.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp)
+        {
+            int d=m.ButtonIndex==MouseButton.WheelUp?1:-1;
+            if(layer==0||layer==2&&wire3d)
+            {if(orbit)radius=Math.Clamp(radius-d*.6f,1,32);else eye+=front*d*.5f;}
+            else slice=Math.Clamp(slice+d,0,31);
+            QueueRedraw();
+        }
     }
-
+    void Controls()
+    {
+        LabelAt(32,103,"FIELD   /   reset on change",14,sub);
+        for(int i=0;i<6;i++)
+        {
+            int k=i;
+            ButtonAt(32+130*(i%2),118+38*(i/2),124,lanes[k],()=>SelectLane(k),lane==k);
+        }
+        ButtonAt(32,234,254,compare?"Exit sync  •  reset":"Sync all four  •  reset",()=>{
+            compare=!compare;lane=Math.Min(lane,3);ResetLab();layer=compare?6:0;},compare);
+        ButtonAt(32,272,124,open?"Open top":"Sealed",()=>{open=!open;ResetLab();});
+        ButtonAt(162,272,124,f.Decay>0?"Decay  1/s":"Decay off",()=>{
+            double d=f.Decay>0?0:1;foreach(var o in peers)o.Decay=d;},f.Decay>0);
+        LabelAt(32,339,$"SOURCES   /   {sources.Count}     •     {rate:g4} U/s",14,sub);
+        ButtonAt(32,352,80,"Add",()=>{adding=placing=true;layer=4;},adding);
+        ButtonAt(118,352,80,"Move",()=>{adding=false;placing=true;layer=4;},placing&&!adding);
+        ButtonAt(204,352,82,"Stop all",()=>{foreach(int id in sources.Keys.ToArray()){selected=id;SetEmitter(sources[id] with{On=false});}});
+        if(sources.TryGetValue(selected,out var e))
+        {
+            ButtonAt(32,390,80,$"#{selected+1}   ›",()=>selected=sources.Keys.FirstOrDefault(i=>i>selected,sources.Keys.First()));
+            ButtonAt(118,390,80,e.On?"On":"Off",()=>SetEmitter(e with{On=!e.On}),e.On);
+            ButtonAt(204,390,82,"Remove",RemoveSelected);
+            Adjust(428,$"Flow     {e.Rate:F1} U/s",d=>SetEmitter(e with{Rate=Math.Clamp(e.Rate+d*.5,.5,10)}));
+        }
+        Adjust(466,$"Rise      {f.Rise:F2} m/s",d=>{foreach(var o in peers)o.Rise=Math.Clamp(o.Rise+d*.25,0,2.5);});
+        Adjust(504,$"Spread   {f.Spread:F2} ×",d=>{foreach(var o in peers)o.Spread=Math.Clamp(o.Spread+d*.25,0,1.5);});
+        LabelAt(32,571,"INSPECTION",14,sub);
+        ButtonAt(32,585,124,horizontal?"Horizontal":"Vertical",()=>{horizontal=!horizontal;layer=4;});
+        ButtonAt(162,585,124,filter switch{0=>"All records",1=>"Nonempty",_=>"Active only"},()=>filter=(filter+1)%3);
+        Adjust(623,$"{(horizontal?"Y":"Z")} cut    {(slice+(horizontal?.5:-15.5))/4:F3} m",d=>slice=Math.Clamp(slice+d,0,31));
+        ButtonAt(32,661,124,orbit?"Orbit":"Fly",()=>orbit=!orbit);
+        ButtonAt(162,661,124,"Home view",ResetCamera);
+        ButtonAt(32,699,124,"Walls",()=>walls=!walls,walls);
+        ButtonAt(162,699,124,"Ceiling",()=>roof=!roof,roof&&!open);
+        Adjust(737,$"Opacity   {opacity:F2}",d=>opacity=Math.Clamp(opacity+d*.1f,.04f,2));
+        ButtonAt(32,775,124,wire3d?"Wire 3D":"Wire slice",()=>{wire3d=!wire3d;layer=2;});
+        ButtonAt(162,775,124,"Diagnostics",()=>{overlays=!overlays;foreach(var o in peers)o.AuditEnabled=overlays;},overlays);
+        LabelAt(32,839,"Split   Δc > .06    •    +.004",14,sub);
+        LabelAt(32,863,lane switch{2=>"Interior   ≤ 6 and 60% mean",3=>"Planes   ≤ .02 + 8% mean",1=>"Merge   span ≤ .001",_=>"Fixed resolution / halo"},14,mint);
+        LabelAt(32,887,"Adaptive dwell   1.5 s",14,sub);
+    }
+    void Dashboard()
+    {
+        var b=v.Ledger;
+        int y=114;
+        void Pair(string label,string val,Color? tint=null)
+        {
+            LabelAt(1105,y,label,15,sub);LabelAt(1260,y,val,16,tint);y+=26;
+        }
+        Pair("Retained U",$"{b.Current:G7}",mint);
+        Pair("Emitted U",$"{b.Emitted:G7}");
+        Pair("Lost / escaped",$"{b.Dissipated:g4} / {b.Escaped:g4}");
+        Pair("Displaced / retired",$"{b.Displaced:g3} / {b.Retired:g3}");
+        Pair("Residual U",$"{b.Residual:E2}");
+        y+=14;
+        Pair("Layer / ceiling",$"{depth:F2} m   {cover[31]:P0}",amber);
+        Pair("Mean / peak c",$"{b.Current/512:G3} / {peak:G4}");
+        Pair("Centroid",$"{centroid:F3} m");
+        y+=14;
+        Pair("Records",$"{f.Records:N0}",mint);
+        Pair("4 m / 1 m",$"{counts[0]} / {counts[1]}");
+        Pair("Fine / slabs",$"{counts[2]} / {counts[4]}");
+        Pair("Active / idle",$"{counts[3]} / {f.Records-counts[3]}");
+        Pair("Splits / merges",$"{f.Splits} / {f.Merges}");
+        Pair("Contacts",lane is 0 or 4?"implicit":f.Links.ToString("N0"));
+        y+=14;
+        Pair("Steps / last ms",$"{substeps} / {f.LastStep*1000:F2}");
+        Pair("Advance ms",$"{simMs:F2}"+(compare?"  all":""));
+        Pair("Draw CPU ms",$"{drawMs:F2}");
+        double fps=Engine.GetFramesPerSecond();
+        Pair("Frame ms / FPS",$"{1000/Math.Max(1,fps):F1} / {fps:F0}");
+        y+=17;
+        void Plot(int idx,Color color,double max)
+        {
+            int x=1386-history.Count*2;
+            Vector2? last=null;
+            foreach(var h in history)
+            {
+                var pos=new Vector2(x,y+40-(float)(39*h[idx]/max));
+                if(last.HasValue)DrawLine(last.Value,pos,color,2,true);
+                x+=2;last=pos;
+            }
+        }
+        foreach(var (title,index,tint) in new[]{("Records  /  fine",0,mint),("Depth",2,amber),("Mass",3,blue),("Advance",4,purple)})
+        {
+            LabelAt(1105,y,title,13,tint);y+=5;
+            DrawRect(new(1105,y,282,42),new Color("0b1a28"));
+            double max=Math.Max(.001,history.Select(h=>h[index]).DefaultIfEmpty().Max());
+            Plot(index,tint,max);if(index==0)Plot(1,amber,max);y+=62;
+        }
+    }
+    Color ScaleColor(double c)
+    {
+        float t=(float)Math.Clamp(Math.Log(1+15*c)/Math.Log(481),0,1);
+        return new Color("0c1b2c").Lerp(new("29beb3"),Math.Min(1,t*2)).Lerp(new("ffbf68"),Math.Max(0,t*2-1));
+    }
+    Color SizeColor(SmokeCell c)=>c.Slab?purple:c.H==16?blue:c.H==4?amber:mint;
+    bool Show(SmokeCell c)=>filter==0||filter==1&&c.Mass>0||filter==2&&c.Active;
+    void Slice(SmokeView view,int x0,int y0,int s,int kind)
+    {
+        foreach(var c in view.Cells)
+        {
+            int cut=horizontal?c.P.Y:c.P.Z+16;
+            if(slice<cut||slice>=cut+(horizontal?c.Height:c.H)||!Show(c))continue;
+            int z=horizontal?c.P.Z+16:c.P.Y,h=horizontal?c.H:c.Height;
+            var r=new Rect2(x0+s*(c.P.X+16),y0+s*(32-z-h),s*c.H,s*h);
+            var tint=ScaleColor(c.Concentration);
+            if(kind==2)tint=SizeColor(c);
+            if(kind is 3 or 5)
+            {
+                var work=f.Inspect(c.P);
+                tint=kind==3?work.RecentMerge?amber:work.RecentSplit?purple:work.Request?mint:work.Blocked?new("9a5466"):slate:
+                    work.RecentMerge?amber:work.Received>1e-6&&Math.Abs(work.Net)<.05*work.Received?purple:
+                    Math.Abs(work.Net)>1e-6?mint:c.Concentration>=.1?blue:slate;
+                if(lane is 0 or 4)tint=c.Active?mint:slate;
+            }
+            DrawRect(r,kind==2?panel.Lerp(tint,.16f):tint);
+            if(kind is 2 or 3 or 4 or 5)DrawRect(r,kind==2?tint:new Color("13263b"),false,kind==2?1.5f:1);
+        }
+        if(kind==4&&!horizontal)
+        {
+            if(depth>0)
+            {
+                DrawLine(new(X,Y+1),new(X+736,Y+1),amber,2);
+                DrawDashedLine(new(X,Y+(float)depth*92),new(X+736,Y+(float)depth*92),ink,2);
+            }
+            for(int i=0;i<32;i++)DrawRect(new(X+738,Y+S*(31-i),23*(float)(Math.Log(1+profile[i])/Math.Log(33)),S-1),mint);
+        }
+        if(kind==4)foreach(var (id,e) in sources)
+        {
+            var pos=new Vector2(x0+(e.X+16)*s,y0+(horizontal?16-e.Z:31.5f-e.Y)*s);
+            DrawCircle(pos,5,e.On?amber:sub);
+            if(id==selected)DrawCircle(pos,9,ink,false,2);
+        }
+    }
+    void Wire()
+    {
+        HashSet<(Site,int,int)> seen=[];
+        Vector2 Project(Site p)
+        {
+            var d=new Vector3(p.X,p.Y-16,p.Z)/4-eye;
+            float z=d.Dot(front);
+            if(z<=.02f)return new(-1,-1);
+            return square.GetCenter()+new Vector2(d.Dot(right),-d.Dot(up))*(368/(.455f*z));
+        }
+        foreach(var c in v.Cells)
+        {
+            if(!Show(c))continue;
+            int H(int axis)=>axis==1?c.Height:c.H;
+            for(int k=0;k<3;k++)
+            for(int j=0;j<4;j++)
+            {
+                int a=(k+1)%3,b=(k+2)%3;
+                var p=c.P.Shift(a,j%2*H(a)).Shift(b,j/2*H(b));
+                if(!seen.Add((p,k,H(k))))continue;
+                var u=Project(p);var w=Project(p.Shift(k,H(k)));
+                if(square.HasPoint(u)&&square.HasPoint(w))DrawLine(u,w,new Color(SizeColor(c),c.H==1?.2f:.72f),1);
+            }
+        }
+    }
     public override void _Draw()
     {
-        if(v==null) return;
-        long t=Stopwatch.GetTimestamp();
-        Inspect();buttons.Clear();
-        DrawRect(new(Vector2.Zero,Size),new Color("091622"));
-        DrawRect(new(797,102,610,686),panel);
-        LabelAt(45,36,"SPATIALLAB     /     SANDBOX.6A      •      INDEPENDENT SMOKE",15,mint);
-        LabelAt(44,78,stage.Length>0?stage:open?"Open vertical plume":"Sealed room",31);
-        ButtonAt(805,32,110,playing?"Pause":"Play",()=>{playing=!playing;clock=0;},playing);
-        ButtonAt(925,32,110,"+ 0.1 s",()=>{playing=false;Tick();});
-        ButtonAt(1045,32,110,$"{speed}× speed",()=>speed=speed==8?1:speed*2);
-        ButtonAt(1165,32,110,"Reset",ResetLab);
-        ButtonAt(1285,32,110,"Back",QueueFree);
-        LabelAt(X,122,$"{v.Seconds:F1} s    /    8 m × 8 m     •     "+(layer==0?"Integrated depth":$"Z = {(slice-15.5)/4:F3} m"),17);
-        LabelAt(543,122,$"Layer    {depth:F2} m",17,mint);
-        DrawRoom();
-        string[] modes=["Natural","Raw density","Volumes","Section"];
-        string[] lanes=["S0   Fine","S1   Meter","S2   Adaptive","S3   Halo"];
-        for(int i=0;i<4;i++)
+        if(v==null)return;
+        long start=Stopwatch.GetTimestamp();
+        buttons.Clear();Camera();cloud.Visible=layer==0;
+        DrawRect(new(Vector2.Zero,Size),new Color("081421"));
+        DrawRect(new(16,75,286,834),panel);DrawRect(new(1088,75,330,834),panel);
+        LabelAt(30,43,"SPATIAL   /   SMOKE",22,mint);
+        LabelAt(325,41,$"{v.Seconds:F3} s    •    {lanes[lane]}",20);
+        ButtonAt(654,20,105,playing?"Pause":"Play",()=>{if(playing)Pause();else {playing=true;elapsed=advanced=0;}},playing);
+        ButtonAt(766,20,100,"Step",Step);
+        ButtonAt(873,20,42,"−",()=>speed=Math.Max(0,speed-1));
+        ButtonAt(921,20,82,$"{speeds[speed]}×",()=>speed=(speed+1)%speeds.Length);
+        ButtonAt(1009,20,42,"+",()=>speed=Math.Min(speed+1,speeds.Length-1));
+        LabelAt(1068,42,$"{achieved:F2}× live",15,sub);
+        ButtonAt(1198,20,98,"Reset",ResetLab);ButtonAt(1303,20,98,"Back",QueueFree);
+        Controls();if(overlays)Dashboard();
+        else LabelAt(1108,120,"Diagnostics off",18,sub);
+        for(int i=0;i<tabs.Length;i++){int k=i;ButtonAt(X+106*i,75,100,tabs[i],()=>{layer=k;placing=adding=false;inspection="";},layer==i);}
+        DrawRect(square,panel);
+        if(layer==0)Volume();
+        else if(layer==2&&wire3d)Wire();
+        else if(layer==6)
         {
-            int d=i;
-            ButtonAt(830+i*140,122,132,modes[i],()=>layer=d,layer==d);
-            ButtonAt(830+i*140,171,132,lanes[i],()=>{mode=(SmokeMode)d;ResetLab();},(int)mode==d);
+            if(!compare)ButtonAt(X+188,Y+342,360,"Start synchronized run  •  reset all",()=>{compare=true;lane=1;ResetLab();},true);
+            else for(int i=0;i<4;i++)
+            {
+                int x=X+370*(i%2),y=Y+368*(i/2);
+                var peer=peers[i];var snap=peer.Publish();
+                LabelAt(x+6,y+25,$"{lanes[i]}     {peer.Records:N0}    •    {snap.Ledger.Current:G5} U",15,i==lane?mint:ink);
+                Slice(snap,x+21,y+40,10,1);
+            }
         }
-        ButtonAt(830,219,270,open?"Open top":"Sealed room",()=>{open=!open;ResetLab();});
-        ButtonAt(1110,219,272,f.Decay==0?"Dissipation off":"Decay   1 / s",()=>f.Decay=f.Decay==0?1:0,f.Decay>0);
-        LabelAt(830,295,$"EMITTERS    /    {sources.Count} registered",15,mint);
-        if(sources.TryGetValue(selected,out var source))
-        {
-            LabelAt(1130,295,$"#{selected+1}   ({source.X*.25:F2}, {(source.Y+.5)*.25:F2}, {source.Z*.25:F2}) m",15,sub);
-            ButtonAt(970,310,132,"Next",()=>selected=sources.Keys.FirstOrDefault(i=>i>selected,sources.Keys.First()));
-            ButtonAt(1110,310,132,source.On?"Turn off":"Activate",()=>SetEmitter(source with{On=!source.On}));
-            ButtonAt(1250,310,132,"Remove",RemoveSelected);
-            Adjust(362,"Selected emission",$"{source.Rate:F1} U/s",n=>SetEmitter(source with{Rate=Math.Clamp(source.Rate+n*.5,.5,10)}));
-        }
-        ButtonAt(830,310,132,adding?"Place…":"Add",()=>adding=!adding,adding);
-        Adjust(407,"Rise speed",$"{f.Rise:F2} m/s",n=>f.Rise=Math.Clamp(f.Rise+n*.25,0,2.5));
-        Adjust(452,"Lateral spread",$"{f.Spread:F2}×",n=>f.Spread=Math.Clamp(f.Spread+n*.25,0,1.5));
-        Adjust(497,"Slice and placement Z",$"{(slice-15.5)/4:F3} m",n=>slice=Math.Clamp(slice+n,0,31));
-        DrawLine(new(830,558),new(1380,558),line);
-        LabelAt(830,592,"MASS BALANCE    /    U",15,mint);
-        var l=v.Ledger;
-        LabelAt(830,630,$"Stored    {l.Current:G6}",21);
-        LabelAt(1110,630,$"Emitted    {l.Emitted:G6}",21);
-        LabelAt(830,664,$"Escaped    {l.Escaped:G5}",17,sub);
-        LabelAt(1110,664,$"Dissipated    {l.Dissipated:G5}",17,sub);
-        LabelAt(830,699,$"Retired    {l.Retired:G4}",17,sub);
-        LabelAt(1110,699,$"Residual    {l.Residual:G3}",17,sub);
-        LabelAt(830,754,$"Top coverage    {cover[31]:P1}       •       Peak mean    {profile.Max():G4} U/m³",17,mint);
-        LabelAt(46,831,$"4 m    {counts[0]}       1 m    {counts[1]}       0.25 m    {counts[2]}       Active    {counts[3]}       Splits    {f.Splits}       Merges    {f.Merges}       Transfers    {f.Transfers:N0}",17);
-        LabelAt(46,866,$"Substep    {f.LastStep*1000:F2} ms       •       Advance    {simMs:F2} ms       •       Draw CPU    {drawMs:F2} ms",16,sub);
-        LabelAt(46,902,adding?"Click in the field to add an emitter.":"Click to move the selected emitter.  Add places a new source.  Changing model or enclosure restarts the room.",16,sub);
-        drawMs=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
+        else Slice(v,X,Y,S,layer);
+        LabelAt(X,885,stage!=""?stage:placing?"Click a slice to place the source":inspection!=""?inspection:layer switch{
+            0=>"Right drag to look   •   Wheel to zoom   •   Fly with right button + WASD / Q E",
+            2=>"Blue 4 m    •    Gold 1 m    •    Mint .25 m    •    Lilac 1 × .25 × 1 m",
+            3=>"Lilac split    •    Gold merged    •    Mint demand    •    Rose held fine",
+            5=>"Mint net flux    •    Lilac through    •    Blue settled    •    Gold merged    •    Slate quiet",
+            _=>"Raw c    /    Navy 0     •     Teal 1.4     •     Amber 32+ U/m³     /     No smoothing"},15,sub);
+        LabelAt(X,911,$"≥ 0.10 U/m³     •     50% plane     /     {depth:F2} m layer    /    "+(compare?"Synchronized":"Manual")+"    •    "+(open?"Open top":"Sealed"),15,mint);
+        drawMs=Stopwatch.GetElapsedTime(start).TotalMilliseconds;
     }
-
-    void DrawRoom()
+    async void VerifyLayers(string path)
     {
-        for(int j=0;j<64;j++) DrawRect(new(X,Y+j*10,640,10),new Color("294359").Lerp(new Color("101b2a"),j/64f));
-        for(int i=0;i<=8;i++)
+        try
         {
-            int y=Y+640-i*80;
-            DrawLine(new(X,y),new(X+640,y),new Color(line,.6f));
-            DrawLine(new(X+i*80,Y),new(X+i*80,Y+640),new Color(line,.35f));
-            LabelAt(38,y+6,i+" m",14,sub);
-        }
-        if(layer!=0)
-        {
-            foreach(var c in v.Cells)
+            bool render=DisplayServer.GetName()!="headless";
+            string tag=render?"rendered":"headless";
+            bool preview=OS.GetCmdlineUserArgs().Contains("--preview");
+            List<object> rows=[],cost=[];
+            long start=Stopwatch.GetTimestamp();
+            using var process=System.Diagnostics.Process.GetCurrentProcess();
+            void Limit()
             {
-                if(c.P.Z>slice-16 || c.P.Z+c.H<=slice-16) continue;
-                Rect2 rect=new(X+(c.P.X+16)*S,Y+(32-c.P.Y-c.H)*S,S*c.H,S*c.H);
-                float strength=(float)Math.Clamp(Math.Log(1+c.Concentration*15)/Math.Log(91),0,1);
-                var tint=new Color("0d2136").Lerp(new("4acfc4"),Math.Min(1,strength*2))
-                    .Lerp(new("ffcc80"),Math.Max(0,strength*2-1));
-                if(layer==2)
+                process.Refresh();
+                if(process.PeakWorkingSet64>3900L<<20||GC.GetTotalAllocatedBytes()>250L<<30||
+                    Stopwatch.GetElapsedTime(start).TotalMinutes>=29)throw new InvalidOperationException("Lab limit");
+            }
+            async System.Threading.Tasks.Task Frame()
+            {
+                QueueRedraw();
+                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                if(render)await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+            }
+            async System.Threading.Tasks.Task Capture(string name,int k)
+            {
+                layer=k;await Frame();
+                if(!render)return;
+                using var image=GetViewport().GetTexture().GetImage();
+                if(image.SavePng(Path.Combine(path,name+".png"))!=Error.Ok)throw new IOException();
+            }
+            await Frame();
+            void Click(float x,float y)
+            {
+                using var input=new InputEventMouseButton{Position=new Vector2(x,y),Pressed=true,ButtonIndex=MouseButton.Left};
+                testing=false;
+                _GuiInput(input);
+                testing=true;
+            }
+            Click(670,35);
+            if(!playing)throw new Exception("Play");
+            Click(670,35);
+            if(playing)throw new Exception("Pause");
+            Click(790,35);
+            if(playing||f.Seconds!=.025)throw new Exception("Step");
+            Click(50,600);
+            if(!horizontal||layer!=4)throw new Exception("Cut");
+            Click(50,670);
+            if(orbit)throw new Exception("Fly");
+            Click(190,670);
+            if(!orbit)throw new Exception("Orbit");
+            compare=true;ResetLab();Step();
+            if(playing||peers.Any(o=>o.Seconds!=.025))throw new Exception("Single step");
+            adding=placing=true;Pick(new(X+40,Y+580));Step();
+            if(peers.Any(o=>o.Sources!=8))throw new Exception("Placement");
+            RemoveSelected();SelectLane(3);orbit=false;eye=new(0,0,2);horizontal=true;slice=30;
+            for(int i=0;i<480;i++)foreach(var o in peers)o.Advance(.025);
+            Refresh();
+            await Capture("compare",6);await Capture("ceiling",4);await Capture("inside",0);
+            compare=false;ResetCamera();horizontal=false;slice=16;
+            foreach(int index in new[]{1,3})
+            {
+                lane=index;ResetLab();int tick=0;
+                int[] times=preview?[0,1,3,18,54]:[0,1,3,18,53,54,415,419,1024,1025,1144,1148,1176];
+                foreach(int time in times)
                 {
-                    DrawRect(rect,c.Eligible?amber:c.New?new("bc83f7"):c.Active?new("2f8f8e"):new("1f384e"));
-                    DrawRect(rect,new Color("0b1d2c"),false,1);
+
+                    while(tick<time*40)
+                    {
+                        if(tick==1024*40)RemoveSelected();
+                        if(tick==1144*40)f.Decay=1;
+                        long stepStart=Stopwatch.GetTimestamp();
+                        f.Advance(.025);tick++;
+                        simMs=Stopwatch.GetElapsedTime(stepStart).TotalMilliseconds;
+                        if(tick%400==0)Refresh();
+                        if(tick%800==0){Limit();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+                    }
+                    substeps=tick==0?0:1;
+                    Refresh();
+                    if(Math.Abs(v.Ledger.Residual)>1e-6||Math.Abs(v.Ledger.Emitted-2*Math.Min(time,1024))>1e-7)
+                        throw new ArithmeticException("continuous source");
+                    stage=time switch{1024=>"End of continuous input",1025=>"Source removed   /   dissipation off",
+                        1144=>"120 s redistribution   /   no loss",1148=>"Dissipating",1176=>"Final retreat",
+                        _=>$"Continuous input    /    {time} s"};
+                    rows.Add(new{index,time,depth,v.Ledger,f.Records,f.Splits,f.Merges,profile=profile.ToArray()});
+                    string key=$"c{index}-{time:D4}";
+                    await Capture(key,0);await Capture(key+"-section",4);
+                    if(time is 54 or 1024 or 1144)
+                    {
+                        await Capture(key+"-wire",2);await Capture(key+"-change",3);
+                        await Capture(key+"-work",5);await Capture(key+"-raw",1);
+                        if(time==54){wire3d=true;await Capture(key+"-3d",2);wire3d=false;}
+                        if(time==1024)
+                        {
+                            horizontal=true;slice=31;await Capture(key+"-top",4);horizontal=false;slice=16;
+                            orbit=false;eye=new(0,0,1);elevation=-1.1f;await Capture(key+"-inside",0);ResetCamera();
+                        }
+                    }
                 }
-                else
+                if(preview)continue;
+                ResetLab();
+                for(int i=0;i<128*40;i++)f.Advance(.025);
+                selected=next++;SetEmitter(new(10,30,1,5,true));Advance(10);
+                stage="128.25 s   /   second source inside accumulated smoke";
+                rows.Add(new{index,depth,v.Ledger,f.Records,f.Splits,f.Merges});
+                await Capture($"c{index}-pulse",3);await Capture($"c{index}-pulse-section",4);
+                foreach(bool visible in new[]{false,true})
                 {
-                    DrawRect(rect,tint);
-                    if(layer==1) DrawRect(rect,new Color("0d2136"),false,1);
+                    overlays=f.AuditEnabled=visible;layer=0;
+                    await Frame();
+                    long t=Stopwatch.GetTimestamp();double draw=0,advance=0;
+                    for(int i=0;i<30;i++){Advance(1);await Frame();draw+=drawMs;advance+=simMs;}
+                    cost.Add(new{index,visible,draw,advance,elapsed=Stopwatch.GetElapsedTime(t).TotalMilliseconds});
                 }
             }
+            Limit();
+            File.WriteAllText(Path.Combine(path,tag+".json"),JsonSerializer.Serialize(rows));
+            File.WriteAllText(Path.Combine(path,tag+"-cost.json"),JsonSerializer.Serialize(new{cost,process.PeakWorkingSet64}));
+            GD.Print("LAYERS PASS "+tag);GetTree().Quit();
         }
-        for(int j=0;j<32;j++)
-        {
-            float w=42*(float)Math.Min(1,Math.Log(1+profile[j]*10)/Math.Log(41));
-            DrawRect(new(X+650,Y+(31-j)*20,w,17),mint);
-        }
-        DrawLine(new(X,Y),new(X,Y+640),sub,2);
-        DrawLine(new(X+640,Y),new(X+640,Y+640),sub,2);
-        DrawLine(new(X,Y+640),new(X+640,Y+640),sub,3);
-        if(!open) DrawLine(new(X,Y),new(X+640,Y),ink,4);
-        foreach(var (id,e) in sources)
-        {
-            var p=new Vector2(X+(16+e.X)*20,Y+(31.5f-e.Y)*20);
-            DrawCircle(p,6,e.On?amber:sub);
-            if(id==selected) DrawCircle(p,11,ink,false,1.8f);
-        }
-        if(layer==3)
-        {
-            float yy=Y+80*(float)depth;
-            if(depth>0) DrawDashedLine(new(X,yy),new(X+640,yy),ink,2);
-            for(int i=1;i<32;i+=4)
-            for(int j=1;j<31;j+=4)
-            {
-                Site p=new(i-16,j,slice-16);
-                v.Read(p,out var a);v.Read(p.Shift(1,1),out var b);
-                if(a.P==b.P || a.Concentration+b.Concentration<.001) continue;
-                double q=f.Rise*a.Concentration/(1+b.Concentration/1.5)+.09*(a.Concentration-b.Concentration)/((a.H+b.H)/8d);
-                if(Math.Abs(q)<1e-5) continue;
-                var center=new Vector2(X+(i+.5f)*S,Y+(31-j)*S);
-                var u=Vector2.Up*Math.Sign(q);
-                DrawLine(center-u*6,center+u*6,ink,2);
-                DrawLine(center+u*6,center+Vector2.Left*4,ink,2);
-                DrawLine(center+u*6,center+Vector2.Right*4,ink,2);
-            }
-        }
-        LabelAt(830,866,layer switch{0=>"Soft opacity from column mass   /   bars show mean c",1=>"Raw c    navy 0  •  teal 0.57  •  amber 6 U/m³",
-            2=>"Teal active    •    Violet new    •    Gold merged",_=>"Sampled vertical flux sign   /   dashed layer edge"},16,layer==2?amber:sub);
+        catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}
     }
     async void VerifySmoke(string path)
     {
