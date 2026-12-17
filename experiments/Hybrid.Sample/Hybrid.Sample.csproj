@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Spatial.Hybrids/Spatial.Hybrids.csproj" />
+    <ProjectReference Include="../Spatial.Micro/Spatial.Micro.csproj" />
+  </ItemGroup>
+</Project>

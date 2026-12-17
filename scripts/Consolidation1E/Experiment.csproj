@@ -17,5 +17,6 @@
   </ItemGroup>
   <Target Name="PrepareCases" BeforeTargets="BeforeCompile">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
+    <ItemGroup><Compile Include="obj/Room*.cs" /></ItemGroup>
   </Target>
 </Project>

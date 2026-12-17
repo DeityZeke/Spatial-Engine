@@ -75,6 +75,13 @@ public sealed class Pair<T>(bool sorted) where T:struct,ILocal<T>
             return i<0?default:rows![i].Local;
         }
         public PointOccupancy GetCell(GridPoint p)=>Find(Addressing.Region(p)).Read(Addressing.Index(p));
+        public Brick Aligned(GridPoint p)
+        {
+            if(((p.X|p.Y|p.Z)&3)!=0)throw new ArgumentException(nameof(p));
+            var t=Find(Addressing.Region(p));
+            int i=Addressing.Index(p)>>6;
+            return new(t.Word(i),~t.Gap(i));
+        }
         internal int Population(int i)=>Maps?[i]?.Count??Rows?[i]?.Length??0;
         internal object Account()
         {

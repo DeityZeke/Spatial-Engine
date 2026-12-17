@@ -3,19 +3,32 @@ using ChunkLab;
 using Tuned;
 namespace Baseline;
 
-internal readonly struct Observation(SandboxRead existing,ChunkView? chunks,View? path=null,Pair<Nested>.Snapshot? nested=null,Pair<Ranked>.Snapshot? ranked=null)
+internal readonly struct Observation(SandboxRead existing,ChunkView? chunks,View? path=null,Pair<Nested>.Snapshot? nested=null,Pair<Ranked>.Snapshot? ranked=null,bool fast=false)
 {
     internal static BrickRayResult Adapt(CastResult a)=>new(a.Proof,a.Stop,a.Candidate,a.EarlierGap);
+    internal readonly bool Fast=fast;
     internal readonly View? Path=path;
+    internal bool SharesPublicationWith(OccupancyView other)=>Path==null&&N==null&&R==null&&Chunks==null&&Existing.Core.SharesPublicationWith(other);
     internal readonly Pair<Nested>.Snapshot? N=nested;
     internal readonly Pair<Ranked>.Snapshot? R=ranked;
     internal readonly SandboxRead Existing=existing;
     internal readonly ChunkView? Chunks=chunks;
     internal DomainLattice Lattice => Program.Grid;
     internal long Revision => N?.Revision??R?.Revision??Path?.Revision ?? Chunks?.Revision ?? Existing.Revision;
-    internal PointOccupancy GetCell(GridPoint p)=>N!=null?N.GetCell(p):R!=null?R.GetCell(p):Path!=null?Path.GetCell(p):Chunks==null ? Existing.GetCell(p) : Chunks.GetCell(p);
-    internal RegionResult Classify(CellAddress a)=>Path!=null?Path.Classify(Lattice.GetFinestBounds(a).Min):Chunks==null ? Existing.Classify(a) :
-        Chunks.Classify(Lattice.GetFinestBounds(a).Min);
+    internal PointOccupancy GetCell(GridPoint p)=>N!=null?N.GetCell(p):R!=null?R.GetCell(p):Path!=null?(Fast?Path.ReadDense(p):Path.GetCell(p)):Chunks==null ? Existing.GetCell(p) : Chunks.GetCell(p);
+    internal RegionResult Classify(CellAddress a)
+    {
+        if(Path==null&&Chunks==null&&N==null&&R==null)return Existing.Classify(a);
+        var box=Lattice.GetFinestBounds(a);
+        var p=box.Min;
+        int size=checked((int)(box.Max.X-p.X));
+        if(Path!=null)return Path.Classify(p,size);
+        if(Chunks!=null)return Chunks.Classify(p,size);
+        if(size!=4)throw new NotSupportedException("Matched material binding only");
+        var word=N?.Aligned(p)??R!.Aligned(p);
+        return word.KnownBits!=ulong.MaxValue?new(RegionOccupancy.Unresolved,QueryStop.Nonresident):
+            new(word.OccupiedBits==0?RegionOccupancy.Empty:word.OccupiedBits==ulong.MaxValue?RegionOccupancy.Full:RegionOccupancy.Mixed,QueryStop.Complete);
+    }
     internal OccupiedCells CopyOccupied(CellAddress a,Span<GridPoint> dst)=>Path!=null?Path.Copy(Lattice.GetFinestBounds(a).Min,dst):Chunks==null ?
         Existing.CopyOccupied(a,dst) : Chunks.Copy(Lattice.GetFinestBounds(a).Min,dst);
     internal BrickRayResult Cast(VoxelRay ray)=>Path!=null?Adapt(Path.Cast(Program.Bounds,ray)):Chunks==null ? Existing.Cast(ray).Backing : Chunks.Cast(Program.Bounds,ray);
@@ -27,7 +40,7 @@ internal sealed class Owner
     internal readonly Pair<Nested>? N;
     internal readonly Pair<Ranked>? R;
     internal int? Slots=>N?.Capacity??R?.Capacity??Path?.Capacity??Custom?.Capacity??Fixed?.StagingCapacity;
-    readonly bool bounded,one;
+    readonly bool bounded,one,fast;
     internal readonly SandboxChunks? Fixed;
     internal readonly ChunkWriter? Custom;
     internal readonly OccupancyWorld? Core;
@@ -38,6 +51,7 @@ internal sealed class Owner
         {
             case "M1":case "M4":N=new(model=="M4");break;
             case "M2":case "M3":R=new(model=="M2");break;
+            case "Fast":case "Indexed":one=fast=true;Path=new(mode:model=="Indexed"?Discovery.Coarse:Discovery.Direct);break;
             case "One":one=true;Path=new();break;
             case "C":case "Cells":case "C1":case "C2":
                 Path=new(model=="Cells"?Packing.WithoutBricks:Packing.Adaptive,
@@ -75,7 +89,7 @@ internal sealed class Owner
     {
         if(N!=null)return new(default,null,nested:publish?N.Publish():N.Acquire());
         if(R!=null)return new(default,null,ranked:publish?R.Publish():R.Acquire());
-        if(Path!=null)return new(default,null,publish?(one?Path.PublishOne():Path.Publish()):Path.Acquire());
+        if(Path!=null)return new(default,null,publish?(fast?Path.PublishLocal():one?Path.PublishOne():Path.Publish()):Path.Acquire(),fast:fast);
         if(Custom!=null){
             var v=publish?Custom.Publish():Custom.Acquire();
             if(publish&&bounded&&Custom.Capacity>64)Custom.TrimIdleForMeasurement();
@@ -90,13 +104,17 @@ internal sealed class Owner
 static partial class Program
 {
     internal static readonly GridBounds Bounds=new(new(-2097152,-2097152,-2097152),new(2097152,2097152,2097152));
-    static readonly string[] Orders=["L0","L2","C"];
+    static readonly string[] Orders=["L0","L2","E1","C","Fast"];
     static readonly string[] Variants=["L0","L2","C","Cells"];
     static readonly int[] Holds=[0,1,2,4,8];
     internal static LocalOrder Order(string m)=>m=="L2"?LocalOrder.Nested:LocalOrder.Linear;
     static void Register(string id)
     {
         switch(id){
+            case "consumers":Integration();Reuse();Thermal();break;
+            case "play":Play();Rays();break;
+            case "preflight":Integration();Reuse();Thermal();Play();Rays();FineProofs();
+                Log(new{kind="preflight",cases=jobs.Count});jobs.Clear();break;
             case "detail":FineJobs();break;
             case "regional":Regional();break;
             case "queries":QueryJobs();break;

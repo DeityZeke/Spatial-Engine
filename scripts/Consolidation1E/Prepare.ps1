@@ -9,3 +9,10 @@ $surface=Get-Content -Raw -Encoding UTF8 "$base/../../tools/Spatial.Viewer/Sandb
 $surface.Replace('SandboxRead view','Baseline.Observation view')|Set-Content "$out/Surface.cs" -Encoding UTF8
 $cases=Get-Content -Raw -Encoding UTF8 "$base/Spatial.cs"
 $cases.Substring(0,$cases.IndexOf('    sealed class Store')).Replace('static readonly DomainLattice Grid','internal static readonly DomainLattice Grid')+'}' | Set-Content "$out/Shapes.cs" -Encoding UTF8
+# Specialize only the read type. RoomFlow continues to require its own original publication.
+foreach($f in Get-ChildItem "$base/../../src/Spatial.Thermal/Room*.cs" -Exclude RoomObservation.cs){
+    if($f.Name -eq 'RoomObservation.cs'){continue}
+    # Standalone copy has no external instrumentation subscribers.
+    @('#pragma warning disable CS0649')+(Get-Content -Raw -Encoding utf8 $f.FullName).Replace('RoomHeat','TestHeat').Replace('OccupancyView','Baseline.Observation') |
+        Set-Content "$out/$($f.Name)" -Encoding utf8
+}
