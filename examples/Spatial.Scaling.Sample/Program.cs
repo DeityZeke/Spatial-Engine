@@ -119,6 +119,8 @@ internal static partial class Program
             case "heatReport": HeatReport();break;
             case "portChecks": PortChecks();break;
             case "portAccuracy": PortAccuracy();break;
+            case "portTime1" or "portTime2" or "portTime3": PortTime(args[1]);break;
+            case "portFinal": PortFinal();break;
             case "weather1" or "weather2" or "weather3": WeatherTiming(args[1][^1]-'0');break;
             case "weathertests": WeatherTests();break;
             case "edited-errors": WeatherEdits();break;
