@@ -73,7 +73,7 @@ foreach($id in $selected){
         switch($id){
             'visual'{
                 $flags=if($i -eq 1){'--headless'}else{'--resolution','1440x930','--disable-vsync','--max-fps','60'}
-                Invoke-Bounded $name $Godot (@('--path','tools/Spatial.Viewer')+@($flags)+@('--quit-after','4000','res://ChunkLab.tscn','--',"--chunk-check=$dest")) 360 6GB
+                Invoke-Bounded $name $Godot (@('--path','tools/Spatial.Viewer')+@($flags)+@('--quit-after','4000','res://ChunkLab.tscn','--','--layout-inspection',"--chunk-check=$dest")) 360 6GB
             }
             default{
                 $limit=360

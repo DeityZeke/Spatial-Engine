@@ -24,7 +24,14 @@ public partial class ChunkInspector : Control
     BrickRayResult result,old;
     int model=2,mode=2,preset,focus=4096,depth=7,density=64;
     bool overlay=true,showOld;
-    double queryUs,editUs;
+    double queryUs,editUs,publishUs;
+    bool memory,playing;
+    int order=3,sx=3,sy=3,edge=8,speed=64;
+    double cursor;
+    static readonly string[] LayoutNames=["L0   Linear","L0M   Metadata","L1   Octants","L2   Nested","L3   Morton"];
+    ChunkView? comparisonSource;
+    int comparisonFocus=-1;
+    readonly ChunkView[] peers=new ChunkView[5];
     int dirty=-1;
     string transition="Seed";
     static VoxelRay Ray=>new(new(.5,7.5,7.5),new(1,0,0),Far+15);
@@ -81,14 +88,14 @@ public partial class ChunkInspector : Control
     {
         now=held=null;
         current=prior=default;
-        custom=model<3?new((EncodingPolicy)model,(Travel)mode):null;
+        custom=model==2?new((LocalOrder)(memory?order:0),(Travel)mode):model<2?new((EncodingPolicy)model,(Travel)mode):null;
         fixedWriter=model==3?new(true):null;
         wide=model==7?new(Grid,WsvtLayout.Paged):null;
         core=model is >=4 and <=6?new(Grid,model switch{4=>OccupancyProfile.Compact,5=>OccupancyProfile.Lean,_=>OccupancyProfile.Uniform}):null;
         foreach(var p in filled)Set(p,PointOccupancy.Occupied);
         if(preset==5)
             for(int i=0;i<64;i++)Set(new(4096+i%4,4+i/4%4,4+i/16),PointOccupancy.Nonresident);
-        Publish();held=now;prior=current;dirty=-1;editUs=0;showOld=false;transition="Seed published";
+        Publish();held=now;prior=current;dirty=-1;editUs=publishUs=0;showOld=false;transition="Seed published";
         Inspect();
     }
     PointOccupancy State(GridPoint p,bool previous=false)=>model<3?(previous?held:now)!.GetCell(p):(previous?prior:current).GetCell(p);
@@ -101,7 +108,9 @@ public partial class ChunkInspector : Control
         if(!add)filled.Remove(p);
         long start=Stopwatch.GetTimestamp();
         Set(p,add?PointOccupancy.Occupied:PointOccupancy.Empty);
+        long stage=Stopwatch.GetTimestamp();
         Publish();
+        publishUs=Stopwatch.GetElapsedTime(stage).TotalMicroseconds;
         editUs=Stopwatch.GetElapsedTime(start).TotalMicroseconds;
         transition=TypeOf(held)+" → "+TypeOf(now);
         dirty=focus;showOld=false;
@@ -130,6 +139,21 @@ public partial class ChunkInspector : Control
         if(b.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
         {depth=(depth+(b.ButtonIndex==MouseButton.WheelUp?1:15))%16;QueueRedraw();return;}
         foreach(var button in buttons)if(button.rect.HasPoint(p)){button.click();QueueRedraw();return;}
+        if(memory)
+        {
+            if(new Rect2(46,189,448,448).HasPoint(p))
+            {
+                sx=(int)((p.X-46)/28);sy=15-(int)((p.Y-189)/28);
+                if(b.ButtonIndex==MouseButton.Right)Edit(sx,sy);
+                cursor=Address.Encode((LocalOrder)order,new(sx,sy,depth));
+            }
+            if(new Rect2(539,189,448,448).HasPoint(p))
+            {
+                int x=(int)p.X-539,y=(int)p.Y-189;
+                SelectIndex(64*(x/56+8*(y/56))+Math.Min(7,x%56/6)+8*Math.Min(7,y%56/6));
+            }
+            QueueRedraw();return;
+        }
         if(new Rect2(50,206,448,448).HasPoint(p))Edit((int)((p.X-50)/28),15-(int)((p.Y-206)/28));
         if(new Rect2(50,766,1340,70).HasPoint(p)){
             focus=Math.Clamp((int)((p.X-50)*513/1340),0,512)*16;
@@ -158,8 +182,10 @@ public partial class ChunkInspector : Control
         buttons.Clear();
         DrawRect(new(0,0,1440,930),Bg);
         TextAt("CHUNK LAB",30,41,24,Aqua);
-        TextAt("01C    /    Occupancy & traversal",216,40,18);
+        ButtonAt(204,15,145,"Traversal",()=>{memory=false;playing=false;Rebind();},!memory);
+        ButtonAt(357,15,174,"Memory inspector",()=>{memory=true;model=2;Rebind();},memory);
         for(int j=0;j<Scenes.Length;j++){int k=j;ButtonAt(547+j*124,15,118,Scenes[j],()=>{preset=k;Reset();},j==preset);}
+        if(memory){DrawMemory();return;}
         for(int j=0;j<Models.Length;j++){int k=j;ButtonAt(30+125*j,72,119,Models[j],()=>{model=k;Rebind();},j==model);}
         if(model<3)for(int j=0;j<3;j++){int k=j;ButtonAt(1040+126*j,72,120,Modes[j],()=>{mode=k;Rebind();},j==mode);}
         else TextAt("Native traversal   /   "+Models[model],1060,94,16,Sub);
@@ -259,6 +285,180 @@ public partial class ChunkInspector : Control
         if(preset!=1)preset=2;
         Reset();
     }
+
+    public override void _Process(double delta)
+    {
+        if(!memory||!playing)return;
+        cursor=(cursor+speed*delta)%4096;
+        MoveIndex((int)cursor);
+        QueueRedraw();
+    }
+    void MoveIndex(int i)
+    {
+        var p=Address.Decode((LocalOrder)order,i);
+        sx=(int)p.X;sy=(int)p.Y;depth=(int)p.Z;
+    }
+    void SelectIndex(int i)
+    {
+        playing=false;cursor=(i+4096)%4096;MoveIndex((int)cursor);
+    }
+    GridPoint Region=>new(focus+sx/edge*edge,sy/edge*edge,depth/edge*edge);
+    int Index=>Address.Encode((LocalOrder)order,new(sx,sy,depth));
+
+    // Build diagnostic peers only on a new view or a new selected chunk.
+    void CompareViews()
+    {
+        var source=(showOld?held:now)!;
+        if(source==comparisonSource&&comparisonFocus==focus)return;
+        for(int i=0;i<5;i++)
+        {
+            if(i==order){peers[i]=source;continue;}
+            var w=new ChunkWriter((LocalOrder)i);
+            for(int j=0;j<4096;j++)
+            {
+                GridPoint p=new(focus+j%16,j/16%16,j/256);
+                var state=source.GetCell(p);
+                if(state!=PointOccupancy.Empty)w.Set(p,state);
+            }
+            peers[i]=w.Publish();
+        }
+        comparisonSource=source;comparisonFocus=focus;
+    }
+    void ValidatePeers()
+    {
+        CompareViews();
+        foreach(var v in peers)
+        {
+            if(v.Classify(Region,edge)!=now!.Classify(Region,edge))throw new Exception("Layout classification");
+            for(int i=0;i<4096;i++)
+            {
+                GridPoint p=new(focus+i%16,i/16%16,i/256);
+                if(v.GetCell(p)!=State(p))throw new Exception("Layout support");
+            }
+        }
+    }
+    object MemoryFrame(string name)
+    {
+        var work=new QueryWork();
+        var cls=peers[order].Inspect(Region,edge,true,work);
+        var b=peers[order].Find(ChunkView.Key(Region));
+        return new{name,order,focus,sx,sy,depth,index=Index,cls.Occupancy,cls.Stop,work.Words,work.Rows,work.Touched,
+            work.Coverage,work.Searches,work.Indices,kind=b.Kind,b.Count,word=b.Word(Index>>6),known=~b.GapWord(Index>>6)};
+    }
+    void DrawMemory()
+    {
+        CompareViews();
+        for(int j=0;j<5;j++){
+            int k=j;
+            ButtonAt(28+146*j,71,139,LayoutNames[j],()=>{order=k;Rebind();cursor=Index;},order==j);
+        }
+        ButtonAt(776,71,116,"4³ region",()=>edge=4,edge==4);
+        ButtonAt(900,71,116,"8³ region",()=>edge=8,edge==8);
+        ButtonAt(1024,71,116,"16³ region",()=>edge=16,edge==16);
+        ButtonAt(1152,71,124,"Previous",()=>showOld=true,showOld);
+        ButtonAt(1284,71,124,"Current",()=>showOld=false,!showOld);
+        DrawRect(new(28,124,484,553),Panel);
+        DrawRect(new(521,124,484,553),Panel);
+        DrawRect(new(1014,124,394,553),Panel);
+        var v=peers[order];
+        var b=v.Find(ChunkView.Key(Region));
+        var work=new QueryWork();
+        var result=v.Inspect(Region,edge,true,work);
+        long start=Stopwatch.GetTimestamp();
+        var timed=v.Classify(Region,edge);
+        double time=Stopwatch.GetElapsedTime(start).TotalMicroseconds;
+        if(timed!=result)throw new Exception("Trace disagrees");
+        TextAt($"Logical XY    /    Z {depth}    /    chunk {focus/16}",46,163,18);
+        TextAt("Physical words    /    00 – 63",539,163,18);
+        TextAt(b.Kind.ToUpperInvariant(),859,162,14,Aqua);
+        int id=Index,selected=id>>6;
+        ulong regionWords=0;
+        for(int z=0;z<edge;z++)for(int y=0;y<edge;y++)for(int x=0;x<edge;x++)
+            regionWords|=1UL<<(Address.Encode((LocalOrder)order,new(Region.X+x,Region.Y+y,Region.Z+z))>>6);
+        for(int y=0;y<16;y++)for(int x=0;x<16;x++)
+        {
+            var p=new GridPoint(focus+x,y,depth);
+            var state=v.GetCell(p);
+            var rect=new Rect2(46+x*28,189+(15-y)*28,27,27);
+            DrawRect(rect,state==PointOccupancy.Occupied?Aqua:state==PointOccupancy.Nonresident?Purple:Bg);
+            if(x%4==0&&y%4==3)DrawRect(new(rect.Position,new(112,112)),Sub,false,1);
+            if(x%8==0&&y%8==7)DrawRect(new(rect.Position,new(224,224)),Blue,false,2);
+            if(x==sx&&y==sy)DrawRect(rect,Ink,false,4);
+        }
+        DrawRect(new(46+sx/edge*edge*28,189+(16-(sy/edge+1)*edge)*28,28*edge,28*edge),Gold,false,3);
+        for(int w=0;w<64;w++)
+        {
+            int x=539+w%8*56,y=189+w/8*56;
+            ulong bits=b.Word(w),gaps=b.GapWord(w);
+            for(int j=0;j<64;j++)
+            {
+                ulong mask=1UL<<j;
+                DrawRect(new(x+j%8*6,y+j/8*6,5,5),(gaps&mask)!=0?Purple:(bits&mask)!=0?Aqua:Rule);
+            }
+            if((regionWords&(1UL<<w))!=0)DrawRect(new(x-2,y-2,52,52),Blue,false,1);
+            if((work.Touched&(1UL<<w))!=0)DrawRect(new(x-2,y-2,52,52),Gold,false,2);
+            if(w==selected)
+            {
+                DrawRect(new(x-4,y-4,56,56),Ink,false,2);
+                DrawRect(new(x+id%8*6,y+(id%64)/8*6,6,6),Ink);
+            }
+        }
+        TextAt("Click to inspect   ·   Right click to edit   ·   Wheel for Z",46,658,14,Sub);
+        TextAt("Blue footprint    ·    Gold read    ·    White selection",539,658,14,Sub);
+        TextAt("Address & query",1034,161,19);
+        int line=0;
+        void Field(string label,string value,Color? color=null)
+        {
+            int y=198+line++*28;
+            TextAt(label,1034,y,14,Sub);
+            DrawString(ThemeDB.FallbackFont,new(1153,y),value,HorizontalAlignment.Right,234,15,color??Ink);
+        }
+        Field("Local XYZ",$"{sx}, {sy}, {depth}");
+        Field("Index",$"{id}   /   word {selected}   /   bit {id&63}",Aqua);
+        Field("XYZ / Morton",$"{Block.Index(new(sx,sy,depth))}   /   {Address.Lookup(new(sx,sy,depth))}");
+        Field("Occupied word",$"{b.Word(selected):X16}");
+        Field("Known word",$"{~b.GapWord(selected):X16}");
+        Field("Payload",$"{b.Bytes+b.GapBytes} B    /    {b.Count} occupied");
+        Field("Result",result.Occupancy.ToString(),Gold);
+        Field("Words / rows",$"{work.Words} / {work.Rows}");
+        Field("Coverage reads",work.Coverage.ToString());
+        Field("Search / index",$"{work.Searches} / {work.Indices}");
+        Field("Classification",$"{time:N2} µs");
+        Field("Edit incl. publish",$"{editUs:N2} µs");
+        Field("Publish",$"{publishUs:N2} µs");
+        Field("Record",b.Kind);
+        var list=b.List;
+        string indices=list.Length>0?string.Join(", ",list[..Math.Min(5,list.Length)].ToArray())+(list.Length>5?" …":""):
+            b.Exceptions==1?b.Single.ToString():"—";
+        TextAt("Exception indices",1034,598,14,Sub);
+        TextAt(indices,1034,621,14,Aqua);
+        TextAt(b.Dense?"Stored words":"Virtual expansion for inspection",1034,654,14,Sub);
+
+        DrawRect(new(28,691,1380,218),Panel);
+        TextAt("Same region across layouts",48,727,18);
+        TextAt("Word reads  /  Rows  /  Searches  /  Index probes",315,726,14,Sub);
+        for(int i=0;i<5;i++){
+            var peer=peers[i];
+            var t=new QueryWork();
+            var cls=peer.Inspect(Region,edge,true,t);
+            int y=760+i*30;
+            TextAt(LayoutNames[i],48,y,15,i==order?Aqua:Ink);
+            TextAt(cls.Occupancy.ToString(),204,y,15,Sub);
+            TextAt($"{t.Words}   /   {t.Rows}   /   {t.Searches}   /   {t.Indices}",340,y,15);
+            DrawRect(new(556,y-12,186,10),Rule);
+            DrawRect(new(556,y-12,186*Math.Min(1,(t.Words+t.Rows+t.Searches)/64f),10),i==order?Aqua:Blue);
+        }
+        TextAt("Physical order playback",810,727,18);
+        ButtonAt(810,748,84,"−1",()=>SelectIndex(Index-1));
+        ButtonAt(902,748,102,playing?"Pause":"Play",()=>{cursor=Index;playing=!playing;},playing);
+        ButtonAt(1012,748,84,"+1",()=>SelectIndex(Index+1));
+        ButtonAt(1104,748,158,$"{speed} cells / s",()=>speed=speed==1024?4:speed*4);
+        ButtonAt(810,797,122,"Origin",()=>focus=0);
+        ButtonAt(940,797,122,"Midpoint",()=>focus=4096);
+        ButtonAt(1070,797,122,"Far target",()=>focus=Far);
+        ButtonAt(1200,797,154,"Edit selected",()=>Edit(sx,sy));
+        TextAt("Teal occupied   ·   Violet unknown   ·   Bars show reads + rows + searches",810,871,14,Sub);
+    }
     async void CheckReplay(string dir)
     {
         try
@@ -267,7 +467,8 @@ public partial class ChunkInspector : Control
             var frames=new List<object>();
             async Task Capture(string name)
             {
-                frames.Add(new{name,model,mode,focus,transition,trace.Probes,trace.Fine,trace.Skipped,
+                if(memory)frames.Add(MemoryFrame(name));
+                else frames.Add(new{name,model,mode,focus,transition,trace.Probes,trace.Fine,trace.Skipped,
                     hit=Hit(result),previous=Hit(old),proof=result.Proof.ToString()});
                 QueueRedraw();
                 await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
@@ -301,6 +502,18 @@ public partial class ChunkInspector : Control
             await Capture("demotion");
             preset=3;Reset();Edit(5,7);await Capture("hole");
             preset=2;density=256;Reset();await Capture("scatter");
+            if(OS.GetCmdlineUserArgs().Contains("--layout-inspection"))
+            {
+                memory=true;model=2;preset=2;density=512;
+                foreach(int layout in new[]{0,1,2,3,4})
+                {
+                    order=layout;Reset();SelectIndex(Address.Encode((LocalOrder)layout,new(3,3,7)));
+                    ValidatePeers();
+                    await Capture("layout-"+layout);
+                }
+                order=3;preset=5;Reset();ValidatePeers();await Capture("coverage");
+                preset=2;density=64;Reset();ValidatePeers();await Capture("exceptions");
+            }
             string label=rendered?"rendered":"headless";
             File.WriteAllText(Path.Combine(dir,label+".json"),JsonSerializer.Serialize(frames));
             GD.Print("CHUNKS PASS "+label);
