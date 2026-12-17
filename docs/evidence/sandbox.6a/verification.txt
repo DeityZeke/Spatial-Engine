@@ -1,0 +1,20 @@
+f257def319d93673619f6ca6402e97fba5cf706c
+176/176 groups passed.
+Fresh independent report regeneration from JSON matched 16 SVG and 5 CSV files by SHA256. All SVG files parsed as XML.
+B6DFA2B285BC4392FB0422D81402ED10DA324151BFC22F409F00C62CC0D86717
+B6DFA2B285BC4392FB0422D81402ED10DA324151BFC22F409F00C62CC0D86717
+Stage 2 matched room S2 ledger and counts. Upper meter mass absolute difference 0.000000000000000060 U between leaf integrals and expanded profile sums.
+Stage 3 matched room S2 ledger and counts. Upper meter mass absolute difference 0.000000000000000139 U between leaf integrals and expanded profile sums.
+Stage 4 matched room S2 ledger and counts. Upper meter mass absolute difference 0.000000000000004 U between leaf integrals and expanded profile sums.
+Stage 5 matched room S2 ledger and counts. Upper meter mass absolute difference 0.000000000000034 U between leaf integrals and expanded profile sums.
+Stage 6 matched room S2 ledger and counts. Upper meter mass absolute difference 0.00000000000027 U between leaf integrals and expanded profile sums.
+Stage 7 matched room S2 ledger and counts. Upper meter mass absolute difference 0.00000000000007 U between leaf integrals and expanded profile sums.
+Stage 8 matched room S2 ledger and counts. Upper meter mass absolute difference 0 U between leaf integrals and expanded profile sums.
+accuracy.csv 12 rows 21 columns
+behavior.csv 4 rows 21 columns
+cost.csv 15 rows 34 columns
+phases.csv 15 rows 15 columns
+scale.csv 20 rows 29 columns
+Worker 1 had five windows per lane and repeatable checksums.
+Worker 2 had five windows per lane and repeatable checksums.
+Worker 3 had five windows per lane and repeatable checksums.

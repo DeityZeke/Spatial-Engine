@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-16 for Sandbox.5D after acceptance of 5C-L with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-16 for Sandbox.6A after acceptance of 5D with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -79,6 +79,10 @@ Updated 2026-12-16 for Sandbox.5D after acceptance of 5C-L with limitations. Thi
 | [D0 and D1](../docs/Sandbox.5D.md) | Matched controls | Keep D0 for complete support and D1 for compatible coarse consumers. A single finer brick triggers a global D1 fallback. |
 | [D2 selective reconstruction](../docs/Sandbox.5D.md) | Supported for adaptive research | The complete moving replay passed. Keep the direct signed rates, local scratch and consumer-owned mapping. Recheck memory against active demand in sparse motion and full meter detail. |
 | [D3 endpoint cache](../docs/Sandbox.5D.md) | Park | Passed the entry gate but added memory and elapsed time versus D2. Reopen only if remapping dominates under a different consumer and the index has a measured benefit. |
+| [S0 intrinsic smoke](../docs/Sandbox.6A.md) | Fine reference | Retain the independent dense neighbor calculation and analytical checks. Reference behavior passed for the specified gameplay room. |
+| [S1 meter and S3 halo](../docs/Sandbox.6A.md) | Low-cost controls | Cheap but missed local, plume or layer gates. Revisit for explicitly lower fidelity only. |
+| [S2 predictive smoke](../docs/Sandbox.6A.md) | Qualified experiment | Material replay gain and bounded short clear extent. Higher room memory and late clearance centroid failure. Require measured adjacency cost, seam and tail checks before broader selection. |
+| [Smoke coupling and alternate layers](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) | Deferred | Separately qualify 6B boundaries, 6C movement and 6D thermal contributions. No pressure or wind claim from intrinsic rise. |
 | [Persistent transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | Deferred | Compete with D2 and the simpler compatible control on capability or complete cost including maintenance and ownership. |
 | [Implicit thermal background](../docs/Sandbox.5C.md) | Supported in the empty extension only | Require certified material coverage, edit invalidation and complete upstream scaling before generalizing. The port pipeline failed. |
 | [Prepared rates and future transportation](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | P0 experimental, P1–P4 deferred | Corrected rates support independent binding up to supplied pitch. Require measured delay or maintenance benefits over P0 with bounded history and conservation. |

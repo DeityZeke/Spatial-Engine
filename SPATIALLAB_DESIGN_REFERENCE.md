@@ -1,6 +1,6 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.2 · 2026-12-16
+**Revision:** 1.3 · 2026-12-16
 
 **Status:** Design direction aligned after AHFF.3A acceptance
 
@@ -232,6 +232,8 @@ For example, water may sample wind, temperature and humidity to determine its ow
 Where an application needs conservation, pressure, collision guarantees or coupled fluxes, the relevant simulation model must implement those requirements explicitly. Independent sampling is a useful approximation strategy, not a substitute for a conservation contract.
 
 An omitted component should impose no mandatory per-cell storage, periodic polling or recurring dispatch. An installed but inactive component may retain intentionally paused state. Diagnostic visibility and visualization must not alter authoritative simulation state.
+
+[Independent smoke](docs/Sandbox.6A.md) demonstrates a field that can advance using its own intrinsic rule and, where required, published occupancy alone. A source supplies quantity per time. The field owns accumulated quantity. Readers derive concentration using verified air volume and may project visual opacity independently. Keep escape, displacement, decay and retirement explicit. A coarse representation can preserve total quantity while shifting its spatial center. Verify both. Fewer records can still require more live storage once contacts and observation indexes are included.
 
 ### 6.3 Share mechanisms after demonstrated need
 
