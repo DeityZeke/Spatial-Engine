@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -51,7 +51,7 @@ Test contiguous local arrays with AoS and SoA controls, compact descriptors, arr
 
 ## Consolidation.1D | Independent Microvoxel-First Architecture
 
-[1D results](Consolidation.1D.md) and [MicroLab](../scripts/Consolidation1D/README.md) are ready for independent review. Preserve A, the separate simplification question B, [writable conventional controls](Consolidation.1C-L.md) and the [independent C experiment](Consolidation.1D-Architecture.md). Environmental work and [external comparisons](EXTERNAL_BENCHMARKING.md) remain future research. Later sections describe proposals, without authorization to execute.
+[1D results](Consolidation.1D.md) and [MicroLab](../scripts/Consolidation1D/README.md) remain available. Preserve A, the separate simplification question B, [writable conventional controls](Consolidation.1C-L.md) and the [independent C experiment](Consolidation.1D-Architecture.md). Environmental work and [external comparisons](EXTERNAL_BENCHMARKING.md) remain future research. Later sections describe proposals, without authorization to execute.
 
 ## Future environmental storage
 
@@ -75,7 +75,11 @@ Reproduce [6B](Sandbox.6B.md) from C3 at 1,024 s. Pulse a single .25 m roof tile
 
 [6C](Sandbox.6C.md) adds a prescribed lower stream, direct interception, vertical arch, raw environmental divergence and a balanced 1 m lift into .25 m smoke. Preserve the shear discrepancy. Audit repeated sampling and the reference to the scaling executable required to use its research-only projection. Compare the [future segment and reservoir proposals](ENVIRONMENTAL_TRANSPORT_NETWORK.md#emergent-reservoirs-and-moving-segments) only after consumer need and baseline review. Use [application scenarios and moving domains](../SPATIALLAB_DESIGN_REFERENCE.md#622-reactive-worlds-and-moving-domains) for API review.
 
-## Consolidation.1E | Selection and cleanup
+## Consolidation.1E | Architectural component isolation and hybrid selection
+
+[Matched results](Consolidation.1E-Performance.md) support bounded L2 as the ordinary experimental control and sorted L2 as a smaller restricted candidate. Preserve independent C for detail and direct mutation. [Proposed selection](Consolidation.1E-Selection.md) · [HybridLab](../scripts/Consolidation1E/README.md). The original cleanup proposal below remains deferred.
+
+### Deferred selection and cleanup
 
 Name fastest, lowest-memory and simplest adequate options per workload. Identify a general default, justified specializations, experimental paths and archival candidates. Mark superseded interfaces and preserve recoverable runnable snapshots, historical tests, data and commands. Separate production libraries, optional modules, experiments and benchmarks. Require demonstrated common needs from multiple consumers before proposing a universal framework.
 
