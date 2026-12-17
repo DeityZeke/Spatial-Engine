@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -51,7 +51,7 @@ Test contiguous local arrays with AoS and SoA controls, compact descriptors, arr
 
 ## Consolidation.1D | Independent Microvoxel-First Architecture
 
-Proposed next after independent review. Keep Path A, simplification B and the [writable conventional controls](Consolidation.1C-L.md) in competition with [independent C](MICROVOXEL_FIRST_ARCHITECTURE.md). Start with exact signed identity, inherited uniform regions and retained coverage. Match aligned and offset reads, edits and ordered consumer output. No intervening optimization checkpoint is planned. [External comparisons](EXTERNAL_BENCHMARKING.md) remain optional later research.
+[1D results](Consolidation.1D.md) and [MicroLab](../scripts/Consolidation1D/README.md) are ready for independent review. Preserve A, the separate simplification question B, [writable conventional controls](Consolidation.1C-L.md) and the [independent C experiment](Consolidation.1D-Architecture.md). Environmental work and [external comparisons](EXTERNAL_BENCHMARKING.md) remain future research. Later sections describe proposals, without authorization to execute.
 
 ## Future environmental storage
 

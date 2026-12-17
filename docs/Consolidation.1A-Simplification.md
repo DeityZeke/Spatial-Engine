@@ -8,6 +8,8 @@
 
 **[1C-L follow-up](Consolidation.1C-L.md).** Metadata alone solves singleton and whole-chunk class. L2 nested words and one sparse lower bound solve most of the remaining 8³ penalty. Keep the simpler linear row reader for offsets and bounded prefixes. Reuse optional cached material words only while the source observation remains valid. Check any future simplification against the 3,840↔3,841 transition, ordered outputs and full terrain workloads. The retained table released 370,304 B in isolation. Separate bulk construction and bounded capacity remain proposals. No extra optimization checkpoint.
 
+**[1D follow-up](Consolidation.1D.md).** A bounded scalar mask assembly transfers to L2. Preserve one directory lookup for presence and count where legal. Avoid repeatedly decoding identical words for full ordered output. The sorted independent C directory reduces isolated live memory even against trimmed L2, with expensive small updates. Test actual offset demand before extending the API. Keep scalar directional compression separate from occupancy. No adoption pending review.
+
 ## Ten simpler approaches to test first
 
 Ranked by concrete work exposed, ability to isolate a single change and cost of disproving the idea. Several were considered individually. Their application to a different owner or combination is the open question. These are predictions. The last column describes a future stop test. No optimization ran here.

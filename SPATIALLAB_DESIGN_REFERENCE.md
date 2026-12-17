@@ -1,8 +1,10 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.9 · 2026-12-17
+**Revision:** 1.10 · 2026-12-17
 
-**Status:** Maintained principles through Consolidation.1B. The [performance baseline](docs/Consolidation.1B.md) records evidence for future comparisons. All architecture paths remain open.
+**Status** · Maintained principles through [Consolidation.1D](docs/Consolidation.1D.md). Path C is an independent experiment. Compact remains provisional. No production selection.
+
+**Logical resolution and physical ownership.** The [experiment](docs/Consolidation.1D-Architecture.md) demonstrates binary intermediate addresses and one explicit sub-metre exception without allocated siblings. An ordinary query must declare how it handles finer authority. A base mask cannot certify a refined ray or environmental sample. Keep independent axes, query acceleration, publication and history as separate costs. A compact record can still require expensive regional work.
 
 **Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
 
