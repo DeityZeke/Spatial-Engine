@@ -1,13 +1,13 @@
 namespace SpatialLab.Smoke;
 
 public enum Discharge { Sealed, Passive, Local }
-public enum Surface { Ceiling, East }
+public enum Surface { Ceiling, East, West }
 
 // Half-open quarter-meter ticks on the inside of the enclosure. Ceiling U=X,
 // east U=Y, and both use signed V=Z. Geometry never implies an open face.
 public readonly record struct Aperture(int Id,Surface Face,int U,int V,int Size)
 {
-    public Site Tile(int i,int j)=>Face==Surface.Ceiling?new(U+i,31,V+j):new(15,U+i,V+j);
+    public Site Tile(int i,int j)=>Face==Surface.Ceiling?new(U+i,31,V+j):new(Face==Surface.East?15:-16,U+i,V+j);
     public double Area=>Size*Size/16d;
 }
 public readonly record struct Outlet(Aperture Opening,double Rate,double Mean);
@@ -75,7 +75,7 @@ public sealed partial class SmokeField
            openings.Length>8||law==Discharge.Sealed&&openings.Length!=0||
            exteriorHeight is not(16 or 32)||boundary!=null&&boundary.Mass.Length!=1024*exteriorHeight)
             throw new ArgumentException("Incompatible smoke boundary");
-        if(boundary==null&&openings.Length==0)return;
+        if(boundary==null&&openings.Length==0){Invalidate();return;}
         var order=openings.ToArray();
         Array.Sort(order,(a,b)=>a.Id.CompareTo(b.Id));
         HashSet<(Surface,Site)> claimed=[];
@@ -100,6 +100,7 @@ public sealed partial class SmokeField
         // Validation precedes topology changes. No cached node references survive edits.
         if(sites+128*tiles.Count>262144||Splits+2*tiles.Count>100000)
             throw new InvalidOperationException("Insufficient refinement reserve");
+        Invalidate();
         var b=boundary??=new(exteriorHeight);
         if(pitch==0)foreach(var tile in b.Tiles)if(tile.Outside>=0)Find(tile.P)!.Roof=true;
         Supply=default;
@@ -147,15 +148,24 @@ public sealed partial class SmokeField
             }
             else
             {
-                bool closed=n?.Roof??(tile.P.Y==31?!b.Open[(tile.P.Z+16)*32+31]:blocked[i+32]);
+                bool closed=n?.Roof??(tile.P.Y==31?!b.Open[(tile.P.Z+16)*32+tile.P.X+16]:blocked[i+32]);
                 rate+=4*Spread*(closed?.22:.035+.15*Math.Min(1,a*.25))*a;
+            }
+            double incoming=0;
+            if(Drift!=null&&tile.Outside<0)
+            {
+                bool west=tile.P.X<0;
+                double adv=west?-Carry(tile.P,0,1,1,Drift.Inlet,a):
+                    Carry(tile.P.Shift(0,1),0,1,1,a,Drift.Inlet);
+                rate+=adv;
+                incoming=Math.Max(0,-adv)*dt/16;
             }
             rate/=16;
             double amount=rate*dt;
             if(n!=null){n.Change-=rate;n.Active|=amount!=0;if(amount<0)n.Incoming-=rate;}
             else{delta[i]-=amount;active[i]|=amount!=0;}
             if(tile.Outside>=0){d[tile.Outside]+=amount;b.RoofNet+=amount;}
-            else{b.Wall+=amount;escaped+=amount;}
+            else{b.Wall+=amount;imported+=incoming;escaped+=amount+incoming;}
             var o=b.Rates[tile.Slot];
             b.Rates[tile.Slot]=new(o.Opening,o.Rate+rate,o.Mean+a/(o.Opening.Size*o.Opening.Size));
             if(amount!=0)Transfers++;
@@ -167,12 +177,20 @@ public sealed partial class SmokeField
             if(a==0&&c==0)return;
             double rate=vertical?Rise*a/(1+c/1.5)+.36*(a-c):
                 4*Spread*(.035+.15*Math.Min(1,(a+c)*.25))*(a-c);
+            if(!vertical&&Drift!=null)
+                rate+=Carry(new(j%32-16,j/1024+32,j/32%32-16),j-i==1?0:2,1,1,a,c);
             double transfer=dt*rate/16;
             d[i]-=transfer;d[j]+=transfer;
             if(transfer!=0)Transfers++;
         }
         for(int i=0;i<m.Length;i++)
         {
+            if(Drift!=null&&m[i]>0)
+            {
+                Site p=new(i%32-16,i/1024+32,i/32%32-16);
+                double loss=dt*SideRate(p,1,1,m[i]*64);
+                d[i]-=loss;b.Outer+=loss;escaped+=loss;
+            }
             if((i&31)!=31)Pair(i,i+1,false);
             if((i&1023)<992)Pair(i,i+32,false);
             if(i+1024<m.Length)Pair(i,i+1024,true);

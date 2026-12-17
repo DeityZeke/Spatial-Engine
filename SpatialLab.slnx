@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj" />
   <Project Path="src/Spatial.Smoke/Spatial.Smoke.csproj" />
   <Project Path="examples/Spatial.Smoke.Sample/Spatial.Smoke.Sample.csproj" />
   <Project Path="examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj" />

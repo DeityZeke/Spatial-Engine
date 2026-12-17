@@ -143,6 +143,7 @@ public sealed partial class SmokeField
                 n.C=n.M/n.Volume;n.Change=n.Incoming=n.Peak=0;
                 n.Wanted=n.Active=n.Eligible=false;
             }
+            plane=lower=cross=0;
             Evaluations+=edges.Count;
             long moved=0;
             foreach(var f in edges)
@@ -152,6 +153,7 @@ public sealed partial class SmokeField
                 double gradient=(a.C-b.C)/f.Distance;
                 double q=f.Area*(f.Up?Rise*a.C/(1+b.C/1.5)+.09*gradient:
                     Spread*(a.Roof||b.Roof?.22:.035+.15*Math.Min(1,(a.C+b.C)*.25))*gradient);
+                if(Drift!=null||ProbeY.HasValue)q=AdaptiveRate(a,b,f.Up,f.Area,q);
                 if(mode==SmokeMode.Adaptive && Math.Abs(a.C-b.C)>.06)
                 {
                     a.Wanted|=NeedsDetail(a,b,f.Up);

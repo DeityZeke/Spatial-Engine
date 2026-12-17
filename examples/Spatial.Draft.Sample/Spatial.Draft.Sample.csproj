@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+    <Compile Include="../../fixtures/Draft/*.cs" Link="Draft/%(Filename)%(Extension)" />
+    <ProjectReference Include="../Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj" />
+  </ItemGroup>
+</Project>

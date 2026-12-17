@@ -4,6 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../fixtures/Draft/*.cs" Link="Draft/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../docs/evidence/sandbox.6b/C*-*.br" LogicalName="%(Filename)%(Extension)" />
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
     <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />

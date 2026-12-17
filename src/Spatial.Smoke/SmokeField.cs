@@ -75,7 +75,7 @@ public sealed partial class SmokeField
             if(next.Contains(e.P.Meter)) throw new InvalidOperationException("Remove covered emitter first");
         if(boundary!=null)foreach(var tile in boundary.Tiles)
             if(next.Contains(tile.P.Meter))throw new InvalidOperationException("Close covered outlet first");
-        solids=next;geometry=view;
+        Invalidate();solids=next;geometry=view;
         if(pitch!=0)
         {
             for(int i=0;i<mass.Length;i++)
@@ -115,6 +115,7 @@ public sealed partial class SmokeField
 
     double Limit(int h)
     {
+        if(Drift!=null)return .8/(4*(Rise+Drift.OutgoingBound)+16*(.88*Spread+.18));
         if(boundary!=null)return .8/(4*(Rise+(boundary.Law==Discharge.Local?1.2:0))+16*(.88*Spread+.18));
         double length=h*.25;
         return .8/(Rise/length+(.88*Spread+.18)/(length*length));
@@ -128,9 +129,11 @@ public sealed partial class SmokeField
         while(end-Seconds>1e-12)
         {
             if(++Steps>100000 || Evaluations>12_000_000_000L) throw new InvalidOperationException("Step budget");
+            plane=lower=cross=0;
             if(pitch==0) Prepare();
             double dt=LastStep=Math.Min(end-Seconds,Limit(pitch==0?minimum:pitch));
             if(pitch!=0)DenseFlux(dt);
+            if(ProbeY.HasValue){UpAtLayer+=plane*dt;UpAtStream+=lower*dt;Across+=cross*dt;}
             ExteriorStep(dt);
             long t=Start();
             if(pitch!=0)ApplyDense();
@@ -138,6 +141,11 @@ public sealed partial class SmokeField
             {
                 foreach(var n in leaves)
                 {
+                    if(vent&&Drift!=null&&n.M>0)
+                    {
+                        double sideExit=SideRate(n.P,n.H,n.Height,n.C);
+                        n.Change-=sideExit;escaped+=dt*sideExit;
+                    }
                     n.M+=dt*n.Change;
                     if(vent && n.P.Y+n.Height==32)
                     {
@@ -203,6 +211,6 @@ public sealed partial class SmokeField
         }
         else foreach(var n in leaves)
             cells[slot++]=new(n.P,n.H,n.M,n.Active,Seconds-n.Born<.5 && n.H<16,n.Eligible,n.Slab);
-        return new(cells,solids,half,pitch,new(initial,issued,0,escaped,decayed,displaced,retired,Total()),Seconds,geometry,boundary?.Publish());
+        return new(cells,solids,half,pitch,new(initial,issued,imported,escaped,decayed,displaced,retired,Total()),Seconds,geometry,boundary?.Publish());
     }
 }
