@@ -36,6 +36,7 @@ internal static partial class Program
     {
         System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
         task=args[1];
+        if(task=="report"){Report(args[0]);return;}
         string path=Path.Combine(Directory.CreateDirectory(args[0]).FullName,task+".json");
         if(File.Exists(path))throw new IOException("Use a fresh output directory");
         object data=task switch{
