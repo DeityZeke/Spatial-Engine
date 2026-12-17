@@ -42,6 +42,7 @@ static partial class Program
             case "terrain":Terrain();break;
             case "exterior":Exterior();break;
             case "memory":Memory();break;
+            case "retention":Retention();break;
             case "diagnostics":Diagnostics();break;
             case "accumulation":Accumulation();break;
             default:throw new ArgumentException();

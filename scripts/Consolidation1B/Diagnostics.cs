@@ -77,6 +77,44 @@ static partial class Program
         Log(new{kind="smokeMemory",scene,owner,reader,loh=Loh(),f.Records,f.Links,f.EdgeCapacityBytes,f.ExteriorCells});
         GC.KeepAlive(f);GC.KeepAlive(v);
     }
+    // Repeat the same eight versions with an independent, already churned writer.
+    // Let every stack that touched previous reads return before collecting.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void Versions(Store s,SandboxRead[] ring,bool fill)
+    {
+        for(int i=0;i<8;i++){
+            if(i<ring.Length)ring[i]=s.Read();
+            s.Set(new(16*i,2,0),fill);s.Read(true);
+        }
+    }
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void ValidateVersions(Store s,SandboxRead[] ring){
+        for(int i=0;i<8;i++){
+            GridPoint p=new(16*i,2,0);
+            Check(s.Read().GetCell(p)==PointOccupancy.Occupied,"latest");
+            for(int j=0;j<ring.Length;j++)Check(ring[j].GetCell(p)==(j>i?PointOccupancy.Occupied:PointOccupancy.Empty),"history");
+        }
+    }
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void MeasureHold(string m,int count,int held)
+    {
+        var s=Roots(m,count);
+        var ring=new SandboxRead[held];
+        Versions(s,[],true);Versions(s,[],false);
+        long start=Live(),b=Bytes();
+        Versions(s,ring,true);
+        long traffic=Bytes()-b;
+        ValidateVersions(s,ring);
+        long owned=Live();
+        Array.Clear(ring);
+        long released=Live();
+        Log(new{kind="retention",m,count,held,traffic,added=owned-start,reclaimed=owned-released,residual=released-start});
+        GC.KeepAlive(s);GC.KeepAlive(ring);
+    }
+    static void Retention(){
+        foreach(string m in Models)foreach(int n in new[]{256,4096})
+        foreach(int held in worker==1?Holds:Holds.Reverse())MeasureHold(m,n,held);
+    }
     static void Diagnostics()
     {
         var f=Loaded();

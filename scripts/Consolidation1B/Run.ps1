@@ -16,14 +16,14 @@ $env:DOTNET_EnableDiagnostics='1'
 $groups=[ordered]@{
     Quick=@('verify')
     Standard=@('core','edits','objects','environment','exterior','terrain')
-    Extended=@('transfer','fire','memory','accumulation')
+    Extended=@('transfer','fire','memory','retention','accumulation')
     Research=@('diagnostics')
     Historical=@('controls','transferChecks')
     Visual=@('visual')
 }
 $all=@($groups.Values|ForEach-Object {$_})
 $selected=if($Family){if($Family -notin $all){throw $Family};$Family}
-    elseif($Tier -eq 'All'){$all}elseif($Tier -eq 'Core'){'core','edits','objects','terrain','memory'}else{$groups[$Tier]}
+    elseif($Tier -eq 'All'){$all}elseif($Tier -eq 'Core'){'core','edits','objects','terrain','memory','retention'}else{$groups[$Tier]}
 @{
     source=$revision;files=@(git status --short --untracked-files=no)
     cpu=(Get-CimInstance Win32_Processor|Select-Object Name,NumberOfCores,NumberOfLogicalProcessors)
@@ -77,7 +77,7 @@ foreach($id in $selected){
         & "$PSScriptRoot/../Consolidation1A/Clients.ps1" -Output $dest
         continue
     }
-    $n=switch($id){'memory'{2} 'diagnostics'{1} 'visual'{2} 'controls'{1} 'transferChecks'{1} default{3}}
+    $n=switch($id){'memory'{2} 'retention'{2} 'diagnostics'{1} 'visual'{2} 'controls'{1} 'transferChecks'{1} default{3}}
     if($Last){$n=$Last}
     for($i=$First;$i -le $n;$i++){
         $name="$id$i"
