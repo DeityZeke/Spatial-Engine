@@ -70,8 +70,22 @@ static partial class Program
         "L2"=>LocalOrder.Nested,"L3"=>LocalOrder.Morton,_=>throw new ArgumentException(m)};
     static void Register(string id)
     {
-        if(id=="checks"){Verify();return;}
-        throw new ArgumentException(id);
+        switch(id)
+        {
+            case "checks":
+                Verify();
+                Points();Regions();MaskLanes();Edits();Rays();Integration();
+                Log(new{kind="preflight",cases=jobs.Count});jobs.Clear();
+                break;
+            case "points":Points();break;
+            case "regions":Regions();break;
+            case "masks":MaskLanes();break;
+            case "edits":Edits();break;
+            case "rays":Rays();break;
+            case "consumers":Integration();break;
+            case "memory":Memory();break;
+            default:throw new ArgumentException(id);
+        }
     }
     static Owner Load(string m,PointOccupancy[] map)
     {
