@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"core1","failed",,"c3bb27b50c5eb1ac93cd4cb742ebc0ced2d500ff","55173120","40.2577353","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1B/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""core"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\core/core1.jsonl"""

@@ -1,0 +1,4 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"transfer1","ok","0","7db25d0cf4a865a54916d7a49c57687ae03f86c3","90845184","11.8119413","dotnet ""examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\transfer"" ""transferTime1"""
+"transfer2","ok","0","7db25d0cf4a865a54916d7a49c57687ae03f86c3","91340800","11.6394345","dotnet ""examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\transfer"" ""transferTime2"""
+"transfer3","ok","0","7db25d0cf4a865a54916d7a49c57687ae03f86c3","91508736","11.5858569","dotnet ""examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\transfer"" ""transferTime3"""

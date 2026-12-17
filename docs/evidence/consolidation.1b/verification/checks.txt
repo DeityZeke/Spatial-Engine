@@ -1,0 +1,12 @@
+PASS 6C payload
+PASS 5D normalized rows
+PASS 6D headless replay
+PASS 6D rendered replay
+
+
+Count    : 98
+Average  :
+Sum      : 0
+Maximum  : 0
+Minimum  :
+Property : changedPanelPixels

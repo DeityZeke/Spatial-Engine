@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"transferChecks1","ok","0","7db25d0cf4a865a54916d7a49c57687ae03f86c3","50044928","0.4934787","dotnet ""examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\transferChecks"" ""transferChecks"""

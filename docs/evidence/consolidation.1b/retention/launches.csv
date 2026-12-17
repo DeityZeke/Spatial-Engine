@@ -1,0 +1,3 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"retention1","ok","0","59c135038d9c88a0aea4711108dc21dd52a51e70","41877504","0.5498057","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1B/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""retention"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\retention/retention1.jsonl"""
+"retention2","ok","0","59c135038d9c88a0aea4711108dc21dd52a51e70","38256640","0.4053244","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1B/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""retention"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\retention/retention2.jsonl"""

@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"diagnostics1","ok","0","7db25d0cf4a865a54916d7a49c57687ae03f86c3","47882240","0.3610255","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1B/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""diagnostics"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1b\diagnostics/diagnostics1.jsonl"""
