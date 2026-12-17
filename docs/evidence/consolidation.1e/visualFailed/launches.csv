@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"visual1","failed","0","f419e4a7fabf1c290e131043d215d40a01ffe03e","5074944","0.967179","D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe ""--path"" ""tools/Spatial.Viewer"" ""--headless"" ""--quit-after"" ""4000"" ""res://HybridLab.tscn"" ""--"" ""--hybrid-check=D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1e\visual"""

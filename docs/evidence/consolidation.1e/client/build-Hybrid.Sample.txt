@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Micro -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Spatial.Micro\bin\Release\net11.0\Spatial.Micro.dll
+  Spatial.Hybrids -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Spatial.Hybrids\bin\Release\net11.0\Spatial.Hybrids.dll
+  Hybrid.Sample -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Hybrid.Sample\bin\Release\net11.0\Hybrid.Sample.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.55

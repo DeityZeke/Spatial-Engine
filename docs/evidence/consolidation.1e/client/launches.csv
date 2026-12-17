@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"client1","ok","0","0081a509a7fa234f37f4fd91efa410938f4ac684","19279872","0.2849986","dotnet ""experiments/Hybrid.Sample/bin/Release/net11.0/Hybrid.Sample.dll"""
