@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>$(DefineConstants);$(Trial)</DefineConstants>
+    <Library>../../../src</Library>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Spatial.Core" HintPath="$(Library)/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll" />
+    <Reference Condition="'$(Trial)'=='WIND'" Include="Spatial.Wind" HintPath="$(Library)/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll" />
+    <Reference Condition="'$(Trial)'=='FLOW'" Include="Spatial.Flow" HintPath="$(Library)/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll" />
+    <Reference Condition="'$(Trial)'=='HEAT'" Include="Spatial.Thermal" HintPath="$(Library)/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll" />
+    <Reference Condition="$(Trial.StartsWith('SMOKE'))" Include="Spatial.Smoke" HintPath="$(Library)/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll" />
+    <Reference Condition="'$(Trial)'=='PRIVATE'" Include="Spatial.Scaling.Sample" HintPath="../../../examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"/>
+    <Reference Condition="'$(Trial)'=='PRIVATE'" Include="Spatial.Tests" HintPath="../../../tests/Spatial.Tests/bin/Release/net11.0/Spatial.Tests.dll"/>
+  </ItemGroup>
+</Project>
