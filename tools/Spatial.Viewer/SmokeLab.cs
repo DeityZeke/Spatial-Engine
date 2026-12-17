@@ -24,10 +24,10 @@ public partial class SmokeLab:Control
     readonly double[] cover=new double[32],profile=new double[32];
     readonly double[] speeds=[.25,.5,1,2,4,8,16,32];
     readonly string[] lanes=["C0   Fine","C1   S2","C2   Interior","C3   Slabs","S1   Meter","S3   Halo"];
-    readonly string[] tabs=["Volume","Raw","Wire","Changes","Section","Work","Compare"];
+    readonly string[] tabs=["Volume","Raw","Wire","Changes","Section","Work","Compare","Supply"];
     readonly Queue<double[]> history=[];
-    readonly float[] density=new float[32768];
-    readonly byte[] pixels=new byte[32768*4];
+    readonly float[] density=new float[49152];
+    readonly byte[] pixels=new byte[49152*4];
     TextureRect cloud=null!;
     ShaderMaterial fog=null!;
     ImageTexture texture=null!;
@@ -39,7 +39,7 @@ public partial class SmokeLab:Control
     public override void _Ready()
     {
         MouseFilter=MouseFilterEnum.Stop;
-        surface=Image.CreateEmpty(32,1024,false,Image.Format.Rf);
+        surface=Image.CreateEmpty(32,1536,false,Image.Format.Rf);
         texture=ImageTexture.CreateFromImage(surface);
         fog=new();
         if(DisplayServer.GetName()!="headless")
@@ -49,6 +49,9 @@ public partial class SmokeLab:Control
             MouseFilter=MouseFilterEnum.Ignore};
         AddChild(cloud);cloud.Size=square.Size;
         ResetLab();
+        if(OS.GetCmdlineUserArgs().Contains("--vents")){lane=3;ResetLab();VentPage();}
+        var check=OS.GetCmdlineUserArgs().FirstOrDefault(s=>s.StartsWith("--vent-check="));
+        if(check!=null){testing=true;Callable.From(()=>VerifyVent(check.Split('=',2)[1])).CallDeferred();return;}
         var arg=OS.GetCmdlineUserArgs().FirstOrDefault(s=>s.StartsWith("--smoke-check=")||s.StartsWith("--layers-check="));
         if(arg!=null)
         {
@@ -61,9 +64,10 @@ public partial class SmokeLab:Control
         open,policy:key is 2 or 3?(Condensation)(key-1):0){AuditEnabled=overlays};
     void ResetLab()
     {
+        portMask=0;reaction=0;
         playing=adding=placing=false;clock=simMs=advanced=elapsed=achieved=0;next=1;selected=0;
         stage=inspection="";history.Clear();peers.Clear();substeps=0;
-        if(compare)for(int i=0;i<4;i++)peers.Add(Create(i));
+        if(compare)for(int i=0;i<4;i++)peers.Add(Create(workshop&&i==2?3:i));
         else peers.Add(Create(lane));
         f=peers[compare?lane:0];sources.Clear();
         SetEmitter(new(0,1,0,2,true));Refresh();
@@ -88,6 +92,7 @@ public partial class SmokeLab:Control
     }
     void SelectLane(int index)
     {
+        if(!ventPage&&workshop){LeaveWorkshop();compare=false;}
         lane=index;
         if(compare&&index<4){f=peers[index];history.Clear();inspection="";Refresh();}
         else {compare=false;ResetLab();}
@@ -144,7 +149,7 @@ public partial class SmokeLab:Control
                 profile[y]+=c.Concentration*c.H*c.H/1024;
             }
         }
-        centroid=moment/Math.Max(v.Ledger.Current,1e-25);
+        centroid=moment/Math.Max(v.RoomQuantity,1e-25);
         depth=.25*cover.Reverse().TakeWhile(k=>k>=.5).Count();
         if(overlays)
         {
@@ -159,7 +164,7 @@ public partial class SmokeLab:Control
         right=new(MathF.Cos(yaw),0,-MathF.Sin(yaw));
         front=new(-MathF.Sin(yaw)*MathF.Cos(elevation),-MathF.Sin(elevation),-MathF.Cos(yaw)*MathF.Cos(elevation));
         up=right.Cross(front);
-        if(orbit)eye=-radius*front;
+        if(orbit)eye=-radius*front+(workshop?Vector3.Up*2:Vector3.Zero);
     }
     void Volume()
     {
@@ -170,11 +175,17 @@ public partial class SmokeLab:Control
             foreach(var c in v.Cells)
             for(int z=c.P.Z+16;z<c.P.Z+16+c.H;z++)
             for(int y=c.P.Y;y<c.P.Y+c.Height;y++)
-                Array.Fill(density,(float)c.Concentration,c.P.X+16+32*y+1024*z,c.H);
+                Array.Fill(density,(float)c.Concentration,c.P.X+16+32*y+1536*z,c.H);
+            if(v.Ventilation is {} air)
+                for(int z=0;z<32;z++)for(int y=0;y<16;y++)for(int x=0;x<32;x++)
+                    density[x+32*(32+y)+1536*z]=(float)(64*air.ExteriorMass[y*1024+z*32+x]);
             Buffer.BlockCopy(density,0,pixels,0,pixels.Length);
-            surface.SetData(32,1024,false,Image.Format.Rf,pixels);texture.Update(surface);upload=false;
+            surface.SetData(32,1536,false,Image.Format.Rf,pixels);texture.Update(surface);upload=false;
         }
         var e=sources.GetValueOrDefault(selected);
+        fog.SetShaderParameter("workshop",workshop);
+        fog.SetShaderParameter("light_gain",workshop?exposure:1f);
+        fog.SetShaderParameter("port_a",Marker(0));fog.SetShaderParameter("port_b",Marker(1));
         fog.SetShaderParameter("eye",eye);fog.SetShaderParameter("forward_dir",front);
         fog.SetShaderParameter("right_dir",right);fog.SetShaderParameter("up_dir",up);
         fog.SetShaderParameter("walls",walls);fog.SetShaderParameter("roof",roof&&!open);
@@ -182,7 +193,7 @@ public partial class SmokeLab:Control
         fog.SetShaderParameter("source",new Vector3(e.X/4f,(e.Y+.5f)/4-4,e.Z/4f));
         fog.SetShaderParameter("emitting",e.On);
     }
-    void ResetCamera(){orbit=true;radius=16.5f;yaw=.39f;elevation=.19f;}
+    void ResetCamera(){orbit=true;radius=workshop?19.5f:16.5f;yaw=.39f;elevation=.19f;}
     void LabelAt(int x,int y,string s,int size=16,Color? tint=null)=>
         DrawString(ThemeDB.FallbackFont,new(x,y),s,HorizontalAlignment.Left,-1,size,tint??ink);
     void ButtonAt(int x,int y,int w,string label,Action click,bool on=false)
@@ -230,7 +241,7 @@ public partial class SmokeLab:Control
         if(m.ButtonIndex==MouseButton.Left)
         {
             foreach(var b in buttons)if(b.Rect.HasPoint(m.Position)){b.Run();QueueRedraw();return;}
-            if(square.HasPoint(m.Position)&&layer!=0&&layer!=6&&!(layer==2&&wire3d)){Pick(m.Position);QueueRedraw();}
+            if(square.HasPoint(m.Position)&&layer!=0&&layer is not (6 or 7)&&!(layer==2&&wire3d)){Pick(m.Position);QueueRedraw();}
         }
         if(square.HasPoint(m.Position)&&m.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp)
         {
@@ -250,8 +261,8 @@ public partial class SmokeLab:Control
             ButtonAt(32+130*(i%2),118+38*(i/2),124,lanes[k],()=>SelectLane(k),lane==k);
         }
         ButtonAt(32,234,254,compare?"Exit sync  •  reset":"Sync all four  •  reset",()=>{
-            compare=!compare;lane=Math.Min(lane,3);ResetLab();layer=compare?6:0;},compare);
-        ButtonAt(32,272,124,open?"Open top":"Sealed",()=>{open=!open;ResetLab();});
+            LeaveWorkshop();compare=!compare;lane=Math.Min(lane,3);ResetLab();layer=compare?6:0;},compare);
+        ButtonAt(32,272,124,open?"Open top":"Sealed",()=>{if(workshop)compare=false;LeaveWorkshop();open=!open;ResetLab();});
         ButtonAt(162,272,124,f.Decay>0?"Decay  1/s":"Decay off",()=>{
             double d=f.Decay>0?0:1;foreach(var o in peers)o.Decay=d;},f.Decay>0);
         LabelAt(32,339,$"SOURCES   /   {sources.Count}     •     {rate:g4} U/s",14,sub);
@@ -290,14 +301,20 @@ public partial class SmokeLab:Control
         {
             LabelAt(1105,y,label,15,sub);LabelAt(1260,y,val,16,tint);y+=26;
         }
-        Pair("Retained U",$"{b.Current:G7}",mint);
+        if(workshop)
+        {
+            Pair("Room / outside U",$"{v.RoomQuantity:G5} / {v.Ventilation?.Inventory??0:G4}",mint);
+            Pair("Source / out U/s",$"{rate:G4} / {f.CurrentRate:G5}",amber);
+            Pair("Bind ms",$"{reaction:F3}");
+        }
+        else Pair("Retained U",$"{b.Current:G7}",mint);
         Pair("Emitted U",$"{b.Emitted:G7}");
         Pair("Lost / escaped",$"{b.Dissipated:g4} / {b.Escaped:g4}");
         Pair("Displaced / retired",$"{b.Displaced:g3} / {b.Retired:g3}");
         Pair("Residual U",$"{b.Residual:E2}");
         y+=14;
         Pair("Layer / ceiling",$"{depth:F2} m   {cover[31]:P0}",amber);
-        Pair("Mean / peak c",$"{b.Current/512:G3} / {peak:G4}");
+        Pair("Mean / peak c",$"{v.RoomQuantity/512:G3} / {peak:G4}");
         Pair("Centroid",$"{centroid:F3} m");
         y+=14;
         Pair("Records",$"{f.Records:N0}",mint);
@@ -312,6 +329,15 @@ public partial class SmokeLab:Control
         Pair("Draw CPU ms",$"{drawMs:F2}");
         double fps=Engine.GetFramesPerSecond();
         Pair("Frame ms / FPS",$"{1000/Math.Max(1,fps):F1} / {fps:F0}");
+        if(workshop)
+        {
+            LabelAt(1106,767,"SELECTED OUTLET    /    U/s",14,sub);
+            var flow=SelectedFlow();
+            LabelAt(1106,798,$"Net   {flow.Rate:G5}     •     c   {flow.Mean:G5}",17,mint);
+            LabelAt(1106,840,"Mint   open      •      Amber   closed",15);
+            LabelAt(1106,875,"Last transport step   /   Esc exits clean",14,sub);
+            return;
+        }
         y+=17;
         void Plot(int idx,Color color,double max)
         {
@@ -407,8 +433,10 @@ public partial class SmokeLab:Control
         long start=Stopwatch.GetTimestamp();
         buttons.Clear();Camera();cloud.Visible=layer==0;
         DrawRect(new(Vector2.Zero,Size),new Color("081421"));
+        if(clean){Volume();return;}
         DrawRect(new(16,75,286,834),panel);DrawRect(new(1088,75,330,834),panel);
-        LabelAt(30,43,"SPATIAL   /   SMOKE",22,mint);
+        LabelAt(28,43,"SMOKE",22,mint);
+        ButtonAt(136,20,163,ventPage?"Sources / camera":"Ventilation",VentPage,ventPage);
         LabelAt(325,41,$"{v.Seconds:F3} s    •    {lanes[lane]}",20);
         ButtonAt(654,20,105,playing?"Pause":"Play",()=>{if(playing)Pause();else {playing=true;elapsed=advanced=0;}},playing);
         ButtonAt(766,20,100,"Step",Step);
@@ -417,12 +445,13 @@ public partial class SmokeLab:Control
         ButtonAt(1009,20,42,"+",()=>speed=Math.Min(speed+1,speeds.Length-1));
         LabelAt(1068,42,$"{achieved:F2}× live",15,sub);
         ButtonAt(1198,20,98,"Reset",ResetLab);ButtonAt(1303,20,98,"Back",QueueFree);
-        Controls();if(overlays)Dashboard();
+        if(ventPage)VentControls();else Controls();if(overlays)Dashboard();
         else LabelAt(1108,120,"Diagnostics off",18,sub);
-        for(int i=0;i<tabs.Length;i++){int k=i;ButtonAt(X+106*i,75,100,tabs[i],()=>{layer=k;placing=adding=false;inspection="";},layer==i);}
+        for(int i=0;i<tabs.Length;i++){int k=i;ButtonAt(X+92*i,75,89,tabs[i],()=>{if(k==7&&!workshop)VentPage();layer=k;placing=adding=false;inspection="";},layer==i);}
         DrawRect(square,panel);
         if(layer==0)Volume();
         else if(layer==2&&wire3d)Wire();
+        else if(layer==7)SupplyDiagram();
         else if(layer==6)
         {
             if(!compare)ButtonAt(X+188,Y+342,360,"Start synchronized run  •  reset all",()=>{compare=true;lane=1;ResetLab();},true);
@@ -430,18 +459,19 @@ public partial class SmokeLab:Control
             {
                 int x=X+370*(i%2),y=Y+368*(i/2);
                 var peer=peers[i];var snap=peer.Publish();
-                LabelAt(x+6,y+25,$"{lanes[i]}     {peer.Records:N0}    •    {snap.Ledger.Current:G5} U",15,i==lane?mint:ink);
+                LabelAt(x+6,y+25,$"{(workshop&&i==2?"C3   alt law":lanes[i])}     {peer.Records:N0}    •    {snap.RoomQuantity:G5} U",15,i==lane?mint:ink);
                 Slice(snap,x+21,y+40,10,1);
             }
         }
         else Slice(v,X,Y,S,layer);
         LabelAt(X,885,stage!=""?stage:placing?"Click a slice to place the source":inspection!=""?inspection:layer switch{
             0=>"Right drag to look   •   Wheel to zoom   •   Fly with right button + WASD / Q E",
+            7=>"Signed face rates in U/s   •   Cross-section and top view   •   Arrows scale within each view",
             2=>"Blue 4 m    •    Gold 1 m    •    Mint .25 m    •    Lilac 1 × .25 × 1 m",
             3=>"Lilac split    •    Gold merged    •    Mint demand    •    Rose held fine",
             5=>"Mint net flux    •    Lilac through    •    Blue settled    •    Gold merged    •    Slate quiet",
             _=>"Raw c    /    Navy 0     •     Teal 1.4     •     Amber 32+ U/m³     /     No smoothing"},15,sub);
-        LabelAt(X,911,$"≥ 0.10 U/m³     •     50% plane     /     {depth:F2} m layer    /    "+(compare?"Synchronized":"Manual")+"    •    "+(open?"Open top":"Sealed"),15,mint);
+        LabelAt(X,911,$"≥ 0.10 U/m³     •     50% plane     /     {depth:F2} m layer    /    "+(compare?"Synchronized":"Manual")+"    •    "+(open?"Open top":portMask==0?"Sealed":law.ToString()),15,mint);
         drawMs=Stopwatch.GetElapsedTime(start).TotalMilliseconds;
     }
     async void VerifyLayers(string path)

@@ -34,6 +34,10 @@ internal static partial class Program
         {
             case "alternatives": Extended(true);break;
             case "cost1" or "cost2" or "cost3": Costs();break;
+            case "ventChecks": VentChecks();break;
+            case "supply": SupplyChecks();break;
+            case "price1" or "price2" or "price3": PortCosts();break;
+            case "live1" or "live2": PortOwners();break;
             case "deep" or "ports": VentReplays(task=="deep");break;
             case "starts": Starts();break;
             case "layerReport": LayerReport();break;

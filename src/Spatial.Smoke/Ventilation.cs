@@ -102,6 +102,7 @@ public sealed partial class SmokeField
             throw new InvalidOperationException("Insufficient refinement reserve");
         var b=boundary??=new(exteriorHeight);
         if(pitch==0)foreach(var tile in b.Tiles)if(tile.Outside>=0)Find(tile.P)!.Roof=true;
+        Supply=default;
         b.Rates=rates;b.Tiles=tiles.ToArray();b.Law=law;b.Revision++;
         Array.Clear(b.Open);
         foreach(var tile in b.Tiles)
@@ -130,6 +131,7 @@ public sealed partial class SmokeField
         long start=Start();
         var m=b.Mass;var d=b.Delta;
         Array.Clear(d);
+        Supply=ObserveHatch is int id?Probe(b,id):default;
         double extra=b.Law==Discharge.Local?.6:0;
         for(int i=0;i<b.Rates.Length;i++)b.Rates[i]=new(b.Rates[i].Opening,0,0);
         foreach(var tile in b.Tiles)

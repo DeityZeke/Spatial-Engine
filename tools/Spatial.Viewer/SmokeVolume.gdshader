@@ -10,10 +10,28 @@ uniform bool roof;
 uniform vec3 source;
 uniform bool emitting;
 uniform float extinction;
+uniform bool workshop;
+uniform float light_gain;
+uniform vec4 port_a;
+uniform vec4 port_b;
+
+vec3 marker(vec3 c,vec3 ray,vec4 port) {
+    if(port.w==0.)return c;
+    bool top=abs(port.w)<1.5;
+    float t=top?(4.-eye.y)/(ray.y+.000001):(4.-eye.x)/(ray.x+.000001);
+    vec3 p=eye+t*ray;
+    vec2 st=top?p.xz:vec2(p.y+4.,p.z);
+    vec2 ed=abs(st-port.xy-port.z*.5);
+    float d=max(ed.x,ed.y)-port.z*.5;
+    if(t<=0.||d>.025)return c;
+    if(d>-.015)return vec3(.02,.10,.13);
+    return mix(c,port.w>0.?vec3(.15,.98,.76):vec3(1.,.58,.15),d>-.085?.98:port.w>0.?.23:.58);
+}
 
 float density(sampler2D atlas, vec3 p) {
     vec3 v = clamp((p+4.)*4.-.5, vec3(0.), vec3(31.));
-    vec2 uv=(v.xy+.5+vec2(0.,32.*floor(v.z)))/vec2(32.,1024.);
+    if(workshop && p.y>=4.)v.y=clamp((p.y+4.)*4.-.5,32.,47.);
+    vec2 uv=(v.xy+.5+vec2(0.,48.*floor(v.z)))/vec2(32.,1536.);
     return mix(texture(atlas,uv).r,texture(atlas,uv+vec2(0.,1./32.)).r,fract(v.z));
 }
 
@@ -36,14 +54,14 @@ void fragment(){
     vec3 ray=normalize(forward_dir+.455*((2.*UV.x-1.)*right_dir+(1.-2.*UV.y)*up_dir));
     vec3 inv=1./(ray+vec3(.000001));
     vec3 a=(-4.-eye)*inv;
-    vec3 b=(4.-eye)*inv;
+    vec3 b=(vec3(4.,workshop?8.:4.,4.)-eye)*inv;
     vec3 near_v=min(a,b),far_v=max(a,b);
     float start=max(0.,max(near_v.x,max(near_v.y,near_v.z)));
     float end=min(far_v.x,min(far_v.y,far_v.z));
     vec3 color=mix(vec3(.091,.15,.21),vec3(.045,.082,.125),UV.y);
     if(end>start){
         vec3 far_wall=eye+ray*end;
-        vec3 backdrop=room(far_wall);
+        vec3 backdrop=far_wall.y>4.001?color:room(far_wall);
         float dt=(end-start)/80.;
         float trans=1.;
         vec3 light=vec3(0.);
@@ -66,6 +84,14 @@ void fragment(){
             float d=length(eye+ray*clamp(dot(source-eye,ray),start,end)-source);
             color+=vec3(1.,.52,.11)*exp(-12.*d)*(.4+.6*trans);
         }
+    }
+    if(workshop){
+        color*=light_gain;
+        float t=(4.-eye.y)*inv.y;
+        vec2 st=abs((eye+ray*t).xz);
+        float rim=max(st.x,st.y);
+        if(roof&&t>0.&&rim<=4.&&rim>3.955)color=mix(color,vec3(.42,.69,.79),.82);
+        color=marker(marker(color,ray,port_a),ray,port_b);
     }
     COLOR=vec4(color,1.);
 }
