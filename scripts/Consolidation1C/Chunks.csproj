@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <!-- Same friend access as the existing measurement host, separate output and dependencies. -->
   <PropertyGroup>
     <AssemblyName>Spatial.Benchmarks</AssemblyName>
@@ -14,4 +14,3 @@
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
   </Target>
 </Project>
-

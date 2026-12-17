@@ -1,4 +1,4 @@
-﻿# Compile unchanged loops from the accepted baseline with only routing / view type substituted.
+# Compile unchanged loops from the accepted baseline with only routing / view type substituted.
 $ErrorActionPreference='Stop'
 $base="$PSScriptRoot/../Consolidation1B"
 $out=New-Item -ItemType Directory -Force "$PSScriptRoot/obj"
@@ -9,4 +9,3 @@ $surface=Get-Content -Raw -Encoding UTF8 "$base/../../tools/Spatial.Viewer/Sandb
 $surface.Replace('SandboxRead view','Baseline.Observation view')|Set-Content "$out/Surface.cs" -Encoding UTF8
 $cases=Get-Content -Raw -Encoding UTF8 "$base/Spatial.cs"
 $cases.Substring(0,$cases.IndexOf('    sealed class Store')).Replace('static readonly DomainLattice Grid','internal static readonly DomainLattice Grid')+'}' | Set-Content "$out/Shapes.cs" -Encoding UTF8
-

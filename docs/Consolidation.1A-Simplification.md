@@ -4,6 +4,8 @@
 
 **1B follow-up.** [Ranked evidence and falsifiers](Consolidation.1B-Opportunities.md) now quantify dry exterior work, regular contact families, ownership, staging and publication. The earlier ordering below records pre-measurement expectations.
 
+**[1C evidence](Consolidation.1C.md).** Tightly clipped A3 recovered the outside approach disadvantage. Inline singleton ownership and C2 direct masks have positive evidence. Preserve A3 classification and Compact enumeration as controls. Try an 8³ octant-packed reader first on checker, sparse and doorway workloads. Reject if the 64-row cost merely moves to conversion, or publication and history erase the gain. Separately try shrinking the 8,419-slot retained staging table after bulk initialization, rejecting repeated growth spikes. Reconsider acceleration only with measured coarse emptiness, including adjacent off-ray geometry as a negative control.
+
 ## Ten simpler approaches to test first
 
 Ranked by concrete work exposed, ability to isolate a single change and cost of disproving the idea. Several were considered individually. Their application to a different owner or combination is the open question. These are predictions. The last column describes a future stop test. No optimization ran here.

@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-17 for Consolidation.1B after acceptance of 1A. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-17 for Consolidation.1C after acceptance of 1B. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -13,7 +13,7 @@ Updated 2026-12-17 for Consolidation.1B after acceptance of 1A. This note record
 
 ## Consolidation baseline
 
-[1B](../docs/Consolidation.1B.md) is a reference under review. Preserve fixed-plane publication, the flat octree and WSVT for comparisons. The frozen adaptive dictionary still lacks matched mutation. Defer writable competition until authorized. Keep D0 for reversal and aperture pressure, D2 for selective transfer and both E16 traversals for forest density changes. Defer dry exterior elimination until a candidate passes wet closure and reopening. The 5 Hz observation policy changes demand and freshness. No defaults, deprecations or numerical gates changed. See [measured opportunities](../docs/Consolidation.1B-Opportunities.md).
+[1B](../docs/Consolidation.1B.md) is accepted with its stated gaps. Preserve fixed-plane publication, the flat octree and WSVT for comparisons. The frozen adaptive dictionary still lacks matched mutation. [1C](../docs/Consolidation.1C.md) C0–C2 and T0–T2 remain experimental. Preserve A3 for region speed, Lean for sparse ownership, C2 for hole and retention controls and both mixed layouts. Defer C3 pending a measured residual exceeding the plan gate. Revisit regional reading if another checkpoint is authorized. Keep D0 for reversal and aperture pressure, D2 for selective transfer and both E16 traversals for forest density changes. Defer dry exterior elimination until a candidate passes wet closure and reopening. The 5 Hz observation policy changes demand and freshness. No defaults, deprecations or numerical gates changed. See [measured opportunities](../docs/Consolidation.1B-Opportunities.md).
 
 ## Occupancy, publication and wind
 

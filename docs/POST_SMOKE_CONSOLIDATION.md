@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -12,7 +12,7 @@ The [build and runtime maps](Consolidation.1A-Dependencies.md) distinguish the u
 
 ## Consolidation.1B | Matched baseline before cleanup
 
-The [coverage manifest](Consolidation.1B-Benchmark-Inventory.md) was sampled under the [plan](Consolidation.1B-plan.md). [Actual coverage](evidence/consolidation.1b/coverage.csv) includes 24 measured groups, three verified only and two deferred. Keep the [baseline and runner](../scripts/Consolidation1B/README.md) for later repeats. The strongest first tests are a conventional writable sparse control in 1C and zero exterior ownership in 1D. [Measured ceilings and rejection tests](Consolidation.1B-Opportunities.md) qualify the longer research agenda below.
+The [coverage manifest](Consolidation.1B-Benchmark-Inventory.md) was sampled under the [plan](Consolidation.1B-plan.md). [Actual coverage](evidence/consolidation.1b/coverage.csv) includes 24 measured groups, three verified only and two deferred. Keep the [baseline and runner](../scripts/Consolidation1B/README.md) for later repeats. 1C measured a writable sparse control. Zero exterior ownership remains future research. [Measured ceilings and rejection tests](Consolidation.1B-Opportunities.md) qualify the longer research agenda below.
 
 Freeze build, hardware, runtime, seeds, requests, ownership, coverage and correctness gates before changing organization. Repeat on the same machine for each comparison. Historical runs guide fixture choice. Acquire a fresh baseline across every supported implementation.
 
@@ -32,7 +32,11 @@ Measure absolute complete latency, throughput, tails, allocation, reclamation, G
 * Preserve real 4 m, 1 m and locally refined thermal readings with .25 m smoke. Measure H0/H1 with independent sources, W1 and compatible W2. Distinguish the cost of applying an influence, transferring a conserved quantity and balancing the carrier. No hidden mutable state or mandatory producer.
 * Replay the integrated fireplace history, separate enabled, idle and disabled ownership, one and two rooms, the 40/5 Hz publication comparison at fixed advancement, local aperture edits, invalidation, contact reconstruction, capacity and dense exterior work. Require matched freshness when comparing alternatives. Compare conventional implicit neighbors and simpler source controls before adding infrastructure.
 
-## Consolidation.1C | Competing microvoxel architecture
+## Consolidation.1C | Writable adaptive chunk competition
+
+[Results](Consolidation.1C.md) cover M0 and M1 below. Keep the matched clipping and internal gaps separate. The [regional penalty](Consolidation.1C-Storage.md) motivates a narrow packing test. M2, M3 and the broader design comparisons remain proposals requiring authorization.
+
+### Future competing microvoxel architecture
 
 Can a simpler block implementation retain SpatialLab's useful discoveries while lowering cost or complexity? Preserve pointID semantics, independent consumer pitch, immutable publication, retained history, exact coverage and query behavior. Compare competent implementations with matching mutation and reader contracts.
 
