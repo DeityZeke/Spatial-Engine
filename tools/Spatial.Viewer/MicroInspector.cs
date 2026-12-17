@@ -15,7 +15,7 @@ public partial class MicroInspector : Control
     readonly List<View> history=[];
     readonly List<(Vector3 pos,Vector3 size,Color color)> boxes=[];
     readonly MultiMeshInstance3D display=new();
-    readonly Camera3D camera=new(){Near=.0001f,Far=3000};
+    readonly Camera3D camera=new(){Near=.05f,Far=500};
     readonly BoxMesh cube=new(){Material=new StandardMaterial3D{VertexColorUseAsAlbedo=true,Roughness=.86f}};
     Writer writer=null!;
     View Now=>history[selected];
@@ -115,6 +115,9 @@ public partial class MicroInspector : Control
     void Home(){pivot=new(8,7,8);distance=29;yaw=.68f;pitch=-.43f;Orbit();}
     void Orbit()
     {
+        // Keep the ratio moderate even when focusing on one 1/1024 m edit.
+        camera.Near=Math.Min(.05f,distance*.1f);
+        camera.Far=Math.Max(.25f,distance*20);
         camera.Rotation=new(pitch,yaw,0);
         camera.Position=pivot+camera.Basis.Z*distance;
     }
@@ -188,7 +191,7 @@ public partial class MicroInspector : Control
         foreach(var d in v.Details(Cell)){
             float size=d.Edge/1024f;
             var pos=new Vector3(d.X,d.Y,d.Z)/1024;
-            Box(pos+Vector3.One*size/2,Vector3.One*size*.92f,d.State==Nonresident?Purple:d.State==Occupied?Gold:Blue);
+            if(layer!=4||size<=Edge)Box(pos+Vector3.One*size/2,Vector3.One*size*.92f,d.State==Nonresident?Purple:d.State==Occupied?Gold:Blue);
             Frame(pos,size,Gold,size*.04f);
         }
         if(layer==6){
@@ -328,7 +331,7 @@ public partial class MicroInspector : Control
         Line("Added / removed",$"{created}   /   {restored} fine");
         Line("Index / skipped",$"{trace.Summary}   /   {trace.Skipped}");
         Line("Probes / cells",$"{trace.Probes}   /   {trace.Fine}");
-        Line("Ray proof",hit.Proof+"   ·   "+hit.Stop,Gold);
+        Line("Ray proof",hit.Stop==QueryStop.InspectionDepth?"Unresolved · refined":hit.Proof+"   ·   "+hit.Stop,Gold);
         Line("Playback",$"{step+1} / {Steps}   ·   {rate} / s");
         Button(1046,777,77,"Step",()=>{step=(step+1)%Steps;layer=6;RedrawWorld();});
         Button(1130,777,86,playing?"Pause":"Play",()=>{playing=!playing;layer=6;RedrawWorld();},playing);
