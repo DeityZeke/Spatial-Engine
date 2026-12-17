@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-17 for Sandbox.6D after acceptance of 6C with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-17 for Consolidation.1A after acceptance of 6D with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -92,7 +92,7 @@ Updated 2026-12-17 for Sandbox.6D after acceptance of 6C with limitations. This 
 | [Water membership](../docs/ENVIRONMENTAL_WATER_VOLUMES.md) | Proposed | Separate hydraulic connection tests and explicit displacement before sharing geometric methods. |
 | [6D H1](../docs/Sandbox.6D.md) | Optional gameplay influence | Multiplies existing rise and preserves H0. Real source resolution matters. Revisit H2 only for age-dependent behavior in the same local air. No energy exchange. |
 | [6D W3](../docs/Sandbox.6D.md) | Diagnostic only | Local vertical exchange missed the gap and fresh capture objectives. Revisit only for a quantified shear requirement. No suction or turbulence claim. |
-| [6D publication](../docs/Sandbox.6D.md) | Carry into audit | 5 Hz retained final state and reduced traffic. Check freshness requirements and charge missed observation opportunities. Preserve 40 Hz control. |
+| [6D publication](../docs/Sandbox.6D.md) | Carry into matched baseline | 5 Hz retained final state and reduced traffic. Check freshness requirements and charge missed observation opportunities. Preserve 40 Hz control. |
 | [Alternate layers](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) | Deferred | Require a new stratification or storage need. |
 | [Persistent transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | Deferred | Compete with D2 and the simpler compatible control on capability or complete cost including maintenance and ownership. |
 | [Implicit thermal background](../docs/Sandbox.5C.md) | Supported in the empty extension only | Require certified material coverage, edit invalidation and complete upstream scaling before generalizing. The port pipeline failed. |
@@ -108,6 +108,13 @@ Updated 2026-12-17 for Sandbox.6D after acceptance of 6C with limitations. This 
 | Reduced publication cadence | Experimental | Caller-selected fidelity trade-off. Fourth-step publication introduced trajectory differences in both active-flow screens, with timing benefits dependent on the workload. Apply only where consumer freshness limits and measured complete costs justify it. [AHFF.3A](../docs/AHFF.3A.md#consumer-cost-and-publication-cadence) · [AHFF.3A-E fidelity](../docs/evidence/ahff.3a-e/fidelity.csv) |
 | Reuse of writer-private changed-source staging | Supported, deferred | Accepted Sandbox.0-D sampled an upper bound of about 18.3 MiB/s at 60 Hz. The undo map shares the same entry-array type. Revisit for material integrated GC latency, allocation-limited scaling, simultaneous producers compounding pressure or practical deployment constraints on allocation or retained memory. Check high-water capacity, cleanup on success and failure, ordered edits, rollback, isolation and historical ownership. [Sandbox.0-D allocation and disposition](../docs/Sandbox.0-D.md#disposition-and-verification) |
 | Simpler single-contributor staging, localized validation, directory repartitioning and compact branching | Deferred | Sandbox.0-D attributed material allocation to contributor staging and hierarchy reconstruction. Revisit individual mechanisms when matched phase evidence and an active consumer justify a specific change. [Sandbox.0-D allocation results](../docs/Sandbox.0-D.md#b--allocation-and-loh-pressure-in-the-godot-host) · [Sandbox.0 host results](../docs/Sandbox.0.md#complete-workload-results) |
+
+## Consolidation.1A review boundary
+
+* Keep Compact provisional, Lean and Uniform specialized. Revisit after the [baseline](../docs/Consolidation.1B-Benchmark-Inventory.md) and a writable corrected adaptive control with held readers. Frozen memory cannot select a writer.
+* Keep sampled velocity and proven face balance distinct. Consider extracting projection only if both adapters retain their numerical gates and lose the research-host dependency. Preserve separate ledgers and stability policies.
+* [Simplification candidates](../docs/Consolidation.1A-Simplification.md) require matched impact and independent rejection. [Microvoxel-first](../docs/MICROVOXEL_FIRST_ARCHITECTURE.md) remains an independent competitor. No default changes, removals or archival actions.
+* [Induced movement](../docs/ADAPTIVE_DOWNSTREAM_WIND.md#neighboring-airflow-influence-and-induced-movement) deferred until a specific extraction or neighboring motion requirement warrants testing air continuity and mass export.
 
 ## Longer-term work and archives
 

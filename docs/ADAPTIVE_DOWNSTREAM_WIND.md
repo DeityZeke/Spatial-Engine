@@ -287,6 +287,16 @@ Keep these decisions open until evidence from the three publications warrants an
 - Does prevailing rotation require full routing invalidation? Can small speed changes reuse geometry responses without retaining stale contributions?
 - Is UInt16 speed precision justified? Does a separate influence scalar serve a demonstrated consumer operation?
 
+## Neighboring airflow influence and induced movement
+
+**Future airflow experiment only.** A door-to-window stream might draw nearby connected air toward its path and then carry it along. Test this as an independently observable velocity or face-rate change without requiring smoke. [6D W3](Sandbox.6D.md) instead added local exchange to smoke. Induced airflow could affect extraction, redistribution of accumulated layers, heat, suspended particles, humidity and other carried material. It has no demonstrated benefit here.
+
+Start from an immutable set of established streams. Resolve inherited prevailing values before classifying motion. Lack of an explicit record, a verified calm volume, inherited motion and unavailable coverage require different handling. Only known, accessible, weakly moving neighbors qualify initially. Protect existing significant directed flow. Accumulate proposals from the original state in deterministic order, bound total speed and induced fraction, and check for amplification across updates. Require an actual open route for a second hop. Specify decay and invalidate on reversal, obstruction or geometry revision.
+
+Compare unchanged wind, immediate neighbors, up to two cells with distance decay, weighting by stream speed or velocity difference, and protected existing flow versus weighted blending. Include a compatible balanced-flow reference. Exercise direct access and blocked access, competing, opposing and colliding streams, shared neighbors, true stillness, unavailable input and reversed enumeration. Verify order independence, boundedness and absence of self-amplification. Measure induced transverse and downstream motion separately.
+
+Inward attraction can create artificial convergence. Track signed carrier divergence, volume balance, supply and replacement routes, wall leakage, constant concentration and transported ledgers. Reject a conservative carrier claim when any fails. Replay [6C](Sandbox.6C.md) and [6D](Sandbox.6D.md) lower draft, one-cell gap, direct interception and emitter-first cases. Compare actual mass exported, new capture, old inventory and visual motion separately. A convincing particle animation alone cannot validate extraction. See the [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md#immediate-sequence).
+
 ## Future environmental integration
 
 The [provisional sequence](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmental-research-sequence) places thermal advection after wind representation, followed by persistent environmental smoke and an integrated workshop demonstration. Reuse release fixtures, paths and probes where useful. Passive tracers can reveal transport routes. Conservative advection of energy or smoke quantity needs its own field-level accounting for interface transfers, sources, sinks, boundaries and stored totals.

@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.7 · 2026-12-17
+**Revision:** 1.8 · 2026-12-17
 
-**Status:** Maintained principles through Sandbox.6D
+**Status:** Maintained principles through Consolidation.1A
 
 **Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
 
@@ -255,7 +255,7 @@ An omitted component should impose no mandatory per-cell storage, periodic polli
 
 **Capacity.** Distinguish live information, reusable space, temporary retention, historical readers and reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure repeated activation, long sleep and many independent regions before choosing a reclamation policy.
 
-The section above supplies page 11 of the [maintained principles](SpatialLab-Design-Principles.pdf). The [build script](scripts/Update-DesignPrinciples.ps1) retains the [original source PDF](docs/sources/Design-Principles-original.pdf) with its content credentials separately. The expanded edition is a derivative. [Ventilation](docs/Sandbox.6B.md) restored one meter family while rebuilding over 21,000 contacts. Measure computational locality independently of shape. [Consolidation](docs/POST_SMOKE_CONSOLIDATION.md) will compare alternative layouts after the remaining smoke work.
+The section above supplies page 11 of the [maintained principles](SpatialLab-Design-Principles.pdf). The [build script](scripts/Update-DesignPrinciples.ps1) retains the [original source PDF](docs/sources/Design-Principles-original.pdf) with its content credentials separately. The expanded edition is a derivative. [Ventilation](docs/Sandbox.6B.md) restored one meter family while rebuilding over 21,000 contacts. Measure computational locality independently of shape. [Consolidation](docs/POST_SMOKE_CONSOLIDATION.md) proposes matched layout comparisons after baseline review.
 
 ### 6.2.2 Reactive worlds and moving domains
 
@@ -296,6 +296,10 @@ Candidate causal chains include fire spreading as vegetation dries in wind, heat
 ### 6.2.3 Environmental observations and transport
 
 [Sandbox.6D](docs/Sandbox.6D.md) exercised four different relationships. A source registered independent watts and smoke units per second. A published Celsius reading changed the smoke owner's intrinsic rise. Shared-face transfers withdrew and deposited the same smoke quantity. A separate carrier correction balanced air volumes. None required joint mutable simulation state. The two energy and quantity ledgers belong to their respective owners. Never count a temperature sample as transferred heat.
+
+The [module audit](docs/Consolidation.1A-Dependencies.md) distinguishes independent owners from distribution boundaries. A velocity observation can influence another system. Using it to carry a conserved quantity also requires compatible face geometry, boundary conditions, volume balance and known validity. Keep the carrier proof separate from each receiver's mapping, stability and quantity ledger. Preserve independent current and retained reader needs. A spatial key needs a domain context even when a particular implementation stores that context separately.
+
+The [three paths](docs/MICROVOXEL_FIRST_ARCHITECTURE.md) remain open. Virtual hierarchy, implicit regular interfaces and a sparse block store are testable physical choices. Keep all logical levels, independent pitch and independent directional variation available even where the storage omits intermediate nodes. Require [matched baseline evidence](docs/Consolidation.1B-Benchmark-Inventory.md) before reorganization.
 
 Test suitability separately from availability. In [6C](docs/Sandbox.6C.md) the raw wind response could be sampled and preserved total smoke accounting while corrupting a uniform tracer. An independent consumer may need a different observation or a balanced carrier for the operation it intends. Keep missing support visible, bind topology-dependent inputs to compatible geometry and retain old answers for held readers. Define the acceptable age of each observation before reducing publication cadence.
 

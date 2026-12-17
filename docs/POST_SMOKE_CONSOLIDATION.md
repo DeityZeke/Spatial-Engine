@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-Proposed only, 17 December 2026. [6D](Sandbox.6D.md) completes the proposed principal smoke experiments subject to review. Recommend the dependency audit as the next decision. No architectural selection is implied. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) ready for independent review. No architectural selection or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -8,7 +8,11 @@ Trace references, public APIs and actual call sites in Spatial.Core, occupancy, 
 
 Build and exercise isolated clients with heat alone, wind alone, smoke without either, each optional integration independently, and Core without environmental modules. Require library use without Godot and consumers with their own physical stores addressing the same lattice. Retain the dependency graph and failing examples.
 
+The [build and runtime maps](Consolidation.1A-Dependencies.md) distinguish the usable binary surface from internal research hosts. Keep A intact, test [B simplifications](Consolidation.1A-Simplification.md) independently, and permit the [C proposal](MICROVOXEL_FIRST_ARCHITECTURE.md) to fail independently of B. Include a competitive conventional writable chunk control. [Neighboring airflow influence](ADAPTIVE_DOWNSTREAM_WIND.md#neighboring-airflow-influence-and-induced-movement) remains separate future research.
+
 ## Consolidation.1B | Matched baseline before cleanup
+
+Start with the [coverage manifest](Consolidation.1B-Benchmark-Inventory.md) after review and separate authorization.
 
 Freeze build, hardware, runtime, seeds, requests, ownership, coverage and correctness gates before changing organization. Repeat on the same machine for each comparison. Historical runs guide fixture choice. Acquire a fresh baseline across every supported implementation.
 
