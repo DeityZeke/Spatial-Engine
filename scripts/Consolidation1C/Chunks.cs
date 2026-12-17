@@ -10,7 +10,7 @@ internal enum EncodingPolicy { C0, C1, C2, Hysteresis }
 internal enum Travel { Direct, Clip, Coarse }
 
 // Descriptor lives inside a directory entry. No mutable arrays escape the owner.
-internal readonly struct Block
+internal readonly partial struct Block
 {
     private readonly Array? data;
     private readonly ulong[]? unknown;
@@ -136,10 +136,17 @@ internal sealed partial class ChunkView
         foreach (var bucket in Table)
             if (bucket != null) foreach (var pair in bucket) yield return pair;
     }
+#if LOCAL_LAYOUTS
+    internal PointOccupancy GetCell(GridPoint p) => Find(Key(p)).Point(Address.Encode(Order,p));
+#else
     internal PointOccupancy GetCell(GridPoint p) => Find(Key(p)).Point(Block.Index(p));
+#endif
 
     internal (ulong bits,ulong gaps) Mask(GridPoint p)
     {
+#if LOCAL_LAYOUTS
+        if (Order>LocalOrder.LinearMeta) return Extract(p);
+#endif
         ulong bits=0,gaps=0;
         var b=Find(Key(p));
         bool crosses = (p.X&15)>12 || (p.Y&15)>12 || (p.Z&15)>12;
@@ -161,6 +168,9 @@ internal sealed partial class ChunkView
     internal RegionResult Classify(GridPoint p,int size=8)
     {
         Validate(p,size);
+#if LOCAL_LAYOUTS
+        if (Order!=LocalOrder.Linear) return Inspect(p,size);
+#endif
         var b=Find(Key(p));
         if (!b.Present) return default;
         ulong any=0,all=(1UL<<size)-1;
@@ -181,6 +191,9 @@ internal sealed partial class ChunkView
     internal OccupiedCells Copy(GridPoint p,Span<GridPoint> output,int size=8)
     {
         Validate(p,size);
+#if LOCAL_LAYOUTS
+        if (Order>LocalOrder.LinearMeta) return OrderedCopy(p,output,size);
+#endif
         var b=Find(Key(p));
         int written=0;
         bool gap=false;
@@ -199,7 +212,7 @@ internal sealed partial class ChunkView
     }
 }
 
-internal sealed class ChunkWriter(EncodingPolicy policy,Travel mode=Travel.Direct)
+internal sealed partial class ChunkWriter(EncodingPolicy policy,Travel mode=Travel.Direct)
 {
     private ChunkView current=new(mode);
     private readonly Dictionary<GridPoint,Block.Edit> pending=new();
@@ -217,7 +230,11 @@ internal sealed class ChunkWriter(EncodingPolicy policy,Travel mode=Travel.Direc
             throw new ArgumentOutOfRangeException(nameof(state));
         var k=ChunkView.Key(p);
         if (!pending.TryGetValue(k,out var edit)) pending.Add(k,edit=new(current.Find(k)));
+#if LOCAL_LAYOUTS
+        edit.Set(Address.Encode(current.Order,p),state);
+#else
         edit.Set(Block.Index(p),state);
+#endif
     }
     private static void Expand(ChunkView v,GridPoint k)
     {
@@ -230,7 +247,11 @@ internal sealed class ChunkWriter(EncodingPolicy policy,Travel mode=Travel.Direc
     internal ChunkView Publish()
     {
         if (pending.Count==0) return current;
-        var next=new ChunkView(mode,checked(current.Revision+1)){Envelope=current.Envelope,Summary=current.Summary};
+        var next=new ChunkView(mode,checked(current.Revision+1)){
+#if LOCAL_LAYOUTS
+            Order=current.Order,
+#endif
+            Envelope=current.Envelope,Summary=current.Summary};
         current.Table.CopyTo(next.Table,0);
         bool rescan=false;
         Changed=pending.Count;

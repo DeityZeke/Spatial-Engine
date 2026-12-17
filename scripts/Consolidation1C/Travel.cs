@@ -80,7 +80,11 @@ internal sealed partial class ChunkView
             {
                 if (budget--==0) return Exhausted(gap);
                 if (trace!=null) { trace.Fine++; trace.Cells?.Add(cell); }
+#if LOCAL_LAYOUTS
+                switch(b.Point(Address.Encode(Order,cell)))
+#else
                 switch(b.Point(Block.Index(cell)))
+#endif
                 {
                     case PointOccupancy.Nonresident: gap=true; break;
                     case PointOccupancy.Occupied:
