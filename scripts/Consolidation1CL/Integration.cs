@@ -58,7 +58,7 @@ static partial class Program
                 Timed(scene,m,"doorsMesh",1,()=>Replay(owner),dup);
 
                 var snapshot=owner.Read();
-                var keys=Enumerable.Range(0,256).Select(i=>new GridPoint((i%8-4)*4,i/64*4,(i/8%8-4)*4)).ToArray();
+                var keys=MaterialKeys();
                 // RoomHeat uses classification with a point fallback. Fixed planes expose only 8-cube
                 // classification, so keep their 64-point acquisition as a separate control.
                 ulong Material(Observation v,GridPoint p)=>m is "A3" or "A4"?PointMask(v,p).bits:Classified(v,p).bits;
@@ -105,6 +105,33 @@ static partial class Program
         }
     }
 
+    static GridPoint[] MaterialKeys()=>Enumerable.Range(0,256)
+        .Select(i=>new GridPoint((i%8-4)*4,i/64*4,(i/8%8-4)*4)).ToArray();
+
+    // Keep the writer out of all replay jobs. A changed revision invalidates this trial.
+    static void Reuse()
+    {
+        var keys=MaterialKeys();
+        var seed=Ordinary(new SandboxSize(64,32,64).Bounds).ToArray();
+        foreach(string m in Orders)
+        {
+            var owner=new Owner(m);
+            foreach(var p in seed)owner.Set(p,Occupied);
+            var snapshot=owner.Read(true);
+            var masks=new ulong[keys.Length];
+            for(int i=0;i<keys.Length;i++)
+            {
+                var a=Direct(snapshot,keys[i]);
+                Check(a.gaps==0&&a==PointMask(snapshot,keys[i]),"cached material");
+                masks[i]=a.bits;
+            }
+            Timed("ordinary",m,"cacheHit",1,()=>{
+                if(owner.Read().Revision!=snapshot.Revision)throw new InvalidOperationException("cache miss");
+                return (long)masks[0];
+            },m=="L0");
+        }
+    }
+
     static void Materials(string scene,string m,Owner s,HashSet<GridPoint> known,GridPoint[] keys)
     {
         var snapshot=s.Read();
@@ -127,8 +154,6 @@ static partial class Program
             }
             Bind(snapshot,true);
             Timed(scene,m,"materials-"+path,1,()=>Bind(snapshot),m is "L0" or "L2");
-            if(path!="direct"||scene!="ordinary")continue;
-            Timed(scene,m,"unchanged",1,()=>s.Read().Revision==snapshot.Revision?(long)masks[0]:Bind(s.Read()),m=="L0");
         }
         if(scene!="ordinary")return;
         foreach(string edit in new[]{"cell","brick","spread"})

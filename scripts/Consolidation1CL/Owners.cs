@@ -83,6 +83,7 @@ static partial class Program
             case "edits":Edits();break;
             case "rays":Rays();break;
             case "consumers":Integration();break;
+            case "reuse":Reuse();break;
             case "memory":Memory();break;
             default:throw new ArgumentException(id);
         }
