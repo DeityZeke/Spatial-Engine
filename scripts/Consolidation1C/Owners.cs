@@ -68,6 +68,7 @@ static partial class Program
         {
             case "integration":Integration();break;
             case "memory":Memory();break;
+            case "density":Density();break;
             case "checks":
                 Checks();
                 Local(false);Local(true);Masks();Integration();Edits();Mixed();Distance(false);
