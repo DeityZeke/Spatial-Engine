@@ -40,6 +40,7 @@ internal static partial class Program
             case "live1" or "live2": PortOwners();break;
             case "deep" or "ports": VentReplays(task=="deep");break;
             case "starts": Starts();break;
+            case "ventReport": VentReport();break;
             case "layerReport": LayerReport();break;
             case "shapes3" or "shapes2" or "shapes": Manufactured();break;
             case "tail": TailComparison();break;
