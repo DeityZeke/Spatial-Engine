@@ -92,7 +92,7 @@ internal static partial class Program
             Check(shut.Air!.Solve.Components==2&&shut.Flux.Active.Length==0,"two components");
             Reject("iteration "+name,()=>_ = new PortAir(o.Heat.Scene,g,1,name=="Mixed",cap:0));
             var bad=new Opening(name);
-            bad.World.World.StageRegion(bad.World.World.Lattice.ResolveFinest(new(0,0,0),4),OccupancyAuthority.Unavailable);
+            bad.World.World.StageRegion(bad.World.World.Lattice.ResolveFinest(new(0,0,0),bad.World.World.Lattice.MaxDepth-2),OccupancyAuthority.Unavailable);
             bad.World.Publish();
             var missing=WebCase.Scene("unknown",bad.World,true);
             Reject("wind coverage "+name,()=>_ = new PortAir(missing,g,1,name=="Mixed"));
