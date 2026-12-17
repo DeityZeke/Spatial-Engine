@@ -143,7 +143,7 @@ public sealed partial class SmokeField
                 n.C=n.M/n.Volume;n.Change=n.Incoming=n.Peak=0;
                 n.Wanted=n.Active=n.Eligible=false;
             }
-            plane=lower=cross=0;
+            plane=lower=cross=down=back=fall=feed=lift=0;
             Evaluations+=edges.Count;
             long moved=0;
             foreach(var f in edges)

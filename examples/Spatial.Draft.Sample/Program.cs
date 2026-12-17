@@ -42,6 +42,7 @@ internal static partial class Program
         object data=task switch{
             "controls"=>Controls(),"room"=>Room(),"outdoor"=>Outdoor(),
 
+            "sensitivity"=>Sensitivity(),"capture"=>Capture(),
             "roles"=>Roles(),"meter"=>Meter(),"cost1" or "cost2" or "cost3"=>Costs(),
             "host1" or "host2" or "host3"=>Integrated(),"live1" or "live2"=>Live(),
             _=>throw new ArgumentException(task)};

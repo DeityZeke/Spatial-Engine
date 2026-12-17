@@ -165,7 +165,8 @@ public sealed partial class SmokeField
             if(n!=null){n.Change-=rate;n.Active|=amount!=0;if(amount<0)n.Incoming-=rate;}
             else{delta[i]-=amount;active[i]|=amount!=0;}
             if(tile.Outside>=0){d[tile.Outside]+=amount;b.RoofNet+=amount;}
-            else{b.Wall+=amount;imported+=incoming;escaped+=amount+incoming;}
+            else{if(tile.P.X<0)WestExport+=amount+incoming;else EastExport+=amount+incoming;
+                b.Wall+=amount;imported+=incoming;escaped+=amount+incoming;}
             var o=b.Rates[tile.Slot];
             b.Rates[tile.Slot]=new(o.Opening,o.Rate+rate,o.Mean+a/(o.Opening.Size*o.Opening.Size));
             if(amount!=0)Transfers++;

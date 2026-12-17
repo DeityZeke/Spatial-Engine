@@ -129,11 +129,12 @@ public sealed partial class SmokeField
         while(end-Seconds>1e-12)
         {
             if(++Steps>100000 || Evaluations>12_000_000_000L) throw new InvalidOperationException("Step budget");
-            plane=lower=cross=0;
+            plane=lower=cross=down=back=fall=feed=lift=0;
             if(pitch==0) Prepare();
             double dt=LastStep=Math.Min(end-Seconds,Limit(pitch==0?minimum:pitch));
             if(pitch!=0)DenseFlux(dt);
-            if(ProbeY.HasValue){UpAtLayer+=plane*dt;UpAtStream+=lower*dt;Across+=cross*dt;}
+            if(ProbeY.HasValue){UpAtLayer+=plane*dt;UpAtStream+=lower*dt;Across+=cross*dt;
+                DownLayer+=down*dt;DownStream+=fall*dt;BackAcross+=back*dt;Feed+=feed*dt;Lift+=lift*dt;}
             ExteriorStep(dt);
             long t=Start();
             if(pitch!=0)ApplyDense();

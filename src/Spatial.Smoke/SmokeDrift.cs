@@ -40,15 +40,23 @@ public sealed partial class SmokeField
 
     // Optional matched-cut measurements. Discard predictor retries.
     public int? ProbeY {get;set;}
-    double plane,lower,cross;
+    double plane,lower,cross,down,back,fall,feed,lift;
+    internal double DownLayer,BackAcross,DownStream,Feed,Lift;
+    public double WestExport {get;private set;}
+    public double EastExport {get;private set;}
     public double UpAtLayer {get;private set;}
     public double UpAtStream {get;private set;}
     public double Across {get;private set;}
-    void Cut(Site p,int axis,double q)
+    void Cut(Site p,int axis,double q,int w=1)
     {
-        if(axis==1&&p.Y==22)plane+=q;
-        if(axis==1&&p.Y==ProbeY)lower+=q;
-        if(axis==0&&p.X==0)cross+=q;
+        if(axis==1&&p.Y==22){plane+=q;down+=Math.Max(0,-q);}
+        if(axis==1&&p.Y==ProbeY)
+        {
+            lower+=q;fall+=Math.Max(0,-q);
+            double overlap=Math.Max(0,Math.Min(4,p.Z+w)-Math.Max(-4,p.Z))/(double)w;
+            feed+=Math.Max(0,-q)*overlap;lift+=Math.Max(0,q)*overlap;
+        }
+        if(axis==0&&p.X==0){cross+=q;back+=Math.Max(0,-q);}
     }
     double Carry(Site p,int axis,int w,int h,double a,double b)
     {
@@ -65,7 +73,7 @@ public sealed partial class SmokeField
         Site p=new(Math.Max(a.P.X,b.P.X),Math.Max(a.P.Y,b.P.Y),Math.Max(a.P.Z,b.P.Z));
         int w=Math.Min(a.H,b.H),h=up?w:Math.Min(a.Height,b.Height);
         if(Drift!=null)q+=area*Carry(p,axis,w,h,a.C,b.C);
-        if(ProbeY.HasValue)Cut(p,axis,q);
+        if(ProbeY.HasValue)Cut(p,axis,q,w);
         return q;
     }
     // Ambient outside an open outdoor box or outside the upper plume.
