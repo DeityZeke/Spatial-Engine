@@ -81,6 +81,7 @@ static partial class Program
             case "distance":Distance(false);break;
             case "structure":Distance(true);break;
             case "mixed":Mixed();break;
+            case "sparseMix":Mixed(true);break;
             default:throw new ArgumentException(id);
         }
     }

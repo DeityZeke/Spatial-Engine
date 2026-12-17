@@ -16,7 +16,7 @@ $env:DOTNET_EnableDiagnostics='1'
 $groups=[ordered]@{
     Quick=@('checks')
     Standard=@('local','threshold','masks','edits','distance','mixed','integration')
-    Extended=@('memory','density','structure')
+    Extended=@('memory','density','structure','sparseMix')
     Research=@('structure')
     Visual=@('visual')
 }

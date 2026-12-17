@@ -83,7 +83,7 @@ static partial class Program
             },m=="T1"||m=="T0"&&d is 4096 or 1048576||m=="A3"&&r==1);
         }
     }
-    static void Mixed()
+    static void Mixed(bool sparse=false)
     {
         foreach(string m in new[]{"T0","T1","T2","A0","A3"})
         foreach(string flavor in new[]{"short","long","alternating"})
@@ -91,7 +91,7 @@ static partial class Program
         foreach(int count in new[]{1,8,64,512,4096})
         {
             var s=new Owner(m);
-            for(int i=0;i<255;i++)s.Set(new(i*16,16,0),Occupied);
+            for(int i=0;i<255;i++)s.Set(new(i*16,sparse&&i!=0?2048:16,0),Occupied);
             s.Set(new(4096,0,0),Occupied);
             s.Read(true);
             var q=membership?new GridPoint(4112,16,0):new(1,16,0);
