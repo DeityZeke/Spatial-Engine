@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Deliberately exercise the public Release binaries without lab fixtures. -->
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Spatial.Core"><HintPath>../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll</HintPath></Reference>
+    <Reference Include="Spatial.Smoke"><HintPath>../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll</HintPath></Reference>
+    <Reference Include="Spatial.Thermal"><HintPath>../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
