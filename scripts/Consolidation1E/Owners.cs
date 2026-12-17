@@ -3,15 +3,17 @@ using ChunkLab;
 using Tuned;
 namespace Baseline;
 
-internal readonly struct Observation(SandboxRead existing,ChunkView? chunks,View? path=null)
+internal readonly struct Observation(SandboxRead existing,ChunkView? chunks,View? path=null,Pair<Nested>.Snapshot? nested=null,Pair<Ranked>.Snapshot? ranked=null)
 {
     internal static BrickRayResult Adapt(CastResult a)=>new(a.Proof,a.Stop,a.Candidate,a.EarlierGap);
     internal readonly View? Path=path;
+    internal readonly Pair<Nested>.Snapshot? N=nested;
+    internal readonly Pair<Ranked>.Snapshot? R=ranked;
     internal readonly SandboxRead Existing=existing;
     internal readonly ChunkView? Chunks=chunks;
     internal DomainLattice Lattice => Program.Grid;
-    internal long Revision => Path?.Revision ?? Chunks?.Revision ?? Existing.Revision;
-    internal PointOccupancy GetCell(GridPoint p)=>Path!=null?Path.GetCell(p):Chunks==null ? Existing.GetCell(p) : Chunks.GetCell(p);
+    internal long Revision => N?.Revision??R?.Revision??Path?.Revision ?? Chunks?.Revision ?? Existing.Revision;
+    internal PointOccupancy GetCell(GridPoint p)=>N!=null?N.GetCell(p):R!=null?R.GetCell(p):Path!=null?Path.GetCell(p):Chunks==null ? Existing.GetCell(p) : Chunks.GetCell(p);
     internal RegionResult Classify(CellAddress a)=>Path!=null?Path.Classify(Lattice.GetFinestBounds(a).Min):Chunks==null ? Existing.Classify(a) :
         Chunks.Classify(Lattice.GetFinestBounds(a).Min);
     internal OccupiedCells CopyOccupied(CellAddress a,Span<GridPoint> dst)=>Path!=null?Path.Copy(Lattice.GetFinestBounds(a).Min,dst):Chunks==null ?
@@ -22,6 +24,10 @@ internal readonly struct Observation(SandboxRead existing,ChunkView? chunks,View
 internal sealed class Owner
 {
     internal readonly Writer? Path;
+    internal readonly Pair<Nested>? N;
+    internal readonly Pair<Ranked>? R;
+    internal int? Slots=>N?.Capacity??R?.Capacity??Path?.Capacity??Custom?.Capacity??Fixed?.StagingCapacity;
+    readonly bool bounded;
     internal readonly SandboxChunks? Fixed;
     internal readonly ChunkWriter? Custom;
     internal readonly OccupancyWorld? Core;
@@ -30,6 +36,8 @@ internal sealed class Owner
     {
         switch(model)
         {
+            case "M1":case "M4":N=new(model=="M4");break;
+            case "M2":case "M3":R=new(model=="M2");break;
             case "C":case "Cells":case "C1":case "C2":
                 Path=new(model=="Cells"?Packing.WithoutBricks:Packing.Adaptive,
                     model=="C1"?Discovery.Bounds:model=="C2"?Discovery.Coarse:Discovery.Direct);break;
@@ -38,15 +46,18 @@ internal sealed class Owner
                 Core=new(Program.Grid,model=="A0"?OccupancyProfile.Compact:model=="A1"?OccupancyProfile.Lean:OccupancyProfile.Uniform);
                 break;
             case "W2":Wide=new(Program.Grid,WsvtLayout.Paged);break;
-            case "T0":case "T1":case "T2":Custom=new(EncodingPolicy.C2,(Travel)(model[1]-'0'));break;
+            case "T0":case "T1":case "T2":Custom=new(ChunkLab.EncodingPolicy.C2,(ChunkLab.Travel)(model[1]-'0'));break;
+            case "E1":bounded=true;Custom=new(LocalOrder.Nested);break;
             case "L0":case "L0M":case "L1":case "L2":case "L3":
                 Custom=new(Program.Order(model));break;
-            default:Custom=new(Enum.Parse<EncodingPolicy>(model));break;
+            default:Custom=new(Enum.Parse<ChunkLab.EncodingPolicy>(model));break;
         }
     }
     internal void Set(GridPoint p,PointOccupancy value)
     {
-        if(Path!=null)Path.Set(p,value);
+        if(N!=null)N.Set(p,value);
+        else if(R!=null)R.Set(p,value);
+        else if(Path!=null)Path.Set(p,value);
         else if (Custom!=null) Custom.Set(p,value);
         else if (Fixed!=null) Fixed.Set(p,value);
         else if (value==Nonresident)
@@ -60,8 +71,14 @@ internal sealed class Owner
     }
     internal Observation Read(bool publish=false)
     {
+        if(N!=null)return new(default,null,nested:publish?N.Publish():N.Acquire());
+        if(R!=null)return new(default,null,ranked:publish?R.Publish():R.Acquire());
         if(Path!=null)return new(default,null,publish?Path.Publish():Path.Acquire());
-        if(Custom!=null) return new(default,publish?Custom.Publish():Custom.Acquire());
+        if(Custom!=null){
+            var v=publish?Custom.Publish():Custom.Acquire();
+            if(publish&&bounded&&Custom.Capacity>64)Custom.TrimIdleForMeasurement();
+            return new(default,v);
+        }
         if(Fixed!=null) return new(new(publish?Fixed.Publish():Fixed.Acquire(),Program.Grid,Program.Bounds),null);
         if(Wide!=null) return new(new OccupancyView(publish?Wide.Publish():Wide.Acquire()),null);
         return new(publish?Core!.Publish():Core!.Acquire(),null);
@@ -78,6 +95,9 @@ static partial class Program
     static void Register(string id)
     {
         switch(id){
+            case "matrix":Matrix(false);break;
+            case "scale":Matrix(true);break;
+            case "memory":Memory();break;
             case "parts":Parts();break;
             default:throw new ArgumentException(id);
         }
