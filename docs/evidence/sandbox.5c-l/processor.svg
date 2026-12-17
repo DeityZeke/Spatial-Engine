@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='470' viewBox='0 0 960 470'>
+<rect width='960' height='470' fill='#f5f8fb'/><g font-family='Segoe UI, sans-serif' font-size='14' fill='#182e47'>
+<text x='36' y='40' font-size='23' font-weight='600'>Complete process CPU</text><text x='36' y='68'>Median CPU milliseconds per replay  /  coarse host timer</text>
+<path d='M96 392 H925' stroke='#ced9e6'/><text x='85' y='397' text-anchor='end'>0</text>
+<path d='M96 327.5 H925' stroke='#ced9e6'/><text x='85' y='332.5' text-anchor='end'>28.98</text>
+<path d='M96 263 H925' stroke='#ced9e6'/><text x='85' y='268' text-anchor='end'>57.97</text>
+<path d='M96 198.5 H925' stroke='#ced9e6'/><text x='85' y='203.5' text-anchor='end'>86.95</text>
+<path d='M96 134 H925' stroke='#ced9e6'/><text x='85' y='139' text-anchor='end'>115.9</text>
+<text x='126' y='425' text-anchor='middle'>C0</text>
+<text x='253.66666' y='425' text-anchor='middle'>C2</text>
+<text x='381.3333' y='425' text-anchor='middle'>L0</text>
+<text x='509' y='425' text-anchor='middle'>D0</text>
+<text x='636.6666' y='425' text-anchor='middle'>L1</text>
+<text x='764.3333' y='425' text-anchor='middle'>L2</text>
+<text x='892' y='425' text-anchor='middle'>L3</text>
+<text x='98' y='106' fill='#168376' font-weight='bold'>Worker 1</text>
+<rect fill='#168376' x='79.57143115997314' y='148.60377358490567' width='28.95238' height='243.39622641509433'/>
+<rect fill='#168376' x='207.23808765411377' y='374.6145552560647' width='28.95238' height='17.385444743935295'/>
+<rect fill='#168376' x='334.9047441482544' y='252.91644204851752' width='28.95238' height='139.08355795148248'/>
+<rect fill='#168376' x='462.57143115997314' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#168376' x='590.2380571365356' y='276.09703504043125' width='28.95238' height='115.90296495956875'/>
+<rect fill='#168376' x='717.9047441482544' y='252.91644204851752' width='28.95238' height='139.08355795148248'/>
+<rect fill='#168376' x='845.5714311599731' y='364.9559748427673' width='28.95238' height='27.04402515723268'/>
+<text x='310' y='106' fill='#cb542d' font-weight='bold'>Worker 2</text>
+<rect fill='#cb542d' x='110.52381038665771' y='148.60377358490567' width='28.95238' height='243.39622641509433'/>
+<rect fill='#cb542d' x='238.19046688079834' y='375.77358490566036' width='28.95238' height='16.226415094339643'/>
+<rect fill='#cb542d' x='365.85712337493896' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#cb542d' x='493.5238103866577' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#cb542d' x='621.1904363632202' y='287.6873315363881' width='28.95238' height='104.31266846361189'/>
+<rect fill='#cb542d' x='748.857123374939' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#cb542d' x='876.5238103866577' y='367.66037735849056' width='28.95238' height='24.339622641509436'/>
+<text x='522' y='106' fill='#3755b4' font-weight='bold'>Worker 3</text>
+<rect fill='#3755b4' x='141.47618961334229' y='148.60377358490567' width='28.95238' height='243.39622641509433'/>
+<rect fill='#3755b4' x='269.1428461074829' y='374.6145552560647' width='28.95238' height='17.385444743935295'/>
+<rect fill='#3755b4' x='396.80950260162354' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#3755b4' x='524.4761896133423' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#3755b4' x='652.1428155899048' y='276.09703504043125' width='28.95238' height='115.90296495956875'/>
+<rect fill='#3755b4' x='779.8095026016235' y='270.3018867924528' width='28.95238' height='121.69811320754718'/>
+<rect fill='#3755b4' x='907.4761896133423' y='364.9559748427673' width='28.95238' height='27.04402515723268'/>
+</g></svg>

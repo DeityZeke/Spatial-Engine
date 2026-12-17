@@ -1,6 +1,6 @@
 # Persistent environmental transport | research proposal
 
-Deferred after [Sandbox.5C](Sandbox.5C.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
+Deferred after [Sandbox.5C-L](Sandbox.5C-L.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
 
 ## What should persist?
 
@@ -28,3 +28,30 @@ P1–P4 must demonstrate a benefit over P0 under matched physical assumptions or
 * Strength changes, gusts, geometry edits, blocked and reopened routes and wind reversal with content already in flight.
 
 Compare to [downstream formation](ADAPTIVE_DOWNSTREAM_WIND.md), [weather](ENVIRONMENTAL_WEATHER_RESEARCH.md) and [fluid method](ENVIRONMENTAL_FLUID_METHODS.md) controls. Keep scalar CPU first. Retain G0 for independent visualization even if its runtime ownership cost fails. [Roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md) · [Handoff](../PROJECT_MEMORY/HANDOFF.md)
+
+## Persistent connection state and programmable junctions
+
+These are future hypotheses. A corridor joining two spatial junctions might store a constant speed, a normalized response coefficient, a signed volumetric rate and represented area, or analytical variation of speed and recovery along distance. An established response could combine with local dynamic influence. One possible gameplay observation is
+
+```text
+velocity(position) = connectionDirection × prevailingStrength × connectionResponse(position)
+                   + localInfluence(position)
+```
+
+Sampling this velocity for presentation does not certify a conservative rate. A transported quantity requires oriented shared-face rates, compatible boundaries and verified volume balance. A long connection may span many sampled positions without allocating one record per sample. Measure error, structural boundaries, storage and lookup cost against discrete controls.
+
+Maintain potential geometric routes separately from current routing and active flow. Opening a door, opening or breaking a window can enable dormant connections. Closing an aperture can disable routes and force redistribution. Construction and moving obstructions can split an uninterrupted corridor and introduce junctions. Removal may permit restoration and condensation. Source activation, direction changes or disturbances can change the preferred flow through accessible routes without editing geometry.
+
+Test separate six-bit masks for accessible and active axial neighbors (one bit for each signed axis). Diagonals need explicit verified corner rules. A bit alone cannot encode an unequal-resolution aperture, opposing subface flows or partial and unavailable coverage. Preserve geometric proof, face support, depth and observation version alongside any shortcut.
+
+## Incremental repair and environmental feedback
+
+Distinguish changes to geometric connectivity, preferred routing, balanced volumetric rates, sampled response and transported quantities. Propagate invalidation through dependent junctions until the continuation is demonstrably valid. Check upstream dependencies, influence distance, recovery state, opposing transfers, timing and current boundary compatibility. Reaching a previously known junction does not establish a stopping condition. A local geometric repair may still need a component-wide balance solve. Preserve energy or mass in flight and compare with full reconstruction.
+
+In a still room, heating could start buoyancy with no prevailing flow. Test a horizontal stream redistributing some motion to upper neighbors, lateral redirection at a ceiling, cooler return circulation, an external wind bending a plume and decay after heater or fire removal. Treat stream switching as a preferred direction until the resulting volume budget closes. Air movement can affect fire emission, but oxygen availability needs its own evidence. Keep fire, heat, air and smoke ownership distinct. Compare coupling order, stability, pressure compatibility and independent source ledgers before using such feedback.
+
+## Analytical regions and continuation
+
+Test whether a region with varying samples can stay condensed using a compact analytical description. Candidate cases include recovery along a corridor, attenuation from an unobstructed light emitter, smooth thermal gradients and altitude-dependent environmental influences. Storage depth and sampling precision are independent choices. Require bounded error and preserved geometry, visibility, coverage, transfer integrals and discontinuities where relevant. No validation of these descriptions is claimed here.
+
+First compare against the simplest condensed-native consumer. The [5C-L channel](Sandbox.5C-L.md) retains the expanded adapter. A future 5D comparison could consume one aligned balanced coarse interface directly and reconstruct only demanded subfaces, preserving both signed directions. Match P0 at the consumer's actual resolution, charge preparation, repair, history and repeated reads, and keep reference expansion available. A persistent graph should continue only for measured incremental repair, lower total transfer or repeated-consumption cost, or useful travel-time behavior beyond simpler controls. Otherwise retire it as a runtime candidate. Preserve G0 diagnostic evidence and all P0–P4 comparisons.

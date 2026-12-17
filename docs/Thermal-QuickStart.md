@@ -112,3 +112,11 @@ Start in still air. Click **Turn on**, then **Play** or **+ 0.1 s**. Click the l
 The left map colors actual heat volumes. Teal fill at right means activity in the latest step. Gold outlines preview requests from current transfers. Mint, blue and pink outline new splits, held branches and merges. Counts include all slices. Strategy or wind buttons restart. The fixed halo covers the two benchmark placements and stays put if you move elsewhere. **Circuit** adds a prescribed loop. In **5B channel** the right view outlines air, arrows show signed in-plane transfers above the display threshold, and heat events move to the left map. The visible 8 m window belongs to a 32 m channel. Heat stops at the supplied 1 m face pitch. Wind builds once per channel reset.
 
 [Results and captures](Sandbox.5C.md) · [Frozen protocol](Sandbox.5C-plan.md)
+
+### Inspect thermal connections
+
+Use the bottom row of **Heater room**. **L0** rebuilds every contact. **L1** retains unaffected connections. **L2** also reuses eligible prediction and condensation decisions. **L3** creates an aligned halo only around current active heaters. Each selection resets the experiment. The original fixed, reactive and predictive buttons remain available. **Predictive** restores L0.
+
+Select **L1**, then **Show contacts** and **Turn on**. Step to 1.3 s. In the right slice gray lines survived, mint lines appeared and pink lines disappeared. Gold dots mark tested prediction sites. On the left, blue outlines indicate held branches, mint marks splits and pink marks merges. Pending requests use gold outlines. Only links with both endpoints intersecting the slice are drawn. **Show activity** restores the air or activity overlay.
+
+Kept, new and retired compare geometric identities before and after the call. Built counts actual connection construction, which includes unchanged identities under L0. Unchanged slots visited counts surviving slots scanned on local repairs. L0 visits all slots. Repair includes contact reconstruction and detach work. Total advance includes diagnostics inside the step. Use [Release measurements](Sandbox.5C-L.md) for costs. [Example](evidence/sandbox.5c-l/links.png)

@@ -1,0 +1,26 @@
+dotnet : Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
+At line:5 char:110
++ ... | Out-Null; dotnet $bin $out localExact *> "$out/localExact.log"; Get ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...e of an object.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at SpatialLab.Thermal.RoomHeat.Rebuild() in D:\MEGA\Godot Projects\Spatial
+Engine\src\Spatial.Thermal\RoomInterfaces.cs:line 47
+   at SpatialLab.Thermal.RoomHeat..ctor(Int32 candidate, RoomPoint min, RoomPoint max, OccupancyView occupancy, Int32
+finest, Boolean implicitAir, Boolean trace, Nullable`1 empty, Nullable`1 solid, Double start, Int32 locality) in
+D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\RoomHeat.cs:line 70
+   at SpatialLab.Scaling.HeaterRoom.Create(Int32 mode, Boolean trace, Nullable`1 material, Int32 locality) in
+D:\MEGA\Godot Projects\Spatial Engine\fixtures\Scaling\HeaterRoom.cs:line 16
+   at Program.LocalRoom(Int32 m, Int32 scenario, Boolean trace) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\LocalChecks.cs:line 30
+   at Program.<>c.<LocalExact>b__66_1(Int32 m) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\LocalChecks.cs:line 84
+   at System.Linq.Enumerable.RangeSelectIterator`2.Fill(Span`1 results, T start, Func`2 func)
+   at System.Linq.Enumerable.RangeSelectIterator`2.ToArray()
+   at Program.Trio(Func`2 build, Tape tape) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\LocalChecks.cs:line 41
+   at Program.LocalExact() in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\LocalChecks.cs:line 84
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 133
