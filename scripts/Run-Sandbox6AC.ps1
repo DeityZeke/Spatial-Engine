@@ -27,13 +27,14 @@ if($Phase -in 'All','Verify'){
     "6A room matched $($actual.Count) rows excluding phase timers" | Tee-Object -FilePath "$out/history.log" -Append
     $scale='examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll'
     foreach($name in 'geometryD','heatCheck','portChecks','roomChecks','roomFaces','roomSlab','localExact','transferChecks','transferReader'){
-        dotnet $scale $reg $name 4294967296 | Tee-Object -FilePath "$out/history.log" -Append
+        $available=[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024
+        dotnet $scale $reg $name $available | Tee-Object -FilePath "$out/history.log" -Append
         if($LASTEXITCODE){throw $name}
     }
 }
 if($Phase -in 'All','Bench'){
     if(Test-Path "$out/controls.tmp"){throw 'Use fresh scratch storage'}
-    foreach($name in 'controls','alternatives','shapes3','disturb','tail','owner1','owner2','cost1','cost2','cost3'){
+    foreach($name in 'controls','alternatives','shapes3','disturb','transitions','tail','owner1','owner2','cost1','cost2','cost3'){
         Invoke-LayerWorker $name
         if($name -eq 'alternatives'){Remove-Item -LiteralPath "$out/controls.tmp"}
     }

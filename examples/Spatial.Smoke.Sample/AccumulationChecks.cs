@@ -187,7 +187,13 @@ internal static partial class Program
                     error=Difference(a,size,reference[0]),vs1=lane>1?Difference(a,size,reference[1]):null});
             }
         }
-        Archive(rows);
+        if(task=="transitions")
+        {
+            // Preserve every non-cubic transition including those after disturbance.
+            Archive(fields.Select((f,lane)=>new{lane,f.Losses,f.Reopened,f.PeakSites,f.PeakEdges,
+                f.LoadedMerges,f.MergedMass,f.Rebuilt,f.Ticks,f.Rebuilds}));
+        }
+        else Archive(rows);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

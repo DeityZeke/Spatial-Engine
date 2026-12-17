@@ -37,7 +37,7 @@ internal static partial class Program
             case "layerReport": LayerReport();break;
             case "shapes3" or "shapes2" or "shapes": Manufactured();break;
             case "tail": TailComparison();break;
-            case "disturb": Disturb();break;
+            case "transitions" or "disturb": Disturb();break;
             case "owner1" or "owner2": Ownership();break;
             case "controls": Extended(false);break;
             case "checks": Tests();break;
