@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <Compile Include="obj/$(Configuration)/Parent.cs" />
+    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+  </ItemGroup>
+  <Target Name="ImportParent" BeforeTargets="BeforeCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Import.ps1 $(Configuration)" />
+  </Target>
+</Project>
