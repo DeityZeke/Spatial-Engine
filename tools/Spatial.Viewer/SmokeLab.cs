@@ -50,6 +50,9 @@ public partial class SmokeLab:Control
         AddChild(cloud);cloud.Size=square.Size;
         ResetLab();
         if(OS.GetCmdlineUserArgs().Contains("--vents")){lane=3;ResetLab();VentPage();}
+        if(OS.GetCmdlineUserArgs().Contains("--fire"))FireStart("Fireplace");
+        var fireCheck=OS.GetCmdlineUserArgs().FirstOrDefault(s=>s.StartsWith("--fire-check="));
+        if(fireCheck!=null){testing=true;Callable.From(()=>VerifyFire(fireCheck.Split('=',2)[1])).CallDeferred();return;}
         if(OS.GetCmdlineUserArgs().Contains("--draft"))DraftStart("lower");
         var draftCheck=OS.GetCmdlineUserArgs().FirstOrDefault(s=>s.StartsWith("--draft-check="));
         if(draftCheck!=null){testing=true;Callable.From(()=>VerifyDraft(draftCheck.Split('=',2)[1])).CallDeferred();return;}
@@ -109,8 +112,11 @@ public partial class SmokeLab:Control
         {
             if(f.Seconds>=1199.999||peers.Any(o=>o.Splits>99400||o.Evaluations>=11_990_000_000L||o.Steps>=99990))
             {Pause();stage="Safety limit reached • state retained";break;}
+            if(fireMode)BeforeBurn();
             if(draft)UpdateDraft();
+            long simStart=Stopwatch.GetTimestamp();
             foreach(var o in peers)o.Advance(.025);
+            if(fireMode)AfterBurn(simStart);
         }
         substeps=f.Steps-steps;
         simMs=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
@@ -343,6 +349,7 @@ public partial class SmokeLab:Control
         Pair("Frame ms / FPS",$"{1000/Math.Max(1,fps):F1} / {fps:F0}");
         if(workshop)
         {
+            if(fireMode){FireInfo();return;}
             if(draft){DraftInfo();return;}
             LabelAt(1106,767,"SELECTED OUTLET    /    U/s",14,sub);
             var flow=SelectedFlow();
@@ -449,9 +456,18 @@ public partial class SmokeLab:Control
         if(clean){Volume();return;}
         DrawRect(new(16,75,286,834),panel);DrawRect(new(1088,75,330,834),panel);
         LabelAt(28,43,"SMOKE",22,mint);
+        if(fireMode)
+        {
+            ButtonAt(120,20,100,"6C   Wind",()=>{compare=false;DraftStart("lower");});
+            ButtonAt(226,20,76,"Clean",()=>CleanView(true));
+        }
+        else
+        {
         ButtonAt(120,20,100,draft?(draftSources?"Wind":"Sources"):ventPage?"Sources":"Vents",
             ()=>{if(draft)draftSources=!draftSources;else VentPage();},ventPage||draftSources);
         ButtonAt(226,20,76,draft?"6B":"Wind",()=>{if(draft)EndDraft();else DraftStart("lower");},draft);
+        ButtonAt(552,20,92,"Fire lab",()=>{compare=false;FireStart("Fireplace");});
+        }
         LabelAt(325,41,$"{v.Seconds:F3} s    •    {lanes[lane]}",20);
         ButtonAt(654,20,105,playing?"Pause":"Play",()=>{if(playing)Pause();else {playing=true;elapsed=advanced=0;}},playing);
         ButtonAt(766,20,100,"Step",Step);
@@ -459,29 +475,33 @@ public partial class SmokeLab:Control
         ButtonAt(921,20,82,$"{speeds[speed]}×",()=>speed=(speed+1)%speeds.Length);
         ButtonAt(1009,20,42,"+",()=>speed=Math.Min(speed+1,speeds.Length-1));
         LabelAt(1068,42,$"{achieved:F2}× live",15,sub);
-        ButtonAt(1198,20,98,"Reset",()=>{if(draft)DraftStart(scene);else ResetLab();});ButtonAt(1303,20,98,"Back",QueueFree);
-        if(draft&&!draftSources)DraftControls();else if(ventPage)VentControls();else Controls();if(overlays)Dashboard();
+        ButtonAt(1198,20,98,"Reset",()=>{if(fireMode)FireStart(fireCase);else if(draft)DraftStart(scene);else ResetLab();});ButtonAt(1303,20,98,"Back",QueueFree);
+        if(fireMode)FireControls();else if(draft&&!draftSources)DraftControls();else if(ventPage)VentControls();else Controls();if(overlays)Dashboard();
         else LabelAt(1108,120,"Diagnostics off",18,sub);
-        for(int i=0;i<tabs.Length;i++){int k=i;ButtonAt(X+92*i,75,89,draft&&i==7?"Wind":tabs[i],()=>{if(k==7&&!workshop)VentPage();layer=k;placing=adding=false;inspection="";},layer==i);}
+        for(int i=0;i<tabs.Length;i++){int k=i;ButtonAt(X+92*i,75,89,fireMode&&i==4?"Heat":draft&&i==7?"Wind":tabs[i],()=>{if(k==7&&!workshop)VentPage();layer=k;placing=adding=false;inspection="";},layer==i);}
         DrawRect(square,panel);
         if(layer==0)Volume();
         else if(layer==2&&wire3d)Wire();
-        else if(layer==7){if(draft)DraftVectors();else SupplyDiagram();}
+        else if(layer==4&&fireMode)HeatSlice();
+        else if(layer==7){if(draft){DraftVectors();if(fireMode)DrawTracers();}else SupplyDiagram();}
         else if(layer==1&&draft&&scene=="hatch")SupplyDiagram();
         else if(layer==6)
         {
-            if(!compare)ButtonAt(X+188,Y+342,360,"Start synchronized run  •  reset all",()=>{compare=true;if(draft){DraftStart(scene);layer=6;}else {lane=1;ResetLab();}},true);
+            if(!compare)ButtonAt(X+188,Y+342,360,"Start synchronized run  •  reset all",()=>{compare=true;if(fireMode){FireStart(fireCase);layer=6;}else if(draft){DraftStart(scene);layer=6;}else {lane=1;ResetLab();}},true);
             else for(int i=0;i<4;i++)
             {
                 int x=X+370*(i%2),y=Y+368*(i/2);
                 var peer=peers[i];var snap=peer.Publish();
-                LabelAt(x+6,y+25,$"{(draft&&i==2?"C3   W0":workshop&&i==2?"C3   alt law":lanes[i])}     {peer.Records:N0}    •    {snap.RoomQuantity:G5} U",15,i==lane?mint:ink);
+                LabelAt(x+6,y+25,$"{(fireMode&&i==2?"C3   H0":draft&&i==2?"C3   W0":workshop&&i==2?"C3   alt law":lanes[i])}     {peer.Records:N0}    •    {snap.RoomQuantity:G5} U",15,i==lane?mint:ink);
                 Slice(snap,x+21,y+40,10,1);
             }
         }
         else Slice(v,X,Y,S,layer);
         LabelAt(X,885,stage!=""?stage:placing?"Click a slice to place the source":inspection!=""?inspection:layer switch{
             0=>"Right drag to look   •   Wheel to zoom   •   Fly with right button + WASD / Q E",
+            4 when fireMode=>heatDisplay switch{0=>"Air °C   •   navy 20   /   gold 100+   •   pink heat boundaries, mint smoke",
+                1=>"Gradient magnitude   •   horizontal and vertical difference across 1 m   /   gold ≥20 K/m",
+                _=>"Rise before airflow   •   navy 0    /    gold 3 m/s    •    fine-site probe"},
             7 when draft=>"Sampled air   •   cyan and gold show opposite directions   •   wheel to move the cut",
             7=>"Signed face rates in U/s   •   Cross-section and top view   •   Arrows scale within each view",
             2=>"Blue 4 m    •    Gold 1 m    •    Mint .25 m    •    Lilac 1 × .25 × 1 m",

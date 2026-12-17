@@ -28,7 +28,7 @@ public partial class SmokeLab
     }
     void DraftStart(string name,int jump=1024)
     {
-        draft=workshop=true;ventPage=draftSources=turning=gust=false;
+        fireMode=false;heater=null;draft=workshop=true;ventPage=draftSources=turning=gust=false;
         scene=name;draftTick=focus=0;angle=0;
         open=name is "still" or "cross" or "bands" or "smooth" or "shear" or "shaft";
         windOn=name!="still";windSpeed=open?1:2;
@@ -90,7 +90,7 @@ public partial class SmokeLab
         }
         foreach(var o in peers)
         {
-            if(!windOn||compare&&ReferenceEquals(peers[2],o)){o.Acquire(null,false);continue;}
+            if(!windOn||!fireMode&&compare&&ReferenceEquals(peers[2],o)){o.Acquire(null,false);continue;}
             if(CanGrid&&provider!="W1")
                 o.Acquire(new Lift(o.Support,grid!,actualSpeed*(provider=="W2"?Math.Cos(angle*Math.PI/180):1)));
             else
