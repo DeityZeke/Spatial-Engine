@@ -17,7 +17,7 @@ $groups=[ordered]@{
     Quick=@('checks','preflight','client')
     Standard=@('queries','masks','changes','detail','rays','scale','consumers')
     Extended=@('memory')
-    Research=@('checks')
+    Research=@('audit')
     Visual=@('visual')
 }
 $all=@($groups.Values|ForEach-Object {$_})
@@ -67,7 +67,7 @@ function Invoke-Bounded([string]$Name,[string]$Exe,[string[]]$Arguments,[int]$Se
     if($state -ne 'ok'){Get-Content "$dest/$Name.err" -Tail 8;throw "Stopped $Name, retain this directory"}
 }
 foreach($id in $selected){
-    $n=switch($id){'checks'{1} 'client'{1} 'preflight'{1} 'memory'{2} 'visual'{2} default{3}}
+    $n=switch($id){'checks'{1} 'client'{1} 'preflight'{1} 'memory'{2} 'audit'{2} 'visual'{2} default{3}}
     if($Last){$n=$Last}
     for($i=$First;$i -le $n;$i++){
         $name="$id$i"

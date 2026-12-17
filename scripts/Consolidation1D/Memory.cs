@@ -127,7 +127,7 @@ static partial class Program
         w.Set(0,-1);w.Publish();
         long held=Live()-start;
         Log(new{kind="scalar",mask,pack=pack.ToString(),live,held,v.Bytes});
-        GC.KeepAlive(v);GC.KeepAlive(w);
+        GC.KeepAlive(v);GC.KeepAlive(w);GC.KeepAlive(a);
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
     static void RefineSize()
