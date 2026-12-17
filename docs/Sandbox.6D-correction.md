@@ -1,0 +1,3 @@
+# 6D | Empty support correction
+
+The fourth behavior worker stopped on unexpected missing coverage at the first integrated wall fixture. [Failure](evidence/sandbox.6d/fireplace.log). V1 allocates an empty upper exterior even for wall-only ports. The top exit sampled every empty donor outside the 8 m heat volume before multiplying by zero. Skip that read and the equivalent zero-donor term on exterior internal contacts. Keep actual missing reads visible and the zero-missing gate intact. No change to flux, stability, sampling of positive donors or gates. Retain previous prescribed trials. Retry as fireplace2, then shear, using the remaining two workers.
