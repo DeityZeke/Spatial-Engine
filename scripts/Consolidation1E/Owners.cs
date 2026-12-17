@@ -97,6 +97,7 @@ static partial class Program
     static void Register(string id)
     {
         switch(id){
+            case "detail":FineJobs();break;
             case "regional":Regional();break;
             case "queries":QueryJobs();break;
             case "checks":StateChecks();Differential();ReplacementChecks();break;
