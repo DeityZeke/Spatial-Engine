@@ -1,6 +1,6 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.1 · 2026-12-13
+**Revision:** 1.2 · 2026-12-16
 
 **Status:** Design direction aligned after AHFF.3A acceptance
 
@@ -11,6 +11,8 @@
 > **Space is implicit. Occupancy is sparse. Properties are sampled. Exceptions are stored. Simulation is selective.**
 >
 > **Scale as a consequence of efficiency.**
+
+**Proposed refinement — preserve spatial economy across operations.** Test whether a compact representation can remain compact through traversal, modification, interaction and publication. Use the largest support that answers the request correctly. Introduce detail only where and while it is needed, before a local difference would be lost. Charge temporary expansion, reverse indices, maintenance and retained versions to the operation. Independent owners decide what detail their conserved quantities and observations require. [Sandbox.5D](docs/Sandbox.5D.md) supports this for aligned adaptive air-to-heat consumption. A uniformly detailed request and globally coupled preparation still have real costs. This remains a design hypothesis outside those measurements.
 
 ---
 

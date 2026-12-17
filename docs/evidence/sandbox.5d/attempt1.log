@@ -1,0 +1,18 @@
+dotnet : Unhandled exception. System.InvalidOperationException: Invalid air sample
+At line:5 char:114
++ ... | Out-Null; dotnet $bin $out transferChecks *> "$out/transferChecks.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...alid air sample:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at SpatialLab.Scaling.PortAir.<Partition>g__Read|45_0(Int32 x, Int32 y, Int32 z, <>c__DisplayClass45_0&) in
+D:\MEGA\Godot Projects\Spatial Engine\fixtures\Scaling\PortAir.cs:line 143
+   at SpatialLab.Scaling.PortAir.Partition(WeatherView view, Boolean channel) in D:\MEGA\Godot Projects\Spatial
+Engine\fixtures\Scaling\PortAir.cs:line 172
+   at SpatialLab.Scaling.PortAir..ctor(WebCase scene, ThermalGrid domain, Int32 axis, Boolean adaptive, Boolean
+adjustable, Boolean sealedEnds, Boolean stop, Int32 cap, Int32 transfer, Int32 circuit) in D:\MEGA\Godot
+Projects\Spatial Engine\fixtures\Scaling\PortAir.cs:line 56
+   at Program.TransferChecks() in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\TransferChecks.cs:line 117
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 140

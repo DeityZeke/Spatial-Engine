@@ -120,3 +120,17 @@ Use the bottom row of **Heater room**. **L0** rebuilds every contact. **L1** ret
 Select **L1**, then **Show contacts** and **Turn on**. Step to 1.3 s. In the right slice gray lines survived, mint lines appeared and pink lines disappeared. Gold dots mark tested prediction sites. On the left, blue outlines indicate held branches, mint marks splits and pink marks merges. Pending requests use gold outlines. Only links with both endpoints intersecting the slice are drawn. **Show activity** restores the air or activity overlay.
 
 Kept, new and retired compare geometric identities before and after the call. Built counts actual connection construction, which includes unchanged identities under L0. Unchanged slots visited counts surviving slots scanned on local repairs. L0 visits all slots. Repair includes contact reconstruction and detach work. Total advance includes diagnostics inside the step. Use [Release measurements](Sandbox.5C-L.md) for costs. [Example](evidence/sandbox.5c-l/links.png)
+
+### Inspect air-to-heat transfers
+
+In the advection opening lab choose **Transfers** or start the built viewer directly.
+
+```powershell
+& 'D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe' --path tools/Spatial.Viewer --resolution 1440x930 -- --thermal --advection --opening --transport
+```
+
+Choose **D0** for expanded faces, **D1** for direct rates with full fallback or **D2** for selective reconstruction. Switching restarts. Press **Play** or **+ 0.2 s**. A 3 kW heater starts upstream, the door opens at 1 s, the heater moves at 3 s, flow reverses at 5 s, the heater stops at 6 s and the door recloses at 9 s. Events take effect on the next step. **Back** restores the 5B opening controls.
+
+At 3.2 s pause and click a mint arrow in the upper map. Compare its 16 m² support to an amber subdivided connection near the heater. The ring selects the nearest displayed face center. The panel shows air volume IDs, the meter address on side A, signed rate along the indicated normal and any parent tile's total area, rate, generated fine faces and distinct receiving heat volumes. An exterior sink has zero heat recipients. Standalone, fallback and internal faces have no parent ID and show their own footprint. Blue arrows show ordinary meter faces.
+
+The lower map shows heat volumes and directed links. Pink and mint mark withdrawals and additions at the last observed change. Orange pairs transport in both directions. Both maps cut through Y = 0.5 m. Out-of-plane transfers and reservoir links can appear in totals without a visible heat wire. Counts cover the whole field. Air arrow length indicates spatial support. Flow speed is not encoded by length. Air reads count producer samples. Air + bind excludes staging the door edit. Diagnostic rendering and a second inspection read are outside the reported advance. [Results](Sandbox.5D.md) · [Example](evidence/sandbox.5d/D2-open.png)

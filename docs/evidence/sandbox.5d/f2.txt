@@ -1,0 +1,16 @@
+Alternating degree-four diagnostic /8 after 32 steps 1 1
+Alternating degree-four diagnostic /6 after 32 steps 1.0000000000000007 0.9999999999999996
+Alternating degree-four diagnostic /4 after 32 steps 2 0
+PASS scalar 3328955 checks
+PASS F2 7425211 checks
+FXA E3 at k=5 mixed=0.875 restored=0.9166666666666666 remaining=3
+R E3 at k=5 mixed=0.875 restored=0.9166666666666666 remaining=3
+E E3 at k=5 mixed=0.875 restored=0.9166666666666666 remaining=3
+W E3 at k=5 mixed=0.875 restored=0.9166666666666666 remaining=3
+C E3 at k=5 mixed=0.875 restored=0.9166666666666666 remaining=3
+FXA E16 at k=18 mixed=0.875 restored=0.8828125 remaining=16
+R E16 at k=18 mixed=0.875 restored=0.8828125 remaining=16
+E E16 at k=18 mixed=0.875 restored=0.8828125 remaining=16
+W E16 at k=18 mixed=0.875 restored=0.8828125 remaining=16
+C E16 at k=18 mixed=0.875 restored=0.8828125 remaining=16
+PASS simultaneous expiry 50 checks

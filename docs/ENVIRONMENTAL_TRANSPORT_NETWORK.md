@@ -1,6 +1,6 @@
 # Persistent environmental transport | research proposal
 
-Deferred after [Sandbox.5C-L](Sandbox.5C-L.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
+Deferred after [Sandbox.5D](Sandbox.5D.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
 
 ## What should persist?
 
@@ -54,4 +54,17 @@ In a still room, heating could start buoyancy with no prevailing flow. Test a ho
 
 Test whether a region with varying samples can stay condensed using a compact analytical description. Candidate cases include recovery along a corridor, attenuation from an unobstructed light emitter, smooth thermal gradients and altitude-dependent environmental influences. Storage depth and sampling precision are independent choices. Require bounded error and preserved geometry, visibility, coverage, transfer integrals and discontinuities where relevant. No validation of these descriptions is claimed here.
 
-First compare against the simplest condensed-native consumer. The [5C-L channel](Sandbox.5C-L.md) retains the expanded adapter. A future 5D comparison could consume one aligned balanced coarse interface directly and reconstruct only demanded subfaces, preserving both signed directions. Match P0 at the consumer's actual resolution, charge preparation, repair, history and repeated reads, and keep reference expansion available. A persistent graph should continue only for measured incremental repair, lower total transfer or repeated-consumption cost, or useful travel-time behavior beyond simpler controls. Otherwise retire it as a runtime candidate. Preserve G0 diagnostic evidence and all P0–P4 comparisons.
+## What 5D establishes
+
+**Preserve spatial economy across operations** remains a proposed principle. [D2](Sandbox.5D.md) retained solved P0 rates between observations and across heat topology changes. One aligned 16 m² tile supplied one directed rate. The 128 m channel used 975 directed relationships after one second instead of retaining 22,354 meter faces. Making every endpoint fine brought back the full reconstruction work. Four active faces in a 336-connection circuit cost more with retained connectivity than with an active list. D3's reusable endpoint lookup also lost to D2. Preserve both simple controls.
+
+| Potential extension | Existing evidence and missing information |
+|---|---|
+| Connection handles and lattice queries | Indices plus owner lookup suffice inside one observation. Across publications require explicit identity, version and invalidation. |
+| Speed on edges and normalized coefficients | Signed Q divided by open area gives a mean normal speed. A1 supplies a different, sampled response. Unit Q scales under the matched strength and compatible boundary policy. Neither offers a full vector or a spatial speed profile. |
+| Long corridors and analytical variation | Need proofs of unchanged support, response and boundary conditions along the span, plus access to intermediate consumer intersections. |
+| Programmable junctions, door activation, local repair and stream switching | Geometric availability, currently selected route and actual balanced movement must stay distinct. Need dormant topology, dependency tracking, repair and component balance checks. 5D rebuilds producer state on edits or reversal. |
+| Thermal buoyancy | Requires new feedback, forcing, stability and balance semantics. Heat alone owns energy. |
+| Travelling disturbances, gust boundaries, explicit and aggregated packets | Require time of flight, in-flight content, lifetime and junction rules. Steady movement has none. Compare with simpler delayed sampling and conservative direct transfer. |
+
+A future runtime graph must demonstrate a capability or complete workload advantage over the simplest applicable measured alternative, including preparation, maintenance, history and ownership. Retire it as a runtime candidate if those benefits fail. Keep G0 diagnostics and P0–P4 research distinct.

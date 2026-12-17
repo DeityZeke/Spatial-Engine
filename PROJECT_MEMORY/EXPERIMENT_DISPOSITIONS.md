@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-16 for Sandbox.5C-L after acceptance of 5C with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-16 for Sandbox.5D after acceptance of 5C-L with limitations. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -73,10 +73,13 @@ Updated 2026-12-16 for Sandbox.5C-L after acceptance of 5C with limitations. Thi
 | [Fixed-rate fine and mixed air](../docs/Sandbox.5B.md) | Bounded experimental controls | Mixed passed local heat and volume gates and improved median channel cost with runtime drift. Keep the fine control. Revisit for independent velocity fidelity, edit reach and flat interior cost under uniform extension. |
 | [Pre-transfer heat detail](../docs/Sandbox.5B.md) | Isolated ordering result | One incoming face matched fine transfer with unchanged air. 5C adds bounded automatic controls. |
 | [Predictive thermal authority](../docs/Sandbox.5C.md) | Experimental | C4 improves local peak error over C3 and passes 3C. Preserve the fixed halo where placements are known. 5C-L preserves the original decisions in bounded tests. |
-| [L1 incident contacts](../docs/Sandbox.5C-L.md) | Experimental trade-off | Bitwise agreement and material original replay gain. Global packing failed elapsed locality. Reconsider only with an ownership budget and measured maintenance demand. |
-| [L2 exact eligibility](../docs/Sandbox.5C-L.md) | No demonstrated benefit | Dense activity and invalidation made savings negligible. Stop here. Revisit only under independently demonstrated sparse activity. |
-| [L3 event halo](../docs/Sandbox.5C-L.md) | Restricted policy | Passes original move, fails broader region and seam gates. Preserve as a known-policy control. |
-| Condensed-native transfer | Future 5D only | Compare matched signed rates and selective lift to the dense adapter before independent smoke. Preserve P0 and P1–P4 proposals. |
+| [L1 incident contacts](../docs/Sandbox.5C-L.md) | Experimental trade-off | Bitwise agreement. Discovery probes fell about 96%, maintenance 60–63% and whole elapsed 11.2–11.6%. Retained heat rose from 1.73 to 3.81 MB. Ordering, packing and stability scans prevented flat scaling. Reconsider only with an ownership budget and measured maintenance demand. |
+| [L2 exact eligibility](../docs/Sandbox.5C-L.md) | No demonstrated benefit | Only 811 of 1,367,823 prediction sites skipped with expensive dirty-neighbor processing. Park. Revisit only under independently demonstrated sparse activity. |
+| [L3 event halo](../docs/Sandbox.5C-L.md) | Restricted policy | Passes original move, fails broader region and seam gates. L0 also missed some additional cases. Keep L0 as reference and L3 as a cheaper gameplay candidate pending separate qualification. |
+| [D0 and D1](../docs/Sandbox.5D.md) | Matched controls | Keep D0 for complete support and D1 for compatible coarse consumers. A single finer brick triggers a global D1 fallback. |
+| [D2 selective reconstruction](../docs/Sandbox.5D.md) | Supported for adaptive research | The complete moving replay passed. Keep the direct signed rates, local scratch and consumer-owned mapping. Recheck memory against active demand in sparse motion and full meter detail. |
+| [D3 endpoint cache](../docs/Sandbox.5D.md) | Park | Passed the entry gate but added memory and elapsed time versus D2. Reopen only if remapping dominates under a different consumer and the index has a measured benefit. |
+| [Persistent transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | Deferred | Compete with D2 and the simpler compatible control on capability or complete cost including maintenance and ownership. |
 | [Implicit thermal background](../docs/Sandbox.5C.md) | Supported in the empty extension only | Require certified material coverage, edit invalidation and complete upstream scaling before generalizing. The port pipeline failed. |
 | [Prepared rates and future transportation](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) | P0 experimental, P1–P4 deferred | Corrected rates support independent binding up to supplied pitch. Require measured delay or maintenance benefits over P0 with bounded history and conservation. |
 | [Fluid methods](../docs/ENVIRONMENTAL_FLUID_METHODS.md) | Future comparisons only | Require a specific consumer, explicit boundary ledger and a simpler control. Recheck discrete balance before using directional combinations for transport. |

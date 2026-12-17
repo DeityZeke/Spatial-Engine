@@ -1,0 +1,16 @@
+d08e5f17b938da774efe91412b7db21c697f1574
+Archived portAccuracy series identical excluding timing fields. Fresh errors empty, 14517 checks, 13040 port steps.
+Replayed report in a separate artifact directory. All 7 tables and 1 SVG matched by SHA256. SVG parsed as XML.
+Headless and rendered observation digests
+C9BCA11923AB8145757B38792D4317C372FFD2D87D993D55EA8E8E9705B97B69
+C9BCA11923AB8145757B38792D4317C372FFD2D87D993D55EA8E8E9705B97B69
+accuracy.csv 6 rows 20 columns
+demand.csv 49 rows 22 columns
+extent.csv 38 rows 21 columns
+gate.csv 33 rows 9 columns
+memory.csv 38 rows 31 columns
+timing.csv 63 rows 27 columns
+workshop.csv 12 rows 24 columns
+Release process 1 covered 21 lanes x 5 windows with matched per-trial checksums within 1e-7
+Release process 2 covered 21 lanes x 5 windows with matched per-trial checksums within 1e-7
+Release process 3 covered 21 lanes x 5 windows with matched per-trial checksums within 1e-7
