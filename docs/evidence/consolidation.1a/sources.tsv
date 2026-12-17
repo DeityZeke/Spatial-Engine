@@ -1,0 +1,483 @@
+file	lines	compiledIn	multiplicity
+benchmarks/Spatial.Benchmarks/ActiveFlowBench.cs	451	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ActiveFlowCrossover.cs	454	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ActiveFlowEvidence.cs	347	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ActiveFlowEvidenceFixture.cs	153	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ApplicationCampaign.cs	341	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ApplicationCollision.cs	75	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ApplicationEvaluation.cs	302	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ApplicationVoxels.cs	315	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/AssociationConcurrent.cs	192	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/AssociationDiagnostics.cs	72	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/AssociationMovement.cs	156	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/BrickGridBenchmarks.cs	263	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/Campaign.cs	241	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignAggregate.cs	417	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignColumns.cs	185	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignCompactNative.cs	120	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignComposition.cs	244	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignCompressedColumns.cs	110	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignCompressedPages.cs	103	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignDirectory.cs	112	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignEdits.cs	395	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignMutationScale.cs	22	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignNativeComposition.cs	209	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignNativeQueries.cs	212	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignPaths.cs	84	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignPrecompute.cs	84	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignPreparedBlocks.cs	189	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignQueries.cs	279	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignRoots.cs	167	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignSubtreeAwareness.cs	81	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignTraversal.cs	275	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignTraversalReuse.cs	107	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignUniform.cs	411	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CampaignUniformBatch.cs	546	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CoherentObjectStudy.cs	238	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/CompressionFootprint.cs	69	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/DirectFlowBench.cs	322	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/DistanceDiagnostics.cs	104	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/DistanceStudy.cs	189	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ExpandedWorker.cs	391	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/KernelWorkload.cs	396	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/LocalFlowBench.cs	399	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/MaterialWorker.cs	225	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/NativeDirectoryBaseline.cs	65	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/NativeDirectoryConcurrency.cs	213	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/NativeDirectoryStudy.cs	453	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/OccupancyApiBenchmarks.cs	213	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/OccupancyApiIntegration.cs	183	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/PrevailingFlowBench.cs	506	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/PrimitiveRayBenchmarks.cs	270	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/Program.cs	394	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/RefinementWorker.cs	266	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/RegionApplicationDiagnostics.cs	171	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/RegionStudy.cs	110	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ResponseQueries.cs	68	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ResponseWorker.cs	305	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/RoutingFlowBench.cs	230	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/SandboxRecovery.cs	126	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/SandboxRuntimeDiagnostic.cs	174	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ScenarioBenchmarks.cs	159	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/StorageMemory.cs	349	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/StorageWorker.cs	150	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/ThermalWorker.cs	273	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/TreeComparisonBenchmarks.cs	265	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindBenchmarks.cs	228	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindCadenceBench.cs	195	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindConsumerBenchmarks.cs	149	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindDirectionalBench.cs	424	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindIntegratedBench.cs	460	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindPreparationBench.cs	263	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindQuantizationBench.cs	71	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WindShelterBench.cs	473	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WsvtEvidence.cs	194	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WsvtMesh.cs	231	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WsvtQueries.cs	303	Spatial.Benchmarks	1
+benchmarks/Spatial.Benchmarks/WsvtSustained.cs	155	Spatial.Benchmarks	1
+examples/Spatial.Downstream.Sample/Checks.cs	310	Spatial.Downstream.Sample	1
+examples/Spatial.Downstream.Sample/ContinuityWorker.cs	135	Spatial.Downstream.Sample	1
+examples/Spatial.Downstream.Sample/LocalChecks.cs	83	Spatial.Downstream.Sample	1
+examples/Spatial.Downstream.Sample/LocalStalls.cs	75	Spatial.Downstream.Sample	1
+examples/Spatial.Downstream.Sample/Program.cs	66	Spatial.Downstream.Sample	1
+examples/Spatial.Downstream.Sample/Recovery.cs	281	Spatial.Downstream.Sample	1
+examples/Spatial.Downstream.Sample/Workers.cs	142	Spatial.Downstream.Sample	1
+examples/Spatial.Draft.Sample/FireCost.cs	186	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/FireReport.cs	112	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/Influence.cs	142	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/Pricing.cs	217	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/Program.cs	320	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/Report.cs	119	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/RiseProbe.cs	36	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/Roles.cs	42	Spatial.Draft.Sample	1
+examples/Spatial.Draft.Sample/Sensitivity.cs	126	Spatial.Draft.Sample	1
+examples/Spatial.Fire.Sample/Program.cs	54	Spatial.Fire.Sample	1
+examples/Spatial.Flow.Sample/Program.cs	122	Spatial.Flow.Sample	1
+examples/Spatial.Occupancy.Sample/Program.cs	178	Spatial.Occupancy.Sample	1
+examples/Spatial.Occupancy.Sample/QuickStart.cs	36	Spatial.Occupancy.Sample	1
+examples/Spatial.Refinement.Sample/Bench.cs	91	Spatial.Refinement.Sample	1
+examples/Spatial.Refinement.Sample/Checks.cs	236	Spatial.Refinement.Sample	1
+examples/Spatial.Refinement.Sample/Diagnostics.cs	90	Spatial.Refinement.Sample	1
+examples/Spatial.Refinement.Sample/Directions.cs	73	Spatial.Refinement.Sample	1
+examples/Spatial.Refinement.Sample/Repeated.cs	94	Spatial.Refinement.Sample	1
+examples/Spatial.Scaling.Sample/AccuracyD.cs	154	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/AuthorityCost.cs	144	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/AuthorityFields.cs	223	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/AuthorityPaths.cs	122	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/AuthorityPerturb.cs	137	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/AuthorityReport.cs	108	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/AuthorityThreshold.cs	68	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/CostD.cs	186	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/Fidelity.cs	168	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/FilterChecks.cs	121	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/GeometryD.cs	141	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatChecks.cs	149	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatCost.cs	113	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatProfile.cs	62	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatReport.cs	125	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatShop.cs	127	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatStress.cs	106	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/HeatUniform.cs	125	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/LocalAir.cs	96	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/LocalChecks.cs	183	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/LocalPolicy.cs	153	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/LocalReport.cs	126	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/LocalScale.cs	180	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/LocalTiming.cs	114	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/Matrix.cs	66	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/MotionD.cs	147	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/PortAccuracy.cs	119	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/PortChecks.cs	162	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/PortCost.cs	107	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/PortFinal.cs	141	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/PortReport.cs	118	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/Program.cs	190	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/Report.cs	224	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/ReportD.cs	126	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/RoomAccuracy.cs	169	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/RoomChecks.cs	133	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/RoomFaces.cs	86	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/RoomIntegration.cs	175	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/RoomReport.cs	94	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/RoomTiming.cs	118	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/ScalarBaseline.cs	29	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/ScalarMatrix.cs	73	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/ScalarReport.cs	140	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/ScalarScreen.cs	167	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/Screen.cs	187	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/Timing.cs	79	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferChecks.cs	179	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferIntegrated.cs	221	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferMemory.cs	133	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferReader.cs	102	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferReport.cs	115	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferShop.cs	75	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/TransferTiming.cs	145	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherChecks.cs	200	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherEdits.cs	44	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherExpiry.cs	81	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherPaths.cs	84	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherReport.cs	107	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherStorage.cs	190	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WeatherTiming.cs	119	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WebAudit.cs	91	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WebBench.cs	137	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WebChecks.cs	204	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WebMemory.cs	86	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WebReport.cs	154	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WindowChecks.cs	104	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WindowsMatrix.cs	123	Spatial.Scaling.Sample	1
+examples/Spatial.Scaling.Sample/WindowsReport.cs	147	Spatial.Scaling.Sample	1
+examples/Spatial.Smoke.Sample/Accumulation.cs	131	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/AccumulationChecks.cs	264	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/AccumulationReport.cs	125	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/AccumulationTiming.cs	84	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/Independent.cs	60	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/Program.cs	159	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/Report.cs	211	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/SmokeReplay.cs	130	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/SmokeScale.cs	96	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/SmokeSymmetry.cs	51	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/SmokeTiming.cs	105	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/VentChecks.cs	198	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/VentCost.cs	128	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/VentReplays.cs	161	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/VentReport.cs	171	Spatial.Smoke.Sample	1
+examples/Spatial.Smoke.Sample/VentStarts.cs	57	Spatial.Smoke.Sample	1
+examples/Spatial.Thermal.Sample/Program.cs	44	Spatial.Thermal.Sample	1
+examples/Spatial.Wind.Sample/Program.cs	154	Spatial.Wind.Sample	1
+fixtures/ComparisonWorld.cs	85	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/DoorCorridorFixture.cs	43	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/Downstream/WindScene.cs	82	Spatial.Downstream.Sample Spatial.Scaling.Sample Spatial.Viewer	3
+fixtures/Downstream/WindTracks.cs	225	Spatial.Downstream.Sample Spatial.Scaling.Sample Spatial.Viewer	3
+fixtures/Draft/Atmosphere.cs	172	Spatial.Draft.Sample Spatial.Viewer	2
+fixtures/Draft/Fire.cs	80	Spatial.Draft.Sample Spatial.Viewer	2
+fixtures/KickoffFixture.cs	28	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/LabScenario.cs	152	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/LabSession.cs	236	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/AssociationBaseline.cs	105	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/AssociationItemIndex.cs	264	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/AssociationQueries.cs	108	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/AssociationSlots.cs	163	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/CoherentObjectView.cs	140	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/CoherentObjectWriter.cs	166	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/ConventionalOccupancy.cs	284	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs	267	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs	86	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/ItemWorkload.cs	138	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/MixedVoxelFixture.cs	26	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/NearestBaseline.cs	98	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs	133	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/OrderedItemBins.cs	169	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs	62	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/RetainedItemBins.cs	118	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/VoxelWorkload.cs	310	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/WorkloadGeometry.cs	44	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/OctreeWorkloads/WorkloadItemIndex.cs	308	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/PreparedFixture.cs	36	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/Refinement/Entry.cs	72	Spatial.Refinement.Sample Spatial.Viewer	2
+fixtures/Refinement/Footprints.cs	239	Spatial.Refinement.Sample Spatial.Scaling.Sample Spatial.Viewer	3
+fixtures/Refinement/Scenarios.cs	68	Spatial.Refinement.Sample Spatial.Scaling.Sample Spatial.Viewer	3
+fixtures/RefinementFixture.cs	84	Spatial.Benchmarks Spatial.Scaling.Sample Spatial.Tests	3
+fixtures/SandboxStorage.cs	157	Spatial.Benchmarks Spatial.Tests	2
+fixtures/SandboxWindowsTiming.cs	86	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/Scaling/Directional.cs	191	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/DirectionalScenes.cs	54	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/Eligibility.cs	46	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/HeatExperiment.cs	149	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/HeatWorkshop.cs	108	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/HeaterRoom.cs	78	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/Oblique.cs	201	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/Opening.cs	101	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/PortAir.cs	302	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/PortConsumer.cs	64	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/PortMovement.cs	196	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/PortProjection.cs	108	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/Sampling.cs	52	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/SandboxSeed.cs	42	Spatial.Benchmarks Spatial.Scaling.Sample Spatial.Tests Spatial.Viewer	4
+fixtures/Scaling/Solve.cs	66	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/ThroughPort.cs	32	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/Weather.cs	166	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/WeatherRun.cs	124	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/WebFields.cs	136	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/WebFixtures.cs	50	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/WindWeb.cs	258	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/Scaling/World.cs	154	Spatial.Scaling.Sample Spatial.Viewer	2
+fixtures/SubtreeFixture.cs	52	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+fixtures/ThermalSlab.cs	43	Spatial.Benchmarks Spatial.Scaling.Sample Spatial.Tests	3
+fixtures/ThermalSlice.cs	17	Spatial.Benchmarks Spatial.Viewer	2
+src/Spatial.Core/AggregateExperiment.cs	180	Spatial.Core	1
+src/Spatial.Core/AggregateMaintenance.cs	226	Spatial.Core	1
+src/Spatial.Core/AggregateReader.cs	283	Spatial.Core	1
+src/Spatial.Core/BatchedUniformBrickGrid.cs	495	Spatial.Core	1
+src/Spatial.Core/BlockRayExperiment.cs	247	Spatial.Core	1
+src/Spatial.Core/BlockRayTraversal.cs	167	Spatial.Core	1
+src/Spatial.Core/BrickGridSnapshot.cs	110	Spatial.Core	1
+src/Spatial.Core/BrickRayTraversal.cs	218	Spatial.Core	1
+src/Spatial.Core/CellRayStepper.cs	164	Spatial.Core	1
+src/Spatial.Core/ChainStatistics.cs	105	Spatial.Core	1
+src/Spatial.Core/CompactUniformStorage.cs	177	Spatial.Core	1
+src/Spatial.Core/CompressedColumns.cs	241	Spatial.Core	1
+src/Spatial.Core/CompressedPages.cs	213	Spatial.Core	1
+src/Spatial.Core/CompressedPath.cs	111	Spatial.Core	1
+src/Spatial.Core/DistanceBounds.cs	93	Spatial.Core	1
+src/Spatial.Core/DistanceTreeStorage.cs	101	Spatial.Core	1
+src/Spatial.Core/DomainLattice.cs	251	Spatial.Core	1
+src/Spatial.Core/HierarchicalBrickGrid.cs	331	Spatial.Core	1
+src/Spatial.Core/LatticeQuantizer.cs	76	Spatial.Core	1
+src/Spatial.Core/NearestOccupied.cs	149	Spatial.Core	1
+src/Spatial.Core/OccupancyView.cs	154	Spatial.Core	1
+src/Spatial.Core/OccupancyWorld.cs	125	Spatial.Core	1
+src/Spatial.Core/PackedBrickTree.cs	194	Spatial.Core	1
+src/Spatial.Core/ParentColumns.cs	375	Spatial.Core	1
+src/Spatial.Core/PartitionedRootDirectory.cs	286	Spatial.Core	1
+src/Spatial.Core/PreparedComponents.cs	316	Spatial.Core	1
+src/Spatial.Core/PreparedConsumption.cs	99	Spatial.Core	1
+src/Spatial.Core/RayPreparation.cs	92	Spatial.Core	1
+src/Spatial.Core/RegionBaselineTrace.cs	73	Spatial.Core	1
+src/Spatial.Core/RegionLod.cs	112	Spatial.Core	1
+src/Spatial.Core/RegionTraversal.cs	301	Spatial.Core	1
+src/Spatial.Core/RootAcceleration.cs	146	Spatial.Core	1
+src/Spatial.Core/SiblingTreeRoot.cs	417	Spatial.Core	1
+src/Spatial.Core/SnapshotAccounting.cs	225	Spatial.Core	1
+src/Spatial.Core/SparseBrickGrid.cs	209	Spatial.Core	1
+src/Spatial.Core/SpatialBlock64.cs	59	Spatial.Core	1
+src/Spatial.Core/SpatialCoordinates.cs	18	Spatial.Core	1
+src/Spatial.Core/SpatialInspection.cs	209	Spatial.Core	1
+src/Spatial.Core/TreeDistanceReader.cs	423	Spatial.Core	1
+src/Spatial.Core/TreePage.cs	248	Spatial.Core	1
+src/Spatial.Core/TreeRayRefinements.cs	79	Spatial.Core	1
+src/Spatial.Core/TreeRayTraversal.cs	661	Spatial.Core	1
+src/Spatial.Core/TreeReadStorage.cs	100	Spatial.Core	1
+src/Spatial.Core/TreeRegionReader.cs	214	Spatial.Core	1
+src/Spatial.Core/TreeRootTraversal.cs	125	Spatial.Core	1
+src/Spatial.Core/TreeSnapshot.cs	364	Spatial.Core	1
+src/Spatial.Core/UniformBrickGrid.cs	317	Spatial.Core	1
+src/Spatial.Core/UniformInspection.cs	68	Spatial.Core	1
+src/Spatial.Core/UniformQueries.cs	341	Spatial.Core	1
+src/Spatial.Core/UniformRegionReader.cs	123	Spatial.Core	1
+src/Spatial.Core/UniformRootDirectory.cs	225	Spatial.Core	1
+src/Spatial.Core/UniformStorage.cs	213	Spatial.Core	1
+src/Spatial.Core/UniformTerminalRuns.cs	138	Spatial.Core	1
+src/Spatial.Core/VoxelRay.cs	18	Spatial.Core	1
+src/Spatial.Core/WsvtRay.cs	159	Spatial.Core	1
+src/Spatial.Core/WsvtSnapshot.cs	108	Spatial.Core	1
+src/Spatial.Core/WsvtWorld.cs	371	Spatial.Core	1
+src/Spatial.Flow/ActiveFlowObservation.cs	55	Spatial.Flow	1
+src/Spatial.Flow/ActiveFlowValidation.cs	50	Spatial.Flow	1
+src/Spatial.Flow/ActiveLocalFlow.cs	332	Spatial.Flow	1
+src/Spatial.Flow/DirectFlowField.cs	308	Spatial.Flow	1
+src/Spatial.Flow/DirectFlowRecords.cs	218	Spatial.Flow	1
+src/Spatial.Flow/DownstreamWind.cs	143	Spatial.Flow	1
+src/Spatial.Flow/FlowField.cs	78	Spatial.Flow	1
+src/Spatial.Flow/FlowSource.cs	330	Spatial.Flow	1
+src/Spatial.Flow/FlowVectorCodec.cs	145	Spatial.Flow	1
+src/Spatial.Flow/InfluenceAudit.cs	64	Spatial.Flow	1
+src/Spatial.Flow/LocalFlowDirectory.cs	132	Spatial.Flow	1
+src/Spatial.Flow/LocalFlowField.cs	385	Spatial.Flow	1
+src/Spatial.Flow/LocalFlowRecords.cs	251	Spatial.Flow	1
+src/Spatial.Flow/ResponsiveFlow.cs	76	Spatial.Flow	1
+src/Spatial.Flow/WindAnticipation.cs	69	Spatial.Flow	1
+src/Spatial.Flow/WindCapture.cs	20	Spatial.Flow	1
+src/Spatial.Flow/WindExpansion.cs	228	Spatial.Flow	1
+src/Spatial.Flow/WindFiltering.cs	77	Spatial.Flow	1
+src/Spatial.Flow/WindLocal.cs	113	Spatial.Flow	1
+src/Spatial.Flow/WindScaling.cs	84	Spatial.Flow	1
+src/Spatial.Flow/WindSweep.cs	464	Spatial.Flow	1
+src/Spatial.Flow/WindWindows.cs	91	Spatial.Flow	1
+src/Spatial.Flow/WindowStats.cs	85	Spatial.Flow	1
+src/Spatial.Reference/DenseVoxelGrid.cs	129	Spatial.Reference	1
+src/Spatial.Smoke/Adaptive.cs	211	Spatial.Smoke	1
+src/Spatial.Smoke/Dense.cs	73	Spatial.Smoke	1
+src/Spatial.Smoke/Profiles.cs	118	Spatial.Smoke	1
+src/Spatial.Smoke/Replenishment.cs	70	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeAudit.cs	109	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeDrift.cs	89	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeField.cs	218	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeFixtures.cs	52	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeStart.cs	62	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeTemperature.cs	44	Spatial.Smoke	1
+src/Spatial.Smoke/SmokeView.cs	80	Spatial.Smoke	1
+src/Spatial.Smoke/Ventilation.cs	213	Spatial.Smoke	1
+src/Spatial.Thermal/PortPatch.cs	67	Spatial.Thermal	1
+src/Spatial.Thermal/RefinedExchange.cs	208	Spatial.Thermal	1
+src/Spatial.Thermal/RefinedThermalField.cs	311	Spatial.Thermal	1
+src/Spatial.Thermal/RefinedThermalView.cs	119	Spatial.Thermal	1
+src/Spatial.Thermal/RoomAdvance.cs	203	Spatial.Thermal	1
+src/Spatial.Thermal/RoomAudit.cs	147	Spatial.Thermal	1
+src/Spatial.Thermal/RoomHeat.cs	202	Spatial.Thermal	1
+src/Spatial.Thermal/RoomInspection.cs	32	Spatial.Thermal	1
+src/Spatial.Thermal/RoomInterfaces.cs	157	Spatial.Thermal	1
+src/Spatial.Thermal/RoomLocal.cs	202	Spatial.Thermal	1
+src/Spatial.Thermal/RoomObservation.cs	73	Spatial.Thermal	1
+src/Spatial.Thermal/RoomSupply.cs	63	Spatial.Thermal	1
+src/Spatial.Thermal/SeamTransport.cs	38	Spatial.Thermal	1
+src/Spatial.Thermal/ThermalField.cs	228	Spatial.Thermal	1
+src/Spatial.Thermal/ThermalGeometry.cs	47	Spatial.Thermal	1
+src/Spatial.Thermal/ThermalGrid.cs	71	Spatial.Thermal	1
+src/Spatial.Thermal/ThermalMaterials.cs	146	Spatial.Thermal	1
+src/Spatial.Thermal/ThermalTransport.cs	181	Spatial.Thermal	1
+src/Spatial.Thermal/ThermalView.cs	111	Spatial.Thermal	1
+src/Spatial.Wind/HorizontalShelter.cs	25	Spatial.Flow Spatial.Wind	2
+src/Spatial.Wind/WindAdvection.cs	238	Spatial.Wind	1
+src/Spatial.Wind/WindDirectional.cs	273	Spatial.Wind	1
+src/Spatial.Wind/WindDirectionalRegion.cs	286	Spatial.Wind	1
+src/Spatial.Wind/WindField.cs	115	Spatial.Wind	1
+src/Spatial.Wind/WindRefreshCadence.cs	52	Spatial.Wind	1
+src/Spatial.Wind/WindRegionSampler.cs	258	Spatial.Wind	1
+src/Spatial.Wind/WindShelter.cs	191	Spatial.Wind	1
+src/Spatial.Wind/WindShelterLayer.cs	190	Spatial.Wind	1
+src/Spatial.Wind/WindSource.cs	112	Spatial.Wind	1
+src/Spatial.Wind/WindTexture.cs	68	Spatial.Wind	1
+tests/Spatial.Tests/ActiveFlowTests.cs	241	Spatial.Tests	1
+tests/Spatial.Tests/AggregateExperimentTests.cs	227	Spatial.Tests	1
+tests/Spatial.Tests/ApplicationCompositionTests.cs	117	Spatial.Tests	1
+tests/Spatial.Tests/BatchedUniformTests.cs	359	Spatial.Tests	1
+tests/Spatial.Tests/BlockTests.cs	101	Spatial.Tests	1
+tests/Spatial.Tests/BrickGridTests.cs	248	Spatial.Tests	1
+tests/Spatial.Tests/CampaignDiagnosticsTests.cs	60	Spatial.Tests	1
+tests/Spatial.Tests/CompactNativeTests.cs	152	Spatial.Tests	1
+tests/Spatial.Tests/CompositionTests.cs	178	Spatial.Tests	1
+tests/Spatial.Tests/CompressedColumnTests.cs	255	Spatial.Tests	1
+tests/Spatial.Tests/CompressedPathTests.cs	240	Spatial.Tests	1
+tests/Spatial.Tests/ConventionalWorkloadTests.cs	78	Spatial.Tests	1
+tests/Spatial.Tests/DirectFlowTests.cs	201	Spatial.Tests	1
+tests/Spatial.Tests/DistanceReaderTests.cs	252	Spatial.Tests	1
+tests/Spatial.Tests/ExpandedTests.cs	163	Spatial.Tests	1
+tests/Spatial.Tests/HierarchyTests.cs	224	Spatial.Tests	1
+tests/Spatial.Tests/IncrementalTreeTests.cs	244	Spatial.Tests	1
+tests/Spatial.Tests/LatticeTests.cs	148	Spatial.Tests	1
+tests/Spatial.Tests/LocalFlowCompressionTests.cs	221	Spatial.Tests	1
+tests/Spatial.Tests/LocalFlowTests.cs	254	Spatial.Tests	1
+tests/Spatial.Tests/NativeCompositionTests.cs	154	Spatial.Tests	1
+tests/Spatial.Tests/NativePartitionTests.cs	311	Spatial.Tests	1
+tests/Spatial.Tests/ObjectAssociationTests.cs	277	Spatial.Tests	1
+tests/Spatial.Tests/OccupancyApiTests.cs	127	Spatial.Tests	1
+tests/Spatial.Tests/PagedTreeTests.cs	115	Spatial.Tests	1
+tests/Spatial.Tests/ParentColumnTests.cs	323	Spatial.Tests	1
+tests/Spatial.Tests/PrevailingFlowTests.cs	200	Spatial.Tests	1
+tests/Spatial.Tests/Program.cs	222	Spatial.Tests	1
+tests/Spatial.Tests/RefinementTests.cs	431	Spatial.Tests	1
+tests/Spatial.Tests/RegionReaderTests.cs	288	Spatial.Tests	1
+tests/Spatial.Tests/ResponsiveTests.cs	230	Spatial.Tests	1
+tests/Spatial.Tests/RootAccelerationTests.cs	217	Spatial.Tests	1
+tests/Spatial.Tests/RootDirectoryTests.cs	207	Spatial.Tests	1
+tests/Spatial.Tests/SandboxDemandTests.cs	258	Spatial.Tests	1
+tests/Spatial.Tests/ScenarioTests.cs	175	Spatial.Tests	1
+tests/Spatial.Tests/StorageTests.cs	99	Spatial.Tests	1
+tests/Spatial.Tests/SubtreeAwarenessTests.cs	201	Spatial.Tests	1
+tests/Spatial.Tests/ThermalMaterialTests.cs	328	Spatial.Tests	1
+tests/Spatial.Tests/ThermalTests.cs	346	Spatial.Tests	1
+tests/Spatial.Tests/TraversalExperimentTests.cs	182	Spatial.Tests	1
+tests/Spatial.Tests/TraversalReuseTests.cs	184	Spatial.Tests	1
+tests/Spatial.Tests/UniformCoverageTests.cs	237	Spatial.Tests	1
+tests/Spatial.Tests/UpperPageTests.cs	257	Spatial.Tests	1
+tests/Spatial.Tests/VoxelRayTests.cs	211	Spatial.Tests	1
+tests/Spatial.Tests/WindDirectionalTests.cs	271	Spatial.Tests	1
+tests/Spatial.Tests/WindIntegrationTests.cs	156	Spatial.Tests	1
+tests/Spatial.Tests/WindPreparationTests.cs	204	Spatial.Tests	1
+tests/Spatial.Tests/WindShelterTests.cs	232	Spatial.Tests	1
+tests/Spatial.Tests/WindTests.cs	157	Spatial.Tests	1
+tests/Spatial.Tests/WsvtTests.cs	272	Spatial.Tests	1
+tools/Spatial.Viewer/ActiveFlowLab.cs	310	Spatial.Viewer	1
+tools/Spatial.Viewer/AdvectionLab.cs	443	Spatial.Viewer	1
+tools/Spatial.Viewer/AggregateLab.cs	280	Spatial.Viewer	1
+tools/Spatial.Viewer/DoorLab.cs	369	Spatial.Viewer	1
+tools/Spatial.Viewer/DownstreamLab.cs	265	Spatial.Viewer	1
+tools/Spatial.Viewer/FlowLab.cs	426	Spatial.Viewer	1
+tools/Spatial.Viewer/HeaterLab.cs	298	Spatial.Viewer	1
+tools/Spatial.Viewer/InfluencePanel.cs	100	Spatial.Viewer	1
+tools/Spatial.Viewer/LatticeViewer.cs	796	Spatial.Viewer	1
+tools/Spatial.Viewer/LocalFlowLab.cs	451	Spatial.Viewer	1
+tools/Spatial.Viewer/LocalRounds.cs	53	Spatial.Viewer	1
+tools/Spatial.Viewer/LocalWorldChecks.cs	170	Spatial.Viewer	1
+tools/Spatial.Viewer/MixedApplicationLab.cs	227	Spatial.Viewer	1
+tools/Spatial.Viewer/NativeDirectoryLab.cs	291	Spatial.Viewer	1
+tools/Spatial.Viewer/ObjectPublicationLab.cs	305	Spatial.Viewer	1
+tools/Spatial.Viewer/OccupancyKernelLab.cs	184	Spatial.Viewer	1
+tools/Spatial.Viewer/OctreeWorkloadLab.cs	344	Spatial.Viewer	1
+tools/Spatial.Viewer/OpeningLab.cs	168	Spatial.Viewer	1
+tools/Spatial.Viewer/OpeningTransport.cs	263	Spatial.Viewer	1
+tools/Spatial.Viewer/RayLab.cs	243	Spatial.Viewer	1
+tools/Spatial.Viewer/RecordLayoutLab.cs	582	Spatial.Viewer	1
+tools/Spatial.Viewer/RefinementLab.cs	302	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxChunks.cs	208	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+tools/Spatial.Viewer/SandboxDemand.cs	58	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+tools/Spatial.Viewer/SandboxDirectional.cs	71	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxEnvironment.cs	220	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxExpanded.cs	93	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+tools/Spatial.Viewer/SandboxExpandedVerification.cs	143	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxHostDiagnostic.cs	105	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxLab.cs	602	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxNavigation.cs	87	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxPauseTrace.cs	61	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxReplay.cs	364	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxResponseVerification.cs	90	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxRuntimeTrace.cs	102	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxSurface.cs	189	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+tools/Spatial.Viewer/SandboxTerrain.cs	133	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxVerification.cs	290	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxWeather.cs	113	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxWindStudy.cs	557	Spatial.Viewer	1
+tools/Spatial.Viewer/SandboxWorld.cs	185	Spatial.Benchmarks Spatial.Tests Spatial.Viewer	3
+tools/Spatial.Viewer/ScalarLab.cs	81	Spatial.Viewer	1
+tools/Spatial.Viewer/ScalarReplay.cs	67	Spatial.Viewer	1
+tools/Spatial.Viewer/ScalingLab.cs	287	Spatial.Viewer	1
+tools/Spatial.Viewer/ScenarioLab.cs	893	Spatial.Viewer	1
+tools/Spatial.Viewer/SmokeDraftLab.cs	339	Spatial.Viewer	1
+tools/Spatial.Viewer/SmokeFireLab.cs	282	Spatial.Viewer	1
+tools/Spatial.Viewer/SmokeLab.cs	683	Spatial.Viewer	1
+tools/Spatial.Viewer/SmokeVentLab.cs	269	Spatial.Viewer	1
+tools/Spatial.Viewer/ThermalLab.cs	441	Spatial.Viewer	1
+tools/Spatial.Viewer/ThermalVerification.cs	181	Spatial.Viewer	1
+tools/Spatial.Viewer/UniformLab.cs	615	Spatial.Viewer	1
+tools/Spatial.Viewer/VoxelSceneView.cs	532	Spatial.Viewer	1
+tools/Spatial.Viewer/WindDirections.cs	279	Spatial.Viewer	1
+tools/Spatial.Viewer/WindIsolation.cs	94	Spatial.Viewer	1
+tools/Spatial.Viewer/WindLab.cs	474	Spatial.Viewer	1
+tools/Spatial.Viewer/WindRecoveryLab.cs	409	Spatial.Viewer	1
+tools/Spatial.Viewer/WindShelterLab.cs	668	Spatial.Viewer	1
+tools/Spatial.Viewer/WindWeatherLab.cs	249	Spatial.Viewer	1
+tools/Spatial.Viewer/WindWebDraw.cs	204	Spatial.Viewer	1
+tools/Spatial.Viewer/WindWebLab.cs	309	Spatial.Viewer	1
+tools/Spatial.Viewer/WindWebPanel.cs	111	Spatial.Viewer	1

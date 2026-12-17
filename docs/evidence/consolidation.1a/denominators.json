@@ -1,0 +1,164 @@
+﻿{
+    "sparse819200":  [
+                         {
+                             "Profile":  "adaptive",
+                             "Tracked":  "100086784",
+                             "Reader":  "122656456",
+                             "Current":  "",
+                             "ConstructionBytes":  "163668016"
+                         },
+                         {
+                             "Profile":  "compact",
+                             "Tracked":  "83293184",
+                             "Reader":  "286533920",
+                             "Current":  "347925712",
+                             "ConstructionBytes":  "1170398184"
+                         },
+                         {
+                             "Profile":  "fixed",
+                             "Tracked":  "465040384",
+                             "Reader":  "517510872",
+                             "Current":  "578902624",
+                             "ConstructionBytes":  "677079064"
+                         }
+                     ],
+    "compactHistory":  {
+                           "Fixture":  "r819200",
+                           "Profile":  "compact",
+                           "Round":  "1",
+                           "Current":  "81652808",
+                           "Held":  "92805632",
+                           "Extra":  "11152824",
+                           "DirectoryExtra":  "11149880",
+                           "PayloadExtra":  "2944",
+                           "Released":  "81652808",
+                           "HeldLive":  "357476952",
+                           "ReleasedLive":  "346291416",
+                           "ExtraLive":  "11185536",
+                           "Residual":  "0",
+                           "Copied":  "204754",
+                           "Buckets":  "64",
+                           "PayloadWritten":  "1792",
+                           "Checks":  "576"
+                       },
+    "directoryPct":  99.974,
+    "c3Continuous":  {
+                         "lane":  3,
+                         "t":  1024,
+                         "live":  3640008,
+                         "history":  528608,
+                         "Sites":  7304,
+                         "Records":  7040,
+                         "Links":  21636,
+                         "EdgeCapacityBytes":  2621440,
+                         "ScratchBytes":  0,
+                         "EstimatedBytes":  3639424,
+                         "PeakRecords":  11396,
+                         "PeakSites":  11592,
+                         "PeakEdges":  34560,
+                         "regular":  19476,
+                         "meaningful":  19404,
+                         "area":  114.5,
+                         "traffic":  11505016,
+                         "loh":  5210448
+                     },
+    "sameShapePct":  90.017,
+    "opening":  {
+                    "lane":  3,
+                    "law":  1,
+                    "point":  {
+                                  "X":  -14,
+                                  "Y":  31,
+                                  "Z":  -14
+                              },
+                    "requests":  1,
+                    "changed":  1,
+                    "contacts":  21816,
+                    "examined":  21816,
+                    "ready":  8955,
+                    "reaction":  4508,
+                    "worst":  19773,
+                    "first":  0.09011685710069745,
+                    "regroup":  1.5,
+                    "Merges":  169,
+                    "Reopened":  0,
+                    "Rebuilt":  43452,
+                    "before":  {
+                                   "count":  7040,
+                                   "fine":  6144,
+                                   "slabs":  640,
+                                   "cubes":  256
+                               },
+                    "bound":  {
+                                  "count":  7100,
+                                  "fine":  6208,
+                                  "slabs":  636,
+                                  "cubes":  256
+                              },
+                    "after":  {
+                                  "count":  7040,
+                                  "fine":  6144,
+                                  "slabs":  640,
+                                  "cubes":  256
+                              }
+                },
+    "combined":  [
+                     {
+                         "worker":  1,
+                         "heat":  71,
+                         "endSmoke":  2528,
+                         "steps":  80,
+                         "airCalls":  507745,
+                         "temperatureCalls":  163152,
+                         "interiorTicks":  131714,
+                         "exteriorTicks":  143824,
+                         "contactTicks":  31532,
+                         "singleRoomMs":  37.022,
+                         "additionalIdleTotalMs":  55.6484,
+                         "idleIncreasePct":  50.312,
+                         "publishedBytes":  11795360,
+                         "reducedBytes":  2682893.3333333335,
+                         "trafficSavingPct":  77.255,
+                         "timeSavingPct":  11.205,
+                         "vsDuplicatePct":  9.48
+                     },
+                     {
+                         "worker":  2,
+                         "heat":  71,
+                         "endSmoke":  2528,
+                         "steps":  80,
+                         "airCalls":  507745,
+                         "temperatureCalls":  163152,
+                         "interiorTicks":  135722,
+                         "exteriorTicks":  142407,
+                         "contactTicks":  31416,
+                         "singleRoomMs":  34.2405,
+                         "additionalIdleTotalMs":  52.0817,
+                         "idleIncreasePct":  52.106,
+                         "publishedBytes":  11795400,
+                         "reducedBytes":  2682933.3333333335,
+                         "trafficSavingPct":  77.254,
+                         "timeSavingPct":  11.507,
+                         "vsDuplicatePct":  8.667
+                     },
+                     {
+                         "worker":  3,
+                         "heat":  71,
+                         "endSmoke":  2528,
+                         "steps":  80,
+                         "airCalls":  507745,
+                         "temperatureCalls":  163152,
+                         "interiorTicks":  128092,
+                         "exteriorTicks":  141129,
+                         "contactTicks":  32557,
+                         "singleRoomMs":  33.9508,
+                         "additionalIdleTotalMs":  51.7767,
+                         "idleIncreasePct":  52.505,
+                         "publishedBytes":  11795400,
+                         "reducedBytes":  2683016,
+                         "trafficSavingPct":  77.254,
+                         "timeSavingPct":  12.488,
+                         "vsDuplicatePct":  10.455
+                     }
+                 ]
+}

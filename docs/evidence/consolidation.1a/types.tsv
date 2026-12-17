@@ -1,0 +1,896 @@
+project	namespace	type	publicTopLevel	declaredMethodsIncludingAccessors	fields	staticFields
+Spatial.Benchmarks		BrickGridBenchmarks	False	14	3	3
+Spatial.Benchmarks		ExpandedWorker	False	15	6	0
+Spatial.Benchmarks		MaterialWorker	False	8	7	0
+Spatial.Benchmarks		PrimitiveRayBenchmarks	False	11	4	4
+Spatial.Benchmarks		Program	False	5	0	0
+Spatial.Benchmarks		RefinementWorker	False	13	9	0
+Spatial.Benchmarks		ResponseQueries	False	4	13	0
+Spatial.Benchmarks		ResponseWorker	False	10	38	1
+Spatial.Benchmarks		ScenarioBenchmarks	False	8	2	2
+Spatial.Benchmarks		StorageWorker	False	22	1	1
+Spatial.Benchmarks		ThermalWorker	False	12	9	2
+Spatial.Benchmarks		TreeComparisonBenchmarks	False	9	3	3
+Spatial.Benchmarks		WsvtEvidence	False	32	2	2
+Spatial.Benchmarks		ThermalSlab	False	4	11	6
+Spatial.Benchmarks		RefinementFixture	False	9	11	5
+Spatial.Benchmarks		ThermalSlice	False	3	2	2
+Spatial.Benchmarks		StorageFixture	False	27	4	0
+Spatial.Benchmarks		FrozenChunks	False	6	2	1
+Spatial.Benchmarks		SandboxDemand	False	13	7	2
+Spatial.Benchmarks		SandboxExpanded	False	5	4	4
+Spatial.Benchmarks		SandboxChunks	False	17	6	0
+Spatial.Benchmarks		SandboxRead	False	8	5	0
+Spatial.Benchmarks		SandboxSize	False	17	3	0
+Spatial.Benchmarks		SandboxBlockEdit	False	13	2	0
+Spatial.Benchmarks		SandboxChunkWork	False	13	2	0
+Spatial.Benchmarks		SandboxEditResult	False	17	4	0
+Spatial.Benchmarks		SandboxPick	False	17	4	0
+Spatial.Benchmarks		SandboxWorld	False	32	16	7
+Spatial.Benchmarks		SandboxSurfaceWork	False	0	6	0
+Spatial.Benchmarks		SandboxFace	False	17	4	0
+Spatial.Benchmarks		SandboxSurfaceSample	False	27	9	0
+Spatial.Benchmarks		SandboxBuffers`2	False	17	4	0
+Spatial.Benchmarks		ISandboxVertices`2	False	2	0	0
+Spatial.Benchmarks		SandboxSurface	False	7	5	2
+Spatial.Benchmarks	SpatialLab	Campaign	False	307	40	23
+Spatial.Benchmarks	SpatialLab	ActiveFlowEvidence	False	17	2	2
+Spatial.Benchmarks	SpatialLab	PauseTrace	False	4	8	0
+Spatial.Benchmarks	SpatialLab	ActiveFlowEvidenceFixture	False	13	11	5
+Spatial.Benchmarks	SpatialLab	CampaignAggregate	False	14	9	4
+Spatial.Benchmarks	SpatialLab	CampaignUniformBatch	False	36	9	4
+Spatial.Benchmarks	SpatialLab	CompressionFootprint	False	5	0	0
+Spatial.Benchmarks	SpatialLab	KernelProfile	False	0	8	7
+Spatial.Benchmarks	SpatialLab	KernelSettings	False	23	7	0
+Spatial.Benchmarks	SpatialLab	SandboxRuntimeDiagnostic	False	15	0	0
+Spatial.Benchmarks	SpatialLab	KickoffFixture	False	4	1	1
+Spatial.Benchmarks	SpatialLab	DoorCorridorFixture	False	8	0	0
+Spatial.Benchmarks	SpatialLab	ComparedBackend	False	0	4	3
+Spatial.Benchmarks	SpatialLab	ComparisonWorld	False	9	3	0
+Spatial.Benchmarks	SpatialLab	ComparedSnapshot	False	21	2	0
+Spatial.Benchmarks	SpatialLab	LabScene	False	0	5	4
+Spatial.Benchmarks	SpatialLab	LabEditKind	False	0	5	4
+Spatial.Benchmarks	SpatialLab	LabEdit	False	13	2	0
+Spatial.Benchmarks	SpatialLab	LabFrame	False	15	3	0
+Spatial.Benchmarks	SpatialLab	LabOptions	False	27	9	0
+Spatial.Benchmarks	SpatialLab	LabScenario	False	37	9	1
+Spatial.Benchmarks	SpatialLab	LabSession	False	19	11	0
+Spatial.Benchmarks	SpatialLab	LabReference	False	9	2	0
+Spatial.Benchmarks	SpatialLab	PreparedFixture	False	3	0	0
+Spatial.Benchmarks	SpatialLab	PrefixDistribution	False	0	6	5
+Spatial.Benchmarks	SpatialLab	SubtreeFixture	False	4	1	1
+Spatial.Benchmarks	SpatialLab	SandboxWindowsTiming	False	11	0	0
+Spatial.Benchmarks	SpatialLab	PublishedItemBins	False	23	11	2
+Spatial.Benchmarks	SpatialLab	AssociationPopulation	False	31	11	0
+Spatial.Benchmarks	SpatialLab	AssociationMutationTrace	False	2	15	0
+Spatial.Benchmarks	SpatialLab	AssociationLayout	False	0	4	3
+Spatial.Benchmarks	SpatialLab	AssociationItemIndex	False	22	12	0
+Spatial.Benchmarks	SpatialLab	IAssociationSource	False	2	0	0
+Spatial.Benchmarks	SpatialLab	AssociationQueries	False	6	2	2
+Spatial.Benchmarks	SpatialLab	AssociationMembers	False	4	3	0
+Spatial.Benchmarks	SpatialLab	MutableAssociationSlot	False	5	2	0
+Spatial.Benchmarks	SpatialLab	MutableAssociationTerminal	False	7	2	0
+Spatial.Benchmarks	SpatialLab	ImmutableAssociationTerminal	False	7	3	0
+Spatial.Benchmarks	SpatialLab	ObjectQueryScratch	False	1	2	0
+Spatial.Benchmarks	SpatialLab	CoherentObjectView	False	12	5	0
+Spatial.Benchmarks	SpatialLab	PreparedObjectBin	False	5	5	0
+Spatial.Benchmarks	SpatialLab	ObjectPublishWork	False	25	8	0
+Spatial.Benchmarks	SpatialLab	ObjectPublishTrace	False	1	5	0
+Spatial.Benchmarks	SpatialLab	CoherentObjectWriter	False	13	4	0
+Spatial.Benchmarks	SpatialLab	ConventionalOccupancy	False	18	7	2
+Spatial.Benchmarks	SpatialLab	OctreeRayWork	False	1	4	0
+Spatial.Benchmarks	SpatialLab	ItemDiscoveryTrace	False	28	12	0
+Spatial.Benchmarks	SpatialLab	ItemWorkload	False	15	8	1
+Spatial.Benchmarks	SpatialLab	MixedVoxelFixture	False	6	6	6
+Spatial.Benchmarks	SpatialLab	NearestBaseline	False	5	16	0
+Spatial.Benchmarks	SpatialLab	LooseWorkloadOctree	False	14	7	2
+Spatial.Benchmarks	SpatialLab	ObjectHandle	False	13	2	0
+Spatial.Benchmarks	SpatialLab	ObjectEntry	False	14	2	0
+Spatial.Benchmarks	SpatialLab	ObjectBackingAccount	False	3	4	0
+Spatial.Benchmarks	SpatialLab	ObjectPayloadPages	False	8	4	1
+Spatial.Benchmarks	SpatialLab	ImmutableAssociationDirectory	False	6	1	0
+Spatial.Benchmarks	SpatialLab	OrderedItemTrace	False	2	10	0
+Spatial.Benchmarks	SpatialLab	ItemDistance	False	14	2	0
+Spatial.Benchmarks	SpatialLab	OrderedItemScratch	False	8	6	0
+Spatial.Benchmarks	SpatialLab	WorkloadMoments	False	3	3	0
+Spatial.Benchmarks	SpatialLab	BlockedCells	False	3	1	0
+Spatial.Benchmarks	SpatialLab	BinSphere	False	3	2	0
+Spatial.Benchmarks	SpatialLab	BinFrustum	False	2	1	0
+Spatial.Benchmarks	SpatialLab	VoxelPatch	False	15	3	0
+Spatial.Benchmarks	SpatialLab	VoxelWorkloadWorld	False	9	5	0
+Spatial.Benchmarks	SpatialLab	VoxelWorkloadView	False	22	4	0
+Spatial.Benchmarks	SpatialLab	WorkloadRegion	False	15	3	0
+Spatial.Benchmarks	SpatialLab	VoxelWorkload	False	17	8	1
+Spatial.Benchmarks	SpatialLab	WorkloadItem	False	14	2	0
+Spatial.Benchmarks	SpatialLab	WorkloadFrustum	False	17	3	0
+Spatial.Benchmarks	SpatialLab	WorkloadGeometry	False	8	0	0
+Spatial.Benchmarks	SpatialLab	ItemQueryWork	False	0	3	0
+Spatial.Benchmarks	SpatialLab	IWorkloadItemIndex	False	6	0	0
+Spatial.Benchmarks	SpatialLab	ItemDiscovery	False	0	6	5
+Spatial.Benchmarks	SpatialLab	WorkloadNearest	False	6	1	0
+Spatial.Benchmarks	SpatialLab.Scaling	SandboxSeed	False	4	0	0
+Spatial.Core	SpatialLab	AggregateKind	False	0	3	2
+Spatial.Core	SpatialLab	AggregatePolicy	False	0	6	5
+Spatial.Core	SpatialLab	AggregateIdentity	False	0	3	2
+Spatial.Core	SpatialLab	RegionAggregate	False	27	6	0
+Spatial.Core	SpatialLab	AggregateWork	False	8	10	0
+Spatial.Core	SpatialLab	AggregateView	False	15	2	0
+Spatial.Core	SpatialLab	AggregateProvider	False	18	5	1
+Spatial.Core	SpatialLab	ComponentFrame	False	21	6	0
+Spatial.Core	SpatialLab	ComponentAggregate	False	15	3	0
+Spatial.Core	SpatialLab	AggregateStorage	False	17	3	0
+Spatial.Core	SpatialLab	AggregateSlot	False	17	4	0
+Spatial.Core	SpatialLab	ComponentSlot	False	27	9	0
+Spatial.Core	SpatialLab	AggregateCache`2	False	5	2	0
+Spatial.Core	SpatialLab	AggregateMaintenance	False	19	8	0
+Spatial.Core	SpatialLab	AggregateReader	False	20	8	3
+Spatial.Core	SpatialLab	UniformBatchWork	False	7	16	0
+Spatial.Core	SpatialLab	UniformResolveTrace	False	1	11	0
+Spatial.Core	SpatialLab	BatchedUniformBrickGrid	False	26	12	3
+Spatial.Core	SpatialLab	BlockStrategy	False	0	5	4
+Spatial.Core	SpatialLab	BlockStudy	False	2	10	0
+Spatial.Core	SpatialLab	BlockRayExperiment	False	5	0	0
+Spatial.Core	SpatialLab	RayRows	False	3	2	2
+Spatial.Core	SpatialLab	VoxelVisit	False	15	3	0
+Spatial.Core	SpatialLab	BlockRayTraversal	False	11	1	1
+Spatial.Core	SpatialLab	QueryStop	True	0	5	4
+Spatial.Core	SpatialLab	RegionOccupancy	True	0	5	4
+Spatial.Core	SpatialLab	RegionResult	True	13	2	0
+Spatial.Core	SpatialLab	BrickGridSnapshot	False	13	5	0
+Spatial.Core	SpatialLab	RayProof	True	0	4	3
+Spatial.Core	SpatialLab	RayQuery	True	0	3	2
+Spatial.Core	SpatialLab	WorldVoxelHit	True	13	2	0
+Spatial.Core	SpatialLab	BrickRayResult	False	17	4	0
+Spatial.Core	SpatialLab	BrickStep	False	21	6	0
+Spatial.Core	SpatialLab	BrickRayCounters	False	21	6	0
+Spatial.Core	SpatialLab	BrickRayTrace	False	11	7	0
+Spatial.Core	SpatialLab	BrickRayTraversal	False	6	0	0
+Spatial.Core	SpatialLab	CellRayStepper	False	10	13	0
+Spatial.Core	SpatialLab	ChainStatistics	False	22	10	0
+Spatial.Core	SpatialLab	TreeSnapshot	False	58	15	0
+Spatial.Core	SpatialLab	UniformBacking	False	0	4	3
+Spatial.Core	SpatialLab	CompactUniformBranch	False	18	8	1
+Spatial.Core	SpatialLab	UniformBranchView	False	15	1	0
+Spatial.Core	SpatialLab	IUniformCursor`1	False	8	0	0
+Spatial.Core	SpatialLab	SlotUniformCursor	False	19	1	0
+Spatial.Core	SpatialLab	CompactUniformCursor	False	19	1	0
+Spatial.Core	SpatialLab	PathColumns	False	7	1	0
+Spatial.Core	SpatialLab	ColumnPathCursor	False	19	1	0
+Spatial.Core	SpatialLab	ColumnHandoff	False	0	0	0
+Spatial.Core	SpatialLab	CompressedColumnWriter	False	2	1	1
+Spatial.Core	SpatialLab	CompactPageEntrance	False	3	3	1
+Spatial.Core	SpatialLab	UpperPageCursor	False	18	1	0
+Spatial.Core	SpatialLab	CompressionAwareness	False	0	4	3
+Spatial.Core	SpatialLab	MixedSiblingNode	False	11	1	0
+Spatial.Core	SpatialLab	UpperPageGroups	False	3	0	0
+Spatial.Core	SpatialLab	TrackedPageCursor`1	False	20	1	0
+Spatial.Core	SpatialLab	PageHandoff	False	0	0	0
+Spatial.Core	SpatialLab	TrackPageGroups	False	0	0	0
+Spatial.Core	SpatialLab	UntrackedPageGroups	False	0	0	0
+Spatial.Core	SpatialLab	UpperPageWriter	False	3	2	2
+Spatial.Core	SpatialLab	PathPrefix	False	31	11	6
+Spatial.Core	SpatialLab	PathCursor	False	16	1	0
+Spatial.Core	SpatialLab	LatticeDistance	False	10	3	0
+Spatial.Core	SpatialLab	DistanceNode	False	18	4	0
+Spatial.Core	SpatialLab	DistanceBranch	False	19	4	0
+Spatial.Core	SpatialLab	IDistanceTreeStorage	False	3	0	0
+Spatial.Core	SpatialLab	DistancePacked	False	2	0	0
+Spatial.Core	SpatialLab	DistanceSiblings	False	2	0	0
+Spatial.Core	SpatialLab	DistancePages	False	2	0	0
+Spatial.Core	SpatialLab	DistanceColumns	False	2	0	0
+Spatial.Core	SpatialLab	DistanceColumnPaths	False	3	0	0
+Spatial.Core	SpatialLab	DistanceSiblingPaths	False	3	0	0
+Spatial.Core	SpatialLab	DistanceUpperPages	False	3	0	0
+Spatial.Core	SpatialLab	DomainLattice	True	25	10	3
+Spatial.Core	SpatialLab	TreePublication	False	23	7	0
+Spatial.Core	SpatialLab	TreePublicationTrace	False	1	21	0
+Spatial.Core	SpatialLab	HierarchicalBrickGrid	False	16	5	0
+Spatial.Core	SpatialLab	LatticeQuantizer	True	11	5	0
+Spatial.Core	SpatialLab	NearestOccupied	False	6	2	0
+Spatial.Core	SpatialLab	UniformSnapshot	False	46	12	0
+Spatial.Core	SpatialLab	OccupancyRayResult	True	6	1	0
+Spatial.Core	SpatialLab	OccupancyRegionStop	True	0	5	4
+Spatial.Core	SpatialLab	OccupiedCount	True	16	3	0
+Spatial.Core	SpatialLab	OccupiedCells	True	16	3	0
+Spatial.Core	SpatialLab	OccupiedPresence	True	16	3	0
+Spatial.Core	SpatialLab	OccupancyView	True	14	1	0
+Spatial.Core	SpatialLab	OccupancyRayRecording	False	17	2	0
+Spatial.Core	SpatialLab	OccupancyProfile	True	0	4	3
+Spatial.Core	SpatialLab	OccupancyAuthority	True	0	4	3
+Spatial.Core	SpatialLab	OccupancyWorld	True	9	3	0
+Spatial.Core	SpatialLab	TreeLayout	False	0	3	2
+Spatial.Core	SpatialLab	TreeNode	False	15	3	0
+Spatial.Core	SpatialLab	TreeMemory	False	39	15	0
+Spatial.Core	SpatialLab	PackedTreeRoot	False	12	5	0
+Spatial.Core	SpatialLab	TreeCoordinates	False	7	0	0
+Spatial.Core	SpatialLab	ParentColumns	False	17	5	0
+Spatial.Core	SpatialLab	ParentColumnCursor	False	15	1	0
+Spatial.Core	SpatialLab	SingleResidentTerminal	False	2	1	0
+Spatial.Core	SpatialLab	ParentFieldBranch	False	17	3	0
+Spatial.Core	SpatialLab	ParentFieldCursor	False	17	1	0
+Spatial.Core	SpatialLab	ParentColumnWriter	False	9	0	0
+Spatial.Core	SpatialLab	RootDirectoryMode	False	0	5	4
+Spatial.Core	SpatialLab	RootPartitioning	False	3	0	0
+Spatial.Core	SpatialLab	RootDirectorySummary	False	16	2	0
+Spatial.Core	SpatialLab	RootDirectoryWork	False	23	7	0
+Spatial.Core	SpatialLab	RootDirectoryOccupancy	False	17	4	0
+Spatial.Core	SpatialLab	IRootLookup`1	False	1	0	0
+Spatial.Core	SpatialLab	FlatRootLookup`1	False	12	1	0
+Spatial.Core	SpatialLab	PartitionRootLookup`2	False	12	1	0
+Spatial.Core	SpatialLab	PartitionedRootDirectory`2	False	8	7	1
+Spatial.Core	SpatialLab	NumericEncoding	False	0	6	5
+Spatial.Core	SpatialLab	PreparedIdentity	False	0	5	4
+Spatial.Core	SpatialLab	PreparedDestination	False	0	3	2
+Spatial.Core	SpatialLab	NumericContext	False	16	3	0
+Spatial.Core	SpatialLab	PreparedColumn	False	16	8	1
+Spatial.Core	SpatialLab	PreparedChild	False	17	2	0
+Spatial.Core	SpatialLab	PreparedParent	False	6	3	1
+Spatial.Core	SpatialLab	PreparedSnapshot	False	10	4	0
+Spatial.Core	SpatialLab	PreparedRefreshWork	False	17	4	0
+Spatial.Core	SpatialLab	PreparedBuffer	False	5	7	1
+Spatial.Core	SpatialLab	NumericReduction	False	16	3	0
+Spatial.Core	SpatialLab	PreparedConsumption	False	7	0	0
+Spatial.Core	SpatialLab	RayOptions	False	0	9	8
+Spatial.Core	SpatialLab	RaySigns	False	18	4	0
+Spatial.Core	SpatialLab	RayPreparation	False	7	2	0
+Spatial.Core	SpatialLab	RayChildTables	False	4	3	3
+Spatial.Core	SpatialLab	RegionBaselineTrace	False	11	5	0
+Spatial.Core	SpatialLab	RegionLodTile	False	15	3	0
+Spatial.Core	SpatialLab	RegionLod	False	6	4	0
+Spatial.Core	SpatialLab	RegionRelation	False	0	4	3
+Spatial.Core	SpatialLab	RegionSelection	False	0	4	3
+Spatial.Core	SpatialLab	RegionRoots	False	0	4	3
+Spatial.Core	SpatialLab	RegionStop	False	0	5	4
+Spatial.Core	SpatialLab	RegionReadResult	False	14	2	0
+Spatial.Core	SpatialLab	IRegionPredicate	False	2	0	0
+Spatial.Core	SpatialLab	RegionBox	False	2	0	0
+Spatial.Core	SpatialLab	IRegionVisitor	False	2	0	0
+Spatial.Core	SpatialLab	RegionReadTrace	False	1	16	0
+Spatial.Core	SpatialLab	RegionGeometry	False	11	2	2
+Spatial.Core	SpatialLab	RegionTraversal`2	False	9	8	0
+Spatial.Core	SpatialLab	RegionCount	False	4	1	0
+Spatial.Core	SpatialLab	RegionAny	False	2	0	0
+Spatial.Core	SpatialLab	RegionCells	False	5	3	0
+Spatial.Core	SpatialLab	RootAccelerationMode	False	0	4	3
+Spatial.Core	SpatialLab	RootMembershipChange	False	13	2	0
+Spatial.Core	SpatialLab	RootIndexNode	False	16	3	0
+Spatial.Core	SpatialLab	RootAcceleration	False	16	3	1
+Spatial.Core	SpatialLab	BrickChange	False	17	4	0
+Spatial.Core	SpatialLab	SiblingTreeRoot	False	31	4	0
+Spatial.Core	SpatialLab	TreeUpdateWork	False	0	30	0
+Spatial.Core	SpatialLab	SnapshotAccounting	False	59	23	0
+Spatial.Core	SpatialLab	PointOccupancy	True	0	4	3
+Spatial.Core	SpatialLab	BrickKind	False	0	4	3
+Spatial.Core	SpatialLab	BrickEntry	False	15	2	0
+Spatial.Core	SpatialLab	BrickMemory	False	23	7	0
+Spatial.Core	SpatialLab	SparseBrickGrid	False	9	4	0
+Spatial.Core	SpatialLab	BrickDirectoryShard	False	16	3	0
+Spatial.Core	SpatialLab	BrickCoordinates	False	12	3	3
+Spatial.Core	SpatialLab	Occupancy	False	0	4	3
+Spatial.Core	SpatialLab	SpatialBlock64	False	23	1	0
+Spatial.Core	SpatialLab	GridPoint	True	15	3	0
+Spatial.Core	SpatialLab	DomainPoint	True	15	3	0
+Spatial.Core	SpatialLab	CellAddress	True	15	3	0
+Spatial.Core	SpatialLab	GridBounds	True	13	2	0
+Spatial.Core	SpatialLab	DomainBounds	True	13	2	0
+Spatial.Core	SpatialLab	SizeRounding	True	0	4	3
+Spatial.Core	SpatialLab	SpatialRegionKind	False	0	9	8
+Spatial.Core	SpatialLab	SpatialRegion	False	25	8	0
+Spatial.Core	SpatialLab	InspectionResult	False	13	2	0
+Spatial.Core	SpatialLab	RegionInspection	False	7	5	0
+Spatial.Core	SpatialLab	DistanceOrder	False	0	5	4
+Spatial.Core	SpatialLab	DistanceStop	False	0	5	4
+Spatial.Core	SpatialLab	DistanceReadResult	False	14	2	0
+Spatial.Core	SpatialLab	DistanceOptions	False	25	8	0
+Spatial.Core	SpatialLab	IDistanceSink	False	3	0	0
+Spatial.Core	SpatialLab	DistanceScratch	False	3	1	0
+Spatial.Core	SpatialLab	DistanceTrace	False	4	19	0
+Spatial.Core	SpatialLab	DistanceVisit	False	15	3	0
+Spatial.Core	SpatialLab	DistanceRun`2	False	12	11	0
+Spatial.Core	SpatialLab	TreePageMode	False	0	17	16
+Spatial.Core	SpatialLab	PageBranch	False	17	4	0
+Spatial.Core	SpatialLab	TreePage	False	19	4	0
+Spatial.Core	SpatialLab	PageCursor	False	14	1	0
+Spatial.Core	SpatialLab	TreeRayTraversal	False	25	0	0
+Spatial.Core	SpatialLab	TreeStepKind	False	0	17	16
+Spatial.Core	SpatialLab	TreeRayStep	False	27	9	0
+Spatial.Core	SpatialLab	TreeRayTrace	False	7	45	0
+Spatial.Core	SpatialLab	ITreeBranch	False	2	0	0
+Spatial.Core	SpatialLab	ITreeCursor`2	False	10	0	0
+Spatial.Core	SpatialLab	ITreeRoot`1	False	5	0	0
+Spatial.Core	SpatialLab	PackedCursor	False	14	1	0
+Spatial.Core	SpatialLab	SiblingNode	False	15	3	0
+Spatial.Core	SpatialLab	SiblingCursor	False	14	1	0
+Spatial.Core	SpatialLab	TreeReadStorage	False	3	0	0
+Spatial.Core	SpatialLab	UniformEditWork	False	0	14	0
+Spatial.Core	SpatialLab	UniformBrickGrid	False	11	3	0
+Spatial.Core	SpatialLab	UniformRegionRole	False	0	6	5
+Spatial.Core	SpatialLab	UniformRegion	False	17	4	0
+Spatial.Core	SpatialLab	UniformDirectorySummary	False	20	4	0
+Spatial.Core	SpatialLab	UniformRootDirectory	False	13	5	0
+Spatial.Core	SpatialLab	UniformLayout	False	0	3	2
+Spatial.Core	SpatialLab	CoverageKind	False	0	5	4
+Spatial.Core	SpatialLab	Coverage	False	20	3	0
+Spatial.Core	SpatialLab	CoverageData	False	1	0	0
+Spatial.Core	SpatialLab	CoverageSummary	False	17	3	0
+Spatial.Core	SpatialLab	UniformBranch	False	8	6	1
+Spatial.Core	SpatialLab	UniformTerminal	False	5	4	2
+Spatial.Core	SpatialLab	UniformAccounting	False	46	20	0
+Spatial.Core	SpatialLab	UniformWords	False	19	2	0
+Spatial.Core	SpatialLab	UniformTerminalRuns	False	11	11	0
+Spatial.Core	SpatialLab	VoxelRay	True	16	4	1
+Spatial.Core	SpatialLab	VoxelCell	True	15	3	0
+Spatial.Core	SpatialLab	RayInterval	True	13	2	0
+Spatial.Core	SpatialLab	VoxelHit	True	13	2	0
+Spatial.Core	SpatialLab	WsvtRayTrace	False	1	10	0
+Spatial.Core	SpatialLab	WsvtSnapshot	False	15	4	0
+Spatial.Core	SpatialLab	WsvtLayout	False	0	3	2
+Spatial.Core	SpatialLab	WsvtTraversal	False	0	4	3
+Spatial.Core	SpatialLab	WsvtAddress	False	5	0	0
+Spatial.Core	SpatialLab	WsvtWord	False	16	2	0
+Spatial.Core	SpatialLab	WsvtPublication	False	25	8	0
+Spatial.Core	SpatialLab	WsvtWorld	False	12	6	0
+Spatial.Core	SpatialLab	WsvtCopyWork	False	0	6	0
+Spatial.Core	SpatialLab	WsvtRegion	False	12	7	0
+Spatial.Core	SpatialLab	WsvtStorage	False	3	8	0
+Spatial.Downstream.Sample		Program	False	38	5	5
+Spatial.Downstream.Sample	SpatialLab.Downstream	WindScene	True	15	8	1
+Spatial.Downstream.Sample	SpatialLab.Downstream	WindPoint	True	1	20	0
+Spatial.Downstream.Sample	SpatialLab.Downstream	Attempt	True	19	5	0
+Spatial.Downstream.Sample	SpatialLab.Downstream	WindTracks	True	9	29	0
+Spatial.Draft.Sample		Program	False	67	8	8
+Spatial.Draft.Sample	SpatialLab.Draft	Atmosphere	False	5	1	1
+Spatial.Draft.Sample	SpatialLab.Draft	Climate	False	2	2	0
+Spatial.Draft.Sample	SpatialLab.Draft	HeatReading	False	5	3	0
+Spatial.Draft.Sample	SpatialLab.Draft	Fire	False	10	4	0
+Spatial.Fire.Sample		Program	False	3	0	0
+Spatial.Fire.Sample		Read	False	2	1	0
+Spatial.Fire.Sample		Stream	False	2	0	0
+Spatial.Flow	SpatialLab	HorizontalShelter	False	2	0	0
+Spatial.Flow	SpatialLab.Flow	ActiveFlowObservation	True	12	4	0
+Spatial.Flow	SpatialLab.Flow	ActiveFlowWork	False	1	35	0
+Spatial.Flow	SpatialLab.Flow	ActiveFlowValidation	False	2	0	0
+Spatial.Flow	SpatialLab.Flow	FlowDisturbance	True	17	4	0
+Spatial.Flow	SpatialLab.Flow	DisturbanceEdit	True	15	2	0
+Spatial.Flow	SpatialLab.Flow	ActiveFlowStep	True	17	4	0
+Spatial.Flow	SpatialLab.Flow	ActiveFlowPublication	True	15	3	0
+Spatial.Flow	SpatialLab.Flow	ActiveLocalFlow	True	26	11	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowRead	False	17	4	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowEditWork	False	1	10	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowStorage	False	33	10	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowField	False	19	5	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowLayout	False	0	4	3
+Spatial.Flow	SpatialLab.Flow	DirectFlowRecord	False	31	6	0
+Spatial.Flow	SpatialLab.Flow	CompactFlowRecord	False	17	3	1
+Spatial.Flow	SpatialLab.Flow	DirectFlowRange	False	3	3	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowOwner	False	16	2	0
+Spatial.Flow	SpatialLab.Flow	DirectFlowPending	False	3	2	0
+Spatial.Flow	SpatialLab.Flow	AirState	True	0	6	5
+Spatial.Flow	SpatialLab.Flow	AirSample	True	13	2	0
+Spatial.Flow	SpatialLab.Flow	BeamLayout	True	0	4	3
+Spatial.Flow	SpatialLab.Flow	WindBox	True	28	7	0
+Spatial.Flow	SpatialLab.Flow	SweepOptions	True	38	14	0
+Spatial.Flow	SpatialLab.Flow	Route	True	31	11	0
+Spatial.Flow	SpatialLab.Flow	SweepWork	True	1	83	0
+Spatial.Flow	SpatialLab.Flow	DownstreamView	True	8	4	0
+Spatial.Flow	SpatialLab.Flow	DownstreamWind	True	3	2	0
+Spatial.Flow	SpatialLab.Flow	FlowField	True	18	4	0
+Spatial.Flow	SpatialLab.Flow	FlowAxes	True	0	5	4
+Spatial.Flow	SpatialLab.Flow	FlowDepths	True	15	3	0
+Spatial.Flow	SpatialLab.Flow	FlowAxisSamples	True	4	2	0
+Spatial.Flow	SpatialLab.Flow	FlowIndex	True	5	4	0
+Spatial.Flow	SpatialLab.Flow	FlowObservation	True	21	6	0
+Spatial.Flow	SpatialLab.Flow	FlowSource	True	34	20	1
+Spatial.Flow	SpatialLab.Flow	FlowEncoding	True	0	6	5
+Spatial.Flow	SpatialLab.Flow	FlowDirectionSpeed	True	13	2	0
+Spatial.Flow	SpatialLab.Flow	FlowFormat	True	14	2	0
+Spatial.Flow	SpatialLab.Flow	FlowVectorCodec	True	18	0	0
+Spatial.Flow	SpatialLab.Flow	InfluencePoint	False	0	9	0
+Spatial.Flow	SpatialLab.Flow	InfluenceAudit	False	5	5	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowDirectory`1	False	9	4	1
+Spatial.Flow	SpatialLab.Flow	LocalFlowField	True	39	5	0
+Spatial.Flow	SpatialLab.Flow	FlowOperationKind	True	0	4	3
+Spatial.Flow	SpatialLab.Flow	FlowEditKind	True	0	5	4
+Spatial.Flow	SpatialLab.Flow	LocalFlowLayout	True	0	3	2
+Spatial.Flow	SpatialLab.Flow	FlowEdit	True	15	3	0
+Spatial.Flow	SpatialLab.Flow	FlowStep	True	19	5	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowObservation	True	22	6	0
+Spatial.Flow	SpatialLab.Flow	FlowRouteKind	True	0	6	5
+Spatial.Flow	SpatialLab.Flow	FlowRouteStep	True	17	4	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowTraversal	True	31	11	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowTrace	True	15	3	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowEditWork	True	33	16	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowIndex	True	3	2	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowStorage	True	42	13	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowNode	False	11	2	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowPrefix	False	26	4	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowPath	False	1	2	0
+Spatial.Flow	SpatialLab.Flow	LocalFlowValue	False	3	2	0
+Spatial.Flow	SpatialLab.Flow	FlowSample	True	13	2	0
+Spatial.Flow	SpatialLab.Flow	FlowInspection	True	19	5	0
+Spatial.Flow	SpatialLab.Flow	ResponsiveFlow	True	10	5	0
+Spatial.Flow	SpatialLab.Flow	WindSweep	False	40	42	1
+Spatial.Flow	SpatialLab.Flow	Mark	False	0	15	14
+Spatial.Flow	SpatialLab.Flow	WindMark	False	25	8	0
+Spatial.Flow	SpatialLab.Flow	WindCapture	False	2	4	0
+Spatial.Flow	SpatialLab.Flow	WindPlane	True	33	12	0
+Spatial.Flow	SpatialLab.Flow	ScalarFilter	False	0	5	4
+Spatial.Flow	SpatialLab.Flow	WindEvent	True	19	5	0
+Spatial.Flow	SpatialLab.Flow	WindowStats	False	6	24	0
+Spatial.Flow	SpatialLab.Flow	ScalingProbe	False	9	19	0
+Spatial.Flow	SpatialLab.Flow	FrontSample	False	57	24	0
+Spatial.Flow	SpatialLab.Flow	WindowMode	False	0	6	5
+Spatial.Flow.Sample		Program	False	3	0	0
+Spatial.Occupancy.Sample		Program	False	6	0	0
+Spatial.Occupancy.Sample		QuickStart	False	1	0	0
+Spatial.Reference	SpatialLab.Reference	DenseVoxelGrid	True	14	4	0
+Spatial.Refinement.Sample		Program	False	18	5	5
+Spatial.Refinement.Sample	SpatialLab.Refinement	Direction	False	19	3	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Entry	False	27	4	1
+Spatial.Refinement.Sample	SpatialLab.Refinement	Corridor	False	13	5	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Outcome	False	0	5	4
+Spatial.Refinement.Sample	SpatialLab.Refinement	Tile	False	2	6	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Counts	False	4	21	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Step	False	47	19	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Traversal	False	8	8	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Box	False	19	5	0
+Spatial.Refinement.Sample	SpatialLab.Refinement	Scenario	False	4	3	0
+Spatial.Scaling.Sample		Program	False	288	18	18
+Spatial.Scaling.Sample		ThermalSlab	False	4	11	6
+Spatial.Scaling.Sample		RefinementFixture	False	9	11	5
+Spatial.Scaling.Sample	SpatialLab.Refinement	Box	False	19	5	0
+Spatial.Scaling.Sample	SpatialLab.Refinement	Scenario	False	4	3	0
+Spatial.Scaling.Sample	SpatialLab.Refinement	Corridor	False	13	5	0
+Spatial.Scaling.Sample	SpatialLab.Refinement	Outcome	False	0	5	4
+Spatial.Scaling.Sample	SpatialLab.Refinement	Tile	False	2	6	0
+Spatial.Scaling.Sample	SpatialLab.Refinement	Counts	False	4	21	0
+Spatial.Scaling.Sample	SpatialLab.Refinement	Step	False	47	19	0
+Spatial.Scaling.Sample	SpatialLab.Refinement	Traversal	False	8	8	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Heading	False	25	4	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	HeadingField	False	29	7	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	DirectionView	False	20	4	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	DirectionCache	False	4	17	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	DirectionalScenes	False	1	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Eligibility	False	2	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	InfluenceRun	False	3	5	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	HeaterRoom	False	9	4	4
+Spatial.Scaling.Sample	SpatialLab.Scaling	HeatExperiment	False	14	13	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	HeatWorkshop	False	9	5	2
+Spatial.Scaling.Sample	SpatialLab.Scaling	Oblique	False	10	24	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Opening	False	6	18	1
+Spatial.Scaling.Sample	SpatialLab.Scaling	PortAir	False	21	44	1
+Spatial.Scaling.Sample	SpatialLab.Scaling	PortConsumer	False	8	5	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	MovementWork	False	1	15	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	PortLink	False	17	4	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	PortSolve	False	17	4	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	PortProjection	False	3	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Sampling	False	1	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	SandboxSeed	False	4	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Solve	False	2	10	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	ThroughPort	False	6	5	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	DirectBlocks	False	4	7	1
+Spatial.Scaling.Sample	SpatialLab.Scaling	WeatherResponse	False	5	6	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WeatherView	False	17	2	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WeatherCache	False	4	2	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WeatherRun	False	4	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WeatherStats	False	2	11	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WebCase	False	27	5	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WebBuild	False	24	6	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WebField	False	8	3	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	BlockField	False	5	5	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WebFixtures	False	1	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Site	False	19	4	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Link	False	13	2	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	ShortLink	False	13	2	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Stretch	False	19	5	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WebProfile	False	1	11	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	WindWeb	False	28	11	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Case	False	64	22	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	Limit	False	1	0	0
+Spatial.Scaling.Sample	SpatialLab.Scaling	World	False	9	17	1
+Spatial.Scaling.Sample	SpatialLab.Downstream	WindScene	True	15	8	1
+Spatial.Scaling.Sample	SpatialLab.Downstream	WindPoint	True	1	20	0
+Spatial.Scaling.Sample	SpatialLab.Downstream	Attempt	True	19	5	0
+Spatial.Scaling.Sample	SpatialLab.Downstream	WindTracks	True	9	29	0
+Spatial.Smoke	SpatialLab.Smoke	SmokeField	True	149	91	0
+Spatial.Smoke	SpatialLab.Smoke	SupplyRates	True	29	10	0
+Spatial.Smoke	SpatialLab.Smoke	SmokeDrift	True	5	3	0
+Spatial.Smoke	SpatialLab.Smoke	SmokeTemperature	True	3	1	0
+Spatial.Smoke	SpatialLab.Smoke	Site	True	19	3	0
+Spatial.Smoke	SpatialLab.Smoke	Condensation	True	0	4	3
+Spatial.Smoke	SpatialLab.Smoke	SmokeMode	True	0	5	4
+Spatial.Smoke	SpatialLab.Smoke	Coverage	True	0	4	3
+Spatial.Smoke	SpatialLab.Smoke	SmokeCell	True	26	7	0
+Spatial.Smoke	SpatialLab.Smoke	Balance	True	26	8	0
+Spatial.Smoke	SpatialLab.Smoke	SmokeView	True	5	9	0
+Spatial.Smoke	SpatialLab.Smoke	Discharge	True	0	4	3
+Spatial.Smoke	SpatialLab.Smoke	Surface	True	0	4	3
+Spatial.Smoke	SpatialLab.Smoke	Aperture	True	21	5	0
+Spatial.Smoke	SpatialLab.Smoke	Outlet	True	15	3	0
+Spatial.Smoke	SpatialLab.Smoke	VentObservation	True	5	8	0
+Spatial.Smoke.Sample		Program	False	114	6	6
+Spatial.Tests		ActiveFlowTests	False	7	0	0
+Spatial.Tests		ApplicationCompositionTests	False	4	0	0
+Spatial.Tests		BlockTests	False	3	0	0
+Spatial.Tests		BrickGridTests	False	12	1	1
+Spatial.Tests		CompactNativeTests	False	6	0	0
+Spatial.Tests		CompressedColumnTests	False	7	0	0
+Spatial.Tests		CompressedPathTests	False	7	0	0
+Spatial.Tests		ConventionalWorkloadTests	False	3	0	0
+Spatial.Tests		DirectFlowTests	False	6	2	2
+Spatial.Tests		DistanceReaderTests	False	7	0	0
+Spatial.Tests		ExpandedTests	False	6	1	1
+Spatial.Tests		HierarchyTests	False	8	2	2
+Spatial.Tests		IncrementalTreeTests	False	7	0	0
+Spatial.Tests		LatticeTests	False	9	1	1
+Spatial.Tests		LocalFlowCompressionTests	False	8	0	0
+Spatial.Tests		LocalFlowTests	False	11	0	0
+Spatial.Tests		NativePartitionTests	False	8	0	0
+Spatial.Tests		ObjectAssociationTests	False	9	0	0
+Spatial.Tests		OccupancyApiTests	False	4	0	0
+Spatial.Tests		PagedTreeTests	False	4	0	0
+Spatial.Tests		PrevailingFlowTests	False	5	0	0
+Spatial.Tests		Program	False	2	0	0
+Spatial.Tests		Check	False	2	0	0
+Spatial.Tests		ThermalTests	False	26	0	0
+Spatial.Tests		RegionReaderTests	False	7	0	0
+Spatial.Tests		ResponsiveTests	False	7	0	0
+Spatial.Tests		RootAccelerationTests	False	5	1	1
+Spatial.Tests		RootDirectoryTests	False	5	0	0
+Spatial.Tests		SandboxDemandTests	False	12	1	1
+Spatial.Tests		ScenarioTests	False	7	2	2
+Spatial.Tests		StorageTests	False	3	0	0
+Spatial.Tests		SubtreeAwarenessTests	False	7	0	0
+Spatial.Tests		TraversalExperimentTests	False	9	1	1
+Spatial.Tests		TraversalReuseTests	False	6	0	0
+Spatial.Tests		UniformCoverageTests	False	5	0	0
+Spatial.Tests		UpperPageTests	False	5	0	0
+Spatial.Tests		VoxelRayTests	False	13	1	1
+Spatial.Tests		WindDirectionalTests	False	10	2	2
+Spatial.Tests		WindIntegrationTests	False	5	0	0
+Spatial.Tests		WindPreparationTests	False	7	0	0
+Spatial.Tests		WindShelterTests	False	4	0	0
+Spatial.Tests		WindTests	False	5	0	0
+Spatial.Tests		WsvtTests	False	7	3	3
+Spatial.Tests		SandboxExpanded	False	5	4	4
+Spatial.Tests		SandboxChunks	False	17	6	0
+Spatial.Tests		SandboxRead	False	8	5	0
+Spatial.Tests		SandboxSize	False	17	3	0
+Spatial.Tests		SandboxBlockEdit	False	13	2	0
+Spatial.Tests		SandboxChunkWork	False	13	2	0
+Spatial.Tests		SandboxEditResult	False	17	4	0
+Spatial.Tests		SandboxPick	False	17	4	0
+Spatial.Tests		SandboxWorld	False	32	16	7
+Spatial.Tests		SandboxDemand	False	13	7	2
+Spatial.Tests		SandboxSurfaceWork	False	0	6	0
+Spatial.Tests		SandboxFace	False	17	4	0
+Spatial.Tests		SandboxSurfaceSample	False	27	9	0
+Spatial.Tests		SandboxBuffers`2	False	17	4	0
+Spatial.Tests		ISandboxVertices`2	False	2	0	0
+Spatial.Tests		SandboxSurface	False	7	5	2
+Spatial.Tests		StorageFixture	False	27	4	0
+Spatial.Tests		FrozenChunks	False	6	2	1
+Spatial.Tests		ThermalSlab	False	4	11	6
+Spatial.Tests		RefinementFixture	False	9	11	5
+Spatial.Tests	SpatialLab	AggregateExperimentTests	False	6	0	0
+Spatial.Tests	SpatialLab	BatchedUniformTests	False	9	0	0
+Spatial.Tests	SpatialLab	CampaignDiagnosticsTests	False	3	0	0
+Spatial.Tests	SpatialLab	CompositionTests	False	3	1	1
+Spatial.Tests	SpatialLab	NativeCompositionTests	False	3	1	1
+Spatial.Tests	SpatialLab	ParentColumnTests	False	8	0	0
+Spatial.Tests	SpatialLab	SandboxWindowsTiming	False	11	0	0
+Spatial.Tests	SpatialLab	KickoffFixture	False	4	1	1
+Spatial.Tests	SpatialLab	DoorCorridorFixture	False	8	0	0
+Spatial.Tests	SpatialLab	ComparedBackend	False	0	4	3
+Spatial.Tests	SpatialLab	ComparisonWorld	False	9	3	0
+Spatial.Tests	SpatialLab	ComparedSnapshot	False	21	2	0
+Spatial.Tests	SpatialLab	LabScene	False	0	5	4
+Spatial.Tests	SpatialLab	LabEditKind	False	0	5	4
+Spatial.Tests	SpatialLab	LabEdit	False	13	2	0
+Spatial.Tests	SpatialLab	LabFrame	False	15	3	0
+Spatial.Tests	SpatialLab	LabOptions	False	27	9	0
+Spatial.Tests	SpatialLab	LabScenario	False	37	9	1
+Spatial.Tests	SpatialLab	LabSession	False	19	11	0
+Spatial.Tests	SpatialLab	LabReference	False	9	2	0
+Spatial.Tests	SpatialLab	PreparedFixture	False	3	0	0
+Spatial.Tests	SpatialLab	PrefixDistribution	False	0	6	5
+Spatial.Tests	SpatialLab	SubtreeFixture	False	4	1	1
+Spatial.Tests	SpatialLab	PublishedItemBins	False	23	11	2
+Spatial.Tests	SpatialLab	AssociationPopulation	False	31	11	0
+Spatial.Tests	SpatialLab	AssociationMutationTrace	False	2	15	0
+Spatial.Tests	SpatialLab	AssociationLayout	False	0	4	3
+Spatial.Tests	SpatialLab	AssociationItemIndex	False	22	12	0
+Spatial.Tests	SpatialLab	IAssociationSource	False	2	0	0
+Spatial.Tests	SpatialLab	AssociationQueries	False	6	2	2
+Spatial.Tests	SpatialLab	AssociationMembers	False	4	3	0
+Spatial.Tests	SpatialLab	MutableAssociationSlot	False	5	2	0
+Spatial.Tests	SpatialLab	MutableAssociationTerminal	False	7	2	0
+Spatial.Tests	SpatialLab	ImmutableAssociationTerminal	False	7	3	0
+Spatial.Tests	SpatialLab	ObjectQueryScratch	False	1	2	0
+Spatial.Tests	SpatialLab	CoherentObjectView	False	12	5	0
+Spatial.Tests	SpatialLab	PreparedObjectBin	False	5	5	0
+Spatial.Tests	SpatialLab	ObjectPublishWork	False	25	8	0
+Spatial.Tests	SpatialLab	ObjectPublishTrace	False	1	5	0
+Spatial.Tests	SpatialLab	CoherentObjectWriter	False	13	4	0
+Spatial.Tests	SpatialLab	ConventionalOccupancy	False	18	7	2
+Spatial.Tests	SpatialLab	OctreeRayWork	False	1	4	0
+Spatial.Tests	SpatialLab	ItemDiscoveryTrace	False	28	12	0
+Spatial.Tests	SpatialLab	ItemWorkload	False	15	8	1
+Spatial.Tests	SpatialLab	MixedVoxelFixture	False	6	6	6
+Spatial.Tests	SpatialLab	NearestBaseline	False	5	16	0
+Spatial.Tests	SpatialLab	LooseWorkloadOctree	False	14	7	2
+Spatial.Tests	SpatialLab	ObjectHandle	False	13	2	0
+Spatial.Tests	SpatialLab	ObjectEntry	False	14	2	0
+Spatial.Tests	SpatialLab	ObjectBackingAccount	False	3	4	0
+Spatial.Tests	SpatialLab	ObjectPayloadPages	False	8	4	1
+Spatial.Tests	SpatialLab	ImmutableAssociationDirectory	False	6	1	0
+Spatial.Tests	SpatialLab	OrderedItemTrace	False	2	10	0
+Spatial.Tests	SpatialLab	ItemDistance	False	14	2	0
+Spatial.Tests	SpatialLab	OrderedItemScratch	False	8	6	0
+Spatial.Tests	SpatialLab	WorkloadMoments	False	3	3	0
+Spatial.Tests	SpatialLab	BlockedCells	False	3	1	0
+Spatial.Tests	SpatialLab	BinSphere	False	3	2	0
+Spatial.Tests	SpatialLab	BinFrustum	False	2	1	0
+Spatial.Tests	SpatialLab	VoxelPatch	False	15	3	0
+Spatial.Tests	SpatialLab	VoxelWorkloadWorld	False	9	5	0
+Spatial.Tests	SpatialLab	VoxelWorkloadView	False	22	4	0
+Spatial.Tests	SpatialLab	WorkloadRegion	False	15	3	0
+Spatial.Tests	SpatialLab	VoxelWorkload	False	17	8	1
+Spatial.Tests	SpatialLab	WorkloadItem	False	14	2	0
+Spatial.Tests	SpatialLab	WorkloadFrustum	False	17	3	0
+Spatial.Tests	SpatialLab	WorkloadGeometry	False	8	0	0
+Spatial.Tests	SpatialLab	ItemQueryWork	False	0	3	0
+Spatial.Tests	SpatialLab	IWorkloadItemIndex	False	6	0	0
+Spatial.Tests	SpatialLab	ItemDiscovery	False	0	6	5
+Spatial.Tests	SpatialLab	WorkloadNearest	False	6	1	0
+Spatial.Tests	SpatialLab.Scaling	SandboxSeed	False	4	0	0
+Spatial.Thermal	SpatialLab.Thermal	RefinedThermalField	True	78	31	1
+Spatial.Thermal	SpatialLab.Thermal	RefinementWork	True	0	16	0
+Spatial.Thermal	SpatialLab.Thermal	RefinedThermalView	True	28	15	0
+Spatial.Thermal	SpatialLab.Thermal	RoomHeat	False	61	65	0
+Spatial.Thermal	SpatialLab.Thermal	RoomPoint	False	20	3	0
+Spatial.Thermal	SpatialLab.Thermal	RoomRoute	False	17	4	0
+Spatial.Thermal	SpatialLab.Thermal	RoomFlow	False	10	7	0
+Spatial.Thermal	SpatialLab.Thermal	RoomCell	False	22	6	0
+Spatial.Thermal	SpatialLab.Thermal	RoomView	False	4	5	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalField	True	29	21	1
+Spatial.Thermal	SpatialLab.Thermal	ThermalWork	False	1	9	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalEdit	True	13	2	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalGeometry	True	3	1	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalChange	True	4	3	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalGrid	True	18	13	1
+Spatial.Thermal	SpatialLab.Thermal	ThermalMaterial	True	16	3	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalPartition	True	21	5	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalMap	False	2	8	0
+Spatial.Thermal	SpatialLab.Thermal	AirFace	False	17	4	0
+Spatial.Thermal	SpatialLab.Thermal	AirFlux	False	4	8	0
+Spatial.Thermal	SpatialLab.Thermal	AirWork	False	1	4	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalBalance	True	29	8	0
+Spatial.Thermal	SpatialLab.Thermal	ThermalView	True	18	13	0
+Spatial.Thermal.Sample		Program	False	2	0	0
+Spatial.Viewer		ActiveFlowLab	False	25	36	3
+Spatial.Viewer		AdvectionLab	True	40	40	4
+Spatial.Viewer		AggregateLab	False	26	21	0
+Spatial.Viewer		DoorLab	False	29	30	3
+Spatial.Viewer		DownstreamLab	False	26	29	2
+Spatial.Viewer		FlowLab	False	33	32	5
+Spatial.Viewer		HeaterLab	True	41	38	3
+Spatial.Viewer		WindWebLab	False	80	119	25
+Spatial.Viewer		LatticeViewer	True	27	33	7
+Spatial.Viewer		LocalFlowLab	False	45	39	8
+Spatial.Viewer		SandboxLab	True	117	92	9
+Spatial.Viewer		MixedApplicationLab	False	9	10	1
+Spatial.Viewer		NativeDirectoryLab	False	13	21	7
+Spatial.Viewer		ObjectPublicationLab	False	15	22	4
+Spatial.Viewer		OccupancyKernelLab	False	10	12	4
+Spatial.Viewer		OctreeWorkloadLab	False	21	18	2
+Spatial.Viewer		OpeningLab	True	44	32	4
+Spatial.Viewer		RayLab	False	21	21	0
+Spatial.Viewer		RecordLayoutLab	False	42	33	1
+Spatial.Viewer		RefinementLab	False	31	29	13
+Spatial.Viewer		SandboxChunks	False	17	6	0
+Spatial.Viewer		SandboxRead	False	8	5	0
+Spatial.Viewer		SandboxDemand	False	13	7	2
+Spatial.Viewer		SandboxEnvironment	False	55	41	4
+Spatial.Viewer		SandboxExpanded	False	5	4	4
+Spatial.Viewer		SandboxHostDiagnostic	False	11	15	0
+Spatial.Viewer		SandboxPauseTrace	False	4	8	0
+Spatial.Viewer		SandboxRuntimeTrace	False	9	13	0
+Spatial.Viewer		SandboxSurfaceWork	False	0	7	0
+Spatial.Viewer		SandboxFace	False	17	4	0
+Spatial.Viewer		SandboxSurfaceSample	False	27	9	0
+Spatial.Viewer		SandboxBuffers`2	False	17	4	0
+Spatial.Viewer		ISandboxVertices`2	False	2	0	0
+Spatial.Viewer		SandboxSurface	False	7	5	2
+Spatial.Viewer		SandboxMeshWork	False	57	24	0
+Spatial.Viewer		SandboxTerrain	False	17	7	0
+Spatial.Viewer		WindInterval	False	6	67	0
+Spatial.Viewer		WindTiming	False	2	6	0
+Spatial.Viewer		SandboxSize	False	17	3	0
+Spatial.Viewer		SandboxBlockEdit	False	13	2	0
+Spatial.Viewer		SandboxChunkWork	False	13	2	0
+Spatial.Viewer		SandboxEditResult	False	17	4	0
+Spatial.Viewer		SandboxPick	False	17	4	0
+Spatial.Viewer		SandboxWorld	False	32	16	7
+Spatial.Viewer		ScalingLab	False	33	57	22
+Spatial.Viewer		ScenarioRayKind	False	0	10	9
+Spatial.Viewer		ScenarioRayStep	False	25	8	0
+Spatial.Viewer		ScenarioLab	False	66	70	7
+Spatial.Viewer		SmokeLab	True	118	127	3
+Spatial.Viewer		ThermalLab	False	35	53	9
+Spatial.Viewer		UniformLab	False	46	54	0
+Spatial.Viewer		VoxelSceneView	False	32	23	5
+Spatial.Viewer		WindRecoveryLab	False	33	55	9
+Spatial.Viewer		WindLab	False	35	52	8
+Spatial.Viewer		WindShelterLab	False	48	71	6
+Spatial.Viewer		ThermalSlice	False	3	2	2
+Spatial.Viewer	GodotPlugins.Game	Main	False	1	0	0
+Spatial.Viewer	SpatialLab	KickoffFixture	False	4	1	1
+Spatial.Viewer	SpatialLab	DoorCorridorFixture	False	8	0	0
+Spatial.Viewer	SpatialLab	ComparedBackend	False	0	4	3
+Spatial.Viewer	SpatialLab	ComparisonWorld	False	9	3	0
+Spatial.Viewer	SpatialLab	ComparedSnapshot	False	21	2	0
+Spatial.Viewer	SpatialLab	LabScene	False	0	5	4
+Spatial.Viewer	SpatialLab	LabEditKind	False	0	5	4
+Spatial.Viewer	SpatialLab	LabEdit	False	13	2	0
+Spatial.Viewer	SpatialLab	LabFrame	False	15	3	0
+Spatial.Viewer	SpatialLab	LabOptions	False	27	9	0
+Spatial.Viewer	SpatialLab	LabScenario	False	37	9	1
+Spatial.Viewer	SpatialLab	LabSession	False	19	11	0
+Spatial.Viewer	SpatialLab	LabReference	False	9	2	0
+Spatial.Viewer	SpatialLab	PreparedFixture	False	3	0	0
+Spatial.Viewer	SpatialLab	PrefixDistribution	False	0	6	5
+Spatial.Viewer	SpatialLab	SubtreeFixture	False	4	1	1
+Spatial.Viewer	SpatialLab	SandboxWindowsTiming	False	11	0	0
+Spatial.Viewer	SpatialLab	PublishedItemBins	False	23	11	2
+Spatial.Viewer	SpatialLab	AssociationPopulation	False	31	11	0
+Spatial.Viewer	SpatialLab	AssociationMutationTrace	False	2	15	0
+Spatial.Viewer	SpatialLab	AssociationLayout	False	0	4	3
+Spatial.Viewer	SpatialLab	AssociationItemIndex	False	22	12	0
+Spatial.Viewer	SpatialLab	IAssociationSource	False	2	0	0
+Spatial.Viewer	SpatialLab	AssociationQueries	False	6	2	2
+Spatial.Viewer	SpatialLab	AssociationMembers	False	4	3	0
+Spatial.Viewer	SpatialLab	MutableAssociationSlot	False	5	2	0
+Spatial.Viewer	SpatialLab	MutableAssociationTerminal	False	7	2	0
+Spatial.Viewer	SpatialLab	ImmutableAssociationTerminal	False	7	3	0
+Spatial.Viewer	SpatialLab	ObjectQueryScratch	False	1	2	0
+Spatial.Viewer	SpatialLab	CoherentObjectView	False	12	5	0
+Spatial.Viewer	SpatialLab	PreparedObjectBin	False	5	5	0
+Spatial.Viewer	SpatialLab	ObjectPublishWork	False	25	8	0
+Spatial.Viewer	SpatialLab	ObjectPublishTrace	False	1	5	0
+Spatial.Viewer	SpatialLab	CoherentObjectWriter	False	13	4	0
+Spatial.Viewer	SpatialLab	ConventionalOccupancy	False	18	7	2
+Spatial.Viewer	SpatialLab	OctreeRayWork	False	1	4	0
+Spatial.Viewer	SpatialLab	ItemDiscoveryTrace	False	28	12	0
+Spatial.Viewer	SpatialLab	ItemWorkload	False	15	8	1
+Spatial.Viewer	SpatialLab	MixedVoxelFixture	False	6	6	6
+Spatial.Viewer	SpatialLab	NearestBaseline	False	5	16	0
+Spatial.Viewer	SpatialLab	LooseWorkloadOctree	False	14	7	2
+Spatial.Viewer	SpatialLab	ObjectHandle	False	13	2	0
+Spatial.Viewer	SpatialLab	ObjectEntry	False	14	2	0
+Spatial.Viewer	SpatialLab	ObjectBackingAccount	False	3	4	0
+Spatial.Viewer	SpatialLab	ObjectPayloadPages	False	8	4	1
+Spatial.Viewer	SpatialLab	ImmutableAssociationDirectory	False	6	1	0
+Spatial.Viewer	SpatialLab	OrderedItemTrace	False	2	10	0
+Spatial.Viewer	SpatialLab	ItemDistance	False	14	2	0
+Spatial.Viewer	SpatialLab	OrderedItemScratch	False	8	6	0
+Spatial.Viewer	SpatialLab	WorkloadMoments	False	3	3	0
+Spatial.Viewer	SpatialLab	BlockedCells	False	3	1	0
+Spatial.Viewer	SpatialLab	BinSphere	False	3	2	0
+Spatial.Viewer	SpatialLab	BinFrustum	False	2	1	0
+Spatial.Viewer	SpatialLab	VoxelPatch	False	15	3	0
+Spatial.Viewer	SpatialLab	VoxelWorkloadWorld	False	9	5	0
+Spatial.Viewer	SpatialLab	VoxelWorkloadView	False	22	4	0
+Spatial.Viewer	SpatialLab	WorkloadRegion	False	15	3	0
+Spatial.Viewer	SpatialLab	VoxelWorkload	False	17	8	1
+Spatial.Viewer	SpatialLab	WorkloadItem	False	14	2	0
+Spatial.Viewer	SpatialLab	WorkloadFrustum	False	17	3	0
+Spatial.Viewer	SpatialLab	WorkloadGeometry	False	8	0	0
+Spatial.Viewer	SpatialLab	ItemQueryWork	False	0	3	0
+Spatial.Viewer	SpatialLab	IWorkloadItemIndex	False	6	0	0
+Spatial.Viewer	SpatialLab	ItemDiscovery	False	0	6	5
+Spatial.Viewer	SpatialLab	WorkloadNearest	False	6	1	0
+Spatial.Viewer	SpatialLab.Scaling	Heading	False	25	4	0
+Spatial.Viewer	SpatialLab.Scaling	HeadingField	False	29	7	0
+Spatial.Viewer	SpatialLab.Scaling	DirectionView	False	20	4	0
+Spatial.Viewer	SpatialLab.Scaling	DirectionCache	False	4	17	0
+Spatial.Viewer	SpatialLab.Scaling	DirectionalScenes	False	1	0	0
+Spatial.Viewer	SpatialLab.Scaling	Eligibility	False	2	0	0
+Spatial.Viewer	SpatialLab.Scaling	InfluenceRun	False	3	5	0
+Spatial.Viewer	SpatialLab.Scaling	HeaterRoom	False	9	4	4
+Spatial.Viewer	SpatialLab.Scaling	HeatExperiment	False	14	13	0
+Spatial.Viewer	SpatialLab.Scaling	HeatWorkshop	False	9	5	2
+Spatial.Viewer	SpatialLab.Scaling	Oblique	False	10	24	0
+Spatial.Viewer	SpatialLab.Scaling	Opening	False	6	18	1
+Spatial.Viewer	SpatialLab.Scaling	PortAir	False	21	44	1
+Spatial.Viewer	SpatialLab.Scaling	PortConsumer	False	8	5	0
+Spatial.Viewer	SpatialLab.Scaling	MovementWork	False	1	15	0
+Spatial.Viewer	SpatialLab.Scaling	PortLink	False	17	4	0
+Spatial.Viewer	SpatialLab.Scaling	PortSolve	False	17	4	0
+Spatial.Viewer	SpatialLab.Scaling	PortProjection	False	3	0	0
+Spatial.Viewer	SpatialLab.Scaling	Sampling	False	1	0	0
+Spatial.Viewer	SpatialLab.Scaling	SandboxSeed	False	4	0	0
+Spatial.Viewer	SpatialLab.Scaling	Solve	False	2	10	0
+Spatial.Viewer	SpatialLab.Scaling	ThroughPort	False	6	5	0
+Spatial.Viewer	SpatialLab.Scaling	DirectBlocks	False	4	7	1
+Spatial.Viewer	SpatialLab.Scaling	WeatherResponse	False	5	6	0
+Spatial.Viewer	SpatialLab.Scaling	WeatherView	False	17	2	0
+Spatial.Viewer	SpatialLab.Scaling	WeatherCache	False	4	2	0
+Spatial.Viewer	SpatialLab.Scaling	WeatherRun	False	4	0	0
+Spatial.Viewer	SpatialLab.Scaling	WeatherStats	False	2	11	0
+Spatial.Viewer	SpatialLab.Scaling	WebCase	False	27	5	0
+Spatial.Viewer	SpatialLab.Scaling	WebBuild	False	24	6	0
+Spatial.Viewer	SpatialLab.Scaling	WebField	False	8	3	0
+Spatial.Viewer	SpatialLab.Scaling	BlockField	False	5	5	0
+Spatial.Viewer	SpatialLab.Scaling	WebFixtures	False	1	0	0
+Spatial.Viewer	SpatialLab.Scaling	Site	False	19	4	0
+Spatial.Viewer	SpatialLab.Scaling	Link	False	13	2	0
+Spatial.Viewer	SpatialLab.Scaling	ShortLink	False	13	2	0
+Spatial.Viewer	SpatialLab.Scaling	Stretch	False	19	5	0
+Spatial.Viewer	SpatialLab.Scaling	WebProfile	False	1	11	0
+Spatial.Viewer	SpatialLab.Scaling	WindWeb	False	28	11	0
+Spatial.Viewer	SpatialLab.Scaling	Case	False	64	22	0
+Spatial.Viewer	SpatialLab.Scaling	Limit	False	1	0	0
+Spatial.Viewer	SpatialLab.Scaling	World	False	9	17	1
+Spatial.Viewer	SpatialLab.Refinement	Direction	False	19	3	0
+Spatial.Viewer	SpatialLab.Refinement	Entry	False	27	4	1
+Spatial.Viewer	SpatialLab.Refinement	Corridor	False	13	5	0
+Spatial.Viewer	SpatialLab.Refinement	Outcome	False	0	5	4
+Spatial.Viewer	SpatialLab.Refinement	Tile	False	2	6	0
+Spatial.Viewer	SpatialLab.Refinement	Counts	False	4	21	0
+Spatial.Viewer	SpatialLab.Refinement	Step	False	47	19	0
+Spatial.Viewer	SpatialLab.Refinement	Traversal	False	8	8	0
+Spatial.Viewer	SpatialLab.Refinement	Box	False	19	5	0
+Spatial.Viewer	SpatialLab.Refinement	Scenario	False	4	3	0
+Spatial.Viewer	SpatialLab.Downstream	WindScene	True	15	8	1
+Spatial.Viewer	SpatialLab.Downstream	WindPoint	True	1	20	0
+Spatial.Viewer	SpatialLab.Downstream	Attempt	True	19	5	0
+Spatial.Viewer	SpatialLab.Downstream	WindTracks	True	9	29	0
+Spatial.Viewer	SpatialLab.Draft	Atmosphere	False	5	1	1
+Spatial.Viewer	SpatialLab.Draft	Climate	False	2	2	0
+Spatial.Viewer	SpatialLab.Draft	HeatReading	False	5	3	0
+Spatial.Viewer	SpatialLab.Draft	Fire	False	10	4	0
+Spatial.Wind	SpatialLab	HorizontalShelter	False	2	0	0
+Spatial.Wind	SpatialLab.Wind	WindAdvection	True	19	0	0
+Spatial.Wind	SpatialLab.Wind	WindCandidate	True	0	6	5
+Spatial.Wind	SpatialLab.Wind	WindBarrier	True	0	7	6
+Spatial.Wind	SpatialLab.Wind	WindProbeKind	True	0	5	4
+Spatial.Wind	SpatialLab.Wind	WindDirectionalGeometry	True	23	7	0
+Spatial.Wind	SpatialLab.Wind	WindDirectionalPolicy	True	11	1	0
+Spatial.Wind	SpatialLab.Wind	WindDirectionalSample	True	22	6	0
+Spatial.Wind	SpatialLab.Wind	WindDirectionalProbe	True	19	5	0
+Spatial.Wind	SpatialLab.Wind	WindDirectionalWork	True	1	20	0
+Spatial.Wind	SpatialLab.Wind	DirectionalObservation	False	21	6	0
+Spatial.Wind	SpatialLab.Wind	DirectionalPlan	False	25	8	0
+Spatial.Wind	SpatialLab.Wind	WindDirectional	True	21	6	1
+Spatial.Wind	SpatialLab.Wind	WindDirectionalPreparation	True	0	4	3
+Spatial.Wind	SpatialLab.Wind	WindDirectionBinding	True	0	3	2
+Spatial.Wind	SpatialLab.Wind	WindDirectionalCoverage	True	17	4	0
+Spatial.Wind	SpatialLab.Wind	WindDirectionalRegion	True	27	20	3
+Spatial.Wind	SpatialLab.Wind	WindSampling	True	0	3	2
+Spatial.Wind	SpatialLab.Wind	WindSliceResult	True	13	2	0
+Spatial.Wind	SpatialLab.Wind	WindField	True	17	3	0
+Spatial.Wind	SpatialLab.Wind	WindSampleTime	True	17	3	0
+Spatial.Wind	SpatialLab.Wind	WindRefreshCadence	True	7	5	0
+Spatial.Wind	SpatialLab.Wind	WindRegion	True	22	6	0
+Spatial.Wind	SpatialLab.Wind	WindPreparationMode	True	0	4	3
+Spatial.Wind	SpatialLab.Wind	WindPreparationWork	True	0	6	0
+Spatial.Wind	SpatialLab.Wind	WindRegionSampler	True	31	15	0
+Spatial.Wind	SpatialLab.Wind	WindShelterGeometry	True	19	5	0
+Spatial.Wind	SpatialLab.Wind	WindShelterFalloff	True	0	3	2
+Spatial.Wind	SpatialLab.Wind	WindShelterPolicy	True	17	4	0
+Spatial.Wind	SpatialLab.Wind	WindShelterState	True	0	4	3
+Spatial.Wind	SpatialLab.Wind	WindShelterEvidence	True	10	2	0
+Spatial.Wind	SpatialLab.Wind	WindShelterSample	True	19	5	0
+Spatial.Wind	SpatialLab.Wind	WindShelterInspection	True	15	3	0
+Spatial.Wind	SpatialLab.Wind	WindShelter	True	21	7	0
+Spatial.Wind	SpatialLab.Wind	WindShelterPreparation	True	0	3	2
+Spatial.Wind	SpatialLab.Wind	WindShelterWork	True	0	11	0
+Spatial.Wind	SpatialLab.Wind	WindShelterLayer	True	19	15	1
+Spatial.Wind	SpatialLab.Wind	WindRepresentation	True	0	4	3
+Spatial.Wind	SpatialLab.Wind	WindWaves	True	19	5	0
+Spatial.Wind	SpatialLab.Wind	WindSource	True	14	6	0
+Spatial.Wind	SpatialLab.Wind	WindInterpolation	True	0	3	2
+Spatial.Wind	SpatialLab.Wind	WindTextureMapping	True	15	3	0
+Spatial.Wind	SpatialLab.Wind	WindTexture	True	7	3	0
+Spatial.Wind.Sample		Program	False	5	0	0
