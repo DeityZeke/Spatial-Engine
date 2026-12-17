@@ -27,7 +27,7 @@ internal sealed class Owner
     internal readonly Pair<Nested>? N;
     internal readonly Pair<Ranked>? R;
     internal int? Slots=>N?.Capacity??R?.Capacity??Path?.Capacity??Custom?.Capacity??Fixed?.StagingCapacity;
-    readonly bool bounded;
+    readonly bool bounded,one;
     internal readonly SandboxChunks? Fixed;
     internal readonly ChunkWriter? Custom;
     internal readonly OccupancyWorld? Core;
@@ -38,6 +38,7 @@ internal sealed class Owner
         {
             case "M1":case "M4":N=new(model=="M4");break;
             case "M2":case "M3":R=new(model=="M2");break;
+            case "One":one=true;Path=new();break;
             case "C":case "Cells":case "C1":case "C2":
                 Path=new(model=="Cells"?Packing.WithoutBricks:Packing.Adaptive,
                     model=="C1"?Discovery.Bounds:model=="C2"?Discovery.Coarse:Discovery.Direct);break;
@@ -57,6 +58,7 @@ internal sealed class Owner
     {
         if(N!=null)N.Set(p,value);
         else if(R!=null)R.Set(p,value);
+        else if(one)Path!.SetOne(p,value);
         else if(Path!=null)Path.Set(p,value);
         else if (Custom!=null) Custom.Set(p,value);
         else if (Fixed!=null) Fixed.Set(p,value);
@@ -73,7 +75,7 @@ internal sealed class Owner
     {
         if(N!=null)return new(default,null,nested:publish?N.Publish():N.Acquire());
         if(R!=null)return new(default,null,ranked:publish?R.Publish():R.Acquire());
-        if(Path!=null)return new(default,null,publish?Path.Publish():Path.Acquire());
+        if(Path!=null)return new(default,null,publish?(one?Path.PublishOne():Path.Publish()):Path.Acquire());
         if(Custom!=null){
             var v=publish?Custom.Publish():Custom.Acquire();
             if(publish&&bounded&&Custom.Capacity>64)Custom.TrimIdleForMeasurement();
@@ -95,6 +97,7 @@ static partial class Program
     static void Register(string id)
     {
         switch(id){
+            case "changes":Singles();break;
             case "matrix":Matrix(false);break;
             case "scale":Matrix(true);break;
             case "memory":Memory();break;
