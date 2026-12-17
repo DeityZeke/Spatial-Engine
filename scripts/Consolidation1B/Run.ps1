@@ -48,6 +48,8 @@ function Invoke-Bounded([string]$Name,[string]$Exe,[string[]]$Arguments,[int]$Se
     $state='launched';$peak=0L
     Write-Output "BEGIN $Name"
     $p=Start-Process -FilePath $Exe -ArgumentList $line -PassThru -WindowStyle Hidden -RedirectStandardOutput "$dest/$Name.log" -RedirectStandardError "$dest/$Name.err"
+    # Retain the native handle before the worker exits on Windows PowerShell.
+    $null=$p.Handle
     while(!$p.WaitForExit(200)){
         $p.Refresh()
         if(!$p.HasExited){$peak=[Math]::Max([long]$peak,[long]$p.PeakWorkingSet64)}
