@@ -1,0 +1,12 @@
+controls pre-transfer detail
+dotnet : Unhandled exception. System.InvalidOperationException: Retained diagnostic failures
+At line:5 char:112
++ ... | Out-Null; dotnet $bin $out portAccuracy *> "$out/portAccuracy.log"; ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...nostic failures:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at Program.PortAccuracy() in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\PortAccuracy.cs:line 117
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 121

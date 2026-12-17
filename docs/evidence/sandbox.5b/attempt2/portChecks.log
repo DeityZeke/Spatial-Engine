@@ -1,0 +1,14 @@
+dotnet : Unhandled exception. System.NotSupportedException: This profile does not support that region depth and
+authority.
+At line:5 char:110
++ ... | Out-Null; dotnet $bin $out portChecks *> "$out/portChecks.log"; Get ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep... and authority.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+   at SpatialLab.OccupancyWorld.StageRegion(CellAddress address, OccupancyAuthority authority) in D:\MEGA\Godot
+Projects\Spatial Engine\src\Spatial.Core\OccupancyWorld.cs:line 80
+   at Program.PortChecks() in D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\PortChecks.cs:line
+95
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial
+Engine\examples\Spatial.Scaling.Sample\Program.cs:line 120

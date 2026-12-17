@@ -86,3 +86,15 @@ dotnet build tools/Spatial.Viewer -c Debug -p:Optimize=true
 4. **Pulse** supports 1, 2 and 4 m in T0/T1. **Wall** uses insulated solids. **Seam** is a separate periodic 4 m to 1 m control with a shared 0.1 s step and at most 5 m/s. **Play** schedules one 0.1 s advance when due. **+ 0.1 s** steps manually. Pause before stepping to compare exact times.
 
 [Eight replay captures and results](Sandbox.5A.md#laboratory-and-verification) · [Frozen plan](Sandbox.5A-plan.md). This experiment uses internal APIs. The public conduction example above is unchanged.
+
+## Independent air and heat grids
+
+Choose **Advection → Independent grids** on the home screen. After the viewer build above, launch directly with the following command.
+
+```powershell
+& 'D:/Program Files/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe' --path tools/Spatial.Viewer -- --thermal --advection --opening
+```
+
+Select **Play** or advance in 0.2 s increments. The first second heats a closed channel. The next step opens the 1 m aperture. At 5 s the next step reverses the two ports. At 9 s forcing stops and the opening closes. Use **Reset** to replay.
+
+The top slice outlines 4 m and 1 m air volumes. Color exaggerates the small signed outward rate imbalance at each heat cell. The lower slice shows 1 m heat cells on a fixed 20–40 °C scale, including the probe just east of the opening. Its readout compares with the synchronized dense air control. The signed aperture rate is positive to the right. This closed-start demonstration differs from the open-start quantitative pulse. [Results and captures](Sandbox.5B.md#laboratory-and-verification)

@@ -1,0 +1,22 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Release\net11.0\Spatial.Reference.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Release\net11.0\Spatial.Wind.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Release\net11.0\Spatial.Thermal.dll
+  Spatial.Occupancy.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Occupancy.Sample\bin\Release\net11.0\Spatial.Occupancy.Sample.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Release\net11.0\Spatial.Flow.dll
+  Spatial.Refinement.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Refinement.Sample\bin\Release\net11.0\Spatial.Refinement.Sample.dll
+  Spatial.Thermal.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Thermal.Sample\bin\Release\net11.0\Spatial.Thermal.Sample.dll
+  Spatial.Wind.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Wind.Sample\bin\Release\net11.0\Spatial.Wind.Sample.dll
+  Spatial.Flow.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Flow.Sample\bin\Release\net11.0\Spatial.Flow.Sample.dll
+  Spatial.Downstream.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Downstream.Sample\bin\Release\net11.0\Spatial.Downstream.Sample.dll
+  Spatial.Tests -> D:\MEGA\Godot Projects\Spatial Engine\tests\Spatial.Tests\bin\Release\net11.0\Spatial.Tests.dll
+  Spatial.Scaling.Sample -> D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\bin\Release\net11.0\Spatial.Scaling.Sample.dll
+  Spatial.Benchmarks -> D:\MEGA\Godot Projects\Spatial Engine\benchmarks\Spatial.Benchmarks\bin\Release\net11.0\Spatial.Benchmarks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.29
