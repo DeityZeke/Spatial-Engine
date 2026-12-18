@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpatialLab · EF.2C pressure replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101923;color:#e3edf2;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:30px}small,footer,p{color:#afc1ce}h1{font-size:clamp(22px,4vw,35px);margin:4px 0}
+small{letter-spacing:.14em;font-weight:600}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0 18px}
+section{background:#162431;border:1px solid #314556;border-radius:10px;padding:20px;margin:16px 0}
+select{color:inherit;background:#203749;border:1px solid #536678;padding:6px;border-radius:6px;font:inherit}
+header,.tools{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+label{white-space:nowrap}#legend{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
+canvas,input[type=range]{width:100%;display:block;cursor:crosshair}canvas{height:300px}input{accent-color:#77deca}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:8px;border-bottom:1px solid #314556;white-space:nowrap}
+th{color:#afc1ce;font-weight:500}td:first-child,th:first-child{text-align:left}strong,.win{color:#77deca}#read{min-height:28px}
+footer{font-size:13px}a{color:#97d5fa}@media(max-width:600px){main,section{padding:10px}}
+</style>
+<main>
+<header><div><small>SPATIALLAB &nbsp; / &nbsp; EF.2C</small><h1>Pressure work over time</h1></div>
+<select id="scene" aria-label="Replay">
+<option value="original">Original · 180 s</option><option value="impulse">Impulses · 75 s</option>
+<option value="grid2">0.500 m · 12 s</option><option value="grid4">0.250 m · 12 s</option><option value="grid8">0.125 m · 12 s</option>
+</select></header>
+<p>Inspect the cost of establishing circulation, changing an opening and letting the field decay.</p>
+<section>
+<div class="tools"><h2 id="title"></h2>
+<select id="metric" aria-label="Graph quantity"><option value="7">Pressure iterations</option><option value="8">Stopping tests</option>
+<option value="9">Initial residual · log₁₀ /s</option><option value="11">Final divergence · log₁₀ /s</option><option value="12">Initial cells above 10⁻⁵/s · %</option></select></div>
+<div id="legend"></div>
+<canvas id="chart" aria-label="Replay time series. Use the slider below to inspect individual samples."></canvas>
+<input type="range" min="0" value="350" id="slider" aria-label="Step">
+<div id="read"></div>
+<footer>Top strips show heater activity in orange and opening width in blue. Dashed lines mark edits or impulses. Times denote the start of each step. Log plots floor zero at −15. Fast coincides with Previous.</footer>
+</section>
+<section><h2>Complete replay and pressure cost</h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Total ms</th><th>Change</th><th>Pressure ms</th><th>ms / sim s</th><th>Iter / step</th><th>ns / cell · iter</th><th>Added KiB</th></tr></thead><tbody id="body"></tbody></table></div>
+<p>Green changes cleared the 5% improvement screen in all three default workers and the pinned run. Values are medians across default processes. Pressure time is included in total time.</p>
+<footer>PCG includes multiple vector passes per iteration. Per-cell time divides the entire pressure interval by cells × iterations. Construction bytes include extra stencil storage. <a href="summary.csv">Summary</a> · <a href="quality.csv">Quality</a> · <a href="trace.csv">Steps</a></footer>
+</section>
+</main>
+<script>
+const summary=__SUMMARY__;
+const lines=`__TRACE__`.split(/\r?\n/).slice(1);
+const $=s=>document.getElementById(s),scene=$('scene'),slider=$('slider'),metric=$('metric'),chart=$('chart');
+const colors={Previous:'#79d9ff',Zero:'#ffae70',Fast:'#c2f696',Check4:'#f59bb7',Tuned:'#54e0c4',PCG:'#c3afff'};
+let rows,series,dt,cells;
+for(const [key,color] of Object.entries(colors)){
+  $('legend').insertAdjacentHTML('beforeend','<label style="color:'+color+'"><input type="checkbox" id="'+key+'" '+(key==='Fast'?'':'checked')+'>'+key+' <b id="v'+key+'"></b></label>');
+  $(key).onchange=draw;
+}
+function change(){
+  rows=summary.filter(r=>r.scene===scene.value);
+  series=Object.fromEntries(rows.map(r=>[r.mode,[]]));
+  for(const line of lines){
+    if(!line.startsWith(scene.value+','))continue;
+    const f=line.split(',');series[f[1]].push(f.map(Number));
+  }
+  dt=scene.value==='grid8'?.05:.1;
+  cells=({grid2:240,grid8:15360})[scene.value]||1920;
+  slider.max=series.Previous.length-1;
+  slider.value=scene.value==='original'?350:scene.value==='impulse'?317:3/dt;
+  $('title').textContent=cells.toLocaleString()+' cells  ·  '+dt+' s timestep';
+  $('body').innerHTML=rows.map(r=>'<tr><td style="color:'+colors[r.mode]+'">'+r.mode+'</td><td>'+r.ms.toFixed(2)+'</td><td class="'+(r.win?'win':'')+'">'+r.deltaPct.toFixed(1)+'%</td><td>'+r.pressureMs.toFixed(2)+'</td><td>'+r.msPerSimSecond.toFixed(2)+'</td><td>'+r.perStep.toFixed(1)+'</td><td>'+r.nsPerCellIter.toFixed(2)+'</td><td>'+(r.addedB/1024).toFixed(1)+'</td></tr>').join('');
+  draw();
+}
+function draw(){
+  const w=chart.clientWidth,h=chart.clientHeight,d=devicePixelRatio||1;
+  chart.width=w*d;chart.height=h*d;
+  const ctx=chart.getContext('2d');ctx.scale(d,d);
+  const count=series.Previous.length,index=+slider.value,m=+metric.value;
+  const log=m===9||m===11;
+  const val=f=>log?Math.log10(Math.max(1e-15,f[m])):m===12?100*f[m]/cells:f[m];
+  const shown=Object.keys(colors).filter(k=>$(k).checked);
+  const max=log?5:Math.ceil(Math.max(1,...shown.map(k=>Math.max(...series[k].map(val))))/5)*5;
+  const min=log?-15:0;
+  const x=i=>46+(w-68)*i/count,y=v=>h-32-(h-74)*(v-min)/(max-min);
+  function line(a,b,c,d,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+  ctx.fillStyle='#afc1ce';ctx.font='12px system-ui';ctx.textAlign='right';
+  for(let i=0;i<=5;i++){let v=min+i*(max-min)/5;line(46,y(v),w-22,y(v),'#35485a');ctx.fillText(v.toFixed(0),39,y(v)+4)}
+  ctx.textAlign='center';
+  for(let i=0;i<=5;i++)ctx.fillText(+(dt*count*i/5).toFixed(2)+'s',x(count*i/5),h-10);
+  series.Previous.forEach((f,i)=>{
+    if(f[4]){ctx.fillStyle='#ffae70';ctx.fillRect(x(i),5,x(i+1)-x(i)+.5,6)}
+    if(f[3]){ctx.fillStyle='#79d9ff';ctx.fillRect(x(i),26-5*f[3],x(i+1)-x(i)+.5,5*f[3])}
+    if(f[6]||f[5]){ctx.setLineDash([3,4]);line(x(i),29,x(i),h-32,'#acbfcb');ctx.setLineDash([])}
+  });
+  for(const k of Object.keys(colors))$('v'+k).textContent=val(series[k][index]).toFixed(log||m===12?1:0);
+  for(const k of shown){
+    ctx.lineWidth=1.6;ctx.strokeStyle=colors[k];ctx.beginPath();
+    series[k].forEach((f,i)=>ctx.lineTo(x(i),y(val(f))));ctx.stroke();
+  }
+  line(x(index),29,x(index),h-32,'#fff');
+  const f=series.Previous[index];
+  $('read').textContent=(index*dt).toFixed(2)+' s  ·  '+['sealed','half open','fully open'][f[3]]+'  ·  '+f[4]+' W'+(f[5]?'  ·  impulse '+f[5]+' m/s':'');
+}
+chart.onpointermove=e=>{slider.value=Math.round((e.offsetX-46)/(chart.clientWidth-68)*series.Previous.length);draw()};
+slider.oninput=metric.onchange=window.onresize=draw;scene.onchange=change;change();
+</script></html>
