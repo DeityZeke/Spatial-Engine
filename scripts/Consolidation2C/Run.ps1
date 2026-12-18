@@ -17,7 +17,7 @@ $groups=[ordered]@{
     Quick=@('proof')
     Standard=@('exterior','blocks','extent','support')
     Extended=@('publication','wind')
-    Research=@('memory','joint')
+    Research=@('steady','memory','joint')
     Visual=@('visual')
 }
 $all=@($groups.Values|ForEach-Object {$_}) + @('confirm')

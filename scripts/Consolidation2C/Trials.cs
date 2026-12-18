@@ -18,6 +18,7 @@ static partial class Program
             case "support":Support();break;
             case "memory":Memory();break;
             case "joint":Paced();break;
+            case "steady":Steady();break;
             case "publication":Readers();break;
             case "wind":Wind();break;
             case "confirm":
