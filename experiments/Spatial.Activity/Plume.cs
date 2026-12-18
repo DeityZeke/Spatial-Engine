@@ -8,13 +8,15 @@ public sealed class Trace
 {
     public readonly List<Cell> Queries=[];
     public int Ceiling;
+    public readonly List<Cell> Modified=[],Fading=[],Native=[];
+    public readonly HashSet<Cell> Endpoints=[];
     public readonly List<Cell> New=[],Removed=[],Arrivals=[];
     public readonly List<(Cell From,Cell To)> Faces=[];
-    internal void Clear(){Queries.Clear();Ceiling=0;New.Clear();Removed.Clear();Arrivals.Clear();Faces.Clear();}
+    internal void Clear(){Modified.Clear();Fading.Clear();Native.Clear();Endpoints.Clear();Queries.Clear();Ceiling=0;New.Clear();Removed.Clear();Arrivals.Clear();Faces.Clear();}
 }
 
 /// <summary>Sealed support. Unknown faces block transport. Prescribed inputs use upwind donor values.</summary>
-public sealed class Plume
+public sealed partial class Plume
 {
     readonly Dictionary<Cell,Brick> pages=[];
     readonly List<(Cell Key,Brick Page)> live=[];
@@ -42,7 +44,10 @@ public sealed class Plume
         Domain=domain;e=edge;condense=adaptive;this.scan=scan;h=1d/domain.Scale;
     }
 
-    public Observation Publish()=>cached??=new(Domain,e,Revision,pages);
+    public Publication Publishing {get;init;}
+    Dictionary<Cell,int>? indices;
+    public Observation Publish()=>cached??=Copy();
+    public Observation Copy()=>new(Domain,e,Revision,pages,Publishing,ref indices);
     void Changed(){Revision++;cached=null;}
     public void Set(int id,Cell p,double rate)
     {
@@ -53,7 +58,7 @@ public sealed class Plume
     Brick Allocate(Cell key)
     {
         var b=new Brick(e);
-        pages.Add(key,b); live.Add((key,b));Starts++;
+        indices=null;pages.Add(key,b); live.Add((key,b));Starts++;
         Peak=Math.Max(Peak,Blocks);
         Diagnostics?.New.Add(key);
         return b;
@@ -79,6 +84,7 @@ public sealed class Plume
         for(int i=0;i<b.Delta.Length;i++)
             if(b.Get(i)>0&&next.State(p.At(i,e))==PointOccupancy.Nonresident)
                 throw new ArgumentException("Loss of coverage");
+        InvalidateSupport();air=0;
         Domain=next;
         foreach(var (p,b) in live)
         {
@@ -96,10 +102,10 @@ public sealed class Plume
             var (p,b)=live[j];
             if(b.Count==0)
             {
-                pages.Remove(p);live[j]=live[^1];live.RemoveAt(live.Count-1);
+                indices=null;pages.Remove(p);live[j]=live[^1];live.RemoveAt(live.Count-1);
                 Stops++;Diagnostics?.Removed.Add(p);
             }
-            else if(condense&&b.Compress())Collapses++;
+            else if(condense&&b.Data.Length==b.Delta.Length&&b.Compress())Collapses++;
         }
     }
 
@@ -132,11 +138,6 @@ public sealed class Plume
         return new(Rise:1.5);
     }
 
-    PointOccupancy Query(Cell p,bool ceiling=false)
-    {
-        if(Diagnostics is {} t){t.Queries.Add(p);if(ceiling)t.Ceiling++;}
-        return Domain.State(p);
-    }
     void Send(Cell p,Brick a,int i)
     {
         double inv=1/(h*h*h),c=a.Get(i)*inv;
@@ -146,7 +147,7 @@ public sealed class Plume
         {
             var q=p.Move(axis,sign);
             Inspections++;
-            if(Query(q)!=PointOccupancy.Empty)continue;
+            if(!Open(q))continue;
             bool local=p.Key(e)==q.Key(e);
             Brick? b=local?a:pages.GetValueOrDefault(q.Key(e));
             int k=q.Offset(e);
@@ -156,7 +157,7 @@ public sealed class Plume
             if(axis==1)flux=(sign>0?flow.Rise*c/(1+d/1.5):0)+.09*(c-d)/h;
             else
             {
-                bool lid=Query(p.Move(1,1),true)!=PointOccupancy.Empty||Query(q.Move(1,1),true)!=PointOccupancy.Empty;
+                bool lid=!Open(p.Move(1,1),true)||!Open(q.Move(1,1),true);
                 flux=(lid?.22:.035+.15*Math.Min(1,(c+d)*.25))*(c-d)/h;
             }
             if(Provider!=null&&axis!=2)
@@ -169,10 +170,12 @@ public sealed class Plume
             if(moved==0)continue;
             b??=Allocate(q.Key(e));
             a.Delta[i]-=moved;b.Delta[k]+=moved;Transfers++;
+            if(Application!=Execution.Full&&e==4){a.Changed|=1UL<<i;b.Changed|=1UL<<k;}
             if(!local)Crossings++;
             if(Diagnostics is {} trace)
             {
                 if(d==0)trace.Arrivals.Add(q);
+                trace.Endpoints.Add(p);trace.Endpoints.Add(q);
                 trace.Faces.Add(moved>0?(p,q):(q,p));
             }
         }
@@ -186,10 +189,12 @@ public sealed class Plume
         Seconds+=Dt;
         if(Blocks==0&&sources.Count==0)return;
         Changed();
+        if(Domain.Geometry!=null&&Access!=Acquisition.Point)reader??=new(Domain.Geometry,Access);
         int frozen=Blocks;
-        for(int j=0;j<frozen;j++)
+        for(int j=0;Transport&&j<frozen;j++)
         {
             var (p,b)=live[j];
+            PrepareSupport(p,b);
             if(scan)
             {
                 for(int i=0;i<b.Delta.Length;i++)
@@ -203,23 +208,14 @@ public sealed class Plume
             }
         }
         double keep=Math.Exp(-Decay*Dt);
-        foreach(var (_,b) in live)
-        {
-            if(b.Data.Length!=b.Delta.Length){b.Expand();Refinements++;}
-            for(int i=0;i<b.Data.Length;i++)
-            {
-                double m=b.Data[i]+b.Delta[i];b.Delta[i]=0;
-                if(m==0&&b.Data[i]==0)continue;
-                b.Store(i,m*keep);Dissipated+=m-b.Data[i];
-            }
-        }
+        foreach(var (key,b) in live)Apply(key,b,keep);
         double deposit=Decay*Dt<1e-6?Dt*(1-Decay*Dt/2+Decay*Dt*Decay*Dt/6):(1-keep)/Decay;
         for(int j=0;j<sources.Count;j++)
         {
             var (p,rate)=sources.Values[j];
             var b=Ensure(p);int i=p.Offset(e);
             Issued+=rate*Dt;Dissipated+=rate*(Dt-deposit);
-            b.Store(i,b.Data[i]+rate*deposit);
+            b.Expand();b.Store(i,b.Data[i]+rate*deposit);Diagnostics?.Modified.Add(p);
         }
         Finish();
     }
