@@ -464,6 +464,7 @@
 "scripts/Consolidation2E/Run.ps1","90",""
 "scripts/Consolidation2E/Verify.ps1","20",""
 "scripts/Consolidation2F/Build.ps1","26",""
+"scripts/Consolidation2F/Check.ps1","34",""
 "scripts/Consolidation2F/Inventory.ps1","84",""
 "scripts/Consolidation2F/Labs.ps1","38",""
 "scripts/Consolidation2F/Public.cs","23",""
