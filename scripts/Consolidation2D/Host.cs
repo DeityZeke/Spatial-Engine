@@ -16,6 +16,11 @@ static partial class Program
             case "workshop":Workshop();break;
             case "density":Density();break;
             case "operation":Operation();break;
+            case "publish":Publish();break;
+            case "memory":Memory();break;
+            case "paced":Paced();break;
+            case "tail":Tail();break;
+            case "secondary":Secondary();break;
             default:throw new ArgumentException(id);
         }
     }
