@@ -731,7 +731,7 @@ endobj
 << /Type /Page /Parent 62 0 R /MediaBox [0 0 612 792] /Contents 74 0 R /Resources << /Font << /R 75 0 R /B 76 0 R >> >> >>
 endobj
 74 0 obj
-<< /Length 4436 >>
+<< /Length 4437 >>
 stream
 BT /B 10 Tf 0.03 0.39 0.42 rg 52 739 Td (SPATIALLAB     /     DESIGN PRINCIPLES                                     17 DEC 2026) Tj ET
 BT /B 24 Tf 0.08 0.17 0.25 rg 52 704 Td (Spatial identity and field ownership) Tj ET
@@ -771,7 +771,7 @@ BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (Distinguish live information, reusable 
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 131 Td (repeated activation, long sleep and many independent regions before choosing a reclamation) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 118 Td (policy.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.6    /    Extended edition                                                    11) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.14    /    Extended edition                                                    11) Tj ET
 endstream
 endobj
 75 0 obj
@@ -784,46 +784,45 @@ endobj
 << /Type /Page /Parent 62 0 R /MediaBox [0 0 612 792] /Contents 78 0 R /Resources << /Font << /R 75 0 R /B 76 0 R >> >> >>
 endobj
 78 0 obj
-<< /Length 4283 >>
+<< /Length 4151 >>
 stream
 BT /B 10 Tf 0.03 0.39 0.42 rg 52 739 Td (SPATIALLAB     /     DESIGN PRINCIPLES                                     17 DEC 2026) Tj ET
 BT /B 24 Tf 0.08 0.17 0.25 rg 52 704 Td (Reactive worlds and moving domains) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 667 Td (Purpose) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 651 Td (Support a lightweight, persistent, reactive world in which independent systems produce complex,) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 638 Td (believable outcomes together. Use the simplest model that reproduces the important observable) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 625 Td (effects of physics at substantially reduced cost. Measure both cost and fidelity.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 602 Td (Acceptance) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 586 Td (Protect structure, state integrity and causal order. Set behavioral, temporal, visual and) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 573 Td (numerical accuracy for each consumer. Where useful compare a conventional gameplay) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 560 Td (approximation, the proposed model and a higher-fidelity physical or numerical reference on) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 547 Td (matched scenes.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 524 Td (Influence) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 508 Td (Let consumers read relevant spatial properties without knowing the producer. Wind can bend) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 495 Td (smoke. A conserved exchange also requires named donors, receivers, amounts, time and compatible) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 482 Td (boundaries. Avoid counting the same movement twice. Keep separate clocks and publications.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 459 Td (Identity) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 443 Td (A pointID remains a stable local address in its domain. Logical volume identity, backing) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 430 Td (storage and moving content have separate lifetimes. A volume can overlap different world) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 417 Td (addresses over time. A transform can move local voxel geometry without rewriting those voxels) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 404 Td (globally.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 381 Td (Motion) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 365 Td (Support static, expanding, contracting, translating, rotating and deforming volumes as research) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 352 Td (cases. Test splits, merges and nested independent domains. Treat coordinate parenting, overlap,) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 339 Td (ownership and physical attachment separately.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 316 Td (Queries) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 300 Td (Publish broad-phase bounds and transform with the geometry version. Find candidate domains in) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 287 Td (world space and sample in local coordinates. Transform directions as well as positions and) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 274 Td (account for changing gravity-relative orientation. Test edits, entry, exit and separation with) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 261 Td (held readers.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 238 Td (Transfers) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 222 Td (Define the transfer surface, frame, ownership transition and time for cross-domain exchange.) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 209 Td (Publish coherent revisions. Distinguish a mixed reservoir, an ordered segment, a moving) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (distribution, a geometric domain and a propagating wind disturbance.) Tj ET
-BT /B 12 Tf 0.03 0.39 0.42 rg 52 173 Td (Integrated test) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (A moving ship has local voxel rooms, heat and smoke, a damaged hull admitting water, a chimney) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (discharging into exterior wind and weather, and nested cargo or vehicles. Require independent) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 131 Td (state and observable continuity across domain boundaries.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.6    /    Extended edition                                                    12) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 667 Td (Simplest sufficient model) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 651 Td (Start from the observable behavior and a competent simple control. Add simulation detail,) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 638 Td (precision or storage only for demonstrated value. Test the complete cost and credibility of the) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 625 Td (result in a persistent, reactive world.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 602 Td (Behavioral fidelity) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 586 Td (Protect structure, state integrity and causal order. Define visual, temporal and numerical) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 573 Td (tolerances for each consumer. Label gameplay approximations. Require conservation and) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 560 Td (independent checks whenever the model claims them.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 537 Td (Independent ownership) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 521 Td (Each consumer owns its intrinsic behavior, state, resolution, storage, cadence and publication.) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 508 Td (Request only sufficient committed observations. Define absence, zero, missing support and stale) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 495 Td (input. Exchange requires compatible boundaries and ledgers.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 472 Td (Identity) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 456 Td (A pointID remains a stable local address in its domain. Logical volume identity, backing) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 443 Td (storage and moving content have separate lifetimes. A volume can overlap different world) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 430 Td (addresses over time. A transform can move local voxel geometry without rewriting those voxels) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 417 Td (globally.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 394 Td (Motion) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 378 Td (Support static, expanding, contracting, translating, rotating and deforming volumes as research) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 365 Td (cases. Test splits, merges and nested independent domains. Treat coordinate parenting, overlap,) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 352 Td (ownership and physical attachment separately.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 329 Td (Queries) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 313 Td (Publish broad-phase bounds and transform with the geometry version. Find candidate domains in) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 300 Td (world space and sample in local coordinates. Transform directions as well as positions and) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 287 Td (account for changing gravity-relative orientation. Test edits, entry, exit and separation with) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 274 Td (held readers.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 251 Td (Transfers) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 235 Td (Define the transfer surface, frame, ownership transition and time for cross-domain exchange.) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 222 Td (Publish coherent revisions. Distinguish a mixed reservoir, an ordered segment, a moving) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 209 Td (distribution, a geometric domain and a propagating wind disturbance.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 186 Td (Integrated test) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 170 Td (A moving ship has local voxel rooms, heat and smoke, a damaged hull admitting water, a chimney) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (discharging into exterior wind and weather, and nested cargo or vehicles. Require independent) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (state and observable continuity across domain boundaries.) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.14    /    Extended edition                                                    12) Tj ET
 endstream
 endobj
 xref
@@ -832,12 +831,12 @@ xref
 73 6
 0000070212 00000 n 
 0000070351 00000 n 
-0000074839 00000 n 
-0000074910 00000 n 
-0000074986 00000 n 
-0000075125 00000 n 
+0000074840 00000 n 
+0000074911 00000 n 
+0000074987 00000 n 
+0000075126 00000 n 
 trailer
 << /Size 79 /Root 49 0 R /Prev 68400 >>
 startxref
-79460
+79329
 %%EOF

@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.13 · 2026-12-17
+**Revision:** 1.14 · 2026-12-17
 
-**Status** · Maintained principles through [Consolidation.2A](docs/Consolidation.2A.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+**Status** · Maintained principles through [Consolidation.2B](docs/Consolidation.2B.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
 
 **Ordinary ownership.** [Spatial.Core.Next](docs/Consolidation.2A-Architecture.md) is a candidate pending review. Prefer one immutable view per consumer operation. Require explicit coverage and preserve evidence on incomplete results. Prefer direct region replacement for aligned edits and native batches for irregular terrain. Retain separate Uniform authority for inherited regions. Treat physical traversal budgets and historical logical inspection contracts separately. Carry [independent binary and compatibility limits](docs/Consolidation.2A-Compatibility.md) into module review.
 
@@ -272,11 +272,11 @@ The section above supplies page 11 of the [maintained principles](SpatialLab-Des
 
 ### 6.2.2 Reactive worlds and moving domains
 
-**Purpose.** Support a lightweight, persistent, reactive world in which independent systems produce complex, believable outcomes together. Use the simplest model that reproduces the important observable effects of physics at substantially reduced cost. Measure both cost and fidelity.
+**Simplest sufficient model.** Start from the observable behavior and a competent simple control. Add simulation detail, precision or storage only for demonstrated value. Test the complete cost and credibility of the result in a persistent, reactive world.
 
-**Acceptance.** Protect structure, state integrity and causal order. Set behavioral, temporal, visual and numerical accuracy for each consumer. Where useful compare a conventional gameplay approximation, the proposed model and a higher-fidelity physical or numerical reference on matched scenes.
+**Behavioral fidelity.** Protect structure, state integrity and causal order. Define visual, temporal and numerical tolerances for each consumer. Label gameplay approximations. Require conservation and independent checks whenever the model claims them.
 
-**Influence.** Let consumers read relevant spatial properties without knowing the producer. Wind can bend smoke. A conserved exchange also requires named donors, receivers, amounts, time and compatible boundaries. Avoid counting the same movement twice. Keep separate clocks and publications.
+**Independent ownership.** Each consumer owns its intrinsic behavior, state, resolution, storage, cadence and publication. Request only sufficient committed observations. Define absence, zero, missing support and stale input. Exchange requires compatible boundaries and ledgers.
 
 **Identity.** A pointID remains a stable local address in its domain. Logical volume identity, backing storage and moving content have separate lifetimes. A volume can overlap different world addresses over time. A transform can move local voxel geometry without rewriting those voxels globally.
 
@@ -307,6 +307,10 @@ These are user-supplied inspirations for original experiments. They imply no kno
 Candidate causal chains include fire spreading as vegetation dries in wind, heat melting ice into water, electricity interacting with conductive water, smoke escaping in wind or attenuating light, rain increasing wetness outside shelter and fire driving upward air movement. Measure delay, consistency after edits, resource use and discrepancy from the intended outcome. Preserve separate authority for material properties and interacting fields.
 
 ### 6.2.3 Environmental observations and transport
+
+**Optional external influence.** The receiver can operate without optional providers and owns the meaning of a reading. A provider can be analytical, scripted or simulated. Record its identity, version, support and age when relevant. Reject missing required evidence. On optional withdrawal resume declared intrinsic behavior. Removing an emitter ends its contribution. It does not erase accumulated heat or smoke.
+
+**Proof before skipping.** Test an inactive region against all ways it can receive or retain state. A closed roof can leave an exterior plume. A steady inventory can hide through-flow. [2B](docs/Consolidation.2B-Ownership.md) demonstrates separate rates, explicit source registration and independent public clients. [Measured limits](docs/Consolidation.2B-Performance.md) distinguish a cheaper observation policy from exact work elimination.
 
 [Sandbox.6D](docs/Sandbox.6D.md) exercised four different relationships. A source registered independent watts and smoke units per second. A published Celsius reading changed the smoke owner's intrinsic rise. Shared-face transfers withdrew and deposited the same smoke quantity. A separate carrier correction balanced air volumes. None required joint mutable simulation state. The two energy and quantity ledgers belong to their respective owners. Never count a temperature sample as transferred heat.
 
