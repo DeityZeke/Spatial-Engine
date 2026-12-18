@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"preflight1","ok","0","bf0e47b2acbb9d6eb7043bb5bd547993b455afce","175255552","1.1895592","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""preflight"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1f\preflight/preflight1.jsonl"""

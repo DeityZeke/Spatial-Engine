@@ -1,0 +1,3 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"release1","ok","0","9fba88503058f3430f582806171b97b6a97e7fb7","29204480","0.3811621","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""release"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1f\release/release1.jsonl"""
+"release2","ok","0","9fba88503058f3430f582806171b97b6a97e7fb7","0","0.2112218","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""release"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1f\release/release2.jsonl"""

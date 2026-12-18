@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"client1","ok","0","bf0e47b2acbb9d6eb7043bb5bd547993b455afce","0","0.2078799","dotnet ""experiments/Ordinary.Sample/bin/Release/net11.0/Ordinary.Sample.dll"""

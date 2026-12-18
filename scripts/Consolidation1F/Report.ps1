@@ -51,7 +51,7 @@ $report=@(
     }
 )
 $report|Export-Csv "$Dest/screens.csv" -NoTypeInformation -Encoding utf8
-if(Test-Path "$Source/visual/headless.json"){
+if(Test-Path "$Source/Visual/headless.json"){
     if((Get-FileHash "$Source/visual/headless.json").Hash -ne (Get-FileHash "$Source/visual/rendered.json").Hash){throw 'Visual replay mismatch'}
 }
 if(Test-Path "$Source/controls/controls.json"){

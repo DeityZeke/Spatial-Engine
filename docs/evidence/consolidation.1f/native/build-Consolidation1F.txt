@@ -1,0 +1,18 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Release\net11.0\Spatial.Wind.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Release\net11.0\Spatial.Reference.dll
+  Spatial.Micro -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Spatial.Micro\bin\Release\net11.0\Spatial.Micro.dll
+  Spatial.Smoke -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Smoke\bin\Release\net11.0\Spatial.Smoke.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Release\net11.0\Spatial.Flow.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Release\net11.0\Spatial.Thermal.dll
+  Spatial.Ordinary -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Spatial.Ordinary\bin\Release\net11.0\Spatial.Ordinary.dll
+  Spatial.Hybrids -> D:\MEGA\Godot Projects\Spatial Engine\experiments\Spatial.Hybrids\bin\Release\net11.0\Spatial.Hybrids.dll
+  Experiment -> D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F\bin\Release\net11.0\Spatial.Benchmarks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.06

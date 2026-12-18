@@ -1,0 +1,4 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"caps1","ok","0","02548bb02ea7097146963b5c8523b6804624894f","132587520","6.6057889","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""caps"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1f\caps/caps1.jsonl"""
+"caps2","ok","0","02548bb02ea7097146963b5c8523b6804624894f","132603904","6.4447611","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""caps"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1f\caps/caps2.jsonl"""
+"caps3","ok","0","02548bb02ea7097146963b5c8523b6804624894f","132624384","6.4768712","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""caps"" ""3"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1f\caps/caps3.jsonl"""
