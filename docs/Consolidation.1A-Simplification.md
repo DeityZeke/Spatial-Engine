@@ -12,6 +12,8 @@
 
 **[1E follow-up](Consolidation.1E-Components.md).** Avoid retained bulk staging on ordinary writers when growth is rare. Eliminate per-cell expansion for compatible logical masks, repeated row decoding on complete output and global discovery scans on membership-neutral changes. Keep fallback merges, unknown evidence and prefix behavior. M4 saves live bytes but its experimental adapter allocates extra scratch. Remove that cost before considering integrated use. No cleanup implemented in production.
 
+**[1F follow-up](Consolidation.1F-Decision.md).** One sorted directory with adaptive payload covers the measured persistent ordinary use. Preserve dedicated native point and fixed scan controls. Keep optional acceleration separate. Prefer a direct material word at the consumer boundary. Bound temporary staging and verify dictionary retirement independently. The forced-dense switch, restricted M4 and redundant scratch serve experiments only. No archive or public deprecation.
+
 ## Ten simpler approaches to test first
 
 Ranked by concrete work exposed, ability to isolate a single change and cost of disproving the idea. Several were considered individually. Their application to a different owner or combination is the open question. These are predictions. The last column describes a future stop test. No optimization ran here.

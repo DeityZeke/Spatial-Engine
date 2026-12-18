@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -83,11 +83,19 @@ Reproduce [6B](Sandbox.6B.md) from C3 at 1,024 s. Pulse a single .25 m roof tile
 
 Name fastest, lowest-memory and simplest adequate options per workload. Identify a general default, justified specializations, experimental paths and archival candidates. Mark superseded interfaces and preserve recoverable runnable snapshots, historical tests, data and commands. Separate production libraries, optional modules, experiments and benchmarks. Require demonstrated common needs from multiple consumers before proposing a universal framework.
 
-## Consolidation.1F | Repeat and explain
+## Consolidation.1F | Ordinary architecture selection
+
+[Measured consumers](Consolidation.1F-Performance.md) support the [proposed sorted adaptive foundation](Consolidation.1F-Decision.md) for persistent ordinary worlds. Compact remains installed. Preserve native fixed and E1 controls. No production change authorized.
+
+## Consolidation.1G | Adaptive Fine-Detail Promotion and Traversal
+
+Proposed only. Compare independent Path C with promotion into local bricks. Preserve inherited occupancy, unavailable evidence, recondensation, parent summaries, localized mutation and mixed-scale traversal. See [research inventory](Consolidation.1F-Decision.md#future-research-inventory).
+
+### Deferred baseline repetition
 
 Rerun 1B. Record capability regressions, any historical losses, whether selected implementations remain best supported for intended workloads, changes in memory, allocation and latency, and whether dependencies and implementation complexity improved. Isolate organization-only changes from algorithm changes and noise using separate commits and matched runs.
 
-## Consolidation.1G | Integrated demonstration and API review
+### Deferred integrated demonstration and API review
 
 Consider a small editable workshop with fine multi-material geometry, excavation, doors and windows, heat, airflow and smoke. Show each independent resolution and its cost as geometry changes. Supply minimal standalone examples of each selected public API.
 

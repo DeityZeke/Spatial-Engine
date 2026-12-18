@@ -2,11 +2,13 @@
 
 **Revision:** 1.11 · 2026-12-17
 
-**Status** · Maintained principles through [Consolidation.1E](docs/Consolidation.1E.md). Path C is an independent experiment. Compact remains provisional. No production selection.
+**Status** · Maintained principles through [Consolidation.1F](docs/Consolidation.1F.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the proposed ordinary research foundation. Path C remains independent for fine detail.
 
 **Logical resolution and physical ownership.** The [experiment](docs/Consolidation.1D-Architecture.md) demonstrates binary intermediate addresses and one explicit sub-metre exception without allocated siblings. An ordinary query must declare how it handles finer authority. A base mask cannot certify a refined ray or environmental sample. Keep independent axes, query acceleration, publication and history as separate costs. A compact record can still require expensive regional work.
 
 **[Component isolation](docs/Consolidation.1E-Selection.md).** Treat staging lifetime, publication, directory and local representation as independent costs. Prefer direct compatible masks for aligned changes. Share discovery only with proof that represented membership, including unknown and refined evidence, remains valid. Match existence, quantity, prefix and ordered delivery to actual demand. Measure ownership after regrowth, complete consumers and output fidelity before migration.
+
+**Ordinary ownership.** Distinguish transient bulk loading from sustained publication. Retire staging capacity separately from empty partition capacity. Compare original native paths as well as matched directories. Preserve signed logical addresses and coherent views across any future refinement. A consumer can reuse logical occupancy words while retaining its own environmental state and numerical rules.
 
 **Scope:** Project identity, enduring principles, spatial model, component architecture, performance ambitions, potential consumers and research guardrails
 
