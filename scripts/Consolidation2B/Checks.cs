@@ -23,7 +23,7 @@ static partial class Program
 
     static void Proof()
     {
-        var lattice = new DomainLattice(5,5,5,10);
+        var lattice = new DomainLattice(maxDepth:10, rootExponentX:5, rootExponentY:5, rootExponentZ:5);
         int addresses=0;
         foreach (int power in new[] { 2,0,-2,-5 })
         foreach (long n in new long[]{-1L<<35,-17,-1,0,1,16,1L<<35})
