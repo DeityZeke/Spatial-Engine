@@ -53,7 +53,9 @@ for(int i=0;i<120;i++)
         w.Write(work.Request);w.Write(work.Received);w.Write(work.Net);
     }
     var p=new Site(10,31,10);
-    Write(v.Read(p,out var sampled));Write(sampled);
+    var coverage=v.Read(p,out var sampled);
+    Write(coverage);
+    if(coverage==Coverage.Air) Write(sampled);
     if(i is 0 or 3 or 12 or 16 or 34 or 60 or 119)
     {
         // The old Full implementation predates OrderedContacts.

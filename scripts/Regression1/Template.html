@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>SpatialLab · Smoke performance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d3339;background:#f4f6f3;font:15px/1.5 system-ui}header{padding:26px 5%;background:#12343b;color:white}header b{color:#9ae7c6;font-size:13px;letter-spacing:2px}h1{font-size:clamp(24px,4vw,43px);line-height:1.1;margin:12px 0}main{padding:24px 5%}p{max-width:940px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}article{padding:18px;background:white;border-top:4px solid #317c77}h2{font-size:17px;margin:0 0 12px}.bar{display:grid;grid-template-columns:80px 1fr 78px;align-items:center;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}.bar i{height:13px;background:#7a93a5}.bar:last-of-type i{background:#157960}.bar:nth-of-type(2) i{background:#c56b3d}small{display:block;margin-top:10px;color:#586971}select,input{font:inherit;padding:7px;border-radius:5px;border:1px solid #aabfc5;margin:6px}section{background:white;overflow:auto;max-height:64vh;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;white-space:nowrap;border-bottom:1px solid #dce5e6;padding:8px 12px}th{position:sticky;top:0;background:#d5e5e2;cursor:pointer}td:first-child,th:first-child{text-align:left}a{color:#076860}.warn{color:#ac4317}
+</style><header><b>SPATIALLAB / REGRESSION.1</b><h1>Adaptive smoke over 40,960 updates</h1>
+H0 historical · H1 immediate parent · T transition · H2 consolidation · P proposal</header>
+<main><div id=cards></div>
+<p>Bars show median seconds of advancement. Each panel uses its own runtime settings. A star flags a worker range over 20%. For recovered excess, compare only cases where H2 exceeds H0 and the baseline gap is meaningful.</p>
+<label>Table <select id=table></select></label><label>Filter <input id=q type=search placeholder="e.g. workshop, SHW, wet"></label>
+<a id=download download>CSV</a> · <span id=count></span>
+<section><table><thead id=head></thead><tbody id=rows></tbody></table></section>
+<p id=legend></p><p>Click a heading to sort. Blank values mean unavailable. Lower elapsed time is better. Single runs, unstable rows and two-worker replications remain descriptive. A failed historical launch is preserved separately in the <a href="launches.csv">launch ledger</a>. <a href="diagnostics.json">Diagnostic counters</a> · <a href="states.json">Exact comparisons</a></p>
+</main><script>
+const tables=/*DATA*/, el=id=>document.getElementById(id);
+const text={summary:"Time and CPU in milliseconds per service. Noise is the largest duplicate difference in percent. H2 and P are separate builds. history uses the 1B settings, canonical uses runtime defaults, screen is exploratory, integrated disables tiering, connect uses defaults.",phases:"Interval ending at the stated simulated second. Cost and quantiles in milliseconds. Counts are interval deltas, records and capacity are endpoints. Frame cost amortizes elapsed across 60 Hz.",pairs:"Median costs in ms. Percent compares medians, paired uses the median of paired percentages. Recovered is the fraction of positive historical excess in percent. Small denominators can exaggerate this number.",windows:"Five measured windows per worker. Calls and GC totals span all five. CPU includes reset where elapsed excludes it."};
+for(const k of Object.keys(tables))el('table').add(new Option(k,k));
+for(const [key,title] of [['history','Original 1B settings'],['canonical','Runtime defaults']]){
+ const list=tables.summary.filter(r=>r.series==key&&r.name=='advance-total'&&['H0','H2','P'].includes(r.id)).sort((a,b)=>a.id.localeCompare(b.id));
+ const max=Math.max(...list.map(r=>+r.ms));
+ el('cards').innerHTML+='<article><h2>'+title+'</h2>'+list.map(r=>'<div class=bar><span>'+r.id+(r.max/r.min>1.2?' *':'')+'</span><i style="width:'+100*r.ms/max+'%"></i><span>'+(r.ms/1000).toFixed(3)+' s</span></div>').join('')+'<small>Median over independent workers</small></article>';
+}
+let sort='',dir=1;
+function draw(){
+ const k=el('table').value, query=el('q').value.toLowerCase();
+ const data=tables[k].filter(r=>Object.values(r).join(' ').toLowerCase().includes(query));
+ const cols=Object.keys(tables[k][0]||{});
+ if(sort)data.sort((a,b)=>dir*(isNaN(+a[sort])?a[sort].localeCompare(b[sort]):a[sort]-b[sort]));
+ el('head').innerHTML='<tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+ el('head').querySelectorAll('th').forEach(th=>th.onclick=()=>{dir=sort===th.textContent?-dir:1;sort=th.textContent;draw()});
+ el('rows').innerHTML=data.map(r=>'<tr>'+cols.map(c=>'<td class="'+(['unstable','False','higher'].includes(r[c])?'warn':'')+'">'+(r[c]&&isFinite(+r[c])?Number((+r[c]).toPrecision(6)):r[c])+'</td>').join('')+'</tr>').join('');
+ el('count').textContent=data.length+' rows';el('legend').textContent=text[k];el('download').href=k+'.csv';
+}
+el('q').oninput=draw;el('table').onchange=()=>{sort='';draw()};draw();
+</script></html>

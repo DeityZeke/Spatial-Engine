@@ -22,11 +22,12 @@ var windows=new List<object>();
 foreach(var launch in File.ReadLines(FileAt("launches.csv")).Skip(1)){
     var fields=launch.Replace("\"","").Split(',');
     string job=fields[0];
-    if(fields[3]!="0")continue;
+    if(fields[3]!="0"){Console.WriteLine($"Excluded failed launch {job}, exit {fields[3]}");continue;}
     var bits=job.Split('-');
     var (series,id,service,worker)=(bits[0],bits[1],bits[2],int.Parse(bits[3]));
     if(service=="jit")continue;
     if(series=="retry")series="canonical";
+    if(series=="screen" && id=="P")series="history";
     var rows=File.ReadLines(FileAt(job+".jsonl")).Select(t=>JsonSerializer.Deserialize<J>(t)).ToArray();
     if(S(rows[^1],"kind")!="end")throw new InvalidDataException(job);
     var hz=Num(rows[0],"Frequency");
@@ -94,6 +95,7 @@ var stats=measurements.Where(r=>!r.Lane.EndsWith("-dup")).GroupBy(r=>(r.Series,r
 }).ToArray();
 var pairs=new List<object>();
 foreach(var x in stats){
+    // Compare options within identical services and revisions within identical lanes.
     var controls=stats.Where(y=>y.name==x.name && y.series==x.series &&
         ((y.lane==x.lane && (y.id=="H0" || y.id=="H2") && y.id!=x.id && x.id!="H0") ||
          (x.lane is "Hybrid" or "Patch" && y.lane=="Full" && y.id==x.id)));
@@ -102,7 +104,7 @@ foreach(var x in stats){
         double paired=Med(changes);
         double noise=Math.Max(x.noise??100,y.noise??100);
         bool agree=changes.All(t=>t>0)||changes.All(t=>t<0);
-        string screen=!x.stable||!y.stable?"unstable":noise>=100?"descriptive":
+        string screen=x.n<3||y.n<3?"descriptive":!x.stable||!y.stable?"unstable":noise>=100?"descriptive":
             agree&&Math.Abs(paired)>=Math.Max(10,2*noise)&&Math.Abs(x.ms-y.ms)>=.001?(paired<0?"lower":"higher"):
             noise<=5&&changes.All(c=>Math.Abs(c)<=10)?"within":changes.All(c=>c>5)&&paired>noise?"investigate":"open";
         var h=stats.FirstOrDefault(v=>v.series==x.series&&v.name==x.name&&v.lane==x.lane&&v.id=="H0");
@@ -127,4 +129,12 @@ File.WriteAllText(FileAt("states.json"),JsonSerializer.Serialize(states,new Json
 Console.WriteLine($"Matched {states.Count} distinct state/work keys. {stats.Length} rows.");
 foreach(var x in stats.Where(x=>x.name=="advance-total"||x.name=="loaded-advance250"&&x.lane=="C3"))
     Console.WriteLine($"{x.series} {x.id} {x.name} {x.ms:F4} ms {x.min:F4}..{x.max:F4} stable={x.stable}");
+var tables=new Dictionary<string,object>();
+foreach(var name in new[]{"summary","pairs","phases","windows"}){
+    var lines=File.ReadAllLines(FileAt(name+".csv"));
+    var keys=lines.FirstOrDefault()?.Split(',')??[];
+    tables.Add(name,lines.Skip(1).Select(line=>keys.Zip(line.Split(',')).ToDictionary(z=>z.First,z=>z.Second)));
+}
+string html=File.ReadAllText("scripts/Regression1/Template.html").Replace("/*DATA*/",JsonSerializer.Serialize(tables));
+File.WriteAllText(FileAt("index.html"),html);
 record Row(string Series,string Id,int Worker,string Name,string Lane,double Ms,double Cpu,double Bytes,double Drift);

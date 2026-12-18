@@ -1,7 +1,9 @@
-param([string]$Out='artifacts/reg1',[string]$Evidence='docs/evidence/regression.1',
+param([string]$Out='artifacts/reg1',[string]$Evidence='artifacts/reg1-results',
     [string]$Build='', [string]$Jobs='', [string]$Candidate='HEAD',[switch]$PrimaryOnly,
     [ValidateSet('R1','R4')][string]$Proposal)
 $ErrorActionPreference='Stop'
+# The historical runner reads only the six original runtime projects and the fixed
+# workshop dependency. Review this explicit set if the consumer contract changes.
 $refs=@{H0='2f6fc2d';H1='16f7191';T='c09383c';H2='2d2f7b1';P=$Candidate}
 foreach($id in 'R1','R2','R3','R4','R6'){$refs[$id]='2d2f7b1'}
 $root=(New-Item -ItemType Directory -Force $Out).FullName
@@ -33,7 +35,9 @@ foreach($id in $Build.Split(',')|Where-Object {$_}){
         if(!$rev.StartsWith('2d2f7b1')){throw 'Apply proposal to H2 only'}
         & "$PSScriptRoot/Variant.ps1" "$dir/src/Spatial.Smoke/Adaptive.cs" $Proposal
     }
+    # Add assertions and checkpoint digests outside the original timing windows.
     $source=[IO.File]::ReadAllText("$base/Consumers.cs").Replace('var f=Fresh();Emit(f);','long setup=Now();var f=Fresh();Emit(f);Log(new{kind="init",ticks=Now()-setup});').Replace('v.Ledger,ticks,bytes,cpuMs=cost','f.Transfers,state=Digest(v),v.Ledger,ticks,bytes,cpuMs=cost').Replace('f.Links==21636','f.Links==21636 && f.Splits==272 && f.Merges==168 && f.Evaluations==990328296 && f.Steps==40960 && f.Publish().Ledger.Current==2047.9999999986835')
+    if(!$source.Contains('state=Digest(v)') -or !$source.Contains('990328296')){throw 'Review 1B instrumentation'}
     Write-Source "$base/Consumers.cs" $source
     $source=[IO.File]::ReadAllText("$base/Baseline.cs").Replace('case "core":','case "full":Accumulation();Secondary();break;case "short":Secondary();break;case "contacts":Contacts();break;case "jit":for(int n=0;n<500;n++)Jit();break;case "core":')
     Write-Source "$base/Baseline.cs" $source
@@ -47,6 +51,8 @@ foreach($id in $Build.Split(',')|Where-Object {$_}){
         }else{
             Write-Source "$base/Cases.cs" ("#define OPTIONS`n"+[IO.File]::ReadAllText("$base/Cases.cs"))
         }
+        # Link only the existing Chamber class. Exclude the sample's executable
+        # entry point, as well as its independent historical pricing driver.
         $fire=[IO.File]::ReadAllText("$dir/examples/Spatial.Draft.Sample/FireCost.cs")
         Write-Source "$base/Chamber.cs" ("using SpatialLab.Draft;using SpatialLab.Smoke;using static SpatialLab.Draft.Atmosphere;namespace Baseline;static partial class Program {static long Stamp()=>Now();static readonly DomainPoint flame=new(.125,.375,.125);"+$fire.Substring($fire.IndexOf('sealed class Chamber'),$fire.IndexOf('static object FireCosts')-$fire.IndexOf('sealed class Chamber')).Replace('new Grid(','new Atmosphere.Grid(')+"}")
     }
