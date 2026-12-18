@@ -15,6 +15,11 @@ static partial class Program
     static void Register(string id){
         switch(id){
             case "checks":Verify();break;
+            case "ordinary":OrdinaryReads(false);break;
+            case "optional":OrdinaryReads(true);break;
+            case "local":LocalReads();break;
+            case "detail":DetailReads(false);break;
+            case "scale":DetailReads(true);break;
             default:throw new ArgumentException(id);
         }
     }
