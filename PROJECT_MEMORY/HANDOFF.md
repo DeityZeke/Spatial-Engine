@@ -1,8 +1,10 @@
 # SpatialLab · current handoff
 
-18 December 2026 · **[Environmental.Foundation.1](../docs/EF.1.md) complete for independent review.** EF.0 accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, next checkpoint or push.
+18 December 2026 · **[EF.2A](../docs/EF.2A.md) complete for independent review.** EF.0 and EF.1 accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2B or push.
 
 ## Environmental foundation
+
+[EF.2A code and verification](../experiments/Environmental.Coupling/README.md) · [Dashboard](../docs/evidence/ef.2a/visual.html). Plan 230d686, supplemental check bb9e5fa, executable 7bc0285, evidence 4314c9b. Thin preserved all EF.1 checksums with 50.9% less pressure copy payload and just 1.7% fewer events. P2 cut events 73.2% on a reference-supplied work schedule, failed a rapid reopen and recovered on that trace with exact coupling on the edit steps. Q2 controls convergence, saved 65.6% of events at 11.2% extra elapsed vs P1. All S policies failed divergence despite conservation. Retain exact coupling for small connected regions. The chain screen does not establish long-range or independent-clock scalability.
 
 [EF.1 experiments](../experiments/Environmental.Rooms/README.md) · [Interactive doorway replay](../docs/evidence/ef.1/visual.html). Plan da37b34, implementation 23ff198, evidence 846e0e7. A continuous two-room solve and separate per-room arrays matched every resolved step by field signature. Elapsed stayed within 5.3% in six workers. Both solve pressure together every step. 32,501 connected sweeps required 66,152 pressure halo exchanges. No independent clocks or large-network result. Keep the 70 s closure followed by 76.4 s lower-room tracer arrival as an activity test. Zero net, a closed boundary and a sleeping interior are distinct. Upper vs floor injection changed the stratification sign. All cheap controls failed exposure timing.
 
@@ -16,7 +18,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-If separately authorized, first test fewer pressure exchanges across the same doorway under [EF.1's conservation and response criteria](../docs/EF.1.md#disposition-and-reproduction). Defer a production registry, multi-rate room coupling and spatial migration. Keep the following spatial pilot as a separate option.
+If separately authorized, test exact coupling and Q2 on a held-out rapid doorway reversal, including one exact edit step before Q2 resumes. Require convergence without the reference trace, measuring all coordination and conservation costs. [Decision](../docs/EF.2A.md#architectural-decision). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

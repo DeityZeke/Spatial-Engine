@@ -2,6 +2,12 @@
 
 ## Environmental.Foundation
 
+[EF.2A results](../docs/EF.2A.md) favour continued exact coupling for small active components. Recommended next gate is one held-out rapid reversal with independently converged grouped refreshes and one exact edit step, before making any claim about independent clocks. Record gross counterflow, pressure gradients, inventory and convergence separately. No automatic continuation.
+
+Preserve the provisional research sequence from EF.1 review, subject to these findings. EF.2B would examine connection-owned interval ledgers and independent stepping. EF.2C would compare change-driven frequency with bounded age, disturbance and edit triggers. EF.2D would examine coarse pressure, local corrections and temporary aggregation without merging volume or channel identities. Bound the size of any transitive solver component. EF.3 would extend network reach and include true cycles with a compatible pressure constraint. EF.4 shared infrastructure, EF.5 independent resolution and condensation, EF.6 wakes and external interaction and EF.7 water remain proposals. The earlier EF.0 numbering was tentative. Retain the [multichannel viewer proposal](../docs/EF.0-Architecture.md#resolution-diagnostics-and-the-next-decision).
+
+### Earlier EF.1 review
+
 [EF.1 paired rooms](../docs/EF.1.md) reached review. Test the sensitivity of dynamic doors to fewer interface rounds before changing room resolutions or clocks. Preserve a matched global control and include edits, convergence, overhead, heat, tracer, direction and arrival. No further experiment authorized.
 
 Retain these separate future questions from the EF.0 review.

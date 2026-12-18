@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.2A** · [Pressure attribution and frequency limits](EF.2A.md) · [Dashboard](evidence/ef.2a/visual.html) · [Reproduction](../experiments/Environmental.Coupling/README.md). Exact payload reduction and convergence-controlled grouping merit separate evaluation. A fixed iteration trace cannot establish independent scheduling. Reject any apparent savings with excessive divergence even when material ledgers close.
+
 **Environmental.Foundation.1** · [Paired rooms](EF.1.md) · [Interactive replay](evidence/ef.1/visual.html) · [Code](../experiments/Environmental.Rooms/README.md). Separate arrays reproduced the continuous solution with shared pressure convergence. The next proposed test reduces exchanges while retaining conservation and transient response. General infrastructure remains deferred.
 
 **Environmental.Foundation.0** · [Measurements](EF.0.md) · [Responsibility matrix and research sequence](EF.0-Architecture.md) · [Study code](../experiments/Environmental.Foundation/README.md). Accepted. Preserve the original sealed-room and prescribed tracer vent controls separately.

@@ -1,5 +1,7 @@
 # Experiment dispositions
 
+**EF.2A · 18 December 2026** · [Pressure coupling](../docs/EF.2A.md). Exact color exchange and changed-color Thin remain synchronized controls. P2 is a restricted fixed-work diagnostic dependent on EF.1 counts. Q2 is a viable converged communication comparison with additional interior cost. Reject P4 and longer fixed intervals and S1–S8 on the full trace for divergence. Q8 recovered quality but exceeded the cost screen. No change to runtime selection.
+
 **Environmental.Foundation.1 · 18 December 2026** · [Partitioned rooms](../docs/EF.1.md) retained as a synchronized numerical control. Shared pressure work remains a scaling dependency. Preserve mixed and layered models for low-cost comparisons. Reject them for this transient smoke exposure contract. Keep room inventory, internal circulation, gross branches and constituent exchange distinct from net volume. No production selection.
 
 **Environmental.Foundation.0 · 18 December 2026** · [Isolated A–H study](../docs/EF.0.md). Reuse matching geometry declarations and compatible air motion selectively. No general registry, common pressure state or backend selection. Retain vertical drift and four boxes as limited controls. Reject a single signed doorway net and a fixed hold-up for asymmetric refill. Test independently resolved doorway feedback before sharing runtime interfaces. [Ownership, failures and follow-ups](../docs/EF.0-Architecture.md).
