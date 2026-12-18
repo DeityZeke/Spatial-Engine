@@ -15,6 +15,7 @@ static partial class Program
             case "proof":ExteriorProof();Events();FineProof();Deep();break;
             case "blocks":Blocks();break;
             case "extent":Scale();break;
+            case "support":Support();break;
             case "memory":Memory();break;
             case "joint":Paced();break;
             case "publication":Readers();break;
