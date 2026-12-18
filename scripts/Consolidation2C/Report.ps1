@@ -5,7 +5,7 @@ dotnet run -c Release --project "$PSScriptRoot/../Consolidation1BReport" -- $Sou
 if($LASTEXITCODE){throw 'Aggregation failed'}
 # Keep the 1B files unchanged. Apply extra 2C screens to paired worker medians.
 foreach($log in Get-ChildItem $Source -Recurse -Filter '*.jsonl'){
-    if($log.BaseName -match '^(joint)\d+$' -and (Get-Content $log.FullName -First 1 |ConvertFrom-Json).Frequency -ne 10000000){throw 'Adjust dashboard clock conversion'}
+    if($log.BaseName -match '^(joint|steady|support)\d+$' -and (Get-Content $log.FullName -First 1 |ConvertFrom-Json).Frequency -ne 10000000){throw 'Adjust dashboard clock conversion'}
 }
 $rows=@{}
 foreach($r in (Import-Csv "$Dest/workers.csv")){
@@ -52,4 +52,37 @@ if(Test-Path "$Source/verifyHistorical/controls.json"){
     $original=(Get-Content -Raw 'docs/evidence/sandbox.6c/controls.json'|ConvertFrom-Json).data |ConvertTo-Json -Depth 40 -Compress
     if($actual -cne $original){throw '6C controls mismatch'}
 }
+# Tail evidence stays separate from the five-window eligibility screens.
+$raw=Get-Content -Raw "$Dest/baseline.json"|ConvertFrom-Json
+function Write-Distribution($worker,$label,[double[]]$us,$cpu,$seconds) {
+    [array]::Sort($us)
+    $n=$us.Length
+    $avg=($us|Measure-Object -Average).Average
+    [pscustomobject]@{
+        worker=$worker;phase=$label;count=$n;averageUs=$avg;medianUs=$us[[math]::Ceiling(.5*$n)-1]
+        p95Us=$(if($n -ge 20){$us[[math]::Ceiling(.95*$n)-1]})
+        p99Us=$(if($n -ge 100){$us[[math]::Ceiling(.99*$n)-1]})
+        maxUs=$us[-1]
+        cpuMsPerSimSecond=$(if($seconds){$cpu/$seconds})
+        cpuUsPer30=$(if($seconds){1000*$cpu/($seconds*30)})
+        cpuUsPer60=$(if($seconds){1000*$cpu/($seconds*60)})
+    }
+}
+$tails=@(
+    foreach($w in 1,2,3){
+        $facts=@($raw.facts|Where-Object worker -eq $w|ForEach-Object {$_.item})
+        foreach($record in $facts|Where-Object kind -eq 'sustained'){
+            Write-Distribution $w $record.key ($record.calls|ForEach-Object {$_/10}) $record.cpuMs 3.2
+        }
+        foreach($group in 'paced','observe'){
+            $events=@($facts|Where-Object kind -eq $group)
+            if(!$events.Count){continue}
+            foreach($phase in 'edit','step','pub','read','repeat','total'){
+                if($null -eq $events[0].$phase){continue}
+                Write-Distribution $w "$group-$phase" ($events|ForEach-Object {$_.$phase/10}) $null 0
+            }
+        }
+    }
+)
+if($tails.Count){$tails|Export-Csv "$Dest/latency.csv" -NoTypeInformation -Encoding utf8}
 Write-Output "2C comparisons $($report.Count)"
