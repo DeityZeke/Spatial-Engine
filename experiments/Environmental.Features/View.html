@@ -1,0 +1,139 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EF.2E · What does a room need to remember?</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1724;color:#e6edf2;font:15px system-ui;margin:auto;max-width:1550px;padding:3vw}
+h1{font-size:clamp(25px,3.1vw,50px);letter-spacing:-.04em;margin:.26em 0}
+h2{margin-top:2em}small,p{color:#a9c2d5;line-height:1.55}strong{color:#83e3c4;letter-spacing:.12em;font-size:12px}
+select,article{background:#132639;color:#ebf6f9;padding:12px;border:1px solid #2c4354;border-radius:8px}
+select{font:inherit;margin:4px 14px 4px 0}canvas{display:block;width:100%;margin:10px 0}
+#rooms,.plots{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr))}
+#rooms{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+#legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 0}#key{display:inline-block;vertical-align:middle;width:155px;height:10px;margin:0 8px}
+svg{width:100%;display:block}text{fill:#b5ccda;font:11px system-ui}article{min-width:0}b{font-weight:600}label{color:#9ab7cc}
+</style>
+<strong>SPATIALLAB &nbsp; / &nbsp; ENVIRONMENTAL FOUNDATION &nbsp; 2E</strong>
+<h1>What does a room need to remember?</h1>
+<p>Inspect the same physical slice across independent models. Every pixel is a reconstructed observation at mid-depth. Outlines indicate the stored regions. The white trail tracks one tracer projected onto the slice.</p>
+<label>Room <select id="scene"><option value="original">Connected pair</option><option value="liner">Heated liner</option></select></label>
+<label>Event <select id="times"></select></label>
+<label>Field <select id="field"><option value="c">Smoke</option><option value="t">Temperature rise</option><option value="s">Planar speed</option><option value="dc">Smoke error</option><option value="dt">Temperature error</option></select></label>
+<p id="scale"></p>
+<div id="rooms"></div>
+<p>Gold square · exposure object &nbsp; / &nbsp; Pink circle · NPC threshold &nbsp; / &nbsp; White bar · partition (dashed opening at the sampled depth). Arrows show the in-plane velocity using one scale. The 0.5 m door ends at the slice plane. Stored faces are staggered in detailed regions. Floor and Layers have no point velocity. Hybrid uses the same background driver in both rooms.</p>
+<h2>Cost and fidelity</h2>
+<p>Original pair unless indicated. Hover over marks for values. Click legend names to toggle series. Cost plots use the median of three default workers except the independent clock diagnostic. Demand includes ten publications for positive counts.</p>
+<div id="legend"></div><div class="plots" id="charts"></div>
+<script>
+function parse(s){
+ const [head,...rows]=s.trim().split('\n'), names=head.split(',')
+ return rows.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[names[i],x!==''&&isFinite(+x)?+x:x])))
+}
+const pairs=parse(`__local/quality__`),all=parse(`__quality__`),
+ slices=parse(`__local/slices__`).concat(parse(`__slices__`)),historyRows=parse(`__local/trace__`).concat(parse(`__trace__`)),
+ cost=parse(`__cost-summary__`),demand=parse(`__demand-summary__`),cadence=parse(`__cadence__`)
+const $=id=>document.getElementById(id),colors={Tuned:'#61d5fa',Floor:'#c0b4fb',Layers:'#e5db83',Feature:'#63e6b7',Hybrid:'#ff8f7f',Baked:'#ffa745',Cached:'#ed99ec',Virtual:'#a2b8cc'},
+ desc={Tuned:'Detailed · 0.25 m cells',Floor:'Two mixed layers per room',Layers:'Four mixed bands per room',Feature:'Eight sections per room + analytical roll',Hybrid:'Eight sections per room + 960 cells in B'}
+function events(){
+ const pair=$('scene').value==='original'
+ const labels=pair?{5:'heater starts',25:'release',35:'before opening',36:'open',50:'exchange',56:'half width',60:'narrow',71:'closed',85:'heater stops',90:'isolated',101:'reopened',120:'redistribution',180:'end'}:{5:'heating',25:'release',35:'rise',36:'rise',50:'circulation',56:'heating',60:'heater stops',71:'cooling',85:'cooling',90:'tracer check',101:'cooling',120:'end'}
+ $('times').innerHTML=Object.entries(labels).map(([t,l])=>'<option value="'+t+'">'+t+' s · '+l+'</option>').join('')
+ $('times').value=pair?50:90
+ maps()
+}
+const fmt=n=>Number(n.toPrecision(3))
+function maps(){
+ const scene=$('scene').value,pair=scene==='original',time=+$('times').value,field=$('field').value,
+ err=field.length===2,key=field.slice(-1),max=key==='c'?1:key==='t'?6:.25,unit=key==='c'?'units/m³':key==='t'?'K':'m/s',
+ frame=slices.filter(r=>r.scene===scene&&r.time===time),models=pair?pairs:all.filter(r=>r.scene===scene),
+ ref=frame.filter(r=>r.model==='Tuned'),w=pair?24:16
+ $('scale').innerHTML=(err?'−'+max:'0')+'<span id="key"></span>+'+max+' '+unit+' · clipped display'+(err?' · signed difference from detailed':'')
+ $('key').style.background=err?'linear-gradient(90deg,#3baff0,#0a1526,#ff8552)':'linear-gradient(90deg,#0a1526,#35a896,#ffe298)'
+ $('rooms').replaceChildren()
+ for(const r of models){
+  const name=r.model,path=historyRows.filter(a=>a.scene===scene&&a.model===name&&a.time<=time),h=path.at(-1),moving=r.path!=='NA'
+  const card=document.createElement('article')
+  card.innerHTML='<b style="color:'+colors[name]+'">'+name+'</b> · <small>'+desc[name]+'</small><canvas width="'+w*28+'" height="280"></canvas><small>NPC '+(h.avoid?'avoid':'clear')+' &nbsp; · &nbsp; Object +'+h.temp.toFixed(2)+' K &nbsp; · &nbsp; '+(pair?'B lower '+h.lower.toFixed(3):'Far lower '+h.farLow.toFixed(3))+' units</small>'
+  $('rooms').append(card)
+  const g=card.querySelector('canvas').getContext('2d');g.scale(28,28)
+  const line=(x,y,a,b,c,d=.05)=>{g.strokeStyle=c;g.lineWidth=d;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+  const frames=frame.filter(a=>a.model===name)
+  frames.forEach((a,i)=>{
+    const n=key==='s'?Math.hypot(a.u,a.v):a[key]-(err?ref[i][key]:0),q=Math.min(1,Math.abs(n)/max)
+    const base=[10,21,38],mid=[53,168,150],end=err?(n<0?[59,175,240]:[255,133,82]):[255,226,152],
+       lo=err||q<.5?base:mid,hi=err||q>=.5?end:mid,s=err?q:q<.5?2*q:2*q-1
+    g.fillStyle='rgb('+lo.map((v,j)=>Math.round(v+(hi[j]-v)*s)).join(',')+')'
+    g.fillRect(a.x,9-a.y,1,1)
+  })
+  if(key==='s'&&!moving){g.fillStyle='#ddeeff';g.font='.85px system-ui';g.fillText('Velocity unavailable',1,4)}
+  for(let x=0;x<w;x+=pair?12:16){
+    const grid=name==='Tuned'||name==='Hybrid'&&x>0,dx=pair?12:16
+    g.lineWidth=.022;g.strokeStyle='#ffffff47'
+    const sx=grid?1:name==='Floor'||name==='Layers'?dx:dx/2, sy=grid?1:name==='Floor'?5:2.5
+    for(let i=x;i<x+dx;i+=sx)for(let j=0;j<10;j+=sy)g.strokeRect(i,j,sx,sy)
+  }
+  if(pair){
+    line(12,0,12,h.width===0?10:2,'white',.14)
+    if(h.width){g.setLineDash([.16,.28]);line(12,2,12,10,'#ffffff88');g.setLineDash([])}
+  }
+  if(moving){
+   frames.forEach(a=>{
+    if(a.x%2||a.y%2)return
+    let x=a.x+.5,y=9.5-a.y,u=a.u*4,v=-a.v*4
+    line(x,y,x+u,y+v,'#edf7ffcc')
+    for(const k of [-.24,.24])line(x+u,y+v,x+u*.6+k*v,y+v*.6-k*u,'#edf7ffcc')
+   })
+   for(let j=21;j<path.length;j++)line(path[j-1].x*4,10-path[j-1].y*4,path[j].x*4,10-path[j].y*4,'white',.08)
+  }
+  g.fillStyle='#ffd766';g.fillRect((pair?12:16)*.72-.19,1.33,.38,.38)
+  g.fillStyle='#ff77ab';g.beginPath();g.arc(pair?18.6:13.12,7.6,.21,0,7);g.fill()
+ }
+}
+$('scene').onchange=events;$('times').onchange=$('field').onchange=maps;events()
+const hidden=new Set()
+for(const name of Object.keys(colors)){
+ let e=document.createElement('label')
+ e.style.color=colors[name];e.innerHTML='<input type="checkbox" checked>'+name
+ e.onchange=()=>{if(hidden.has(name))hidden.delete(name);else hidden.add(name);plots()}
+ $('legend').append(e)
+}
+function chart(title,note,points,labels=[],log=false,join=true){
+ const xs=points.map(p=>p[1]),ys=points.map(p=>log?Math.log10(p[2]):p[2])
+ let low=Math.min(...ys,0),high=Math.max(...ys),min=Math.min(...xs),max=Math.max(...xs)
+ const X=x=>55+(x-min)/(max-min||1)*268,Y=y=>157-(y-low)/(high-low||1)*138
+ let s='<article><b>'+title+'</b><svg viewBox="0 0 350 193">'
+ for(let j=0;j<4;j++){
+  let v=low+(high-low)*j/3
+  s+='<path stroke="#35495a" d="M55 '+Y(v)+'h268"/><text text-anchor="end" x="49" y="'+(Y(v)+4)+'">'+fmt(log?10**v:v)+'</text>'
+ }
+ const ticks=labels.length?labels.map((_,i)=>i):[min,(max+min)*.5,max]
+ ticks.forEach((x,i)=>s+='<text text-anchor="middle" x="'+X(x)+'" y="177">'+(labels[i]??fmt(x))+'</text>')
+ for(const [name,c] of Object.entries(colors)){
+  if(hidden.has(name))continue
+  let data=points.filter(p=>p[0]===name).sort((a,b)=>a[1]-b[1])
+  let marks=data.map(([m,x,y])=>[X(x),Y(log?Math.log10(y):y),name+' · '+(labels[x]??fmt(x))+' → '+fmt(y)])
+  if(join&&marks.length)s+='<polyline stroke="'+c+'" stroke-width="2" fill="none" points="'+marks.map(([x,y])=>x+','+y).join(' ')+'"/>'
+  for(const [x,y,v] of marks)s+='<circle cx="'+x+'" cy="'+y+'" fill="'+c+'" r="'+(data.length>10?1.7:4)+'"><title>'+v+'</title></circle>'
+ }
+ $('charts').insertAdjacentHTML('beforeend',s+'</svg><small>'+note+'</small></article>')
+}
+function plots(){
+ $('charts').replaceChildren()
+ const names=pairs.map(r=>r.model),at=m=>cost.find(r=>r.mode===m),n={Tuned:1920,Floor:4,Layers:16,Feature:16,Hybrid:976},
+ short=['Grid','Floor','Bands','Roll','Patch'],orig=historyRows.filter(r=>r.scene==='original')
+ chart('01 · Complete workload, µs','Reads per publication · logarithmic cost',demand.map(r=>[r.mode,[0,1,100,1000,10000,100000].indexOf(r.demand),r.totalUs]),['0','1','100','1k','10k','100k'],true)
+ chart('02 · Simulation, µs','Active storage slots · logarithmic cost',cost.map(r=>[r.mode,n[r.mode],r.us]),[],true,false)
+ chart('03 · Numerical backing, B','Arrays including scratch · logarithmic',cost.map(r=>[r.mode,names.indexOf(r.mode),r.payload]),short,true,false)
+ chart('04 · Lower arrival error, s','Simulation elapsed ms over 180 simulated seconds',pairs.map(r=>[r.model,at(r.model).us/1000,Math.abs(r.lower-pairs[0].lower)]),[],false,false)
+ for(const [name,key] of [['05 · Smoke in lower B, units','lower'],['06 · A upper minus lower, K','contrast']])chart(name,'Seconds · 1 Hz observations',orig.map(r=>[r.model,r.time,r[key]]))
+ chart('07 · NPC disagreement, %','All 1,800 decisions',pairs.map((r,i)=>[r.model,i,100*(r.fp+r.fn)/r.ticks]),short,false,false)
+ const scenes=['original','weaker','moved','higher','late']
+ chart('08 · Lower arrival error, s','Historical pair and four unseen inputs',all.filter(r=>scenes.includes(r.scene)).map(r=>[r.model,scenes.indexOf(r.scene),Math.abs(r.lower-all.find(a=>a.scene===r.scene&&a.model==='Tuned').lower)]),['Base','Weak','Move','Tall','Late'],false,false)
+ let clock=cadence.filter(r=>r.scene==='original')
+ chart('09a · Work, µs / simulated s','Step size in seconds · logarithmic cost',clock.map(r=>[r.mode,r.dt,r.perSecond]),[],true)
+ chart('09b · Peak thermal error, K','Step size in seconds · relative to own 0.05 s run',clock.map(r=>[r.mode,r.dt,r.peakMeanError]))
+ chart('10 · Simulation, ms','Detailed room share · three fixed configurations',cost.filter(r=>['Tuned','Feature','Hybrid'].includes(r.mode)).map(r=>[r.mode,{Feature:0,Hybrid:1,Tuned:2}[r.mode],r.us/1000]),['0%','50%','100%'],false,false)
+ chart('11 · Upper doorway flux, m³/s','Seconds · positive from A to B',orig.map(r=>[r.model,r.time,r.upperFlow]))
+}
+plots()
+</script>
