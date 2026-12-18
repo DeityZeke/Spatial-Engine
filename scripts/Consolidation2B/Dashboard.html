@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Module Lab</title>
+<style>
+:root{--ink:#122b37;--muted:#4f6673;--sea:#006f69;--line:#d4dfe3;--paper:#f2f6f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+header{background:#102d3d;color:white;padding:30px 5vw 0}h1{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.035em;margin:7px 0 10px}
+small,.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#6bd8c9}
+nav{display:flex;gap:8px;overflow:auto;margin-top:24px}button,select,input{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:inherit;background:white}
+nav button{background:transparent;border:none;border-radius:5px 5px 0 0;color:#c3d8e4;white-space:nowrap;padding:11px 16px}
+button.on{background:var(--paper);color:var(--ink);font-weight:700}
+main{width:min(94%,1480px);margin:22px auto 80px}.panel{border-radius:10px;background:white;border:1px solid var(--line);padding:20px;margin:16px 0;overflow:auto}
+h2{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}p{max-width:100ch;color:var(--muted);margin:8px 0 14px}
+a{color:var(--sea)}header a{color:#96eee0}label{font-size:13px;font-weight:600;display:grid;gap:5px}.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{border-bottom:1px solid #e3ebed;padding:8px 10px;text-align:right}th{background:#edf3f5;color:#365460;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}tr:hover td{background:#f5faf9}.bar{min-width:150px;width:26%}.bar b{display:block;height:12px;background:#13877c;border-radius:2px}.dup b{background:#9eabb4}
+.warn{color:#984700;background:#fff2dc}.ok{color:var(--sea)}.dim{color:var(--muted)}svg{max-width:100%;min-width:540px;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}.cols .panel{margin:0}
+#matrix td{white-space:normal;text-align:left;vertical-align:top}#matrix th{text-align:left}
+footer{font-size:13px;color:var(--muted)}.scroll{max-height:60vh;overflow:auto}
+</style></head>
+<body><header><small>SpatialLab / Consolidation.2B</small><h1>Independent owners and optional influences</h1>
+<div id="strap"></div><nav id="nav"></nav></header><main><div id="main"></div>
+<footer>Local evidence · <a href="baseline.json">Machine baseline</a> · <a href="workers.csv">Individual workers</a> · <a href="screens.csv">Paired screens</a> · <a href="../../Consolidation.2B.md">Results and limits</a></footer></main>
+<script>
+const D=/*DATA*/, R=D.results, $=id=>document.getElementById(id), labels=['Compare','Smoke','Exposure','Ownership','Joint updates','Evidence'];
+const distinct=a=>[...new Set(a)],fmt=x=>!Number.isFinite(x)?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:3});
+const panel=(title,note,body)=>'<section class="panel"><h2>'+title+'</h2><p>'+note+'</p>'+body+'</section>';
+function table(cols,rows){return '<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const pick=(id,label,values,sel)=>'<label>'+label+'<select id="'+id+'">'+values.map(v=>'<option '+(v===sel?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+const bar=(v,max,dup=false)=>'<div class="bar '+(dup?'dup':'')+'"><b style="width:'+Math.max(.3,100*v/max)+'%"></b></div>';
+const items=kind=>D.facts.filter(f=>f.item.kind===kind);
+$('strap').innerHTML=R.length+' measurements · '+D.runs.filter(r=>r.state==='ok').length+' successful launches tracked · '+D.errors.length+' failed attempts preserved';
+function page(i){
+$('nav').innerHTML=labels.map((l,j)=>'<button class="'+(i===j?'on':'')+'" onclick="page('+j+')">'+l+'</button>').join('');
+let out=$('main');
+if(i===0){
+if(!R.length){out.innerHTML=panel('No timed operations','Select the relevant diagnostic or coverage tab for this run.','');return}
+out.innerHTML=panel('Compare one workload','Medians across independent processes. Gray bars repeat an identical control. A difference is descriptive until the noise, fidelity and capability checks pass. A dash means no direct duplicate. CPU may include reset work.','<div class="controls" id="filters"></div>')+'<div id="chart"></div>';
+function filters(f='publication',op='replay',s='walls',ref='FullEach'){
+let families=distinct(R.map(r=>r.family));if(!families.includes(f))f=families[0];
+let ops=distinct(R.filter(r=>r.family===f).map(r=>r.op));if(!ops.includes(op))op=ops[0];
+let rows=R.filter(r=>r.family===f&&r.op===op),scenes=distinct(rows.map(r=>r.scene));if(!scenes.includes(s))s=scenes[0];
+let a=rows.filter(r=>r.scene===s).sort((x,y)=>x.ns-y.ns);if(!a.some(r=>r.model===ref))ref=a[0].model;
+$('filters').innerHTML=pick('family','Family',families,f)+pick('op','Operation',ops,op)+pick('scene','Fixture',scenes,s)+pick('ref','Compare against',a.map(r=>r.model),ref);
+for(let key of ['family','op','scene','ref'])$(key).onchange=()=>filters($('family').value,$('op').value,$('scene').value,$('ref').value);
+let max=a.at(-1).ns,base=a.find(r=>r.model===ref).ns;
+$('chart').innerHTML=panel(s+' · '+op,'Times in ns per operation or named replay. Range spans worker medians. Drift is the largest absolute within-worker shift. An unstable row includes a failed warm-up or drift beyond 20%.',table(['Implementation','Relative time','ns','Δ ns','Δ %','Range ns','B/op','Noise %','Drift %','Workers'],a.map(r=>[r.model,bar(r.ns,max,r.model.includes('dup')),fmt(r.ns),fmt(r.ns-base),fmt((r.ns/base-1)*100),fmt(r.min)+' – '+fmt(r.max),fmt(r.bytes),fmt(r.noise),'<span class="'+(r.stable?'ok':'warn')+'">'+fmt(r.drift)+'</span>',r.n])))+
+panel('Individual results','Each column represents a fresh process. First-call cost is sensitive to shared compilation and ordering.',table(['Implementation','First ns','Worker medians in ns','CPU ms/op'],a.map(r=>[r.model,fmt(r.coldNs),r.perWorker.map(fmt).join(' · '),r.cpuMs.toPrecision(4)])));
+}filters();return}
+
+const fact=(kind,keys)=>table(['Worker',...keys],items(kind).map(f=>[f.worker,...keys.map(k=>typeof f.item[k]==='number'?fmt(f.item[k]):String(f.item[k]))]));
+if(i===1)out.innerHTML=panel('Same smoke, less work','Exact checks at common demand times. Cells checked includes the inactivity proof, separate from transport contacts.',fact('exteriorProof',['roof','reference','actual','ExteriorCellsChecked','ExteriorStepsSkipped']))+
+panel('Independent influences','Eight updates. Observed wind uses a geometry probe. The two-cell calorimeter is separate from room heat.',fact('coupling',['wind','heat','Speed','Samples','TemperatureReads','DuctRight','Queries','Substeps']));
+if(i===2)out.innerHTML=panel('Direct exposure','16 × 16 section. Opening and bypass count lit cells on two central and four outer downstream lines. No wake recovery.',fact('exposure',['name','lit','unknown','opening','bypass']))+panel('Preparation included','Complete 256 lookup pass in microseconds. See Compare for drift gates and individual workers.',table(['Fixture','Path','Elapsed µs','B/pass','Stable'],R.filter(r=>r.family==='shelter'&&r.op==='read256'&&!r.model.includes('dup')).map(r=>[r.scene,r.model,fmt(r.ns/1000),fmt(r.bytes),r.stable])));
+if(i===3)out.innerHTML=panel('Managed ownership','Forced collection outside timing. Traffic covers construction and eight updates. Release drops eight older views.',fact('retention',['skip','coupled','created','current','withHistory','released','traffic']))+panel('Exposure storage','Managed bytes for a batch of prepared observations.',fact('frontiers',['count','lanes']));
+if(i===4)out.innerHTML=panel('Three simulated seconds','120 synchronous intervals per worker, including first use. CPU is process time. Active excludes pacing sleep. No graphics.',table(['Worker','Paced','Skip','Load ms','CPU ms/s','Active ms/s','p50 ms','p95','p99','Max','B/step','GC 0/1/2','Pause ms'],items('joint').map(({worker,item:r})=>{
+let t=r.steps.slice().sort((a,b)=>a-b),p=q=>fmt(t[Math.ceil(q*t.length)-1]/10000);return [worker,r.paced,r.skip,fmt(r.load/10000),fmt(r.ms/3),fmt(t.reduce((a,b)=>a+b,0)/30000),p(.5),p(.95),p(.99),p(1),fmt(r.traffic/120),[r.g0,r.g1,r.g2].join('/'),fmt(r.pause)]})));
+if(i===5)out.innerHTML=panel('Preserved attempts','Each row is one charged process. Short runs can evade peak sampling. The first signed alignment check used the wrong depth argument.',table(['Route','State','Commit','Seconds','Sampled peak B'],D.runs.map(r=>[r.id,r.state,r.revision.slice(0,8),r.seconds,r.peak])))+panel('Isolated binaries','Files and actual Spatial assemblies checked by each client.',table(['Route','Loaded'],D.facts.filter(f=>f.item.kind==='binary').map(f=>[f.family,f.item.loaded.join(' · ')])));
+}
+page(0);
+</script></body></html>
