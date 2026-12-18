@@ -1,0 +1,30 @@
+ID,Group,Disposition,Source,Boundary
+01,Arithmetic and address conversion,Freshly measured,2Bboundary,Signed lattice and direct conversion. No complete PointID arithmetic sweep
+02,Public owner profiles,Freshly measured,2Aconstruct 2Aedits,Native Next and F2 against production profiles where supported
+03,Single and coherent reads,Freshly measured,2Aqueries 2Alocal,Direct and adapted. Word reuse only along a compatible line
+04,Regions and enumeration,Freshly measured,2Aqueries,8 cube count and copy plus aligned and offset 4 cube masks. Separate arbitrary unordered API unsupported
+05,Ray contracts,Freshly measured,2Arays 2Aextent 1Grays 1Gdistance,Closest and any contracts distinct. Partial coverage where comparable
+06,Wide and virtual,Correctness verified,verify/tests.log 1Gchecks,Existing wide and virtual suites. Full historical speed matrix deferred
+07,Occupied proximity,Correctness verified,verify/tests.log,Existing distance and ordered discovery controls. Next lacks general proximity
+08,Moving objects,Freshly measured,1Bobjects 2Eobjects,AABB public Objects. Richer nearest radius and frustum on historical controls only
+09,Uniform replacement,Freshly measured,2Aextent 2Aedits,Native Uniform vs explicit tiles. Separate basis exception model
+10,Ownership and retention,Freshly measured,2Alifetime 2Dmemory,Staged and held. Intermediate reader counts taken in smoke
+11,Sparse residency and density,Freshly measured,2Amemory 1Gownership,Through 65536 sites. Fine selection independent
+12,Demand-driven aggregates,Correctness verified,verify/tests.log,Aggregate identity history and eviction. No speed rerun
+13,Historical layouts,Previously measured and deliberately deferred,1B inventory,Private layout permutations. Ordinary F2 and fixed controls supersede for common uses
+14,Historical applications,Previously measured and deliberately deferred,1B inventory,H5 historical campaigns. Current door and mesh tests in 15
+15,Ordinary and expanded application,Freshly measured,2Aterrain 2Aplay 2Asustained,Some unstable timings. CPU mesh separate from diagnostic rendering
+16,Direct and prepared wind,Freshly measured,1Benvironment 2Bshelter,Procedural samples. Distinguish binary and directional service
+17,Flow inheritance and encoding,Correctness verified,verify/tests.log,Signed resolution and encodings. No new codec timing
+18,Active flow,Freshly measured,1Benvironment,0 1 64 active. No long evolving wind test
+19,Geometry-aware response,Freshly measured,1Benvironment 2Cwind,Original responsive samples and binary interval edits. No full particle campaign
+20,Forest and scalar propagation,Freshly measured,1Benvironment,E16 adaptive vs U2. E3 independently. Forest depth held
+21,Weather reuse,Freshly measured,1Benvironment,Dense and condensed cache for 4 and 8 directions. No new oblique error study
+22,Heat and materials,Freshly measured,2Aenvironment 2Dsecondary reference,Material acquisition and heater removal. HeatRoom independent
+23,Compatible carrier,Freshly measured,transferTime 2Bconsumers,Prescribed public duct distinct from historical pressure solve
+24,Adaptive heat and directed lifting,Freshly measured,transferTime,A predictive and channel variants. Retain prior 5C and 5C-L controller sweeps
+25,Accumulation and condensation,Freshly measured,1Baccumulation 2Csteady 2Edense,C3 progression and loaded states. Matched sealed fine controls
+26,Ventilation and repair,Freshly measured,2Cexterior 2Dreview 2Dproof,Lazy storage and ordered repair. No extended evacuation repeat
+27,Smoke with wind,Freshly measured,2Bconsumers 2Dworkshop price,Observed and prescribed input semantics separate
+28,Combined environment,Freshly measured,2Dworkshop 2Dpaced price,Independent workshop and original fire service. Observation age differs
+29,External integration,Correctness verified,verify,DLLs and negative dependencies by loaded assembly check

@@ -1,0 +1,18 @@
+Controls passed. Warm-up 0.424 s
+     0.0 s   Heater on                mean 20.000 øC
+     8.6 s   10% at 21 øC             mean 20.421 øC
+     9.8 s   Plume at ceiling         mean 20.480 øC
+    23.2 s   Far ceiling warmed       mean 21.114 øC
+    29.2 s   50% at 21 øC             mean 21.385 øC
+    45.2 s   Far floor warmed         mean 22.056 øC
+    57.4 s   90% at 21 øC             mean 22.467 øC
+    69.6 s   100% at 21 øC            mean 22.803 øC
+   970.8 s   Trim to 12 W             mean 24.300 øC
+  1100.0 s   All cells in balance     mean 23.959 øC
+  1102.0 s   Heater off               mean 23.955 øC
+  3461.2 s   Mean excess halved       mean 21.978 øC
+  6016.8 s   All air below 21 øC      mean 20.989 øC
+ 14514.2 s   Ambient tolerance        mean 20.099 øC
+Primary complete in 12.596 s. Running half-step check...
+Exported in 1.488 s to D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2e\reference
+Total elapsed 33.088 s

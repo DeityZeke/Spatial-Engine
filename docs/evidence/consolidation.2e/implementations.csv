@@ -1,0 +1,19 @@
+Group,MeasuredAt,Source,Implementations,Interface
+core travel extra,d9790ce,ae6a3d1,scripts/Consolidation2A,Compact F0 Ordinary F2 fixed F3 Next Lean Uniform E1 where supported
+options,8736a7a,ae6a3d1,src/Spatial.Core.Next,Direct Clip Coarse through scripts/Consolidation2E/Cases
+detail,d9790ce,ae6a3d1,scripts/Consolidation1G,Path C G0 mixed restricted
+terrain,d9790ce,ae6a3d1,scripts/Consolidation2A and scripts/Consolidation1B,Public and adapted geometry plus historical object controls
+objects,8736a7a,ae6a3d1,src/Spatial.Objects,Public against benchmark array and lookup
+air,d9790ce,ae6a3d1,scripts/Consolidation1B 2B 2C,Wind Flow exposure cached directions and public consumers
+thermal,d9790ce,ae6a3d1,scripts/Consolidation2A/Thermal.cs,Test copy with occupancy bindings
+transfer,d9790ce,ae6a3d1,examples/Spatial.Scaling.Sample,D0 D1 D2 D3
+legacy,d9790ce,ae6a3d1,scripts/Consolidation1B 2C,Accumulation and extent
+smoke,d9790ce,ae6a3d1 and 0d52f51,scripts/Consolidation2C 2D,Exterior publication and independent frozen Activity control
+dense ownership,8736a7a,ae6a3d1,scripts/Consolidation2E/Cases and scripts/Consolidation2C,Manufactured Fine vs Activity and publication
+mix,d9790ce,ae6a3d1,scripts/Consolidation2A 2C 2D,Independent sustained tapes and workshop
+fire,8736a7a,ae6a3d1,examples/Spatial.Draft.Sample/FireCost.cs,Original fire configurations
+memory check,d9790ce,ae6a3d1,scripts/Consolidation1G 2A 2B 2C 2D,Diagnostic and live ownership
+reference,d9790ce,ae6a3d1,experiments/HeatRoom/Simulation,Unmodified
+room,8736a7a,ae6a3d1,scripts/Consolidation2E/Room,Linked Flow and Room
+ordinary visual player,d9790ce,ae6a3d1,tools/Spatial.Viewer and experiments/HeatRoom/Player,Headless and rendered
+verify,d9790ce,ae6a3d1,scripts/Consolidation2E/Verify.ps1,Builds historical controls and public DLL clients
