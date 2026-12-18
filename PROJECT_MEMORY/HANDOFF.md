@@ -1,6 +1,10 @@
 # SpatialLab · current handoff
 
-18 December 2026 · **Consolidation is complete through [2F](../docs/Consolidation.2F.md). Stop for independent review.** 2E was accepted with its limitations. No migration, new physics, cleanup campaign or push is authorized.
+18 December 2026 · **[Regression.1](../docs/Regression.1.md) complete for independent review.** Consolidation.2F accepted and closed. No migration, new physics, cleanup campaign or push is authorized.
+
+## Smoke regression control
+
+The shared transfer added in c09383c produced a separate per-face call in the original 1B configuration. Repair aa931e1 preserves shared logic, requests inlining, and restores 1,024-second C3 advancement to 8.171 s versus historical 8.195 s. The 2F 13.217 s median includes an unstable series. Under normal tiering the repair and 2F were effectively tied with a cold-start penalty for the repair. Use [both configurations](../scripts/Regression1/README.md) and hold original and 2F controls fixed through any migration. Full remains default. Patch cleared repeated openings and retained twice the edge capacity. Workshop savings remain unconfirmed. [Decision](../docs/Regression.1-Decision.md).
 
 ## Next development sequence
 

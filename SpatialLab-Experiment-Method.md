@@ -21,3 +21,9 @@ Report pass, failure or inconclusive evidence for each claim. Preserve the input
 ## 5   Isolate the cost of world extent
 
 Double the uniform volume while keeping content, queries, resolution and update rate fixed. Require interior time and retained memory to stay flat within predeclared tolerances. Measure boundary work separately and also report the full cost. A fixed camera window alone cannot establish that the underlying solver scales.
+
+## 6   Keep a longitudinal control
+
+Before changing a shared path, preserve an independently executable historical implementation, fixed inputs and the current version. Compare all three with the proposed implementation. Exercise the existing path with the new capability disabled. Measure initialization, recurring inner loops, maintenance and retained readers independently as well as together. Matching work counters and numerical results still require an execution-time check.
+
+For dynamic simulations cover formation, steady or accumulated states, edits, inactivity and retirement. Preserve cold cost alongside warmed measurements. Run the deployed runtime settings separately from pinned laboratory settings. Record tiering, PGO and any disassembly switches. Treat generated code as evidence about the observed build. A specialized path justified by measurement needs a differential control that guards calculation order and output. [Worked example](docs/Regression.1.md).

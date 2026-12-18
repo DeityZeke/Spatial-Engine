@@ -1,6 +1,6 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.18 · 2026-12-18
+**Revision:** 1.19 · 2026-12-18
 
 **Status** · Maintained principles through [Consolidation.2F](docs/Consolidation.2F.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
 
@@ -424,7 +424,27 @@ These principles supply page 16.
 
 **Measure the whole path.** Include conversion, acquisition, contacts, sampling, edits, reconciliation and held views. Compare competent simple alternatives. Switching between dense, sparse, shared or procedural forms also needs repeated transition, stability and peak ownership tests.
 
-These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.8 supply the seven appended pages.
+These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.9 supply the eight appended pages.
+
+### 6.2.9 Preserving ordinary execution
+
+**Price the unselected path.** Measure the existing workload before and after adding an optional capability. Leave the new capability disabled for that comparison.
+
+**Separate recurring costs.** Distinguish construction, storage, selection, work per interaction, publication and retained observations. Include the complete consumer cost.
+
+**Share where it works.** Prefer one calculation when it preserves clarity, behavior and speed. Verify how the runtime executes a shared helper in a heavily repeated operation.
+
+**Protect specialization.** Keep measured hot paths direct when necessary. Bound any duplicated logic and check both paths against the same ordered numerical reference.
+
+**Preserve history.** Keep an independently executable strong historical control alongside the current implementation. Compare each with the proposal under matched settings.
+
+**Measure execution directly.** Identical work counts, allocations and outputs can hide changes in calls, data movement or code layout. Time the common case independently of profiling.
+
+**Exercise the lifecycle.** Test initial formation, established and dense states, edits, inactivity and recovery. Separate scheduled update spikes from amortized cost.
+
+**Record the limits.** Preserve failures and unstable runs. Repeat on the intended runtime before generalizing a result across build settings, machines or host applications.
+
+These principles supply page 18. [Regression.1](docs/Regression.1.md) records the motivating transfer experiment.
 
 The principles define design choices. [Demonstrated capabilities and limits](docs/Consolidation.2F-Inventory.md) are implementation-specific. Predictive receiving refinement, immutable page sharing and anisotropic layers have bounded experimental evidence. The [research index](docs/RESEARCH.md) distinguishes future models.
 

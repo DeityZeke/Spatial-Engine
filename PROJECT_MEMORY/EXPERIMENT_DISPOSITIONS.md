@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-18 for Consolidation.2F after qualified acceptance of 2E. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-18 after acceptance of Consolidation.2F. [Regression.1](../docs/Regression.1.md) retained one shared C3 calculation with an explicit inlining request. Keep the longitudinal control in both runtime configurations. Patch remains experimental for repeated edits with measured opening benefits and higher capacity. Hybrid remains a memory and diagnostic control. Reopen selection only with matched ownership, new workload evidence and stable complete timings. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|

@@ -1,5 +1,7 @@
 # Smoke laboratory
 
+For C3 correctness and speed checks, use the [longitudinal smoke commands](../scripts/Regression1/README.md). The [recovery review](Regression.1.md) covers initial and established accumulation, repeated openings and integrated fire. Full remains the ordinary connectivity policy.
+
 ## Fire lab
 
 From the repository root run

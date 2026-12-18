@@ -1,5 +1,7 @@
 # Implementation registry · 2F
 
+**Maintained update after 2F.** [Regression.1](Regression.1.md) restores ordinary C3 transfer performance under the 1B settings by requesting inlining. Public contracts and policy dispositions below remain intact. The 2F exports describe that frozen checkout.
+
 [Project graph](evidence/consolidation.2f/projects.csv) · [Source owners](evidence/consolidation.2f/files.csv) · [Service export](evidence/consolidation.2f/services.csv) · [Access and dependencies](Consolidation.2F-Dependencies.md) · [Reproduction and retirement](Consolidation.2F-Archival.md) · [Lab catalog](LABS.md)
 
 This is the maintained service register. Count named families at one primary disposition per row. An option with an independent selection decision gets its own row. A parameter sweep, benchmark lane or thin presentation of a service does not. The linked source is a starting point. Look up its project paths in files.csv and join to projects.csv for direct references, transitive closure and reverse callers. For a directory use all matching files. Scripts and GDScript can have no C# owner. See the [binding rules](Consolidation.2F-Dependencies.md) for optional providers, generated hosts and actual DLL imports. Use the linked experiment plus the [verification path](Consolidation.2F-Verification.md) for each row. A historical evidence link identifies provenance. See [2E selection](Consolidation.2E-Selection.md) for the latest comparative assessment.

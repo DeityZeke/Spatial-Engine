@@ -1,0 +1,67 @@
+﻿runtime
+Build succeeded.
+history
+PASS scaling 1700678 checks
+PASS checks 133
+PASS symmetry 233
+PASS consumer 111
+PASS room 1014
+6A room matched 304 rows excluding phase timers
+PASS geometry 17466122 checks
+ROOM CHECKS PASS 617
+ROOM FACES PASS 7
+ROOM SLAB PASS
+EXACT PASS 11006
+CHURN PASS 11831
+TRANSFER PASS 134
+INDEPENDENT MOVEMENT PASS 48
+PASS starts 115
+PASS deep 64859
+PASS ports 18323
+PASS ventChecks 1697
+PASS supply 23405
+Matched deep 978 rows excluding timers
+Matched ports 836 rows excluding timers
+Matched supply 1876 rows excluding timers
+PASS controls 38 1.53s
+Matched 6C controls 12 rows
+PASS room 1557 31.56s
+Matched 6C room 512 rows
+PASS outdoor 1353 13.09s
+Matched 6C outdoor 1184 rows
+PASS roles 37 2.65s
+Matched 6C roles 8 rows
+Build succeeded.
+Build succeeded.
+verify
+176/176 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 621653 acquisitions, 5945 transitions
+PASS 6000 revisions, 601008 acquisitions, 5972 transitions
+PASS 6000 revisions, 625618 acquisitions, 5982 transitions
+PASS 6000 revisions, 640587 acquisitions, 5981 transitions
+PASS independent binary
+clients
+END Next1 ok 0.1804814
+END Objects1 ok 0.1207467
+END Carrier1 ok 0.132974
+END Wind1 ok 0.2337574
+END Flow1 ok 0.2298131
+END Thermal1 ok 0.2376902
+END Smoke1 ok 0.2655028
+activity
+PASS standalone observation Spatial.Activity, Spatial.Core.Next
+lab
+Build succeeded.
+Build succeeded.
+headless passed
+rendered passed
+pdf
+Rendered 18 pages
+PASS public binaries, 71 heat records, 3998 smoke records, 40000 J and 3 U
+Godot 4.7.2 Smoke fire headless and rendered. Both 33-state JSON files matched 6D. SHA256 7BECA8010E97F75A2AF68C69565DC04778946B5F879C652D1CF48FD7EBC57F09.
+PASS 120 per-tick hashes and 7 ordered scans on H0, H2 and P.
+PASS aa931e1 rebuilt with 2F flags. All nine contract hashes match 2F. Only Spatial.Smoke implementation differs.
+PASS aa931e1 built with the benchmark path map matches the R4 Smoke DLL.
+PASS Dashboard JavaScript rendered 390 summary, 371 pair, 232 phase and 1247 window rows and returned zero rows for an empty filter match.
+PASS Offline regeneration matched summary, pairs, phases, windows, states, diagnostics and index.

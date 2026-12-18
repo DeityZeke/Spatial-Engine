@@ -1,0 +1,23 @@
+﻿{
+    "arch":  "AMD64",
+    "build":  "19045",
+    "sdk":  "11.0.101",
+    "runner":  "2d2f7b1",
+    "cpu":  "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+    "configuration":  "Release",
+    "os":  "Microsoft Windows 10 Pro",
+    "plan":  "3a9a1e8",
+    "runtime":  [
+                    "Microsoft.AspNetCore.App 11.0.1 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]",
+                    "Microsoft.NETCore.App 11.0.1 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]",
+                    "Microsoft.WindowsDesktop.App 11.0.1 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]"
+                ],
+    "hashes":  [
+                   "C0-1024.br 19B7BC41FB1DBB7FB2876E3E9E047E605E76BD869FC1F89E48892BAE1626C714",
+                   "C1-1024.br B3DBFE0C9259A281DDC2706E8CB543BD5B60C3C33E1C5E75DE53D0DAD21C741C",
+                   "C3-1024.br 5C0A0AC1E77F74D65498F831A193805B5B30E36E0747E95104968AA09090862B",
+                   "Consumers.cs 2E5188E681D814C96AA7EDAD98B63EF904B55F76D8A636ACE6A343A0C4947037",
+                   "FireCost.cs 2C4025CA01AB4C550E1464633E461782F1D4AD21307D77C9D904343611696A0D",
+                   "Room.cs 0C3A29BBF6C79660D1D70EB1A22D9E8939A11C2CB239C16A7C55A74F3D01DD7C"
+               ]
+}
