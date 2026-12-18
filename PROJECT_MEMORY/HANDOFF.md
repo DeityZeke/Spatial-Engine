@@ -1,8 +1,12 @@
 # SpatialLab · current handoff
 
-18 December 2026 · **[Environmental.Foundation.0](../docs/EF.0.md) complete for independent review.** Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.1 or push.
+18 December 2026 · **[Environmental.Foundation.1](../docs/EF.1.md) complete for independent review.** EF.0 accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, next checkpoint or push.
 
 ## Environmental foundation
+
+[EF.1 experiments](../experiments/Environmental.Rooms/README.md) · [Interactive doorway replay](../docs/evidence/ef.1/visual.html). Plan da37b34, implementation 23ff198, evidence 846e0e7. A continuous two-room solve and separate per-room arrays matched every resolved step by field signature. Elapsed stayed within 5.3% in six workers. Both solve pressure together every step. 32,501 connected sweeps required 66,152 pressure halo exchanges. No independent clocks or large-network result. Keep the 70 s closure followed by 76.4 s lower-room tracer arrival as an activity test. Zero net, a closed boundary and a sleeping interior are distinct. Upper vs floor injection changed the stratification sign. All cheap controls failed exposure timing.
+
+**Earlier EF.0 scope**
 
 [Results and controls](../docs/EF.0.md) · [Ownership and future gates](../docs/EF.0-Architecture.md) · [Interactive comparisons](../docs/evidence/ef.0/visual.html) · [Reproduction](../experiments/Environmental.Foundation/README.md). Plan db05d60, models 2dcec8b, six workers 080ac02. The isolated experiment reuses the existing HeatRoom reference, Carrier and Compact wind fixture. Shared passive tracer cost 2.6–3.1% extra default elapsed. It descended on the cooler side. The four-box alternative missed the sign of stratification. The ventilation overlay prescribes flux for tracer only. No coupled door result. Keep independent inventories, opposing gross flows and stored bridge state. The layout and runtime rankings depend on density and tiering.
 
@@ -12,7 +16,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Environmental research takes priority if separately authorized. Proposed EF.1 compares connected detailed, two-branch and layered thermal and tracer response across one opening with closure and reversal. Require actual pressure, energy and mass response together. See [decision gates](../docs/EF.0-Architecture.md#proposed-sequence-subject-to-review). Keep the following spatial pilot as a separate option.
+If separately authorized, first test fewer pressure exchanges across the same doorway under [EF.1's conservation and response criteria](../docs/EF.1.md#disposition-and-reproduction). Defer a production registry, multi-rate room coupling and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

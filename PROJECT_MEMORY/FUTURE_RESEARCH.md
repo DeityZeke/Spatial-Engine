@@ -2,6 +2,18 @@
 
 ## Environmental.Foundation
 
+[EF.1 paired rooms](../docs/EF.1.md) reached review. Test the sensitivity of dynamic doors to fewer interface rounds before changing room resolutions or clocks. Preserve a matched global control and include edits, convergence, overhead, heat, tracer, direction and arrival. No further experiment authorized.
+
+Retain these separate future questions from the EF.0 review.
+
+* Attach 1, 2, 4, 8 and 16 constituents to one resolved movement observation. Measure marginal transport, scratch, publication, history, CPU and bandwidth. Distinguish passive humidity, odour or gases from dust, pollen and embers with settling, inertia, cooling or reactions. Do not extrapolate the cost of one tracer.
+* Compare adaptive sectional refinement starting from one room record through 2, 4 and 8 layers and selected 2 × 4 × 2, 4³, 8³ or 16³ grids. Isolate source column, horizontal routing, entrainment, vertical mixing, momentum and independent return paths before scaling. Charge reconstruction and hysteresis. Preserve [operating bands](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md).
+* Stress independent cadences at door toggles, fire start and extinction, strong wind, broken windows and moving obstructions. EF.0's damped tolerance does not establish sudden-transient tolerance. Distinguish changing pressure, gross flow, heat and material equilibrium.
+* Revisit sustained wakes separately with velocity advection and retained momentum, viscosity, vorticity, numerical diffusion, boundary and pitch controls. Establish whether the failure is model or resolution dependent before adding any artificial eddies.
+* Keep pressure and velocity accessible as optional fluid outputs. Investigate compact membership, shared IDs, independent inventories and optional stable dense cohorts with complete maintenance and retained-publication accounting before adopting common infrastructure.
+
+### Earlier proposal
+
 [EF.0](../docs/EF.0.md) reached review. [Proposed sequence](../docs/EF.0-Architecture.md#proposed-sequence-subject-to-review) starts with one coupled opening and measured return circulation. No automatic EF.1. Defer shared data plumbing until two independent clients demonstrate a need. Preserve the [visualization concept](../docs/EF.0-Architecture.md#resolution-diagnostics-and-the-next-decision), [measured plots and membership sketch](../docs/evidence/ef.0/visual.html), the asymmetric stored-pipe test and the independent water branch. Later investigate transient wakes, mismatched scalar resolutions, connected pressure wake costs and held-reader overhead before a workshop comparison.
 
 [Consolidation closed at 2F](../docs/Consolidation.2F.md). Use the [master research index](../docs/RESEARCH.md) to locate proposals, evidence, prerequisites and rejection conditions. Domain composition, structural physics, query-driven spatial computing and hierarchical rendering remain longer-term research. The handoff records checkpoint boundaries. [Current handoff](HANDOFF.md#next-development-sequence) · [Original moving domains proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#62-construction-in-moving-domains-future-consumer)

@@ -1,6 +1,8 @@
 # Research index
 
-**Environmental.Foundation.0** · [Measurements](EF.0.md) · [Responsibility matrix and research sequence](EF.0-Architecture.md) · [Study code](../experiments/Environmental.Foundation/README.md). The proposed EF.1 paired-room test is ready for scope review. Reject coarse exchange if it loses counterflow, temperature ordering, arrival or conserved quantities. General infrastructure remains deferred.
+**Environmental.Foundation.1** · [Paired rooms](EF.1.md) · [Interactive replay](evidence/ef.1/visual.html) · [Code](../experiments/Environmental.Rooms/README.md). Separate arrays reproduced the continuous solution with shared pressure convergence. The next proposed test reduces exchanges while retaining conservation and transient response. General infrastructure remains deferred.
+
+**Environmental.Foundation.0** · [Measurements](EF.0.md) · [Responsibility matrix and research sequence](EF.0-Architecture.md) · [Study code](../experiments/Environmental.Foundation/README.md). Accepted. Preserve the original sealed-room and prescribed tracer vent controls separately.
 
 This is the maintained question index. The [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md) carries sequencing and detailed constraints. [Service registry](Consolidation.2F-Inventory.md) names current code and [performance](PERFORMANCE.md) gives measured costs. Links below lead to existing proposals or the closest evidence. Where only a concept exists, the proposed controls are starting points. No row authorizes implementation.
 
