@@ -3,10 +3,10 @@ namespace Baseline;
 
 static partial class Program
 {
-    static void Play(bool inspect=false){
+    static void Play(bool inspect=false,bool original=false){
         foreach(string scene in new[]{"build","explore","dense","history","static","burst","far"}){
             long? reference=null;
-            foreach(var m in Orders){
+            foreach(var m in original?Original:Orders){
                 long baseline=inspect?Live():0;
                 var replay=MakeLoop(scene,m,out long score);
                 reference??=score;

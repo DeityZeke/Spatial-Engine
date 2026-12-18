@@ -26,6 +26,9 @@ static partial class Program
     static void Register(string id){
         switch(id){
             case "checks":Verify();break;
+            case "caps":CapabilityCost();break;
+            case "native":Integration(true);break;
+            case "original":Play(original:true);break;
             case "mutate":Mutate();break;
             case "memory":Memory();break;
             case "history":History();break;

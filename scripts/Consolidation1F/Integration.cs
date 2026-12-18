@@ -1,7 +1,7 @@
 namespace Baseline;
 static partial class Program
 {
-    static void Integration()
+    static void Integration(bool original=false)
     {
         foreach(bool expanded in new[]{false,true})
         {
@@ -11,7 +11,7 @@ static partial class Program
             var known=seed.ToHashSet();
             List<SandboxFace>? reference=null;
             long? expected=null;
-            foreach(string m in Orders)
+            foreach(string m in original?Original:Orders)
             {
                 Owner Build(){
                     var s=new Owner(m);
@@ -72,6 +72,10 @@ static partial class Program
                 }
                 Surface(true);
                 Timed(scene,m,"initialMesh",1,()=>Surface(false),true);
+                if(original){
+                    if(!expanded)SurfaceEdits(m,bounds,mesh,known);
+                    continue;
+                }
                 var keys=MaterialKeys();
                 ulong Material(Observation v,GridPoint p)=>Classified(v,p).bits;
                 foreach(var q in keys){
