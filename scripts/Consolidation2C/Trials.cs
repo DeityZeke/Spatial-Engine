@@ -20,6 +20,7 @@ static partial class Program
             case "joint":Paced();break;
             case "publication":Readers();break;
             case "wind":Wind();break;
+            case "confirm":
             case "exterior":
                 foreach(string s in new[]{"dry","walls","wet"})
                 foreach(int lane in new[]{0,1,2})

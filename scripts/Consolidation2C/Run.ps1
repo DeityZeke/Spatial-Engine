@@ -20,7 +20,7 @@ $groups=[ordered]@{
     Research=@('memory','joint')
     Visual=@('visual')
 }
-$all=@($groups.Values|ForEach-Object {$_})
+$all=@($groups.Values|ForEach-Object {$_}) + @('confirm')
 $selected=if($Family){if($Family -notin $all){throw $Family};$Family}
     elseif($Tier -eq 'All'){$all|Select-Object -Unique}else{$groups[$Tier]}
 @{
