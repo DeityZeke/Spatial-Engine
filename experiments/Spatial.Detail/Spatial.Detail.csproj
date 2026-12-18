@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Spatial.Ordinary/Spatial.Ordinary.csproj" />
+    <Compile Include="obj/Stepper.cs" />
+  </ItemGroup>
+  <Target Name="Import" BeforeTargets="BeforeCompile">
+    <Copy SourceFiles="../Spatial.Micro/Stepper.cs" DestinationFiles="obj/Stepper.cs" />
+  </Target>
+</Project>

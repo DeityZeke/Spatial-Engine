@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../experiments/Spatial.Detail/Spatial.Detail.csproj" />
+    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
+    <Compile Include="obj/Host.cs" />
+  </ItemGroup>
+  <Target Name="Prepare" BeforeTargets="BeforeCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
+  </Target>
+</Project>
