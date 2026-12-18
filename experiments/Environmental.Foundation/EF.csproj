@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+    <ProjectReference Include="../../src/Spatial.Carrier/Spatial.Carrier.csproj" />
+    <Compile Include="../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs;../../fixtures/Downstream/WindScene.cs" />
+  </ItemGroup>
+</Project>
