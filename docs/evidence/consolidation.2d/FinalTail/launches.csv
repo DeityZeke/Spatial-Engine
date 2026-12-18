@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"tail2","ok","0","c82b1101cdcbe03cfd7da86f62b0cf9af3a1e35b","95522816","2.7060247","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2D/bin/Release/net11.0/Activity.Bench.dll"" ""tail"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2d\FinalTail/tail2.jsonl"""

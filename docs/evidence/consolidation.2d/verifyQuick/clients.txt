@@ -1,0 +1,45 @@
+ADDRESS local DLLs [Spatial.Core]
+begin ADDRESS loaded=[Spatial.Core]
+custom CellAddress { Root = GridPoint { X = -1, Y = 0, Z = 0 }, Local = GridPoint { X = 7, Y = 0, Z = 0 }, Depth = 3 } count=1
+PASS ADDRESS scopedBytesIncludingJitAndLogging=3728 loaded=[Spatial.Core]
+OCC local DLLs [Spatial.Core]
+begin OCC loaded=[Spatial.Core]
+Compact 1
+Lean 1
+Uniform 1
+PASS OCC scopedBytesIncludingJitAndLogging=36896 loaded=[Spatial.Core]
+WIND local DLLs [Spatial.Core Spatial.Wind]
+begin WIND loaded=[Spatial.Core Spatial.Wind]
+PASS WIND scopedBytesIncludingJitAndLogging=112 loaded=[Spatial.Core Spatial.Wind]
+FLOW local DLLs [Spatial.Core Spatial.Flow]
+begin FLOW loaded=[Spatial.Core Spatial.Flow]
+PASS FLOW scopedBytesIncludingJitAndLogging=280 loaded=[Spatial.Core Spatial.Flow]
+HEAT local DLLs [Spatial.Core Spatial.Thermal]
+begin HEAT loaded=[Spatial.Core Spatial.Thermal]
+PASS HEAT scopedBytesIncludingJitAndLogging=17416 loaded=[Spatial.Core Spatial.Thermal]
+SMOKE local DLLs [Spatial.Core Spatial.Smoke]
+begin SMOKE loaded=[Spatial.Core Spatial.Smoke]
+records=764 temperatureReads=0 windReads=0 exterior=0
+PASS SMOKE scopedBytesIncludingJitAndLogging=506312 loaded=[Spatial.Core Spatial.Smoke]
+SMOKEW local DLLs [Spatial.Core Spatial.Smoke]
+begin SMOKEW loaded=[Spatial.Core Spatial.Smoke]
+records=1457 temperatureReads=0 windReads=14197 exterior=16384
+PASS SMOKEW scopedBytesIncludingJitAndLogging=1389272 loaded=[Spatial.Core Spatial.Smoke]
+SMOKET local DLLs [Spatial.Core Spatial.Smoke]
+begin SMOKET loaded=[Spatial.Core Spatial.Smoke]
+records=764 temperatureReads=1745 windReads=0 exterior=0
+PASS SMOKET scopedBytesIncludingJitAndLogging=500152 loaded=[Spatial.Core Spatial.Smoke]
+SMOKEBOTH local DLLs [Spatial.Core Spatial.Smoke]
+begin SMOKEBOTH loaded=[Spatial.Core Spatial.Smoke]
+records=1520 temperatureReads=6598 windReads=24494 exterior=16384
+PASS SMOKEBOTH scopedBytesIncludingJitAndLogging=1399016 loaded=[Spatial.Core Spatial.Smoke]
+OBJECTS local DLLs [Spatial.Core]
+begin OBJECTS loaded=[Spatial.Core]
+internal=True, nearest=1
+PASS OBJECTS scopedBytesIncludingJitAndLogging=21680 loaded=[Spatial.Core Spatial.Tests]
+BALANCE local DLLs [Spatial.Core]
+begin BALANCE loaded=[Spatial.Core]
+internal=True PortSolve { Components = 1, Iterations = 1, Before = 2, After = 0 }
+PASS BALANCE scopedBytesIncludingJitAndLogging=10944 loaded=[Spatial.Core Spatial.Scaling.Sample]
+<root>\scripts\Consolidation1A\Client\Program.cs(57,37): error CS0122: 'AssociationItemIndex' is inaccessible due to its protection level [<root>\scripts\Consolidation1A\Client\Client.csproj]
+<root>\scripts\Consolidation1A\Client\Program.cs(58,45): error CS0122: 'PortProjection' is inaccessible due to its protection level [<root>\scripts\Consolidation1A\Client\Client.csproj]

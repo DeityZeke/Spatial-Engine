@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"secondary1","ok","0","3f22fd321f2013457fce6a1c1f6bdc09a3c4b6f7","34312192","0.5241479","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2D/bin/Release/net11.0/Activity.Bench.dll"" ""secondary"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2d\secondary/secondary1.jsonl"""

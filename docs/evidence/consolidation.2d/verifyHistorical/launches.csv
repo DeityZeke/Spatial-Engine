@@ -1,0 +1,3 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"controls1","ok","0","c855189e9fa568d8d3d3b32fa746cdb657c0dc63","52264960","1.4374672","dotnet ""examples/Spatial.Draft.Sample/bin/Release/net11.0/Spatial.Draft.Sample.dll"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2d\verifyHistorical"" ""controls"""
+"transferChecks1","ok","0","c855189e9fa568d8d3d3b32fa746cdb657c0dc63","45768704","0.5280125","dotnet ""examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2d\verifyHistorical"" ""transferChecks"""

@@ -1,0 +1,2 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"profile1","ok","0","03a724341eb2080e7775c38a37765bdf861a9c13","29364224","0.3084102","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2D/bin/Release/net11.0/Activity.Bench.dll"" ""profile"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2d\profile/profile1.jsonl"""

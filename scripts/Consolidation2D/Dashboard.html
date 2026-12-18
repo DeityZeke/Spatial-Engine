@@ -49,7 +49,7 @@ let max=a.at(-1).ns,base=a.find(r=>r.model===ref).ns;
 $('chart').innerHTML=panel(s+' · '+op,'Times in ns per operation or named replay. Range spans worker medians. Drift is the largest absolute within-worker shift. An unstable row includes a failed warm-up or drift beyond 20%.',table(['Implementation','Relative time','ns','Δ ns','Δ %','Range ns','B/op','Noise %','Drift %','Workers'],a.map(r=>[r.model,bar(r.ns,max,r.model.includes('dup')),fmt(r.ns),fmt(r.ns-base),fmt((r.ns/base-1)*100),fmt(r.min)+' – '+fmt(r.max),fmt(r.bytes),fmt(r.noise),'<span class="'+(r.stable?'ok':'warn')+'">'+fmt(r.drift)+'</span>',r.n])))+
 panel('Individual results','Each column represents a fresh process. First-call cost is sensitive to shared compilation and ordering.',table(['Implementation','First ns','Worker medians in ns','CPU ms/op'],a.map(r=>[r.model,fmt(r.coldNs),r.perWorker.map(fmt).join(' · '),r.cpuMs.toPrecision(4)])));
 }filters();return}
-const facts=(k,w=1)=>items(k).filter(x=>x.worker===w).map(x=>x.item);
+const facts=(k,w=1)=>items(k).filter(x=>x.worker===w&&x.family!=='review'&&x.family!=='clear').map(x=>x.item);
 const result=(scene,model,family)=>R.find(x=>x.scene===scene&&x.model===model&&x.family===family);
 function bars(title,note,rows){
  let max=Math.max(1,...rows.map(x=>x[1]));
@@ -71,7 +71,7 @@ if(i===4){
  let a=facts('ownership');out.innerHTML=bars('Owner + retained views · B','One changing position in 512 blocks. Retained count follows policy.',a.map(x=>[x.policy+' · '+x.count,x.combined]))+
  panel('Nine publications','Value counts include repeated shares. Heap delta after dropping old references is a separate diagnostic.',table(['Method','Held','Allocated B','Shared','Copied','Reclaimed B'],a.map(x=>[x.policy,x.count,x.traffic,x.shared,x.copy,x.reclaimed])));return}
 if(i===5){
- let a=facts('tail');out.innerHTML=[false,true].map(h=>bars((h?'Hatch':'Sealed')+' · active cells','D1 charges every discarded value below 1e−6. The threshold changes arrival and accumulated loss.',a.filter(x=>x.hatch===h).map(x=>['Tick '+x.t+' · D'+x.j,x.Active]))).join('')+
+ let a=facts('tail',2);if(!a.length)a=facts('tail');out.innerHTML=[false,true].map(h=>bars((h?'Hatch':'Sealed')+' · active cells','D1 charges every discarded value below 1e−6. The threshold changes arrival and accumulated loss.',a.filter(x=>x.hatch===h).map(x=>['Tick '+x.t+' · D'+x.j,x.Active]))).join('')+
  panel('Transport','Inventory above the room remains inside the domain. Arrival −1 means no detected signal.',table(['Hatch','Step','Lane','Units','Loss','Centroid m','Arrival','Outside'],a.map(x=>[x.hatch,x.t,x.j,fmt(x.m),fmt(x.Discarded),fmt(x.y),x.arrival,fmt(x.outside)])));return}
 if(i===6){
  out.innerHTML=panel('Paced observations · µs','128 requests per process. Includes activation, scheduled geometry edits and repeated reads. Wake delay excluded.',table(['Worker','Phase','p50','p95','p99','Max'],[1,2,3].flatMap(w=>['total','edit','step','pub','read','repeat'].map(k=>{

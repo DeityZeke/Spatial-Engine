@@ -1,0 +1,18 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Carrier -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Carrier\bin\Release\net11.0\Spatial.Carrier.dll
+  Spatial.Objects -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Objects\bin\Release\net11.0\Spatial.Objects.dll
+  Spatial.Core.Next -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core.Next\bin\Release\net11.0\Spatial.Core.Next.dll
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Reference -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Reference\bin\Release\net11.0\Spatial.Reference.dll
+  Spatial.Wind -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Wind\bin\Release\net11.0\Spatial.Wind.dll
+  Spatial.Thermal -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Thermal\bin\Release\net11.0\Spatial.Thermal.dll
+  Spatial.Flow -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Flow\bin\Release\net11.0\Spatial.Flow.dll
+  Spatial.Smoke -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Smoke\bin\Release\net11.0\Spatial.Smoke.dll
+  Baseline -> D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1B\bin\Release\net11.0\Spatial.Benchmarks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.38
