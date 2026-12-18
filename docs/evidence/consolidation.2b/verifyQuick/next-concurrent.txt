@@ -1,0 +1,4 @@
+PASS 6000 revisions, 625118 acquisitions, 5931 transitions
+PASS 6000 revisions, 580980 acquisitions, 5953 transitions
+PASS 6000 revisions, 627876 acquisitions, 5981 transitions
+PASS 6000 revisions, 596622 acquisitions, 5999 transitions

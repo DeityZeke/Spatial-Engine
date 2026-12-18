@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored D:\MEGA\Godot Projects\Spatial Engine\examples\Modules.Sample\Modules.Sample.csproj (in 33 ms).
+  Modules.Sample -> D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Next\Client.Next.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.40

@@ -1,0 +1,8 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"Next1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","0","0.1801093","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Next\Client.Next.dll"" ""Spatial.Core.Next"""
+"Objects1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","0","0.1289822","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Objects\Client.Objects.dll"" ""Spatial.Objects"""
+"Carrier1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","0","0.1519884","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Carrier\Client.Carrier.dll"" ""Spatial.Carrier"""
+"Wind1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","26247168","0.2403717","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Wind\Client.Wind.dll"" ""Spatial.Core,Spatial.Wind"""
+"Flow1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","27398144","0.2404925","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Flow\Client.Flow.dll"" ""Spatial.Core,Spatial.Flow"""
+"Thermal1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","23490560","0.2560455","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Thermal\Client.Thermal.dll"" ""Spatial.Core,Spatial.Thermal"""
+"Smoke1","ok","0","e527b90ba83027b039c5113332c0ff8fafbaeb15","23552000","0.270853","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2b\clients\bins\Smoke\Client.Smoke.dll"" ""Spatial.Core,Spatial.Smoke"""

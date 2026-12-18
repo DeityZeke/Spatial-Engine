@@ -1,0 +1,3 @@
+{"kind":"host","family":"Next","worker":1,"Frequency":10000000,"derived":true}
+{"kind":"binary","files":["Spatial.Core.Next"],"loaded":["Spatial.Core.Next"]}
+{"kind":"end"}

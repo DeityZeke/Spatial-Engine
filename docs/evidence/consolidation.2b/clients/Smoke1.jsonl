@@ -1,0 +1,3 @@
+{"kind":"host","family":"Smoke","worker":1,"Frequency":10000000,"derived":true}
+{"kind":"binary","files":["Spatial.Core","Spatial.Smoke"],"loaded":["Spatial.Core","Spatial.Smoke"]}
+{"kind":"end"}

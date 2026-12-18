@@ -1,0 +1,3 @@
+{"kind":"host","family":"Wind","worker":1,"Frequency":10000000,"derived":true}
+{"kind":"binary","files":["Spatial.Core","Spatial.Wind"],"loaded":["Spatial.Core","Spatial.Wind"]}
+{"kind":"end"}

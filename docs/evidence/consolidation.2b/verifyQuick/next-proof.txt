@@ -1,0 +1,1 @@
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
