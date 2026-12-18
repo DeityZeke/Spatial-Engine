@@ -18,7 +18,7 @@ public sealed partial class SmokeField
     readonly record struct Face(Node A,Node B,double Area,double Distance,bool Up);
     readonly Dictionary<Site,Node> roots=[];
     readonly List<Node> leaves=[],branches=[],requests=[];
-    readonly List<Face> edges=[];
+    List<Face> edges=[];
     bool dirty;
     int minimum=16,sites;
     double nextMerge=.5;
@@ -74,25 +74,33 @@ public sealed partial class SmokeField
     {
         if(!dirty) return;
         long t=Start();
-        edges.Clear();leaves.Clear();branches.Clear();minimum=16;InteriorArea=0;
+        leaves.Clear();branches.Clear();minimum=16;InteriorArea=0;
         foreach(var n in roots.Values) Gather(n);
-        foreach(var a in leaves)
-        for(int axis=0;axis<3;axis++)
-        for(int sign=-1;sign<=1;sign+=2)
+        int constructed;
+        if(contactMode!=Connectivity.Full)constructed=Reconnect();
+        else
         {
-            var b=Find(a.P.Shift(axis,sign<0?-1:a.Size(axis)));
-            double area=a.FaceArea(axis);
-            if(b==null || b.Solid || b.FaceArea(axis)<area || b.FaceArea(axis)==area && sign<0) continue;
-            if(edges.Count>=1200000) throw new InvalidOperationException("Contact budget");
-            var low=sign<0?b:a;var high=sign<0?a:b;
-            edges.Add(new(low,high,area,(a.Size(axis)+b.Size(axis))/8d,axis==1));
-            InteriorArea+=area;
-            if(axis==1) low.Roof=false;
+            edges.Clear();
+            foreach(var a in leaves)
+            for(int axis=0;axis<3;axis++)
+            for(int sign=-1;sign<=1;sign+=2)
+            {
+                var b=Find(a.P.Shift(axis,sign<0?-1:a.Size(axis)));
+                double area=a.FaceArea(axis);
+                if(b==null || b.Solid || b.FaceArea(axis)<area || b.FaceArea(axis)==area && sign<0) continue;
+                if(edges.Count>=1200000) throw new InvalidOperationException("Contact budget");
+                var low=sign<0?b:a;var high=sign<0?a:b;
+                edges.Add(new(low,high,area,(a.Size(axis)+b.Size(axis))/8d,axis==1));
+                InteriorArea+=area;
+                if(axis==1) low.Roof=false;
+            }
+            constructed=edges.Count;
         }
+        LastConstructed=constructed;
         PinOpenings();
         PeakRecords=Math.Max(PeakRecords,Records);PeakSites=Math.Max(sites,PeakSites);
-        PeakEdges=Math.Max(PeakEdges,edges.Count);
-        if(AuditEnabled){Rebuilds++;Rebuilt+=edges.Count;}
+        PeakEdges=Math.Max(PeakEdges,Links);
+        if(AuditEnabled){Rebuilds++;Rebuilt+=constructed;}
         dirty=false;
         End(Phase.Connect,t);
     }
@@ -144,12 +152,12 @@ public sealed partial class SmokeField
                 n.Wanted=n.Active=n.Eligible=false;
             }
             plane=lower=cross=down=back=fall=feed=lift=0;
-            Evaluations+=edges.Count;
+            Evaluations+=Links;
             long moved=0;
-            foreach(var f in edges)
+            void Transfer(Face f)
             {
                 var a=f.A;var b=f.B;
-                if(a.M==0 && b.M==0) continue;
+                if(a.M==0 && b.M==0) return;
                 double gradient=(a.C-b.C)/f.Distance;
                 double q=f.Area*(f.Up?(a.C==0?Rise:LocalRise(a.P,a.H,a.Height))*a.C/(1+b.C/1.5)+.09*gradient:
                     Spread*(a.Roof||b.Roof?.22:.035+.15*Math.Min(1,(a.C+b.C)*.25))*gradient);
@@ -161,13 +169,16 @@ public sealed partial class SmokeField
                     a.Wanted|=NeedsDetail(a,b,f.Up);
                     b.Wanted|=NeedsDetail(b,a,f.Up);
                 }
-                if(q==0) continue;
+                if(q==0) return;
                 moved++;a.Change-=q;b.Change+=q;
                 a.Active=b.Active=true;
                 var target=q>0?b:a;
                 target.Incoming+=Math.Abs(q);
                 target.Peak=Math.Max(target.Peak,Math.Abs(q)*Math.Min(1,target.Area/(16*f.Area)));
             }
+            if(contactMode==Connectivity.Hybrid)
+                foreach(var f in EnumerateFaces())Transfer(f);
+            else foreach(var f in edges)Transfer(f);
             End(Phase.Transport,t);
             t=Start();
             requests.Clear();

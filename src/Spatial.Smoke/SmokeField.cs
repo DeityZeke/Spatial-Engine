@@ -16,8 +16,8 @@ public sealed partial class SmokeField
     public double Seconds {get;private set;}
     public int Sources=>emitters.Count;
     public int Records=>pitch>0?mass.Length-solids.Count*(64/(pitch*pitch*pitch)):leaves.Count;
-    public int Links=>edges.Count;
-    public long EdgeCapacityBytes=>40L*edges.Capacity;
+    public int Links=>edges.Count+Derived;
+    public long EdgeCapacityBytes=>40L*(edges.Capacity+(repair?.Spare.Capacity??0));
     public long ScratchBytes=>8L*delta.Length;
     public int PeakRecords {get;private set;}
     public long Steps {get;private set;}

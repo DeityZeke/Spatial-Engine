@@ -90,7 +90,7 @@ public sealed partial class SmokeField
     {
         int regular=0,meaningful=0;
         double area=0;
-        foreach(var f in edges)
+        foreach(var f in EnumerateFaces())
         {
             var a=f.A;var b=f.B;
             if(a.H==b.H && a.Height==b.Height) regular++;
