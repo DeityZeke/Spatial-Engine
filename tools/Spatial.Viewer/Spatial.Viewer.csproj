@@ -5,6 +5,8 @@
     <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Carrier/Spatial.Carrier.csproj" />
+    <Compile Include="../../examples/Modules.Sample/Room.cs" Link="Modules/Room.cs" />
     <Compile Include="../../scripts/Consolidation2A/Owners.cs" Link="Consolidation/Owners.cs" />
     <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
     <Compile Include="../../scripts/Consolidation1C/Chunks.cs;../../scripts/Consolidation1C/Travel.cs" Link="ChunkLab/%(Filename)%(Extension)" />
