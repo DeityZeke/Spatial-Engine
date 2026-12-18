@@ -66,84 +66,109 @@ public partial class LatticeViewer : Control
         var heading=new HBoxContainer();
         page.AddChild(heading);
         heading.AddChild(MakeLabel("SpatialLab", 34, Text));
-        page.AddChild(MakeLabel("Spatial index comparison and voxel traversal", 17, Muted));
-        var smoke=new Button{Text="Smoke lab",SizeFlagsHorizontal=SizeFlags.ShrinkEnd};
+        heading.AddThemeConstantOverride("separation", 14);
+        heading.AddChild(MakeLabel("Occupancy and traversal", 17, Muted));
+        heading.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        var thermalButton = new Button { Text = "Thermal" };
+        var sandboxButton = new Button { Text = "Sandbox" };
+        sandboxButton.Pressed += OpenSandbox;
+        heading.AddChild(sandboxButton);
+        heading.AddChild(thermalButton);
+        var smoke = new Button { Text = "Smoke" };
+        smoke.Pressed += OpenSmoke;
         heading.AddChild(smoke);
+
+        void Menu(string title, params (string Name, Action Run)[] entries)
+        {
+            var menu = new MenuButton { Text = title, SwitchOnHover = true };
+            heading.AddChild(menu);
+            var popup = menu.GetPopup();
+            for (int i = 0; i < entries.Length; i++)
+                popup.AddItem(entries[i].Name, i);
+            popup.IdPressed += id => entries[id].Run();
+        }
+
+        // Keep the current scene and all historical switches intact. Separate labs own their windows.
+        void Launch(string scene)
+        {
+            var root = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
+            if (OS.CreateProcess(OS.GetExecutablePath(), new[] { "--path", root, "res://" + scene + ".tscn" }) < 0)
+                GD.PushError($"Cannot launch {scene}");
+        }
+
+        Menu("Engine", ("Ordinary occupancy", () => Launch("ConsolidationLab")),
+            ("Independent modules", () => Launch("ModuleLab")),
+            ("Smoke activity", () => Launch("ActivityLab")));
+        Menu("Specialists", ("Fine detail", () => Launch("DetailLab")),
+            ("Microvoxels", () => Launch("MicroLab")), ("Adaptive chunks", () => Launch("ChunkLab")));
+        Menu("Research", ("Advection", OpenAdvection), ("Downstream wind", OpenWind),
+            ("Wind recovery", OpenRecovery), ("Ray refinement", OpenRefinement),
+            ("Wind scaling", OpenScaling), ("Traversal diagnostics", OpenWeb));
+        Menu("History", ("Ordinary prototype", () => Launch("OrdinaryLab")),
+            ("Hybrid comparison", () => Launch("HybridLab")));
+
+        var player = ProjectSettings.GlobalizePath("res://../../experiments/HeatRoom/Player").SimplifyPath();
+        if (System.IO.File.Exists(System.IO.Path.Combine(player, "project.godot")) &&
+            System.IO.File.Exists(System.IO.Path.Combine(player, "../Results/replay.json.gz")))
+        {
+            var heatRoom = new Button { Text = "HeatRoom replay", TooltipText = "Open the recorded room in a separate window" };
+            heading.AddChild(heatRoom);
+            heatRoom.Pressed += () =>
+            {
+                if (OS.CreateProcess(OS.GetExecutablePath(), new[] { "--path", player }) < 0)
+                    GD.PushError("Cannot launch HeatRoom playback");
+            };
+        }
+
         void OpenSmoke()
         {
             var lab=new SmokeLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        smoke.Pressed+=OpenSmoke;
-        if(OS.GetCmdlineUserArgs().Contains("--smoke")) Callable.From(OpenSmoke).CallDeferred();
-        var sandboxButton = new Button { Text = "Open interactive sandbox", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        var shortcuts = new HBoxContainer();
-        page.AddChild(shortcuts);
-        shortcuts.AddChild(sandboxButton);
-        var thermalButton = new Button { Text = "Open thermal lab" };
-        shortcuts.AddChild(thermalButton);
-        var advect = new Button { Text = "Advection" };
-        shortcuts.AddChild(advect);
         void OpenAdvection()
         {
             var lab = new AdvectionLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        advect.Pressed += OpenAdvection;
-        if (OS.GetCmdlineUserArgs().Contains("--advection")) Callable.From(OpenAdvection).CallDeferred();
-        var downstream = new Button { Text = "Downstream wind" };
-        shortcuts.AddChild(downstream);
         void OpenWind()
         {
             var lab = new DownstreamLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        var continuity = new Button { Text = "Wind recovery" };
-        shortcuts.AddChild(continuity);
         void OpenRecovery()
         {
             var lab = new WindRecoveryLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        continuity.Pressed += OpenRecovery;
-        var refinement = new Button { Text = "Ray refinement" };
-        shortcuts.AddChild(refinement);
         void OpenRefinement()
         {
             var lab = new RefinementLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        refinement.Pressed += OpenRefinement;
-        var scaling = new Button { Text = "Wind scaling" };
-        shortcuts.AddChild(scaling);
         void OpenScaling()
         {
             var lab = new ScalingLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        scaling.Pressed += OpenScaling;
-        var web=new Button{Text="Wind traversal web"};
-        shortcuts.AddChild(web);
         void OpenWeb()
         {
             var lab=new WindWebLab();
             AddChild(lab);
             lab.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        web.Pressed+=OpenWeb;
+        if(OS.GetCmdlineUserArgs().Contains("--smoke")) Callable.From(OpenSmoke).CallDeferred();
+        if (OS.GetCmdlineUserArgs().Contains("--advection")) Callable.From(OpenAdvection).CallDeferred();
         if(OS.GetCmdlineUserArgs().Contains("--wind-web")) Callable.From(OpenWeb).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--scaling")) Callable.From(OpenScaling).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--refinement")) Callable.From(OpenRefinement).CallDeferred();
         if (OS.GetCmdlineUserArgs().Contains("--continuity")) Callable.From(OpenRecovery).CallDeferred();
-        downstream.Pressed += OpenWind;
         if (OS.GetCmdlineUserArgs().Contains("--downstream")) Callable.From(OpenWind).CallDeferred();
-        sandboxButton.Pressed += OpenSandbox;
         if (OS.GetCmdlineUserArgs().Contains("--sandbox")) Callable.From(OpenSandbox).CallDeferred();
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         page.AddChild(tabs);
