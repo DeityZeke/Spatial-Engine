@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.2E** · [Alternative environmental representations and consumer costs](EF.2E.md) · [Interactive comparison](evidence/ef.2e/visual.html) · [Reproduction](../experiments/Environmental.Features/README.md). Demand changed the preferred observation method at identical output. Independent room features recovered mean temperature and some direction while missing exposure and arrival. Keep detailed transport.
+
 **Environmental.Foundation.2D** · [Hierarchical pressure and independent observations](EF.2D.md) · [3D slices and plots](evidence/ef.2d/visual.html) · [Alternative representations](EF.2D-Representations.md) · [Reproduction](../experiments/Environmental.Hierarchy/README.md). Warm geometric correction cleared the complete performance screen only on the finest environmental grid. Preserve the [owner clarification](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) across all consumer tracks.
 
 **Environmental.Foundation.2C** · [Pressure work and resolution](EF.2C.md) · [Iteration history](evidence/ef.2c/visual.html) · [Reproduction](../experiments/Environmental.Pressure/README.md). Retain warm SOR and the measured fine-grid trial as controls for hierarchical pressure. All methods passed quality. No universal speed winner.

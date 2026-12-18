@@ -2,9 +2,11 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.2D](../docs/EF.2D.md) complete for independent review.** EF.0 through EF.2C accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2E or push.
+18 December 2026 · **[EF.2E](../docs/EF.2E.md) complete for independent review.** EF.0 through EF.2D accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2F or push.
 
 ## Environmental foundation
+
+[EF.2E reproduction](../experiments/Environmental.Features/README.md) · [Dashboard](../docs/evidence/ef.2e/visual.html). Plan b8f353b, initial wall failure aa7c2eb, common tracer boundary 4f956f0, local selection bed2027, measured build 6b4b033, evidence c2e31d0. Feature advanced independently in 4.46 ms versus Tuned 341.37 ms per 180 simulated seconds. Room means stayed within 0.21 K, but Feature reached lower B at 42.5 vs 76.4 s. One-way detail in B improved local averages but reached lower B at 40.8 s and borrowed 0.397 units nonlocally for return. Keep detailed transport and exposure. Matched knot materialization overtook virtual evaluation between 100 and 1,000 reads per publication. Cached repeating positions won at 100k over 2,048 distinct positions. Retain fine residuals for exact history. A conservative expansion lost 10.41 K locally. Verifier covers 25 cases, 192 demand rows and 24 clock tests including the rejected 0.2 s fine trial.
 
 [EF.2D reproduction](../experiments/Environmental.Hierarchy/README.md) · [Dashboard](../docs/evidence/ef.2d/visual.html). Principles 31c8326, plan 97bd8ed, calibration 4b4a8bd, timed build 042a3f1, checks da9d49f, reporting 0c4d4bf, evidence d6f915f. All 24 cases passed. Warm V-cycle reduced fine complete cost 580.86 → 395.98 ms and refinement scaling 25.49× → 17.08× with 553,296 additional retained bytes over Tuned. Only 0.125 m cleared the full speed gate. Preserve Tuned and exact coupling. Aligned x barriers only. Majority coarsening lost narrow passages. Prepared grid reads approached 15 ns after warmup. AHFF uses the same consumer. The larger root retained identical work and observations.
 
@@ -26,7 +28,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-The smallest proposed EF.2E compares [alternative representations](../docs/EF.2D-Representations.md) on held-out workshop observations. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+Proposed EF.2F would change observation preparation across varying demand while retaining one authority. Include nonrepeating positions, expiry, memory and deadlines. Await authorization. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 
