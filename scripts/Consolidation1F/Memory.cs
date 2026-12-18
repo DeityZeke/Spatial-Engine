@@ -94,7 +94,9 @@ static partial class Program
         }
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
-    static void Growth(string m){
+    static void PublishAndDrop(Owner w)=>w.Read(true);
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void Growth(string m,bool isolate=false){
         long b=Live();
         var w=new Owner(m);
         long init=Live()-b;
@@ -103,17 +105,17 @@ static partial class Program
         }
         Batch(4096,Occupied);
         long staged=Live()-b;
-        w.Read(true);
+        if(isolate)PublishAndDrop(w);else w.Read(true);
         long published=Live()-b;
-        w.Set(new(3,0,0),Occupied);w.Read(true);
+        w.Set(new(3,0,0),Occupied);if(isolate)PublishAndDrop(w);else w.Read(true);
         long edit=Live()-b;
-        Batch(16384,Occupied);w.Read(true);
+        Batch(16384,Occupied);if(isolate)PublishAndDrop(w);else w.Read(true);
         long burst=Live()-b;
-        w.Set(new(3,0,0),Empty);w.Read(true);
+        w.Set(new(3,0,0),Empty);if(isolate)PublishAndDrop(w);else w.Read(true);
         long idle=Live()-b;
-        Batch(16384,Empty);w.Read(true);
+        Batch(16384,Empty);if(isolate)PublishAndDrop(w);else w.Read(true);
         long retired=Live()-b;
-        Log(new{kind="growth",m,init,staged,published,edit,burst,idle,retired,w.Slots});
+        Log(new{kind=isolate?"releasedGrowth":"growth",m,init,staged,published,edit,burst,idle,retired,w.Slots});
         GC.KeepAlive(w);
     }
     static GridPoint[] Addresses(string scene){

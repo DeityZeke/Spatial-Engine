@@ -29,6 +29,9 @@ static partial class Program
             case "mutate":Mutate();break;
             case "memory":Memory();break;
             case "history":History();break;
+            case "release":
+                foreach(var m in worker==1?MainModels:MainModels.Reverse())Growth(m,true);
+                break;
             case "steady":Steady();break;
             case "lifetime":Lifetime();break;
             case "rays":Rays();break;

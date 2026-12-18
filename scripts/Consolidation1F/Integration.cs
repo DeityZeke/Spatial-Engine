@@ -157,7 +157,7 @@ static partial class Program
     static void Materials(string scene,string m,Owner s,HashSet<GridPoint> known,GridPoint[] keys)
     {
         var snapshot=s.Read();
-        
+
         foreach(var path in m=="F3"?new[]{"direct"}:m=="F0"?new[]{"copy"}:new[]{"direct","copy"})
         {
             ulong[] masks=new ulong[keys.Length];

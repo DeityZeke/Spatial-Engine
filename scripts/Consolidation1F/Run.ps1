@@ -16,7 +16,7 @@ $env:DOTNET_EnableDiagnostics='1'
 $groups=[ordered]@{
     Quick=@('checks','preflight','client')
     Standard=@('scratch','lookup','queries','mutate','rays','terrain','thermal','play')
-    Extended=@('memory','history')
+    Extended=@('memory','history','release')
     Research=@('steady','lifetime')
     Visual=@('visual')
 }
@@ -67,7 +67,7 @@ function Invoke-Bounded([string]$Name,[string]$Exe,[string[]]$Arguments,[int]$Se
     if($state -ne 'ok'){Get-Content "$dest/$Name.err" -Tail 8;throw "Stopped $Name, retain this directory"}
 }
 foreach($id in $selected){
-    $n=switch($id){'checks'{1} 'client'{1} 'preflight'{1} 'memory'{2} 'history'{2} 'visual'{2} default{3}}
+    $n=switch($id){'checks'{1} 'client'{1} 'preflight'{1} 'memory'{2} 'history'{2} 'release'{2} 'visual'{2} default{3}}
     if($Last){$n=$Last}
     for($i=$First;$i -le $n;$i++){
         $name="$id$i"
