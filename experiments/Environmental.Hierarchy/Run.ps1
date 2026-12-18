@@ -1,4 +1,4 @@
-param([string]$Output='artifacts/ef2d/replay')
+﻿param([string]$Output='artifacts/ef2d/replay')
 $ErrorActionPreference='Stop'
 Push-Location "$PSScriptRoot/../.."
 $tier=$env:DOTNET_TieredCompilation
@@ -25,11 +25,16 @@ try {
     if($LASTEXITCODE){throw 'Diagnostics failed'}
     dotnet $exe $root samples
     if($LASTEXITCODE){throw "Sampling failed"}
+    dotnet $exe $root repeat
+    if($LASTEXITCODE){throw "Warm sensitivity failed"}
     $env:DOTNET_TieredCompilation=$env:DOTNET_TieredPGO="0"
     dotnet $exe $root probe
     if($LASTEXITCODE){throw "Projections failed"}
     dotnet $exe "$root/pinned" samples
     if($LASTEXITCODE){throw "Pinned sampling failed"}
+    dotnet $exe $root supplement
+    if($LASTEXITCODE){throw "Supplement failed"}
+    & "$PSScriptRoot/Verify.ps1" -Evidence $root
 } finally {
     $env:DOTNET_TieredCompilation=$tier
     $env:DOTNET_TieredPGO=$pgo

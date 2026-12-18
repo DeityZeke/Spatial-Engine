@@ -49,6 +49,24 @@ static partial class Lab
         using var timeout=new Timer(_=>Environment.FailFast("Time budget"),null,300000,Timeout.Infinite);
         directory=args[0];
         Directory.CreateDirectory(directory);
-        if(args[1]=="screen") Screen(); else if(args[1]=="check") Check(); else if(args[1]=="probe") Projections(); else if(args[1]=="samples") Samples(); else Time(int.Parse(args[1]));
+        switch(args[1])
+        {
+            case "screen": Screen(); break;
+            case "check": Check(); break;
+            case "probe": Projections(); break;
+            case "samples": Samples(); break;
+            case "supplement": Supplement(); break;
+            case "repeat":
+                // Separate runtime sensitivity diagnostic. Preserve the original
+                // ordinary and pinned observations, and both warmup passes.
+                foreach(string tag in new[]{"first","second","warmed"})
+                {
+                    directory=Path.Combine(args[0],tag);
+                    Directory.CreateDirectory(directory);
+                    Samples();
+                }
+                break;
+            default: Time(int.Parse(args[1])); break;
+        }
     }
 }
