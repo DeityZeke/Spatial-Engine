@@ -56,11 +56,15 @@ static partial class Program
             case "local":Local();break;
             case "edits":Edits();break;
             case "construct":Construct();break;
+            case "rays":Rays();break;
+            case "index":Index();break;
             case "play": Play();break;
             case "terrain": Integration();break;
             case "environment": Thermal();EnvironmentReads();break;
             case "memory":Memory();break;
             case "lifetime": Lifetime();break;
+            case "extent": Extent();break;
+            case "sustained": Sustained();break;
             default:throw new ArgumentException(id);
         }
     }

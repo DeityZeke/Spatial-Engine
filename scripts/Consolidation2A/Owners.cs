@@ -6,7 +6,11 @@ using static SpatialLab.PointOccupancy;
 #endif
 using N=Spatial.Next;
 using Snapshot=Ordinary.Snapshot;
+#if GODOT
+namespace Consolidation;
+#else
 namespace Baseline;
+#endif
 
 internal sealed class Owner
 {
