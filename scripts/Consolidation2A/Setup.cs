@@ -63,6 +63,7 @@ static partial class Program
             case "terrain": Integration();break;
             case "environment": Thermal();EnvironmentReads();break;
             case "memory":Memory();break;
+            case "exceptionOwnership": ExceptionOwnership();break;
             case "lifetime": Lifetime();break;
             case "extent": Extent();break;
             case "sustained": Sustained();break;
