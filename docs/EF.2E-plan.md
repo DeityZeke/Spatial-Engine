@@ -27,3 +27,7 @@ The archived [EF.2D](EF.2D.md) verifier passed. At 0.125 m Warm took 395.98 vers
 ## Pre-holdout consumer correction
 
 Screen aa7c2eb froze model parameters. The historical clamped cell-centre sampler repeatedly pushed a point into the ceiling. Rejection pinned it there (1,130 attempts on the original, 839 in the liner). Preserve [the initial screen](evidence/ef.2e/screen.csv). Before unseen tests impose a common linear reduction of normal motion over the last 0.125 m to a solid face. Count both raw attempted crossings along this path and proposed crossings after the wall condition before any rejected move. Keep all gates unchanged and report both results. This is a consumer boundary assumption. It leaves the underlying fields and transport unchanged.
+
+## Local test selection after the base runs
+
+Original Feature reaches 0.1 units in lower B at 42.5 s versus 76.4 s. Keep the entire simplified driver. Refine just the receiving room from rest (one 960-cell block). Impose equal opposite western flows from the driver, closed pressure correction there, and its gross scalar budgets. Withdraw from outlet cells up to available supply, report any balance taken proportionally across B. Distribute incoming material across inlet cells. Compare seam jumps and both interiors. This one-way distribution has no additional inventory, return feedback or reference input. Test only the original. No retuning.

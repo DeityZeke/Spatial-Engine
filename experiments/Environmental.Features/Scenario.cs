@@ -109,7 +109,9 @@ sealed partial class Trial
         switch(kind)
         {
             case Kind.Tuned:
-                if(s.Single) Liner=new(s.Dt); else Grid=new(s);
+                if(s.Single) Liner=new(s.Dt);
+                else if(s.Name=="fine") Grid=new Model(new Case("fine",8,(int)(12/s.Dt),s.Dt),Method.Previous){Grid=new(8),Cold=false};
+                else Grid=new(s);
                 break;
             case Kind.Floor: Simple=new Simple("floor",s.Dt);break;
             default: Small=new(s,kind==Kind.Layers);break;

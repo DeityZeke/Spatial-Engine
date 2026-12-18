@@ -133,6 +133,8 @@ static partial class Study
         path=args[0]; Directory.CreateDirectory(path);
         using var timer=new Timer(_=>Environment.FailFast("Worker budget"),null,300000,Timeout.Infinite);
         if(args[1]=="screen") Quality(["liner","original"],false);
+        else if(args[1]=="diagnostics"){QueryTests(false);ScalarCosts();Cadence();Condense();World();}
+        else if(args[1]=="time") Costs(int.Parse(args[2]),false);
         else if(args[1]=="quality") Quality(["liner","original","reversal",..Scene.Unseen],false);
     }
 
