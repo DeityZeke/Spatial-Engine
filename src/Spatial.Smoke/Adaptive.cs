@@ -154,6 +154,7 @@ public sealed partial class SmokeField
             plane=lower=cross=down=back=fall=feed=lift=0;
             Evaluations+=Links;
             long moved=0;
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
             void Transfer(Face f)
             {
                 var a=f.A;var b=f.B;
