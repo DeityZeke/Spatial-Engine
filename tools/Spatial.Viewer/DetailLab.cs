@@ -14,7 +14,7 @@ public partial class DetailLab:Node3D
     static readonly string[] Titles=["Ordinary terrain","One millimetre","Isolated exceptions","Quarter cells",
         "Wall aperture","Thin tunnel","Horizontal slab","Vertical column","Checkerboard","Nested authority",
         "Build and collapse","Sparse crossing"];
-    readonly Camera3D eye=new(){Current=true,Near=.0001f,Far=100000};
+    readonly Camera3D eye=new(){Current=true,Near=.02f,Far=200};
     readonly ImmediateMesh mesh=new();
     readonly Label info=new(){Position=new(28,106)};
     readonly Label title=new(){Position=new(28,24)};
@@ -90,6 +90,8 @@ public partial class DetailLab:Node3D
             inspect=7;
         }
         if(id==10)for(int i=0;i<4;i++){Apply(new(i*256,0,0),6,Occupied);phase++;}
+        // Keep the projection well-conditioned. Long range belongs to the query.
+        eye.Near=id==1?.0002f:.02f;eye.Far=id==1?1:200;
         if(id==1){eye.Position=new(.502f,.502f,.503f);eye.LookAt(new(.5f,.5005f,.5005f));}
         else{eye.Position=new(-3.4f,2.35f,3.65f);eye.LookAt(new(.25f,.45f,.2f));}
         Publish();
@@ -147,8 +149,11 @@ public partial class DetailLab:Node3D
             mesh.SurfaceBegin(Mesh.PrimitiveType.Triangles,faces);
             foreach(var (p,width,ink) in boxes){
                 mesh.SurfaceSetColor(ink);
-                foreach(int j in new[]{0,1,3,0,3,2,4,6,7,4,7,5,0,4,5,0,5,1,2,3,7,2,7,6,0,2,6,0,6,4,1,5,7,1,7,3})
+                int side=0;
+                foreach(int j in new[]{0,1,3,0,3,2,4,6,7,4,7,5,0,4,5,0,5,1,2,3,7,2,7,6,0,2,6,0,6,4,1,5,7,1,7,3}){
+                    mesh.SurfaceSetNormal((side++/6) switch{0=>V.Forward,1=>V.Back,2=>V.Down,3=>V.Up,4=>V.Left,_=>V.Right});
                     mesh.SurfaceAddVertex(p+Corner(j)*width);
+                }
             }
             mesh.SurfaceEnd();
         }
