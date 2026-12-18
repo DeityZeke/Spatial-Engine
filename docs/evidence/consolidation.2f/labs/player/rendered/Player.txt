@@ -1,0 +1,3 @@
+Godot 4.7.2-stable (official)  Windows  261 frames in 4.373 s, 59.69 FPS, peak static 67.25 MiB
+Replay loaded 837 snapshots in 33.08 ms.
+NVIDIA GeForce RTX 4070 Ti SUPER

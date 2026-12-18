@@ -1,0 +1,2 @@
+Godot 4.7.2-stable (official)  headless  261 frames in 4.318 s, 60.45 FPS, peak static 53.84 MiB
+Replay loaded 837 snapshots in 33.83 ms.
