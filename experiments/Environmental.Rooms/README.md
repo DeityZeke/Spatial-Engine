@@ -1,0 +1,21 @@
+# EF.1 paired-room experiment
+
+[Plan](../../docs/EF.1-plan.md) · [Findings](../../docs/EF.1.md) · [Open locally](../../docs/evidence/ef.1/visual.html)
+
+Run from the repository root in Windows PowerShell with the pinned repository SDK. The first command runs just the diagnostics. The two scripts reproduce the diagnostics, six unpaced trials and the offline report.
+
+```powershell
+dotnet run --project experiments/Environmental.Rooms -c Release -- artifacts/ef1/check check
+powershell -NoProfile -ExecutionPolicy Bypass -File experiments/Environmental.Rooms/Run.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File experiments/Environmental.Rooms/Report.ps1
+```
+
+Use a new folder with Run's `-Output` and Report's `-Evidence` to keep additional runs. Defaults go to artifacts/ef1/replay. To inspect archived results independently, copy docs/evidence/ef.1 to a scratch folder and run only Report against that copy. View.html is a template. Open the resulting visual.html in a browser.
+
+## What the records mean
+
+* [Block](Block.cs) adapts [HeatRoom](../HeatRoom/Simulation/Flow.cs) to a dynamic internal wall. [Resolved](Resolved.cs) selects one field or two separate arrays and owns opening continuity. [Simple](Simple.cs) provides cheaper controls. [Program](Program.cs) fixes the event clock, diagnostics and performance scopes. There is no application or engine dependency.
+* history.csv is an end-of-second state with transfer totals for the preceding second and width in metres over that interval. A/B are room means in K above ambient. Contrast means top half minus bottom half, sharing the central row by overlap. High and low are signed volumes above and below doorway mid-height. AB/BA are gross magnitudes across all faces in m³. Heat and conduct are J, mass is in tracer units. Positive signed quantities move A to B. Pressure span is the range of projection potentials converted to Pa over one connected component. Disconnected gauges and simple model pressures are undefined. Speed is maximum absolute face component or a simple branch average speed. Reported clock, sweep counts and communication do not include rendering.
+* checks.csv uses seconds since start. First receiver is time to 0.1 units. Low B arrival is for the primary direction only. partition.csv compares every step per direction. Diagnostic checks also compare 64-bit signatures over T, M, U, V, W and pressure for every interior cell in physical order. section.csv is a z = 0.875 m slice including cell-centered in-plane velocities. aperture.csv is an independent short warm opening test. closure.csv uses the 70 s observation and the preceding 55 s direction and A stratification signs. Relative columns are signed fractions.
+* Each worker directory contains its runtime settings, cost.csv and 1,800 individual updates per model in updates.csv. Index 350 is the step starting at 35 s. The four edit steps include reconfiguration and ordinary work. First construction is timed before a separate 500-step warmup of a disposable instance per model. Some first calls include JIT compilation. Whole trajectory wall and process CPU include clock calls and writes to preallocated timing arrays, excluding initialization, warmup, later reading, formatting and external file IO. Step allocation is thread-local managed allocation for the whole trajectory. The 64-bit state signature, maps, inventory audits and mirror controls run only in diagnostics. Stability checks and exchange calculation also run in timed trials. Run checks final B inventory against the matching diagnostic. summary.csv preserves workers separately. Compare within settings. A zero step median or CPU reading means insufficient timer resolution.
+* Interface bytes count explicit doubles for velocity and pressure halos, pressure adjustment, paired transport and donor samples. In this scalar process the transfer path can read adjacent values directly. These are logical payload estimates. No sockets, serialization, stopping-criterion reductions, task dispatch, transport latency or cache-line traffic measured. Payload in checks.csv covers the primary grid arrays, face and stencil capacities and preallocated ports. It excludes small control arrays, object headers, stack and diagnostic storage. Compare constructor allocation separately.
