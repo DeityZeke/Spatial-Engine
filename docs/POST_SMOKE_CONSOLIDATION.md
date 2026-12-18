@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) accepted with qualifications. [1G](Consolidation.1G.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -85,11 +85,15 @@ Name fastest, lowest-memory and simplest adequate options per workload. Identify
 
 ## Consolidation.1F | Ordinary architecture selection
 
-[Measured consumers](Consolidation.1F-Performance.md) support the [proposed sorted adaptive foundation](Consolidation.1F-Decision.md) for persistent ordinary worlds. Compact remains installed. Preserve native fixed and E1 controls. No production change authorized.
+[Measured consumers](Consolidation.1F-Performance.md) support the [accepted experimental sorted adaptive foundation](Consolidation.1F-Decision.md) for persistent ordinary worlds. Compact remains installed. Preserve native fixed and E1 controls. No production change authorized.
 
 ## Consolidation.1G | Adaptive Fine-Detail Promotion and Traversal
 
-Proposed only. Compare independent Path C with promotion into local bricks. Preserve inherited occupancy, unavailable evidence, recondensation, parent summaries, localized mutation and mixed-scale traversal. See [research inventory](Consolidation.1F-Decision.md#future-research-inventory).
+[Evidence](Consolidation.1G.md) supports optional inherited authority and local refinement on the unchanged F2 row. Use [workload-specific controls](Consolidation.1G-Decision.md). The automatic page threshold missed selection. Publication frequency changes allocation conclusions. Whole-root classification can use exact volume deltas, but unrelated rays and partial requests remain costly. [Fine Detail lab](../scripts/Consolidation1G/README.md) · [Research inventory](Consolidation.1F-Decision.md#future-research-inventory).
+
+## Proposed Consolidation.2A | Production Compatibility and Migration Candidate
+
+After independent review and authorization, assemble the ordinary F2 mechanisms behind existing contracts with Compact as installed reference. Verify address range, proof limits, mutation, observation lifetime, ordering, persistence, independent consumers and complete performance. Keep optional fine authority out of mandatory ordinary dispatch. [Boundaries and open issues](Consolidation.1G-Decision.md#2a-boundary). No production change, archiving or external profiling is authorized here.
 
 ### Deferred baseline repetition
 

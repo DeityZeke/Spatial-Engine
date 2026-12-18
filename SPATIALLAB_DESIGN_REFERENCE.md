@@ -1,8 +1,10 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.11 · 2026-12-17
+**Revision:** 1.12 · 2026-12-17
 
-**Status** · Maintained principles through [Consolidation.1F](docs/Consolidation.1F.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the proposed ordinary research foundation. Path C remains independent for fine detail.
+**Status** · Maintained principles through [Consolidation.1G](docs/Consolidation.1G.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+
+**Optional detail.** Publish ordinary and finer authority together when both are used. Uniform sibling folding must remove shadowed assignments. Exact parent deltas can avoid descendant expansion on aligned roots. A coarse positive bit alone cannot establish a solid region. Keep positive, mixed and unavailable evidence separate. The [measured reader](docs/Consolidation.1G-Traversal.md) paid for distant information even without additional ordinary row fields. Verify both ownership and execution before making discovery universal.
 
 **Logical resolution and physical ownership.** The [experiment](docs/Consolidation.1D-Architecture.md) demonstrates binary intermediate addresses and one explicit sub-metre exception without allocated siblings. An ordinary query must declare how it handles finer authority. A base mask cannot certify a refined ray or environmental sample. Keep independent axes, query acceleration, publication and history as separate costs. A compact record can still require expensive regional work.
 

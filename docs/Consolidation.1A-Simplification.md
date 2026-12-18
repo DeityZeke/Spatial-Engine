@@ -14,6 +14,8 @@
 
 **[1F follow-up](Consolidation.1F-Decision.md).** One sorted directory with adaptive payload covers the measured persistent ordinary use. Preserve dedicated native point and fixed scan controls. Keep optional acceleration separate. Prefer a direct material word at the consumer boundary. Bound temporary staging and verify dictionary retirement independently. The forced-dense switch, restricted M4 and redundant scratch serve experiments only. No archive or public deprecation.
 
+**[1G follow-up](Consolidation.1G-Decision.md).** Keep exact sibling reduction and directly addressed local groups in the optional experiment. A fixed word reader wins repeated aperture masks and grouped records win incremental editing. Automatic switching adds maintenance without a complete advantage over those two controls. Ordinary rows stay unchanged. Unrelated dispatch and partial-region costs still matter.
+
 ## Ten simpler approaches to test first
 
 Ranked by concrete work exposed, ability to isolate a single change and cost of disproving the idea. Several were considered individually. Their application to a different owner or combination is the open question. These are predictions. The last column describes a future stop test. No optimization ran here.

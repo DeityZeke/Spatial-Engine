@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-17 for Consolidation.1F after acceptance of 1E. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-17 for Consolidation.1G after acceptance of 1F. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -13,7 +13,9 @@ Updated 2026-12-17 for Consolidation.1F after acceptance of 1E. This note record
 
 ## Consolidation baseline
 
-[1F proposed decision](../docs/Consolidation.1F-Decision.md) awaits review. Use completed sorted M4 (F2) as the candidate for sustained ordinary worlds. Keep production Compact until profile parity, proof budgets, reader concurrency and integrated identity pass. Retain native E1 if point or temporary builder costs dominate. Retain fixed as a counterexample for prefix, burst and long direct traversal. Reconsider deployment only after a repeatable complete terrain advantage. Prefer direct thermal masks pending actual consumer identity verification. Use isolated release results instead of original growth figures. Keep Path C for proposed 1G only on separate authorization.
+[1G results](../docs/Consolidation.1G-Decision.md) await independent review. Experimental G2 grouped editing and G3 word material acquisition each won a different complete workload. Retain exact folding and parent deltas within optional detail. Flat is the isolated ownership control. Defer G4 and hysteresis unless automatic adaptation beats the best fixed alternatives in a mixed replay including switches and live ownership. G5 remains a conventional reference. Reconsider transparent mixed dispatch only after unrelated mask and traversal costs pass the ordinary gates. Use a resolved metre only under one observation with measured reuse.
+
+[1F decision](../docs/Consolidation.1F-Decision.md) accepted with qualifications. Use completed sorted M4 (F2) as the candidate for sustained ordinary worlds. Keep production Compact until profile parity, proof budgets, reader concurrency and integrated identity pass. Retain native E1 if point or temporary builder costs dominate. Retain fixed as a counterexample for prefix, burst and long direct traversal. Reconsider deployment only after a repeatable complete terrain advantage. Prefer direct thermal masks pending actual consumer identity verification. Use isolated release results instead of original growth figures. Keep Path C as an independent historical reference.
 
 [1E dispositions](../docs/Consolidation.1E-Selection.md) accepted with limitations. M1–M3 are isolation references. Keep C for exact logical detail, One for splice diagnostics, Direct for regional mutation, Local for neutral discovery and Tile for complete ordered delivery. Keep incremental rows for short demand. Grouped remains a read-only reference until rebuild and lifetime pay back in a real consumer. FineCast is restricted to bounded dyadic closest probes. No promotion of timing results at unstable 65K changes.
 
