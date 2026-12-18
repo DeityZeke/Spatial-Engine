@@ -1,5 +1,7 @@
 # Design decisions
 
+**18 December 2026 · [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence).** Logical binary levels define an addressing service. Systems may independently choose storage, simulation and sampling. Share compatible spatial identity and observations. Couple only what the underlying operation requires.
+
 This note records decisions carried forward from the original proposal and subsequent checkpoints. [v0.5 proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [Current development sequence](HANDOFF.md#next-development-sequence)
 
 ## Addresses and query contracts

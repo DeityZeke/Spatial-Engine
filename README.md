@@ -1,6 +1,6 @@
 # SpatialLab
 
-SpatialLab is a C# spatial engine and a set of independent environmental experiments. Applications publish immutable occupancy observations and query signed cells, regions and rays. Simulations own their own state. Godot is optional.
+SpatialLab is a C# spatial engine for locating, sampling, storing, publishing and communicating spatial information across independently implemented systems. Applications can publish immutable occupancy observations and query signed cells, regions and rays. A game or simulation can use continuous geometry, functions, graphs, grids or its own external storage. [Representation independence](SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) applies throughout. Environmental research is one consumer track. Godot is optional.
 
 **Start with Compact** for the installed API. For a new bounded occupancy consumer, compare [Next](examples/Next.Sample/Program.cs) if its coverage and traversal contracts fit. It is a migration candidate. No default has changed.
 

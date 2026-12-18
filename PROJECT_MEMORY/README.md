@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**Read first.** The [owner clarification](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) keeps the engine independent of game and simulation representation. A spatial index can refer to externally computed observations. Never infer a required numerical mesh, voxel world or universal update cadence from an experiment.
+
 [Current handoff](HANDOFF.md) · [Implementation registry](../docs/Consolidation.2F-Inventory.md) · [Research index](../docs/RESEARCH.md) · [Earlier handoff notes](HANDOFF-HISTORY.md)
 
 Start with the handoff when resuming work. Project memory records the current implementation, decisions, small test cases and local setup details. The Design Reference describes enduring project direction, the Adaptive Operating Band describes proposed research, and checkpoint reports contain measured evidence. The original project scope is preserved in the v0.5 proposal and its earlier revisions. [Current state and handoff](HANDOFF.md) · [Design Reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Adaptive Operating Band](../docs/SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) · [v0.5](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md) · [v0.4](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.4.md) · [v0.3](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.3.md)

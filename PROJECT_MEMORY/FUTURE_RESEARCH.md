@@ -2,6 +2,8 @@
 
 ## Environmental.Foundation
 
+This is one [representation-independent](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) consumer track. Preserve independent work on object discovery, ray and regional queries, gameplay, NPC awareness, observation, distribution and network interest.
+
 ### Provisional sequence after EF.2B acceptance
 
 [EF.2B](../docs/EF.2B.md) completed the independent convergence and adaptive coordination screen. Keep volume identity, storage, consumer resolution, sampling, publication and channel cadence independently configurable where the numerical contract permits. Consider temporary shared pressure clocks for connected physical calculations. The tested implementation still solves all rooms together. This sequence supersedes the earlier numbering below.

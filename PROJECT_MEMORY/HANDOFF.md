@@ -1,5 +1,7 @@
 # SpatialLab · current handoff
 
+**Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
+
 18 December 2026 · **[EF.2C](../docs/EF.2C.md) complete for independent review.** EF.0 through EF.2B accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2D or push.
 
 ## Environmental foundation

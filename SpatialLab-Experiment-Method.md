@@ -1,5 +1,7 @@
 # How to test a design claim
 
+Describe the physical scenario and requested observation independently of the candidate representation. Declare indexing, storage, simulation and sampling resolution and timing where relevant. Charge for discovery, preparation, reuse, translation, publication and retention as exercised. Separate observation from conservation and coupled constraints. [Design principle](SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence).
+
 Write down the claim, the comparison and the failure condition before implementing the experiment.
 
 ## 1   Choose a question that can fail

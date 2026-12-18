@@ -1,6 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.19 · 2026-12-18
+**Revision:** 1.20 · 2026-12-18
+
+**Owner clarification · [Representation independence](#6210-representation-independence).** SpatialLab helps independently implemented systems locate, store, sample, publish and communicate spatial information. The game world, gameplay and simulations need no universal voxel model. Occupancy is one service. Environmental computation is one consumer track.
 
 **Status** · Maintained principles through [Consolidation.2F](docs/Consolidation.2F.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
 
@@ -32,7 +34,7 @@
 
 SpatialLab began with a research question about whether octree-like organization could make spatial information exceptionally efficient to store, traverse, filter, retrieve and process. It remains an exploratory engineering project. Its direction is a lightweight substrate for large spatial domains, independently selected levels of detail and backing proportional to represented information. The final product and mix of consumers remain open.
 
-The fundamental model is a regular, implicit spatial lattice. Every legal location is mathematically addressable. A location may identify a point at which a property is sampled, a volume of space, a group of finer locations, an optional component record, or a unit of processing. These interpretations share a spatial language without implying identical data or algorithms.
+The current shared addressing model uses a regular, implicit spatial lattice. Every legal address can be calculated. A location may identify a sample point, a region, a group of finer addresses, an optional component record or an evaluation service. Consumers can work in their own continuous coordinates and associate only their bounds or published observations with this index.
 
 Logical regions can be grouped recursively. The purpose of those groups is to exclude irrelevant space, collectively accept relevant space, derive context, retrieve information efficiently and provide useful units of work. An octree is one established way of realizing that idea. It is not the project itself.
 
@@ -70,6 +72,8 @@ Develop three activities together. Explore spatial mechanisms that could remove 
 The ultimate comparison is not just nanoseconds per primitive. It is complete useful work per unit of CPU time, memory and engineering complexity.
 
 ## 3. The fundamental spatial model
+
+This section describes the lattice service. Its binary levels constrain operations using that service. A consumer chooses how to represent the contents of an indexed region.
 
 ### 3.1 An implicit lattice, not an allocated point cloud
 
@@ -424,7 +428,7 @@ These principles supply page 16.
 
 **Measure the whole path.** Include conversion, acquisition, contacts, sampling, edits, reconciliation and held views. Compare competent simple alternatives. Switching between dense, sparse, shared or procedural forms also needs repeated transition, stability and peak ownership tests.
 
-These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.9 supply the eight appended pages.
+These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.10 supply the nine appended pages.
 
 ### 6.2.9 Preserving ordinary execution
 
@@ -445,6 +449,30 @@ These principles supply page 17. The original ten pages retain their numbering a
 **Record the limits.** Preserve failures and unstable runs. Repeat on the intended runtime before generalizing a result across build settings, machines or host applications.
 
 These principles supply page 18. [Regression.1](docs/Regression.1.md) records the motivating transfer experiment.
+
+### 6.2.10 Representation independence
+
+**Start with the physical world.** Describe the game environment independently of its index. Shared spatial infrastructure supports addressing, discovery, queries, sampling, storage, publication, observation and communication. A voxel game or universal discretization is never required.
+
+**Assign distinct responsibilities.** Addresses name locations. Indexes find relevant data. Storage retains it. Simulation evolves it. Sampling answers requests. Translation converts compatible quantities. Publication fixes a consistent view. Distribution selects recipients. Presentation renders it. These roles may share code.
+
+**Index external information.** A record may carry a value, mask, inherited value, aggregate, override, identity, external reference, analytical parameters, immutable observation or evaluator. Keep the simplest representation that meets measured fidelity, cost, scale and interoperability needs.
+
+**Choose four resolutions independently.** Index a river every 64 m, store spline controls about 10 m apart, solve hydraulics over 25 m sections and evaluate a continuous surface. A pressure solver may align several grids. Mark direct, evaluated, interpolated, inherited and aggregated results. Finer queries cannot create resolved detail.
+
+**Let consumers own their models.** Compact masks, trees, microvoxels, sparse records and cuboids are optional tools. Meshes, graphs, analytical or procedural functions, particles and mixed models can supply the same kind of observation. A consumer may work entirely outside spatial storage.
+
+**Communicate the required quantity.** Point, area, ray, direction, surface, integral, gradient, neighborhood and change queries have distinct meanings. A sampled velocity may guide a tracer. Integrated loading, conservative energy exchange and coupled pressure constraints need their own contracts.
+
+**Reuse valid access.** Discover when necessary. Retain coherent views, associations, direct indices, immutable buffers, batches or shared fluxes while valid. Avoid repeated routing, copying, serialization and translation. Simulation, sampling, capture, publication, observation, distribution and coupling may run at different rates.
+
+**Share volume identity selectively.** Common bounds, geometry, contacts and structural revisions can serve independent channels. Each owns its support, storage, behavior, resolution, connection semantics, activity and publication. Grouping a solve need never merge physical owners.
+
+These principles supply page 19. This owner clarification preserves the original discovery and traversal goals. The responsibilities describe choices, without requiring a common record layout, registry, provider hierarchy, event bus, dependency manager or one project per role.
+
+One room could host a water surface, pressure grid, smoke particles, thermal compartment and acoustic portal graph. Wind may be factorized, light evaluated from probes, rays or surfaces, navigation carried by a mesh, NPC awareness obtained from object queries, territory drawn as polygons and population summarized statistically. Networking may consume spatial interest and change observations. A renderer can interpolate a visual field while a gameplay system requests an aggregate danger estimate. Neither acquires authority over the source.
+
+Apply operations by channel. A bridge exchanges across a boundary. Aggregation summarizes state. Logical merging changes identity and physical merging changes ownership or backing. Temporary solver aggregation shares a constraint calculation. Splitting separates owners or calculations. Subdivision adds detail and condensation removes redundant representation subject to the channel's evidence and mutation guarantees. Preserve compatible state and invalidate prepared access on changes to its dependencies. A channel need only implement meaningful queries.
 
 The principles define design choices. [Demonstrated capabilities and limits](docs/Consolidation.2F-Inventory.md) are implementation-specific. Predictive receiving refinement, immutable page sharing and anisotropic layers have bounded experimental evidence. The [research index](docs/RESEARCH.md) distinguishes future models.
 

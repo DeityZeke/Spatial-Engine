@@ -725,7 +725,7 @@ startxref
 68400
 %%EOF
 62 0 obj
-<< /Type /Pages /Count 18 /Kids [7 0 R 16 0 R 18 0 R 20 0 R 24 0 R 27 0 R 31 0 R 34 0 R 37 0 R 40 0 R 73 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 87 0 R 89 0 R] >>
+<< /Type /Pages /Count 19 /Kids [7 0 R 16 0 R 18 0 R 20 0 R 24 0 R 27 0 R 31 0 R 34 0 R 37 0 R 40 0 R 73 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 87 0 R 89 0 R 91 0 R] >>
 endobj
 75 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -777,7 +777,7 @@ BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (Distinguish live information, reusable 
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 131 Td (repeated activation, long sleep and many independent regions before choosing a reclamation) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 118 Td (policy.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    11) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    11) Tj ET
 endstream
 endobj
 77 0 obj
@@ -822,7 +822,7 @@ BT /B 12 Tf 0.03 0.39 0.42 rg 52 186 Td (Integrated test) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 170 Td (A moving ship has local voxel rooms, heat and smoke, a damaged hull admitting water, a chimney) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (discharging into exterior wind and weather, and nested cargo or vehicles. Require independent) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (state and observable continuity across domain boundaries.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    12) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    12) Tj ET
 endstream
 endobj
 79 0 obj
@@ -864,7 +864,7 @@ BT /R 10 Tf 0.08 0.17 0.25 rg 52 235 Td (before smoothing.) Tj ET
 BT /B 12 Tf 0.03 0.39 0.42 rg 52 212 Td (Independent choices) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (State real dependencies. Smaller cells can tighten an explicit step limit. A fast actuator can) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 183 Td (need a newer sample. Require evidence for coupling these eleven dimensions in each application.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    13) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    13) Tj ET
 endstream
 endobj
 81 0 obj
@@ -909,7 +909,7 @@ BT /B 12 Tf 0.03 0.39 0.42 rg 52 186 Td (Bounded selection) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 170 Td (Compare simple alternatives against the same service. Measure preparation, change, sampling,) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (tail latency and complete live and historical ownership. Find observed break-even points.) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (Retire a failed mechanism after bounded corrective work.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    14) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    14) Tj ET
 endstream
 endobj
 83 0 obj
@@ -952,7 +952,7 @@ BT /B 12 Tf 0.03 0.39 0.42 rg 52 212 Td (Charge every loss) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (Separate physical loss, boundary export, cessation of input, roundoff and intentional removal.) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 183 Td (Track deferred and conservatively aggregated quantities as retained information. Declare) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 170 Td (approximation bounds. A display threshold cannot erase authority.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    15) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    15) Tj ET
 endstream
 endobj
 85 0 obj
@@ -994,7 +994,7 @@ BT /B 12 Tf 0.03 0.39 0.42 rg 52 225 Td (Declare what is known) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 209 Td (Empty, zero and inherited can be known. Unavailable data may leave an answer unresolved.) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (Invalidated, stale, disabled and absent providers have different meanings. Storage absence) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 183 Td (alone proves none of them.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    16) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    16) Tj ET
 endstream
 endobj
 87 0 obj
@@ -1037,7 +1037,7 @@ BT /B 12 Tf 0.03 0.39 0.42 rg 52 212 Td (Measure the whole path) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (Include conversion, acquisition, contacts, sampling, edits, reconciliation and held views.) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 183 Td (Compare competent simple alternatives. Switching between dense, sparse, shared or procedural) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 170 Td (forms also needs repeated transition, stability and peak ownership tests.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    17) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    17) Tj ET
 endstream
 endobj
 89 0 obj
@@ -1072,33 +1072,81 @@ BT /R 10 Tf 0.08 0.17 0.25 rg 52 326 Td (scheduled update spikes from amortized 
 BT /B 12 Tf 0.03 0.39 0.42 rg 52 303 Td (Record the limits) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 287 Td (Preserve failures and unstable runs. Repeat on the intended runtime before generalizing a) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 274 Td (result across build settings, machines or host applications.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.19    /    Extended edition                                                    18) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    18) Tj ET
+endstream
+endobj
+91 0 obj
+<< /Type /Page /Parent 62 0 R /MediaBox [0 0 612 792] /Contents 92 0 R /Resources << /Font << /R 75 0 R /B 76 0 R >> >> >>
+endobj
+92 0 obj
+<< /Length 4478 >>
+stream
+BT /B 10 Tf 0.03 0.39 0.42 rg 52 739 Td (SPATIALLAB     /     DESIGN PRINCIPLES                                     18 DEC 2026) Tj ET
+BT /B 24 Tf 0.08 0.17 0.25 rg 52 704 Td (Representation independence) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 667 Td (Start with the physical world) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 651 Td (Describe the game environment independently of its index. Shared spatial infrastructure) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 638 Td (supports addressing, discovery, queries, sampling, storage, publication, observation and) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 625 Td (communication. A voxel game or universal discretization is never required.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 602 Td (Assign distinct responsibilities) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 586 Td (Addresses name locations. Indexes find relevant data. Storage retains it. Simulation evolves) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 573 Td (it. Sampling answers requests. Translation converts compatible quantities. Publication fixes a) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 560 Td (consistent view. Distribution selects recipients. Presentation renders it. These roles may) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 547 Td (share code.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 524 Td (Index external information) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 508 Td (A record may carry a value, mask, inherited value, aggregate, override, identity, external) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 495 Td (reference, analytical parameters, immutable observation or evaluator. Keep the simplest) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 482 Td (representation that meets measured fidelity, cost, scale and interoperability needs.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 459 Td (Choose four resolutions independently) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 443 Td (Index a river every 64 m, store spline controls about 10 m apart, solve hydraulics over 25 m) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 430 Td (sections and evaluate a continuous surface. A pressure solver may align several grids. Mark) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 417 Td (direct, evaluated, interpolated, inherited and aggregated results. Finer queries cannot create) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 404 Td (resolved detail.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 381 Td (Let consumers own their models) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 365 Td (Compact masks, trees, microvoxels, sparse records and cuboids are optional tools. Meshes,) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 352 Td (graphs, analytical or procedural functions, particles and mixed models can supply the same kind) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 339 Td (of observation. A consumer may work entirely outside spatial storage.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 316 Td (Communicate the required quantity) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 300 Td (Point, area, ray, direction, surface, integral, gradient, neighborhood and change queries have) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 287 Td (distinct meanings. A sampled velocity may guide a tracer. Integrated loading, conservative) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 274 Td (energy exchange and coupled pressure constraints need their own contracts.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 251 Td (Reuse valid access) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 235 Td (Discover when necessary. Retain coherent views, associations, direct indices, immutable) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 222 Td (buffers, batches or shared fluxes while valid. Avoid repeated routing, copying, serialization) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 209 Td (and translation. Simulation, sampling, capture, publication, observation, distribution and) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (coupling may run at different rates.) Tj ET
+BT /B 12 Tf 0.03 0.39 0.42 rg 52 173 Td (Share volume identity selectively) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (Common bounds, geometry, contacts and structural revisions can serve independent channels. Each) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (owns its support, storage, behavior, resolution, connection semantics, activity and) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 131 Td (publication. Grouping a solve need never merge physical owners.) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.20    /    Extended edition                                                    19) Tj ET
 endstream
 endobj
 xref
 62 1
 0000070076 00000 n 
-73 18
-0000070401 00000 n 
-0000070540 00000 n 
-0000070254 00000 n 
-0000070325 00000 n 
-0000074995 00000 n 
-0000075134 00000 n 
-0000079337 00000 n 
-0000079476 00000 n 
-0000083241 00000 n 
-0000083380 00000 n 
-0000087572 00000 n 
-0000087711 00000 n 
-0000091725 00000 n 
-0000091864 00000 n 
-0000095648 00000 n 
-0000095787 00000 n 
-0000099652 00000 n 
-0000099791 00000 n 
+73 20
+0000070408 00000 n 
+0000070547 00000 n 
+0000070261 00000 n 
+0000070332 00000 n 
+0000075002 00000 n 
+0000075141 00000 n 
+0000079344 00000 n 
+0000079483 00000 n 
+0000083248 00000 n 
+0000083387 00000 n 
+0000087579 00000 n 
+0000087718 00000 n 
+0000091732 00000 n 
+0000091871 00000 n 
+0000095655 00000 n 
+0000095794 00000 n 
+0000099659 00000 n 
+0000099798 00000 n 
+0000102725 00000 n 
+0000102864 00000 n 
 trailer
-<< /Size 91 /Root 49 0 R /Prev 68400 >>
+<< /Size 93 /Root 49 0 R /Prev 68400 >>
 startxref
-102718
+107394
 %%EOF
