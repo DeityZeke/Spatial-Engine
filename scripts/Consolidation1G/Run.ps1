@@ -38,7 +38,7 @@ function Build-Project([string]$Path,[string]$Config='Release'){
 Build-Project $PSScriptRoot
 if('visual' -in $selected -or 'verify' -in $selected){Build-Project 'tools/Spatial.Viewer' 'Debug'}
 if('client' -in $selected){Build-Project 'experiments/Detail.Sample'}
-$bench="$PSScriptRoot/bin/Release/net11.0/Spatial.Benchmarks.dll"
+$bench="$PSScriptRoot/bin/Release/net11.0/Experiment.dll"
 function Invoke-Bounded([string]$Name,[string]$Exe,[string[]]$Arguments,[int]$Seconds=360,[long]$Bytes=4GB){
     $line=($Arguments|ForEach-Object {'"'+$_+'"'}) -join ' '
     $watch=[Diagnostics.Stopwatch]::StartNew()
