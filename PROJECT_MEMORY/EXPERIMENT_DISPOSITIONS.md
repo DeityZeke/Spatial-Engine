@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-17 for Consolidation.2C after acceptance of 2B. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-18 for Consolidation.2D after acceptance of 2C. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -13,7 +13,9 @@ Updated 2026-12-17 for Consolidation.2C after acceptance of 2B. This note record
 
 ## Consolidation baseline
 
-[2C](../docs/Consolidation.2C-Decision.md) awaits independent review. Keep S2 opt-in, S3 edge four for sparse experiments, S4 as an exact slab diagnostic, C3 and Fine for dense support. Revisit S4 only with representative exact layer savings and measured total benefit. Investigate the 256-room loss through resolved geometry acquisition. Test thermal sleep only with complete boundary and source proofs. Binary wind suffixes have no established wake semantics.
+[2D](../docs/Consolidation.2D-Decision.md) awaits independent review. Prioritize neighborhood acquisition for 4³ and shared immutable pages for localized writes. Remeasure invalidation under frequent geometry edits and historical retention under churn. Keep ordered Patch conditional on frequent edits and acceptable memory. Retain Full. Revisit Hybrid only under demonstrated storage pressure. Preserve masks as work reduction and native layers for exact compatible cases. No fixed density threshold. Reject per-step D1 retirement for exact service. Revisit only with cumulative and first-arrival budgets. [Selection and proposed 2E comparisons](../docs/Consolidation.2D-Architecture.md).
+
+[2C](../docs/Consolidation.2C-Decision.md) accepted with qualifications. Keep S2 opt-in, S3 edge four for sparse experiments, S4 as an exact slab diagnostic, C3 and Fine for dense support. Revisit S4 only with representative exact layer savings and measured total benefit. 2D reproduced the 256-room loss with a single directory collision. Test thermal sleep only with complete boundary and source proofs. Binary wind suffixes have no established wake semantics.
 
 [2B independent owners](../docs/Consolidation.2B-Decision.md) accepted with qualifications. Experimental Objects and Carrier public DLLs close narrow client access gaps. Keep large index and numerical research controls. Retain analytical Wind, authored Flow and optional balanced volumes as separate responsibilities. Do not assume general projection or spatial index parity. [Exposure frontiers](../docs/Consolidation.2B-Performance.md) are an experimental fixed-axis reference for repeated probes only. Reconsider on actual changing headings and obstacle workloads. Keep the empty exterior proof opt-in. Lazy ownership has now been tested separately. Reduced publication applies only when intermediate views are unnecessary. Revisit source-linked adapters, duplicated correction and remaining friend grants against concrete consumer requirements.
 
