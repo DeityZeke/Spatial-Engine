@@ -6,9 +6,11 @@ namespace Spatial.Activity;
 public readonly record struct Influence(double X=0,double Y=0,double Rise=1.5);
 public sealed class Trace
 {
+    public readonly List<Cell> Queries=[];
+    public int Ceiling;
     public readonly List<Cell> New=[],Removed=[],Arrivals=[];
     public readonly List<(Cell From,Cell To)> Faces=[];
-    internal void Clear(){New.Clear();Removed.Clear();Arrivals.Clear();Faces.Clear();}
+    internal void Clear(){Queries.Clear();Ceiling=0;New.Clear();Removed.Clear();Arrivals.Clear();Faces.Clear();}
 }
 
 /// <summary>Sealed support. Unknown faces block transport. Prescribed inputs use upwind donor values.</summary>
@@ -130,6 +132,11 @@ public sealed class Plume
         return new(Rise:1.5);
     }
 
+    PointOccupancy Query(Cell p,bool ceiling=false)
+    {
+        if(Diagnostics is {} t){t.Queries.Add(p);if(ceiling)t.Ceiling++;}
+        return Domain.State(p);
+    }
     void Send(Cell p,Brick a,int i)
     {
         double inv=1/(h*h*h),c=a.Get(i)*inv;
@@ -139,7 +146,7 @@ public sealed class Plume
         {
             var q=p.Move(axis,sign);
             Inspections++;
-            if(Domain.State(q)!=PointOccupancy.Empty)continue;
+            if(Query(q)!=PointOccupancy.Empty)continue;
             bool local=p.Key(e)==q.Key(e);
             Brick? b=local?a:pages.GetValueOrDefault(q.Key(e));
             int k=q.Offset(e);
@@ -149,7 +156,7 @@ public sealed class Plume
             if(axis==1)flux=(sign>0?flow.Rise*c/(1+d/1.5):0)+.09*(c-d)/h;
             else
             {
-                bool lid=Domain.State(p.Move(1,1))!=PointOccupancy.Empty||Domain.State(q.Move(1,1))!=PointOccupancy.Empty;
+                bool lid=Query(p.Move(1,1),true)!=PointOccupancy.Empty||Query(q.Move(1,1),true)!=PointOccupancy.Empty;
                 flux=(lid?.22:.035+.15*Math.Min(1,(c+d)*.25))*(c-d)/h;
             }
             if(Provider!=null&&axis!=2)
