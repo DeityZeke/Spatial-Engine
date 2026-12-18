@@ -1,5 +1,7 @@
 # Thermal disturbance regions · future comparison
 
+See [independent HeatRoom results](Consolidation.2E-HeatRoom.md) and the [thermal revisit](THERMAL_REVISIT.md). Validate circulation and temperature arrival independently when evaluating reduced active support.
+
 **Proposed.** Define the affected support by energy differences, active flux and validity of the background. Existing [thermal experiments](Sandbox.5C.md) and [local repair](Sandbox.5C-L.md) supply references. The [principles](../SPATIALLAB_DESIGN_REFERENCE.md#625-state-operations-and-interactions) apply across implementations.
 
 An emitter first contributes at its actual support. Resolve receiving capacity and material before depositing concentrated energy. Let each step extend activity through eligible faces. Maintain a common extensive energy ledger even when several heaters share cells. A query can track source registrations separately if it needs attribution. End a registration at removal. Stored energy persists. Outflow can cool a region even with heaters running. A sealed insulated region may remain uniformly hot indefinitely. Return to ambient requires a declared boundary exchange, sink or gameplay rule.

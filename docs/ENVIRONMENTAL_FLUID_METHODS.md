@@ -1,5 +1,7 @@
 # Environmental fluid methods
 
+**Subsequent evidence.** [HeatRoom](Consolidation.2E-HeatRoom.md) demonstrates buoyant feedback and pressure correction on a fixed closed grid. The [thermal revisit](THERMAL_REVISIT.md) proposes simpler controls and open-room tests. The original catalog below retains its historical scope.
+
 **Future research proposal · 16 December 2026.** The original catalog was frozen at Sandbox.5A. The only measured transport and correction results cited here belong to the [thermal report](Sandbox.5A.md). See also the [5B channel](Sandbox.5B.md), [5C thermal refinement](Sandbox.5C.md) and [transport proposal](ENVIRONMENTAL_TRANSPORT_NETWORK.md). The remaining entries are hypotheses and possible controls. No common fluid runtime, production solver or optimization is selected.
 
 ## Choose the method by the consumer

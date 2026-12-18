@@ -1,6 +1,6 @@
 # Experiment dispositions
 
-Updated 2026-12-18 for Consolidation.2D after acceptance of 2C. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
+Updated 2026-12-18 for Consolidation.2E after qualified acceptance of 2D. This note records selected mechanisms that matter to current work. Each disposition applies to the named use or implementation. Checkpoint reports preserve the measurements, configurations and broader experiments. [Development sequence](HANDOFF.md#next-development-sequence)
 
 | Disposition | Meaning |
 |---|---|
@@ -13,7 +13,9 @@ Updated 2026-12-18 for Consolidation.2D after acceptance of 2C. This note record
 
 ## Consolidation baseline
 
-[2D](../docs/Consolidation.2D-Decision.md) awaits independent review. Prioritize neighborhood acquisition for 4³ and shared immutable pages for localized writes. Remeasure invalidation under frequent geometry edits and historical retention under churn. Keep ordered Patch conditional on frequent edits and acceptable memory. Retain Full. Revisit Hybrid only under demonstrated storage pressure. Preserve masks as work reduction and native layers for exact compatible cases. No fixed density threshold. Reject per-step D1 retirement for exact service. Revisit only with cumulative and first-arrival budgets. [Selection and proposed 2E comparisons](../docs/Consolidation.2D-Architecture.md).
+[2E](../docs/Consolidation.2E.md) awaits independent review. [Provisional selection](../docs/Consolidation.2E-Selection.md) keeps Compact installed, Next for ordinary pilots, fixed chunks for edit and copy controls and optional Clip or Coarse where query savings repay maintenance. Keep dense Fine and sparse Activity, C3 for distinct ventilation and accumulation, Full as contact oracle, Patch conditional. Reopen density switching only with measured reversals, conversions and old readers. Preserve independent [HeatRoom](../docs/Consolidation.2E-HeatRoom.md) and test cheaper alternatives against [circulation and thermal gates](../docs/THERMAL_REVISIT.md). No archival without review and reproducible recovery.
+
+[2D](../docs/Consolidation.2D-Decision.md) accepted with qualifications. Prioritize neighborhood acquisition for 4³ and shared immutable pages for localized writes. Remeasure invalidation under frequent geometry edits and historical retention under churn. Keep ordered Patch conditional on frequent edits and acceptable memory. Retain Full. Revisit Hybrid only under demonstrated storage pressure. Preserve masks as work reduction and native layers for exact compatible cases. No fixed density threshold. Reject per-step D1 retirement for exact service. Revisit only with cumulative and first-arrival budgets. [Selection and proposed 2E comparisons](../docs/Consolidation.2D-Architecture.md).
 
 [2C](../docs/Consolidation.2C-Decision.md) accepted with qualifications. Keep S2 opt-in, S3 edge four for sparse experiments, S4 as an exact slab diagnostic, C3 and Fine for dense support. Revisit S4 only with representative exact layer savings and measured total benefit. 2D reproduced the 256-room loss with a single directory collision. Test thermal sleep only with complete boundary and source proofs. Binary wind suffixes have no established wake semantics.
 

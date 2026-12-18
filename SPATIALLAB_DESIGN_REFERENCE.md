@@ -1,8 +1,10 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.16 · 2026-12-17
+**Revision:** 1.17 · 2026-12-18
 
-**Status** · Maintained principles through [Consolidation.2D](docs/Consolidation.2D.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+**Status** · Maintained principles through [Consolidation.2E](docs/Consolidation.2E.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+
+**Evidence boundary.** The [2E review](docs/Consolidation.2E-Decision.md) reconfirms the [principles audit](docs/Consolidation.2D-Principles.md). Compare equivalent services, including publication age, retained readers and complete update spikes. Geometry reuse, sparse support and immutable pages have bounded demonstrations. Direct and fixed alternatives remain controls. A storage crossover depends on the workload. Separate physical observables such as onset of circulation and arrival of heat. [Future thermal hypotheses](docs/THERMAL_REVISIT.md) remain untested.
 
 **Ordinary ownership.** [Spatial.Core.Next](docs/Consolidation.2A-Architecture.md) was accepted with qualifications in 2A as the preferred ordinary migration candidate. Prefer one immutable view per consumer operation. Require explicit coverage and preserve evidence on incomplete results. Prefer direct region replacement for aligned edits and native batches for irregular terrain. Retain separate Uniform authority for inherited regions. Treat physical traversal budgets and historical logical inspection contracts separately. Carry [independent binary and compatibility limits](docs/Consolidation.2A-Compatibility.md) into module review.
 
