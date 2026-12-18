@@ -4,18 +4,20 @@
 
 This is one [representation-independent](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) consumer track. Preserve independent work on object discovery, ray and regional queries, gameplay, NPC awareness, observation, distribution and network interest.
 
-### Provisional sequence after EF.2B acceptance
+### Provisional sequence after EF.2C acceptance
 
 [EF.2B](../docs/EF.2B.md) completed the independent convergence and adaptive coordination screen. Keep volume identity, storage, consumer resolution, sampling, publication and channel cadence independently configurable where the numerical contract permits. Consider temporary shared pressure clocks for connected physical calculations. The tested implementation still solves all rooms together. This sequence supersedes the earlier numbering below.
 
 Close local synchronization frequency. The EF.2B cost difference of about 167 ms over 254,991 saved refreshes implies a **calculated** break-even near 655 ns of additional effective latency per avoided refresh if all other costs hold. Re-evaluate for measured cross-core, worker, process, network or CPU/GPU boundaries including overlap, batching and scheduling. No such crossover was observed locally.
 
-* **[EF.2C](../docs/EF.2C.md)** · Complete for review. Warm pressure and trial SOR factors substantially reduce work. Preserve the separate effects of algorithm, loop cost, initialization, convergence testing, memory layout, resolution and activity. The 0.125 m trial still spent 77% of elapsed in pressure.
-* **EF.2D** · Compare hierarchical pressure correction and conventional geometric multigrid against warm Previous and Tuned. Test coarse broad corrections with local fine differences, independent solve, stored pressure and published velocity resolutions. Include hierarchy construction, restriction and prolongation, disconnected gauges, thin openings, edits, global residual, conservation, transient quality and complete cost. Logical depth, factorization and inheritance are design analogies. Validate the numerical operators independently.
-* **EF.2E if justified** · Distinguish storage sparsity, changing state and cells needing numerical correction. Test residual-driven selective activity with global verification and reactivation for nonlocal effects. Temperature, motion and external forcing can cause pressure changes without geometry edits. EF.2C observed residuals spreading during early relaxation. Avoid local sleep rules based only on initial residual or geometry.
+* **[EF.2C](../docs/EF.2C.md)** · Accepted. Retain warm Previous and Tuned as controls. Keep iteration work, layout, initialization, resolution and activity separate.
+* **[EF.2D](../docs/EF.2D.md)** · Complete for review. Retain warm geometric multigrid for fine local grids with tested geometry. Verify new boundaries before extending. Keep spatial discovery independent of internal correction levels.
+* **EF.2E** · [Alternative environmental representations and hybrids](../docs/EF.2D-Representations.md). Compare one feature model and sparse controls for held-out workshop observations. Distinguish autonomous prediction, observation compression, conservative exchange and constraint solving.
+* **EF.2F if justified** · Selective numerical activity and adaptive resolution. Distinguish storage sparsity, changing state and cells needing numerical correction. Test residual-driven selective activity with global verification and reactivation for nonlocal effects. Temperature, motion and external forcing can cause pressure changes without geometry edits. EF.2C observed residuals spreading during early relaxation. Avoid local sleep rules based only on initial residual or geometry.
 * **EF.3A** · Dynamically regroup connected pressure calculations across edits while retaining each volume's storage. Check alternate paths before splitting. Test independent cadence, convergence, sleeping, refinement and parallel work between disconnected components. Bound costs on large continuously connected systems.
 * **EF.3B** · Establish externally sustained through-flow with compatible inlet and outlet conditions before injecting passive tracer across two, four and eight rooms. Validate directional reach, timing and balance. Replace the sealed-tree zero-net cut assumption for this control. Weak far-room motion alone gives little evidence of transport scalability.
-* **EF.4** · Share demonstrated multichannel volume mechanisms selectively. **EF.5** · Investigate adaptive resolution, activity and condensation. Preserve the later wakes, weather and water proposals. No implementation authorized by this list.
+* **EF.4** · Share demonstrated multichannel volume and spatial communication mechanisms selectively.
+* **EF.5** · Cross-representation sampling, translation and environmental interaction. Preserve the later wakes, weather and water proposals. No implementation authorized by this list.
 
 ### Earlier EF.2A recommendation
 

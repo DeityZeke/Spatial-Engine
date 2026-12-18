@@ -2,9 +2,11 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.2C](../docs/EF.2C.md) complete for independent review.** EF.0 through EF.2B accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2D or push.
+18 December 2026 · **[EF.2D](../docs/EF.2D.md) complete for independent review.** EF.0 through EF.2C accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2E or push.
 
 ## Environmental foundation
+
+[EF.2D reproduction](../experiments/Environmental.Hierarchy/README.md) · [Dashboard](../docs/evidence/ef.2d/visual.html). Principles 31c8326, plan 97bd8ed, calibration 4b4a8bd, timed build 042a3f1, checks da9d49f, reporting 0c4d4bf, evidence d6f915f. All 24 cases passed. Warm V-cycle reduced fine complete cost 580.86 → 395.98 ms and refinement scaling 25.49× → 17.08× with 553,296 additional retained bytes over Tuned. Only 0.125 m cleared the full speed gate. Preserve Tuned and exact coupling. Aligned x barriers only. Majority coarsening lost narrow passages. Prepared grid reads approached 15 ns after warmup. AHFF uses the same consumer. The larger root retained identical work and observations.
 
 [EF.2C code and verification](../experiments/Environmental.Pressure/README.md) · [Iteration history](../docs/evidence/ef.2c/visual.html). Plan bc02067, measured code 7bb82e4, evidence 95f06cc. All 30 cases passed quality. Retain pressure between steps. Warm initialization cut original sweeps 57%, occasionally losing just after narrowing or an impulse. Trial SOR factors with specialized traversal had the best medians and passed the 5% timing screen on four cases. Original missed in one worker. Fine 0.125 m elapsed fell 1,116.85 → 563.68 ms with 527,088 B extra construction allocation. Diagonal PCG was slower throughout. Keep exact local coupling. Never infer safe skipping from a small initial local residual.
 
@@ -24,7 +26,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-If separately authorized, prioritize EF.2D hierarchical pressure correction and geometric multigrid against EF.2C warm Previous and Tuned. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+The smallest proposed EF.2E compares [alternative representations](../docs/EF.2D-Representations.md) on held-out workshop observations. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

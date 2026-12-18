@@ -1,5 +1,7 @@
 # Experiment dispositions
 
+**EF.2D · 18 December 2026** · [Hierarchical pressure](../docs/EF.2D.md). Keep Warm as a specialist for fine aligned sealed-room grids. Retain Tuned for conventional comparisons with the repeatability qualification. Reject majority face masking where it destroys apertures. Retest before applying fractional face conductance to other geometry. Keep immutable translated observations, prepared access and factorized evaluation as interoperability evidence. Defer a general provider API.
+
 **EF.2C · 18 December 2026** · [Interior pressure work](../docs/EF.2C.md). Retain warm Previous as the longitudinal control, Fast for matched arithmetic, Tuned as the strongest fine-grid comparison and Check4 for stopping overhead. No universal winner. Keep Zero for initialization diagnostics. Defer selective reset until the occasional post-disturbance loss can pay for detection. Revisit diagonal PCG only with materially different conditioning, implementation or geometry. Close local synchronization frequency after EF.2B. Revisit with measured expensive coordination.
 
 **EF.2B · 18 December 2026** · [Independent convergence](../docs/EF.2B.md). Keep Exact for small local solves. Retain Reduced for higher coordination costs. All grouped policies qualified on event reduction and quality, none on local speed. Defer structural, recovery and residual fallback until an independently converged failure or measured cost advantage warrants the complexity. Preserve the impulse pair to test disturbances invisible to edit triggers. No runtime selection.
