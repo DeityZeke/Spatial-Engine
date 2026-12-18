@@ -32,7 +32,7 @@ static partial class Program
         for(long x=b.Min.X;x<b.Max.X;x++)
             if(SandboxWorld.Seed(new(x,y,z)))yield return new(x,y,z);
     }
-    
+
     static void Sample(string scene,string m,Func<long> action,int count)
     {
         var ticks=new long[count];
@@ -52,9 +52,15 @@ static partial class Program
     }
     static void Register(string id){
         switch(id){
+            case "queries":Queries();break;
+            case "local":Local();break;
+            case "edits":Edits();break;
+            case "construct":Construct();break;
             case "play": Play();break;
             case "terrain": Integration();break;
             case "environment": Thermal();EnvironmentReads();break;
+            case "memory":Memory();break;
+            case "lifetime": Lifetime();break;
             default:throw new ArgumentException(id);
         }
     }
