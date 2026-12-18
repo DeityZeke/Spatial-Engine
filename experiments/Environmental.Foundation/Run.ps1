@@ -26,7 +26,11 @@ try {
                 } elseif ($tag -eq 'default0') {
                     Copy-Item -LiteralPath $file.FullName -Destination "$ref/$name"
                 } elseif ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath "$ref/$name").Hash) {
-                    throw "Numerical mismatch $tag $name"
+                    # F rotates the order of ray and projected records in each scene.
+                    if ($name -notin 'wind.csv','windMap.csv' -or
+                        (Compare-Object -CaseSensitive (Get-Content "$ref/$name") (Get-Content $file.FullName))) {
+                        throw "Numerical mismatch $tag $name"
+                    }
                 }
             }
         }
