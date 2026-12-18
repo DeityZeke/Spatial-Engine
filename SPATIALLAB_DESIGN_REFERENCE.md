@@ -1,10 +1,10 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.15 · 2026-12-17
+**Revision:** 1.16 · 2026-12-17
 
-**Status** · Maintained principles through [Consolidation.2C](docs/Consolidation.2C.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+**Status** · Maintained principles through [Consolidation.2D](docs/Consolidation.2D.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
 
-**Ordinary ownership.** [Spatial.Core.Next](docs/Consolidation.2A-Architecture.md) is a candidate pending review. Prefer one immutable view per consumer operation. Require explicit coverage and preserve evidence on incomplete results. Prefer direct region replacement for aligned edits and native batches for irregular terrain. Retain separate Uniform authority for inherited regions. Treat physical traversal budgets and historical logical inspection contracts separately. Carry [independent binary and compatibility limits](docs/Consolidation.2A-Compatibility.md) into module review.
+**Ordinary ownership.** [Spatial.Core.Next](docs/Consolidation.2A-Architecture.md) was accepted with qualifications in 2A as the preferred ordinary migration candidate. Prefer one immutable view per consumer operation. Require explicit coverage and preserve evidence on incomplete results. Prefer direct region replacement for aligned edits and native batches for irregular terrain. Retain separate Uniform authority for inherited regions. Treat physical traversal budgets and historical logical inspection contracts separately. Carry [independent binary and compatibility limits](docs/Consolidation.2A-Compatibility.md) into module review.
 
 **Optional detail.** Publish ordinary and finer authority together when both are used. Uniform sibling folding must remove shadowed assignments. Exact parent deltas can avoid descendant expansion on aligned roots. A coarse positive bit alone cannot establish a solid region. Keep positive, mixed and unavailable evidence separate. The [measured reader](docs/Consolidation.1G-Traversal.md) paid for distant information even without additional ordinary row fields. Verify both ownership and execution before making discovery universal.
 
@@ -323,6 +323,66 @@ The [module audit](docs/Consolidation.1A-Dependencies.md) distinguishes independ
 The [three paths](docs/MICROVOXEL_FIRST_ARCHITECTURE.md) remain open. Virtual hierarchy, implicit regular interfaces and a sparse block store are testable physical choices. Keep all logical levels, independent pitch and independent directional variation available even where the storage omits intermediate nodes. Require [matched baseline evidence](docs/Consolidation.1B-Benchmark-Inventory.md) before reorganization.
 
 Test suitability separately from availability. In [6C](docs/Sandbox.6C.md) the raw wind response could be sampled and preserved total smoke accounting while corrupting a uniform tracer. An independent consumer may need a different observation or a balanced carrier for the operation it intends. Keep missing support visible, bind topology-dependent inputs to compatible geometry and retain old answers for held readers. Define the acceptable age of each observation before reducing publication cadence.
+
+### 6.2.4 Independent dimensions and work
+
+**Identity and extent.** Identify the logical thing and the domain of possible addresses. A room, an influence and the material in a room can have different identities even at the same coordinates. A larger domain need not allocate another record.
+
+**Coverage and residency.** Establish where an answer is known. Then decide which values need storage. Verified empty air can inherit zero. An unloaded building needs an explicit uncertainty policy. Storage may remain resident for history alone.
+
+**Resolution.** Select spatial precision and directional precision independently for each owner. Refine ahead of a concentrated transfer. A fine opening may justify better face geometry without a faster clock for every surrounding field.
+
+**Activity and operation.** Ask which records require work and which calculations each requires. Smoke may rise, spread, receive, drain and dissipate simultaneously. A heater can be off while a conductive face is active. A steady reservoir may still have flow.
+
+**Cadence.** Choose when an operation next matters. Honor stability, causal ordering and source schedules. Publication and display clocks can differ from each other and from the time of the physical calculation.
+
+**Observation and retention.** Define the requested output, freshness and lifetime of prior answers separately. Multiple readers may share a coherent immutable layout with independent changing values. Count pinned pages until the last release.
+
+**Presentation.** Render, interpolate and smooth at the quality the audience needs. A visible static wall may require no update. A hidden fire still evolves. Validate geometry and conserved quantities before smoothing.
+
+**Independent choices.** State real dependencies. Smaller cells can tighten an explicit step limit. A fast actuator can need a newer sample. Require evidence for coupling these eleven dimensions in each application.
+
+These principles supply page 13. The [evidence index](docs/Consolidation.2D-Principles.md) distinguishes obligations from strategies.
+
+### 6.2.5 State, operations and interactions
+
+**Separate storage from execution.** One dense local brick inside a sparse directory can sleep, process a singleton, walk set bits or indices, run a dense loop or update an aggregate. Compare execution on the same storage before adding another backend.
+
+**Index work without copying authority.** A record may appear on several processing lists. Consider dirty groups, active faces, local masks or scheduled transitions. Charge discovery, insertion, removal, deduplication, ownership and unused capacity.
+
+**Native condensed operations.** A uniform proportional loss can act on a 100-unit inventory directly. Require equal laws and preserved later interactions. Spatially varying inputs, gradients, materials, localized receipts or differing boundaries may force expansion. Storage savings alone prove no execution savings.
+
+**Sources and state.** Separate source identity, registration and current contribution from accumulated state, optional attribution and derived influence. Removing a torch can end its direct light and future input while deposited heat and emitted smoke persist.
+
+**Evolving regions.** A disturbance can grow along accessible paths, move, refine, exchange, split, persist and retire. A stable identity can cover disconnected subsets, fine boundaries and condensed interiors. Add a region owner only where membership, accounting or queries justify its maintenance.
+
+**Interaction.** Overlap, physical exchange, logical connection, simulation ownership and storage merging are separate decisions. Rooms may exchange heat through a doorway. Two reservoirs may have several ports while retaining their own contents and histories.
+
+**Active interfaces.** Assign each internal transfer one owner and equal opposite postings where conserved. Wake both endpoints on relevant changes. Derive regular neighbors where sufficient. Preserve overlap, barriers, supply and order on irregular seams.
+
+**Bounded selection.** Compare simple alternatives against the same service. Measure preparation, change, sampling, tail latency and complete live and historical ownership. Find observed break-even points. Retire a failed mechanism after bounded corrective work.
+
+These principles supply page 14. See the [thermal region proposal](docs/THERMAL_REGION_RESEARCH.md) for competing hypotheses.
+
+### 6.2.6 Validity, timing and significance
+
+**Acquire enough once.** Choose a point, classification, word, resolved handle, local batch, immutable region or analytical value. Sixty-four quarter-meter cells can share one meter of support only where the geometry contract is identical.
+
+**Validate reuse.** Include geometry identity, coverage, scale, inherited authority, material and boundary rules, source and provider revisions, numerical policy and valid time when applicable. Charge first fill, retained storage, invalidation and later samples separately.
+
+**Discover new paths.** An existing influence list cannot identify every newly opened route. Inspect changed cells, potential contributors, adjacent faces, spatial ranges and reverse dependencies. Continue until unchanged summaries or independent support prove a safe stop.
+
+**Know when to rebuild.** A distant edit may spare a verified local neighborhood. A directional wake, connected reservoir or global correction can have long reach. Preserve a coherent full fallback when dependency evidence is incomplete.
+
+**Deferred evolution.** Store reference state and time, parameters, validity and next transition for an exact analytical law. Integrate fixed-rate filling or exponential loss only over valid intervals. Reconcile before interaction or input change and expose catch-up cost.
+
+**Causal limits.** Preserve transfer timing, input history, event order, historical observations, stability and balances. Advancing less often, solving analytically and publishing less often are independent changes with distinct proofs.
+
+**Significance.** Distinguish mathematical presence, numerical resolution, simulation impact, gameplay relevance and visibility. An invisible diffusive tail can carry measurable inventory or trigger first arrival. Evaluate local error and cumulative domain error over time.
+
+**Charge every loss.** Separate physical loss, boundary export, cessation of input, roundoff and intentional removal. Track deferred and conservatively aggregated quantities as retained information. Declare approximation bounds. A display threshold cannot erase authority.
+
+These principles supply page 15. The first ten pages retain the original edition’s numbering and date. The five appended pages are generated from sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.6.
 
 ### 6.3 Share mechanisms after demonstrated need
 

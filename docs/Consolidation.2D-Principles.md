@@ -1,0 +1,23 @@
+# 2D · Principle reconciliation and evidence index
+
+[Maintained reference](../SPATIALLAB_DESIGN_REFERENCE.md) · [Extended principles](../SpatialLab-Design-Principles.pdf) · [Rendered pages](evidence/consolidation.2d/principles.png)
+
+The obligations are stable identity, explicit evidence, declared fidelity, causal behavior, conservation where promised, coherent lifetime and bounded cost. Specific layouts and execution policies compete within those obligations. A mechanism can be demonstrated for a restricted consumer and remain a hypothesis elsewhere.
+
+| Review | Where maintained | Status and evidence |
+|---|---|---|
+| Already covered · mathematical identity, reproducibility, allocation-independent hierarchy, coarse rejection, bounded uncertainty | §§3–5, 7, PDF 3–11 | Demonstrated in [ordinary comparisons](Consolidation.1F.md) and [2A coverage](Consolidation.2A-Compatibility.md). Requiring every logical level to allocate is rejected. |
+| Already covered · uniform authority, sparse exceptions, dense bricks, virtual fine paths, optional traversal indices | §§5–8, PDF 11 | [Operating bands](SPATIALLAB_ADAPTIVE_OPERATING_BAND.md) and [detail](Consolidation.1G.md). No required second index. Updated stale 2A status in the header. |
+| Strengthened · independent decisions | §6.2.4, PDF 13 | Eleven dimensions separate availability from residency and operation from cadence. [2C](Consolidation.2C-Scaling.md) tests extent. Finer steps can still force higher cadence under a stability limit. |
+| Strengthened · anisotropy, predictive transfer, largest sufficient scale | §§6.2.1, 6.2.5, PDF 3,11,14 | [Heat](Sandbox.5C.md), [horizontal smoke slabs](Sandbox.6A-C.md), [native thermal transport](Sandbox.5D.md). Vertical columns and arbitrary volume membership remain optional. |
+| Missing distinction · computational condensation vs storage and execution | §§6.2.5,10, PDF 14 | [2D operation screens](Consolidation.2D-Activity.md). Record membership can serve multiple operations. Reject an obligatory framework and an unmeasured density switch. |
+| Strengthened · source and environmental history, overlap, mixed ports and regions | §§6.2.2–5,9, PDF 6,12,14 | [6D](Sandbox.6D.md) demonstrates optional influence. [Thermal regions](THERMAL_REGION_RESEARCH.md) and [water](ENVIRONMENTAL_WATER_VOLUMES.md) propose alternatives. Do not equate connectivity with storage merging. |
+| Already covered · independent moving domains and geometry-driven response | §§6.2.2,9, PDF 12 | [Transport proposal](ENVIRONMENTAL_TRANSPORT_NETWORK.md) and [weather](ENVIRONMENTAL_WEATHER_RESEARCH.md). Attachment and absorption remain distinct and unverified. |
+| Strengthened · analytical backgrounds, sparse deviations, continuous segments and invalidation | §§6.2.6,9–11, PDF 15 | [Wind response](Sandbox.4B-G1A.md) and [2C suffixes](Consolidation.2C-Scaling.md) have narrow validity. [Persistent propagation](PERSISTENT_WIND_PROPAGATION_GRAPH.md) remains research. |
+| Missing detail · new contributor discovery, active faces, through-flow and shared observations | §§6.2.5–6,11, PDF 14–15 | [Local connectivity](Consolidation.2D-Connectivity.md), [carrier](Sandbox.5A.md), [publication](Consolidation.2D-Performance.md). Unchanged value alone is insufficient. |
+| Missing detail · significance levels, charged loss, deferred integration, independent presentation | §§6.2.4–6,8,10, PDF 13–15 | [Tail evidence](Consolidation.2D-Activity.md). Reject visual deletion of authority and hidden catch-up. [Lighting](SPATIALLAB_LIGHT_FIELD_PROPOSAL.md) may evaluate temporal intensity without changing geometry. |
+| Strengthened · simplest sufficient execution, measured crossover, ownership, physical vs gameplay quality, bounded rejection | §§6.2.2,6.2.5,13–16, PDF 12,14 | [Method](../SpatialLab-Experiment-Method.md), [baseline](Consolidation.1B.md) and [2D decisions](Consolidation.2D-Decision.md). No automatic runtime promotion. |
+
+## Regeneration
+
+Run [Update-DesignPrinciples.ps1](../scripts/Update-DesignPrinciples.ps1) from the root, then [Inspect.ps1](../scripts/Consolidation2D/Inspect.ps1) on Windows. The latter renders every page via Windows.Data.Pdf. The [source](sources/Design-Principles-original.pdf) remains separate, SHA-256 `E57CE4C538344C2999D9AF3EA894788A9073C4BBAB1FB26B4998DED799CB6075`. The derivative carries no claim to the original credentials. The five appendix sections each supply eight entries. Original diagrams and first ten page images matched the preceding PDF exactly. Checked the 15-page overview, appendix visibility, page order, footers and clipping. Repeated derivative hash `1DB4DC1C56AD451E02985C81C106E4BDC5DFD13DAC333596547919C6918F187C`. The PDF is a principles digest. Detailed experiments and proposals stay in Markdown.
