@@ -11,6 +11,11 @@ static partial class Program
         {
             case "profile":Profile();break;
             case "proof":Proof();break;
+            case "access":Access();break;
+            case "contact":Contact();break;
+            case "workshop":Workshop();break;
+            case "density":Density();break;
+            case "operation":Operation();break;
             default:throw new ArgumentException(id);
         }
     }
