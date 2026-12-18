@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"/>
+    <Compile Include="../../../experiments/HeatRoom/Simulation/Room.cs;../../../experiments/HeatRoom/Simulation/Flow.cs;../../../experiments/HeatRoom/Simulation/Experiment.cs"/>
+  </ItemGroup>
+</Project>

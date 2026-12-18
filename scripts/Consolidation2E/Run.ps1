@@ -28,11 +28,13 @@ $matrix=@{
     extra='2Alocal'
     legacy='1Baccumulation 2Cextent'
     thermal='2Aenvironment'
-    dense='2Edense'
+    dense='2Edense 2Cpublication'
+    ownership='2Eownership'
     objects='2Eobjects'
+    options='2Eoptions'
 }
 foreach($group in $Groups.Split(',')){
-    $count=switch($group){'memory'{2} 'check'{1} 'reference'{1} 'visual'{2} 'player'{2} 'ordinary'{2} default{3}}
+    $count=switch($group){'memory'{2} 'ownership'{2} 'check'{1} 'reference'{1} 'visual'{2} 'player'{2} 'ordinary'{2} default{3}}
     if($Last){$count=$Last}
     $dir=(New-Item -ItemType Directory -Force "$dest/$group").FullName
     for($i=$First;$i -le $count;$i++){
@@ -42,6 +44,7 @@ foreach($group in $Groups.Split(',')){
         $limit=4GB
         $arguments=switch($group){
             'transfer'{'examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll';$dir;"transferTime$i"}
+            'fire'{'examples/Spatial.Draft.Sample/bin/Release/net11.0/Spatial.Draft.Sample.dll';$dir;"price$i"}
             'reference'{'experiments/HeatRoom/Simulation/bin/Release/net11.0/HeatRoom.dll';$dir}
             'room'{"$PSScriptRoot/Room/bin/Release/net11.0/Probe.dll";$dir;$i}
             {$_ -in 'visual','ordinary','player'}{
