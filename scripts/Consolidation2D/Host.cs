@@ -10,6 +10,7 @@ static partial class Program
         switch(id)
         {
             case "profile":Profile();break;
+            case "proof":Proof();break;
             default:throw new ArgumentException(id);
         }
     }
