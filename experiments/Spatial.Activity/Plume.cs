@@ -142,12 +142,20 @@ public sealed partial class Plume
     {
         double inv=1/(h*h*h),c=a.Get(i)*inv;
         var flow=Input(p);
+        // In a verified clear cube only the six outer planes can obstruct a face.
+        // Keep traced calls on the general path for acquisition diagnostics.
+        bool clear=Domain.Geometry==null&&Diagnostics==null;
+        int side=Domain.Side;
         for(int axis=0;axis<3;axis++)
         for(int sign=-1;sign<=1;sign+=2)
         {
             var q=p.Move(axis,sign);
             Inspections++;
-            if(!Open(q))continue;
+            if(clear)
+            {
+                if((uint)q.X>=side||(uint)q.Y>=side||(uint)q.Z>=side)continue;
+            }
+            else if(!Open(q))continue;
             bool local=p.Key(e)==q.Key(e);
             Brick? b=local?a:pages.GetValueOrDefault(q.Key(e));
             int k=q.Offset(e);
@@ -157,7 +165,7 @@ public sealed partial class Plume
             if(axis==1)flux=(sign>0?flow.Rise*c/(1+d/1.5):0)+.09*(c-d)/h;
             else
             {
-                bool lid=!Open(p.Move(1,1),true)||!Open(q.Move(1,1),true);
+                bool lid=clear?p.Y==side-1:!Open(p.Move(1,1),true)||!Open(q.Move(1,1),true);
                 flux=(lid?.22:.035+.15*Math.Min(1,(c+d)*.25))*(c-d)/h;
             }
             if(Provider!=null&&axis!=2)

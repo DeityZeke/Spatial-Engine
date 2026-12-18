@@ -20,7 +20,7 @@ $groups=[ordered]@{
     Research=@('memory','tail','secondary','paced')
     Visual=@('visual')
 }
-$all=@($groups.Values|ForEach-Object {$_}) + @('review')
+$all=@($groups.Values|ForEach-Object {$_}) + @('review','clear')
 $selected=if($Family){if($Family -notin $all){throw $Family};$Family}
     elseif($Tier -eq 'All'){$all|Select-Object -Unique}else{$groups[$Tier]}
 @{

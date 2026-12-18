@@ -2,7 +2,8 @@ namespace Baseline;
 
 static partial class Program
 {
-    static void Review()
+    static void Clear()=>Review(true);
+    static void Review(bool clear=false)
     {
         // Matched, pre-change S3. The same 32^3 initial condition, application and observation.
         foreach(bool full in new[]{true,false})
@@ -42,6 +43,7 @@ static partial class Program
             }
         }
         // Single independent repeat. Preserve all first results, do not pool.
-        Access();Contact();Operation();
+        if(!clear){Access();Contact();}
+        Operation();
     }
 }

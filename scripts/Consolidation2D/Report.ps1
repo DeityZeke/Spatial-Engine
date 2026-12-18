@@ -53,7 +53,8 @@ if(Test-Path "$Source/verifyHistorical/controls.json"){
     if($actual -cne $original){throw '6C controls mismatch'}
 }
 # Tail evidence stays separate from the five-window eligibility screens.
-$raw=Get-Content -Raw "$Dest/baseline.json"|ConvertFrom-Json
+# Read only paced facts. Other raw records intentionally have case-sensitive keys.
+$raw=Get-ChildItem $Source -Recurse -Filter "paced?.jsonl"
 function Write-Distribution($worker,$label,[double[]]$us,$cpu,$seconds) {
     [array]::Sort($us)
     $n=$us.Length
@@ -70,7 +71,7 @@ function Write-Distribution($worker,$label,[double[]]$us,$cpu,$seconds) {
 }
 $tails=@(
     foreach($w in 1,2,3){
-        $facts=@($raw.facts|Where-Object worker -eq $w|ForEach-Object {$_.item})
+        $facts=@($raw|Where-Object BaseName -eq "paced$w"|ForEach-Object {Get-Content $_.FullName | ForEach-Object {$_|ConvertFrom-Json}})
         foreach($record in $facts|Where-Object kind -eq 'sustained'){
             Write-Distribution $w $record.key ($record.calls|ForEach-Object {$_/10}) $record.cpuMs 3.2
         }

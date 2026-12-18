@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Consumer consolidation</title>
+<style>
+:root{--ink:#122b37;--muted:#4f6673;--sea:#006f69;--line:#d4dfe3;--paper:#f2f6f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+header{background:#102d3d;color:white;padding:30px 5vw 0}h1{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.035em;margin:7px 0 10px}
+small,.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#6bd8c9}
+nav{display:flex;gap:8px;overflow:auto;margin-top:24px}button,select,input{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:inherit;background:white}
+nav button{background:transparent;border:none;border-radius:5px 5px 0 0;color:#c3d8e4;white-space:nowrap;padding:11px 16px}
+button.on{background:var(--paper);color:var(--ink);font-weight:700}
+main{width:min(94%,1480px);margin:22px auto 80px}.panel{border-radius:10px;background:white;border:1px solid var(--line);padding:20px;margin:16px 0;overflow:auto}
+h2{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}p{max-width:100ch;color:var(--muted);margin:8px 0 14px}
+a{color:var(--sea)}header a{color:#96eee0}label{font-size:13px;font-weight:600;display:grid;gap:5px}.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{border-bottom:1px solid #e3ebed;padding:8px 10px;text-align:right}th{background:#edf3f5;color:#365460;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}tr:hover td{background:#f5faf9}.bar{min-width:150px;width:26%}.bar b{display:block;height:12px;background:#13877c;border-radius:2px}.dup b{background:#9eabb4}
+.warn{color:#984700;background:#fff2dc}.ok{color:var(--sea)}.dim{color:var(--muted)}svg{max-width:100%;min-width:540px;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}.cols .panel{margin:0}
+#matrix td{white-space:normal;text-align:left;vertical-align:top}#matrix th{text-align:left}
+footer{font-size:13px;color:var(--muted)}.scroll{max-height:60vh;overflow:auto}
+</style></head>
+<body><header><small>SpatialLab / Consolidation.2D</small><h1>The cost of a local change</h1>
+<div id="strap"></div><nav id="nav"></nav></header><main><div id="main"></div>
+<footer>Local evidence · <a href="baseline.json">Machine baseline</a> · <a href="workers.csv">Individual workers</a> · <a href="screens.csv">Paired screens</a> · <a href="latency.csv">Latency</a> · <a href="../../Consolidation.2D.md">Results and limits</a></footer></main>
+<script>
+const D=/*DATA*/, R=D.results, $=id=>document.getElementById(id), labels=['Compare','Geometry','Faces','Activity','Retention','Tails','Pacing','Evidence'];
+const distinct=a=>[...new Set(a)],fmt=x=>!Number.isFinite(x)?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:3});
+const panel=(title,note,body)=>'<section class="panel"><h2>'+title+'</h2><p>'+note+'</p>'+body+'</section>';
+function table(cols,rows){return '<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const pick=(id,label,values,sel)=>'<label>'+label+'<select id="'+id+'">'+values.map(v=>'<option '+(v===sel?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+const bar=(v,max,dup=false)=>'<div class="bar '+(dup?'dup':'')+'"><b style="width:'+Math.max(.3,100*v/max)+'%"></b></div>';
+const items=kind=>D.facts.filter(f=>f.item.kind===kind);
+$('strap').innerHTML=R.length+' measurements · '+D.runs.filter(r=>r.state==='ok').length+' successful launches tracked · '+D.errors.length+' failed attempts preserved';
+function page(i){
+$('nav').innerHTML=labels.map((l,j)=>'<button class="'+(i===j?'on':'')+'" onclick="page('+j+')">'+l+'</button>').join('');
+let out=$('main');
+if(i===0){
+if(!R.length){out.innerHTML=panel('No timed operations','Select the relevant diagnostic or coverage tab for this run.','');return}
+out.innerHTML=panel('Compare one workload','Medians across independent processes. Gray bars repeat an identical control. A difference is descriptive until the noise, fidelity and capability checks pass. A dash means no direct duplicate. CPU may include reset work.','<div class="controls" id="filters"></div>')+'<div id="chart"></div>';
+function filters(f='access',op='replay',s='rooms',ref='Point0'){
+let families=distinct(R.map(r=>r.family));if(!families.includes(f))f=families[0];
+let ops=distinct(R.filter(r=>r.family===f).map(r=>r.op));if(!ops.includes(op))op=ops[0];
+let rows=R.filter(r=>r.family===f&&r.op===op),scenes=distinct(rows.map(r=>r.scene));if(!scenes.includes(s))s=scenes[0];
+let a=rows.filter(r=>r.scene===s).sort((x,y)=>x.ns-y.ns);if(!a.some(r=>r.model===ref))ref=a[0].model;
+$('filters').innerHTML=pick('family','Family',families,f)+pick('op','Operation',ops,op)+pick('scene','Fixture',scenes,s)+pick('ref','Compare against',a.map(r=>r.model),ref);
+for(let key of ['family','op','scene','ref'])$(key).onchange=()=>filters($('family').value,$('op').value,$('scene').value,$('ref').value);
+let max=a.at(-1).ns,base=a.find(r=>r.model===ref).ns;
+$('chart').innerHTML=panel(s+' · '+op,'Times in ns per operation or named replay. Range spans worker medians. Drift is the largest absolute within-worker shift. An unstable row includes a failed warm-up or drift beyond 20%.',table(['Implementation','Relative time','ns','Δ ns','Δ %','Range ns','B/op','Noise %','Drift %','Workers'],a.map(r=>[r.model,bar(r.ns,max,r.model.includes('dup')),fmt(r.ns),fmt(r.ns-base),fmt((r.ns/base-1)*100),fmt(r.min)+' – '+fmt(r.max),fmt(r.bytes),fmt(r.noise),'<span class="'+(r.stable?'ok':'warn')+'">'+fmt(r.drift)+'</span>',r.n])))+
+panel('Individual results','Each column represents a fresh process. First-call cost is sensitive to shared compilation and ordering.',table(['Implementation','First ns','Worker medians in ns','CPU ms/op'],a.map(r=>[r.model,fmt(r.coldNs),r.perWorker.map(fmt).join(' · '),r.cpuMs.toPrecision(4)])));
+}filters();return}
+const facts=(k,w=1)=>items(k).filter(x=>x.worker===w).map(x=>x.item);
+const result=(scene,model,family)=>R.find(x=>x.scene===scene&&x.model===model&&x.family===family);
+function bars(title,note,rows){
+ let max=Math.max(1,...rows.map(x=>x[1]));
+ return panel(title,note,table(['Lane','Value','Scale'],rows.map(x=>[x[0],fmt(x[1]),bar(x[1],max,x[2])])))}
+if(i===1){
+ let a=facts('access').filter(x=>!isNaN(+x.label));
+ out.innerHTML=bars('Local plume · µs','Gray bars exceeded the drift gate. Timed jobs include acquisition, twelve updates and final publication.',a.map(x=>{let r=result('rooms',x.mode+x.label,'access');return [x.mode+' · '+x.label,r.ns/1000,!r.stable]}))+
+ panel('Directory pressure','Actual point calls from the donor trace. Cursor counters exclude source validation and observation.',table(['Shells','Policy','Partition 0','Directory calls','Local hits','Transfers'],a.map(x=>[x.label,x.mode,x.partition,x.mode==='Point'?facts('request')[0].requests:x.Lookups,x.Reuses,x.Transfers])));return}
+if(i===2){
+ let a=facts('contacts');
+ out.innerHTML=bars('Heap after opening · B','Estimated live heap per restored owner, worker one.',a.map(x=>[x.mode,x.after]))+
+ panel('One opening','Reconstructed means newly generated face records. Patch still copies the unaffected ordered ranges.',table(['Policy','Faces','Derived','Built','Searches','Edge capacity B'],facts('edit').map(x=>[x.name,x.Links,x.Derived,x.LastConstructed,x.searches,x.EdgeCapacityBytes])));return}
+if(i===3){
+ let rows=R.filter(x=>x.family==='density'&&!x.model.endsWith('-dup'));
+ let max=Math.max(...rows.map(x=>x.ns));
+ out.innerHTML=panel('Apply and clear · ns','Each synthetic job builds its own collection from the same unique changed positions. Gray means unstable.',table(['Touched','Policy','ns','Range','Relative'],rows.sort((a,b)=>+a.scene.slice(6)-b.scene.slice(6)).map(x=>[x.scene.slice(6),x.model,fmt(x.ns),fmt(x.min)+' – '+fmt(x.max),bar(x.ns,max,!x.stable)])))+
+ panel('Layer replay','Transport on or off. Expansions count complete materialization.',table(['Transport','Direct','Expanded','Recompressed','Native','Applied'],facts('native').map(x=>[x.move,x.direct,x.Refinements,x.Collapses,x.NativeBlocks,x.Applied])));return}
+if(i===4){
+ let a=facts('ownership');out.innerHTML=bars('Owner + retained views · B','One changing position in 512 blocks. Retained count follows policy.',a.map(x=>[x.policy+' · '+x.count,x.combined]))+
+ panel('Nine publications','Value counts include repeated shares. Heap delta after dropping old references is a separate diagnostic.',table(['Method','Held','Allocated B','Shared','Copied','Reclaimed B'],a.map(x=>[x.policy,x.count,x.traffic,x.shared,x.copy,x.reclaimed])));return}
+if(i===5){
+ let a=facts('tail');out.innerHTML=[false,true].map(h=>bars((h?'Hatch':'Sealed')+' · active cells','D1 charges every discarded value below 1e−6. The threshold changes arrival and accumulated loss.',a.filter(x=>x.hatch===h).map(x=>['Tick '+x.t+' · D'+x.j,x.Active]))).join('')+
+ panel('Transport','Inventory above the room remains inside the domain. Arrival −1 means no detected signal.',table(['Hatch','Step','Lane','Units','Loss','Centroid m','Arrival','Outside'],a.map(x=>[x.hatch,x.t,x.j,fmt(x.m),fmt(x.Discarded),fmt(x.y),x.arrival,fmt(x.outside)])));return}
+if(i===6){
+ out.innerHTML=panel('Paced observations · µs','128 requests per process. Includes activation, scheduled geometry edits and repeated reads. Wake delay excluded.',table(['Worker','Phase','p50','p95','p99','Max'],[1,2,3].flatMap(w=>['total','edit','step','pub','read','repeat'].map(k=>{
+ let a=facts('paced',w).map(x=>x[k]/10).sort((x,y)=>x-y);return [w,k,...[.5,.95,.99,1].map(q=>fmt(a[Math.ceil(q*a.length)-1]))]}))));return}
+out.innerHTML=panel('Launch ledger','Historical groups are outside the experimental cap.',table(['Process','Status','Revision','Seconds','Peak B'],D.runs.map(x=>[x.id,x.state,x.revision.slice(0,8),x.seconds,x.peak])));
+}
+page(0);
+</script></body></html>

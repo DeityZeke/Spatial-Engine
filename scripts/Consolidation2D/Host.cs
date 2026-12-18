@@ -22,6 +22,7 @@ static partial class Program
             case "tail":Tail();break;
             case "secondary":Secondary();break;
             case "review":Review();break;
+            case "clear":Clear();break;
             default:throw new ArgumentException(id);
         }
     }
