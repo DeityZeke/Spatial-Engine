@@ -1,8 +1,10 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.12 · 2026-12-17
+**Revision:** 1.13 · 2026-12-17
 
-**Status** · Maintained principles through [Consolidation.1G](docs/Consolidation.1G.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+**Status** · Maintained principles through [Consolidation.2A](docs/Consolidation.2A.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+
+**Ordinary ownership.** [Spatial.Core.Next](docs/Consolidation.2A-Architecture.md) is a candidate pending review. Prefer one immutable view per consumer operation. Require explicit coverage and preserve evidence on incomplete results. Prefer direct region replacement for aligned edits and native batches for irregular terrain. Retain separate Uniform authority for inherited regions. Treat physical traversal budgets and historical logical inspection contracts separately. Carry [independent binary and compatibility limits](docs/Consolidation.2A-Compatibility.md) into module review.
 
 **Optional detail.** Publish ordinary and finer authority together when both are used. Uniform sibling folding must remove shadowed assignments. Exact parent deltas can avoid descendant expansion on aligned roots. A coarse positive bit alone cannot establish a solid region. Keep positive, mixed and unavailable evidence separate. The [measured reader](docs/Consolidation.1G-Traversal.md) paid for distant information even without additional ordinary row fields. Verify both ownership and execution before making discovery universal.
 

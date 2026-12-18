@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) accepted with qualifications. [1G](Consolidation.1G.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) accepted with qualifications. [1G](Consolidation.1G.md) accepted with limitations. [2A](Consolidation.2A.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -91,9 +91,20 @@ Name fastest, lowest-memory and simplest adequate options per workload. Identify
 
 [Evidence](Consolidation.1G.md) supports optional inherited authority and local refinement on the unchanged F2 row. Use [workload-specific controls](Consolidation.1G-Decision.md). The automatic page threshold missed selection. Publication frequency changes allocation conclusions. Whole-root classification can use exact volume deltas, but unrelated rays and partial requests remain costly. [Fine Detail lab](../scripts/Consolidation1G/README.md) · [Research inventory](Consolidation.1F-Decision.md#future-research-inventory).
 
-## Proposed Consolidation.2A | Production Compatibility and Migration Candidate
+## Consolidation.2A | Production Compatibility and Migration Candidate
 
-After independent review and authorization, assemble the ordinary F2 mechanisms behind existing contracts with Compact as installed reference. Verify address range, proof limits, mutation, observation lifetime, ordering, persistence, independent consumers and complete performance. Keep optional fine authority out of mandatory ordinary dispatch. [Boundaries and open issues](Consolidation.1G-Decision.md#2a-boundary). No production change, archiving or external profiling is authorized here.
+[Review record](Consolidation.2A.md) · [Decision C](Consolidation.2A-Decision.md) · [Contract boundaries](Consolidation.2A-Compatibility.md). The candidate proves ordinary immutable publication, direct masks and optional local reuse. Preserve Compact and separate Uniform. [Detail work](Consolidation.2A-Architecture.md#detail-boundary) remains independent. The candidate is pending review.
+
+## Proposed Consolidation.2B | Module Ownership and Dependency Isolation
+
+Verify independent Core and object-index binaries, wind, flow, balanced airflow, heat and smoke. Demonstrate each without unrelated modules, then pair optional consumers under coherent publication. Trace internal dependencies including AssociationItemIndex and PortProjection. Simplify integration without requiring research-only access or a universal adapter. Preserve the geometry-only scope of the 2A shelter and solid-map checks.
+
+* 2C examines inactive processing and environmental scaling.
+* 2D examines connectivity, sampling and publication simplification.
+* 2E repeats the complete post-consolidation benchmark campaign.
+* 2F reviews archival, deprecation and documentation cleanup.
+
+Each requires subsequent authorization. Preserve independent tracks for lighting, water, regional weather, moving domains, fine detail, coordinate compression, scheduling, SIMD and low-level optimization, parallelism, GPU compute and external benchmarks. No production replacement, source deletion, historical cleanup or simulation redesign follows automatically.
 
 ### Deferred baseline repetition
 
