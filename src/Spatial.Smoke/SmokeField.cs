@@ -181,7 +181,7 @@ public sealed partial class SmokeField
             if(Decay>0 && Sources==0 && Total()<1e-7)
             {
                 retired+=Total();
-                if(boundary!=null)Array.Clear(boundary.Mass);
+                if(boundary!=null)ClearExterior(boundary);
                 if(pitch!=0) Array.Clear(mass);
                 else foreach(var n in leaves) n.M=0;
             }

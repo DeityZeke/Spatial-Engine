@@ -35,7 +35,7 @@ public sealed partial class SmokeField
             Site p=tile.P;
             double a=pitch==0?Find(p)!.C:mass[Index(p)]*64;
             mean+=a/(port.Size*port.Size);
-            double other=b.Mass[tile.Outside]*64;
+            double other=b.Mass.Length==0?0:b.Mass[tile.Outside]*64;
             double q=(Rise*a/(1+other/1.5)+.36*(a-other)+(b.Law==Discharge.Local?.6*a:0))/16;
             through+=Math.Max(0,q);back+=Math.Max(0,-q);
             for(int k=0;k<5;k++)

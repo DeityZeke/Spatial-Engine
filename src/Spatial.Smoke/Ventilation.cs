@@ -17,14 +17,19 @@ public sealed class VentObservation
     readonly double[] outside;
     readonly Outlet[] outlets;
     public ReadOnlySpan<Outlet> Outlets=>outlets;
-    public ReadOnlySpan<double> ExteriorMass=>outside;
-    public int Height=>outside.Length/1024;
+    double[]? export;
+    public int StoredCells=>outside.Length;
+    /// <summary>Contiguous compatibility export. First request on a dry lazy view materializes zeros.</summary>
+    public ReadOnlySpan<double> ExteriorMass=>outside.Length!=0?outside:
+        LazyInitializer.EnsureInitialized(ref export,()=>new double[Height*1024]);
+    public int Height {get;}
     public readonly Discharge Law;
     public readonly double RoofNet,WallExit,OuterExit,Inventory;
     public readonly long Revision;
-    internal VentObservation(double[] mass,Outlet[] rates,Discharge law,long revision,double roof,double wall,double outer)
+    internal VentObservation(double[] mass,Outlet[] rates,Discharge law,long revision,double roof,double wall,double outer,int height)
     {
-        outside=(double[])mass.Clone();outlets=(Outlet[])rates.Clone();
+        Height=height;
+        outside=mass.Length==0?[]:(double[])mass.Clone();outlets=(Outlet[])rates.Clone();
         Law=law;Revision=revision;RoofNet=roof;WallExit=wall;OuterExit=outer;
         foreach(double m in outside)Inventory+=m;
     }
@@ -32,28 +37,37 @@ public sealed class VentObservation
     {
         if(p.X is < -16 or >=16 || p.Z is < -16 or >=16 || p.Y<32 || p.Y>=32+Height)
             throw new ArgumentOutOfRangeException();
-        return outside[(p.Y-32)*1024+(p.Z+16)*32+p.X+16]*64;
+        return outside.Length==0?0:outside[(p.Y-32)*1024+(p.Z+16)*32+p.X+16]*64;
     }
 }
 
 public sealed partial class SmokeField
 {
     // Separate working set. A closed hatch does not discard a represented plume.
-    sealed class Boundaries(int height)
+    sealed class Boundaries(int height,bool lazy)
     {
-        internal readonly double[] Mass=new double[1024*height],Delta=new double[1024*height];
+        internal readonly int Height=height;
+        internal double[] Mass=lazy?[]:new double[1024*height],Delta=lazy?[]:new double[1024*height];
         internal readonly bool[] Open=new bool[1024];
         internal Outlet[] Rates=[];
         internal Tile[] Tiles=[];
         internal Discharge Law;
         internal double RoofNet,Wall,Outer;
         internal long Revision;
-        internal VentObservation Publish()=>new(Mass,Rates,Law,Revision,RoofNet,Wall,Outer);
+        internal VentObservation Publish()=>new(Mass,Rates,Law,Revision,RoofNet,Wall,Outer,Height);
     }
     readonly record struct Tile(Site P,int Slot,int Outside);
     Boundaries? boundary;
     /// <summary>Opt in to a scalar proof of inactivity for a disconnected, empty exterior.</summary>
     public bool SkipEmptyExterior { get; set; }
+    public bool LazyExterior {get;init;}
+    public long ExteriorStarts {get;private set;}
+    public long ExteriorStops {get;private set;}
+    void ClearExterior(Boundaries b)
+    {
+        if(!LazyExterior)Array.Clear(b.Mass);
+        else if(b.Mass.Length!=0){b.Mass=[];b.Delta=[];ExteriorStops++;}
+    }
     public long ExteriorCellsChecked { get; private set; }
     public long ExteriorStepsSkipped { get; private set; }
     public long ExteriorTicks {get;private set;}
@@ -77,7 +91,7 @@ public sealed partial class SmokeField
     {
         if(vent||half!=16||pitch==4||mode==SmokeMode.Halo||!Enum.IsDefined(law)||
            openings.Length>8||law==Discharge.Sealed&&openings.Length!=0||
-           exteriorHeight is not(16 or 32)||boundary!=null&&boundary.Mass.Length!=1024*exteriorHeight)
+           exteriorHeight is not(16 or 32)||boundary!=null&&boundary.Height!=exteriorHeight)
             throw new ArgumentException("Incompatible smoke boundary");
         if(boundary==null&&openings.Length==0){Invalidate();return;}
         var order=openings.ToArray();
@@ -105,7 +119,7 @@ public sealed partial class SmokeField
         if(sites+128*tiles.Count>262144||Splits+2*tiles.Count>100000)
             throw new InvalidOperationException("Insufficient refinement reserve");
         Invalidate();
-        var b=boundary??=new(exteriorHeight);
+        var b=boundary??=new(exteriorHeight,LazyExterior);
         if(pitch==0)foreach(var tile in b.Tiles)if(tile.Outside>=0)Find(tile.P)!.Roof=true;
         Supply=default;
         b.Rates=rates;b.Tiles=tiles.ToArray();b.Law=law;b.Revision++;
@@ -147,7 +161,7 @@ public sealed partial class SmokeField
             double rate=extra*a;
             if(tile.Outside>=0)
             {
-                double other=m[tile.Outside]*64;
+                double other=m.Length==0?0:m[tile.Outside]*64;
                 rate+=LocalRise(tile.P)*a/(1+other/1.5)+.36*(a-other);
             }
             else
@@ -168,7 +182,17 @@ public sealed partial class SmokeField
             double amount=rate*dt;
             if(n!=null){n.Change-=rate;n.Active|=amount!=0;if(amount<0)n.Incoming-=rate;}
             else{delta[i]-=amount;active[i]|=amount!=0;}
-            if(tile.Outside>=0){d[tile.Outside]+=amount;b.RoofNet+=amount;}
+            if(tile.Outside>=0)
+            {
+                if(amount!=0&&m.Length==0)
+                {
+                    m=b.Mass=new double[b.Height*1024];
+                    d=b.Delta=new double[m.Length];
+                    ExteriorStarts++;
+                }
+                if(m.Length!=0)d[tile.Outside]+=amount;
+                b.RoofNet+=amount;
+            }
             else{if(tile.P.X<0)WestExport+=amount+incoming;else EastExport+=amount+incoming;
                 b.Wall+=amount;imported+=incoming;escaped+=amount+incoming;}
             var o=b.Rates[tile.Slot];
@@ -177,6 +201,13 @@ public sealed partial class SmokeField
         }
         // Wall exchange has already been applied. A closed roof alone cannot
         // establish inactivity because a historical plume can survive closure.
+        if(m.Length==0)
+        {
+            ExteriorContacts+=b.Tiles.Length;
+            ExteriorStepsSkipped++;
+            if(trace)ExteriorTicks+=System.Diagnostics.Stopwatch.GetTimestamp()-start;
+            return;
+        }
         if (SkipEmptyExterior && !b.Open.Contains(true))
         {
             int i = 0;
@@ -222,11 +253,14 @@ public sealed partial class SmokeField
         }
         ExteriorContacts+=m.Length*3-m.Length/16-1024+b.Tiles.Length;
         double keep=Math.Exp(-Decay*dt);
+        bool wet=false;
         for(int i=0;i<m.Length;i++)
         {
             m[i]+=d[i];Require(m[i]);
             if(Decay>0)Lose(ref m[i],keep);
+            wet|=m[i]!=0;
         }
+        if(LazyExterior&&!wet)ClearExterior(b);
         if(trace)ExteriorTicks+=System.Diagnostics.Stopwatch.GetTimestamp()-start;
     }
 }
