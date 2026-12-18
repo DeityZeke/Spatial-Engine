@@ -11,6 +11,7 @@
     <EmbeddedResource Include="../../docs/evidence/sandbox.6b/C*-*.br" LogicalName="%(Filename)%(Extension)" />
     <Compile Include="../../scripts/Consolidation1F/Owners.cs" Link="Ordinary/Owners.cs" />
     <ProjectReference Include="../../experiments/Spatial.Ordinary/Spatial.Ordinary.csproj" />
+    <ProjectReference Include="../../experiments/Spatial.Detail/Spatial.Detail.csproj" />
     <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
     <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
