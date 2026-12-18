@@ -30,8 +30,8 @@ public static class Space
     }
     internal static long Size(uint k)=>1L<<(30-3*(Depth(k)-4));
     internal static bool Within(uint a,uint parent)=>a>=parent&&a>>(3*(Depth(a)-Depth(parent)))==parent;
-    internal static int Slot(uint k)=> (int)((k>>3&1)|(k&1)<<1|(k>>2&4)|(k&2)<<2|(k>>1&16)|(k&4)<<3);
-    internal static uint Suffix(int i)=>(uint)(((i&1)<<3)|((i&2)>>1)|((i&4)<<2)|((i&8)>>2)|((i&16)<<1)|((i&32)>>3));
+    internal static int Slot(uint k)=>(int)((k&1)|(k>>2&2)|(k&2)<<1|(k>>1&8)|(k&4)<<2|(k&32));
+    internal static uint Suffix(int i)=>(uint)((i&1)|((i&2)<<2)|((i&4)>>1)|((i&8)<<1)|((i&16)>>2)|(i&32));
 }
 
 public readonly record struct Volume(long Solid,long Unknown,long Total)

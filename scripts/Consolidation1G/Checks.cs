@@ -74,7 +74,7 @@ static partial class Program
                     for(int i=0;i<n;i++)w.Replace(Pos(i),6,invert?Empty:Occupied);
                     var v=w.Publish();var word=v.ReadMask(default,6);
                     ulong expected=n==64?ulong.MaxValue:(1UL<<n)-1;
-                    Check(word==new Mask(invert?~expected:expected,0,0),"mask "+n);
+                    Check(word==new Mask(invert?~expected:expected,0,0),"mask "+policy+" "+n+" "+word);
                     if(n is 0 or 64)Check(!v.Refined,"collapse");
                 }
             }
