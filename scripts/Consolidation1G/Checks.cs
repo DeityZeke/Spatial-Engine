@@ -20,6 +20,16 @@ static partial class Program
             case "local":LocalReads();break;
             case "detail":DetailReads(false);break;
             case "scale":DetailReads(true);break;
+            case "edits":Edits();break;
+            case "build":Build();break;
+            case "ownership":Ownership();break;
+            case "lifetime":Lifetime();break;
+            case "construction":Construction();break;
+            case "extent":Extent();break;
+            case "rays":Travel(false);break;
+            case "distance":Travel(true);break;
+            case "play":Play();break;
+            case "material":Material();break;
             default:throw new ArgumentException(id);
         }
     }
