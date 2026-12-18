@@ -1,0 +1,20 @@
+config_version=5
+
+[application]
+config/name="Spatial · Thermal room"
+run/main_scene="res://Room.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=60
+
+[display]
+window/size/viewport_width=1360
+window/size/viewport_height=880
+window/size/window_width_override=1224
+window/size/window_height_override=792
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.035, 0.065, 0.105, 1)
