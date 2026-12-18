@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="src/Spatial.Carrier/Spatial.Carrier.csproj" />
+  <Project Path="src/Spatial.Objects/Spatial.Objects.csproj" />
   <Project Path="src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
   <Project Path="examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj" />
   <Project Path="src/Spatial.Smoke/Spatial.Smoke.csproj" />
