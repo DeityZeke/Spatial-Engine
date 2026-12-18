@@ -1,0 +1,4 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"bulk1","ok","0","f33ce87216837f8771080d02e0723b8df6c1cf78","218783744","2.5084814","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""bulk"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2a\bulk/bulk1.jsonl"""
+"bulk2","ok","0","f33ce87216837f8771080d02e0723b8df6c1cf78","265306112","2.2921324","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""bulk"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2a\bulk/bulk2.jsonl"""
+"bulk3","ok","0","f33ce87216837f8771080d02e0723b8df6c1cf78","240259072","2.3678793","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""bulk"" ""3"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2a\bulk/bulk3.jsonl"""

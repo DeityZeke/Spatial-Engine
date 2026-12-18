@@ -1,0 +1,7 @@
+﻿component,files,lines,nonblank,publicTypes,internalTypes,interfaces,abstractClasses,publicMethods,externalAssemblyEdges
+Spatial.Core,57,11643,10515,29,227,11,1,104,0
+Spatial.Core.Next,5,799,754,21,7,0,0,73,0
+tests/Next.Tests,1,182,178,,,,,,
+examples/Next.Sample,1,52,47,,,,,,
+scripts/Consolidation2A,13,1152,1141,,,,,,
+tools/Spatial.Viewer,2,266,265,,,,,,

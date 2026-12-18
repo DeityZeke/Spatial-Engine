@@ -1,0 +1,4 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"rays1","ok","0","a5ff9b35f4979678f910f84f158889f1403c0d53","36270080","26.6750418","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""rays"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2a\rays/rays1.jsonl"""
+"rays2","ok","0","a5ff9b35f4979678f910f84f158889f1403c0d53","36208640","26.4620852","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""rays"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2a\rays/rays2.jsonl"""
+"rays3","ok","0","a5ff9b35f4979678f910f84f158889f1403c0d53","36286464","26.4731149","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll"" ""rays"" ""3"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.2a\rays/rays3.jsonl"""

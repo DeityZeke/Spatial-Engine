@@ -1,0 +1,3 @@
+{"kind":"host","family":"proof","worker":1,"Frequency":10000000,"derived":true}
+{"kind":"verification","checks":[{"value":"PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation","PSPath":"D:\\MEGA\\Godot Projects\\Spatial Engine\\docs\\evidence\\consolidation.2a\\quick\\proof1.log","PSParentPath":"D:\\MEGA\\Godot Projects\\Spatial Engine\\docs\\evidence\\consolidation.2a\\quick","PSChildName":"proof1.log","PSDrive":"D","PSProvider":"Microsoft.PowerShell.Core\\FileSystem","ReadCount":1}]}
+{"kind":"end"}

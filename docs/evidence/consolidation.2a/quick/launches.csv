@@ -1,0 +1,5 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"proof1","ok","0","9a69406f51a40fc18c191c04cf9aeec4c140cff0","36790272","0.2683791","dotnet ""tests/Next.Tests/bin/Release/net11.0/Next.Tests.dll"" ""proof"""
+"client1","ok","0","9a69406f51a40fc18c191c04cf9aeec4c140cff0","0","0.1487311","dotnet ""examples/Next.Sample/bin/Release/net11.0/Next.Sample.dll"""
+"concurrent1","ok","0","9a69406f51a40fc18c191c04cf9aeec4c140cff0","0","0.1655982","dotnet ""tests/Next.Tests/bin/Release/net11.0/Next.Tests.dll"" ""concurrent"""
+"concurrent2","ok","0","9a69406f51a40fc18c191c04cf9aeec4c140cff0","0","0.1643996","dotnet ""tests/Next.Tests/bin/Release/net11.0/Next.Tests.dll"" ""concurrent"""
