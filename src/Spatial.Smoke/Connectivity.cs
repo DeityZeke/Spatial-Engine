@@ -139,6 +139,13 @@ public sealed partial class SmokeField
         }
     }
 
+    // Inspection only. Call immediately after the edit while the owner is stable.
+    internal IEnumerable<Site> ReconstructionOwners()
+    {
+        foreach(var n in leaves)
+            if(repair==null||repair.Dirty[Slot(n.P)]||n.H==16)yield return n.P;
+    }
+
     internal IEnumerable<(Site A,Site B,double Area,double Distance,bool Up)> OrderedContacts()
     {
         foreach(var f in EnumerateFaces())yield return(f.A.P,f.B.P,f.Area,f.Distance,f.Up);

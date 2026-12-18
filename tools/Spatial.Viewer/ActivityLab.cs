@@ -11,7 +11,8 @@ public partial class ActivityLab:Control
         "Dry hatch","Wet closure","Remove & reopen","Moving source","Twin plumes","Neighbor rooms","Large world",
         "Crosswind","Layer collapse","Directional shelter"];
     static readonly string[] Modes=["Volume","Lattice","Storage","Inherited air","Inactive","Active","Receiving","Face donors",
-        "Condensed","Retired","Activated","Exterior","Publication","Geometry"];
+        "Condensed","Retired","Activated","Exterior","Publication","Geometry","Acquisition","Repeated reads","Cached support",
+        "Contact storage","Reconstruction","Changed","Dissipating","Stable","Native layers","View changes","Below 1e−6","Endpoints"];
     static readonly Color Ink=new("091522"),White=new("f1f5ff"),Muted=new("a0b7cc"),Mint=new("62ebcb"),Gold=new("ffc475");
     readonly TextureRect[] screens=new TextureRect[2];
     readonly ImageTexture[] textures=new ImageTexture[2];
@@ -42,6 +43,8 @@ public partial class ActivityLab:Control
             AddChild(screens[i]);
         }
         var arg=OS.GetCmdlineUserArgs().FirstOrDefault(a=>a.StartsWith("--activity-check="));
+        consolidation=OS.GetCmdlineUserArgs().Any(x=>x.StartsWith("--consolidation"));
+        if(consolidation)arg=OS.GetCmdlineUserArgs().FirstOrDefault(x=>x.StartsWith("--consolidation-check="));
         checking=arg!=null;
         if(checking)Replay(arg!.Split('=',2)[1]);
         else Reset(2);
@@ -53,6 +56,7 @@ public partial class ActivityLab:Control
     {
         long t=Watch.GetTimestamp();
         var w=new N.OccupancyWorld();
+        if(consolidation)Neighbors(w);
         if(Room)
         for(int n=0;n<(index==10?Math.Min(8,extents[extent]/10):1);n++)
         for(int x=0;x<10;x++)
@@ -70,12 +74,18 @@ public partial class ActivityLab:Control
             f.Remove(1);f.Remove(2);f.Replace(geo);
         }
         geometry=Watch.GetTimestamp()-t;
+        if(consolidation)PrepareContacts();
     }
     void Reset(int scene,bool defaults=true)
     {
         index=(scene+15)%15;
         if(defaults){scale=4;extent=index==11?4:2;}
         Camera();mode=index==14?13:index==13?8:0;
+        if(consolidation)
+        {
+            if(defaults){extent=4;extra=index==10?256:0;}
+            mode=index switch{1=>15,5=>18,10=>16,13=>22,14=>13,_=>0};
+        }
         rate=2;decay=index==7?4:.04;step=0;lag=0;
         history=cut=false;cull=index==7;
         playing=!checking;wind=index==12;heat=false;
@@ -83,10 +93,20 @@ public partial class ActivityLab:Control
         one=index is not(0 or 4 or 5 or 13 or 14);
         two=index==9;
         source=index switch {1=>new(1.4f,.4f,1.4f),3 or 6 or 7=>new(5,7.55f,5),9=>new(4,.5f,5),_=>new(5,.5f,5)};
+        if(consolidation&&index==10){heat=wind=window=true;}
+        if(consolidation&&index==13)decay=.5;
         other=new(6,.5f,5);
         for(int i=0;i<2;i++)
         {
-            models[i]=new(new(extents[extent],scale),adaptive:i==1){Diagnostics=new()};
+            bool candidate=consolidation&&i==1;
+            models[i]=new(new(extents[extent],scale),adaptive:consolidation?index==13:i==1)
+            {
+                Diagnostics=new(),NativeLayers=candidate,Transport=!consolidation||index!=13,
+                Access=candidate?(Acquisition)policy:Acquisition.Point,
+                Application=candidate?Execution.Mask:Execution.Full,
+                Publishing=candidate?Publication.Pages:Publication.Copy
+            };
+            prior[i]=shown[i]=null;pubBytes[i]=0;
             held[i]=null;elapsed[i]=published[i]=allocated[i]=0;
         }
         Rebuild();
@@ -108,6 +128,11 @@ public partial class ActivityLab:Control
             for(int z=scale;z<9*scale;z++)f.Seed(new(x,8*scale-1,z),1d/(scale*scale*scale));
             f.Step();
         }
+        if(consolidation)
+        {
+            shownAt=0;
+            for(int i=0;i<2;i++)shown[i]=models[i].Publish();
+        }
         Refresh();
     }
     Influence? Flow(Cell p)=>new(wind?.75:0,0,heat?1.95:1.5);
@@ -127,7 +152,13 @@ public partial class ActivityLab:Control
             f.Step();
             if(cull)f.Cull(.000001);
             elapsed[i]=Watch.GetTimestamp()-t;t=Watch.GetTimestamp();
-            f.Publish();
+            if(!consolidation)f.Publish();
+            else if(step%stride==0)
+            {
+                long a0=GC.GetAllocatedBytesForCurrentThread();
+                prior[i]=shown[i];shown[i]=f.Publish();shownAt=step;
+                pubBytes[i]=GC.GetAllocatedBytesForCurrentThread()-a0;
+            }
             published[i]=Watch.GetTimestamp()-t;allocated[i]=GC.GetAllocatedBytesForCurrentThread()-a;
         }
         if(models[0].Active>100000&&!cull)playing=false;
@@ -137,7 +168,7 @@ public partial class ActivityLab:Control
         for(int i=0;i<2;i++)held[i]=models[i].Publish();
         heldAt=step;
     }
-    Observation View(int i)=>history?held[i]!:models[i].Publish();
+    Observation View(int i)=>history?held[i]!:consolidation?shown[i]!:models[i].Publish();
     void Refresh()
     {
         for(int i=0;i<2;i++)
@@ -185,6 +216,7 @@ public partial class ActivityLab:Control
                 if(mode==9)foreach(var p in trace.Removed)Mark(p,new(1,.31f,.22f,.75f),4);
                 if(mode==10)foreach(var p in trace.New)Mark(p,new(.99f,.74f,.26f,.8f),4);
             }
+            if(consolidation)Overlay(i,v,Mark);
             textures[i].Update(atlas);
         }
         Project();QueueRedraw();
@@ -236,6 +268,10 @@ public partial class ActivityLab:Control
         {
             switch(k.Keycode)
             {
+                case Key.F2:consolidation=!consolidation;Reset(index);break;
+                case Key.P when consolidation:stride=stride==1?4:1;break;
+                case Key.N when consolidation:extra=extra switch{0=>1,1=>16,16=>256,_=>0};Rebuild();break;
+                case Key.V when consolidation:policy=(policy+1)%4;Reset(index,false);break;
                 case Key.Bracketleft:Reset(index-1);break;
                 case Key.Bracketright:Reset(index+1);break;
                 case Key.R:Reset(index,false);break;
@@ -244,7 +280,7 @@ public partial class ActivityLab:Control
                 case Key.Period:playing=false;Tick();break;
                 case Key.F:speed=speed==4?1:2*speed;break;
                 case Key.Tab:focus=1-focus;break;
-                case Key.M:mode=(mode+(k.ShiftPressed?Modes.Length-1:1))%Modes.Length;break;
+                case Key.M:int length=consolidation?Modes.Length:14;mode=(mode+(k.ShiftPressed?length-1:1))%length;break;
                 case Key.X:cut=!cut;break;
                 case Key.B:Capture();history=false;break;
                 case Key.H:if(held[0]==null)Capture();history=!history;break;
@@ -270,21 +306,28 @@ public partial class ActivityLab:Control
     {
         void Txt(int x,int y,string msg,Color c,int size=15)=>DrawString(ThemeDB.FallbackFont,new(x,y),msg,HorizontalAlignment.Left,-1,size,c);
         DrawRect(new(0,0,1440,930),Ink);
-        Txt(24,35,"SPATIAL LAB     /     2C      +      ENVIRONMENTAL ACTIVITY",Mint,14);
-        Txt(24,83,$"{index+1:00}   {Names[index]}",White,32);
+        Txt(24,35,consolidation?$"SPATIAL LAB     /     2D      +      CONSOLIDATION     /     {extents[extent]} m":"SPATIAL LAB     /     2C      +      ENVIRONMENTAL ACTIVITY",Mint,14);
+        Txt(24,83,mode is 17 or 18?"Quarter-meter hatch":$"{index+1:00}   {Names[index]}",White,32);
         Txt(600,79,$"{Modes[mode]}    /    {(history?"HELD":playing?"LIVE":"PAUSED")}    {(history?heldAt:step)*.025:0.000} s    ×{speed}",Gold,19);
         for(int i=0;i<2;i++)
         {
             int x=24+531*i;
             var obs=View(i);
             DrawRect(new(x,109,519,37),i==focus?new("20565b"):new Color("152c41"));
-            Txt(x+12,134,index==14?(i==0?"W0   /   Direct ray":"W2   /   Directional segments"):i==0?"S3   /   Sparse blocks":"S4   /   Virtual layers",White,17);
-            Txt(x+320,134,$"{obs.Blocks:N0} blocks   {obs.Values:N0} values",Mint,13);
+            Txt(x+12,134,consolidation&&mode is 17 or 18?(i==0?"C3   /   Full":mode==17?"C3   /   Hybrid":"C3   /   Patch"):consolidation&&index!=14?(i==0?"Point   /   Full":"Selective   /   "+policies[policy]):index==14?(i==0?"W0   /   Direct ray":"W2   /   Directional segments"):i==0?"S3   /   Sparse blocks":"S4   /   Virtual layers",White,17);
+            if(mode is not (17 or 18))Txt(x+320,134,$"{obs.Blocks:N0} blocks   {obs.Values:N0} values",Mint,13);
         }
         DrawRect(new(1086,24,330,727),new Color("112639"));
         var f=models[focus];var v=View(focus);
         int y=57;
         void Row(string key,string val){Txt(1102,y,key,Muted,14);Txt(1250,y,val,White,14);y+=26;}
+        if(consolidation)
+        {
+            Txt(1102,y,focus==0?"CONTROL   /   WORK":"CANDIDATE   /   WORK",Mint,17);y+=32;
+            WorkRows(Row);
+        }
+        else
+        {
         Txt(1102,y,"LIVE METRICS    /    S"+(3+focus),Mint,17);y+=36;
         Row("Extent",extents[extent]+" m cube");
         Row("Cell · block",$"{1d/scale} · {4d/scale} m");
@@ -310,11 +353,13 @@ public partial class ActivityLab:Control
         Row("Discarded",$"{f.Discarded:G4}");
         Row("Cutoff",cull?"ON   < 1e-6":"off");
         Txt(1102,705,"* Shared prescribed samples",Muted,13);
+        }
         Txt(1102,729,"Local crop   10 × 13 × 10 m",Mint,14);
         Txt(24,787,"[  ]   Scenario       M   Mode       Tab   Inspect S3 / S4       X   Section       B   Bookmark       H   History       U   World       Y   Resolution       R   Reset",White);
         Txt(24,820,"Space   Play / pause       .   Step       F   Speed       Right drag   Look       WASD + QE   Fly       C   Home       Click / Shift click   Move sources       1 / 2   Toggle",Muted);
         Txt(24,853,"− / =   Emission       J / K   Decay + / −       L   Approximate cutoff       O   Hatch       I   Windows       G   Wind       T   Heat",Muted);
-        Txt(24,896,models[0].Active>100000&&!cull?"100k preview guard reached. Reset, or enable L for charged approximate retirement.":history?"Held inventory and geometry   /   Live counters at right. Event overlays apply only to current state.":
+        Txt(24,896,consolidation?(mode is 17 or 18?"C3 probe   /   O   Pulse hatch     Blue   stored     Violet   derived     Gold   rebuilt owners     Tab   inspect candidate":
+            "N   Shells     V   Lookup     P   Publish 1 / 4     F2   Lab     Gold   change or hot     Mint   cached or shared     Violet   native     Blue   direct"):models[0].Active>100000&&!cull?"100k preview guard reached. Reset, or enable L for charged approximate retirement.":history?"Held inventory and geometry   /   Live counters at right. Event overlays apply only to current state.":
             mode==4?"No inactive wet blocks. Bookmark and inspect history to see frozen inventory.":index==14?"Green   prevailing      Orange   sheltered      Blue   solid":
             "Gold   source or arrival       Mint   active       Violet   condensed       Coral   retired       Blue   geometry or donor",Gold);
     }
@@ -331,14 +376,24 @@ public partial class ActivityLab:Control
                 int ticks=i switch{0 or 4 or 13 or 14=>0,7=>109,6=>25,2 or 9 or 12=>40,_=>12};
                 Capture();
                 for(int j=0;j<ticks;j++)Tick();
+                if(consolidation)
+                {
+                    if(!contacts[0].OrderedContacts().SequenceEqual(contacts[2].OrderedContacts()))throw new InvalidDataException("faces");
+                    if(i==13){Tick();ticks++;}
+                }
                 var a=View(0).Inventory().ToArray();
                 if(!a.SequenceEqual(View(1).Inventory()))throw new InvalidDataException("Paired replay "+i);
                 rows.Add(new{i,ticks,active=a.Length,sum=a.Sum(x=>x.Mass),moment=a.Sum(x=>x.Mass*(x.P.X+37*x.P.Y+1373*x.P.Z)),
                     values=View(1).Values,models[1].Stops,models[1].Discarded});
                 if(i==1)mode=2;
                 if(i==6)mode=11;
+                if(consolidation)
+                {
+                    focus=1;
+                    mode=i switch{1=>15,4=>17,5=>18,9=>19,10=>16,13=>22,_=>mode};
+                }
                 Refresh();
-                if(!rendered||i is not(1 or 4 or 6 or 9 or 13 or 14))continue;
+                if(!rendered||(consolidation?i is not(1 or 4 or 5 or 9 or 10 or 13):i is not(1 or 4 or 6 or 9 or 13 or 14)))continue;
                 await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                 using var image=GetViewport().GetTexture().GetImage();
                 if(image.SavePng(Path.Combine(folder,$"scene-{i}.png"))!=Error.Ok)throw new IOException();
