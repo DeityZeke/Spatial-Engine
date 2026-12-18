@@ -1,0 +1,3 @@
+# EF.2A supplementary edit diagnostic
+
+The implementation check of the frozen sweep found that P2 passed the ordinary replay but reached about 2 × 10⁻⁵/s divergence on rapid edits. Preserve that failure. Before final measurement, register one paired diagnostic on that trace only. Keep P2 and its exact work budget. On each step opening, changing or restoring an accessible aperture, apply EF.1 color refreshes and mean shifts for that step only. Otherwise use ordinary P2. Count all events. Does the unchanged divergence screen now hold, or does the violation persist into the next steps? This is a post-pilot structural control under the requested invalidation investigation. No search over durations, scheduling implementation or additional scaling candidate.
