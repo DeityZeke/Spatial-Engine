@@ -7,6 +7,6 @@
   </ItemGroup>
   <Target Name="Host" BeforeTargets="BeforeCompile">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
-    <ItemGroup><Compile Include="obj/Host.cs" /></ItemGroup>
+    <ItemGroup><Compile Include="obj/Host.cs;obj/Inventory.cs;obj/Plume.cs" /></ItemGroup>
   </Target>
 </Project>
