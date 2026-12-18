@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.2C** · [Pressure work and resolution](EF.2C.md) · [Iteration history](evidence/ef.2c/visual.html) · [Reproduction](../experiments/Environmental.Pressure/README.md). Retain warm SOR and the measured fine-grid trial as controls for hierarchical pressure. All methods passed quality. No universal speed winner.
+
 **Environmental.Foundation.2B** · [Independent pressure convergence](EF.2B.md) · [Interactive replay](evidence/ef.2b/visual.html) · [Reproduction](../experiments/Environmental.Convergence/README.md). All five policies passed on all five traces. Exact was fastest by median in each. Investigate interior pressure work next. Keep the paired impulse and undisturbed replays for testing fallback triggers.
 
 **Environmental.Foundation.2A** · [Pressure attribution and frequency limits](EF.2A.md) · [Dashboard](evidence/ef.2a/visual.html) · [Reproduction](../experiments/Environmental.Coupling/README.md). Exact payload reduction and convergence-controlled grouping merit separate evaluation. A fixed iteration trace cannot establish independent scheduling. Reject any apparent savings with excessive divergence even when material ledgers close.

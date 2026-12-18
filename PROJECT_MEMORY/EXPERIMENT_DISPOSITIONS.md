@@ -1,5 +1,7 @@
 # Experiment dispositions
 
+**EF.2C · 18 December 2026** · [Interior pressure work](../docs/EF.2C.md). Retain warm Previous as the longitudinal control, Fast for matched arithmetic, Tuned as the strongest fine-grid comparison and Check4 for stopping overhead. No universal winner. Keep Zero for initialization diagnostics. Defer selective reset until the occasional post-disturbance loss can pay for detection. Revisit diagonal PCG only with materially different conditioning, implementation or geometry. Close local synchronization frequency after EF.2B. Revisit with measured expensive coordination.
+
 **EF.2B · 18 December 2026** · [Independent convergence](../docs/EF.2B.md). Keep Exact for small local solves. Retain Reduced for higher coordination costs. All grouped policies qualified on event reduction and quality, none on local speed. Defer structural, recovery and residual fallback until an independently converged failure or measured cost advantage warrants the complexity. Preserve the impulse pair to test disturbances invisible to edit triggers. No runtime selection.
 
 **EF.2A · 18 December 2026** · [Pressure coupling](../docs/EF.2A.md). Exact color exchange and changed-color Thin remain synchronized controls. P2 is a restricted fixed-work diagnostic dependent on EF.1 counts. Q2 is a viable converged communication comparison with additional interior cost. Reject P4 and longer fixed intervals and S1–S8 on the full trace for divergence. Q8 recovered quality but exceeded the cost screen. No change to runtime selection.

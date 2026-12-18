@@ -1,8 +1,10 @@
 # SpatialLab · current handoff
 
-18 December 2026 · **[EF.2B](../docs/EF.2B.md) complete for independent review.** EF.0 through EF.2A accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2C or push.
+18 December 2026 · **[EF.2C](../docs/EF.2C.md) complete for independent review.** EF.0 through EF.2B accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2D or push.
 
 ## Environmental foundation
+
+[EF.2C code and verification](../experiments/Environmental.Pressure/README.md) · [Iteration history](../docs/evidence/ef.2c/visual.html). Plan bc02067, measured code 7bb82e4, evidence 95f06cc. All 30 cases passed quality. Retain pressure between steps. Warm initialization cut original sweeps 57%, occasionally losing just after narrowing or an impulse. Trial SOR factors with specialized traversal had the best medians and passed the 5% timing screen on four cases. Original missed in one worker. Fine 0.125 m elapsed fell 1,116.85 → 563.68 ms with 527,088 B extra construction allocation. Diagonal PCG was slower throughout. Keep exact local coupling. Never infer safe skipping from a small initial local residual.
 
 [EF.2B code and verification](../experiments/Environmental.Convergence/README.md) · [Dashboard](../docs/evidence/ef.2b/visual.html). Plan 0bfce2a, executable 2e8c558, evidence 9e8624c. All 25 independently converged cases passed. Exact had the lowest median in each replay. Reduced saved 66.1% of pressure exchanges across five replays but processed 25.8% more pressure cells and cost 11.3% more elapsed. Residual caught internal disturbances missed by edit triggers. Reduced met the limits without fallback. Common clock and global stopping decision throughout, including disconnected rooms. Weak fourth-room tracer signal. Keep Exact for small local solves.
 
@@ -20,7 +22,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-If separately authorized, prioritize EF.2C interior pressure work. Measure the existing warm start against a reset and compare alternatives at matched global accuracy and full replay cost. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+If separately authorized, prioritize EF.2D hierarchical pressure correction and geometric multigrid against EF.2C warm Previous and Tuned. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 
