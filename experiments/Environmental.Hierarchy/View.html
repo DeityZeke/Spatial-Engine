@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpatialLab • EF.2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1821;color:#edf3f8;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:26px}header,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+h1{margin:2px 0;font-size:clamp(24px,3vw,34px)}h2{font-size:17px;margin:0}p{margin:8px 0;color:#b1c6d4}small{letter-spacing:.18em;color:#78d9c4}
+section,article{background:#132632;border:1px solid #28414e;border-radius:12px;padding:18px;margin:14px 0}
+select{padding:6px;border-radius:6px;color:inherit;background:#203948;border:1px solid #486071;font:inherit}
+canvas{display:block;width:100%;height:225px}#map{height:auto;cursor:crosshair}#door{height:170px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cols article{margin:0}
+strong,a{color:#77dcc9}#key{font-weight:600}#detail{min-height:24px;font-family:monospace}
+#scale{height:9px;background:linear-gradient(to right,#326df1,#162630,#fdab4c);border-radius:5px;margin:6px 0}
+@media(max-width:800px){.cols{grid-template-columns:1fr}section,article,main{padding:10px}}
+</style>
+<main>
+<header><div><small>SPATIALLAB &nbsp; / &nbsp; EF.2D</small><h1>Pressure across scales</h1></div>
+<div><strong>3D room pair</strong><br>6 × 2.5 × 2 m &nbsp; / &nbsp; sealed exterior</div></header>
+<section>
+<nav><select id="scene" aria-label="Scene"><option value="original">Original • 0.25 m</option><option value="grid8">Refined • 0.125 m</option><option value="reversal">Reversal • 0.25 m</option></select>
+<select id="time" aria-label="Snapshot"></select><select id="level" aria-label="Correction level"></select><select id="metric" aria-label="Quantity"></select></nav>
+<p id="explain"></p>
+<canvas id="map" width="1152" height="480" aria-label="Vertical slice of room pair"></canvas>
+<div id="scale"></div><div class="row"><span id="lo"></span><span id="detail"></span><span id="hi"></span></div>
+<p>Warm V-cycle. Looking through the lower-z aperture column nearest the room centre. White segments mark physical walls. Cell boundaries show numerical resolution. Arrows show fine velocity. Green dots mark the x and y coordinates of every sixteenth published probe projected onto the section.</p>
+</section>
+<section><h2>First doorway · signed upper flow in m³/s</h2>
+<select id="trace" aria-label="Door replay"><option value="reversal">Reversal</option><option value="original">Original</option></select>
+<canvas id="door"></canvas><p>Time in seconds. Vertical lines mark changes in opening width. Exact and candidate curves can overlap at this scale.</p></section>
+<header><h2>Work and fidelity</h2><div id="key"></div></header>
+<p>Grid labels give cell width in metres. Costs are medians from three workers. The 0.125 m run takes twice as many steps. Log plots use base 10.</p>
+<div class="cols">
+<article><h2>Full 12 s replay · log ms</h2><canvas id="total"></canvas></article>
+<article><h2>Pressure interval · log ms</h2><canvas id="press"></canvas></article>
+<article><h2>Retained array payload · log KiB</h2><canvas id="bytes"></canvas></article>
+<article><h2>Hierarchy construction · log µs</h2><canvas id="build"></canvas><p>Blue shows first compilation. Orange shows mean edit rebuild. Green shows repeated full rebuild in the separate pinned diagnostic.</p></article>
+<article><h2>Mean or stratification error · µK</h2><canvas id="errors"></canvas></article>
+<article><h2>Observation · ns/sample</h2><select id="runtime" aria-label="Runtime"><option>default</option><option>warmed</option><option>pinned</option></select><canvas id="sample"></canvas><p>Blue Tuned, green Warm, orange AHFF. Each publication serves 512 observations in the last group.</p></article>
+</div>
+<section><div class="row"><h2>Convergence · log peak residual /s</h2><select id="wave" aria-label="Initial error"><option>mixed</option><option>broad</option><option>rapid</option></select></div>
+<p>Manufactured 0.125 m error. Orange shows SOR on the weighted graph and green the V-cycle. Includes diagnostic checks. Equivalent passes count cell visits with unequal operation costs.</p>
+<div class="cols"><div><h2>Elapsed µs</h2><canvas id="elapsed"></canvas></div><div><h2>Equivalent fine passes</h2><canvas id="passes"></canvas></div></div></section>
+<p><a href="summary.csv">Timings</a> · <a href="levels.csv">Level work</a> · <a href="quality.csv">Environmental quality</a> · <a href="access.csv">Observation costs</a> · <a href="../../EF.2D.md">Research report</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function csv(t){const [header,...lines]=t.split(/\r?\n/),keys=header.split(',');return lines.map(l=>Object.fromEntries(l.split(',').map((v,i)=>[keys[i],isNaN(+v)?v:+v])))}
+const fields=csv(`__fields__`),summary=csv(`__summary__`),historyRows=csv(`__history__`),quality=csv(`__quality__`),stages=csv(`__stages__`),conv=csv(`__convergence__`),access=csv(`__access__`),maint=csv(`__maintenance__`);
+const colors={Previous:'#9daabd',Tuned:'#76c1ff',Warm:'#68e6bd',Cold:'#ffa765'},modes=Object.keys(colors);
+$('key').innerHTML=modes.map(m=>'<span style="color:'+colors[m]+'">'+m+'</span>').join(' &nbsp; ');
+const options=(id,items)=>$(id).innerHTML=items.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
+function scene(){
+ const name=$('scene').value,g=fields.filter(f=>f.scene===name),dt=name==='grid8'?.05:.1;
+ options('time',[...new Set(g.map(f=>f.tick))].map(t=>[t,(t*dt).toFixed(2)+' s']));
+ $('time').selectedIndex=2;
+ options('level',[...new Set(g.map(f=>f.scale))].map((s,i)=>[s,(i?'Correction ':'Fine ')+1/s+' m']));
+ level();
+}
+function level(){
+ const fine=$('level').selectedIndex===0;
+ options('metric',fine?[['temp','Temperature above ambient · K'],['smoke','Tracer · units / cell'],['u','Horizontal velocity · m/s'],['v','Vertical velocity · m/s'],['p','Relative pressure · Pa'],['residual','Residual · /s'],['delta','East face velocity error · m/s'],['open','Geometry']]:[['p','Coarse correction · solver units'],['residual','Coarse equation residual'],['open','Geometry']]);
+ map();
+}
+function map(){
+ const name=$('scene').value,s=+$('level').value,k=$('metric').value,g=fields.filter(r=>r.scene===name&&r.tick===+$('time').value&&r.scale===s);
+ const c=$('map'),ctx=c.getContext('2d'),w=c.width/(6*s),h=c.height;
+ const peak=Math.max(...g.map(r=>Math.abs(r[k]))),size=peak||1;
+ ctx.fillStyle='#0b1520';ctx.fillRect(0,0,c.width,h);
+ const fine=$('level').selectedIndex===0;
+ $('explain').textContent=fine?'Velocity is centred on fine cells for publication. Pressure is relative to the first cell within each room. Error uses the Previous control.':'Numerical correction for the last cycle, relative to each room’s corner. Coarse levels carry no separate physical inventory or published observations.';
+ function line(x,y,i,j,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(i,j);ctx.stroke()}
+ for(const r of g){
+   let x=w*r.x,y=h-w*(r.y+1),v=r[k]/size;
+   ctx.fillStyle='#162630';ctx.fillRect(x,y,w-.6,w-.6);
+   if(k!=='open'){ctx.globalAlpha=Math.sqrt(Math.abs(v));ctx.fillStyle=v<0?'#326df1':'#fdab4c';ctx.fillRect(x,y,w-.6,w-.6);ctx.globalAlpha=1}
+   if(r.x===3*s-1&&!r.open)line(576,y,576,y+w,'white',4);
+   if(fine&&k!=='open'){
+      let a=x+w/2,b=y+w/2,angle=Math.atan2(-r.v,r.u),len=w*.45*Math.tanh(12*Math.hypot(r.u,r.v));
+      if(len>1){let i=a+len*Math.cos(angle),j=b+len*Math.sin(angle);line(a,b,i,j,'#dbeaf5',1.4);for(const d of [-.55,.55])line(i,j,i-len*.36*Math.cos(angle+d),j-len*.36*Math.sin(angle+d),'#dbeaf5',1.4)}
+   }
+ }
+ ctx.strokeStyle='#eee';ctx.lineWidth=4;ctx.strokeRect(0,0,1152,h);
+ if(fine&&name==='original'&&+$('time').value===500)for(let i=0;i<512;i+=16){ctx.fillStyle='#75ffaf';ctx.beginPath();ctx.arc((.1+5.8*i/512)*192,h-(1.2+.93*Math.sin(.07*i))*192,4,0,7);ctx.fill()}
+ $('lo').textContent=k==='open'?'Wall mask':(-peak).toPrecision(3);$('hi').textContent=k==='open'?'':peak.toPrecision(3);
+ $('scale').style.display=k==='open'?'none':'block';
+ $('detail').textContent='Hover to inspect • '+6*s+' × '+2.5*s+' cells';
+ c.onpointermove=e=>{const x=Math.floor(e.offsetX/c.clientWidth*6*s),y=Math.floor((1-e.offsetY/c.clientHeight)*2.5*s),r=g.find(o=>o.x===x&&o.y===y);if(r)$('detail').textContent='x '+((x+.5)/s).toFixed(2)+' m   y '+((y+.5)/s).toFixed(2)+' m   '+(k==='open'?'seam fraction '+r.open:r[k].toPrecision(5))};
+}
+function plot(id,data,labels=null,markers=[]){
+ const c=$(id),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,ratio=devicePixelRatio||1;
+ c.width=w*ratio;c.height=h*ratio;ctx.scale(ratio,ratio);ctx.font='12px system-ui';
+ const points=data.flatMap(s=>s[1]),min=Math.min(0,...points.map(p=>p[1])),max=Math.max(.001,...points.map(p=>p[1])),right=Math.max(...points.map(p=>p[0]));
+ const X=x=>60+x/right*(w-96),Y=y=>h-32-(y-min)/(max-min)*(h-55);
+ ctx.fillStyle='#bad1df';ctx.textAlign='right';
+ for(let i=0;i<=4;i++){let v=min+i/4*(max-min);ctx.strokeStyle='#334b58';ctx.beginPath();ctx.moveTo(54,Y(v));ctx.lineTo(w-25,Y(v));ctx.stroke();ctx.fillText(+v.toPrecision(3),50,Y(v)+4)}
+ ctx.textAlign='center';const ticks=labels||Array.from({length:5},(_,i)=>+(i*right/4).toPrecision(3));
+ ticks.forEach((t,i)=>ctx.fillText(t,X(i*right/(ticks.length-1)),h-9));
+ for(let x of markers){ctx.fillRect(X(x),18,1,h-50)}
+ for(const [color,line] of data){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();for(const [x,y] of line)ctx.lineTo(X(x),Y(y));ctx.stroke();
+ if(line.length<50)for(const [x,y] of line){ctx.beginPath();ctx.arc(X(x),Y(y),3,0,7);ctx.fillStyle=color;ctx.fill()}}
+}
+function charts(){
+ const axis=['0.50','0.25','0.125'],sc=['grid2','grid4','grid8'];
+ for(const [id,k] of [['total','ms'],['press','pressureMs'],['bytes','backing'],['errors','maxK']]){
+ plot(id,modes.map(m=>[colors[m],sc.map((s,i)=>{let r=(id==='errors'?quality:summary).find(q=>q.scene===s&&q.mode===m);return [i,id==='errors'?r[k]*1e6:Math.log10(r[k]/(id==='bytes'?1024:1))]})]),axis)}
+ plot('build',[colors.Tuned,colors.Cold,colors.Warm].map((co,k)=>[co,sc.map((s,i)=>{let r=stages.find(v=>v.scene===s&&v.mode==='Warm');return[i,Math.log10([r.initialHierarchyUs,r.rebuildUs/r.changes,maint.find(v=>v.scale===+s.slice(4)&&v.action==='rebuild').totalUs/200][k])]})]),axis);
+ const g=historyRows.filter(r=>r.scene===$('trace').value);
+ plot('door',modes.map(m=>[colors[m],g.filter(r=>r.mode===m).map(r=>[r.tick/10,r.upper])]),null,g.filter((r,i)=>i>0&&r.mode==='Previous'&&g[i-4]?.width!==r.width).map(r=>(r.tick-1)/10));
+ for(const [id,k] of [['elapsed','elapsedUs'],['passes','equivalentPasses']])plot(id,['SOR','V'].map(m=>[m==='V'?colors.Warm:colors.Cold,conv.filter(r=>r.wave===$('wave').value&&r.mode===m).map(r=>[r[k],Math.log10(r.residual)])]));
+ const ops=['prepared','discovered','batch','endToEnd'];
+ plot('sample',['Tuned','Warm','AHFF'].map(m=>[colors[m]||colors.Cold,ops.map((o,i)=>[i,access.find(r=>r.runtime===$('runtime').value&&r.source===m&&r.operation===o).nsPerSample])]),['Ready','Find','Batch','All']);
+}
+$('scene').onchange=scene;$('time').onchange=$('metric').onchange=map;$('level').onchange=level;
+$('trace').onchange=$('wave').onchange=$('runtime').onchange=window.onresize=charts;scene();charts();
+</script></html>

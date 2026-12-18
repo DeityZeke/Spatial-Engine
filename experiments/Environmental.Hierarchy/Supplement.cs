@@ -7,6 +7,22 @@ static partial class Lab
     // independent grid interpolation with the published observation.
     static void Supplement()
     {
+        // Check whether the historical half-step was necessary on this
+        // particular trace. Stop on the original stability guards.
+        using var stability=Csv("stability","dt,completed,limit");
+        var fine=Create(new Case("longStep",8,120,.1),Pathway.Tuned);
+        int completed=0;
+        string limit="none";
+        try
+        {
+            var forcing=new Case("grid4",4,120,.1);
+            for(;completed<120;completed++) fine.Advance(forcing.Input(completed));
+        }
+        catch(InvalidDataException e) when(e.Message is "momentum stability" or "scalar stability")
+        {
+            limit=e.Message;
+        }
+        stability.WriteLine($"0.1,{completed},{limit}");
         using var w=Csv("open","scene,mode,open,iterations,hash");
         foreach(var run in Cases)
         foreach(var mode in new[]{Pathway.Previous,Pathway.Tuned})
