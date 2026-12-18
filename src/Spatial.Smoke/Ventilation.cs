@@ -52,6 +52,10 @@ public sealed partial class SmokeField
     }
     readonly record struct Tile(Site P,int Slot,int Outside);
     Boundaries? boundary;
+    /// <summary>Opt in to a scalar proof of inactivity for a disconnected, empty exterior.</summary>
+    public bool SkipEmptyExterior { get; set; }
+    public long ExteriorCellsChecked { get; private set; }
+    public long ExteriorStepsSkipped { get; private set; }
     public long ExteriorTicks {get;private set;}
     public long ExteriorContacts {get;private set;}
     public int ExteriorCells=>boundary?.Mass.Length??0;
@@ -170,6 +174,21 @@ public sealed partial class SmokeField
             var o=b.Rates[tile.Slot];
             b.Rates[tile.Slot]=new(o.Opening,o.Rate+rate,o.Mean+a/(o.Opening.Size*o.Opening.Size));
             if(amount!=0)Transfers++;
+        }
+        // Wall exchange has already been applied. A closed roof alone cannot
+        // establish inactivity because a historical plume can survive closure.
+        if (SkipEmptyExterior && !b.Open.Contains(true))
+        {
+            int i = 0;
+            while (i < m.Length && m[i] == 0) i++;
+            ExteriorCellsChecked += Math.Min(i + 1, m.Length);
+            if (i == m.Length)
+            {
+                ExteriorContacts += b.Tiles.Length;
+                ExteriorStepsSkipped++;
+                if (trace) ExteriorTicks += System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                return;
+            }
         }
         // Same frozen face equations over the exterior. The roof is internal.
         void Pair(int i,int j,bool vertical)
