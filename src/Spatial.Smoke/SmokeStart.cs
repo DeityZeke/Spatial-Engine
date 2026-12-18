@@ -2,6 +2,7 @@ using System.IO.Compression;
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("Spatial.Viewer")]
+[assembly: InternalsVisibleTo("Activity.Bench")] // Trusted checkpoint restoration in 2C only.
 namespace SpatialLab.Smoke;
 
 // Trusted sealed lab checkpoints only. Positions are implicit in DFS order.
