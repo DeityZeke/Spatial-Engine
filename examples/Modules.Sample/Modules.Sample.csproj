@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Route Condition="'$(Route)'==''">Next</Route>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>$(DefineConstants);$(Route)</DefineConstants>
+    <AssemblyName>Client.$(Route)</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Reference Include="Spatial.Core" Condition="'$(Route)'!='Next' And '$(Route)'!='Objects' And '$(Route)'!='Carrier'">
+      <HintPath>../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Core.Next" Condition="'$(Route)'=='Next'">
+      <HintPath>../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Objects" Condition="'$(Route)'=='Objects'">
+      <HintPath>../../src/Spatial.Objects/bin/Release/net11.0/Spatial.Objects.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Carrier" Condition="'$(Route)'=='Carrier'">
+      <HintPath>../../src/Spatial.Carrier/bin/Release/net11.0/Spatial.Carrier.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Wind" Condition="'$(Route)'=='Wind'">
+      <HintPath>../../src/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Flow" Condition="'$(Route)'=='Flow'">
+      <HintPath>../../src/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Thermal" Condition="'$(Route)'=='Thermal'">
+      <HintPath>../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll</HintPath>
+    </Reference>
+    <Reference Include="Spatial.Smoke" Condition="'$(Route)'=='Smoke'">
+      <HintPath>../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
