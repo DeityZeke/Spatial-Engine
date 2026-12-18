@@ -99,6 +99,7 @@ public sealed class Writer(Policy policy=Policy.Words)
             for(uint j=0;j<8;j++)map.Remove(first+j);
             work.Fold++;k>>=3;
             if(k==1){a.Reset(state.Value);return;}
+            map.Remove(k);
             if(Group.Parent(map,k>>3,a.Basis)==state)return;
             map[k]=state.Value;
         }

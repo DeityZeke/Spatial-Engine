@@ -84,6 +84,16 @@ static partial class Program
             }
             foreach(bool invert in new[]{false,true}){
                 var basis=invert?Occupied:Empty;
+                // Across publications an explicit parent may survive until the last child restores inheritance.
+                w.Set(default,basis);w.Publish();
+                for(int step=0;step<128;step++){
+                    int n=step<64?step+1:127-step;
+                    w.Replace(Pos(step<64?step:n),6,step<64?(invert?Empty:Occupied):basis);
+                    var snapshot=w.Publish();
+                    ulong bits=n==64?ulong.MaxValue:(1UL<<n)-1;
+                    Check(snapshot.ReadMask(default,6)==new Mask(invert?~bits:bits,0,0),"incremental "+policy+" "+step);
+                    if(n is 0 or 64)Check(!snapshot.Refined,"incremental collapse");
+                }
                 foreach(int n in Sweep.Concat(Sweep.Reverse())){
                     w.Set(default,basis);
                     for(int i=0;i<n;i++)w.Replace(Pos(i),6,invert?Empty:Occupied);
