@@ -103,6 +103,10 @@ static partial class Study
         long reads=(long)updates*demand;
         long calls=updates*(long)(cache.Length==0?demand:cache.Length);
         long evaluations=mode switch { Access.Virtual or Access.Cached=>8*calls,Access.Baked=>updates*1920L,Access.Feature=>calls,_=>0 };
+        if(mode==Access.Hybrid)
+            for(int u=0;u<updates;u++)
+            for(int i=0;i<demand;i++)
+                if(points[(i+u)%points.Length].X<3) evaluations++;
         log.WriteLine($"{mode},{demand},{elapsed},{Us(sim)},{Us(pub)},{Us(find)},{Us(evaluate)},{Us(tails[94])},{Us(tails[99])},{updates},{reads},{evaluations},{create},{bytes},{allocated},{m.Payload},{site.Current?.Bytes??0},{cache.Length*20},{m.Iterations},{check:R},{m.Region(0).Mass:R}");
     }
 
@@ -135,7 +139,7 @@ static partial class Study
                 trial.Advance(f);
                 samples[i]=Us(GetTimestamp()-start);
                 if(edit) edits+=samples[i];
-                if(i>50) active++;
+                if(i>=50) active++;
             }
             double elapsed=Us(GetTimestamp()-t);
             long allocated=GC.GetAllocatedBytesForCurrentThread()-b;
@@ -150,7 +154,7 @@ static partial class Study
         for(int i=0;i<Demand.Length;i++)
         for(int j=0;j<modes.Length;j++)
             Operational(log,modes[(i+j+rotation*2)%modes.Length],Demand[i],points);
-        File.WriteAllText(Path.Combine(path,"runtime.txt"),$"{Environment.Version} serverGC={System.Runtime.GCSettings.IsServerGC} tiered={Environment.GetEnvironmentVariable("DOTNET_TieredCompilation")??"default"} PGO={Environment.GetEnvironmentVariable("DOTNET_TieredPGO")??"default"} rotation={rotation}\n");
+        File.WriteAllText(Path.Combine(path,hybrid?"localRuntime.txt":"runtime.txt"),$"{Environment.Version} serverGC={System.Runtime.GCSettings.IsServerGC} tiered={Environment.GetEnvironmentVariable("DOTNET_TieredCompilation")??"default"} PGO={Environment.GetEnvironmentVariable("DOTNET_TieredPGO")??"default"} rotation={rotation}\n");
     }
 
     static void ScalarCosts()

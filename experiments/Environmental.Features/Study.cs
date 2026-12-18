@@ -133,15 +133,19 @@ static partial class Study
         path=args[0]; Directory.CreateDirectory(path);
         using var timer=new Timer(_=>Environment.FailFast("Worker budget"),null,300000,Timeout.Infinite);
         if(args[1]=="screen") Quality(["liner","original"],false);
-        else if(args[1]=="diagnostics"){QueryTests(false);ScalarCosts();Cadence();Condense();World();}
+        else if(args[1]=="diagnostics"){QueryTests(false);ScalarCosts();Cadence();Condense();World();Knots();}
         else if(args[1]=="time") Costs(int.Parse(args[2]),false);
+        else if(args[1]=="localtime") Costs(int.Parse(args[2]),true);
+        else if(args[1]=="hybrid"){Quality(["original"],true);Interface();QueryTests(true);}
         else if(args[1]=="quality") Quality(["liner","original","reversal",..Scene.Unseen],false);
+        else throw new ArgumentException("Unknown experiment");
     }
 
     static void Quality(string[] names,bool hybrid)
     {
         using var summary=Csv("quality","scene,model,meanError,inventoryError,upperError,tempMAE,smokeMAE,velocityMAE,peakSpeed,dirAgree,established,ceiling,far,far90,low90,contrastCutoff,arrival,lower,reverse,ab,ba,energy,mass,net,ledgerJ,ledgerM,wrongFlow,signs,fp,fn,positive,ticks,onset,dose,peak,above,activation,path,pathRms,topTime,cross,raw,pathHeat,pathSmoke,regional,npc,object,visual,transport,div,hash");
         using var trace=Csv("trace","scene,model,time,width,mean,contrast,top,farLow,B,lower,upperFlow,up,right,down,return,avoid,temp,x,y");
+        using var exchange=Csv("exchange","scene,model,heatAB,heatBA,conduct,smokeAB,smokeBA,high,low");
         using var slices=Csv("slices","scene,model,time,x,y,t,c,u,v");
         foreach(string name in names)
         {
@@ -184,6 +188,8 @@ static partial class Study
             {
                 var m=trials[j];var q=scores[j];var r=scores[0];
                 bool motion=m.Kind is not (Kind.Layers or Kind.Floor);
+                var e=q.Total;
+                exchange.WriteLine($"{name},{m.Kind},{e.HeatAB},{e.HeatBA},{e.Conduct},{e.SmokeAB},{e.SmokeBA},{e.High},{e.Low}");
                 string Maybe(double value)=>motion?value.ToString("G10"):"NA";
                 summary.WriteLine($"{name},{m.Kind},{q.Mean},{q.Inventory},{q.Upper},{q.TempError/q.Active},{q.SmokeError/q.Active},{Maybe(q.WindError/q.Active)},{Maybe(q.MaxSpeed)},{Maybe(q.DirMatch/(double)Max(1,q.Dir))},{Maybe(q.Established)},{q.Ceiling},{q.Far},{q.Far90},{q.Floor90},{q.EndContrast},{q.Arrival},{q.Lower},{q.Reverse},{q.Total.Forward},{q.Total.Back},{q.Total.Energy},{q.Total.Mass},{q.Net},{q.EnergyError},{q.MassError},{q.Wrong},{q.Signs},{q.False},{q.Miss},{q.Positive},{q.Count},{q.Onset},{q.Dose},{q.Peak},{q.Above},{q.Activate},{Maybe(q.Path)},{Maybe(Sqrt(q.PathError/Max(1,q.Walk)))},{Maybe(q.TopTime)},{Maybe(q.Cross)},{Maybe(q.Raw)},{Maybe(q.PathDose)},{Maybe(q.SmokeDose)},{q.Aggregate},{(q.Positive==0?"NA":q.NPC(r))},{q.Object(r)},{(motion?q.Visual(r):"NA")},{(s.Single?"NA":q.Transport(r))},{m.Div},{m.Grid?.Hash():X16}");
                 Console.WriteLine($"{name} {m.Kind} cutoff {q.EndContrast:F2} far90 {q.Far90:F4} arrivals {q.Arrival:F1} {q.Lower:F1}");

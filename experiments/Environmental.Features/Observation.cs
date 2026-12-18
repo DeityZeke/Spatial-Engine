@@ -20,8 +20,9 @@ sealed class View
     readonly bool knots;
     public readonly bool HasMotion;
     public int Width {get;}
-    public int Records=>data.Length;
-    public long Bytes=>20L*data.Length;
+    readonly Reading[]? patch;
+    public int Records=>data.Length+(patch?.Length??0);
+    public long Bytes=>20L*Records;
     public View(Trial owner,bool virtualKnots=false)
     {
         S=owner.S; Width=owner.Width;
@@ -41,6 +42,13 @@ sealed class View
             data=new Reading[8*S.Count];
             for(int i=0;i<data.Length;i++) data[i]=owner.Band(i);
             knots=virtualKnots;
+            if(owner.Local!=null)
+            {
+                patch=new Reading[nx*ny*nz];
+                for(int z=0;z<nz;z++)
+                for(int y=0;y<ny;y++)
+                for(int x=0;x<nx;x++) patch[x+nx*(y+ny*z)]=owner.Native(x,y,z);
+            }
         }
     }
     // Both full materialization and the separate sparse post-solve control.
@@ -59,17 +67,18 @@ sealed class View
     }
     Vector3 Point(int x,int y,int z)=>new((float)((x+.5)*S.W/nx),(float)((y+.5)*S.H/ny),(float)((z+.5)*S.D/nz));
     int Index(int x,int y,int z)=>x+S.Count*nx*(y+ny*z);
-    public Reading Direct(int i)=>data[i];
+    public Reading Direct(int i)=>i<data.Length?data[i]:patch![i-data.Length];
     Reading Analytic(Vector3 p)
     {
         int x=Min((int)(p.X*2/S.W),2*S.Count-1),y=Min((int)(4*p.Y/S.H),3);
         var r=data[x*4+y];
         return HasMotion?r with {V=field.At(p.X,p.Y,p.Z)}:r;
     }
-    Reading Knot(int x,int y,int z)=>data.Length==8*S.Count?Analytic(Point(x,y,z)):data[Index(x,y,z)];
+    Reading Knot(int x,int y,int z)=>patch!=null?patch[x-nx+nx*(y+ny*z)]:
+        data.Length==8*S.Count?Analytic(Point(x,y,z)):data[Index(x,y,z)];
     public Reading Read(Vector3 p)
     {
-        if(!knots) return Analytic(p);
+        if(!knots && (patch==null||p.X<S.W)) return Analytic(p);
         int first=p.X>=S.W && S.Count==2?nx:0;
         float x=Clamp((float)(p.X*nx/S.W-.5),first,first+nx-1);
         float y=Clamp((float)(p.Y*ny/S.H-.5),0,ny-1),z=Clamp((float)(p.Z*nz/S.D-.5),0,nz-1);
@@ -85,7 +94,7 @@ sealed partial class Trial
 {
     public Reading Native(int x,int y,int z)
     {
-        var a=Grid?.a;var f=Liner?.Flow;
+        var a=Grid?.a??Local?.Air;var f=Liner?.Flow;
         int i=a?.At(x,y,z)??HeatRoom.Room.At(x,y,z);
         int row=a?.Row??HeatRoom.Room.Row,plane=a?.Plane??HeatRoom.Room.Plane;
         var u=a?.U??f!.U;var v=a?.V??f!.V;var w=a?.W??f!.W;
@@ -108,16 +117,17 @@ sealed partial class Trial
                 Donors(Simple)[side*2],Donors(Simple)[side*2]/2,Donors(Simple)[side*2+1]*.4);
         }
         double sum=0,contrast=0,mass=0,low=0,far=0,top=0;
-        bool small=Small!=null;
+        var local=side==1?Local?.Air:null;
+        bool small=Small!=null && local==null;
         int nx=small?2:(int)(S.W*4),ny=small?4:(int)(S.H*4),nz=small?1:(int)(S.D*4);
-        var a=Grid?.a;
+        var a=Grid?.a??local;
         for(int z=0;z<nz;z++)
         for(int y=0;y<ny;y++)
         for(int x=0;x<nx;x++)
         {
-            int j=small?8*side+4*x+y:a?.At(x+side*nx,y,z)??HeatRoom.Room.At(x,y,z);
-            double t=Small?.Temp[j]??a?.T[j]??Liner!.Flow.T[j];
-            double m=Small?.Mass[j]??a?.M[j]??Liner!.Mass[j];
+            int j=small?8*side+4*x+y:a?.At(local==null?x+side*nx:x,y,z)??HeatRoom.Room.At(x,y,z);
+            double t=small?Small!.Temp[j]:a?.T[j]??Liner!.Flow.T[j];
+            double m=small?Small!.Mass[j]:a?.M[j]??Liner!.Mass[j];
             if(!(t>=-1e-10 && m>=-1e-10 && double.IsFinite(t+m))) throw new InvalidDataException("Invalid inventory");
             sum+=t;mass+=m;
             double weight=Clamp(.5*ny-y,0,1);
@@ -127,5 +137,5 @@ sealed partial class Trial
         }
         return new(sum/(nx*ny*nz),2*contrast/(nx*ny*nz),mass,low,far,top);
     }
-    public long Payload=>Grid?.Backing??Small?.Bytes??Simple?.Payload??0;
+    public long Payload=>(Grid?.Backing??Small?.Bytes??Simple?.Payload??0)+(Local?.Air.Payload??0);
 }

@@ -5,6 +5,34 @@ namespace Rooms;
 
 static partial class Study
 {
+    static void Knots()
+    {
+        using var w=Csv("knots","time,reads,tempMAE,smokeMAE,windMAE");
+        var s=new Scene("original");
+        var m=new Trial(Kind.Feature,s);
+        var points=Points();
+        View? first=null;
+        Reading old=default;
+        for(int i=0;i<500;i++)
+        {
+            m.Advance(s.At(i));
+            if(i<400 || i%10!=9)continue;
+            var v=Publish(m,Access.Feature);
+            var table=Publish(m,Access.Baked);
+            var direct=Publish(m,Access.Virtual);
+            if(first==null){first=v;old=v.Read(points[0]);}
+            if(first.Read(points[0])!=old) throw new InvalidDataException("Stale snapshot changed");
+            double t=0,c=0,u=0;
+            foreach(var p in points)
+            {
+                var a=v.Read(p);var b=table.Read(p);
+                if(b!=direct.Read(p)) throw new InvalidDataException("Knot disagreement");
+                t+=Abs(a.T-b.T);c+=Abs(a.C-b.C);u+=Vector3.Distance(a.V,b.V);
+            }
+            w.WriteLine($"{(i+1)/10},{points.Length},{t/points.Length},{c/points.Length},{u/points.Length}");
+        }
+    }
+
     static void Cadence()
     {
         using var w=Csv("cadence","scene,mode,dt,seconds,steps,iterations,us,perSecond,div,weight,arrival,lower,reversal,peakMeanError,peakMassError,editDelay,exchange,smoke,flag");

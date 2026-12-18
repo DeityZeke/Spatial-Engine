@@ -99,6 +99,7 @@ sealed partial class Trial
     public readonly Simple? Simple;
     public readonly Liner? Liner;
     public readonly Sections? Small;
+    public readonly Patch? Local;
     public Exchange Flux;
     public long Iterations;
     public int Width;
@@ -106,6 +107,11 @@ sealed partial class Trial
     public Trial(Kind kind,Scene s)
     {
         Kind=kind;S=s;
+        if(kind==Kind.Hybrid)
+        {
+            if(s!=new Scene("original")) throw new NotSupportedException();
+            Local=new();
+        }
         switch(kind)
         {
             case Kind.Tuned:
@@ -133,6 +139,11 @@ sealed partial class Trial
         }
         else if(Simple!=null) Flux=Simple.Step(Width,f.Heat,f.Smoke);
         else Flux=Small!.Step(f);
+        if(Local!=null)
+        {
+            Div=Max(Div,Local.Step(Width,Flux));
+            Iterations=Local.Iterations;
+        }
     }
 
     // The historical Read exposes only lower B. Inspect both donor arrays
