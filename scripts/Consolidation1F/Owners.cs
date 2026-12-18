@@ -1,4 +1,9 @@
 using ChunkLab;
+#if GODOT
+using SpatialLab;
+using System.Numerics;
+using static SpatialLab.PointOccupancy;
+#endif
 using Snapshot=Ordinary.Snapshot;
 namespace Baseline;
 
@@ -47,8 +52,10 @@ internal sealed class Owner
     }
 }
 
-internal readonly struct Observation(Snapshot? view,SandboxRead existing=default,ChunkView? chunks=null,Tuned.View? path=null)
+internal readonly struct Observation(Snapshot? view,SandboxRead existing=default,ChunkView? chunks=null,Tuned.View? path=null,bool word=false)
 {
+    internal readonly bool DirectHeat=word;
+    internal Observation Heat(bool direct)=>new(View,Existing,Chunks,Path,direct);
     internal readonly Snapshot? View=view;
     internal readonly SandboxRead Existing=existing;
     internal readonly ChunkView? Chunks=chunks;

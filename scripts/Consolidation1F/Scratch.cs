@@ -32,6 +32,10 @@ static partial class Program
             case "steady":Steady();break;
             case "lifetime":Lifetime();break;
             case "rays":Rays();break;
+            case "terrain":Integration();Reuse();break;
+            case "thermal":Thermal();break;
+            case "play":Play();break;
+            case "preflight":Integration();Reuse();Thermal();Play(true);jobs.Clear();break;
             case "lookup":Lookup();break;
             case "queries":Queries();break;
             case "scratch":Scratch();break;

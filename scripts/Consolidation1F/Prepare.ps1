@@ -24,3 +24,10 @@ $pairs=$pairs.Substring($pairs.IndexOf('public interface ILocal'))
 $pairs=$pairs.Substring(0,$pairs.IndexOf('public readonly struct Ranked'))+$pairs.Substring($pairs.IndexOf('public sealed class Pair'))
 @('#pragma warning disable CS0649','using System.Runtime.CompilerServices; using Tuned; namespace Corrected;', $local, $words, $pairs) |
     Set-Content "$out/Correction.cs" -Encoding utf8
+# Specialize the read boundary including optional direct masks.
+foreach($f in Get-ChildItem "$base/../../src/Spatial.Thermal/Room*.cs" -Exclude RoomObservation.cs){
+    if($f.Name -eq 'RoomObservation.cs'){continue}
+    # Standalone copy has no external instrumentation subscribers.
+    @('#pragma warning disable CS0649')+(Get-Content -Raw -Encoding utf8 $f.FullName).Replace('RoomHeat','TestHeat').Replace('OccupancyView','Baseline.Observation').Replace('var r=view.Classify(l.ResolveFinest(o,l.MaxDepth-2));','if(view.DirectHeat){Classes++;var word=view.Mask(o);if(word.gaps!=0)throw new InvalidOperationException("Unknown block");return word.bits;}var r=view.Classify(l.ResolveFinest(o,l.MaxDepth-2));') |
+        Set-Content "$out/$($f.Name)" -Encoding utf8
+}
