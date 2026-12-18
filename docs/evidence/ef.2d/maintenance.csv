@@ -1,0 +1,10 @@
+scale,action,repeats,totalUs,allocation,backing
+2,rebuild,200,177,0,19184
+2,reuse,200,0.3,0,19184
+2,baffle,200,177.9,0,19184
+4,rebuild,200,1690.6,0,146560
+4,reuse,200,0.2,0,146560
+4,baffle,200,1690.3,0,146560
+8,rebuild,200,13373.9,0,1080336
+8,reuse,200,0.3,0,1080336
+8,baffle,200,13203.3,0,1080336
