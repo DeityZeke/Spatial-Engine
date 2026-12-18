@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>Modules.Bench</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/*/*.csproj" />
+    <Compile Include="../../examples/Modules.Sample/Room.cs" />
+    <Compile Include="obj/Original.cs" />
+  </ItemGroup>
+  <Target Name="Host" BeforeTargets="BeforeCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
+    <ItemGroup><Compile Include="obj/Host.cs" /></ItemGroup>
+  </Target>
+</Project>
