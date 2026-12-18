@@ -1,4 +1,4 @@
-using static System.Diagnostics.Stopwatch;
+﻿using static System.Diagnostics.Stopwatch;
 using static System.Math;
 using System.Globalization;
 namespace Rooms;
@@ -49,6 +49,6 @@ static partial class Lab
         using var timeout=new Timer(_=>Environment.FailFast("Time budget"),null,300000,Timeout.Infinite);
         directory=args[0];
         Directory.CreateDirectory(directory);
-        if(args[1]=="screen") Screen();
+        if(args[1]=="screen") Screen(); else if(args[1]=="check") Check(); else if(args[1]=="probe") Projections(); else if(args[1]=="samples") Samples(); else Time(int.Parse(args[1]));
     }
 }
