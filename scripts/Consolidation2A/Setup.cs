@@ -52,6 +52,7 @@ static partial class Program
     }
     static void Register(string id){
         switch(id){
+            case "bulk":Bulk();break;
             case "queries":Queries();break;
             case "local":Local();break;
             case "edits":Edits();break;

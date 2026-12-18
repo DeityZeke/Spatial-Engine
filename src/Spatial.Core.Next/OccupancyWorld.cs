@@ -24,6 +24,28 @@ public sealed class OccupancyWorld
         Edit(p.Root).Set(Address.Encode(p), value);
     }
 
+    /// <summary>Stage a single state at all supplied positions, preserving their order.
+    /// The caller must keep the span stable for the duration of this call.</summary>
+    public void SetCells(ReadOnlySpan<GridPoint> cells, PointOccupancy value)
+    {
+        ValidateState(value);
+        foreach (ref readonly var cell in cells) cell.Validate();
+
+        // Reuse only a consecutive run. No sorting, retained cursor or directory lookup per cell.
+        GridPoint root = default;
+        Block.Edit? patch = null;
+        foreach (ref readonly var cell in cells)
+        {
+            var key = cell.Root;
+            if (patch == null || key != root)
+            {
+                root = key;
+                patch = Edit(root);
+            }
+            patch.Set(Address.Encode(cell), value);
+        }
+    }
+
     static void ValidateState(PointOccupancy state)
     {
         if ((uint)state > 2) throw new ArgumentOutOfRangeException(nameof(state));
