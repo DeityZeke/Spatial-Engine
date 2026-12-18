@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.2B** · [Independent pressure convergence](EF.2B.md) · [Interactive replay](evidence/ef.2b/visual.html) · [Reproduction](../experiments/Environmental.Convergence/README.md). All five policies passed on all five traces. Exact was fastest by median in each. Investigate interior pressure work next. Keep the paired impulse and undisturbed replays for testing fallback triggers.
+
 **Environmental.Foundation.2A** · [Pressure attribution and frequency limits](EF.2A.md) · [Dashboard](evidence/ef.2a/visual.html) · [Reproduction](../experiments/Environmental.Coupling/README.md). Exact payload reduction and convergence-controlled grouping merit separate evaluation. A fixed iteration trace cannot establish independent scheduling. Reject any apparent savings with excessive divergence even when material ledgers close.
 
 **Environmental.Foundation.1** · [Paired rooms](EF.1.md) · [Interactive replay](evidence/ef.1/visual.html) · [Code](../experiments/Environmental.Rooms/README.md). Separate arrays reproduced the continuous solution with shared pressure convergence. The next proposed test reduces exchanges while retaining conservation and transient response. General infrastructure remains deferred.

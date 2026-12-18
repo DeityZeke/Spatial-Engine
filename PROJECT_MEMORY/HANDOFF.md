@@ -1,8 +1,10 @@
 # SpatialLab · current handoff
 
-18 December 2026 · **[EF.2A](../docs/EF.2A.md) complete for independent review.** EF.0 and EF.1 accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2B or push.
+18 December 2026 · **[EF.2B](../docs/EF.2B.md) complete for independent review.** EF.0 through EF.2A accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2C or push.
 
 ## Environmental foundation
+
+[EF.2B code and verification](../experiments/Environmental.Convergence/README.md) · [Dashboard](../docs/evidence/ef.2b/visual.html). Plan 0bfce2a, executable 2e8c558, evidence 9e8624c. All 25 independently converged cases passed. Exact had the lowest median in each replay. Reduced saved 66.1% of pressure exchanges across five replays but processed 25.8% more pressure cells and cost 11.3% more elapsed. Residual caught internal disturbances missed by edit triggers. Reduced met the limits without fallback. Common clock and global stopping decision throughout, including disconnected rooms. Weak fourth-room tracer signal. Keep Exact for small local solves.
 
 [EF.2A code and verification](../experiments/Environmental.Coupling/README.md) · [Dashboard](../docs/evidence/ef.2a/visual.html). Plan 230d686, supplemental check bb9e5fa, executable 7bc0285, evidence 4314c9b. Thin preserved all EF.1 checksums with 50.9% less pressure copy payload and just 1.7% fewer events. P2 cut events 73.2% on a reference-supplied work schedule, failed a rapid reopen and recovered on that trace with exact coupling on the edit steps. Q2 controls convergence, saved 65.6% of events at 11.2% extra elapsed vs P1. All S policies failed divergence despite conservation. Retain exact coupling for small connected regions. The chain screen does not establish long-range or independent-clock scalability.
 
@@ -18,7 +20,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-If separately authorized, test exact coupling and Q2 on a held-out rapid doorway reversal, including one exact edit step before Q2 resumes. Require convergence without the reference trace, measuring all coordination and conservation costs. [Decision](../docs/EF.2A.md#architectural-decision). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+If separately authorized, prioritize EF.2C interior pressure work. Measure the existing warm start against a reset and compare alternatives at matched global accuracy and full replay cost. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

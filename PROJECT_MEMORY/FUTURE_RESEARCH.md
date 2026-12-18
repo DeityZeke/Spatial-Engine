@@ -2,6 +2,18 @@
 
 ## Environmental.Foundation
 
+### Provisional sequence after EF.2A acceptance
+
+[EF.2B](../docs/EF.2B.md) completed the independent convergence and adaptive coordination screen. Keep volume identity, storage, consumer resolution, sampling, publication and channel cadence independently configurable where the numerical contract permits. Consider temporary shared pressure clocks for connected physical calculations. The tested implementation still solves all rooms together. This sequence supersedes the earlier numbering below.
+
+* **EF.2C** · Attribute interior pressure computation. The current solve already retains local pressure. Compare a cold reset, measure residual distributions and test a bounded conventional alternative such as preconditioned conjugate gradients against the scalar control. Enforce compatible pressure gauges, global convergence, divergence, ledger and transient quality. Include setup, maintenance, memory and complete replay costs. Local inactivity alone cannot justify skipping pressure work.
+* **EF.2D** · If still warranted, compare hierarchical corrections, multigrid and spatial resolution across larger active components. EF.2C may absorb this question.
+* **EF.3A** · Dynamically regroup connected pressure calculations across edits while retaining each volume's storage. Check alternate paths before splitting. Test independent cadence, convergence, sleeping, refinement and parallel work between disconnected components. Bound costs on large continuously connected systems.
+* **EF.3B** · Establish externally sustained through-flow with compatible inlet and outlet conditions before injecting passive tracer across two, four and eight rooms. Validate directional reach, timing and balance. Replace the sealed-tree zero-net cut assumption for this control. Weak far-room motion alone gives little evidence of transport scalability.
+* **EF.4** · Share demonstrated multichannel volume mechanisms selectively. **EF.5** · Investigate adaptive resolution, activity and condensation. Preserve the later wakes, weather and water proposals. No implementation authorized by this list.
+
+### Earlier EF.2A recommendation
+
 [EF.2A results](../docs/EF.2A.md) favour continued exact coupling for small active components. Recommended next gate is one held-out rapid reversal with independently converged grouped refreshes and one exact edit step, before making any claim about independent clocks. Record gross counterflow, pressure gradients, inventory and convergence separately. No automatic continuation.
 
 Preserve the provisional research sequence from EF.1 review, subject to these findings. EF.2B would examine connection-owned interval ledgers and independent stepping. EF.2C would compare change-driven frequency with bounded age, disturbance and edit triggers. EF.2D would examine coarse pressure, local corrections and temporary aggregation without merging volume or channel identities. Bound the size of any transitive solver component. EF.3 would extend network reach and include true cycles with a compatible pressure constraint. EF.4 shared infrastructure, EF.5 independent resolution and condensation, EF.6 wakes and external interaction and EF.7 water remain proposals. The earlier EF.0 numbering was tentative. Retain the [multichannel viewer proposal](../docs/EF.0-Architecture.md#resolution-diagnostics-and-the-next-decision).
