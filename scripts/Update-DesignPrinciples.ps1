@@ -41,7 +41,7 @@ foreach($part in $parts){
     $y-=23
 }
 if($y -lt 33){throw 'Page overflow'}
-Add-PageText 32 9 R $teal "SpatialLab    /    Design reference 1.14    /    Extended edition                                                    1$number"
+Add-PageText 32 9 R $teal "SpatialLab    /    Design reference 1.15    /    Extended edition                                                    1$number"
 $pages+=$content.ToString().Replace([string][char]13,'')
 }
 $stream=$pages[0]

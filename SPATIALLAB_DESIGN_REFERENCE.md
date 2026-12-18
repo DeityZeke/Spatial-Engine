@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.14 · 2026-12-17
+**Revision:** 1.15 · 2026-12-17
 
-**Status** · Maintained principles through [Consolidation.2B](docs/Consolidation.2B.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+**Status** · Maintained principles through [Consolidation.2C](docs/Consolidation.2C.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
 
 **Ordinary ownership.** [Spatial.Core.Next](docs/Consolidation.2A-Architecture.md) is a candidate pending review. Prefer one immutable view per consumer operation. Require explicit coverage and preserve evidence on incomplete results. Prefer direct region replacement for aligned edits and native batches for irregular terrain. Retain separate Uniform authority for inherited regions. Treat physical traversal budgets and historical logical inspection contracts separately. Carry [independent binary and compatibility limits](docs/Consolidation.2A-Compatibility.md) into module review.
 
@@ -264,7 +264,7 @@ An omitted component should impose no mandatory per-cell storage, periodic polli
 
 **Connectivity.** Try deriving block neighbors, consecutive profile layers, equal-pitch faces and regular mappings. Keep explicit links for irregular geometry, mixed pitch, transport rules or measured benefit. Count arithmetic, lookup, memory, repair and publication together.
 
-**Activity.** Decide condensation, permissible approximation, active transfer, sleep, publication and observation separately. Steady values can hide through-flow. Preserve transit time and future interaction. Establish receiving detail before a narrow transfer would erase its distribution.
+**Activity.** Inherit verified backgrounds without physical records. Separate residency, transfer, sleep, publication and demand. Steady values can hide through-flow. Establish receiving detail before transfer. Prove retirement and preserve retained views.
 
 **Capacity.** Distinguish live information, reusable space, temporary retention, historical readers and reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure repeated activation, long sleep and many independent regions before choosing a reclamation policy.
 
@@ -307,6 +307,10 @@ These are user-supplied inspirations for original experiments. They imply no kno
 Candidate causal chains include fire spreading as vegetation dries in wind, heat melting ice into water, electricity interacting with conductive water, smoke escaping in wind or attenuating light, rain increasing wetness outside shelter and fire driving upward air movement. Measure delay, consistency after edits, resource use and discrepancy from the intended outcome. Preserve separate authority for material properties and interacting fields.
 
 ### 6.2.3 Environmental observations and transport
+
+#### Native background representation and inactivity
+
+A domain can have authoritative state without records at each address. Decide independently what is supported, physically resident, active, observable, rendered and retained for history. Growing logical extent alone should require no corresponding growth in those sets. Declare authoritative inputs, zero or analytical defaults, coverage limits, events that activate destinations, conditions for stopping updates and separate proof for storage release. Unavailable data cannot inherit an unverified zero. Use the largest sufficient support, refine before committing a localized transfer and condense only if required gradients and future behavior survive. Demand can alter publication without changing the simulation clock. Count empty metadata, first use, reactivation and old-reader ownership. [2C examples and limits](docs/Consolidation.2C-Architecture.md).
 
 **Optional external influence.** The receiver can operate without optional providers and owns the meaning of a reading. A provider can be analytical, scripted or simulated. Record its identity, version, support and age when relevant. Reject missing required evidence. On optional withdrawal resume declared intrinsic behavior. Removing an emitter ends its contribution. It does not erase accumulated heat or smoke.
 

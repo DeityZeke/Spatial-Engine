@@ -1,6 +1,6 @@
 # Post-smoke consolidation research
 
-17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) accepted with qualifications. [1G](Consolidation.1G.md) accepted with limitations. [2A](Consolidation.2A.md) accepted with qualifications. [2B](Consolidation.2B.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
+17 December 2026. [6D](Sandbox.6D.md) accepted with limitations. [1A audit](Consolidation.1A.md) accepted. [1B baseline](Consolidation.1B.md) accepted with gaps. [1C competition](Consolidation.1C.md) accepted with limitations. [1C-L](Consolidation.1C-L.md) accepted with limitations. [1D](Consolidation.1D.md) accepted with qualifications. [1E](Consolidation.1E.md) accepted with limitations. [1F](Consolidation.1F.md) accepted with qualifications. [1G](Consolidation.1G.md) accepted with limitations. [2A](Consolidation.2A.md) accepted with qualifications. [2B](Consolidation.2B.md) accepted with qualifications. [2C](Consolidation.2C.md) awaits independent review. No migration or later execution is authorized. Follow the [principles](../SpatialLab-Design-Principles.pdf), [design reference](../SPATIALLAB_DESIGN_REFERENCE.md), [method](../SpatialLab-Experiment-Method.md), [dispositions](../PROJECT_MEMORY/EXPERIMENT_DISPOSITIONS.md) and [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md).
 
 ## Consolidation.1A | Architecture and dependency audit
 
@@ -101,11 +101,15 @@ Name fastest, lowest-memory and simplest adequate options per workload. Identify
 
 ## Proposed Consolidation.2C | Consumer simplification and inactive processing
 
-Compare the unchanged smoke exterior, verified empty guard and lazy allocation with immutable empty observations under identical demand. Scale inactive capacity separately from active plume size. Include wet closure, historical views, mixed demand, reactivation and retirement. Charge clearing, proof, construction, publication and first-use peaks. Preserve [ranked simplifications](Consolidation.2B-Simplification.md). Avoid adding a general transport framework.
+[2C results](Consolidation.2C.md) support lazy exterior allocation and conditional sparse smoke. C3 remains the loaded reference. Preserve [2B opportunities](Consolidation.2B-Simplification.md) and the [updated register](Consolidation.2C-Architecture.md). No automatic storage switch.
 
 Keep [wind](ADAPTIVE_DOWNSTREAM_WIND.md), [propagation graph](PERSISTENT_WIND_PROPAGATION_GRAPH.md), [fluid methods](ENVIRONMENTAL_FLUID_METHODS.md), [transport](ENVIRONMENTAL_TRANSPORT_NETWORK.md), [weather](ENVIRONMENTAL_WEATHER_RESEARCH.md), [smoke](ENVIRONMENTAL_SMOKE_RESEARCH.md), [lighting](SPATIALLAB_LIGHT_FIELD_PROPOSAL.md) and [water](ENVIRONMENTAL_WATER_VOLUMES.md) as separate research tracks. Distinguish a supplied influence from a conserved exchange.
 
-* 2C prioritizes the bounded smoke comparison above.
+### Proposed Consolidation.2D | Connectivity, sampling, publication and consumer implementation consolidation
+
+Measure implicit regular contacts and localized reconstruction against the 21,816-contact pulse. Test resolved geometry handles and batched acquisition with zero to 256 inactive neighbors. Require unchanged coverage, face ownership, first discharge and replenishment, coherent publication, retained reads and complete costs. Separate topology reuse and observation demand. Revisit thermal equilibrium proofs, fixed wind frontiers and client dependencies only at demonstrated boundaries.
+
+* 2C is awaiting review.
 * 2D examines connectivity, sampling and publication simplification.
 * 2E repeats the complete post-consolidation benchmark campaign.
 * 2F reviews archival, deprecation and documentation cleanup.

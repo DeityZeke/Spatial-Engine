@@ -731,7 +731,7 @@ endobj
 << /Type /Page /Parent 62 0 R /MediaBox [0 0 612 792] /Contents 74 0 R /Resources << /Font << /R 75 0 R /B 76 0 R >> >> >>
 endobj
 74 0 obj
-<< /Length 4437 >>
+<< /Length 4403 >>
 stream
 BT /B 10 Tf 0.03 0.39 0.42 rg 52 739 Td (SPATIALLAB     /     DESIGN PRINCIPLES                                     17 DEC 2026) Tj ET
 BT /B 24 Tf 0.08 0.17 0.25 rg 52 704 Td (Spatial identity and field ownership) Tj ET
@@ -763,15 +763,15 @@ BT /R 10 Tf 0.08 0.17 0.25 rg 52 287 Td (Try deriving block neighbors, consecuti
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 274 Td (mappings. Keep explicit links for irregular geometry, mixed pitch, transport rules or measured) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 261 Td (benefit. Count arithmetic, lookup, memory, repair and publication together.) Tj ET
 BT /B 12 Tf 0.03 0.39 0.42 rg 52 238 Td (Activity) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 222 Td (Decide condensation, permissible approximation, active transfer, sleep, publication and) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 209 Td (observation separately. Steady values can hide through-flow. Preserve transit time and future) Tj ET
-BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (interaction. Establish receiving detail before a narrow transfer would erase its distribution.) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 222 Td (Inherit verified backgrounds without physical records. Separate residency, transfer, sleep,) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 209 Td (publication and demand. Steady values can hide through-flow. Establish receiving detail before) Tj ET
+BT /R 10 Tf 0.08 0.17 0.25 rg 52 196 Td (transfer. Prove retirement and preserve retained views.) Tj ET
 BT /B 12 Tf 0.03 0.39 0.42 rg 52 173 Td (Capacity) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (Distinguish live information, reusable space, temporary retention, historical readers and) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (reclaimable dormant memory. In 6A-C the owner retained about 2.76 MB at eight records. Measure) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 131 Td (repeated activation, long sleep and many independent regions before choosing a reclamation) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 118 Td (policy.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.14    /    Extended edition                                                    11) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.15    /    Extended edition                                                    11) Tj ET
 endstream
 endobj
 75 0 obj
@@ -822,7 +822,7 @@ BT /B 12 Tf 0.03 0.39 0.42 rg 52 186 Td (Integrated test) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 170 Td (A moving ship has local voxel rooms, heat and smoke, a damaged hull admitting water, a chimney) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 157 Td (discharging into exterior wind and weather, and nested cargo or vehicles. Require independent) Tj ET
 BT /R 10 Tf 0.08 0.17 0.25 rg 52 144 Td (state and observable continuity across domain boundaries.) Tj ET
-BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.14    /    Extended edition                                                    12) Tj ET
+BT /R 9 Tf 0.03 0.39 0.42 rg 52 32 Td (SpatialLab    /    Design reference 1.15    /    Extended edition                                                    12) Tj ET
 endstream
 endobj
 xref
@@ -831,12 +831,12 @@ xref
 73 6
 0000070212 00000 n 
 0000070351 00000 n 
-0000074840 00000 n 
-0000074911 00000 n 
-0000074987 00000 n 
-0000075126 00000 n 
+0000074806 00000 n 
+0000074877 00000 n 
+0000074953 00000 n 
+0000075092 00000 n 
 trailer
 << /Size 79 /Root 49 0 R /Prev 68400 >>
 startxref
-79329
+79295
 %%EOF
