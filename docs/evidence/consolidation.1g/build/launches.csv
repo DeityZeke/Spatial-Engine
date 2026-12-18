@@ -1,0 +1,4 @@
+﻿"worker","state","exit","revision","peak","seconds","cmd"
+"build1","ok","0","3c564417682f9634cd7236f45330daf10ec308af","89198592","4.4959575","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1G/bin/Release/net11.0/Experiment.dll"" ""build"" ""1"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1g\build/build1.jsonl"""
+"build2","ok","0","3c564417682f9634cd7236f45330daf10ec308af","89178112","4.3819251","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1G/bin/Release/net11.0/Experiment.dll"" ""build"" ""2"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1g\build/build2.jsonl"""
+"build3","ok","0","3c564417682f9634cd7236f45330daf10ec308af","90894336","4.3780748","dotnet ""D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1G/bin/Release/net11.0/Experiment.dll"" ""build"" ""3"" ""D:\MEGA\Godot Projects\Spatial Engine\docs\evidence\consolidation.1g\build/build3.jsonl"""

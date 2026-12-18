@@ -1,0 +1,4 @@
+Unhandled exception. System.IO.InvalidDataException: collapse
+   at Baseline.Program.<>c__DisplayClass30_1.<Play>g__Run|0() in D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1G\Play.cs:line 59
+   at Baseline.Program.Play() in D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1G\Play.cs:line 84
+   at Baseline.Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial Engine\scripts\Consolidation1G\obj\Host.cs:line 36

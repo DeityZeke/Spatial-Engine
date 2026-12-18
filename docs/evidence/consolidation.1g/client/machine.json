@@ -1,0 +1,48 @@
+﻿{
+    "source":  "3c564417682f9634cd7236f45330daf10ec308af",
+    "sdk":  "11.0.101",
+    "cpu":  {
+                "Name":  "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+                "NumberOfCores":  8,
+                "NumberOfLogicalProcessors":  16
+            },
+    "selected":  "client",
+    "last":  0,
+    "os":  {
+               "Caption":  "Microsoft Windows 10 Pro",
+               "Version":  "10.0.19045",
+               "TotalVisibleMemorySize":  32663180
+           },
+    "flags":  [
+                  {
+                      "Name":  "DOTNET_EnableDiagnostics",
+                      "Value":  "1"
+                  },
+                  {
+                      "Name":  "DOTNET_gcConcurrent",
+                      "Value":  "1"
+                  },
+                  {
+                      "Name":  "DOTNET_gcServer",
+                      "Value":  "0"
+                  },
+                  {
+                      "Name":  "DOTNET_TieredPGO",
+                      "Value":  "0"
+                  },
+                  {
+                      "Name":  "DOTNET_TieredCompilation",
+                      "Value":  "0"
+                  }
+              ],
+    "files":  [
+                  " M tools/Spatial.Viewer/Spatial.Viewer.csproj"
+              ],
+    "tier":  "Standard",
+    "first":  1,
+    "runtimes":  [
+                     "Microsoft.AspNetCore.App 11.0.1 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]",
+                     "Microsoft.NETCore.App 11.0.1 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]",
+                     "Microsoft.WindowsDesktop.App 11.0.1 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]"
+                 ]
+}
