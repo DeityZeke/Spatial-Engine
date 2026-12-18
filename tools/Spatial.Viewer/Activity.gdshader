@@ -11,11 +11,6 @@ uniform float pitch;
 uniform vec3 emitter;
 uniform vec3 second;
 
-vec4 sample_volume(sampler2D atlas, vec3 p){
-    vec3 a=clamp(p*4.-.5,vec3(0.),vec3(39.,51.,39.));
-    vec2 uv=(a.xy+.5+vec2(0.,52.*floor(a.z)))/vec2(40.,2080.);
-    return mix(texture(atlas,uv),texture(atlas,uv+vec2(0.,1./40.)),fract(a.z));
-}
 void fragment(){
     vec3 ray=normalize(front+.51*((2.*UV.x-1.)*aspect*right_dir+(1.-2.*UV.y)*up_dir));
     vec3 inv=1./(ray+vec3(.000001));
@@ -34,7 +29,9 @@ void fragment(){
         float dt=(end-t)/116.;
         for(int i=0;i<116;i++){
             vec3 p=eye+ray*(t+dt*(float(i)+.5));
-            vec4 v=sample_volume(TEXTURE,p);
+            vec3 grid=clamp(p*4.-.5,vec3(0.),vec3(39.,51.,39.));
+            vec2 uv=(grid.xy+.5+vec2(0.,52.*floor(grid.z)))/vec2(40.,2080.);
+            vec4 v=mix(texture(TEXTURE,uv),texture(TEXTURE,uv+vec2(0.,1./40.)),fract(grid.z));
             vec3 tint=v.rgb;
             float alpha=v.a;
             if(clean){
