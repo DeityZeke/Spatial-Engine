@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Numerics;
 using static System.Math;
 using static System.Diagnostics.Stopwatch;
@@ -10,7 +10,7 @@ sealed class Score
     public double EnergyError,MassError,Net,Mean,Inventory,Upper,TempError,SmokeError,WindError,MaxSpeed;
     public double Arrival,Lower,Ceiling,Far,Reverse,Onset,Established,EndContrast,Far90,Floor90;
     public double Activate,Peak,Dose,Above,Path,PathError,PathDose,TopTime,SmokeDose;
-    public int Miss,False,Positive,Count,Cross,Walk,Dir,DirMatch,Signs,Wrong,Active;
+    public int Miss,False,Positive,Count,Cross,Raw,Walk,Dir,DirMatch,Signs,Wrong,Active;
     public Vector3 P;
     public Region A,B;
     public Reading Local;
@@ -33,14 +33,24 @@ sealed class Score
         if(t<=20||!v.HasMotion) return;
         if(Walk==0) P=new((float)s.Source,.26f,(float)(s.D*.5));
         var reading=v.Read(P);
-        var next=P+reading.V*(float)s.Dt;
-        bool invalid=next.X<0||next.X>=s.Count*s.W||next.Y<0||next.Y>=s.H||next.Z<0||next.Z>=s.D;
-        if(!s.Single && (P.X<s.W)!=(next.X<s.W))
+        bool Invalid(Vector3 next)
         {
+            if(next.X<0||next.X>=s.Count*s.W||next.Y<0||next.Y>=s.H||next.Z<0||next.Z>=s.D) return true;
+            if(s.Single || (P.X<s.W)==(next.X<s.W)) return false;
             var at=Vector3.Lerp(P,next,(3-P.X)/(next.X-P.X));
-            if(at.Y>=2 || at.Z<.5 || at.Z>=.5+.5*v.Width) invalid=true;
+            return at.Y>=2 || at.Z<.5 || at.Z>=.5+.5*v.Width;
         }
-        if(invalid){Cross++;next=P;}
+        var move=reading.V*(float)s.Dt;
+        if(Invalid(P+move)) Raw++;
+        // The EF.2D centre sampler extends its first sample to the wall.
+        // Apply the same linear zero-normal wall condition to every tracer.
+        double dx=Min(P.X,s.Count*s.W-P.X);
+        if(!s.Single && (P.Y>=2||P.Z<.5||P.Z>=.5+.5*v.Width)) dx=Min(dx,Abs(P.X-s.W));
+        move.X*=(float)Min(1,8*dx);
+        move.Y*=(float)Min(1,8*Min(P.Y,s.H-P.Y));
+        move.Z*=(float)Min(1,8*Min(P.Z,s.D-P.Z));
+        var next=P+move;
+        if(Invalid(next)){Cross++;next=P;}
         Path+=Vector3.Distance(P,next);P=next;Walk++;
         PathError+=Vector3.DistanceSquared(P,r.P);
         PathDose+=s.Dt*reading.T;SmokeDose+=s.Dt*reading.C;
@@ -128,7 +138,7 @@ static partial class Study
 
     static void Quality(string[] names,bool hybrid)
     {
-        using var summary=Csv("quality","scene,model,meanError,inventoryError,upperError,tempMAE,smokeMAE,velocityMAE,peakSpeed,dirAgree,established,ceiling,far,far90,low90,contrastCutoff,arrival,lower,reverse,ab,ba,energy,mass,net,ledgerJ,ledgerM,wrongFlow,signs,fp,fn,positive,ticks,onset,dose,peak,above,activation,path,pathRms,topTime,cross,pathHeat,pathSmoke,regional,npc,object,visual,transport,div,hash");
+        using var summary=Csv("quality","scene,model,meanError,inventoryError,upperError,tempMAE,smokeMAE,velocityMAE,peakSpeed,dirAgree,established,ceiling,far,far90,low90,contrastCutoff,arrival,lower,reverse,ab,ba,energy,mass,net,ledgerJ,ledgerM,wrongFlow,signs,fp,fn,positive,ticks,onset,dose,peak,above,activation,path,pathRms,topTime,cross,raw,pathHeat,pathSmoke,regional,npc,object,visual,transport,div,hash");
         using var trace=Csv("trace","scene,model,time,width,mean,contrast,top,farLow,B,lower,upperFlow,up,right,down,return,avoid,temp,x,y");
         using var slices=Csv("slices","scene,model,time,x,y,t,c,u,v");
         foreach(string name in names)
@@ -173,7 +183,7 @@ static partial class Study
                 var m=trials[j];var q=scores[j];var r=scores[0];
                 bool motion=m.Kind is not (Kind.Layers or Kind.Floor);
                 string Maybe(double value)=>motion?value.ToString("G10"):"NA";
-                summary.WriteLine($"{name},{m.Kind},{q.Mean},{q.Inventory},{q.Upper},{q.TempError/q.Active},{q.SmokeError/q.Active},{Maybe(q.WindError/q.Active)},{Maybe(q.MaxSpeed)},{Maybe(q.DirMatch/(double)Max(1,q.Dir))},{Maybe(q.Established)},{q.Ceiling},{q.Far},{q.Far90},{q.Floor90},{q.EndContrast},{q.Arrival},{q.Lower},{q.Reverse},{q.Total.Forward},{q.Total.Back},{q.Total.Energy},{q.Total.Mass},{q.Net},{q.EnergyError},{q.MassError},{q.Wrong},{q.Signs},{q.False},{q.Miss},{q.Positive},{q.Count},{q.Onset},{q.Dose},{q.Peak},{q.Above},{q.Activate},{Maybe(q.Path)},{Maybe(Sqrt(q.PathError/Max(1,q.Walk)))},{Maybe(q.TopTime)},{Maybe(q.Cross)},{Maybe(q.PathDose)},{Maybe(q.SmokeDose)},{q.Aggregate},{(q.Positive==0?"NA":q.NPC(r))},{q.Object(r)},{(motion?q.Visual(r):"NA")},{(s.Single?"NA":q.Transport(r))},{m.Div},{m.Grid?.Hash():X16}");
+                summary.WriteLine($"{name},{m.Kind},{q.Mean},{q.Inventory},{q.Upper},{q.TempError/q.Active},{q.SmokeError/q.Active},{Maybe(q.WindError/q.Active)},{Maybe(q.MaxSpeed)},{Maybe(q.DirMatch/(double)Max(1,q.Dir))},{Maybe(q.Established)},{q.Ceiling},{q.Far},{q.Far90},{q.Floor90},{q.EndContrast},{q.Arrival},{q.Lower},{q.Reverse},{q.Total.Forward},{q.Total.Back},{q.Total.Energy},{q.Total.Mass},{q.Net},{q.EnergyError},{q.MassError},{q.Wrong},{q.Signs},{q.False},{q.Miss},{q.Positive},{q.Count},{q.Onset},{q.Dose},{q.Peak},{q.Above},{q.Activate},{Maybe(q.Path)},{Maybe(Sqrt(q.PathError/Max(1,q.Walk)))},{Maybe(q.TopTime)},{Maybe(q.Cross)},{Maybe(q.Raw)},{Maybe(q.PathDose)},{Maybe(q.SmokeDose)},{q.Aggregate},{(q.Positive==0?"NA":q.NPC(r))},{q.Object(r)},{(motion?q.Visual(r):"NA")},{(s.Single?"NA":q.Transport(r))},{m.Div},{m.Grid?.Hash():X16}");
                 Console.WriteLine($"{name} {m.Kind} cutoff {q.EndContrast:F2} far90 {q.Far90:F4} arrivals {q.Arrival:F1} {q.Lower:F1}");
             }
         }
