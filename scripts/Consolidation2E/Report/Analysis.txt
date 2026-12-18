@@ -1,0 +1,108 @@
+using System.IO.Compression;
+/*READERS*/
+bool RangeOk(Result[] a)=>a.Length==0||a.Max(x=>x.ns)<=a.Min(x=>x.ns)*1.2;
+var room=new List<J>();
+var storage=new List<object>();
+var schedule=new List<object>();
+var samples=new List<object>();
+var failed=new HashSet<string>();
+foreach(string row in File.ReadLines(Path.Combine(root,"launches.csv")).Skip(1)){
+    var x=row.Split(',').Select(c=>c.Trim('"')).ToArray();
+    runs.Add(new{worker=x[0],status=x[1],revision=x[3],peak=x[4],privateB=x[5],cpuMs=x[6],seconds=x[7]});
+    if(x[1]!="ok"){errors.Add(x[0]);failed.Add(x[0]);}
+}
+foreach(string file in Directory.GetFiles(root,"*.jsonl",SearchOption.AllDirectories).Order(StringComparer.Ordinal)){
+    var id=Path.GetFileNameWithoutExtension(file);
+    var folder=Path.GetFileName(Path.GetDirectoryName(file));
+    int worker=id[^1]-'0';
+    if(failed.Contains(folder+worker))continue;
+    inputs.Add(Path.GetRelativePath(root,file).Replace('\\','/'));
+    if(folder=="room"){
+        room.AddRange(File.ReadLines(file).Select(x=>JsonSerializer.Deserialize<J>(x)));
+        continue;
+    }
+    Standard(file);
+    var series=new List<double>();var edits=new List<double>();
+    double tick=0;
+    foreach(var line in File.ReadLines(file)){
+        var j=JsonSerializer.Deserialize<J>(line);
+        var kind=Str(j,"kind");
+        if(kind=="host")tick=1000/Num(j,"Frequency");
+        if(folder=="memory"||folder=="ownership")
+        {
+            if(kind is "size" or "lazy" or "history" or "ownership" or "contacts" or "optional" or "releasedGrowth" or "acquisitionHeap")
+                storage.Add(new{family=id[..^1],worker,item=j});
+        }
+        if(kind=="paced"&&j.TryGetProperty("total",out var val)&&val.ValueKind==JsonValueKind.Number)
+            {
+                series.Add(val.GetDouble()*tick);
+                if(Num(j,"i")%16 is 8 or 12 && id.StartsWith("2D") || Num(j,"i")%16 is 0 or 14 && id.StartsWith("2C"))
+                    edits.Add((Num(j,"edit")+Num(j,"step")+Num(j,"pub"))*tick);
+            }
+        if(kind=="paced"&&j.TryGetProperty("updates",out var updates)){
+            string lane=Str(j,"m")+(j.GetProperty("paced").GetBoolean()?"-paced":"");
+            Tails(id[..^1],"60Hz",lane,worker,updates.EnumerateArray().Select(x=>x.GetDouble()*tick).ToArray());
+            Tails(id[..^1],"change",lane,worker,j.GetProperty("latency").EnumerateArray().Select(x=>x.GetDouble()*tick).Where(v=>v>0).ToArray());
+        }
+        if(kind=="sustained"&&j.TryGetProperty("calls",out var c)&&c.ValueKind==JsonValueKind.Array){
+            var calls=c.EnumerateArray().Select(q=>q.GetDouble()*tick).ToArray();
+            Schedule(id[..^1],Str(j,"key"),worker,calls,Num(j,"cpuMs"));
+        }
+    }
+    if(edits.Count>0)Tails(id[..^1],"change","paced",worker,edits.ToArray());
+    if(series.Count>0)Schedule(id[..^1],"paced",worker,series.ToArray(),null);
+}
+void Schedule(string family,string model,int worker,double[] ms,double? cpu){
+    var total=ms.Sum();var seconds=ms.Length/40d;
+    Tails(family,"40Hz",model,worker,ms);
+    schedule.Add(new{family,model,worker,steps=ms.Length,ms=total,perSecond=total/seconds,cpuPerSecond=cpu/seconds,
+        updatesPerSecond=ms.Length*1000/total,hz30=total/seconds/30,hz60=total/seconds/60,hz120=total/seconds/120});
+}
+foreach(var (dir,prefix) in new[]{("transfer","transferTime"),("fire","price")})
+for(int i=1;i<=3;i++){
+    string f=Path.Combine(root,dir,prefix+i+".json");
+    if(File.Exists(f)&&!failed.Contains(dir+i)){Original(f,dir=="fire",i);inputs.Add(dir+"/"+prefix+i+".json");}
+}
+/*SUMMARY*/
+var pairs=new List<Pair>();
+foreach(var a in results.Where(x=>x.noise!=null))
+foreach(var b in results.Where(x=>x.family==a.family&&x.scene==a.scene&&x.op==a.op&&x.model!=a.model&&x.noise!=null)){
+    var delta=a.perWorker.Zip(b.perWorker,(x,y)=>100*(y/x-1)).ToArray();
+    double change=Median(delta),noise=Math.Max(a.noise!.Value,b.noise!.Value);
+    bool primitive=a.op is "random" or "mask" or "class" or "offset" or "count" or "presence" or "miss" or "copy" or "Closest" or "closest" or "any" or "Any" or "read" or "repeat" or "visible" or "cancel" or "publish" or "none" or "same" or "fill" or "editFirst" or "sample" or "address" or "acquire" or "strengthSample" or "rotateSample" or "wind" or "dyadic" || a.op.StartsWith("read") || a.op.StartsWith("from");
+    double floor=Math.Max(Math.Max(a.floor,b.floor),primitive?1:1000);
+    bool enough=Math.Abs(b.ns-a.ns)>=floor;
+    string verdict=!a.stable||!b.stable?"exclude":
+        delta.All(q=>Math.Abs(q)<=10)&&noise<=5?"within":
+        enough&&delta.All(q=>q<0)&&-change>=Math.Max(10,2*noise)?"lower":
+        enough&&delta.All(q=>q>0)&&change>=Math.Max(10,2*noise)?"higher":"open";
+    pairs.Add(new(a.family,a.scene,a.op,a.model,b.model,a.ns,b.ns,change,noise,verdict,
+        a.stable&&b.stable&&delta.All(q=>q>5)&&change>noise));
+}
+Csv("pairs.csv",pairs);
+Csv("phases.csv",room.Where(x=>Str(x,"kind")=="phase").Select(x=>new PhaseRow(
+    (int)Num(x,"worker"),Str(x,"phase"),Num(x,"n"),Num(x,"mean"),Num(x,"p50"),Num(x,"p95"),Num(x,"p99"),
+    Num(x,"max"),Num(x,"cpuPerSecond"),Num(x,"meanSweeps"),Num(x,"maxSweeps"),Num(x,"component"),Num(x,"div"),
+    Num(x,"min"),Num(x,"high"),Num(x,"error"),Num(x,"alloc"))).ToList());
+var trace=Path.Combine(root,"room/trace1.csv.gz");
+if(File.Exists(trace)){
+    using var stream=new StreamReader(new GZipStream(File.OpenRead(trace),CompressionMode.Decompress));
+    stream.ReadLine();
+    while(stream.ReadLine() is string line){
+        var t=line.Split(',');int i=int.Parse(t[0]);
+        if(i<0||i% (i<=600?1:i<=5600?10:100)!=0&&i!=72571)continue;
+        double D(int k)=>double.Parse(t[k]);
+        samples.Add(new{time=i/5d,up=D(6),outward=D(7),down=D(8),back=D(9),plus=D(10),minus=D(11),contrast=D(15)});
+    }
+}
+Save("diagnostics.json",new{facts,stages,inputs,runs,errors});
+Save("ownership.json",storage);
+Save("latency.json",new{times,schedule});
+var data=Save("dashboard.json",new{results=results.Where(x=>!x.model.EndsWith("-dup")),
+    pairs=pairs.Where(x=>x.control is "F0" or "Fine" or "Objects" or "Full" or "Point" or "G0" or "Copy" or "Direct" or "Frozen"),
+    storage,room,samples,schedule,times,runs,errors});
+File.WriteAllText(Path.Combine(dest,"index.html"),File.ReadAllText(args[2]).Replace("/*DATA*/",data));
+Console.WriteLine($"{results.Count} rows / {measurements.Count} workers x cases / {pairs.Count} pairs / {errors.Count} failed runs");
+/*TYPES*/
+record Pair(string family,string scene,string op,string control,string candidate,double baseNs,double newNs,double pct,double noise,string verdict,bool investigate);
+record PhaseRow(int worker,string phase,double n,double mean,double median,double p95,double p99,double max,double cpuPerSecond,double meanSweeps,double maxSweeps,double maxComponent,double divergence,double minC,double maxC,double errorJ,double alloc);

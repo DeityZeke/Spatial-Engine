@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <Target Name="Report" BeforeTargets="BeforeCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File Prepare.ps1" />
+    <ItemGroup><Compile Include="obj/Program.cs" /></ItemGroup>
+  </Target>
+</Project>

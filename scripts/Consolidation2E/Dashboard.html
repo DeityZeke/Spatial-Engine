@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpatialLab · Consolidation 2E</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1823;color:#e9f1f5;font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1360px;margin:auto;padding:3vw}h1{letter-spacing:-.04em;font-size:clamp(28px,4vw,52px);margin:.25em 0 .1em;font-weight:620}h2{font-size:22px}header small{font-weight:700;letter-spacing:.16em;color:#60ddbd}p,small{color:#b1bfce;line-height:1.6}nav{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #3b4b59;margin:30px 0 16px}button,select,input{border:1px solid #42566a;border-radius:6px;background:#172533;padding:10px 15px;color:inherit;font:inherit}button{cursor:pointer}nav button{border:none;border-radius:0;background:transparent;color:#bed1dd;border-bottom:3px solid transparent}button[aria-selected=true]{color:#70f0cc;border-bottom-color:currentColor}button:hover{background:#213141}#filters{display:flex;gap:12px;flex-wrap:wrap}input{min-width:260px;flex:1}section{background:#142331;border:1px solid #344a5a;border-radius:12px;overflow:auto;margin-top:16px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:11px 14px;border-bottom:1px solid #263a4b}th{font-weight:500;color:#abbdce;background:#192d3e;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#1b3040}.lower,.within{color:#6de2bd}.higher,.exclude{color:#ffb788}.open{color:#b8c5d1}#grid{max-height:68vh}.bar{width:17%;min-width:115px}i{display:block;height:7px;border-radius:4px;background:#67c7f5}svg{width:100%;min-width:650px}svg text{fill:#adbfce;font:13px system-ui}figure{margin:18px}b{font-weight:600}.key{display:flex;gap:18px;flex-wrap:wrap}a{color:#7ce5d2}footer{margin-top:24px;color:#91aabb}#choice{max-width:100%}option{color:inherit}#graph:empty{display:none}
+</style>
+<main>
+<header><small>SPATIALLAB &nbsp; / &nbsp; CONSOLIDATION.2E</small>
+<h1>Cost and behavior</h1>
+<p>Scalar CPU · Independent workers · Ryzen 7 7800X3D · .NET 11</p></header>
+<nav id="nav" aria-label="Evidence"></nav>
+<div id="filters"><select id="choice" aria-label="Group"></select><input id="find" type="search" placeholder="Filter rows by model, scene or operation" aria-label="Filter evidence"></div>
+<p id="note"></p><section id="graph"></section><section id="grid"></section>
+<footer>Open the <a href="../../Consolidation.2E.md">research report</a> for service boundaries. <a href="pairs.csv">All comparisons</a> · <a href="workers.csv">Worker data</a> · <a href="reference/Report.md">HeatRoom reproduction</a></footer>
+</main>
+<script>
+const d=/*DATA*/;
+const $=id=>document.getElementById(id),pick=$('choice'),find=$('find')
+const fmt=x=>typeof x!=='number'?x??'—':Math.abs(x)>0&&Math.abs(x)<.001?x.toExponential(2):x.toLocaleString('en-US',{maximumFractionDigits:3})
+const tabs=['Workloads','Changes','Memory','Scheduled work','HeatRoom','Circulation','Launches']
+let active=0
+function setTab(i){
+ active=i;find.value=''
+ $('nav').innerHTML=tabs.map((t,k)=>'<button aria-selected="'+(i===k)+'" onclick="setTab('+k+')">'+t+'</button>').join('')
+ const groups=i===4?['1','2','3']:i===5?['120','1200','14515']:i<3?[...new Set([d.results,d.pairs,d.storage][i].map(x=>x.family))].sort():[]
+ pick.hidden=!groups.length
+ pick.innerHTML=groups.map(t=>'<option value="'+t+'">'+(i===5?'First '+t+' s':i===4?'Worker '+t:t)+'</option>').join('')
+ if(i<2&&groups.includes('2Edense'))pick.value='2Edense'
+ if(i===2)pick.value='2Amemory'
+ draw()
+}
+function table(title,headers,rows,bar=-1){
+ const f=find.value.toLowerCase()
+ rows=rows.filter(r=>r.join(' ').toLowerCase().includes(f))
+ const peak=Math.max(1e-12,...rows.map(r=>Math.abs(r[bar])))
+ $('note').textContent=title+'  ·  '+rows.length+' rows'
+ $('grid').innerHTML='<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+(bar<0?'':'<th>Relative size</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td class="'+(['lower','higher','within','open','exclude'].includes(x)?x:'')+'">'+fmt(x)+'</td>').join('')+(bar<0?'':'<td class="bar"><i style="width:'+100*Math.abs(r[bar])/peak+'%"></i></td>')+'</tr>').join('')+'</tbody></table>'
+}
+function plot(rows,series){
+ const x=t=>80+t/rows.at(-1).time*940
+ const max=Math.max(...rows.flatMap(r=>series.map(s=>Math.abs(r[s[0]]))))*1.05
+ const y=t=>185-t*155/max
+ let lines=''
+ for(let k=-2;k<=2;k++){let n=k*max/2;lines+='<path stroke="#34495a" d="M80 '+y(n)+'H1020"/><text x="8" y="'+(y(n)+5)+'">'+n.toFixed(3)+'</text>'}
+ for(let i=0;i<6;i++){let t=rows.at(-1).time*i/5;lines+='<text x="'+x(t)+'" y="371" text-anchor="middle">'+Math.round(t)+' s</text>'}
+ for(const [key,label,color] of series)lines+='<polyline stroke="'+color+'" fill="none" stroke-width="2.3" points="'+rows.map(r=>x(r.time)+','+y(r[key])).join(' ')+'"/>'
+ $('graph').innerHTML='<figure><div class="key">'+series.map(([key,label,c])=>'<b style="color:'+c+'">'+label+'</b>').join('')+'</div><svg viewBox="0 0 1080 390" role="img" aria-label="Signed circulation speed over time in metres per second">'+lines+'</svg></figure>'
+}
+function draw(){
+ $('graph').innerHTML=''
+ const group=pick.value
+ if(active===0)table('Median across workers. Timings without duplicate controls are descriptive. Compare like services only.',
+ ['Scene','Operation','Model','ns','Min ns','Max ns','B/op','Noise %','Status'],d.results.filter(t=>t.family===group).map(t=>[t.scene,t.op,t.model,t.ns,t.min,t.max,t.bytes,t.noise,t.stable?t.noise==null?'context':'stable':'exclude']),3)
+ if(active===1)table('Paired time change from selected controls. Negative means lower elapsed cost. Numerical screens do not establish service equivalence.',
+ ['Scene','Operation','Control','Candidate','Before ns','After ns','Δ %','Noise %','Screen'],d.pairs.filter(t=>t.family===group).map(t=>[t.scene,t.op,t.control,t.candidate,t.baseNs,t.newNs,t.pct,t.noise,t.verdict]),6)
+ if(active===2){
+ let rows=d.storage.filter(t=>t.family===group).map(({worker,item:x})=>[x.scene||x.choice||x.kind,x.m??x.policy??x.model??x.mode??x.lane??(x.adaptive?"S4":"S3"),worker,x.n??x.count??x.tick??x.held??x.e,x.live??x.heap??x.owner??x.bytes??x.init??x.added,x.reader??x.viewHeap??x.combined??x.after??x.current??x.pub,x.traffic,x.EdgeCapacityBytes??x.reclaimed??x.Capacity])
+ table('Bytes. First column of costs gives live, initial or added heap. Second gives reader, combined, after edit or publication. See ownership.json for exact fields.',
+ ['Case','Model','Worker','N / tick','Live / added','Reader / after','Traffic','Capacity / freed'],rows,4)}
+ if(active===3)table('40 Hz samples. Per-frame costs are amortized. Paced includes a first read and repeated reads.',
+ ['Model','Worker','ms/s','CPU ms/s','updates/s','30 Hz ms','60 Hz ms','120 Hz ms','p99 ms','Max ms'],d.schedule.map(r=>{let t=d.times.find(x=>x.family===r.family&&x.worker===r.worker&&x.model===r.model&&x.scene==='40Hz');return[r.family+" · "+r.model,r.worker,r.perSecond,r.cpuPerSecond,r.updatesPerSecond,r.hz30,r.hz60,r.hz120,t.p99ms,t.maxMs]}),2)
+ if(active===4)table('Step and observation in µs. CPU includes diagnostics. Tails of short phases have limited support.',
+ ['Phase','Ticks','Mean','p50','p95','p99','Max','CPU ms/s','Sweeps','Max m/s','Error J'],d.room.filter(t=>t.worker==group&&t.kind==='phase').map(t=>[t.phase,t.n,t.mean,t.p50,t.p95,t.p99,t.max,t.cpuPerSecond,t.meanSweeps,t.component,t.error]),2)
+ if(active===5){
+ let a=d.samples.filter(r=>r.time<=+group)
+ plot(a,[['up','Updraft · m/s','#ffb26a'],['outward','Ceiling outflow','#ea85a6'],['down','Wall descent','#68bcff'],['back','Floor return','#60dfbf']])
+ table('Positive values follow the proposed loop. The table includes both signs of flow through x = 2 m. Display samples thin out during cooldown.',
+ ['Seconds','Up','Out','Down','Back','+ m³/s','− m³/s','Ceiling − floor K'],a.map(t=>[t.time,t.up,t.outward,t.down,t.back,t.plus,t.minus,t.contrast]))}
+ if(active===6)table('Process peaks are sampled. CPU and elapsed include the host and setup.', ['Worker','Revision','Result','Elapsed s','CPU ms','Peak MiB','Private MiB'],d.runs.map(t=>[t.worker,t.revision.slice(0,7),t.status,+t.seconds,+t.cpuMs,t.peak/1048576,t.privateB/1048576]),3)
+}
+pick.onchange=draw;find.oninput=draw;setTab(0)
+</script></html>
