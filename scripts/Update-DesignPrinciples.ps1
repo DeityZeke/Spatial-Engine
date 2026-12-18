@@ -10,7 +10,7 @@ if($base -ne 70076){throw 'Source layout changed'}
 $md=Get-Content SPATIALLAB_DESIGN_REFERENCE.md -Encoding UTF8 -Raw
 $pages=@()
 $number=0
-foreach($sectionId in 1,2,4,5,6){
+foreach($sectionId in 1,2,4,5,6,7,8){
 $number++
 $heading=[regex]::Match($md,"(?m)^### 6\.2\.$sectionId ([^\r\n]+)").Groups[1].Value
 if(!$heading){throw 'Missing page heading'}
@@ -25,7 +25,7 @@ function Add-PageText([int]$Y,[int]$Size,[string]$Font,[string]$Color,[string]$V
 }
 $navy='0.08 0.17 0.25'
 $teal='0.03 0.39 0.42'
-Add-PageText 739 10 B $teal 'SPATIALLAB     /     DESIGN PRINCIPLES                                     17 DEC 2026'
+Add-PageText 739 10 B $teal 'SPATIALLAB     /     DESIGN PRINCIPLES                                     18 DEC 2026'
 Add-PageText 704 24 B $navy $heading
 $y=667
 foreach($part in $parts){
@@ -44,7 +44,7 @@ foreach($part in $parts){
     $y-=23
 }
 if($y -lt 33){throw 'Page overflow'}
-Add-PageText 32 9 R $teal "SpatialLab    /    Design reference 1.16    /    Extended edition                                                    1$number"
+Add-PageText 32 9 R $teal "SpatialLab    /    Design reference 1.18    /    Extended edition                                                    1$number"
 $pages+=$content.ToString().Replace([string][char]13,'')
 }
 $stream=$pages[0]
@@ -54,7 +54,7 @@ function Add-PdfRecord([int]$Id,[string]$Data) {
     $offset[$Id]=$base+$append.Length
     [void]$append.Append("$Id 0 obj`n$Data`nendobj`n")
 }
-$ids=@(7,16,18,20,24,27,31,34,37,40,73,77,79,81,83)
+$ids=@(7,16,18,20,24,27,31,34,37,40,73,77,79,81,83,85,87)
 $kids=($ids|ForEach-Object {"$_ 0 R"}) -join ' '
 Add-PdfRecord 62 "<< /Type /Pages /Count $($ids.Count) /Kids [$kids] >>"
 Add-PdfRecord 75 '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'
@@ -67,9 +67,9 @@ for($i=0;$i -lt $pages.Count;$i++){
 }
 $xref=$base+$append.Length
 [void]$append.Append("xref`n62 1`n")
-foreach($i in (@(62)+(73..84))){
-    if($i -eq 73){[void]$append.Append("73 12`n")}
+foreach($i in (@(62)+(73..88))){
+    if($i -eq 73){[void]$append.Append("73 16`n")}
     [void]$append.Append($offset[$i].ToString('D10')+" 00000 n `n")
 }
-[void]$append.Append("trailer`n<< /Size 85 /Root 49 0 R /Prev 68400 >>`nstartxref`n$xref`n%%EOF`n")
+[void]$append.Append("trailer`n<< /Size 89 /Root 49 0 R /Prev 68400 >>`nstartxref`n$xref`n%%EOF`n")
 [IO.File]::WriteAllBytes((Join-Path $PWD 'SpatialLab-Design-Principles.pdf'),[byte[]]($bytes[0..($base-1)]+$enc.GetBytes($append.ToString())))

@@ -1,8 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.17 · 2026-12-18
+**Revision:** 1.18 · 2026-12-18
 
-**Status** · Maintained principles through [Consolidation.2E](docs/Consolidation.2E.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
+**Status** · Maintained principles through [Consolidation.2F](docs/Consolidation.2F.md). Compact remains installed. [Sorted adaptive L2](docs/Consolidation.1F-Decision.md) is the accepted ordinary experimental foundation. Keep Path C independent.
 
 **Evidence boundary.** The [2E review](docs/Consolidation.2E-Decision.md) reconfirms the [principles audit](docs/Consolidation.2D-Principles.md). Compare equivalent services, including publication age, retained readers and complete update spikes. Geometry reuse, sparse support and immutable pages have bounded demonstrations. Direct and fixed alternatives remain controls. A storage crossover depends on the workload. Separate physical observables such as onset of circulation and arrival of heat. [Future thermal hypotheses](docs/THERMAL_REVISIT.md) remain untested.
 
@@ -384,7 +384,51 @@ These principles supply page 14. See the [thermal region proposal](docs/THERMAL_
 
 **Charge every loss.** Separate physical loss, boundary export, cessation of input, roundoff and intentional removal. Track deferred and conservatively aggregated quantities as retained information. Declare approximation bounds. A display threshold cannot erase authority.
 
-These principles supply page 15. The first ten pages retain the original edition’s numbering and date. The five appended pages are generated from sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.6.
+These principles supply page 15.
+
+### 6.2.7 Sufficient detail and shared authority
+
+**One identity, many roles.** A PointID denotes a bounded volume at its logical depth. It can be an address, parent, child or consumer voxel and inherit information without a stored node. A microvoxel interpretation is optional.
+
+**Largest sufficient representation.** Begin with the largest unit preserving the required service. Refine only where needed. Condense again when fidelity allows, even above the initial operating resolution. Keep logical addressing and future edits valid.
+
+**Share nonzero information.** A thousand locations may share one authoritative solid, temperature, wind band, accumulated layer or reservoir. Apply a common operation once where valid. Preserve quantity, weights and exceptions through every split and merge.
+
+**Variation drives detail.** A full region can be uniform. One opening in an empty region can determine transport. Equal occupancy can require different storage. Compare actual distributions, operations and fidelity.
+
+**Choose each axis.** Cubes, rectangular cells, horizontal slabs, vertical columns, thin boundaries, altitude bands and arbitrary bounded supports are valid designs. A particular reader may accept only aligned cubes.
+
+**Prepare the receiver.** Before averaging an incoming front, source or boundary transfer into a coarse volume, check for lost detail. Refine its receiving support first if needed. Test peak, arrival and conserved total separately.
+
+**Independent scales.** A four-meter air cell may influence many quarter-meter heat cells. Heat may affect the coarser air owner. Declare samples, overlap weights, shared faces, contacts and observation times. Balance transfers exactly where required.
+
+**Declare what is known.** Empty, zero and inherited can be known. Unavailable data may leave an answer unresolved. Invalidated, stale, disabled and absent providers have different meanings. Storage absence alone proves none of them.
+
+These principles supply page 16.
+
+### 6.2.8 Sources, time and fidelity
+
+**Register effects independently.** A torch may register with heat, light and smoke. Removing it stops future input. Keep accumulated heat and suspended mass until transport, losses or explicit removal account for them.
+
+**Advance by operation.** A steady layer can pass mass through its boundary. A cooling body can be motionless. Distinguish resident, populated, changing and active. Prove safe sleep per operation and preserve a wake path for new inputs.
+
+**Allow analytical authority.** A rule may define a wind profile, rotating influence, distance falloff or fill level. Advance predictable temperature or dissipation over elapsed time only within the law's validity interval. Split at events.
+
+**Separate clocks.** Separate time, advancement, geometry events, source updates, publication, sampling, retention and rendering. Synchronize regional clocks when interaction requires it. Define freshness and account for delayed work.
+
+**Respect travel time.** Proposed connected reservoirs may share interior inventory, changing capacity, inlets, outlets and local detail. Preserve split, merge and re-expansion. Reject instantaneous mixing if gradients or propagation matter.
+
+**Distinguish motion.** A translated domain, transported inventory and moving influence are different. A vehicle or ship may carry a local frame. Moving containers and moving simulations remain proposals pending boundary and history tests.
+
+**Test each promise.** Require structural correctness and the agreed conservation laws. Check numerical error, behavioral fidelity, presentation and computational cost independently. Believable gameplay can justify simpler physical models.
+
+**Measure the whole path.** Include conversion, acquisition, contacts, sampling, edits, reconciliation and held views. Compare competent simple alternatives. Switching between dense, sparse, shared or procedural forms also needs repeated transition, stability and peak ownership tests.
+
+These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.8 supply the seven appended pages.
+
+The principles define design choices. [Demonstrated capabilities and limits](docs/Consolidation.2F-Inventory.md) are implementation-specific. Predictive receiving refinement, immutable page sharing and anisotropic layers have bounded experimental evidence. The [research index](docs/RESEARCH.md) distinguishes future models.
+
+**Design inspirations.** Teardown suggests fine destructible geometry and moving constructions. Space Engineers suggests large independent frames. Minecraft and its modifications suggest simple interactions, connected inventories and custom containers. Valheim suggests readable smoke, warmth, shelter and weather. Tears of the Kingdom suggests emergent wind, elevation, heat and material interactions. SimCity and GlassBox suggest route-based aggregate movement. Physical simulations provide behavioral controls. These are desired classes of experience for convincing, persistent interactions at game scale.
 
 ### 6.3 Share mechanisms after demonstrated need
 
