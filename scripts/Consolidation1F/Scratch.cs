@@ -26,6 +26,12 @@ static partial class Program
     static void Register(string id){
         switch(id){
             case "checks":Verify();break;
+            case "mutate":Mutate();break;
+            case "memory":Memory();break;
+            case "history":History();break;
+            case "steady":Steady();break;
+            case "lifetime":Lifetime();break;
+            case "rays":Rays();break;
             case "lookup":Lookup();break;
             case "queries":Queries();break;
             case "scratch":Scratch();break;
