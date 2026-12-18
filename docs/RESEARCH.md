@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.0** · [Measurements](EF.0.md) · [Responsibility matrix and research sequence](EF.0-Architecture.md) · [Study code](../experiments/Environmental.Foundation/README.md). The proposed EF.1 paired-room test is ready for scope review. Reject coarse exchange if it loses counterflow, temperature ordering, arrival or conserved quantities. General infrastructure remains deferred.
+
 This is the maintained question index. The [roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md) carries sequencing and detailed constraints. [Service registry](Consolidation.2F-Inventory.md) names current code and [performance](PERFORMANCE.md) gives measured costs. Links below lead to existing proposals or the closest evidence. Where only a concept exists, the proposed controls are starting points. No row authorizes implementation.
 
 **Ready** means a scoped proposal can be reviewed. **Deferred** means no active work. **Blocked** names missing evidence or prerequisites. Rejection applies only to the specified contract. Each last column states a result that would rule out the proposed approach.

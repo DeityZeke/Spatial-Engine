@@ -1,5 +1,9 @@
 # Future SpatialLab research
 
+## Environmental.Foundation
+
+[EF.0](../docs/EF.0.md) reached review. [Proposed sequence](../docs/EF.0-Architecture.md#proposed-sequence-subject-to-review) starts with one coupled opening and measured return circulation. No automatic EF.1. Defer shared data plumbing until two independent clients demonstrate a need. Preserve the [visualization concept](../docs/EF.0-Architecture.md#resolution-diagnostics-and-the-next-decision), [measured plots and membership sketch](../docs/evidence/ef.0/visual.html), the asymmetric stored-pipe test and the independent water branch. Later investigate transient wakes, mismatched scalar resolutions, connected pressure wake costs and held-reader overhead before a workshop comparison.
+
 [Consolidation closed at 2F](../docs/Consolidation.2F.md). Use the [master research index](../docs/RESEARCH.md) to locate proposals, evidence, prerequisites and rejection conditions. Domain composition, structural physics, query-driven spatial computing and hierarchical rendering remain longer-term research. The handoff records checkpoint boundaries. [Current handoff](HANDOFF.md#next-development-sequence) · [Original moving domains proposal](../SPATIAL_ENGINE_PROJECT_PROPOSAL_v0.5.md#62-construction-in-moving-domains-future-consumer)
 
 ## Immediate sequence

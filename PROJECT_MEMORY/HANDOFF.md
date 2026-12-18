@@ -1,12 +1,18 @@
 # SpatialLab · current handoff
 
-18 December 2026 · **[Regression.1](../docs/Regression.1.md) complete for independent review.** Consolidation.2F accepted and closed. No migration, new physics, cleanup campaign or push is authorized.
+18 December 2026 · **[Environmental.Foundation.0](../docs/EF.0.md) complete for independent review.** Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.1 or push.
+
+## Environmental foundation
+
+[Results and controls](../docs/EF.0.md) · [Ownership and future gates](../docs/EF.0-Architecture.md) · [Interactive comparisons](../docs/evidence/ef.0/visual.html) · [Reproduction](../experiments/Environmental.Foundation/README.md). Plan db05d60, models 2dcec8b, six workers 080ac02. The isolated experiment reuses the existing HeatRoom reference, Carrier and Compact wind fixture. Shared passive tracer cost 2.6–3.1% extra default elapsed. It descended on the cooler side. The four-box alternative missed the sign of stratification. The ventilation overlay prescribes flux for tracer only. No coupled door result. Keep independent inventories, opposing gross flows and stored bridge state. The layout and runtime rankings depend on density and tiering.
 
 ## Smoke regression control
 
 The shared transfer added in c09383c produced a separate per-face call in the original 1B configuration. Repair aa931e1 preserves shared logic, requests inlining, and restores 1,024-second C3 advancement to 8.171 s versus historical 8.195 s. The 2F 13.217 s median includes an unstable series. Under normal tiering the repair and 2F were effectively tied with a cold-start penalty for the repair. Use [both configurations](../scripts/Regression1/README.md) and hold original and 2F controls fixed through any migration. Full remains default. Patch cleared repeated openings and retained twice the edge capacity. Workshop savings remain unconfirmed. [Decision](../docs/Regression.1-Decision.md).
 
 ## Next development sequence
+
+Environmental research takes priority if separately authorized. Proposed EF.1 compares connected detailed, two-branch and layered thermal and tracer response across one opening with closure and reversal. Require actual pressure, energy and mass response together. See [decision gates](../docs/EF.0-Architecture.md#proposed-sequence-subject-to-review). Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 
