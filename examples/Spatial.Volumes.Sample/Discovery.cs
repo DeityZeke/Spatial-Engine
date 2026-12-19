@@ -44,11 +44,11 @@ internal sealed class Discovery(StreamWriter output)
             throw new InvalidOperationException("Worker exceeded limit.");
     }
 
-    public void Run(bool historical)
+    public void Run(bool historical, bool rehearsal = false)
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         output.WriteLine("fixture,volumes,links,degree,channels,operation,history,repeats,ns,allocatedBytes,gen0,copiedRecords,logicalBytes,extraHistoryBytes,checksum");
-        foreach (int n in new[] { 1, 16, 100, 1000, 10000, 100000 })
+        foreach (int n in rehearsal ? new[] { 16, 100, 1000 } : new[] { 1, 16, 100, 1000, 10000, 100000 })
         {
             const string tag = "boxes";
             static Box Cell(int i) => new(4L * i, -2, -1, 4L * i + 2, 2, 1);
@@ -60,7 +60,17 @@ internal sealed class Discovery(StreamWriter output)
             }
 
             int builds = Math.Clamp(50000 / n, 3, 1000);
-            if (n == 1) Measure(tag, n, "firstBuild", 1, () => Build().Revision, cold: true);
+            if (n == 1)
+            {
+                Measure(tag, n, "firstBuild", 1, () => Build().Revision, cold: true);
+                // Let ordinary tiering settle before comparing the early, small fixtures.
+                using var discard = new StreamWriter(Stream.Null);
+                for (int i = 0; i < 3; i++)
+                {
+                    new Discovery(discard).Run(historical, true);
+                    Thread.Sleep(150);
+                }
+            }
             Measure(tag, n, "registerPublish", builds, () => Build().Revision, copies: n);
             var view = Build();
             var ids = new VolumeId[1];
@@ -117,7 +127,7 @@ internal sealed class Discovery(StreamWriter output)
             Measure(tag, n, "cell", 100000, () => Probe(lookup, probes[cursor++ & 255]));
             foreach (int volume in new[] { 1, 16, 256 })
             {
-                int batches = Math.Clamp(calls / volume, 3, builds);
+                int batches = Math.Clamp(calls / volume, 8, Math.Max(8, builds));
                 long Batch(bool useCells)
                 {
                     var cells = useCells ? Prepare() : null;

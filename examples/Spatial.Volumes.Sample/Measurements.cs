@@ -14,6 +14,13 @@ internal static class Measurements
         Console.WriteLine($"Port {Unsafe.SizeOf<Port>()}, Connection {Unsafe.SizeOf<Connection>()}, " +
             $"PortChannel {Unsafe.SizeOf<PortChannel>()}, Pathway {Unsafe.SizeOf<Pathway>()}");
         bench.Run(false);
+        using var discard = new StreamWriter(Stream.Null);
+        for (int i = 0; i < 3; i++)
+        {
+            Graph(new Discovery(discard), "chain", 128, 1);
+            Graph(new Discovery(discard), "sparse", 128, 8);
+            Thread.Sleep(150);
+        }
         foreach (int n in new[] { 16, 1024, 16384 })
         {
             foreach (var name in new[] { "empty", "chain", "cycle", "hub", "parallel", "sparse" })
@@ -85,7 +92,7 @@ internal static class Measurements
         int links = view.Connections.Length;
         long backing = Backing(view);
         int copies = n + view.Ports.Length + links;
-        int iterations = Math.Clamp(10000 / n, 3, 128);
+        int iterations = Math.Clamp(10000 / n, 5, 128);
         void Measure(string op, int runs, Func<long> action, int copied = 0, long retained = 0, int history = 0) =>
             bench.Measure(name, n, op, runs, action, links, degree, name == "empty" ? 0 : channels, copied, backing, retained, history);
 
@@ -126,7 +133,7 @@ internal static class Measurements
         }
         Measure("toggle", 5000, Toggle);
         world.Publish();
-        int edits = Math.Clamp(120000 / n, 12, 512);
+        int edits = Math.Clamp(120000 / n, 32, 512);
         foreach (int count in new[] { 0, 1, 8 })
         {
             VolumeView[] held = new VolumeView[count];
