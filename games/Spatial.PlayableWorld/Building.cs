@@ -62,7 +62,7 @@ internal sealed partial class Building
         return (low,high);
     }
     public float BaseY(Piece p)=>Footprint(p).High+(Plinth(p.Kind)?.18f:0);
-    bool TerrainRoot(Piece p)
+    internal bool TerrainRoot(Piece p)
     {
         if(Plinth(p.Kind))return true; // checked during placement and load
         if(p.Kind is Fence or Steps)return Abs(p.P.Y-Ground(p.P))<.002f;
@@ -100,8 +100,7 @@ internal sealed partial class Building
         // removing one owner or changing a hinge cannot erase another owner.
         foreach(var b in m.Parts)
         {
-            var lo=(Vector3I)(b.Bounds.Position*2+One*.0001f).Floor();
-            var hi=(Vector3I)(b.Bounds.End*2-One*.0001f).Ceil();
+            var (lo,hi)=Coverage(b);
             for(int x=lo.X;x<hi.X;x++)for(int y=lo.Y;y<hi.Y;y++)for(int z=lo.Z;z<hi.Z;z++)
             {
                 var key=new GridPoint(x,y,z);
@@ -249,40 +248,67 @@ internal sealed partial class Building
         return "";
     }
 
-    static bool Carries(Part k)=>Deck(k)||Upright(k)||Bar(k)||Slope(k)||Tower(k)||
+    internal static bool Carries(Part k)=>Deck(k)||Upright(k)||Bar(k)||Slope(k)||Tower(k)||
         k is HalfWall or NarrowWall or Stairs or Retaining or UpperBay or CellarFlight or Chimney or TowerFoot;
+    // A frame needs both studs and a header. Other legal contacts supply all required bits.
+    static int SupportBits(Member m,Member n)
+    {
+        var p=m.Data;var q=n.Data;
+        if(q.Id==p.Id)return 0;
+        if(p.Leaf)return Pair(p,q)?7:0;
+        if(Infill(p.Kind)||p.Kind==Brace)
+        {
+            if(q.Kind==Stud)
+            {
+                if(Match(q,p.Offset(Stud,-1,0,0),false))return 1;
+                if(Match(q,p.Offset(Stud,1,0,0),false))return 2;
+            }
+            return q.Kind==Beam&&Match(q,p.Offset(Beam,0,2.4f,0),false)&&q.Angle%1800==p.Angle%1800?4:0;
+        }
+        if(!Carries(q.Kind)||!m.Touches(n,.014f))return 0;
+        if(Deck(p.Kind)&&Deck(q.Kind))return 7;
+        if(Deck(p.Kind)&&q.Kind==Stairs&&Abs(m.Bounds.End.Y-n.Bounds.End.Y)<.014f)return 7;
+        if(p.Kind==Ridge&&!Slope(q.Kind)||Upright(p.Kind)&&Slope(q.Kind))return 0;
+        if(Slope(p.Kind)&&q.Kind==UpperBay&&Abs(q.P.Y+1.3f-p.P.Y-.45f)<.01f)return 7;
+        return n.Bounds.End.Y<=m.Bounds.Position.Y+.05f||Bar(p.Kind)&&Bar(q.Kind)||
+            Slope(p.Kind)&&Slope(q.Kind)||p.Kind is Stairs or CellarFlight&&Deck(q.Kind)?7:0;
+    }
+
     bool Supports(Member m,List<Member> neighbors,HashSet<int>? grounded=null)
     {
-        Piece p=m.Data;
-        if(TerrainRoot(p))return true;
+        if(TerrainRoot(m.Data))return true;
         int frame=0;
         foreach(var n in neighbors)
         {
-            var q=n.Data;
-            if(q.Id==p.Id||grounded!=null&&!grounded.Contains(q.Id))continue;
-            if(p.Leaf){if(Pair(p,q))return true;continue;}
-            if(Infill(p.Kind)||p.Kind==Brace)
-            {
-                if(q.Kind==Stud)
-                {
-                    if(Match(q,p.Offset(Stud,-1,0,0),false))frame|=1;
-                    if(Match(q,p.Offset(Stud,1,0,0),false))frame|=2;
-                }
-                if(q.Kind==Beam&&Match(q,p.Offset(Beam,0,2.4f,0),false)&&q.Angle%1800==p.Angle%1800)frame|=4;
-                if(frame==7)return true;
-                continue;
-            }
-            if(!Carries(q.Kind)||!m.Touches(n,.014f))continue;
-            if(Deck(p.Kind)&&Deck(q.Kind))return true;
-            if(Deck(p.Kind)&&q.Kind==Stairs&&Abs(m.Bounds.End.Y-n.Bounds.End.Y)<.014f)return true;
-            if(p.Kind==Ridge&&!Slope(q.Kind))continue;
-            if(Upright(p.Kind)&&Slope(q.Kind))continue;
-            if(Slope(p.Kind)&&q.Kind==UpperBay&&Abs(q.P.Y+1.3f-p.P.Y-.45f)<.01f)return true;
-            if(n.Bounds.End.Y<=m.Bounds.Position.Y+.05f||Bar(p.Kind)&&Bar(q.Kind)||
-                Slope(p.Kind)&&Slope(q.Kind)||p.Kind is Stairs or CellarFlight&&Deck(q.Kind))return true;
+            if(grounded!=null&&!grounded.Contains(n.Data.Id))continue;
+            frame|=SupportBits(m,n);
+            if(frame==7)return true;
         }
         return false;
     }
+
+    internal void Contacts(Member target,List<Member> supports,List<Member> dependents)
+    {
+        supports.Clear();dependents.Clear();
+        Nearby(target.Data.P,9,around);
+        bool grounded=TerrainRoot(target.Data);
+        foreach(var n in around)
+        {
+            if(!grounded&&SupportBits(target,n)!=0)supports.Add(n);
+            if(SupportBits(n,target)!=0&&!TerrainRoot(n.Data))dependents.Add(n);
+        }
+    }
+
+    static (Vector3I,Vector3I) Coverage(Solid b)=>
+        ((Vector3I)(b.Bounds.Position*2+One*.0001f).Floor(),(Vector3I)(b.Bounds.End*2-One*.0001f).Ceil());
+
+    internal int Contributions(GridPoint cell)=>counts.GetValueOrDefault(cell);
+    internal static bool Contributes(Solid b,GridPoint c)
+    {
+        var (lo,hi)=Coverage(b);
+        return c.X>=lo.X&&c.Y>=lo.Y&&c.Z>=lo.Z&&c.X<hi.X&&c.Y<hi.Y&&c.Z<hi.Z;
+    }
+
     static string Missing(Part k)=>Infill(k)||k==Brace?"Needs two 2.4 m posts and a header":
         FloorPanel(k)?"Rest the floor on gentle terrain or connect it to a support":
         k is Door or Shutter or Casement?"Aim at a matching frame":"Needs a grounded support";

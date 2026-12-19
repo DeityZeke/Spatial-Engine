@@ -78,7 +78,9 @@ public partial class Island : Node3D
         {
             string path=mode==""?ProjectSettings.GlobalizePath("user://windward.bin"):
                 Path.Combine(output,"exercise.bin");
-            bench=new Workbench(this,motor,orbit.Camera,island,path,mode is "" or "buildVillage");
+            bool inspect=mode==""||mode.StartsWith("buildSurvey",StringComparison.Ordinal);
+            bench=new Workbench(this,motor,orbit.Camera,island,path,inspect||mode=="buildVillage");
+            if(inspect)bench.EnableMap();
             if(mode=="buildChecks")
             {
                 try{BuildChecks();GetTree().Quit();}

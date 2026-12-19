@@ -16,6 +16,8 @@ internal sealed class Workbench
     readonly Landscape land;
     readonly string path;
     public readonly Yard View;
+    public SurveyMap? Map {get;private set;}
+    public void EnableMap()=>Map=new(World,path,!blocked);
     public readonly Joinery Tool=new();
     public Building World{get;private set;}
     public bool Active{get;private set;}
@@ -124,8 +126,14 @@ internal sealed class Workbench
     public void Save(bool force=false)
     {
         if(blocked){if(force)Tell("Original file protected · F10 twice to start fresh");return;}
-        if(!force&&!World.Dirty)return;
-        try{World.Save(path);if(force)Tell("Saved   ·   "+World.Pieces.Count+" pieces");}
+        bool write=force||World.Dirty;
+        if(!write&&Map?.Dirty!=true)return;
+        try
+        {
+            if(write)World.Save(path);
+            Map?.Save(path,write);
+            if(force)Tell(Map?.Dirty==true?"Construction saved · inspection save failed":"Saved   ·   "+World.Pieces.Count+" pieces");
+        }
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){Tell("Save failed · "+e.Message,6);}
     }
     bool restoreSettlement;
@@ -141,13 +149,17 @@ internal sealed class Workbench
         confirm=0;
         try
         {
-            if(!blocked)World.Save(path);
-            if(File.Exists(path))File.Copy(path,path+"."+DateTime.UtcNow.Ticks);
+            if(!blocked){World.Save(path);Map?.Save(path,true);}
+            var archive=path+"."+DateTime.UtcNow.Ticks;
+            if(File.Exists(path))File.Copy(path,archive);
+            if(Map!=null&&File.Exists(path+".inspection.json"))
+                File.Copy(path+".inspection.json",archive+".inspection.json");
             var next=settlement?Settlement.New(land):new Building(land);
             next.Save(path);
             View.Clear();World=next;blocked=false;Tool.Origin=null;Target=0;previous=null;
             World.Refresh=View.Refresh;
             View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
+            if(Map!=null){Map.Detach();Map=new(World,path,false);Map.Save(path,true);}
             if(settlement)motor.Place(Motor.Spawn);
             Tell(settlement?"Settlement restored · prior file archived":"Construction cleared · prior file archived");
         }
