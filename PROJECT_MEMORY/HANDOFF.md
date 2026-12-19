@@ -2,7 +2,7 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.3B](../docs/EF.3B.md) complete for independent review.** EF.0 through EF.3A accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.3C or push.
+18 December 2026 · **[EF.3C](../docs/EF.3C.md) complete for independent review.** EF.0 through EF.3B accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.3D or push.
 
 ## PlayableWorld
 
@@ -15,6 +15,8 @@ Construction authority e22b6b0, gameplay 71fd21f, rendered verification fc96673.
 Keep the 90 Hz motor independent of the interpolated model, yaw and camera anchor. Avoid applying a second interpolation pass. F2 reports root motion, F3 separates cadence from movement. Left click outside Build layers alternating punches on locomotion. F6 freezes the view for lighting edits. F7 temporarily restores the original look. Tab hides the panel. Three local slots live in atmosphere.cfg separately from trail.cfg. Verify.ps1 -Polish retains historical speeds for timed route controls. PW.0F spatial lighting and environmental solver work remain separate.
 
 ## Environmental foundation
+
+[EF.3C reproduction](../experiments/Environmental.MovementReuse/README.md) · [Movement and transport comparisons](../docs/evidence/ef.3c/visual.html). Plan c6d8d0f, measured code a4bc168, evidence badd348. Guarded reuse took 43–44 ms versus 180–191 ms full in 32 rooms, with 808 m³ still transported. Prepared directed weights took 38–40 ms and shared one plan across compatible passive channels. Signed face volumes alone offered no repeatable gain. The seeded plug was exact. From-rest reuse met finite gates but accumulated 2.94e−7 m³ error over 10,000 steps. Keep global driver invalidation and reconvergence. Churn erased gains. Nonlinear guarded fallback matched exactly, while a stale heated field missed by 10.05 K. All 133 linear runs, 231 channel records, six feedback comparisons and four timing workers verified, including expected negative controls. Release build, 176 test groups and integration passed.
 
 [EF.3B reproduction](../experiments/Environmental.ThroughFlow/README.md) · [Pulse replay](../docs/evidence/ef.3b/visual.html). Plan fce8fcb, measured code 1962f8e, evidence b091ac5. All 26 scenes passed. Pressure-driven shared projection with linear drag and passive tracer omits EF.3A nonlinear prediction and thermal feedback. Constant 2 m³/s, 32 rooms, mean 128 s, first 0.1% at 99.2 s from numerical diffusion. Exactly matched live fields with 1, 4 and 16 owners on the same 32 m duct. Aperture strongly changed throughput with little change in recurring iteration counts. The smallest gap delivered only 43.25% before cutoff. Remote pressure coupling persisted despite small local residuals. Worker 0 spent 131.78 ms projecting including 45.30 ms solving, plus 39.13 ms transporting over 2,020 steps. Full observation copies raised allocations from 373 kB to 10.18 MB in the 16-room replay. Archive verification, 176 test groups and integration passed.
 
@@ -50,7 +52,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Stop for EF.3B review. Prioritize conditional EF.3C stable movement-field reuse with transport kept live. Require global checks before considering selective interior corrections. Weak coupling remains conditional. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+Stop for EF.3C review. Prefer EF.4 shared volume ownership and connections next. Reserve EF.3D selective interior correction and weak coupling for demonstrated remaining consumer costs with global verification. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

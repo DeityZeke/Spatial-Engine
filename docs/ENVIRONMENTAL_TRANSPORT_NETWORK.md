@@ -10,6 +10,10 @@ Identify the physical owner of each quantity through edits. A finite bridge can 
 
 ## Coordination and persistence
 
+[EF.3C](EF.3C.md) separates eight kinds of activity. Structure, movement-field calculation, transport, composition, sources, observation, publication and presentation may have different wake conditions. For each connected solve identify what changes geometry, boundary conditions, external forces and material response. Retain movement only with sufficient evidence of continued validity. For each prepared transfer operation also validate the exact movement revision, dt, receiving capacity and channel law. A source can be passive for pressure while requiring immediate scalar work. Heat that influences buoyancy belongs on the movement dependency path.
+
+In a future wind experiment compare analytical shelter, deflection, edge acceleration and downstream recovery with prepared observations and resolved fields under common sampling and quality requirements. Test adding a second wall, changing prevailing wind and removing either wall. Preserve independent object identity and invalidate interacting effects together where necessary. Grass, particles, smoke and turbine output can remain active while the influencing field stays fixed. Turbine extraction or other feedback that changes the field requires its own validity rule.
+
 **Consumer presence, observation preparation and presentation changes should not independently alter authoritative physical behaviour, except through explicitly defined and accepted simulation policies.** Repeated averaging moved a 90 s front to 63 s in [EF.2H](EF.2H.md). Walking into and out of view must not silently perform a destructive restart.
 
 Separate four decisions. Storage chooses the encoding. Simulation evolves quantities over elapsed time. Observation prepares answers for consumers. Coordination chooses which owners must participate in a shared calculation. In [EF.3A](EF.3A.md), changing a pressure group left the room stores in place.
