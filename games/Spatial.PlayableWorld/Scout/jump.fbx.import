@@ -3,19 +3,21 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cq2g3u6tw410c"
-path="res://.godot/imported/walking.fbx-e5b171338dea7b67561c9898d4e7957e.scn"
+uid="uid://cej7xkejhq0jt"
+path="res://.godot/imported/jump.fbx-f40eef7578e0ede6d76b79e9bf6ee7c2.scn"
 
 [deps]
 
-source_file="res://Client.Godot/_Prefabs/Mobiles/y_bot/walking.fbx"
-dest_files=["res://.godot/imported/walking.fbx-e5b171338dea7b67561c9898d4e7957e.scn"]
+source_file="res://Scout/jump.fbx"
+dest_files=["res://.godot/imported/jump.fbx-f40eef7578e0ede6d76b79e9bf6ee7c2.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
