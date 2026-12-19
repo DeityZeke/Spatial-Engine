@@ -42,19 +42,17 @@ internal sealed class Workbench
     long revision=-1;
     Vector3 lastFeet;
     bool lastAllowed;
+    readonly StyleBoxFlat hot=new(){BgColor=new("efba64"),CornerRadiusTopLeft=10,CornerRadiusTopRight=10,
+        CornerRadiusBottomLeft=10,CornerRadiusBottomRight=10,ContentMarginLeft=14,ContentMarginRight=14,ContentMarginTop=9,ContentMarginBottom=9};
+    readonly record struct Status(Part Kind,Stock Material,int Grid,bool Snap,bool Joined,int Choices,
+        bool Local,int Angle,int Step,Framing Mode,Vector3 Offset,Piece Target,bool Interact,string Reason,Vector2 Size);
+    Status? lastStatus;
+    int lastSlot=-1;
 
     public Workbench(Node3D owner,Motor player,Camera3D cam,Landscape terrain,string file,bool demo)
     {
         root=owner;motor=player;camera=cam;land=terrain;path=file;View=new(owner);
         owner.AddChild(hud);
-        static void Style(Label l,int size,string color)
-        {
-            l.AddThemeFontSizeOverride("font_size",size);
-            l.AddThemeColorOverride("font_color",new(color));
-            l.AddThemeStyleboxOverride("normal",new StyleBoxFlat{BgColor=new("102334ee"),
-                CornerRadiusTopLeft=10,CornerRadiusTopRight=10,CornerRadiusBottomLeft=10,CornerRadiusBottomRight=10,
-                ContentMarginLeft=14,ContentMarginRight=14,ContentMarginTop=9,ContentMarginBottom=9});
-        }
         Style(panel,18,"fff0cb");Style(hint,20,"fff0cb");Style(notice,20,"ffd381");
         foreach(var node in new Control[]{panel,hint,notice,cross,bar})
         {
@@ -65,7 +63,7 @@ internal sealed class Workbench
         bar.AddThemeConstantOverride("separation",6);
         for(int i=0;i<slots.Length;i++)
         {
-            slots[i]=new();Style(slots[i],17,"fff0cb");bar.AddChild(slots[i]);
+            slots[i]=new();Style(slots[i],18,"fff0cb");bar.AddChild(slots[i]);
         }
         for(int i=0;i<ghost.Length;i++)
         {
@@ -78,7 +76,7 @@ internal sealed class Workbench
         try
         {
             if(File.Exists(path))World=Building.Load(path,land);
-            else if(demo)Cottage(World);
+            else if(demo)Cottage(World,-4);
         }
         catch(Exception ex) when(ex is IOException or InvalidDataException or UnauthorizedAccessException)
         {
@@ -92,11 +90,19 @@ internal sealed class Workbench
         View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
         if(demo&&!blocked)Tell("B   Build    ·    Meadow beyond the east fence    ·    E   Use",6);
     }
-    public static void Cottage(Building w)
+    static void Style(Label l,int size,string color)
+    {
+        l.AddThemeFontSizeOverride("font_size",size);
+        l.AddThemeColorOverride("font_color",new(color));
+        l.AddThemeStyleboxOverride("normal",new StyleBoxFlat{BgColor=new("102334ee"),
+            CornerRadiusTopLeft=10,CornerRadiusTopRight=10,CornerRadiusBottomLeft=10,CornerRadiusBottomRight=10,
+            ContentMarginLeft=14,ContentMarginRight=14,ContentMarginTop=9,ContentMarginBottom=9});
+    }
+    public static void Cottage(Building w,int offset=0)
     {
         void Add(Part k,int x,int z,int a=0,Stock stock=Stock.Timber,float h=0)
         {
-            string why=w.Place(Piece.At(k,new(x,.18f+h,z),a,stock));
+            string why=w.Place(Piece.At(k,new(x+offset,.18f+h,z),a,stock));
             if(why!="")throw new InvalidDataException($"{k} at {x},{z} {why}");
         }
         foreach(int x in new[]{7,9})foreach(int z in new[]{-1,-3})Add(Foundation,x,z,0,Stock.Stone);
@@ -127,17 +133,21 @@ internal sealed class Workbench
         confirm=0;
         try
         {
-            if(!blocked)Save(true);
-            if(File.Exists(path))File.Move(path,path+"."+DateTime.UtcNow.Ticks);
+            if(!blocked)World.Save(path);
+            if(File.Exists(path))File.Copy(path,path+"."+DateTime.UtcNow.Ticks);
             var empty=new Building(land){Refresh=View.Refresh};empty.Save(path);
             View.Clear();World=empty;blocked=false;Tool.Origin=null;Target=0;previous=null;
             Tell("Fresh meadow · prior file archived");
         }
-        catch(IOException e){Tell(e.Message);}
+        catch(Exception e) when(e is IOException or UnauthorizedAccessException){Tell(e.Message);}
     }
     void Result(string reason,string success){Tell(reason==""?success:reason,reason==""?.85f:2);previous=null;}
     public bool InputEvent(InputEvent ev)
     {
+        if(blocked&&ev is InputEventMouseButton{ButtonIndex:MouseButton.Left,Pressed:true}&&Active)
+        {
+            Tell("Recovery view · F10 twice to archive and start fresh");return true;
+        }
         if(ev is InputEventMouseButton{Pressed:true} button&&Active)
         {
             if(button.ButtonIndex==MouseButton.Right){Close();return true;}
@@ -151,6 +161,10 @@ internal sealed class Workbench
         var key=e.PhysicalKeycode;
         if(key==Key.B){if(Active)Close();else{Active=true;previous=null;}return true;}
         if(key==Key.F9){Save(true);return true;}
+        if(blocked&&(key==Key.E||Active&&key is Key.Delete or Key.C))
+        {
+            Tell("Recovery view · F10 twice in Build to start fresh");return true;
+        }
         if(key==Key.E&&!e.CtrlPressed)
         {
             if(Target!=0&&World.Pieces.TryGetValue(Target,out var m)&&m.Data.Leaf&&distance<=3.4f)
@@ -194,12 +208,13 @@ internal sealed class Workbench
     }
     public void Close()
     {
-        Active=false;previous=null;panel.Visible=bar.Visible=cross.Visible=hint.Visible=marker.Visible=false;
+        Active=false;previous=null;confirm=0;lastStatus=null;panel.Visible=bar.Visible=cross.Visible=hint.Visible=marker.Visible=false;
         foreach(var m in ghost)m.Visible=false;
     }
     float distance;
     public void Hide(bool hidden)
     {
+        if(hud.Visible==!hidden)return;
         hud.Visible=!hidden;
         if(hidden){previous=null;marker.Visible=false;foreach(var m in ghost)m.Visible=false;}
     }
@@ -219,6 +234,10 @@ internal sealed class Workbench
             control.ResetSize();control.Position=new((size.X-control.Size.X)/2,y);
         }
         if(notice.Visible)Center(notice,70);
+        if(!strike&&lastCamera.Origin.DistanceSquaredTo(camera.GlobalPosition)<1e-8f&&
+            lastCamera.Basis.IsEqualApprox(camera.GlobalBasis)&&lastActor.DistanceSquaredTo(motor.Position)<1e-8f&&lastRevision==World.Revision&&
+            lastSize==size&&(!Active||previous!=null)&&lastActive==Active)return;
+        lastCamera=camera.GlobalTransform;lastActor=motor.Position;lastRevision=World.Revision;lastSize=size;lastActive=Active;
         ray.From=camera.GlobalPosition;
         var dir=-camera.GlobalBasis.Z;
         ray.To=ray.From+dir*12;
@@ -230,12 +249,12 @@ internal sealed class Workbench
         if(Target!=0&&!Clear(chest,point,Target))Target=0;
         var target=Target!=0?World.Pieces[Target].Data:default;
         string use=target.Leaf&&distance<=3.4f?"E   "+(target.Open?"Close":"Open")+"   ·   ":"";
-        string info=Target!=0?$"{use}{Title(target.Kind)} #{Target}   {target.Stock}   {target.Life-target.Wear}/{target.Life}":"";
+        string Info()=>Target!=0?$"{use}{Title(target.Kind)} #{Target}   {target.Stock}   {target.Life-target.Wear}/{target.Life}":"";
         if(!Active)
         {
             hint.Visible=use!="";cross.Visible=hint.Visible;
-            if(hint.Visible){hint.Text=info;Center(hint,size.Y-125);Center(cross,size.Y/2-21);}
-            if(strike&&Target!=0&&distance<1.65f&&
+            if(hint.Visible){hint.Modulate=Colors.White;hint.Text=Info();Center(hint,size.Y-125);Center(cross,size.Y/2-21);}
+            if(!blocked&&strike&&Target!=0&&distance<1.65f&&
                 Forward.Rotated(Up,motor.Facing).Dot((point-chest).Normalized())>.35f)
             {
                 string reason=World.Hit(Target);
@@ -268,6 +287,11 @@ internal sealed class Workbench
             marker.Position=Tool.Marker+Up*.045f;marker.Visible=Tool.Joined;
             EvaluationTicks+=GetTimestamp()-start;Evaluations++;
         }
+        Status state=new(Tool.Kind,Tool.Material,Tool.Grid,Tool.Snap,Tool.Joined,Tool.Candidates,
+            Tool.Origin!=null,Proposed.Angle,Tool.Step,Tool.Mode,Tool.Trim,target,use!="",Reason,size);
+        if(lastStatus==state)return;
+        lastStatus=state;
+        string info=Info();
         panel.Visible=hint.Visible=cross.Visible=bar.Visible=true;
         Center(cross,size.Y/2-21);
         int grid=Joinery.Spacing[Tool.Grid];
@@ -282,14 +306,23 @@ internal sealed class Workbench
         hint.Modulate=Reason==""?new("9affda"):new("ff9384");
         hint.Text=(Reason==""?"Click   ·   Place":Reason)+(info==""?"":"      /      "+info);
         Center(hint,size.Y-146);
-        for(int i=0;i<9;i++)
+        if(lastSlot!=Tool.Page*9+Tool.Slot)
         {
-            slots[i].Text=$"{i+1}   {Title(Joinery.Pages[Tool.Page][i])}";
-            slots[i].Modulate=i==Tool.Slot?new("91ffcc"):new("e0e9f0");
-            slots[i].AddThemeColorOverride("font_color",i==Tool.Slot?new("9bffd7"):new("f1e4c9"));
+            lastSlot=Tool.Page*9+Tool.Slot;
+            for(int i=0;i<9;i++)
+            {
+                slots[i].Text=$"{i+1}   {Title(Joinery.Pages[Tool.Page][i])}";
+                Style(slots[i],18,i==Tool.Slot?"14263b":"f1e4c9");
+                if(i==Tool.Slot)slots[i].AddThemeStyleboxOverride("normal",hot);
+            }
         }
         Center(bar,size.Y-79);
     }
     Vector3 lastPoint,lastDir,lastBody;
     long cachedRevision=-1;
+    Vector3 lastActor;
+    Transform3D lastCamera;
+    Vector2 lastSize;
+    long lastRevision=-1;
+    bool lastActive;
 }

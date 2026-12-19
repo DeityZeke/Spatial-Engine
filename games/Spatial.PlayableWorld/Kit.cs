@@ -20,7 +20,7 @@ internal readonly record struct StockSpec(string Name,string Base,string Trim,fl
 // centre except for foundation tops and the low edge of pitched sections.
 internal readonly record struct Piece(int Id,Part Kind,int X,int Y,int Z,int Angle,Stock Stock,int Wear=0,bool Open=false)
 {
-    public Vector3 P=>new(X*.001f,Y*.001f,Z*.001f);
+    public Vector3 P=>new(X/1000f,Y/1000f,Z/1000f);
     public Basis Axis=>new(Up,DegToRad(Angle*.1f));
     public Transform3D Pose=>new(Axis,P);
     public int Life=>Kit.Life(Kind,Stock);

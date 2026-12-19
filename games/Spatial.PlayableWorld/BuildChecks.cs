@@ -15,6 +15,7 @@ public partial class Island
     {
         Need(tune.Normal==2&&tune.Walk==1.3f&&tune.NormalRate==1&&tune.WalkRate==1.055f,"gait");
         Building site=new(island);
+        Workbench.Cottage(new(island),-4);
         Workbench.Cottage(site);
         GD.Print($"Cottage {site.Pieces.Count} parts");
         string file=Path.Combine(output,"test.bin");
@@ -87,9 +88,33 @@ public partial class Island
         foreach(int x in new[]{-1,1})Accept(floors.Place(Tile(Stud,x)));
         Accept(floors.Place(Tile(Beam,y:2.4f)));
         Accept(floors.Place(Tile(InfillPanel),Framing.Required));
+        Accept(floors.Place(Tile(Brace)));
         Accept(floors.Place(Tile(Ceiling,y:2.6f)));
         Accept(floors.Place(Tile(Ceiling,x:2,y:2.6f)));
         Need(floors.Remove(4)!=""&&floors.Remove(1)!="","grounded cycle");
+        Need(w.History(true,Zero)==""&&w.History(false,Zero)=="","redo");
+        Building hillside=new(island);
+        var slope=Piece.At(Foundation,new(8,0,21));
+        var rise=hillside.BaseY(slope);
+        Need(rise>.18f,"uneven trial");
+        Accept(hillside.Place(slope with{Y=Mathf.RoundToInt(rise*1000)}));
+        var deep=new Building(null);
+        for(int i=0;i<97;i++)Accept(deep.Place(Tile(Foundation,x:i*3)));
+        for(int i=0;i<96;i++)Accept(deep.History(true,Zero));
+        Need(deep.History(true,Zero)!=""&&deep.Pieces.Count==1,"history limit");
+        Building tilted=new(null);
+        Accept(tilted.Place(fine));
+        var bay=fine.Offset(Doorway,0,0,1);
+        Accept(tilted.Place(bay));
+        Accept(tilted.Place(bay with{Kind=Door}));
+        Accept(tilted.Toggle(tilted.NextId-1,Right*20));
+        tilted.Save(file);
+        Need(Building.Load(file,null).Pieces[tilted.NextId-1].Data.Open,"rotated hinge restore");
+        var b=bench!;
+        Accept(b.World.Place(Piece.At(Foundation,new(8,.18f,12))));
+        b.Save(true);
+        Press(Key.B);Press(Key.F10);Need(b.World.Pieces.Count==1,"reset first press");
+        Press(Key.F10);Need(b.World.Pieces.Count==0&&Building.Load(Path.Combine(output,"exercise.bin"),island).Pieces.Count==0,"confirmed reset");
         GD.Print("BUILD CHECKS PASS");
     }
 }

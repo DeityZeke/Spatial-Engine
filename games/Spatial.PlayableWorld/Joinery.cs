@@ -117,7 +117,7 @@ internal sealed class Joinery
                     var edge=side.Offset(Kind,0,top,depth);
                     if(Deck(Kind))
                     {
-                        if(Kind==Foundation&&q.Kind!=Foundation)continue;
+                        if((Kind==Foundation)!=(q.Kind==Foundation))continue;
                         var next=side.Offset(Kind,0,top-Height(Kind),depth+(Turn%1800==0?1:Width(Kind)/2));
                         Offer(next,edge.P);Offer(next,next.P);
                     }

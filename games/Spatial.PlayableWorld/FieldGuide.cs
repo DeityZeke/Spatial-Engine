@@ -49,11 +49,11 @@ internal sealed class FieldGuide
             BgColor=new("102334df"),ContentMarginLeft=15,ContentMarginTop=12,ContentMarginRight=15,ContentMarginBottom=12});
         var stack=new VBoxContainer();panel.AddChild(stack);
         stack.AddThemeConstantOverride("separation",12);
-        stack.AddChild(new Label{Text="W I N D W A R D    /    0 A . 1",Modulate=Gold});
+        stack.AddChild(new Label{Text="W I N D W A R D    /    0 B",Modulate=Gold});
         title.AddThemeFontSizeOverride("font_size",26);stack.AddChild(title);
         movement.Modulate=Mint;stack.AddChild(movement);
         stack.AddChild(guide);
-        guide.Text="WASD       Move relative to camera\nMouse      Look around\nWheel       Zoom\nHome        Reset camera\n\nAlt             Slow walk\nShift          Run\nShift + W   Hold 0.8 s to sprint\nSpace       Jump\nCtrl            Crouch\nLeft click   Punch / chain\n\nF1              Field guide\nF2              Diagnostics\nF3              Live tuning\nF4              Free flight / return\nF5              Return to trailhead\nF6              Rendering & atmosphere\nEsc            Pause / resume\n\nFlight         WASD · E up · Q down\n                  Shift for fast flight\n\nWorkshop cellar\nGo inside, turn left and follow the\nsteps beside the west wall.";
+        guide.Text="WASD       Move relative to camera\nMouse      Look around\nWheel       Zoom\nHome        Reset camera\n\nAlt             Slow walk\nShift          Run\nShift + W   Hold 0.8 s to sprint\nSpace       Jump\nCtrl            Crouch\nLeft click   Punch / chain\n\nB      Build    ·    E      Use    ·    F9      Save\nTab   Kits     ·    1–9   Pieces\nArrows / PgUp / PgDn   Adjust\nCtrl / Alt    10 mm / 1 mm\nL   Align     Ctrl+Z / Y   Undo / redo\n\nF1              Field guide\nF2              Diagnostics\nF3              Live tuning\nF4              Free flight / return\nF5              Return to trailhead\nF6              Rendering & atmosphere\nEsc            Pause / resume\n\nFlight         WASD · E up · Q down\n                  Shift for fast flight\n\nWorkshop cellar\nGo inside, turn left and follow the\nsteps beside the west wall.";
         stack.AddChild(scroll);
         scroll.SizeFlagsVertical=SizeFlags.ExpandFill;
         scroll.HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled;

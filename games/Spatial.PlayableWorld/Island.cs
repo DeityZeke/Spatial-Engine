@@ -20,6 +20,11 @@ public partial class Island : Node3D
 
     public override void _Ready()
     {
+        if(BuildTest&&(string.IsNullOrWhiteSpace(output)||!Path.IsPathFullyQualified(output)||
+            Path.GetFullPath(output).StartsWith(ProjectSettings.GlobalizePath("user://").TrimEnd('/','\\'),StringComparison.OrdinalIgnoreCase)))
+        {
+            GD.PrintErr("Use a separate absolute PW_DIR outside user data");GetTree().Quit(1);return;
+        }
         static void Bind(string name,Key key)
         {
             if(InputMap.HasAction(name))return;
@@ -137,7 +142,8 @@ public partial class Island : Node3D
         if(mode=="checks")drive=Checks(drive);
         else if(mode=="looks"){tick++;drive=default;}
         else if(mode=="motion"||mode=="actions")drive=PolishDrive();
-        else if(mode!=""&&!BuildTest)drive=Exercise();
+        else if(BuildTest)drive=buildDrive;
+        else if(mode!="")drive=Exercise();
         jumping=false;
         if(orbit.Free&&motor.Body.IsOnFloor())
             motor.Hold();
@@ -154,12 +160,13 @@ public partial class Island : Node3D
         var flight=new Vector3(axis.X,Input.GetAxis(Down,Up),axis.Y).LimitLength()*(Input.IsActionPressed(Fast)?23:7);
         motor.Present(tune,(float)delta);
         island.Tide((float)delta);
-        orbit.Update(motor,tune,(float)delta,flight);
+        orbit.Update(motor,tune,(float)delta,flight,bench?.Active==true);
         if(!orbit.Free&&!guide.Showing)bench?.Update((float)delta,motor.Scout.Impact);
         guide.Sample(motor,orbit);
         lastStats+=delta;
         if(lastStats>.15){lastStats=0;guide.Update(motor,orbit);}
-        if(mode=="motion"||mode=="actions")ReviewMotion();
+        if(BuildTest&&mode!="buildChecks")BuildFrame();
+        else if(mode=="motion"||mode=="actions")ReviewMotion();
         else if(mode!=""&&mode!="checks"&&mode!="looks"&&!BuildTest)Record();
     }
 }

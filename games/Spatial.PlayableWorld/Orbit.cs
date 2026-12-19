@@ -42,7 +42,8 @@ internal sealed class Orbit
         Pitch=Clamp(Pitch+motion.Y*t.Y*(t.Invert?-1:1),-58,72);
         sinceMouse=0;steering=false;
     }
-    public void Update(Motor m,Tune t,float dt,Vector3 flight)
+    float buildOffset;
+    public void Update(Motor m,Tune t,float dt,Vector3 flight,bool building=false)
     {
         sinceMouse+=dt;
         Camera.Fov=t.Fov;
@@ -69,7 +70,8 @@ internal sealed class Orbit
         // Start inside the capsule. Sweep the entire arm including any follow lag.
         var origin=m.Presented+Up*Clamp(t.Pivot-bias,.65f,m.Low?1.16f:1.55f);
         extra=Lerp(extra,t.Dynamic?.15f*t.Distance*Clamp((m.Pace-1)/6.5f,0,1):0,1-Exp(-dt*3));
-        var arm=follow-origin+basis.Z*(t.Distance+extra)+basis.X*t.Shoulder;
+        buildOffset=MoveToward(buildOffset,building?.29f:0,dt*1.8f);
+        var arm=follow-origin+basis.Z*(t.Distance+extra)+basis.X*(t.Shoulder+buildOffset);
         float hit=Sweep(origin,arm);
         Blocked=hit<1;
         float allowed=Max(.015f,arm.Length()*hit-(Blocked?.025f:0));

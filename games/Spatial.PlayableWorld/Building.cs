@@ -113,7 +113,7 @@ internal sealed partial class Building
         List<Piece> batch=[];
         void Add(Piece part,bool angle)
         {
-            foreach(var m in around)if(Match(m.Data,part,angle))return;
+            foreach(var m in around)if(Match(m.Data,part,false)&&(!angle||m.Data.Angle%1800==part.Angle%1800))return;
             if(mode!=Framing.Required)batch.Add(part with{Id=id++});
         }
         Add(p.Offset(Stud,-1,0,0),false);Add(p.Offset(Stud,1,0,0),false);
@@ -144,7 +144,12 @@ internal sealed partial class Building
         if(a.Kind==Brace||b.Kind==Brace)
         {
             var other=a.Kind==Brace?b:a;
-            return other.Kind==Stud||other.Kind==Beam||other.Kind==InfillPanel;
+            var brace=a.Kind==Brace?a:b;
+            return other.Kind switch{
+                Stud=>Match(other,brace.Offset(Stud,-1,0,0),false)||Match(other,brace.Offset(Stud,1,0,0),false),
+                Beam=>Match(other,brace.Offset(Beam,0,2.4f,0),false),
+                InfillPanel=>Match(other,brace with{Kind=InfillPanel},false),
+                _=>false};
         }
         return false;
     }
