@@ -6,7 +6,31 @@ The research executable separates aggregate inventory (Mekanism analogy), deferr
 
 Identify the physical owner of each quantity through edits. A finite bridge can retain fill, capacity and ordered composition independently of its endpoints. A zero-length interface can use opposing transfers with no persistent stock. Only eligible material can be spent, subject to throughput and destination capacity. Resolve competing claims against one pre-commit budget. Keep transfer ledgers separate from pressure communication and consumer views. Inactive storage may sleep if every applicable process permits it. A disconnected bridge can still leak or exchange heat. Cache eviction never withdraws stock.
 
-Future condensation must test resumption and outlet composition, including identical totals with different internal order. Keep fluid-specific mathematics optional. [Dashboard](evidence/ef.2g/visual.html) · [Roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmentalfoundation).
+[Dashboard](evidence/ef.2g/visual.html) · [Roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmentalfoundation).
+
+## Persistent information after [EF.2H](EF.2H.md)
+
+Ask which next observations, withdrawals, exposures and edits are allowed. Compare their histories after restart with continuous evolution, including stops, reversals and repeated transitions. Equal totals, moments, mean residence or current point samples alone cannot establish equivalence. If a later interaction could need lost detail, retain that detail or restrict the contract before simplifying. Returning to a fine grid cannot recover discarded history.
+
+Storage may follow independent uniform regions, exceptions, palette entries and indices, independent parameters, features, resolved locations or ordered composition changes. These choices can coexist. A background may have a thermal patch, an ordered plume and a directional inlet with distinct owners. Inheritance requires a known applicable base and no lost independent stock. Run merging requires compatible identity, composition and future behaviour. Verify fragmentation and bound growth before accepting more material.
+
+| Operation | Obligation |
+|---|---|
+| Ordinary advance | Retain and evolve the state under all current inputs |
+| Reduced cadence | Preserve elapsed time, events and bounded interaction errors |
+| Sleep | Retain state and prove that skipped evolution is valid, including external changes |
+| Lossless encoding | Rebuild all required fields, ordering and dependencies |
+| Physical condensation | Declare lost information and admitted future decisions with tolerances |
+| Observation retirement | Release derived views while preserving authoritative state and reader lifetimes |
+| External persistence | Record dependencies, time, topology, units, version and ownership for independent restart |
+
+Consider ordered transitions for fuel, water, ducts, irrigation, conveyors, processing, pneumatic lines and supply routes. Each needs its own displacement, mixing, travel, contention and failure model. The same future-interaction test applies to NPC location, inventory eligibility and economic commitments. No universal transport implementation follows from this analogy.
+
+### Multiple paths in one room
+
+Future hypothesis only. Supplying detailed smoke inflow still left a 22.6 s lower-room discrepancy in EF.2G. EF.2H found that even a perfect scalar restart with erased motion changed arrival. Compare a single staged chain against several overlapping routes inside the same declared room. Test a short recirculation, ceiling and far-wall descent, slow peripheral flow and a temporarily stagnant share. Derive weights from independent directional data. Give each route its own travel distribution, movement, exchange and retained progress. Partition incoming mass once, conserve internal transfers and avoid double-counting overlapping support. Check reversals, height changes, first exposure, spread, return and late release at multiple locations. Compare with full room histories and a simpler profile correction before adopting extra state.
+
+## Earlier scope
 
 Deferred after [Sandbox.5D](Sandbox.5D.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
 

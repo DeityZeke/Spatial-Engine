@@ -2,13 +2,17 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.2G](../docs/EF.2G.md) complete for independent review.** EF.0 through EF.2F accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2H or push.
+18 December 2026 · **[EF.2H](../docs/EF.2H.md) complete for independent review.** EF.0 through EF.2G accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.3A or push.
 
 ## PlayableWorld
 
 PW.0A is implemented for human playtesting on the separate permanent [PlayableWorld track](FUTURE_RESEARCH.md#playableworld). Start [Windward](../games/Spatial.PlayableWorld/README.md) with `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Play.ps1`. [Rendered route](../docs/evidence/pw.0a/trail.mp4). Initial application 9c45d56, camera and cellar iteration e77cb99, final traversal checks cd0b853. Use the supplied Y Bot and clips now in Scout. Leave the other assets in tmp. Godot owns movement and collision, Next indexes settled axis-aligned structures at half-metre resolution for planting exclusions. No backend switch. Preserve a close 55% avatar, independent mouse orbit, accessible stairs and separate F3 settings. Run Verify.ps1 in the game folder after changes. Playtest turn response, camera compression, stair transitions and foot contact. Proposed PW.0B adds modular edits and basic persistence after review. Keep environmental work independent.
 
 ## Environmental foundation
+
+[EF.2H reproduction](../experiments/Environmental.Condensation/README.md) · [Restart comparison](../docs/evidence/ef.2h/visual.html). Plan 205997e, pipe 535d9c6, room d25c67e, first timing e351c4e, minimum interval repair 295a546, evidence e885c86. Preserve a stopped ordered path when valid. Matched inventories, centroid, variance, extent and peak still differed by 80 L integrated absolute delivery. An aligned 90 s front became 63 s under repeated averaging. Equal layer profiles put B over threshold at 6.7 s or never within 40 s. Resetting only velocity moved lower B from 76.4 to 85.7 s. Exact patch payload grew from 600 to 92,160 B. All lossless cases passed, no qualifying room window improvement. No physical simplification cleared the original replay. Separate sleep eligibility from encoding and view eviction. Verifiers and ordinary suite passed.
+
+EF.2G attribution correction. Profile alone recovered 9.2 s. Four stages added 4.7 s on that profile (13.9% of the 33.9 s gap). Together they recovered 13.9 s (41%). Differences in warmup prevent inferring new speedups between EF.2E and EF.2G. [Overlapping routes](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md#multiple-paths-in-one-room) remain a hypothesis.
 
 [EF.2G reproduction](../experiments/Environmental.Transit/README.md) · [Dashboard](../docs/evidence/ef.2g/visual.html). Plan 0e2e2d4, attribution 361f452, duct 78fced2, room freeze 272ffbe, application 0dd2a95, lifecycle 0f14b2e, measured build 8a7833b, evidence 3062b77 and fractional drain fix c04589c. First material timing miss at entry into B. Changing passive entry profile moved lower arrival 42.5 → 51.7 s. Four stages reached 56.4 vs 76.4. All five held-out errors shrank versus Feature but none passed transport. Staged complete replay took 14.0 vs 319.1 ms with 1,536 vs 493,824 tracked B. Strong ordinary warmup effects. Keep Tuned for local exposure. Three ordered runs held a 10 L pulse in a 1,000 L filled pipe, including an hour asleep and a separate reversal. Preserve ownership and outlet eligibility independently of observation caches. Archived verifier and ordinary suite passed.
 
@@ -36,7 +40,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Proposed EF.2H would test physical condensation and restart on equal-inventory states with different future outlet composition. Await authorization. Preserve sustained spatial through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+EF.2H stops at research evidence. Proposed EF.3A would test connected pressure groups under edits. Await separate direction. Preserve sustained spatial through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 
