@@ -20,6 +20,7 @@ static partial class Lab
         {
             case "graph":Graphs();break;
             case "audit":Audit();break;
+            case "time":Timings(int.Parse(args[2]));break;
             default:throw new ArgumentException();
         }
     }

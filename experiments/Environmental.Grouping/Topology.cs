@@ -125,6 +125,7 @@ sealed record Scene(string Name,int Count,Link[] Links,Edit[][] Changes,Forcing[
         yield return Make("diamond",4,diamond,120,(t,j)=>t<10||j==0&&t is >=40 and <90||
             j==1&&t is >=60 and <80?0:1,Fire);
         yield return Make("narrow16",16,Chain(16),72,(t,j)=>1,Fire);
+        yield return Make("wide16",16,Chain(16),72,(t,j)=>2,Fire);
         foreach(int n in new[]{8,32})
             yield return Make($"islands{n}",n,Chain(n),90,(t,j)=>j<7?2:0,Fire);
         yield return Make("wake",32,Chain(32),100,(t,j)=>j==0||j==1&&t>=55?2:0,

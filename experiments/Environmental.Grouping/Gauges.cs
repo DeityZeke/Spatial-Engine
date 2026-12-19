@@ -9,7 +9,7 @@ static partial class Lab
         foreach(bool still in new[]{true,false})
         foreach(bool align in new[]{true,false})
         {
-            var policy=align?Strategy.Independent:Strategy.Common;
+            var policy=align?Strategy.Aligned:Strategy.Common;
             World control=new(s,policy),offset=new(s,policy);
             var left=new Ledger(s.Count);var right=new Ledger(s.Count);
             var error=new Difference(s.Count);

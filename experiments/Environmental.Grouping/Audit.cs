@@ -147,9 +147,13 @@ static partial class Lab
             var old=s.Historical!=null?new Solve(n,Mode.Exact):null;
             World common=new(s,Strategy.Common),independent=new(s,Strategy.Independent),
                 sleep=new(s,Strategy.Sleep),incremental=new(s,Strategy.Incremental);
-            World[] worlds=s.Name=="diamond"?[common,independent,sleep,incremental,new(s,Strategy.Plain)]:
-                [common,independent,sleep,incremental];
-            int reference=worlds.Length==5?4:0;
+            Strategy[] strategies=s.Name=="diamond"?[Strategy.Common,Strategy.Independent,Strategy.Sleep,Strategy.Incremental,Strategy.Plain,Strategy.Aligned]:
+                [Strategy.Common,Strategy.Independent,Strategy.Sleep,Strategy.Incremental,Strategy.Aligned];
+            World[] worlds=strategies.Select(x=>x switch {
+                Strategy.Common=>common,Strategy.Independent=>independent,Strategy.Sleep=>sleep,
+                Strategy.Incremental=>incremental,_=>new World(s,x)}).ToArray();
+            int reference=s.Name=="diamond"?4:0;
+            World? isolated=s.Name=="independent"?new World(s,Strategy.Sleep):null;
             var books=worlds.Select(_=>new Ledger(n)).ToArray();
             var errors=worlds.Select(_=>new Difference(n)).ToArray();
             List<(View Snapshot,ulong Hash)> retained=[];
@@ -175,6 +179,12 @@ static partial class Lab
                     Assert(sleep.Visits[3]==0,"unrelated");
                 }
                 if(s.Name=="independent")Assert(sleep.Visits[0]==0==(t<30),"source isolation");
+                if(isolated!=null)
+                {
+                    isolated.Prepare(s.Changes[t]);isolated.Advance(t<30?f:default);
+                    for(int i=2;i<4;i++)
+                        Assert(Same(isolated.Rooms[i],sleep.Rooms[i])&&isolated.Visits[i]==sleep.Visits[i],"remote disturbance");
+                }
                 if(s.Name=="diamond")
                 {
                     if(t==40)Assert(sleep.Groups.Length==1,"alternate");
@@ -198,7 +208,7 @@ static partial class Lab
             for(int i=0;i<worlds.Length;i++)
             {
                 var w=worlds[i];var g=w.Graph;var b=books[i];var e=errors[i];
-                rows.WriteLine($"{s.Name},{(Strategy)reference},{(Strategy)i},{s.Steps},{w.Plans},{g.Joins},{g.Splits},{g.Alternate},{w.RoomSweeps},{w.MaxSweeps},{w.HaloBytes},{w.Slept},{w.GaugeCells},{w.Backing},{w.Div},{b.Imbalance},{b.HeatError},{b.MassError},{e.K},{e.M},{e.Gross},{e.Arrival},{e.LocalK},{e.LocalC},{e.Velocity},{e.Gradient},{e.Pass}");
+                rows.WriteLine($"{s.Name},{strategies[reference]},{strategies[i]},{s.Steps},{w.Plans},{g.Joins},{g.Splits},{g.Alternate},{w.RoomSweeps},{w.MaxSweeps},{w.HaloBytes},{w.Slept},{w.GaugeCells},{w.Backing},{w.Div},{b.Imbalance},{b.HeatError},{b.MassError},{e.K},{e.M},{e.Gross},{e.Arrival},{e.LocalK},{e.LocalC},{e.Velocity},{e.Gradient},{e.Pass}");
             }
             rows.Flush();
         }

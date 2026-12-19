@@ -1,7 +1,7 @@
 using static System.Math;
 namespace Rooms;
 
-enum Strategy { Common, Independent, Sleep, Incremental, Plain }
+enum Strategy { Common, Independent, Sleep, Incremental, Plain, Aligned }
 sealed class World
 {
     public readonly Zone[] Rooms;
@@ -97,7 +97,7 @@ sealed class World
             for(int y=0;y<4;y++)z.NextU[z.At(10,y,k)]+=f.Impulse;
         }
         foreach(var g in Groups)if(g.Active)g.Pressure();
-        if(policy==Strategy.Common)
+        if(policy is Strategy.Common or Strategy.Aligned)
         {
             bool done;
             do
@@ -149,12 +149,28 @@ sealed class View
     public View(World w,int tick)
     {
         Tick=tick;labels=(int[])w.Graph.Label.Clone();widths=(int[])w.Widths.Clone();
-        values=new double[1920*w.Rooms.Length];
+        values=Capture(w.Rooms);
+    }
+    public View(Solve historical,Forcing f,int tick)
+    {
+        Tick=tick;
+        widths=new int[historical.Edges.Length];labels=new int[historical.Rooms.Length];
+        for(int j=0;j<widths.Length;j++)
+        {
+            widths[j]=f.Width(j);
+            labels[j+1]=widths[j]==0?j+1:labels[j];
+        }
+        values=Capture(historical.Rooms);
+    }
+    static double[] Capture(Zone[] rooms)
+    {
+        var values=new double[1920*rooms.Length];
         int k=0;
-        foreach(var z in w.Rooms)foreach(int i in z.Cells)
+        foreach(var z in rooms)foreach(int i in z.Cells)
         {
             values[k++]=z.T[i];values[k++]=z.M[i];
         }
+        return values;
     }
     public double Read(int room,int cell)=>values[room*1920+2*cell+1]*64;
     public ulong Hash()
