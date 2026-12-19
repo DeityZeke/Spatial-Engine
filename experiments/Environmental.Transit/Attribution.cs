@@ -26,7 +26,7 @@ static partial class Transit
         using var timer=new Timer(_=>Environment.FailFast("worker limit"),null,300000,Timeout.Infinite);
         switch(args[1])
         {
-            case "duct":Duct();break;case "attribute":Attribute();break;
+            case "canonical":EnvironmentCases(false);break;case "held":EnvironmentCases(true);break;case "duct":Duct();break;case "attribute":Attribute();break;
             default:throw new ArgumentException(args[1]);
         }
     }
