@@ -1,5 +1,7 @@
 # Research index
 
+**PlayableWorld.0A** · [Windward launch and controls](../games/Spatial.PlayableWorld/README.md) · [Rendered route](evidence/pw.0a/trail.mp4) · [Permanent playable track](../PROJECT_MEMORY/FUTURE_RESEARCH.md#playableworld). Keep standalone application development and laboratory acceptance independent.
+
 **Environmental.Foundation.2G** · [Persistent material in transit](EF.2G.md) · [Room and pipe dashboard](evidence/ef.2g/visual.html) · [Reproduction](../experiments/Environmental.Transit/README.md). Ordered displacement preserved plug travel across suspension and reversal. Room staging recovered 41% of the lower timing error, with strong sensitivity to entry height and receiving motion.
 
 **Environmental.Foundation.2F** · [Observation economics](EF.2F.md) · [Dynamic replay and charts](evidence/ef.2f/visual.html) · [Reproduction](../experiments/Environmental.Observations/README.md). Consumer demand can change preparation independently of authority. Sparse pages worked well for concentrated queries. A tight cache budget made the same strategy slower than direct sampling.

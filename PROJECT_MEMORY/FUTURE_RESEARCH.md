@@ -1,5 +1,22 @@
 # Future SpatialLab research
 
+## PlayableWorld
+
+[Windward](../games/Spatial.PlayableWorld/README.md) is a permanent cumulative game track alongside engine development and the laboratories. Keep a directly playable application after each milestone. Judge changes through actual rendered traversal and human playtesting. Preserve the physics, observation and presentation boundaries. The island can grow into an integrated setting for objects, biomes, NPCs, vehicles and independent environmental systems. Keep research controls reproducible independently.
+
+| Milestone | Provisional focus |
+|---|---|
+| PW.0A | Third-person character, camera and navigable island. Implemented for playtesting. |
+| PW.0B | Modular construction and destruction, doors, windows and basic edit persistence |
+| PW.0C | Environmental information overlays, inspection and spatial probes |
+| PW.0D | Wind, shelter, flow visualization and environmental wind response |
+| PW.0E | Thermal sources, material interaction and thermal vision |
+| PW.0F | Lighting interaction, shadows and illumination inspection |
+| PW.0G | Smoke, fireplaces, ventilation and integrated environmental behaviour |
+| PW.0H | Extended persistence, environmental restoration and prolonged playtesting |
+
+Later milestones require separate direction. Starting PW leaves EF.2G available for review and EF.2H open.
+
 ## Environmental.Foundation
 
 This is one [representation-independent](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) consumer track. Preserve independent work on object discovery, ray and regional queries, gameplay, NPC awareness, observation, distribution and network interest.

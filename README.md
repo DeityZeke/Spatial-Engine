@@ -1,5 +1,7 @@
 # SpatialLab
 
+**[Play Windward](games/Spatial.PlayableWorld/README.md)** · Explore the island on foot in the standalone Godot .NET application. Launch from the repository root with `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Play.ps1`. [Gameplay video](docs/evidence/pw.0a/trail.mp4) · [Screenshots](docs/evidence/pw.0a)
+
 SpatialLab is a C# spatial engine for locating, sampling, storing, publishing and communicating spatial information across independently implemented systems. Applications can publish immutable occupancy observations and query signed cells, regions and rays. A game or simulation can use continuous geometry, functions, graphs, grids or its own external storage. [Representation independence](SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) applies throughout. Environmental research is one consumer track. Godot is optional.
 
 **Start with Compact** for the installed API. For a new bounded occupancy consumer, compare [Next](examples/Next.Sample/Program.cs) if its coverage and traversal contracts fit. It is a migration candidate. No default has changed.
