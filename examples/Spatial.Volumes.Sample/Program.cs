@@ -2,6 +2,13 @@ using System.Text.Json;
 using Spatial.Objects;
 using Spatial.Volumes;
 
+if (args is ["measure", var output])
+{
+    Measurements.Run(output);
+    return;
+}
+QuickStart.Run();
+
 // The building owner uses millimetres. The thermal consumer owns its own labels.
 var registry = new VolumeRegistry();
 ChannelId thermal = new(1);
@@ -39,6 +46,7 @@ var loaded = VolumeRegistry.Restore(save.Revision, save.Volumes);
 Require(loaded.Acquire().TryGet(room, out var restored) && restored.TryGetChannel(thermal, out key) && labels[key] == "Workshop");
 Require(loaded.Register(8, probe).Value > region.Value);
 Console.WriteLine("PASS overlapping discovery, shared panel edit, held metadata and identity after reload");
+Workshop.Run(VolumeRegistry.Load(data), room, adjacent, panels);
 
 static void Require(bool condition)
 {
