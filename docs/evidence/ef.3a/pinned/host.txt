@@ -1,0 +1,1 @@
+11.0.1 Microsoft Windows NT 10.0.19045.0 AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD cores=16 serverGC=False tiering=0 pgo=0 disasm=default frequency=10000000

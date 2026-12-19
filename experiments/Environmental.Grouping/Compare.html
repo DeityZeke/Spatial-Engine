@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EF.3A · Pressure groups</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:3vw;max-width:1060px;color:#e9f0f4;background:#0c1622;font:16px/1.5 system-ui}
+h1{font-size:clamp(24px,4vw,38px);margin:.1em 0}h2{font-size:19px;margin:.2em 0}
+p{color:#afc3d4;margin:.45em 0 1em}
+section{padding:20px;background:#142334;border:1px solid #2b4057;border-radius:14px;margin:14px 0}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}strong,output{color:#66e0cb;font-variant-numeric:tabular-nums}
+button,select{font:inherit;padding:5px 12px;color:inherit;background:#213751;border:1px solid #58718c;border-radius:6px;cursor:pointer}
+button:hover,select:hover{background:#365576}input{min-width:120px;flex:1;accent-color:#66e0cb}
+svg{width:100%;display:block;margin:12px auto}text{fill:#eef5ff;text-anchor:middle}
+small{color:#afc3d4}#note{margin-top:1em;color:#fdd69e;min-height:24px}
+#cost{margin-left:auto}.bar{height:10px;border-radius:3px;background:#78afff}.axis{display:grid;grid-template-columns:minmax(110px,190px) 1fr 55px;gap:10px;align-items:center;margin:10px 0}
+</style>
+<strong>ENVIRONMENTAL FOUNDATION &nbsp; / &nbsp; 3A</strong>
+<h1>When do rooms solve together?</h1>
+<p>Each room keeps its state as doors change. Matching outlines and group IDs mark the rooms that share a pressure solve. The numbers show sweeps in one recorded step.</p>
+<section>
+<div class="row"><label>Replay &nbsp;<select id="scene"></select></label><output id="time"></output><span id="cost"></span></div>
+<svg id="map" role="img" aria-label="Pressure groups and open doors"></svg>
+<div class="row"><button id="back" aria-label="Previous recorded step">−</button><input id="tick" type="range" min="0" aria-label="Recorded step"><button id="next" aria-label="Next recorded step">+</button></div>
+<div id="note"></div>
+<small>Lines show open doors. Thickness indicates aperture. Each sample follows a 0.1 s step. The slider includes every edit and every tenth step, with no interpolation.</small>
+</section>
+<section>
+<h2>Room sweeps at this step</h2>
+<div id="bars"></div>
+<p id="detail"></p>
+<small>Common uses one stopping test and the original pressure references. Both independent modes align pressure references on joins. Sleep skips only untouched, unforced regions.</small>
+</section>
+<script>
+const data=/*TRACE*/, times=/*TIMES*/;
+const el=id=>document.getElementById(id), scene=el('scene'), slider=el('tick');
+const colors=['#66e0cb','#ffb567','#cab3ff','#8bc6ff','#f28fb9'];
+const label=i=>i<26?String.fromCharCode(65+i):'R'+(i+1);
+const split=s=>s.split('-').map(Number), sum=a=>a.reduce((x,y)=>x+y,0);
+let frames;
+for(const s of new Set(data.map(r=>r.scene)))scene.add(new Option(s,s));
+function select(){
+  frames=data.filter(r=>r.scene===scene.value);
+  slider.max=frames.length-1;
+  slider.value=scene.value==='diamond'?frames.findIndex(r=>r.tick==41):0;
+  const t=times.find(r=>r.scene===scene.value);
+  el('cost').textContent=t?'Full replay · '+Number(t.baseline).toFixed(1)+' → '+Number(t.result).toFixed(1)+' ms'+(t.stableGain==='True'?' · qualified gain':' · no qualified gain'):'Audit only';
+  draw();
+}
+function draw(){
+  const r=frames[slider.value], groups=split(r.labels), visits=split(r.sleep), widths=split(r.widths);
+  const n=groups.length, diamond=r.scene==='diamond', cols=Math.min(8,n), height=diamond?260:Math.ceil(n/cols)*100;
+  function pos(i){
+    if(diamond)return [[100,130],[420,53],[420,207],[740,130]][i];
+    const row=Math.floor(i/cols),col=row%2?cols-1-i%cols:i%cols;
+    return [(col+.5)*840/cols,50+row*100];
+  }
+  const edges=diamond?[[0,1],[0,2],[1,3],[2,3]]:widths.map((w,i)=>[i,i+1]);
+  const svg=el('map');svg.setAttribute('viewBox','0 0 840 '+height);
+  let html='';
+  edges.forEach(([i,j],k)=>{
+    if(!widths[k])return;
+    const [x,y]=pos(i),[u,v]=pos(j);
+    html+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="#91b4cf" stroke-width="'+(2+3*widths[k])+'"/>';
+  });
+  groups.forEach((g,i)=>{
+    const [x,y]=pos(i),w=n>4?82:134;
+    html+='<g transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-38" width="'+w+'" height="76" rx="10" fill="'+(visits[i]?'#203951':'#111d2c')+'" stroke="'+colors[g%5]+'" stroke-width="2"/><text y="-13" font-size="17" font-weight="bold">'+label(i)+'</text><text y="8" font-size="13">Group '+label(g)+'</text><text y="28" font-size="15">'+(visits[i]||'asleep')+'</text></g>';
+  });
+  svg.innerHTML=html;
+  el('time').textContent=(r.tick/10).toFixed(1)+' s · step '+r.tick;
+  const active=visits.filter(Boolean).length;
+  el('note').textContent=diamond&&r.tick>=41&&r.tick<61?'A–B is closed. A still reaches B through C and D.':diamond&&r.tick>=61&&r.tick<81?'A–C has closed too. A now solves independently.':new Set(groups).size+' pressure group(s) · '+active+' of '+n+' rooms active';
+  const work=[+r.common,sum(split(r.independent)),sum(visits)];
+  el('bars').innerHTML=['Common','Independent','With sleep'].map((name,i)=>'<div class="axis">'+name+'<div class="bar" style="width:'+100*work[i]/Math.max(...work)+'%;background:'+['#8bc6ff','#cab3ff','#66e0cb'][i]+'"></div>'+work[i]+'</div>').join('');
+  el('detail').textContent='Smoke in B · '+Number(r.smokeB).toPrecision(4)+' units     /     Net A → B · '+Number(r.netAB).toPrecision(4)+' m³/s';
+}
+scene.onchange=select;slider.oninput=draw;
+el('back').onclick=()=>{slider.stepDown();draw()};
+el('next').onclick=()=>{slider.stepUp();draw()};
+scene.value='diamond';select();
+</script>
