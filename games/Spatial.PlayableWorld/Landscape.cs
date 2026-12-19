@@ -176,7 +176,12 @@ internal sealed partial class Landscape
         }
         Shape(new ConcavePolygonShape3D{Data=terrain.ToArray()},Zero,Basis.Identity);
         Flush("Meadow");
-        Box(new(0,-1.64f,0),new(900,.1f,900),"228fa2");
+        // Break the surface around the island so it cannot flood the basement.
+        for(int i=-1;i<=1;i+=2)
+        {
+            Box(new(i*235,-1.64f,0),new(430,.1f,900),"228fa2");
+            Box(new(0,-1.64f,i*235),new(40,.1f,430),"228fa2");
+        }
         for(int i=0;i<2700;i++)
         {
             float x=R(-110,110),z=R(-110,110);

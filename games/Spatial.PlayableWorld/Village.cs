@@ -24,11 +24,22 @@ internal sealed partial class Landscape
         Box(new(-12,-1.65f,-8.5f),new(3.78f,.06f,Sqrt(34)),Beam,false,pitch:-Atan(.6f));
         Box(new(-10,.52f,-10),new(.14f,1.04f,8),Beam,true);
         Box(new(-10,1.05f,-10),new(.2f,.12f,8),Oak);
-        Lamp(new(-10,-1,-12.8f),5);
-        Lamp(new(-5,-1,-7),4);
-        for(int i=0;i<4;i++)Barrel(new(-5,-3,-12+i*1.15f));
+        Lamp(new(-9.7f,-.72f,-12.8f),5);
+        Box(new(-9.7f,-.4f,-12.8f),new(.04f,.63f,.04f),Iron);
+        Lamp(new(-5,-.87f,-7),4);
+        Box(new(-5,-.44f,-7),new(.05f,.64f,.05f),Iron);
+        for(int i=0;i<3;i++)Barrel(new(-9,-3,-10+i*1.15f));
+        for(int i=0;i<5;i++)
+        {
+            Box(new(-9,-2.68f+i*.55f,-13.83f),new(9.9f,.49f,.16f),i%2==0?"77818a":"869098");
+            Box(new(-13.84f,-2.68f+i*.55f,-10),new(.18f,.5f,7.85f),Slate);
+        }
+        for(int i=0;i<3;i++)Box(new(-13+i*3.75f,-1.52f,-13.65f),new(.27f,3,.25f),Beam);
+        for(int i=0;i<10;i++)Box(new(-13.5f+i,-2.997f,-10),new(.98f,.01f,7.88f),i%2==0?"7f7572":"887a70");
         Box(new(-6.9f,-1.5f,-9.2f),new(.32f,3,5.6f),Beam,true);
         Box(new(-5.5f,-.87f,-9.2f),new(2.6f,1.14f,.4f),Oak,true);
+        Box(new(1,.085f,11),new(2,.17f,1),Slate,true);
+        Box(new(1,.16f,10),new(2,.32f,1),Slate,true);
         for(int j=0;j<2;j++)
         {
             float x=-9+(j==0?-1:1)*3;
@@ -115,6 +126,13 @@ internal sealed partial class Landscape
         for(int i=0;i<24;i++)Box(new(x,4.2f+w*(i+.5f)/48,front),new(2*w*(1-i/24f),w/48+.01f,.25f),Wall);
         Box(new(x,4.08f,front+.21f),new(w*2,.35f,.4f),Beam);
         Box(new(x,4+w*.25f,front+.21f),new(.28f,w*.5f,.29f),Beam);
+        for(int i=-1;i<=1;i+=2)
+            Box(new(x+i*w*.29f,4.17f+w*.115f,front+.235f),new(.165f,w*.54f,.205f),Beam,roll:i*1.09f);
+        // A brass wind rose over each lintel.
+        Box(new(x,4.47f,front+.48f),new(.86f,.86f,.13f),Blue,roll:Pi/4);
+        for(int i=0;i<4;i++)
+            Box(new(x,4.47f,front+.556f),new(.078f,i%2==0?.96f:.64f,.06f),Trim,roll:i*Pi/4);
+        Box(new(x,4.47f,front+.63f),new(.22f,.22f,.08f),Brick,roll:Pi/4);
         Box(new(x,4.38f+w*.5f,mid),new(.44f,.36f,depth+1.7f),Brick);
         Box(new(x+w*.6f,5.1f,mid),new(1,4,1),Brick);
         Box(new(x+w*.6f,7.1f,mid),new(1.24f,.36f,1.24f),Slate);
@@ -122,10 +140,12 @@ internal sealed partial class Landscape
         Box(new(x,3.43f,front+.65f),new(3.9f,.2f,1.6f),tile,pitch:.24f);
         Lamp(new(x+1.58f,2.54f,front+.43f),3);
         Lamp(new(x,3.21f,mid),7);
+        Box(new(x,3.8f,mid),new(.056f,.96f,.056f),Iron);
         for(float z=front-.5f;z>back;z-=2)Box(new(x,3.88f,z),new(w*2,.32f,.31f),Beam);
         for(float z=front-.25f;z>back;z-=.5f)
         {
             float start=workshop&&z< -6&&z> -14?-10:x-w;
+            if(start==-10)Box(new(-14.5f,-.04f,z),new(1,.1f,.49f),Oak);
             Box(new((start+x+w)*.5f,-.043f,z),new(x+w-start,.1f,.49f),Oak);
         }
         Box(new(x,.012f,front-1.6f),new(2.3f,.012f,3),Brick);

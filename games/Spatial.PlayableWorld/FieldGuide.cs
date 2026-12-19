@@ -7,7 +7,7 @@ namespace Windward;
 
 internal sealed class FieldGuide
 {
-    const string File="user://trail.cfg";
+    readonly string file;
     readonly CanvasLayer layer=new();
     readonly Tune tune;
     readonly Action home;
@@ -26,10 +26,11 @@ internal sealed class FieldGuide
     static readonly Color Gold=new("ffc86e");
     static readonly Color Mint=new("80e1c5");
 
-    public FieldGuide(Node owner,Tune tune,Action home)
+    public FieldGuide(Node owner,Tune tune,Action home,string testDirectory)
     {
         this.tune=tune;this.home=home;
-        Load();
+        file=testDirectory==""?"user://trail.cfg":testDirectory+"/trial.cfg";
+        if(testDirectory=="")Load();
         owner.AddChild(layer);
         layer.AddChild(panel);layer.AddChild(stats);
         panel.Visible=stats.Visible=false;
@@ -130,12 +131,12 @@ internal sealed class FieldGuide
         using var config=new ConfigFile();
         foreach(var f in typeof(Tune).GetFields())
             config.SetValue("trail",f.Name,f.FieldType==typeof(bool)?Variant.From((bool)f.GetValue(tune)!):Variant.From((float)f.GetValue(tune)!));
-        status.Text=config.Save(File)==Error.Ok?"Saved to this device":"Could not save settings";
+        status.Text=config.Save(file)==Error.Ok?"Saved to this device":"Could not save settings";
     }
     void Load()
     {
         using var config=new ConfigFile();
-        if(config.Load(File)!=Error.Ok){status.Text="No saved settings yet";return;}
+        if(config.Load(file)!=Error.Ok){status.Text="No saved settings yet";return;}
         foreach(var f in typeof(Tune).GetFields())
         {
             if(!config.HasSectionKey("trail",f.Name))continue;
@@ -144,6 +145,13 @@ internal sealed class FieldGuide
             else if(float.IsFinite(value.AsSingle()))f.SetValue(tune,value.AsSingle());
         }
         status.Text="Loaded local settings";
+    }
+    public void TestSettings()
+    {
+        tune.Run=6.3f;tune.Invert=true;Save();
+        tune.Run=4;tune.Invert=false;Load();Refresh();
+        if(tune.Run!=6.3f||!tune.Invert)throw new InvalidDataException("settings");
+        tune.Run=5.5f;tune.Invert=false;Refresh();
     }
     public void Open(string page)
     {

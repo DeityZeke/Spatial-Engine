@@ -11,6 +11,8 @@ internal sealed class Outfitter
     readonly AnimationLibrary clips=new();
     public readonly Node3D Model;
     public string State {get;private set;}="";
+    readonly int leftToe,rightToe,leftFoot,rightFoot;
+    public bool Paused {set=>player.Active=!value;}
     float landing;
     float fade;
     const string Boots="172c41", Shell="316379", Leather="934428", Brass="f6bc54", Scarf="e44723";
@@ -23,6 +25,8 @@ internal sealed class Outfitter
         Model=GD.Load<PackedScene>("res://Scout/Y Bot.fbx").Instantiate<Node3D>();
         parent.AddChild(Model);
         rig=Model.GetNode<Skeleton3D>("Skeleton3D");
+        leftToe=rig.FindBone("mixamorig_LeftToeBase");rightToe=rig.FindBone("mixamorig_RightToeBase");
+        leftFoot=rig.FindBone("mixamorig_LeftFoot");rightFoot=rig.FindBone("mixamorig_RightFoot");
         player=Model.GetNode<AnimationPlayer>("AnimationPlayer");
         player.Stop();
         foreach(var n in Model.FindChildren("*","MeshInstance3D"))
@@ -35,6 +39,13 @@ internal sealed class Outfitter
         Load("idle","Low",true);Load("walking","Sneak",true);
         player.AddAnimationLibrary("travel",clips);
         Dress();
+        foreach(var part in parts)part.Layers=2;
+        var shadow=new GradientTexture2D
+        {
+            Fill=GradientTexture2D.FillEnum.Radial,FillFrom=new(.5f,.5f),FillTo=new(1,.5f),
+            Gradient=new Gradient{Colors=[new Color("241926cd"),new Color("261c2300")]}
+        };
+        parent.AddChild(new Decal{Size=new(1.06f,.75f,.9f),TextureAlbedo=shadow,CullMask=1,NormalFade=.6f});
         Animate(0,0,true,false,.01f);
         player.Advance(0);
     }
@@ -58,13 +69,13 @@ internal sealed class Outfitter
                     var v=anim.TrackGetKeyValue(i,j).AsVector3();
                     v.Z-=delta.Z*(float)(anim.TrackGetKeyTime(i,j)/anim.Length);
                     if(jump)v.Y=Clamp(v.Y,.89f,.99f);
-                    if(low)v.Y-=.37f;
+                    if(low)v.Y-=.32f;
                     anim.TrackSetKeyValue(i,j,v);
                 }
             }
             if(!low||anim.TrackGetType(i)!=Animation.TrackType.Rotation3D)continue;
-            float angle=path.EndsWith("UpLeg")?-.88f:path.EndsWith("Leg")?1.72f:
-                path.EndsWith("Foot")?-.84f:path.EndsWith("_Spine")?.55f:path.EndsWith("_Neck")?-.4f:0;
+            float angle=path.EndsWith("UpLeg")?.88f:path.EndsWith("Leg")?-1.72f:
+                path.EndsWith("Foot")?.84f:path.EndsWith("_Spine")?.55f:path.EndsWith("_Neck")?-.4f:0;
             if(angle==0)continue;
             for(int j=0;j<anim.TrackGetKeyCount(i);j++)
                 anim.TrackSetKeyValue(i,j,anim.TrackGetKeyValue(i,j).AsQuaternion()*new Quaternion(Vector3.Right,angle));
@@ -74,6 +85,16 @@ internal sealed class Outfitter
     }
     public void Animate(float speed,float rise,bool floor,bool crouch,float dt)
     {
+        // The supplied walk is upright. Compensate for the change in leg reach
+        // in the derived crouch pose without changing the physics origin.
+        float correction=0;
+        if(crouch&&floor)
+        {
+            float toes=Min(rig.GetBoneGlobalPose(leftToe).Origin.Y,rig.GetBoneGlobalPose(rightToe).Origin.Y)-.033f;
+            float heels=Min(rig.GetBoneGlobalPose(leftFoot).Origin.Y,rig.GetBoneGlobalPose(rightFoot).Origin.Y)-.105f;
+            correction=Clamp(-Min(toes,heels),-.21f,.055f);
+        }
+        Model.Position=Vector3.Up*Lerp(Model.Position.Y,correction,1-Exp(-dt*36));
         if(floor&&State=="Jump")landing=.14f;
         landing-=dt;
         string next=!floor?"Jump":crouch?speed>.15f?"Sneak":"Low":speed<.16f?"Idle":speed<2.45f?"Walk":"Run";
@@ -109,6 +130,18 @@ internal sealed class Outfitter
     }
     void Dress()
     {
+        foreach(string side in new[]{"Left","Right"})
+        {
+            var sleeve=Anchor(side+"ForeArm");
+            Detail(sleeve,new CylinderMesh{TopRadius=.054f,BottomRadius=.072f,Height=.166f,RadialSegments=10},new(0,.165f,0),Leather);
+            Detail(sleeve,new CylinderMesh{TopRadius=.063f,BottomRadius=.063f,Height=.035f},new(0,.226f,0),Brass);
+            var boot=Anchor(side+"Foot");
+            Detail(boot,new SphereMesh{Radius=.076f,Height=.255f,Rings=8,RadialSegments=14},new(0,.087f,-.018f),"522e24");
+            var shin=Anchor(side+"Leg");
+            Detail(shin,new CylinderMesh{TopRadius=.082f,BottomRadius=.067f,Height=.25f,RadialSegments=12},new(0,.282f,-.006f),Leather);
+            Detail(shin,new CylinderMesh{TopRadius=.087f,BottomRadius=.093f,Height=.055f,RadialSegments=12},new(0,.158f,-.008f),"512e24");
+            Detail(shin,new CylinderMesh{TopRadius=.082f,BottomRadius=.082f,Height=.029f},new(0,.33f,-.003f),Brass);
+        }
         var torso=Anchor("Spine2");var head=Anchor("Head");
         void Box(Vector3 p,Vector3 size,string color,float roll=0)=>Detail(torso,new BoxMesh{Size=size},p,color,roll);
         void Band(float y,float radius,string color)=>Detail(torso,new CylinderMesh{
@@ -117,6 +150,7 @@ internal sealed class Outfitter
         Box(new(.127f,.02f,-.149f),new(.097f,.32f,.035f),Scarf,.31f);
         Box(new(0,-.083f,-.18f),new(.343f,.363f,.15f),Leather);
         Box(new(0,-.06f,-.26f),new(.357f,.181f,.067f),"c16a32");
+        Box(new(0,-.034f,-.297f),new(.079f,.079f,.01f),Brass,Pi/4);
         Box(new(0,-.148f,-.294f),new(.058f,.124f,.022f),Boots);
         Box(new(0,-.118f,-.308f),new(.064f,.052f,.019f),Brass);
         for(int i=-1;i<=1;i+=2)
@@ -126,9 +160,10 @@ internal sealed class Outfitter
         }
         Detail(torso,new CylinderMesh{TopRadius=.072f,BottomRadius=.072f,Height=.422f,RadialSegments=14},
             new(0,.056f,-.211f),"e6b160",Pi/2);
-        Detail(head,new SphereMesh{Radius=.15f,Height=.25f},new(0,.102f,.015f),Boots);
+        Detail(head,new SphereMesh{Radius=.143f,Height=.259f},new(0,.067f,.015f),Boots);
+        Detail(head,new BoxMesh{Size=new(.15f,.039f,.025f)},new(0,.018f,.151f),"92ecdd");
         Detail(head,new CylinderMesh{TopRadius=.165f,BottomRadius=.183f,Height=.057f},new(0,.098f,.017f),Scarf);
         Detail(head,new CylinderMesh{TopRadius=.15f,BottomRadius=.286f,Height=.045f,RadialSegments=24},new(0,.063f,.018f),Brass);
-        Detail(head,new CylinderMesh{TopRadius=.123f,BottomRadius=.165f,Height=.107f,RadialSegments=18},new(0,.159f,.016f),"edab43");
+        Detail(head,new CylinderMesh{TopRadius=.123f,BottomRadius=.165f,Height=.124f,RadialSegments=18},new(0,.167f,.016f),"edab43");
     }
 }
