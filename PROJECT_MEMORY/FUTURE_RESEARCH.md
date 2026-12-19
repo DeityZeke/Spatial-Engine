@@ -8,7 +8,8 @@
 |---|---|
 | PW.0A | Third-person character, camera and navigable island. Accepted. |
 | [PW.0A.1](../docs/PW.0A.1.md) | Character interpolation, gait cadence, upper-body actions and live rendering comparisons. Accepted after personal playtesting. |
-| [PW.0B](../docs/PW.0B.md) | Hybrid modular building, independent parts, grounded support, doors, shutters and persistent edits. Ready for personal playtesting. |
+| [PW.0B](../docs/PW.0B.md) | Hybrid modular building, independent parts, grounded support, doors, shutters and persistent edits. Accepted. |
+| PW.0B.1 | Reconstruct the settlement from ordinary construction records. Unify new games, player edits, occupancy, collision, rendering and migration before inspection. |
 | PW.0C | Environmental information overlays, inspection and spatial probes |
 | PW.0D | Wind, shelter, flow visualization and environmental wind response |
 | PW.0E | Thermal sources, material interaction and thermal vision |
@@ -17,6 +18,10 @@
 | PW.0H | Extended persistence, environmental restoration and prolonged playtesting |
 
 Later milestones require separate direction. PlayableWorld and environmental research have independent review cycles.
+
+### Independent voxel application · deferred
+
+Keep Windward in `games/Spatial.PlayableWorld/`. A future `games/Spatial.VoxelWorld/` will be its own Godot project. The shared engine must serve both independently. Keep construction, world ownership, destruction and presentation specific to each game. Consider sharing profiling, developer tools, environmental visualization and selected runtime libraries. No implementation or scaffolding until the first environmental bridge is established and separately authorized.
 
 Preserve the vibrant low-poly style, playtested controls and editable piece identity. Optional manual framing and direct sections must coexist. Keep the 0.5 m starting grid adjustable, offer nearby compatible joints first and allow precise freeform authoring. Require grounded support. Evaluate structural connections at their own geometric tolerance. Future collision, rendering, wind, thermal and light consumers can merge or subdivide parts independently. Investigate real spans, material-specific loads, reinforcement, selective panel replacement after damage, partial protection and resource availability separately. Preserve the distinction between material properties, component geometry and current environmental conditions.
 

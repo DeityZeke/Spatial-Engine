@@ -1,6 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.21 · 2026-12-18
+**Revision:** 1.22 · 2026-12-19
+
+**Independent game applications.** Design the shared engine to serve both Windward (`games/Spatial.PlayableWorld/`) and a future voxel application (`games/Spatial.VoxelWorld/`) through independently chosen representations. Use separate Godot projects. Each owns its world, construction rules, destruction mechanics and presentation. Share runtime libraries, developer tools, profiling and environmental visualization only where the contracts fit. Defer the voxel project, including scaffolding, until the first environmental bridge is established and the application receives separate approval.
 
 **Owner clarification · [Representation independence](#6210-representation-independence).** SpatialLab helps independently implemented systems locate, store, sample, publish and communicate spatial information. The game world, gameplay and simulations need no universal voxel model. Occupancy is one service. Environmental computation is one consumer track.
 
