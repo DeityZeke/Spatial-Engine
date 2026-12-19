@@ -14,6 +14,19 @@ Identify the physical owner of each quantity through edits. A finite bridge can 
 
 Separate four decisions. Storage chooses the encoding. Simulation evolves quantities over elapsed time. Observation prepares answers for consumers. Coordination chooses which owners must participate in a shared calculation. In [EF.3A](EF.3A.md), changing a pressure group left the room stores in place.
 
+Align compatible reference frames before combining independently calculated values. Check arbitrary pressure gauges, local coordinates, elevation datums, clock origins, velocity frames and relative channel offsets. Preserve physical differences. Future compressible chambers need two adversarial joins, equal states with different gauges and genuinely unequal physical pressures with compensating gauge offsets. Only the second should drive flow from the pressure difference.
+
+| Relationship | Question |
+|---|---|
+| Geometric | Does a physical path exist? |
+| Material | Can this substance cross? |
+| Hydraulic or atmospheric | Do the pressures interact? |
+| Numerical | Which values need a coordinated solve? |
+| Computational activity | What must advance or be checked now? |
+| Observational | Which consumers need a result? |
+
+An editable door, wall, panel or beam can participate in different groups for structure, lighting, air, thermal transfer and acoustics without surrendering its identity. Opening area alone does not establish safe numerical independence. In [EF.3B](EF.3B.md) an almost stationary velocity distribution still carried a moving pulse. Separate eligibility to reuse the movement solution from eligibility to suspend transport. Include inflow, outflow and under-way material even when total stored volume is unchanged. Newly active feedback or altered boundary data can invalidate a stable solution.
+
 | Equivalence | What must agree | Example test |
 |---|---|---|
 | Inventory | Total quantities over a declared region | Heat and smoke ledgers |

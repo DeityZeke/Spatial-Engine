@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.3B** · [Sustained through-flow and long-range tracer transport](EF.3B.md) · [Follow a pulse](evidence/ef.3b/visual.html) · [Reproduction](../experiments/Environmental.ThroughFlow/README.md). Pressure-driven networks isolate ownership, aperture, distance, disturbance and observation costs.
+
 **PlayableWorld.0B** · [Hybrid construction and persistence](PW.0B.md) · [Build a house](evidence/pw.0b/build.mp4) · [Launch and controls](../games/Spatial.PlayableWorld/README.md). Manual frames and direct assemblies share stable component records. Structural contact, physics and coarse occupancy use independent representations.
 
 **Environmental.Foundation.3A** · [Dynamic pressure groups](EF.3A.md) · [Replay joins, splits and wake events](evidence/ef.3a/visual.html) · [Reproduction](../experiments/Environmental.Grouping/README.md). Each room keeps its own state while connected systems solve together. The measured benefit depends on how much unrelated work can stop.
