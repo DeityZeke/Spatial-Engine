@@ -52,6 +52,15 @@ sealed class Column
     public double Remove(double volume,bool right=true)
     {
         if(!(volume>=0&&volume<=Volume))throw new ArgumentException("withdrawal");
+        // A full drain owns every remaining run. Subtracting decimal run
+        // lengths one by one can otherwise leave a sub-ulp request or sliver.
+        if(volume==Volume)
+        {
+            double all=Marker;
+            head=Count=0;
+            Marker=Volume=0;
+            return all;
+        }
         double left=volume,total=0;
         while(left>0)
         {
@@ -72,7 +81,7 @@ sealed class Column
             throw new ArgumentException("invalid full-column displacement");
         if(signedVolume==0)return 0;
         bool right=signedVolume>0;
-        double shift=Abs(signedVolume),n=Min(shift,Capacity);
+        double shift=Abs(signedVolume),n=Min(shift,Volume);
         if(Count==Limit&&this[right?0:Count-1].Fraction!=c&&n<this[right?Count-1:0].Litres)
             throw new InvalidOperationException("composition bound");
         double output=Remove(n,right);

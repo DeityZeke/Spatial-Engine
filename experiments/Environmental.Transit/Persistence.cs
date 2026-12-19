@@ -106,6 +106,20 @@ static partial class Transit
 
     static void History()
     {
+        // Several arrivals within one step, then displacement beyond capacity.
+        var fractional=new Column(1);
+        for(int i=0;i<9;i++)fractional.Move(.1,i%2==0?1:0);
+        Close(fractional.Move(1.25,.25),.5+.25*.25,"fractional flush");
+        fractional.Audit();
+        Require(fractional.Count==1,"fragment after full flush");
+        // Same delivered quantity when advancing analytically over ten ticks.
+        var batch=new Column(4);
+        var ticksControl=new Column(4);
+        batch.Move(1,1);ticksControl.Move(1,1);
+        double delivered=batch.Move(5,0);
+        for(int i=0;i<10;i++)delivered-=ticksControl.Move(.5,0);
+        Close(delivered,0,"elapsed displacement");
+        Close(batch.Marker,ticksControl.Marker,"elapsed inventory");
         using var w=Csv("history","signal,capacity,steps,changes,runs,high,merges,bytes,live,marker,us,alloc");
         foreach(int v in new[]{64,256})
         foreach(string signal in new[]{"constant","pulse","several","alternating","ramp","reverse"})
