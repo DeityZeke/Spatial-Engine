@@ -108,24 +108,36 @@ static partial class Transit
             double ms=Us(GetTimestamp()-start)/1000;
             bytes=GC.GetAllocatedBytesForCurrentThread()-bytes;
             Require(double.IsFinite(checksum),"invalid result");
-            if(repeat>=-1)
+            // Preserve short attempts in the log. Only sufficiently long batches
+            // receive a measured repeat number, regardless of operation cost.
+            if(repeat>=0&&ms<15)repeat=-2;
+            if(repeat>=-2)
                 w.WriteLine($"{job.Label},{repeat},{n},{ms},{ms*1e6/n},{(double)bytes/n},{GC.CollectionCount(0)-g0},{GC.CollectionCount(1)-g1},{GC.CollectionCount(2)-g2},{checksum/n}");
             return ms;
         }
         int[] counts=new int[jobs.Count];
-        for(int rep=-1;rep<3;rep++)
+        for(int rep=-2;rep<3;rep++)
         for(int j=0;j<jobs.Count;j++)
         {
-            int index=(j+worker*13+(rep+1)*19)%jobs.Count;
+            int index=(j+worker*13+(rep+2)*19)%jobs.Count;
             var job=jobs[index];
-            if(rep==-1)
+            if(rep==-2)
             {
                 Batch(job,1,-1);
                 int n=1;
-                while(Batch(job,n,-2)<20)n=checked(n*2);
+                while(Batch(job,n,-3)<20)n=checked(n*2);
                 counts[index]=n;
             }
-            else if(Batch(job,counts[index],rep)<21)counts[index]*=2;
+            else
+            {
+                double duration;
+                do
+                {
+                    duration=Batch(job,counts[index],rep<0?-2:rep);
+                    if(duration<27)
+                        counts[index]=checked((int)Ceiling(counts[index]*Min(8,40/Max(.01,duration))));
+                }while(duration<15);
+            }
         }
         Close(column.Marker,100,"native keep");
         Require(column.Count==3&&column.At(350)==1,"reversible timing input");
