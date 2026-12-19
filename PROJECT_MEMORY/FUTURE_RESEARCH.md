@@ -9,7 +9,7 @@
 | PW.0A | Third-person character, camera and navigable island. Accepted. |
 | [PW.0A.1](../docs/PW.0A.1.md) | Character interpolation, gait cadence, upper-body actions and live rendering comparisons. Accepted after personal playtesting. |
 | [PW.0B](../docs/PW.0B.md) | Hybrid modular building, independent parts, grounded support, doors, shutters and persistent edits. Accepted. |
-| PW.0B.1 | Reconstruct the settlement from ordinary construction records. Unify new games, player edits, occupancy, collision, rendering and migration before inspection. |
+| [PW.0B.1](../docs/PW.0B.1.md) | Settlement reconstruction implemented for review. Check migration, tower placement, roof joints and indoor editing before inspection. |
 | PW.0C | Environmental information overlays, inspection and spatial probes |
 | PW.0D | Wind, shelter, flow visualization and environmental wind response |
 | PW.0E | Thermal sources, material interaction and thermal vision |

@@ -1,10 +1,12 @@
-# Windward · PlayableWorld.0B
+# Windward · PlayableWorld.0B.1
+
+[Settlement reconstruction, saves and verification](../../docs/PW.0B.1.md)
 
 [Build a house in Windward](../../docs/evidence/pw.0b/build.mp4) · [Construction report and evidence](../../docs/PW.0B.md)
 
 [Punches in motion](../../docs/evidence/pw.0a.1/actions.mp4) · [Movement and lighting tests](../../docs/PW.0A.1.md) · [Original route](../../docs/evidence/pw.0a/trail.mp4) · [Roadmap](../../PROJECT_MEMORY/FUTURE_RESEARCH.md#playableworld)
 
-![Scout on the workshop trail](../../docs/evidence/pw.0a.1/depth.png)
+![The workshop, cottage, pump house and lighthouse](../../docs/evidence/pw.0b.1/harbour.png)
 
 ## Play
 
@@ -27,14 +29,16 @@ Follow the path straight into the workshop. Turn left before the stair rail and 
 | Esc / Home | Pause and release cursor / restore camera behind player |
 | F1 / F2 | Guide / diagnostics |
 | F3 | Live tuning, save, load or restore defaults. WASD remains active. |
-| F4 | Detach camera or return. WASD, E/Q and Shift control flight. |
+| F4 | Detach camera or return. WASD, E/Q and Shift control flight. Press B while flying to build. Use Space/Ctrl for height in Build. |
 | F5 | Reset to trailhead |
 | F6 | Freeze the current view and open Rendering & atmosphere |
 | F7 / Tab inside F6 | Toggle the original look / hide or reveal the panel |
 
 ## Build your first home
 
-At spawn, turn right and walk around the near end of the fence. The clear meadow east of the trail is approximately X 3–13, Z 8–17. F2 shows coordinates. The red-roofed cottage with teal shutters north of the courtyard barriers is editable. The large workshop and pump house are scenery.
+At spawn, turn right and walk around the near end of the fence. The clear meadow east of the trail is approximately X 3–13, Z 8–17. F2 shows coordinates. Try editing the workshop first. Aim beside the doorway and press **B**. Check the target and ID, use **Delete** to remove a panel and **Ctrl+Z** to restore it. Use **E** on a closed glass sash or a shutter and stand clear of the swing. The cellar, cottage, fences, pump house and lighthouse use the same controls.
+
+**Tab** cycles five kits. Kit four includes the glass sash, upper bays, wide gables, flue slope, chimney, cellar wall, wide stairs and steps. Kit five contains the tower sections and sill. Use timber for red roof slopes or iron for blue. The wide cellar flight spans two floor tiles. Aim along their seam at the bottom and use **Q** to cycle orientations. **F4**, then **B**, lets you work from the camera within 8 m of high roof and tower pieces.
 
 1. Press **B** and aim down at the grass. Press **M** for stone and click to set a foundation. Aim toward each outside edge to add three more in a square. Green previews can be placed. Red previews explain the obstruction.
 2. Cycle **M** back to timber. Choose **2** and aim at a foundation edge to build a complete wall. **Q** cycles nearby options, including shared edges. The gold dot marks the proposed anchor.
@@ -51,7 +55,7 @@ Full and half floors can sit directly on gentle terrain. Their top matches a nei
 | Key | Action in Build |
 |---|---|
 | B, right click, Esc | Leave Build. Outside Build, B enters and left click punches |
-| Tab, 1–9 | Cycle three kits, select a slot |
+| Tab, 1–9 | Cycle five kits, select a slot |
 | M, F | Timber / stone / iron, optional / required / direct-first framing |
 | R, Shift+R, T | Turn forward or backward, cycle 90°, 45°, 15°, 1° or 0.1° |
 | G, Shift+G | Cycle 2, 1, 0.5 (default), 0.25, 0.1 m and off |
@@ -61,11 +65,12 @@ Full and half floors can sit directly on gentle terrain. Their top matches a nei
 | X | Clear rotation and offsets |
 | C, Delete | Replace targeted material at full durability, dismantle one piece |
 | Ctrl+Z, Ctrl+Y | Undo / redo up to 96 edits during this session |
-| F10 twice within four seconds | Archive the current save and start a completely empty plot |
+| F10 twice within four seconds | Archive and clear all construction. The excavation and furnishings remain. |
+| Shift+F10 twice within four seconds | Archive and restore the starting settlement, then return to spawn |
 
 For full freeform control turn off **both** grid and object snaps. Selecting a new piece resets its offsets. Required framing needs existing posts and a header. Direct-first selects the wall kit. All materials are unlimited. If a piece still carries another, remove its dependents first.
 
-Windows stores `windward.bin` beside the separate preferences under `%APPDATA%\Godot\app_userdata\SpatialLab - Windward`. Keep a copy before experimenting. A bad primary file opens a protected view using the previous backup if possible. Restore a known good file with the game closed, or use the deliberate fresh start after copying any saves you want to keep.
+Windows stores `windward.bin` beside the separate preferences under `%APPDATA%\Godot\app_userdata\SpatialLab - Windward`. The first load of a version 1 save archives the original as `windward.bin.v1.<ticks>`, retains your pieces and adds the new structures once. Conflicting blueprint placements are skipped and listed beside the archive. The cottage is never added during migration. Version 2 reloads exactly the saved construction, including an empty world. A bad primary file opens a protected view using the previous backup if possible. Restore a known good file with the game closed, or use the deliberate fresh start after copying any saves you want to keep.
 
 ## Movement and presentation
 
@@ -89,9 +94,11 @@ The supplied [Y Bot](Scout) imported with 65 Mixamo bones, two skinned surfaces,
 
 Moved the five original FBXs and their import descriptors from tmp/Mobiles/y_bot. The alternate X Bot, the separately textured Ch36 mesh with different bone prefix, remaining clips and historical prefab files remain in tmp/Mobiles. Those prefab references belong to an older application. No licence or attribution file was found in the supplied set. Confirm rights before external distribution. The two supplied screenshots informed framing only.
 
-One metre per unit, +Y up, initial forward −Z. The sandbox's workshop, pump house, cellar, open court and raised perimeter informed a new human-scale layout. [Landscape](Landscape.cs), [Village](Village.cs) and [Orchard](Orchard.cs) build deterministic visual batches, physical solids and a separate half-metre Spatial.Core.Next occupancy publication. The planting pass uses the latter to reject structural overlap. It covers static axis-aligned building boxes, with separate exclusion areas for open interiors. It is not a full physics proxy. Godot handles terrain, ramps, collisions and shadows. Scenery, water and the beacon are illustrative. Editable construction has its own independent occupancy publication and world file. Environmental simulation and swimming remain deferred.
+One metre per unit, +Y up, initial forward −Z. [Settlement](Settlement.cs) supplies a starting recipe. [Building](Building.cs) owns all construction, including the workshop and lighthouse. Its half-metre observation counts overlapping contributors. Use piece geometry to resolve narrow features. [Yard](Yard.cs) supplies Godot visuals and collisions. [Landscape](Landscape.cs), [Village](Village.cs) and [Orchard](Orchard.cs) own terrain, fixed props and vegetation. The planting pass uses a separate prop footprint mask. Environmental simulation and swimming remain deferred.
 
 ## Rendered verification
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\VerifyBuild.ps1 -Output artifacts/pw0b1/build` to test settlement edits, migration, construction, reload and stairs in isolated folders.
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Verify.ps1 -Polish -Output artifacts/pw01/replay` for the new action pairs, matched camera captures and actual frame caps in addition to controls and traversal. Tests use separate settings files. See [PW.0A.1](../../docs/PW.0A.1.md) for results and remaining limitations.
 

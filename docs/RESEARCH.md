@@ -1,5 +1,7 @@
 # Research index
 
+**PlayableWorld.0B.1** · [Reconstructing Windward](PW.0B.1.md) · [Island view](evidence/pw.0b.1/harbour.png) · [Play and edit](../games/Spatial.PlayableWorld/README.md). The starting settlement and player builds share construction records. Includes migration, collision and dismantling checks.
+
 **Environmental.Foundation.4A** · [Spatial volume identity, registration and channel associations](EF.4A.md) · [Runnable client](../examples/Spatial.Volumes.Sample/Program.cs). Optional runtime library with a single dependency on Spatial.Objects. Spatial overlap and membership remain independent of physical connectivity.
 
 **Environmental.Foundation.3C** · [Stable movement-field reuse and prepared transport](EF.3C.md) · [Interactive comparisons](evidence/ef.3c/visual.html) · [Reproduction](../experiments/Environmental.MovementReuse/README.md). Test guarded reuse, directed transport weights, passive channels and thermal fallback independently.
