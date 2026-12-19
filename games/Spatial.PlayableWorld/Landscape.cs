@@ -9,9 +9,9 @@ namespace Windward;
 internal sealed partial class Landscape
 {
     readonly Node3D root;
-    readonly StaticBody3D solids = new() { Name="Structures" };
-    readonly Random rng = new(7707);
-    readonly OccupancyWorld structures = new();
+    readonly StaticBody3D solids = new() { Name="TerrainAndProps" };
+    Random rng = new(7707);
+    readonly OccupancyWorld propFootprints = new();
     OccupancyView plan = null!;
     readonly List<Vector3> terrain = [];
     enum Finish { Meadow, Timber, Paint, Stone, Steel, Pane, Water, Glints }
@@ -59,9 +59,15 @@ internal sealed partial class Landscape
         root.AddChild(solids);
         Lighting();
         Ground();
+        // PW.0B consumed 7,443 colour/mesh draws and 78 path choices here.
+        // Preserve the saved island's tree and rock positions independently of props.
+        var islandRandom=rng;
+        for(int i=0;i<7521;i++)islandRandom.NextSingle();
+        rng=new(813);
         Village();
+        rng=islandRandom;
         Flush("Harbour");
-        plan=structures.Publish();
+        plan=propFootprints.Publish();
         Wilds();
         Flush("Orchard");
     }
@@ -153,9 +159,9 @@ internal sealed partial class Landscape
         for(int i=FloorToInt(lo.X);i<CeilToInt(hi.X);i++)
         for(int j=FloorToInt(lo.Y);j<CeilToInt(hi.Y);j++)
         for(int k=FloorToInt(lo.Z);k<CeilToInt(hi.Z);k++)
-            structures.Set(new(i,j,k),PointOccupancy.Occupied);
+            propFootprints.Set(new(i,j,k),PointOccupancy.Occupied);
     }
-    bool Built(float x,float z)=>plan.GetCell(new(FloorToInt(x*2),1,FloorToInt(z*2)))==PointOccupancy.Occupied;
+    bool AtProp(float x,float z)=>plan.GetCell(new(FloorToInt(x*2),1,FloorToInt(z*2)))==PointOccupancy.Occupied;
     void Round(Vector3 p,float radius,float top,float h,string color,int sides=9)
     {
         float angle=R(0,1);
@@ -216,8 +222,9 @@ internal sealed partial class Landscape
     public static float SurfaceY(Vector3 p)
     {
         int x=FloorToInt(p.X),z=FloorToInt(p.Z);
-        if(Abs(x)>40||Abs(z)>40||Coast(p.X,p.Z)>35||x is >=-14 and <-10&&z is >=-14 and <-6)
+        if(Abs(x)>40||Abs(z)>40||Coast(p.X,p.Z)>35)
             return float.NaN;
+        if(x is >=-14 and <-4&&z is >=-14 and <-6)return -3.18f;
         float u=p.X-x,v=p.Z-z;
         return H(x,z)*(1-Max(u,v))+H(x+1,z+1)*Min(u,v)+
             (u>v?H(x+1,z)*(u-v):H(x,z+1)*(v-u));
@@ -230,7 +237,23 @@ internal sealed partial class Landscape
         for(int x=-46;x<46;x++)
         for(int z=-46;z<46;z++)
         {
-            if(x>=-14&&x< -10&&z>=-14&&z< -6)continue;
+            if(x is >=-14 and <-4&&z is >=-14 and <-6)
+            {
+                // Keep the original terrain colour stream when exposing the full excavation.
+                if(x>=-10)for(int i=0;i<4;i++)rng.NextSingle();
+                var soil=new Color("805949");
+                var p=new Vector3(x,-3.18f,z);
+                Tri(p,p+Right,p+Right+Back,soil,true);Tri(p,p+Right+Back,p+Back,soil,true);
+                void Bank(Vector3 u,Vector3 v)
+                {
+                    Tri(u,v,v+Up*3.18f,soil,true);Tri(u,v+Up*3.18f,u+Up*3.18f,soil,true);
+                }
+                if(x==-14)Bank(p,p+Back);
+                if(x==-5)Bank(p+Right+Back,p+Right);
+                if(z==-14)Bank(p+Right,p);
+                if(z==-7)Bank(p+Back,p+Right+Back);
+                continue;
+            }
             var a=P(x,z);var b=P(x+1,z);var c=P(x+1,z+1);var d=P(x,z+1);
             Color Tint(Vector3 p)
             {

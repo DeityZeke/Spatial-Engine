@@ -69,11 +69,16 @@ public partial class Island : Node3D
         guide=new FieldGuide(this,tune,Home,mode==""?"":output);
         desk=new LightDesk(this,island,motor.Scout,mode==""?"":output);
         Home();
+        if(mode!=""&&!BuildTest)
+        {
+            var scene=Settlement.New(island,false);
+            new Yard(this).Refresh(new([],scene.Pieces.Values.Select(m=>m.Data).ToArray()));
+        }
         if(mode==""||BuildTest)
         {
             string path=mode==""?ProjectSettings.GlobalizePath("user://windward.bin"):
                 Path.Combine(output,"exercise.bin");
-            bench=new Workbench(this,motor,orbit.Camera,island,path,mode=="");
+            bench=new Workbench(this,motor,orbit.Camera,island,path,mode is "" or "buildVillage");
             if(mode=="buildChecks")
             {
                 try{BuildChecks();GetTree().Quit();}
@@ -119,7 +124,8 @@ public partial class Island : Node3D
             if(!guide.Showing&&mode=="")orbit.Look(mouse.ScreenRelative,tune);
             return;
         }
-        if(!guide.Showing&&!orbit.Free&&bench?.InputEvent(e)==true){GetViewport().SetInputAsHandled();return;}
+        bool builderInput=!orbit.Free||bench?.Active==true||e is InputEventKey{PhysicalKeycode:Key.B};
+        if(!guide.Showing&&builderInput&&bench?.InputEvent(e)==true){GetViewport().SetInputAsHandled();return;}
         if(e.IsActionPressed("trail_pause"))guide.Open(guide.Showing?"":"Paused");
         else if(e.IsActionPressed("trail_help"))guide.Open("Field guide");
         else if(e.IsActionPressed("trail_stats"))guide.Diagnostics=!guide.Diagnostics;
@@ -155,16 +161,19 @@ public partial class Island : Node3D
     }
     public override void _Process(double delta)
     {
-        bench?.Hide(desk.Open||guide.Showing||orbit.Free);
+        bool building=bench?.Active==true;
+        bench?.Hide(desk.Open||guide.Showing||orbit.Free&&!building);
         if(mode=="looks"&&tick>=90){ReviewLooks();return;}
         if(desk.Open){desk.Measure();return;}
         if(guide.Showing&&!guide.Editing)return;
         var axis=Axis();
-        var flight=new Vector3(axis.X,Input.GetAxis(Down,Up),axis.Y).LimitLength()*(Input.IsActionPressed(Fast)?23:7);
+        float vertical=building?Input.GetAxis("trail_crouch","trail_jump"):Input.GetAxis(Down,Up);
+        var flight=new Vector3(axis.X,vertical,axis.Y).LimitLength()*(Input.IsActionPressed(Fast)?23:7);
+        if(BuildTest)flight=Vector3.Zero;
         motor.Present(tune,(float)delta);
         island.Tide((float)delta);
         orbit.Update(motor,tune,(float)delta,flight,bench?.Active==true);
-        if(!orbit.Free&&!guide.Showing)bench?.Update((float)delta,motor.Scout.Impact);
+        if((!orbit.Free||building)&&!guide.Showing)bench?.Update((float)delta,motor.Scout.Impact,orbit.Free);
         guide.Sample(motor,orbit);
         lastStats+=delta;
         if(lastStats>.15){lastStats=0;guide.Update(motor,orbit);}

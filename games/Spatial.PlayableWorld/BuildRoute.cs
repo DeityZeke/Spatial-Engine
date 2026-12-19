@@ -19,7 +19,7 @@ public partial class Island
             {
                 scenario=(mode switch{
                     "buildTour"=>Tour(),"buildRestore"=>Restored(),"buildScale"=>ScaleCases(),
-                    "buildStairs"=>StairTrial(),_=>Benchmarks()
+                    "buildStairs"=>StairTrial(),"buildVillage"=>VillageTrial(),_=>Benchmarks()
                 }).GetEnumerator();
                 if(film)System.IO.Directory.CreateDirectory(output+"/frames");
             }
@@ -47,7 +47,7 @@ public partial class Island
     void Pick(Part part)
     {
         var t=bench!.Tool;
-        for(int i=0;i<3;i++)
+        for(int i=0;i<Joinery.Pages.Length;i++)
         {
             int index=Array.IndexOf(Joinery.Pages[t.Page],part);
             if(index>=0){Press(Key.Key1+index);return;}

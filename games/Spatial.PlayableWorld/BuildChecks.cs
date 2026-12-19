@@ -15,6 +15,7 @@ public partial class Island
     {
         Need(tune.Normal==2&&tune.Walk==1.3f&&tune.NormalRate==1&&tune.WalkRate==1.055f,"gait");
         Building site=new(island);
+        CheckSettlement();
         Workbench.Cottage(new(island),-4);
         Workbench.Cottage(site);
         GD.Print($"Cottage {site.Pieces.Count} parts");
@@ -116,6 +117,9 @@ public partial class Island
         b.Save(true);
         Press(Key.B);Press(Key.F10);Need(b.World.Pieces.Count==1,"reset first press");
         Press(Key.F10);Need(b.World.Pieces.Count==0&&Building.Load(Path.Combine(output,"exercise.bin"),island).Pieces.Count==0,"confirmed reset");
+        Press(Key.F10);Press(Key.F10,shift:true);Need(b.World.Pieces.Count==0,"reset choice must match");
+        Press(Key.F10,shift:true);
+        Need(b.World.Pieces.Count==357&&Building.Load(Path.Combine(output,"exercise.bin"),island).Pieces.Count==357,"restore blueprint");
         GD.Print("BUILD CHECKS PASS");
     }
 

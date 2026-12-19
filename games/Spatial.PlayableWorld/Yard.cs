@@ -14,21 +14,23 @@ internal sealed class Yard(Node3D root)
     readonly Dictionary<Vector3,BoxShape3D> shapes=[];
     // Treads stay in the visual mesh and spatial records. Give the capsule
     // one walkable face ending exactly at the landing, with open space below.
-    static ConvexPolygonShape3D StairRamp()
+    static ConvexPolygonShape3D StairRamp(float width,float rise,float run,int count)
     {
         List<Vector3> points=[];
-        foreach(float x in new[]{-StairWidth/2,StairWidth/2})
+        foreach(float x in new[]{-width/2,width/2})
         {
             points.Add(new(x,0,0));
-            points.Add(new(x,0,-StairRun/15));
-            points.Add(new(x,StairRise-.19f,-StairRun));
-            points.Add(new(x,StairRise,-StairRun));
+            points.Add(new(x,0,-run/count));
+            points.Add(new(x,rise-.19f,-run));
+            points.Add(new(x,rise,-run));
             // Finish on the final tread before the adjoining floor's vertical lip.
-            points.Add(new(x,StairRise,-StairRun+.14f));
+            points.Add(new(x,rise,-run+.14f));
         }
         return new(){Points=points.ToArray()};
     }
-    ConvexPolygonShape3D? ramp;
+    ConvexPolygonShape3D? ramp,cellarRamp;
+    readonly BoxMesh glass=new(){Size=new(1.08f,.98f,.046f),Material=new StandardMaterial3D{
+        AlbedoColor=new Color(.13f,.57f,.65f,.52f),Roughness=.12f,Transparency=BaseMaterial3D.TransparencyEnum.Alpha}};
     readonly Dictionary<ulong,int> targets=[];
     readonly StandardMaterial3D paint=new(){VertexColorUseAsAlbedo=true,VertexColorIsSrgb=true,Roughness=.78f};
     readonly StandardMaterial3D metal=new(){VertexColorUseAsAlbedo=true,VertexColorIsSrgb=true,Roughness=.34f,Metallic=.65f};
@@ -41,7 +43,11 @@ internal sealed class Yard(Node3D root)
         var mat=Materials[(int)s];
         Color main=new(mat.Base),dark=new(mat.Trim),iron=new("303841"),brass=new("ffc763");
         if(Upright(k)||Bar(k)||k==Brace)main=dark.Lightened(.08f);
-        if(k==Roof||k==Ridge)main=new(s switch{Stock.Timber=>"c04e31",Stock.Stone=>"536477",_=>"428489"});
+        if(Slope(k)||k==Ridge)main=new(s switch{Stock.Timber=>"c04e31",Stock.Stone=>"536477",_=>"287189"});
+        if((Infill(k)||k is GreatGable or LoftGable or UpperBay)&&s==Stock.Timber)main=new("f6d69b");
+        if(k is TowerGate or TowerRing)main=new("ffedca");
+        if(k is TowerBand or TowerCap or Chimney)main=new("c44732");
+        if(k==Beacon)main=new("ffbc4c");
         if(k==Door||k==Shutter)main=s==Stock.Timber?new("277679"):main;
         List<Vector3> points=[],normals=[];List<Color> colors=[];
         void Cube(Solid b,Color color)
@@ -59,12 +65,15 @@ internal sealed class Yard(Node3D root)
         }
         void Trim(float x,float y,float z,float w,float h,float d,Color c)=>
             Cube(new(new(Basis.Identity,new(x,y,z)),new(w,h,d)),c);
+        void Rake(float x,float y,float z,float length,float angle,float h,Color color)=>
+            Cube(new(new(new Basis(Back,angle),new(x,y,z)),new(length,h,.16f)),color);
         var boxes=Boxes(k);
         foreach(var box in boxes)
         {
             var size=box.Size;
-            bool deck=Deck(k)||k==Roof;
-            bool boards=Infill(k)||deck||k is Door or Shutter or HalfWall or NarrowWall;
+            if(k==Casement)continue;
+            bool deck=Deck(k)||Slope(k);
+            bool boards=Infill(k)||deck||k is Door or Shutter or HalfWall or NarrowWall or Retaining;
             if(!boards){Cube(box,main);continue;}
             bool horizontal=deck||s==Stock.Stone||k==Shutter;
             var axis=deck?Back:horizontal?Up:Right;
@@ -114,7 +123,62 @@ internal sealed class Yard(Node3D root)
             }
         }
         if(k==InfillPanel)foreach(float y in new[]{.078f,2.322f})Trim(0,y,0,1.815f,.13f,.148f,dark);
-        if(k==Roof)Trim(0,.06f,0,1.996f,.16f,.115f,dark);
+        if(Slope(k))Trim(0,.06f,0,1.996f,.16f,.115f,new("613923"));
+        if(k==UpperBay)
+        {
+            foreach(int side in new[]{-1,1})Trim(.93f*side,.65f,0,.14f,1.3f,.2f,dark);
+            Trim(0,1.19f,0,2,.22f,.27f,dark);
+        }
+        if(k is GreatGable or LoftGable)
+        {
+            float radius=Width(k)/2;
+            Trim(0,radius*.25f,.08f,.22f,radius*.5f,.22f,dark);
+            foreach(int sign in new[]{-1,1})
+            {
+                Rake(sign*radius*.5f,radius*.25f,.125f,radius*1.12f,-sign*Mathf.Atan(.5f),.19f,dark);
+                Rake(sign*radius*.27f,radius*.12f,.092f,radius*.54f,-sign*Mathf.Atan(.5f),.14f,dark);
+            }
+            Rake(0,.4f,.27f,.76f,Mathf.Pi/4,.76f,new("216569"));
+            for(int i=0;i<4;i++)Rake(0,.4f,.31f,i%2==0?.84f:.56f,i*Mathf.Pi/4,.063f,brass);
+            Rake(0,.4f,.355f,.2f,Mathf.Pi/4,.2f,new("bc4632"));
+        }
+        if(k==Casement)
+        {
+            Color blue=new("26646a");
+            foreach(int sign in new[]{-1,0,1})
+            {
+                Trim(.552f*sign,1.5f,0,.075f,1.08f,.085f,blue);
+                Trim(0,1.5f+.502f*sign,0,1.18f,.075f,.085f,blue);
+            }
+            Trim(.46f,1.5f,.062f,.09f,.15f,.06f,brass);
+        }
+        if(k==WindowFrame)
+        {
+            Trim(0,.59f,.26f,1.74f,.23f,.46f,new("985029"));
+            Trim(0,.68f,.27f,1.8f,.055f,.49f,new("c98048"));
+            for(int i=-4;i<=4;i++)
+            {
+                float x=i*.18f;
+                Trim(x,.74f,.3f,.22f,.14f,.25f,new(i%2==0?"508646":"346738"));
+                Trim(x,.825f+i%3*.028f,.38f,.105f,.12f,.1f,new(i%2==0?"ff5951":"ffe271"));
+            }
+        }
+        if(k==Chimney)
+        {
+            foreach(int sign in new[]{-1,1})
+            {
+                Trim(sign*.38f,.89f,0,.18f,.14f,.94f,dark);
+                Trim(0,.89f,sign*.38f,.58f,.14f,.18f,dark);
+            }
+        }
+        if(k==Beacon)
+        {
+            foreach(var panel in boxes.Skip(1))
+                Cube(new(panel.Pose.TranslatedLocal(new(.61f,0,0)),new(.115f,2.16f,.18f)),iron);
+            Trim(0,.14f,0,5.08f,.23f,5.08f,iron);
+        }
+        if(k==TowerCap)Trim(.94f,2.9f,0,1.86f,.86f,.08f,new("e74528"));
+        if(k==TowerGate)Trim(0,1.88f,2.1f,2.1f,.24f,.42f,dark);
         if(k==Foundation)Trim(0,-.1f,0,2.005f,.07f,2.005f,dark);
         var mesh=new ArrayMesh();
         using var arrays=new Godot.Collections.Array();
@@ -142,7 +206,8 @@ internal sealed class Yard(Node3D root)
         {
             long start=GetTimestamp();
             var body=new StaticBody3D{Transform=p.Pose};
-            if(p.Kind==Stairs)body.AddChild(new CollisionShape3D{Shape=ramp??=StairRamp()});
+            if(p.Kind==Stairs)body.AddChild(new CollisionShape3D{Shape=ramp??=StairRamp(StairWidth,StairRise,StairRun,15)});
+            else if(p.Kind==CellarFlight)body.AddChild(new CollisionShape3D{Shape=cellarRamp??=StairRamp(3.6f,3.18f,5,16)});
             else foreach(var box in Boxes(p.Kind,p.Open))
             {
                 if(!shapes.TryGetValue(box.Size,out var shape))shapes[box.Size]=shape=new(){Size=box.Size};
@@ -155,6 +220,8 @@ internal sealed class Yard(Node3D root)
             body.AddChild(hinge);
             var model=new MeshInstance3D{Mesh=Model(p.Kind,p.Stock)};
             hinge.AddChild(model);
+            if(p.Kind==Casement)model.AddChild(new MeshInstance3D{Mesh=glass,Position=Up*1.5f});
+            if(p.Kind==Beacon)body.AddChild(new OmniLight3D{Position=Up*1.46f,LightColor=new("fff09c"),LightEnergy=3,OmniRange=6});
             if(p.Wear>0)
             {
                 var worn=(StandardMaterial3D)paint.Duplicate();

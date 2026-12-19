@@ -21,7 +21,9 @@ internal sealed class Joinery
     public static readonly Part[][] Pages=[
         [Foundation,Wall,Doorway,Door,WindowBay,Shutter,Ceiling,Roof,Stairs],
         [Stud,Beam,InfillPanel,DoorFrame,WindowFrame,Brace,Post,ShortPost,LongBeam],
-        [FloorTile,HalfFloor,ShortBeam,HalfWall,NarrowWall,Ridge,Gable,Fence,Rail]];
+        [FloorTile,HalfFloor,ShortBeam,HalfWall,NarrowWall,Ridge,Gable,Fence,Rail],
+        [Casement,UpperBay,GreatGable,LoftGable,FlueRoof,Chimney,Retaining,CellarFlight,Steps],
+        [TowerFoot,TowerGate,TowerRing,TowerBand,Beacon,TowerCap,Sill]];
     public int Page,Slot;
     public void Select(int page,int slot)
     {
@@ -60,13 +62,13 @@ internal sealed class Joinery
         var grid=Align(point,Spacing[Grid],Origin);
         int angle=(Origin?.Angle??0)+Turn;
         var raw=Piece.At(Kind,grid,angle,Material);
-        if(Kind==Foundation||FloorPanel(Kind)&&Abs(point.Y-world.Ground(point))<.025f)
+        if(Plinth(Kind)||FloorPanel(Kind)&&Abs(point.Y-world.Ground(point))<.025f)
         {
             float y=world.BaseY(raw);
             raw=raw with{Y=float.IsFinite(y)?RoundToInt(y*1000):0};
         }
         float reach=eye.DistanceTo(point);
-        bool socket=Kind is Door or Shutter||Infill(Kind)||Kind==Brace;
+        bool socket=Kind is Door or Shutter or Casement||Infill(Kind)||Kind==Brace;
         void Offer(Piece slot,Vector3 focus,bool surface=false)
         {
             var d=focus-eye;
@@ -89,7 +91,7 @@ internal sealed class Joinery
         foreach(var m in near)
         {
             var q=m.Data;
-            if(Kind is Door or Shutter)
+            if(Kind is Door or Shutter or Casement)
             {
                 if(q.Kind==Building.InsertKind(Kind))
                 {
@@ -111,9 +113,25 @@ internal sealed class Joinery
                 Offer(p,p.P);
             }
             float top=Height(q.Kind);
+            if(Tower(Kind)&&(q.Kind==TowerFoot||Tower(q.Kind)))At(0,top,0);
+            if(Kind==Chimney&&q.Kind==Chimney)At(0,1,0);
+            if(Kind==UpperBay&&q.Kind==Beam)At(0,top,0);
+            if(Kind==Sill&&q.Kind==Retaining)At(0,top,0);
+            if(q.Kind==UpperBay)
+            {
+                if(Slope(Kind))At(0,top-.45f,1);
+                if(Kind is GreatGable or LoftGable)At(0,top,0);
+            }
+            if(Slope(q.Kind)&&Slope(Kind))
+            {
+                At(0,1,-2);At(-2,0,0);At(2,0,0);
+            }
+            if(Kind==Retaining&&q.Kind==Retaining){At(-2,0,0);At(2,0,0);}
+            if(Kind==Fence&&q.Kind==Fence){At(-2,0,0);At(2,0,0);}
             if(Deck(q.Kind))
             {
                 float half=Width(q.Kind)/2;
+                if(Kind is Chimney or CellarFlight)At(0,top,0);
                 if((Direct(Kind)||Upright(Kind)||Kind is HalfWall or NarrowWall or Fence or Rail or Stairs)
                     &&SurfaceSite(q,point,top,half) is {} site)
                     Offer(site,site.P,true);
@@ -122,6 +140,16 @@ internal sealed class Joinery
                     var side=q with{Angle=PosMod(q.Angle+j*900,3600)};
                     float depth=j%2==0?1:half,span=j%2==0?half:1;
                     var edge=side.Offset(Kind,0,top,depth);
+                    if(Kind==CellarFlight)
+                    {
+                        // Centre the wide flight on the seam of two tiles. Leave
+                        // half a retaining wall at the top landing.
+                        foreach(int sign in new[]{-1,1})
+                        {
+                            var basePoint=side.Offset(Kind,sign*span,top,.08f);
+                            Offer(basePoint,basePoint.P);
+                        }
+                    }
                     if(Deck(Kind))
                     {
                         if((Kind==Foundation&&q.Kind!=Foundation&&!FloorPanel(q.Kind))||
@@ -160,11 +188,11 @@ internal sealed class Joinery
             if(Bar(q.Kind))
             {
                 if(Bar(Kind))foreach(int side in new[]{-1,1})At(side*(Width(q.Kind)+Width(Kind))/2,0,0);
-                if(Kind is Ceiling or FloorTile or HalfFloor or Roof)
+                if(Kind is Ceiling or FloorTile or HalfFloor or Roof or FlueRoof)
                 {
                     foreach(int side in new[]{-1,1})
                     {
-                        var upper=q.Offset(Kind,0,top,Kind==Roof?0:side,side>0?1800:0);
+                        var upper=q.Offset(Kind,0,top,Slope(Kind)?0:side,side>0?1800:0);
                         Offer(upper,q.P+q.Axis.Z*side*.18f);Offer(upper,upper.P+q.Axis.Z*side*.8f);
                     }
                 }
@@ -172,7 +200,7 @@ internal sealed class Joinery
                 if(Upright(Kind)){At(-Width(q.Kind)/2,top,0);At(Width(q.Kind)/2,top,0);}
             }
             if(Infill(q.Kind)&&Direct(Kind)){At(-2,0,0);At(2,0,0);}
-            if(q.Kind==Roof&&Kind==Ridge)At(0,1.16f,-2);
+            if(Slope(q.Kind)&&Kind==Ridge)At(0,1.16f,-2);
             if(q.Kind==Stairs&&Deck(Kind)&&Kind!=Foundation)At(0,StairRise-Height(Kind),-StairRun-1);
         }
         sites.Sort(static(a,b)=>a.Score!=b.Score?a.Score.CompareTo(b.Score):a.Part.Angle.CompareTo(b.Part.Angle));

@@ -75,8 +75,8 @@ internal sealed class Workbench
         World=new(land);
         try
         {
-            if(File.Exists(path))World=Building.Load(path,land);
-            else if(demo)Cottage(World,-4);
+            if(File.Exists(path))World=Building.Load(path,land,true);
+            else if(demo)World=Settlement.New(land);
         }
         catch(Exception ex) when(ex is IOException or InvalidDataException or UnauthorizedAccessException)
         {
@@ -88,7 +88,8 @@ internal sealed class Workbench
         }
         World.Refresh=View.Refresh;
         View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
-        if(demo&&!blocked)Tell("B   Build    ·    Meadow beyond the east fence    ·    E   Use",6);
+        if(demo&&!blocked)Tell(World.Conflicts.Count==0?"B   Build    ·    Meadow beyond the east fence    ·    E   Use":
+            $"Your builds kept   ·   {World.Conflicts.Count} settlement placements skipped   ·   See save folder",9);
     }
     static void Style(Label l,int size,string color)
     {
@@ -127,17 +128,28 @@ internal sealed class Workbench
         try{World.Save(path);if(force)Tell("Saved   ·   "+World.Pieces.Count+" pieces");}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){Tell("Save failed · "+e.Message,6);}
     }
-    void Fresh()
+    bool restoreSettlement;
+    void Fresh(bool settlement)
     {
-        if(Now>confirm){confirm=Now+4;Tell("F10 again within 4 seconds to archive and clear construction",4);return;}
+        if(Now>confirm||restoreSettlement!=settlement)
+        {
+            restoreSettlement=settlement;confirm=Now+4;
+            Tell(settlement?"Shift+F10 again within 4 seconds to archive and restore the settlement":
+                "F10 again within 4 seconds to archive and clear construction",4);
+            return;
+        }
         confirm=0;
         try
         {
             if(!blocked)World.Save(path);
             if(File.Exists(path))File.Copy(path,path+"."+DateTime.UtcNow.Ticks);
-            var empty=new Building(land){Refresh=View.Refresh};empty.Save(path);
-            View.Clear();World=empty;blocked=false;Tool.Origin=null;Target=0;previous=null;
-            Tell("Fresh meadow · prior file archived");
+            var next=settlement?Settlement.New(land):new Building(land);
+            next.Save(path);
+            View.Clear();World=next;blocked=false;Tool.Origin=null;Target=0;previous=null;
+            World.Refresh=View.Refresh;
+            View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
+            if(settlement)motor.Place(Motor.Spawn);
+            Tell(settlement?"Settlement restored · prior file archived":"Construction cleared · prior file archived");
         }
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){Tell(e.Message);}
     }
@@ -173,14 +185,19 @@ internal sealed class Workbench
         }
         if(!Active)return false;
         previous=null;
-        if(key is >=Key.Key1 and <=Key.Key9){Tool.Select(Tool.Page,(int)key-(int)Key.Key1);return true;}
+        if(key is >=Key.Key1 and <=Key.Key9)
+        {
+            int index=(int)key-(int)Key.Key1;
+            if(index<Joinery.Pages[Tool.Page].Length)Tool.Select(Tool.Page,index);
+            return true;
+        }
         float sign=e.ShiftPressed?-1:1;
         float shift=e.AltPressed?.001f:e.CtrlPressed?.01f:.1f;
         switch(key)
         {
             case Key.Escape:Close();break;
-            case Key.F10:Fresh();break;
-            case Key.Tab:Tool.Select((Tool.Page+1)%3,0);break;
+            case Key.F10:Fresh(e.ShiftPressed);break;
+            case Key.Tab:Tool.Select((Tool.Page+1)%Joinery.Pages.Length,0);break;
             case Key.R:Tool.Turn=PosMod(Tool.Turn+(int)sign*Joinery.Angles[Tool.Step],3600);break;
             case Key.T:Tool.Step=(Tool.Step+1)%Joinery.Angles.Length;break;
             case Key.X:Tool.Reset();break;
@@ -224,7 +241,7 @@ internal sealed class Workbench
         using var h=root.GetWorld3D().DirectSpaceState.IntersectRay(sight);
         return h.Count==0||View.Identify(h["collider"].AsGodotObject())==id&&id!=0;
     }
-    public void Update(float dt,bool strike)
+    public void Update(float dt,bool strike,bool flight=false)
     {
         if((autosave+=dt)>=6){autosave=0;Save();}
         countdown-=dt;notice.Visible=countdown>0;
@@ -243,9 +260,9 @@ internal sealed class Workbench
         ray.To=ray.From+dir*12;
         using var hit=root.GetWorld3D().DirectSpaceState.IntersectRay(ray);
         var point=hit.Count==0?ray.To:hit["position"].AsVector3();
-        distance=(motor.Position+Up*1.1f).DistanceTo(point);
+        distance=(flight?ray.From:motor.Position+Up*1.1f).DistanceTo(point);
         Target=hit.Count==0||distance>8?0:View.Identify(hit["collider"].AsGodotObject());
-        var chest=motor.Position+Up*1.33f;
+        var chest=flight?ray.From:motor.Position+Up*1.33f;
         if(Target!=0&&!Clear(chest,point,Target))Target=0;
         var target=Target!=0?World.Pieces[Target].Data:default;
         string use=target.Leaf&&distance<=3.4f?"E   "+(target.Open?"Close":"Open")+"   ·   ":"";
@@ -266,7 +283,7 @@ internal sealed class Workbench
         {
             long start=GetTimestamp();
             lastFeet=motor.Position;lastPoint=point;lastDir=dir;revision=World.Revision;
-            Proposed=Tool.Find(World,point,ray.From,dir,motor.Position);
+            Proposed=Tool.Find(World,point,ray.From,dir,flight?ray.From:motor.Position);
             bool permitted=Proposed.P.DistanceTo(chest)<=8.1f&&(Tool.Joined||hit.Count>0);
             if(previous!=Proposed||permitted!=lastAllowed||lastBody.DistanceSquaredTo(lastFeet)>.000004f||cachedRevision!=revision)
             {
@@ -302,7 +319,8 @@ internal sealed class Workbench
             $"G   {axis} grid  {(grid==0?"off":grid*.001f+" m")}     V   Snap  {snap}\n"+
             $"R   {Proposed.Angle*.1f:0.#}°     T   Step {Joinery.Angles[Tool.Step]*.1f:0.#}°     Q   Cycle\n"+
             $"Offset   {RoundToInt(Tool.Trim.X*1000)}, {RoundToInt(Tool.Trim.Y*1000)}, {RoundToInt(Tool.Trim.Z*1000)} mm\n"+
-            "Tab   Kits     F   Framing     X   Reset\nDel   Remove     C   Replace     F9   Save";
+            "Tab   Kits     F   Framing     X   Reset\nDel   Remove     C   Replace     F9   Save"+
+            (flight?"\nFlight   Space / Ctrl   Rise / descend":"");
         hint.Modulate=Reason==""?new("9affda"):new("ff9384");
         hint.Text=(Reason==""?"Click   ·   Place":Reason)+(info==""?"":"      /      "+info);
         Center(hint,size.Y-146);
@@ -311,6 +329,8 @@ internal sealed class Workbench
             lastSlot=Tool.Page*9+Tool.Slot;
             for(int i=0;i<9;i++)
             {
+                slots[i].Visible=i<Joinery.Pages[Tool.Page].Length;
+                if(!slots[i].Visible)continue;
                 slots[i].Text=$"{i+1}   {Title(Joinery.Pages[Tool.Page][i])}";
                 Style(slots[i],18,i==Tool.Slot?"14263b":"f1e4c9");
                 if(i==Tool.Slot)slots[i].AddThemeStyleboxOverride("normal",hot);

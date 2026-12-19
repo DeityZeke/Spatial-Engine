@@ -28,6 +28,7 @@ try{
         }
     }
     Invoke-BuilderCheck buildChecks checks '--headless --fixed-fps 60'
+    Invoke-BuilderCheck buildVillage village '--fixed-fps 60'
     Invoke-BuilderCheck buildTour tour '--fixed-fps 60'
     Invoke-BuilderCheck buildRestore tour '--fixed-fps 60'
     Invoke-BuilderCheck buildStairs stairs '--fixed-fps 90'

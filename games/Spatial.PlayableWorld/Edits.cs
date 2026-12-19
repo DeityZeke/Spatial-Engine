@@ -116,7 +116,7 @@ internal sealed partial class Building
     public string Toggle(int id,Vector3 player)
     {
         var p=Pieces[id].Data;
-        return p.Leaf?Commit(new([p],[p with{Open=!p.Open}]),player):"Aim at a door or shutter";
+        return p.Leaf?Commit(new([p],[p with{Open=!p.Open}]),player):"Aim at a door, sash or shutter";
     }
     public string Replace(int id,Stock stock)
     {
@@ -140,11 +140,12 @@ internal sealed partial class Building
     const int Magic=0x42444E57;
     public void Save(string path)
     {
+        if(Pieces.Count>100000||NextId>2000000000)throw new IOException("Construction save capacity exceeded");
         string temp=path+".tmp";
         using(var stream=new FileStream(temp,FileMode.Create,System.IO.FileAccess.Write,FileShare.None))
         {
             using var w=new BinaryWriter(stream);
-            w.Write(Magic);w.Write(1);w.Write(NextId);w.Write(Pieces.Count);
+            w.Write(Magic);w.Write(2);w.Write(NextId);w.Write(Pieces.Count);
             foreach(var m in Pieces.Values)
             {
                 var p=m.Data;
@@ -157,10 +158,12 @@ internal sealed partial class Building
         else File.Move(temp,path);
         Dirty=false;
     }
-    public static Building Load(string path,Landscape? terrain)
+    public static Building Load(string path,Landscape? terrain,bool upgrade=false)
     {
         using var r=new BinaryReader(File.OpenRead(path));
-        if(r.ReadInt32()!=Magic||r.ReadInt32()!=1)throw new InvalidDataException("Unknown building format");
+        if(r.ReadInt32()!=Magic)throw new InvalidDataException("Unknown building format");
+        int version=r.ReadInt32();
+        if(version is not (1 or 2))throw new InvalidDataException("Unknown building version");
         Building world=new(terrain){NextId=r.ReadInt32()};
         int count=r.ReadInt32();
         if(count is <0 or >100000||world.NextId is <1 or >2000000000||r.BaseStream.Length!=16L+23L*count)
@@ -170,7 +173,7 @@ internal sealed partial class Building
             Piece p=new(r.ReadInt32(),(Part)r.ReadByte(),r.ReadInt32(),r.ReadInt32(),r.ReadInt32(),
                 r.ReadUInt16(),(Stock)r.ReadByte(),r.ReadUInt16());
             int open=r.ReadByte();
-            if(!Enum.IsDefined(p.Kind)||Direct(p.Kind)||!Enum.IsDefined(p.Stock)||p.Angle>=3600||
+            if(!Enum.IsDefined(p.Kind)||version==1&&p.Kind>Rail||Direct(p.Kind)||!Enum.IsDefined(p.Stock)||p.Angle>=3600||
                 p.Id<1||p.Id>=world.NextId||world.Pieces.ContainsKey(p.Id)||p.Wear>=p.Life||
                 open>(p.Leaf?1:0)||p.P.Length()>50000)
                 throw new InvalidDataException("Invalid building record");
@@ -183,6 +186,18 @@ internal sealed partial class Building
         if(!world.Grounded(world.Pieces.Values))throw new InvalidDataException("Unanchored building");
         foreach(var m in world.Pieces.Values)world.Occupy(m,1);
         world.spatial.Publish();
+        if(version==1&&terrain!=null)
+        {
+            r.Close();
+            string archive=path+".v1."+DateTime.UtcNow.Ticks;
+            if(upgrade)File.Copy(path,archive);
+            Settlement.Add(world,true);
+            if(upgrade)
+            {
+                if(world.Conflicts.Count>0)File.WriteAllLines(archive+".conflicts.txt",world.Conflicts);
+                world.Save(path);
+            }
+        }
         return world;
     }
 }

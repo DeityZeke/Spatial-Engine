@@ -54,16 +54,18 @@ internal sealed partial class Building
         var pose=p.Pose;
         for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
         {
-            float ground=Ground(pose*new Vector3(x*Width(p.Kind)*.5f,0,z));
+            float inset=p.Y<0?.002f:0;
+            float ground=Ground(pose*new Vector3(x*(Width(p.Kind)*.5f-inset),0,z*((p.Kind==TowerFoot?2.8f:1)-inset)));
             if(!float.IsFinite(ground))return (float.NaN,float.NaN);
             low=Min(low,ground);high=Max(high,ground);
         }
         return (low,high);
     }
-    public float BaseY(Piece p)=>Footprint(p).High+(p.Kind==Foundation?.18f:0);
+    public float BaseY(Piece p)=>Footprint(p).High+(Plinth(p.Kind)?.18f:0);
     bool TerrainRoot(Piece p)
     {
-        if(p.Kind==Foundation)return true; // checked during placement and load
+        if(Plinth(p.Kind))return true; // checked during placement and load
+        if(p.Kind is Fence or Steps)return Abs(p.P.Y-Ground(p.P))<.002f;
         if(!FloorPanel(p.Kind))return false;
         var (low,high)=Footprint(p);
         return high-low<=.362f&&Abs(p.P.Y-high)<=.001f;
@@ -149,11 +151,25 @@ internal sealed partial class Building
     static bool Joint(Piece a,Piece b)
     {
         if(Pair(a,b)||Pair(b,a)||Tee(a,b)||Tee(b,a))return true;
-        if(a.Kind==Roof&&b.Kind==Roof&&a.Y==b.Y&&Math.Abs(a.Angle-b.Angle)==1800&&
-            (a.Pose*(Forward*2)).DistanceTo(b.Pose*(Forward*2))<.01f)return true;
-        if(a.Kind==Roof&&b.Kind==Gable||a.Kind==Gable&&b.Kind==Roof)
+        if(a.Kind==b.Kind&&a.Kind is UpperBay or Retaining&&a.Y==b.Y&&Abs(a.Angle-b.Angle)%1800==900)
         {
-            var slope=a.Kind==Roof?a:b;
+            var local=a.Pose.AffineInverse()*b.P;
+            if(Abs(Abs(local.X)-1)<.01f&&Abs(Abs(local.Z)-1)<.01f)return true;
+        }
+        if(Slope(a.Kind)&&Slope(b.Kind)&&a.Y==b.Y&&Math.Abs(a.Angle-b.Angle)==1800&&
+            (a.Pose*(Forward*2)).DistanceTo(b.Pose*(Forward*2))<.01f)return true;
+        if(Slope(a.Kind)&&b.Kind is GreatGable or LoftGable||Slope(b.Kind)&&a.Kind is GreatGable or LoftGable)
+        {
+            var roof=Slope(a.Kind)?a:b;
+            var end=Slope(a.Kind)?b:a;
+            var d=roof.Pose.AffineInverse()*end.P;
+            float run=Width(end.Kind)/2+1+d.Z;
+            return Abs(Abs(d.X)-1)<.01f&&d.Z<0&&run>-.01f&&Abs(d.Y+run*.5f-.45f)<.01f&&
+                Abs(roof.Angle-end.Angle)%1800==900;
+        }
+        if(Slope(a.Kind)&&b.Kind==Gable||a.Kind==Gable&&Slope(b.Kind))
+        {
+            var slope=Slope(a.Kind)?a:b;
             var end=a.Kind==Gable?a:b;
             var delta=slope.Pose.AffineInverse()*end.P;
             return Abs(Abs(delta.X)-1)<.01f&&Abs(delta.Z+2)<.01f&&Abs(delta.Y)<.01f&&
@@ -196,10 +212,10 @@ internal sealed partial class Building
                     if(a.Overlaps(b,-.006f))return "Blocked by island scenery";
             if(m.Bounds.End.Y>36)return "Above build limit";
         }
-        if(p.Kind==Foundation)
+        if(Plinth(p.Kind))
         {
             var (low,high)=Footprint(p);
-            if(!(p.P.Y-high>=.025f&&p.P.Y-low<=.542f))return "Foundation needs ground under all corners";
+            if(!(p.P.Y-high>=.025f&&p.P.Y-low<=(p.Kind==TowerFoot?4:.542f)))return "Foundation needs ground under all corners";
         }
         else if(FloorPanel(p.Kind))
         {
@@ -212,6 +228,16 @@ internal sealed partial class Building
             for(int i=0;i<4;i++)
             {
                 var corner=bounds.Position+new Vector3(i%2*bounds.Size.X,0,i/2*bounds.Size.Z);
+                if(corner.Y<0)
+                {
+                    corner=corner.MoveToward(new(bounds.GetCenter().X,corner.Y,bounds.GetCenter().Z),.01f);
+                    // A retaining wall can straddle a bank by half its thickness.
+                    if(p.Kind==Retaining&&Ground(corner)>corner.Y+.018f)
+                    {
+                        var inset=p.Axis.Z*(box.Size.Z+.002f);
+                        if(Ground(corner+inset)<=corner.Y+.018f||Ground(corner-inset)<=corner.Y+.018f)continue;
+                    }
+                }
                 if(!(Ground(corner)<=corner.Y+.018f))return "Outside buildable terrain";
             }
         }
@@ -223,7 +249,8 @@ internal sealed partial class Building
         return "";
     }
 
-    static bool Carries(Part k)=>Deck(k)||Upright(k)||Bar(k)||k is HalfWall or NarrowWall or Roof or Stairs;
+    static bool Carries(Part k)=>Deck(k)||Upright(k)||Bar(k)||Slope(k)||Tower(k)||
+        k is HalfWall or NarrowWall or Stairs or Retaining or UpperBay or CellarFlight or Chimney or TowerFoot;
     bool Supports(Member m,List<Member> neighbors,HashSet<int>? grounded=null)
     {
         Piece p=m.Data;
@@ -248,18 +275,20 @@ internal sealed partial class Building
             if(!Carries(q.Kind)||!m.Touches(n,.014f))continue;
             if(Deck(p.Kind)&&Deck(q.Kind))return true;
             if(Deck(p.Kind)&&q.Kind==Stairs&&Abs(m.Bounds.End.Y-n.Bounds.End.Y)<.014f)return true;
-            if(p.Kind==Ridge&&q.Kind!=Roof)continue;
-            if(Upright(p.Kind)&&q.Kind==Roof)continue;
+            if(p.Kind==Ridge&&!Slope(q.Kind))continue;
+            if(Upright(p.Kind)&&Slope(q.Kind))continue;
+            if(Slope(p.Kind)&&q.Kind==UpperBay&&Abs(q.P.Y+1.3f-p.P.Y-.45f)<.01f)return true;
             if(n.Bounds.End.Y<=m.Bounds.Position.Y+.05f||Bar(p.Kind)&&Bar(q.Kind)||
-                p.Kind==Roof&&q.Kind==Roof||p.Kind==Stairs&&Deck(q.Kind))return true;
+                Slope(p.Kind)&&Slope(q.Kind)||p.Kind is Stairs or CellarFlight&&Deck(q.Kind))return true;
         }
         return false;
     }
     static string Missing(Part k)=>Infill(k)||k==Brace?"Needs two 2.4 m posts and a header":
         FloorPanel(k)?"Rest the floor on gentle terrain or connect it to a support":
-        k is Door or Shutter?"Aim at a matching frame":"Needs a grounded support";
+        k is Door or Shutter or Casement?"Aim at a matching frame":"Needs a grounded support";
     public string Preview(Piece[] batch,Vector3? feet)
     {
+        if(Pieces.Count+batch.Length>100000||batch.Any(p=>p.Id>=2000000000))return "Construction save limit";
         // Validate the same ordered assembly without changing any live index.
         List<Member> staged=[];
         foreach(var p in batch)
