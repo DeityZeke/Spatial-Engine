@@ -29,7 +29,10 @@ static partial class Bench
         File.WriteAllText(Path.Combine(root,args[1]+".txt"),$"{Environment.Version} serverGC={System.Runtime.GCSettings.IsServerGC} tiering={Environment.GetEnvironmentVariable("DOTNET_TieredCompilation")??"default"} PGO={Environment.GetEnvironmentVariable("DOTNET_TieredPGO")??"default"} rotation={rotation}\n");
         switch(args[1])
         {
-            case "change":Lifecycle();Complete();break;case "screen":Screen();Palette();break;
+            case "dynamic":Dynamic();break;
+            case "audit":Registry();Readers();Accuracy();break;
+            case "change":Lifecycle();Complete();break;
+            case "screen":Screen();Palette();break;
             default:throw new ArgumentException(args[1]);
         }
     }
