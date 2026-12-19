@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Environmental.Transit/Duct.cs" />
+    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+    <Compile Include="../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs" />
+  </ItemGroup>
+</Project>
