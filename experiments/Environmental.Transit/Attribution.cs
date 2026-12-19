@@ -147,6 +147,9 @@ static partial class Transit
         {
             double v=0;
             if(a!=null)for(int z=0;z<8;z++)v+=.5*a.M[a.At(x,h/2,z)];
+            else if(x>=12 && m.Local?.Air is {} patch)
+                for(int z=0;z<8;z++)v+=.5*patch.M[patch.At(x-12,h/2,z)];
+            else if(m.Small is {} small)v=small.Mass[4*(x/6)+h/5]/30;
             else v=m.Band(4*(x/6)+h/5).C*.25*.125*2;
             if(x<6&&h<5)r[0]+=v;
             if(x<6&&h>=5&&h<15)r[1]+=v;
@@ -194,6 +197,8 @@ static partial class Transit
             {
                 var m=models[j];m.Advance(scene.At(i));
                 var row=Zones(m);
+                Close(row[7],m.Region(1).Low,"observed lower",1e-6);
+                Close(row[9],m.Region(1).Mass,"observed B",1e-6);
                 for(int k=0;k<row.Length;k++)all[j][k][i]=row[k];
                 if(i%10==9)history.WriteLine($"{m.Kind},{(i+1)*.1},{string.Join(',',row)}");
             }
