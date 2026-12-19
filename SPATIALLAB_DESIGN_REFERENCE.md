@@ -1,6 +1,6 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.20 · 2026-12-18
+**Revision:** 1.21 · 2026-12-18
 
 **Owner clarification · [Representation independence](#6210-representation-independence).** SpatialLab helps independently implemented systems locate, store, sample, publish and communicate spatial information. The game world, gameplay and simulations need no universal voxel model. Occupancy is one service. Environmental computation is one consumer track.
 
@@ -428,7 +428,7 @@ These principles supply page 16.
 
 **Measure the whole path.** Include conversion, acquisition, contacts, sampling, edits, reconciliation and held views. Compare competent simple alternatives. Switching between dense, sparse, shared or procedural forms also needs repeated transition, stability and peak ownership tests.
 
-These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.10 supply the nine appended pages.
+These principles supply page 17. The original ten pages retain their numbering and date. Sections 6.2.1, 6.2.2 and 6.2.4 through 6.2.11 supply the ten appended pages.
 
 ### 6.2.9 Preserving ordinary execution
 
@@ -477,6 +477,26 @@ Apply operations by channel. A bridge exchanges across a boundary. Aggregation s
 The principles define design choices. [Demonstrated capabilities and limits](docs/Consolidation.2F-Inventory.md) are implementation-specific. Predictive receiving refinement, immutable page sharing and anisotropic layers have bounded experimental evidence. The [research index](docs/RESEARCH.md) distinguishes future models.
 
 **Design inspirations.** Teardown suggests fine destructible geometry and moving constructions. Space Engineers suggests large independent frames. Minecraft and its modifications suggest simple interactions, connected inventories and custom containers. Valheim suggests readable smoke, warmth, shelter and weather. Tears of the Kingdom suggests emergent wind, elevation, heat and material interactions. SimCity and GlassBox suggest route-based aggregate movement. Physical simulations provide behavioral controls. These are desired classes of experience for convincing, persistent interactions at game scale.
+
+### 6.2.11 Authority and prepared observations
+
+**Name the owner.** SpatialLab or an independent system may own persistent information. Consumers may change how they obtain it without changing its storage, evolution or governing simulation.
+
+**Prepare only useful information.** Derived observations can include cached values, sampled fields, aggregates, translations, classifications and prepared query state. Generate, retain, subdivide, condense, replace or invalidate them independently where their contracts permit.
+
+**Declare the request.** Consumers choose observation type, spatial resolution and footprint, frequency, freshness, precision, acceptable approximation, historical consistency, availability and coverage. Preserve missing information explicitly.
+
+**Match meaning and revision.** An exact current request requires compatible current data. Supply older, approximate or coarser observations only by agreement. Identify the provider, channel, support, sampling rule and dependencies. Keep promised historical observations coherent.
+
+**Separate observation operations.** Exact compression preserves all represented information in less storage. Caching retains evaluated results. Materialization prepares explicit data for access. Observation aggregation summarizes a region at declared detail.
+
+**Retire safely.** Observation retirement discards reproducible derived information. Preserve authoritative information, separately owned persistent state and all retained readers. Release backing only after its final user has finished.
+
+**Protect physical history.** Physical aggregation combines authoritative records. Physical condensation reduces authoritative detail. Reconstruction derives a finer representation from what survives. Require separate evidence of conservation, local accuracy and restart behavior.
+
+**Keep direct access available.** A caller can already possess suitable data or know its expected demand. Measure preparation, accounting, refresh, retention and retirement together. These responsibilities impose no universal manager, registry, event system or dispatch path.
+
+These principles supply page 20. They extend [representation independence](#6210-representation-independence). Shared addressing does not require a common cache, dependency graph, provider hierarchy or additional backend.
 
 ### 6.3 Share mechanisms after demonstrated need
 
