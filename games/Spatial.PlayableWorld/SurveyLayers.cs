@@ -31,6 +31,7 @@ internal sealed partial class Survey
         {
             mat=new(){AlbedoColor=new(color,Opacity),ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,
                 Transparency=BaseMaterial3D.TransparencyEnum.Alpha,DepthDrawMode=BaseMaterial3D.DepthDrawModeEnum.Disabled};
+            if(paints.Count>=1024)paints.Clear();
             paints[color]=mat;
         }
         return mat;
@@ -100,7 +101,9 @@ internal sealed partial class Survey
             }
         }
         PrepareTicks+=GetTimestamp()-start;
-        start=GetTimestamp();layer.Submit(Through);SubmitTicks+=GetTimestamp()-start;
+        start=GetTimestamp();layer.Submit(Through);
+        gridBatch?.Show(Cells,Opacity,Border,Through);
+        SubmitTicks+=GetTimestamp()-start;
     }
     void PrepareGrid()
     {
@@ -166,8 +169,7 @@ internal sealed partial class Survey
     bool DrawCell(Vector3 origin,float size,Color color)
     {
         if(Cells==CellBudget){Warning="2,048 cell limit · slice to narrow";return false;}
-        Cells++;
-        layer.Box(new(origin+One*(size*.018f),One*(size*.964f)),color,Opacity*.24f,Border*.65f);
+        (gridBatch??=new(root)).Set(Cells++,origin,size,color);
         return true;
     }
     void Highlight()

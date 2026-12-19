@@ -141,6 +141,13 @@ internal sealed partial class Survey
                 $"\nRegions r{Prior!.Revision} → r{map.View.Revision}";
             if(Prior.TryGet(Selected.Id,out var old))text+=$"    refs {old.Geometry.Length} → {Selected.Geometry.Length}";
         }
+        if(Grid&&Mode is GridMode.Overlap or GridMode.Centre)
+        {
+            var sample=(Vector3I)(Point/Sizes[Resolution]).Floor();
+            var box=new Aabb((Vector3)sample*Sizes[Resolution],One*Sizes[Resolution]);
+            string result=!InSlice(box)||!InArea(box)?"filtered":samples.Contains(sample)?"occupied":"empty";
+            text+="\n"+Ink("cbb0fe",$"Diagnostic   {Sizes[Resolution]} m   ·   {result}");
+        }
         if(Bore!="")text+="\n\n"+Ink(Dawn,Bore);
         text+="\n\n"+Title("BOUNDS CANDIDATES")+"\n"+Dim("Aim    ")+CandidateNames(Point)+"\n"+Dim("Body   ")+CandidateNames(player.Position+Vector3.Up);
         return text;

@@ -6,13 +6,47 @@ namespace Windward;
 // Two surfaces for an entire layer. The selection pass has its own inexpensive batch.
 internal sealed class SurveyMesh
 {
-    readonly MeshInstance3D node=new(){CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
     readonly List<Vector3> points=[],lines=[];
     readonly List<Color> colors=[],ink=[];
     readonly StandardMaterial3D fill=Paint(2),stroke=Paint(3);
     public int Vertices=>points.Count+lines.Count;
     readonly ArrayMesh mesh=new();
-    public SurveyMesh(Node root){root.AddChild(node);node.Mesh=mesh;}
+    public SurveyMesh(Node root):this()=>root.AddChild(new MeshInstance3D{Mesh=mesh,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off});
+    SurveyMesh(){}
+    // The grid reuses the same 60 vertices for every cell. Each instance contributes
+    // three rows of a transform followed by RGBA in Godot's 3D MultiMesh layout.
+    internal sealed class GridBatch
+    {
+        readonly MultiMesh instances;
+        readonly float[] buffer=new float[Survey.CellBudget*16];
+        readonly SurveyMesh cube=new();
+        public GridBatch(Node root)
+        {
+            cube.Box(new Aabb(-One*.482f,One*.964f),Colors.White,1,1);
+            cube.Submit(false);
+            instances=new(){TransformFormat=MultiMesh.TransformFormatEnum.Transform3D,UseColors=true,
+                Mesh=cube.mesh,InstanceCount=Survey.CellBudget,VisibleInstanceCount=0};
+            root.AddChild(new MultiMeshInstance3D{Multimesh=instances,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off});
+        }
+        public void Set(int index,Vector3 origin,float size,Color color)
+        {
+            int i=index*16;
+            buffer[i]=buffer[i+5]=buffer[i+10]=size;
+            buffer[i+3]=origin.X+size*.5f;buffer[i+7]=origin.Y+size*.5f;buffer[i+11]=origin.Z+size*.5f;
+            buffer[i+12]=color.R;buffer[i+13]=color.G;buffer[i+14]=color.B;buffer[i+15]=1;
+        }
+        public void Show(int count,float opacity,float edge,bool through)
+        {
+            if(count>0)
+            {
+                cube.fill.NoDepthTest=cube.stroke.NoDepthTest=through;
+                cube.fill.AlbedoColor=new(Colors.White,opacity*.24f);
+                cube.stroke.AlbedoColor=new(Colors.White,edge*.65f);
+                instances.Buffer=buffer;
+            }
+            instances.VisibleInstanceCount=count;
+        }
+    }
     static StandardMaterial3D Paint(int priority)=>new(){
         VertexColorUseAsAlbedo=true,VertexColorIsSrgb=true,RenderPriority=priority,
         ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,

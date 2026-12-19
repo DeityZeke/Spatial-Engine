@@ -13,7 +13,7 @@ namespace Windward;
 internal sealed record Designation(long Id,string Name,int Hue,bool Visible=true,bool User=false);
 internal sealed record Marker(int Id,string Name,int X,int Y,int Z,int Interval=500,bool Enabled=true,bool Visible=true)
 {
-    internal Vector3 Point=>new Vector3(X,Y,Z)*.001f;
+    internal Vector3 Point=>new Vector3(X,Y,Z)/1000f;
 }
 internal readonly record struct Reading(double Time,GridPoint Cell,PointOccupancy State,int Boxes,int Regions,long Revision);
 internal sealed class Measurements
@@ -54,7 +54,8 @@ internal sealed class SurveyMap
         static long Mm(float v)
         {
             double x=v*1000d;
-            return (long)(Math.Abs(x-Math.Round(x))<.00001?Math.Round(x):Math.Floor(x));
+            double nearest=Math.Round(x);
+            return (long)((float)(nearest/1000d)==v?nearest:Math.Floor(x));
         }
         long x=Mm(p.X),y=Mm(p.Y),z=Mm(p.Z);
         return new(x,y,z,x+1,y+1,z+1);

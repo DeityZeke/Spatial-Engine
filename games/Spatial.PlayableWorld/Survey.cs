@@ -19,6 +19,7 @@ internal sealed partial class Survey
     readonly Workbench bench;
     readonly Motor player;
     readonly SurveyMesh layer,focus;
+    SurveyMesh.GridBatch? gridBatch;
     readonly PhysicsRayQueryParameters3D ray=new(){CollisionMask=1};
     readonly Godot.Collections.Array<Rid> cut=[];
     SurveyMap map;
@@ -35,13 +36,14 @@ internal sealed partial class Survey
     internal int Target,LockedId;
     internal bool Locked;
     Vector3? corner;
-    Vector3 lastCentre;
+    Vector3 lastCentre,lastEye;
+    GridPoint lastCell;
     int lastSelected=-1;
     long lastConstruction=-1,lastMap=-1;
     bool redraw=true;
     double time,nextSample;
     public long PrepareTicks,SubmitTicks,ObservationTicks,Refreshes;
-    public int Vertices=>layer.Vertices+focus.Vertices;
+    public int Vertices=>layer.Vertices+focus.Vertices+60*Cells;
     internal int Pieces,Cells,Volumes,Pins,Candidates;
     internal string Warning="";
     internal string Bore="";
@@ -63,6 +65,7 @@ internal sealed partial class Survey
         if(!Active)
         {
             ClearPaint();layer.Clear();focus.Clear();layer.Submit(false);focus.Submit(false);
+            gridBatch?.Show(0,0,0,false);Cells=0;
             Release();Locked=false;corner=chimney=null;Bore="";hud.Visible=false;rename.Visible=false;
         }
         else
@@ -284,14 +287,16 @@ internal sealed partial class Survey
         if(!Locked)Point=Aim;
         Target=Locked?LockedId:aimed;
         if(Markers)map.Observe(time);
-        bool selected=lastSelected!=Target;
-        var centre=(Point*2).Floor()*.5f;
-        if(!Grid)centre=eye.Floor();
-        bool rebuild=changed||redraw||lastCentre!=centre;
+        bool selected=lastSelected!=Target||Grid&&Cell(Point)!=lastCell;
+        lastCell=Cell(Point);
+        float spacing=Mode is GridMode.Overlap or GridMode.Centre?Sizes[Resolution]:.5f;
+        var centre=(Point/spacing).Floor()*spacing;
+        if(!Grid)centre=default;
+        bool rebuild=changed||redraw||lastCentre!=centre||lastEye!=eye.Floor();
         ObservationTicks+=GetTimestamp()-start;
         if(rebuild)
         {
-            lastConstruction=world.Revision;lastMap=map.View.Revision;lastCentre=centre;
+            lastConstruction=world.Revision;lastMap=map.View.Revision;lastCentre=centre;lastEye=eye.Floor();
             Prepare(eye);Refreshes++;
         }
         start=GetTimestamp();
