@@ -1,4 +1,6 @@
-# Windward · PlayableWorld.0B.1
+# Windward · PlayableWorld.0C
+
+[Spatial inspection guide and results](../../docs/PW.0C.md) · [Watch the survey](../../docs/evidence/pw.0c/survey.mp4)
 
 [Settlement reconstruction, saves and verification](../../docs/PW.0B.1.md)
 
@@ -33,6 +35,15 @@ Follow the path straight into the workshop. Turn left before the stair rail and 
 | F5 | Reset to trailhead |
 | F6 | Freeze the current view and open Rendering & atmosphere |
 | F7 / Tab inside F6 | Toggle the original look / hide or reveal the panel |
+| I / F8 | Enter or leave Survey. The standalone window avoids editor shortcuts. |
+
+## Inspect a building
+
+Approach the workshop, press **I** and point at a panel. Press **J** for its contributors and material definition. **2** shows condition. Punch with the left button, then use **3** to inspect support. Press **L** to pin the selection and **K** to hold the published grid. Enter **B**, dismantle with **Delete**, leave Build and inspect the red cells. **B**, **Ctrl+Z**, **B** restores the part. Press **K** to release the comparison. Build retains its normal keys while the selected overlays remain visible.
+
+**Tab** cycles Layers, Regions and Probes. On Regions, **N** marks two opposite corners, **R** names the box and **X** isolates it. On Probes, aim at a closed door, press **N**, name it with **R**, then toggle the door with **E** in reach. Use **T** to select the next item. **9** slices the scene. **Backspace** on Layers clears the filters. Fly above the workshop with **F4**, aim at the chimney and press **P**, then **U** to inspect the bore at finer local resolutions.
+
+The version 2 construction file remains authoritative. Keep its adjacent `windward.bin.inspection.json` together with the original file and modification time when backing up. Survey records box candidates, piece associations and point samples. Environmental fields remain unavailable. See the [full key map, save policy, limits and isolated verification](../../docs/PW.0C.md).
 
 ## Build your first home
 

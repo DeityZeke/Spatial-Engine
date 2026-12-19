@@ -9,13 +9,15 @@
 | PW.0A | Third-person character, camera and navigable island. Accepted. |
 | [PW.0A.1](../docs/PW.0A.1.md) | Character interpolation, gait cadence, upper-body actions and live rendering comparisons. Accepted after personal playtesting. |
 | [PW.0B](../docs/PW.0B.md) | Hybrid modular building, independent parts, grounded support, doors, shutters and persistent edits. Accepted. |
-| [PW.0B.1](../docs/PW.0B.1.md) | Settlement reconstruction implemented for review. Check migration, tower placement, roof joints and indoor editing before inspection. |
-| PW.0C | Environmental information overlays, inspection and spatial probes |
+| [PW.0B.1](../docs/PW.0B.1.md) | Settlement reconstruction implemented for review. Check migration, tower placement, roof joints and indoor editing in ongoing playtests. |
+| [PW.0C](../docs/PW.0C.md) | Survey implemented for review. Authored Spatial.Volumes, physical and published construction layers, probes and cutaways. Environmental observations still require the first bridge. |
 | PW.0D | Wind, shelter, flow visualization and environmental wind response |
 | PW.0E | Thermal sources, material interaction and thermal vision |
 | PW.0F | Spatial light interaction, shadows and illumination inspection. Preserve the Godot rendering controls as a separate presentation layer. |
 | PW.0G | Smoke, fireplaces, ventilation and integrated environmental behaviour |
 | PW.0H | Extended persistence, environmental restoration and prolonged playtesting |
+
+Review the [survey walkthrough](../docs/evidence/pw.0c/survey.mp4) and controls in existing settlements. Propose a small read-only Bridge.0 with one independently owned environmental observation and explicit validity, following separate review of the environmental access contract. Preserve the separate voxel application for after that bridge and separate authorization.
 
 Later milestones require separate direction. PlayableWorld and environmental research have independent review cycles.
 

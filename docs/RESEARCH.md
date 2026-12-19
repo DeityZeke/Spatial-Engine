@@ -1,5 +1,7 @@
 # Research index
 
+**PlayableWorld.0C** · [Interactive spatial inspection](PW.0C.md) · [Rendered walkthrough](evidence/pw.0c/survey.mp4) · [Play Windward](../games/Spatial.PlayableWorld/README.md). First game use of Spatial.Volumes for authored bounds and contributor history. The environmental simulation bridge remains a later milestone.
+
 **Environmental.Foundation.4B** · [Ports, connections and independent channel paths](EF.4B.md) · [Workshop diagram](evidence/ef.4b/workshop.html) · [Scaling and storage](EF.4B-performance.md) · [Public client](../examples/Spatial.Volumes.Sample/QuickStart.cs). Coherent topology, explicit boundaries, opposing routes and external state ownership.
 
 **PlayableWorld.0B.1** · [Reconstructing Windward](PW.0B.1.md) · [Island view](evidence/pw.0b.1/harbour.png) · [Play and edit](../games/Spatial.PlayableWorld/README.md). The starting settlement and player builds share construction records. Includes migration, collision and dismantling checks.

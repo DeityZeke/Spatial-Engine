@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+SURVEY registrations=11 twoMatchesUs=0.200/0.300/0.300
+SURVEY registrations=100 twoMatchesUs=1.400/1.400/2.600
+SURVEY registrations=1000 twoMatchesUs=12.800/13.500/16.700
+SURVEY resident=38 offset=50 local=38 cells=240 inspectUs=44.400/45.600/49.000
+SURVEY resident=1000 offset=50 local=38 cells=240 inspectUs=43.700/44.800/48.100
+SURVEY resident=1000 offset=3000 local=38 cells=240 inspectUs=44.200/65.100/69.000
+buildSurveyChecks PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+buildSurvey PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+buildSurveyRestore PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+SURVEY (1920, 1080) NVIDIA GeForce RTX 4070 Ti SUPER cap=60 pieces=357
+METRIC off ms=16.666/16.719/16.767 firstUs=0.0 cpuMs=1.042 observeUs=0.00 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=0 queryUs=0.000 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=0 gc=0/0/0 heap=41835040 candidates=0 parts=0 cells=0 areas=0 pins=0 vertices=0
+METRIC material ms=16.657/16.916/17.020 firstUs=8941.6 cpuMs=2.083 observeUs=31.74 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=60 queryUs=1.435 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=2133 gc=0/0/0 heap=42324896 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=60
+METRIC durability ms=16.665/17.145/17.330 firstUs=606.2 cpuMs=2.691 observeUs=28.49 prepUs=25.71 submitUs=0.08 rebuilds=12 queries=72 queryUs=0.967 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=18.775/19.217/19.217 managedB=2618 gc=0/0/0 heap=42857408 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=60
+METRIC support ms=16.663/16.948/17.086 firstUs=432.6 cpuMs=2.170 observeUs=36.86 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=60 queryUs=1.310 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=2454 gc=0/0/0 heap=43373472 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=66
+METRIC identity ms=16.655/16.843/16.922 firstUs=2362.7 cpuMs=1.910 observeUs=22.89 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=60 queryUs=1.017 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=1950 gc=0/0/0 heap=43807552 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=60
+METRIC collision ms=16.668/16.854/16.919 firstUs=8824.3 cpuMs=1.910 observeUs=23.77 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=60 queryUs=1.058 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=2024 gc=0/0/0 heap=46064624 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=16150
+METRIC published ms=16.671/17.543/17.701 firstUs=4958.9 cpuMs=2.344 observeUs=33.04 prepUs=52.25 submitUs=5.06 rebuilds=17 queries=60 queryUs=1.077 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=3174 gc=0/0/0 heap=46972704 candidates=269 parts=0 cells=1692 areas=0 pins=0 vertices=101640
+METRIC fine ms=16.663/20.413/20.879 firstUs=4447.1 cpuMs=2.691 observeUs=40.13 prepUs=489.38 submitUs=8.04 rebuilds=28 queries=60 queryUs=1.225 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=3011 gc=0/0/0 heap=47636032 candidates=269 parts=0 cells=697 areas=0 pins=0 vertices=41940
+METRIC regions ms=16.662/16.886/17.012 firstUs=548.7 cpuMs=1.823 observeUs=30.72 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=60 queryUs=0.927 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=2062 gc=0/0/0 heap=48078592 candidates=269 parts=0 cells=0 areas=7 pins=0 vertices=480
+METRIC overlap ms=16.664/17.044/17.085 firstUs=1345.6 cpuMs=1.649 observeUs=47.42 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=60 queryUs=1.013 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=2864 gc=0/0/0 heap=48701056 candidates=269 parts=75 cells=0 areas=7 pins=0 vertices=480
+METRIC body ms=16.654/16.854/16.996 firstUs=376.4 cpuMs=1.823 observeUs=31.13 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=180 queryUs=0.493 samples=120 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=6583 gc=0/0/0 heap=49974944 candidates=269 parts=0 cells=0 areas=0 pins=0 vertices=60
+METRIC pins1 ms=16.661/16.935/16.990 firstUs=395.7 cpuMs=1.997 observeUs=39.18 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=210 queryUs=0.511 samples=150 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=9037 gc=0/0/0 heap=51744192 candidates=269 parts=0 cells=0 areas=0 pins=1 vertices=122
+METRIC pins16 ms=16.660/17.056/17.097 firstUs=414.9 cpuMs=1.910 observeUs=53.43 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=660 queryUs=0.357 samples=600 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=13398 gc=0/0/0 heap=54619552 candidates=269 parts=0 cells=0 areas=0 pins=16 vertices=1052
+METRIC pins64 ms=16.672/17.147/17.270 firstUs=544.3 cpuMs=1.736 observeUs=68.50 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=2100 queryUs=0.312 samples=2040 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=13401 gc=0/0/0 heap=57634112 candidates=269 parts=0 cells=0 areas=0 pins=64 vertices=4028
+METRIC pins256 ms=16.666/17.538/17.672 firstUs=1015.6 cpuMs=1.823 observeUs=132.86 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=7860 queryUs=0.264 samples=7800 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=13615 gc=0/0/0 heap=61267216 candidates=269 parts=0 cells=0 areas=0 pins=256 vertices=15932
+METRIC combined ms=16.660/18.676/18.921 firstUs=1700.5 cpuMs=1.562 observeUs=52.69 prepUs=118.66 submitUs=37.62 rebuilds=17 queries=540 queryUs=0.374 samples=480 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=49178 gc=0/0/0 heap=70686816 candidates=269 parts=154 cells=1692 areas=7 pins=16 vertices=119142
+METRIC building ms=16.660/18.881/19.009 firstUs=670.2 cpuMs=3.125 observeUs=203.49 prepUs=89.95 submitUs=14.39 rebuilds=27 queries=72 queryUs=0.903 samples=0 volumeEditUs=524.82 occupancyEditUs=39.93 visibleMs=20.575/22.983/22.983 managedB=13170 gc=0/0/0 heap=73284800 candidates=269 parts=154 cells=1692 areas=7 pins=0 vertices=102060
+METRIC hinges ms=16.674/17.448/17.556 firstUs=650.1 cpuMs=1.823 observeUs=41.32 prepUs=64.21 submitUs=13.51 rebuilds=25 queries=72 queryUs=0.814 samples=0 volumeEditUs=169.17 occupancyEditUs=20.54 visibleMs=19.887/19.972/19.972 managedB=11844 gc=0/0/0 heap=75496696 candidates=269 parts=0 cells=1692 areas=7 pins=0 vertices=102060
+buildSurveyPaced PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+SURVEY (1920, 1080) NVIDIA GeForce RTX 4070 Ti SUPER cap=0 pieces=357
+METRIC off ms=1.074/1.567/1.641 firstUs=0.0 cpuMs=0.434 observeUs=0.00 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=0 queryUs=0.000 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=0 gc=0/0/0 heap=41835080 candidates=0 parts=0 cells=0 areas=0 pins=0 vertices=0
+METRIC material ms=1.092/1.438/1.599 firstUs=8584.7 cpuMs=0.260 observeUs=1.84 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=4 queryUs=0.950 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=137 gc=0/0/0 heap=41900616 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=60
+METRIC durability ms=1.097/1.630/2.102 firstUs=854.9 cpuMs=0.868 observeUs=10.84 prepUs=23.97 submitUs=0.06 rebuilds=12 queries=24 queryUs=0.946 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=2.989/4.578/4.578 managedB=1074 gc=0/0/0 heap=42113672 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=60
+METRIC support ms=1.089/1.570/1.664 firstUs=368.4 cpuMs=0.608 observeUs=2.73 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=4 queryUs=0.925 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=176 gc=0/0/0 heap=42183504 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=94
+METRIC identity ms=1.088/1.575/1.637 firstUs=2081.1 cpuMs=0.694 observeUs=1.44 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=4 queryUs=0.850 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=133 gc=0/0/0 heap=42252872 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=60
+METRIC collision ms=1.095/1.600/1.643 firstUs=8545.0 cpuMs=0.434 observeUs=1.56 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=4 queryUs=1.025 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=136 gc=0/0/0 heap=44125336 candidates=269 parts=154 cells=0 areas=0 pins=0 vertices=16150
+METRIC published ms=1.140/1.629/2.488 firstUs=4883.9 cpuMs=0.955 observeUs=2.73 prepUs=6.34 submitUs=0.69 rebuilds=2 queries=4 queryUs=0.850 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=981 gc=0/0/0 heap=44590656 candidates=269 parts=0 cells=2048 areas=0 pins=0 vertices=123000
+METRIC fine ms=1.076/1.603/4.057 firstUs=4206.0 cpuMs=0.347 observeUs=2.01 prepUs=31.84 submitUs=0.50 rebuilds=2 queries=4 queryUs=0.850 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=184 gc=0/0/0 heap=44689032 candidates=269 parts=0 cells=578 areas=0 pins=0 vertices=34800
+METRIC regions ms=1.094/1.563/1.646 firstUs=510.4 cpuMs=0.694 observeUs=2.36 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=4 queryUs=0.950 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=137 gc=0/0/0 heap=44746600 candidates=269 parts=0 cells=0 areas=7 pins=0 vertices=480
+METRIC overlap ms=1.127/1.516/1.624 firstUs=1044.2 cpuMs=0.868 observeUs=2.32 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=4 queryUs=0.725 samples=0 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=191 gc=0/0/0 heap=44820104 candidates=269 parts=75 cells=0 areas=7 pins=0 vertices=480
+METRIC body ms=1.067/1.508/1.589 firstUs=250.3 cpuMs=0.781 observeUs=1.72 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=12 queryUs=0.450 samples=8 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=202 gc=0/0/0 heap=44877672 candidates=269 parts=0 cells=0 areas=0 pins=0 vertices=60
+METRIC pins1 ms=1.064/1.483/1.585 firstUs=276.6 cpuMs=0.694 observeUs=2.13 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=13 queryUs=0.469 samples=9 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=276 gc=0/0/0 heap=44967624 candidates=269 parts=0 cells=0 areas=0 pins=1 vertices=122
+METRIC pins16 ms=1.060/1.555/1.655 firstUs=297.3 cpuMs=0.521 observeUs=3.37 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=28 queryUs=0.379 samples=24 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=377 gc=0/0/0 heap=45123368 candidates=269 parts=0 cells=0 areas=0 pins=16 vertices=1052
+METRIC pins64 ms=1.068/1.550/1.719 firstUs=407.2 cpuMs=0.781 observeUs=3.70 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=76 queryUs=0.311 samples=72 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=407 gc=0/0/0 heap=45426376 candidates=269 parts=0 cells=0 areas=0 pins=64 vertices=4028
+METRIC pins256 ms=1.086/1.580/2.342 firstUs=881.4 cpuMs=0.781 observeUs=7.07 prepUs=0.00 submitUs=0.00 rebuilds=0 queries=268 queryUs=0.266 samples=264 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=452 gc=0/0/0 heap=46323504 candidates=269 parts=0 cells=0 areas=0 pins=256 vertices=15932
+METRIC combined ms=1.229/1.656/3.421 firstUs=1578.7 cpuMs=0.521 observeUs=3.89 prepUs=13.31 submitUs=4.93 rebuilds=2 queries=20 queryUs=0.460 samples=16 volumeEditUs=0.00 occupancyEditUs=0.00 visibleMs=- managedB=5660 gc=0/0/0 heap=47852056 candidates=269 parts=154 cells=2048 areas=7 pins=16 vertices=140502
+METRIC building ms=1.256/3.686/15.247 firstUs=637.3 cpuMs=1.562 observeUs=95.65 prepUs=38.38 submitUs=5.87 rebuilds=12 queries=24 queryUs=0.879 samples=0 volumeEditUs=547.93 occupancyEditUs=38.02 visibleMs=16.207/20.667/20.667 managedB=9945 gc=0/0/0 heap=49809912 candidates=269 parts=154 cells=1786 areas=7 pins=0 vertices=107700
+METRIC hinges ms=1.191/2.864/3.934 firstUs=574.4 cpuMs=1.042 observeUs=15.15 prepUs=29.59 submitUs=5.90 rebuilds=12 queries=24 queryUs=0.842 samples=0 volumeEditUs=277.08 occupancyEditUs=17.98 visibleMs=5.395/7.003/7.003 managedB=12351 gc=0/0/0 heap=52075432 candidates=269 parts=0 cells=1786 areas=7 pins=0 vertices=107700
+buildSurveyUnlimited PASS
