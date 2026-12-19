@@ -11,11 +11,11 @@ static partial class Transit
     {
         var log=File.CreateText(Path.Combine(root,name+".csv"));log.WriteLine(header);return log;
     }
-    static void Require(bool ok,string message)
+    internal static void Require(bool ok,string message)
     {
         if(!ok)throw new InvalidDataException(message);
     }
-    static void Close(double actual,double expected,string what,double epsilon=1e-8)
+    internal static void Close(double actual,double expected,string what,double epsilon=1e-8)
         =>Require(Abs(actual-expected)<=epsilon*Max(1,Abs(expected)),what);
     static double Us(long ticks)=>ticks*1e6/Frequency;
     static long Bytes()=>GC.GetAllocatedBytesForCurrentThread();
@@ -26,7 +26,7 @@ static partial class Transit
         using var timer=new Timer(_=>Environment.FailFast("worker limit"),null,300000,Timeout.Infinite);
         switch(args[1])
         {
-            case "attribute":Attribute();break;
+            case "duct":Duct();break;case "attribute":Attribute();break;
             default:throw new ArgumentException(args[1]);
         }
     }
