@@ -383,7 +383,7 @@ internal static class ConnectivityTests
         var initial = w.Publish();
         using var barrier = new Barrier(4);
         using var replaced = new ManualResetEventSlim();
-        var readers = Enumerable.Range(0, 3).Select(_ => Task.Run(() =>
+        var readers = Enumerable.Range(0, 3).Select(readerIndex => Task.Run(() =>
         {
             var old = initial;
             barrier.SignalAndWait();
