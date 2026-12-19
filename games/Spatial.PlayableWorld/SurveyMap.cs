@@ -120,10 +120,11 @@ internal sealed class SurveyMap
         var old=edit.Before.Select(p=>new Member(p)).ToArray();
         foreach(var p in edit.Before)stamps.Remove(p.Id);
         foreach(var p in edit.After)stamps[p.Id]=++stamp;
+        var removed=edit.Before.Select(p=>(long)p.Id).ToHashSet();
         foreach(var v in View.Volumes)
         {
             if(!old.Any(m=>Meets(m,v.Bounds))&&!edit.After.Any(p=>Meets(world.Pieces[p.Id],v.Bounds)))continue;
-            var refs=v.Geometry.Where(r=>!edit.Before.Any(p=>p.Id==r.PieceId)).ToList();
+            var refs=v.Geometry.Where(r=>!removed.Contains(r.PieceId)).ToList();
             foreach(var p in edit.After)if(Meets(world.Pieces[p.Id],v.Bounds))refs.Add(new(p.Id,stamps[p.Id]));
             if(Registry.SetGeometry(v.Id,refs.ToArray()))RevisedAreas++;
         }

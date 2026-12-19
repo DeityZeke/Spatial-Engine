@@ -38,7 +38,8 @@ internal sealed class Yard(Node3D root)
     public int Built;
     public int Identify(GodotObject collider)=>targets.GetValueOrDefault(collider.GetInstanceId());
     internal StaticBody3D Body(int id)=>bodies[id];
-    internal static MeshInstance3D ModelOf(StaticBody3D body)=>body.GetChild<Node3D>(-1).GetChild<MeshInstance3D>(0);
+    internal static MeshInstance3D ModelOf(StaticBody3D body)=>
+        body.GetChild<Node3D>(body.GetChild(-1) is OmniLight3D?-2:-1).GetChild<MeshInstance3D>(0);
     public ArrayMesh Model(Part k,Stock s)
     {
         if(meshes.TryGetValue((k,s),out var existing))return existing;

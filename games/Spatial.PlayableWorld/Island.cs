@@ -6,6 +6,7 @@ public partial class Island : Node3D
     Motor motor=null!;
     readonly Orbit orbit=new();
     readonly Tune tune=new();
+    Survey? survey;
     FieldGuide guide=null!;
     LightDesk desk=null!;
     Landscape island=null!;
@@ -80,7 +81,7 @@ public partial class Island : Node3D
                 Path.Combine(output,"exercise.bin");
             bool inspect=mode==""||mode.StartsWith("buildSurvey",StringComparison.Ordinal);
             bench=new Workbench(this,motor,orbit.Camera,island,path,inspect||mode=="buildVillage");
-            if(inspect)bench.EnableMap();
+            if(inspect){bench.EnableMap();survey=new(this,orbit.Camera,bench,motor);}
             if(mode=="buildChecks")
             {
                 try{BuildChecks();GetTree().Quit();}
@@ -106,6 +107,16 @@ public partial class Island : Node3D
     public override void _Input(InputEvent e)
     {
         if(mode!=""&&mode!="checks"&&!BuildTest)return;
+        if(!desk.Open&&!guide.Showing&&survey!=null)
+        {
+            if(survey.Editing)
+            {
+                survey.InputEvent(e);
+                if(!survey.Editing)GetViewport().SetInputAsHandled();
+                return;
+            }
+            if(survey.InputEvent(e)){GetViewport().SetInputAsHandled();return;}
+        }
         if(e.IsActionPressed("trail_render"))
         {
             if(guide.Showing)guide.Open("");
@@ -145,7 +156,7 @@ public partial class Island : Node3D
     public override void _PhysicsProcess(double delta)
     {
         if(mode=="looks"&&tick>=90)return;
-        if(desk.Open||guide.Showing&&!guide.Editing){jumping=false;return;}
+        if(desk.Open||guide.Showing&&!guide.Editing||survey?.Editing==true){jumping=false;return;}
         bool fast=Input.IsActionPressed(Fast);
         var axis=Axis();
         runTime=fast&&axis.Y<-.4f?runTime+(float)delta:0;
@@ -164,6 +175,8 @@ public partial class Island : Node3D
     public override void _Process(double delta)
     {
         bool building=bench?.Active==true;
+        if(survey?.Active==true)survey.Suspend(desk.Open||guide.Showing);
+        if(survey?.Editing==true)return;
         bench?.Hide(desk.Open||guide.Showing||orbit.Free&&!building);
         if(mode=="looks"&&tick>=90){ReviewLooks();return;}
         if(desk.Open){desk.Measure();return;}
@@ -176,6 +189,7 @@ public partial class Island : Node3D
         island.Tide((float)delta);
         orbit.Update(motor,tune,(float)delta,flight,bench?.Active==true);
         if((!orbit.Free||building)&&!guide.Showing)bench?.Update((float)delta,motor.Scout.Impact,orbit.Free);
+        if(!guide.Showing&&survey?.Active==true)survey.Update((float)delta);
         guide.Sample(motor,orbit);
         lastStats+=delta;
         if(lastStats>.15){lastStats=0;guide.Update(motor,orbit);}
