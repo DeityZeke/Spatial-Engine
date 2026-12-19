@@ -21,6 +21,7 @@ internal sealed partial class Outfitter
     bool queued;
     int side=1;
     public bool Striking=>clock>=0;
+    public bool Impact{get;private set;}
     public int StrikeSide=>Striking?side:0;
     public float Reach=>Striking?Pose((side>0?left:right).Hand).Origin.Z:0;
     public Vector3 Foot=>Model.ToGlobal(Pose(leftFoot).Origin);
@@ -75,6 +76,7 @@ internal sealed partial class Outfitter
     }
     void ApplyLayer(float dt)
     {
+        Impact=false;
         // Shorten the sagittal swing when playing the same gait more quickly.
         // Limit this correction so the knee and ankle still follow the clip.
         if(State is "Walk" or "Run"&&!IsEqualApprox(cadence,1))
@@ -104,6 +106,7 @@ internal sealed partial class Outfitter
         }
         else leftPlant=rightPlant=default;
         if(!Striking)return;
+        Impact=clock<.196f&&clock+dt>=.196f;
         clock+=dt;
         if(queued&&clock>=.36f)
         {

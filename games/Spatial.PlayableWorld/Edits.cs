@@ -71,10 +71,11 @@ internal sealed partial class Building
                 var leaf=c.After[0];
                 for(int i=0;i<=16&&reason=="";i++)
                 {
-                    var swept=Boxes(leaf.Kind)[0].World(leaf.Pose*Hinge(leaf.Kind,i/16f));
+                    var slab=Boxes(leaf.Kind)[0].World(leaf.Pose*Hinge(leaf.Kind,i/16f));
+                    var swept=slab with{Size=slab.Size+new Vector3(.012f,0,.12f)};
                     foreach(var n in around)
                         if(!Pair(leaf,n.Data))foreach(var b in n.Parts)
-                            if(swept.Overlaps(b,.046f))reason="Swing blocked";
+                            if(swept.Overlaps(b))reason="Swing blocked";
                     if(player is {} pos&&swept.Overlaps(new(new(Basis.Identity,pos+Up*.91f),new(.68f,1.8f,.68f)),.04f))
                         reason="Step out of the swing";
                 }
