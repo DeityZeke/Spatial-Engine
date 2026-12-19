@@ -7,19 +7,27 @@ namespace Spatial.Volumes;
 /// One serialized writer, concurrent readers. Publish after staging related edits.
 /// The registry owns registrations, application stores own geometry and channel data.
 /// </summary>
-public sealed class VolumeRegistry
+public sealed partial class VolumeRegistry
 {
     private readonly SortedDictionary<long, Volume> staged = new();
-    private VolumeView current = new(0, []);
+    private VolumeView current;
+    private bool volumesChanged;
     private long revision;
+
+    public VolumeRegistry() : this(Guid.NewGuid()) { }
+    private VolumeRegistry(Guid history) => current = new VolumeView(history);
 
     public VolumeView Acquire() => Volatile.Read(ref current);
 
     public VolumeView Publish()
     {
         if (current.Revision == revision) return current;
-        var next = new VolumeView(revision, staged.Values);
+        var next = new VolumeView(current, revision,
+            volumesChanged ? [.. staged.Values] : current.Volumes,
+            portsChanged ? [.. ports.Values] : current.Ports,
+            connectionsChanged ? [.. connections.Values] : current.Connections, topologyChanged);
         Volatile.Write(ref current, next);
+        volumesChanged = portsChanged = connectionsChanged = topologyChanged = false;
         return next;
     }
 
@@ -32,6 +40,7 @@ public sealed class VolumeRegistry
         long stamp = checked(revision + 1);
         VolumeId id = new(stamp);
         staged.Add(stamp, new Volume(id, ownerId, bounds, pieces, [], stamp, stamp));
+        volumesChanged = true;
         revision = stamp;
         return id;
     }
@@ -39,8 +48,10 @@ public sealed class VolumeRegistry
     public bool Remove(VolumeId id)
     {
         if (!staged.ContainsKey(id.Value)) return false;
+        RequireUnused(id.Value);
         long stamp = checked(revision + 1);
         staged.Remove(id.Value);
+        volumesChanged = true;
         revision = stamp;
         return true;
     }
@@ -94,6 +105,7 @@ public sealed class VolumeRegistry
     {
         long stamp = checked(revision + 1);
         staged[volume.Id.Value] = volume with { Channels = channels, MembershipRevision = stamp };
+        volumesChanged = true;
         revision = stamp;
         return true;
     }
@@ -102,6 +114,7 @@ public sealed class VolumeRegistry
     {
         long stamp = checked(revision + 1);
         staged[volume.Id.Value] = volume with { Bounds = bounds, Geometry = geometry, StructuralRevision = stamp };
+        volumesChanged = true;
         revision = stamp;
         return true;
     }
@@ -123,11 +136,14 @@ public sealed class VolumeRegistry
     /// Restore one complete publication. Persist its revision even when every volume was removed.
     /// The caller supplies the corresponding external owner and resource namespaces.
     /// </summary>
-    public static VolumeRegistry Restore(long revision, IEnumerable<Volume> volumes)
+    public static VolumeRegistry Restore(long revision, IEnumerable<Volume> volumes) =>
+        RestoreVolumes(revision, volumes, Guid.NewGuid());
+
+    private static VolumeRegistry RestoreVolumes(long revision, IEnumerable<Volume> volumes, Guid history)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(revision);
         ArgumentNullException.ThrowIfNull(volumes);
-        var registry = new VolumeRegistry();
+        var registry = new VolumeRegistry(history);
         foreach (var v in volumes)
         {
             if (v is null || v.Id.Value <= 0 || v.OwnerId <= 0 ||
@@ -147,6 +163,7 @@ public sealed class VolumeRegistry
             registry.staged.Add(v.Id.Value, v with { Geometry = pieces });
         }
         registry.revision = revision;
+        registry.volumesChanged = true;
         registry.Publish();
         return registry;
     }

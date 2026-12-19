@@ -37,16 +37,10 @@ public sealed record Volume(
 }
 
 /// <summary>A coherent publication. Holding it retains metadata only, never external payloads.</summary>
-public sealed class VolumeView
+public sealed partial class VolumeView
 {
     public long Revision { get; }
     public ImmutableArray<Volume> Volumes { get; }
-
-    internal VolumeView(long revision, IEnumerable<Volume> volumes)
-    {
-        Revision = revision;
-        Volumes = [.. volumes];
-    }
 
     public bool TryGet(VolumeId id, [NotNullWhen(true)] out Volume? volume)
     {
