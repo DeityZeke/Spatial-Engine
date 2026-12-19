@@ -4,7 +4,7 @@
 
 This is one [representation-independent](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) consumer track. Preserve independent work on object discovery, ray and regional queries, gameplay, NPC awareness, observation, distribution and network interest.
 
-### Provisional sequence after EF.2D acceptance
+### Provisional sequence after EF.2E acceptance
 
 [EF.2B](../docs/EF.2B.md) completed the independent convergence and adaptive coordination screen. Keep volume identity, storage, consumer resolution, sampling, publication and channel cadence independently configurable where the numerical contract permits. Consider temporary shared pressure clocks for connected physical calculations. The tested implementation still solves all rooms together. This sequence supersedes the earlier numbering below.
 
@@ -12,14 +12,18 @@ Close local synchronization frequency. The EF.2B cost difference of about 167 ms
 
 * **[EF.2C](../docs/EF.2C.md)** · Accepted. Retain warm Previous and Tuned as controls. Keep iteration work, layout, initialization, resolution and activity separate.
 * **[EF.2D](../docs/EF.2D.md)** · Accepted. Retain warm geometric multigrid for fine local grids with tested geometry. Verify new boundaries before extending. Keep spatial discovery independent of internal correction levels.
-* **[EF.2E](../docs/EF.2E.md)** · Complete for review. Keep mean-only approximations separate from transport, pressure coupling and exposure. Derived observation costs crossed at matched fidelity. Conservative scalar aggregation lost the detailed distribution.
-* **EF.2F if authorized** · First replay rising and falling demand under one unchanged authority. Compare virtual, cached and materialized observations with fixed choices. Measure unique versus repeated locations, invalidation, latency, memory bounds, transition cost and waste. Defer switching numerical authority until fine residual retention, long inactive intervals and reconstruction transients are demonstrated. Selective numerical activity needs independent global verification and reactivation for nonlocal effects. Temperature, motion and forcing can alter pressure without geometry edits. EF.2C observed residuals spreading during early relaxation. Avoid sleeping by geometry or initial residual alone.
+* **[EF.2E](../docs/EF.2E.md)** · Accepted. Keep mean-only approximations separate from transport, pressure coupling and exposure. Derived observation costs crossed at matched fidelity. Conservative scalar aggregation lost the detailed distribution.
+* **[EF.2F](../docs/EF.2F.md)** · Complete for review. Keep [observation lifetime](../SPATIALLAB_DESIGN_REFERENCE.md#6211-authority-and-prepared-observations) independent of simulation. Compare explicit batch hints and selective immutable page sharing before automatic tracking. Revisit limited budgets with bypass on predicted churn. Retain exact point access and independent consumer resolution, precision, coverage, history and freshness.
+* **EF.2G** · Persistent transport and material in transit. Lower B was 33.9–36.4 s early on the original Feature, Hybrid and Layers cases. Isolate premature availability and instantaneous redistribution from excessive mixing, insufficient path length, missing transit history, directional composition, circulation topology and boundary conditions. Compare unchanged exchange with staged availability, explicit in-transit inventory, sequential compartments or path-based approximations. BuildCraft-style delayed availability is conceptual inspiration only. Require conservation during edits and reversal. No causal finding yet.
+* **EF.2H** · Physical aggregation, condensation and transitions. EF.2E preserved energy and material but introduced 10.41 K local error. Preserve meaningful local variation, circulation, consumer observations and reconstruction requirements. Measure long inactive intervals, restart stability and repeated drift separately from retiring derived pages. Selective numerical activity still needs independent global verification and reactivation for nonlocal effects. EF.2C observed residuals spreading during early relaxation. Avoid sleeping by geometry or initial residual alone.
 * **EF.3A** · Dynamically regroup connected pressure calculations across edits while retaining each volume's storage. Check alternate paths before splitting. Test independent cadence, convergence, sleeping, refinement and parallel work between disconnected components. Bound costs on large continuously connected systems.
 * **EF.3B** · Establish externally sustained through-flow with compatible inlet and outlet conditions before injecting passive tracer across two, four and eight rooms. Validate directional reach, timing and balance. Replace the sealed-tree zero-net cut assumption for this control. Weak far-room motion alone gives little evidence of transport scalability.
 * **EF.4** · Share demonstrated multichannel volume and spatial communication mechanisms selectively.
 * **EF.5** · Cross-representation sampling, translation and conservative interaction across incompatible representations. Require explicit ownership at each interface.
 * **EF.6** · Wind, external forcing, arbitrary obstacles and sustained wakes. Preserve the weather and adaptive downstream proposals.
 * **EF.7** · Water, reservoirs, persistent bridging volumes and interfaces. No implementation authorized by this list.
+
+Independent proposals remain open for analytical capacity versus elevation in arbitrary water volumes, separate basin inventories with elevation-dependent connectivity, aggregate versus delayed versus detailed pipes, persistent electrical and fluid connection state, compact multivalue observations, incremental illumination with localized invalidation, procedural wind obstruction and influence volumes, and independently configurable consumer sampling requirements. None is a dependency of observation preparation.
 
 ### Earlier EF.2A recommendation
 

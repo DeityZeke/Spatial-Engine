@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[Authority and prepared observations](../SPATIALLAB_DESIGN_REFERENCE.md#6211-authority-and-prepared-observations)** · Observation preparation and retirement preserve authoritative state. Document provider, channel, fidelity, support, age and lifetime. A shared index does not require universal caching or per-read accounting.
+
 **Read first.** The [owner clarification](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) keeps the engine independent of game and simulation representation. A spatial index can refer to externally computed observations. Never infer a required numerical mesh, voxel world or universal update cadence from an experiment.
 
 [Current handoff](HANDOFF.md) · [Implementation registry](../docs/Consolidation.2F-Inventory.md) · [Research index](../docs/RESEARCH.md) · [Earlier handoff notes](HANDOFF-HISTORY.md)

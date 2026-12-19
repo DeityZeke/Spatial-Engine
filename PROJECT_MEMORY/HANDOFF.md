@@ -2,9 +2,11 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.2E](../docs/EF.2E.md) complete for independent review.** EF.0 through EF.2D accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2F or push.
+18 December 2026 · **[EF.2F](../docs/EF.2F.md) complete for independent review.** EF.0 through EF.2E accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2G or push.
 
 ## Environmental foundation
+
+[EF.2F reproduction](../experiments/Environmental.Observations/README.md) · [Dashboard](../docs/evidence/ef.2f/visual.html). Design reference 1.21 page 20 and plan de57f16, static and lifecycle implementation 4d0f2a3, policy freeze 358eee2, replay 7d495da, evidence 16b6866. Keep direct access, explicit preparation, valid immutable association reuse and selective pages. On the primary 379,944 reads the batch estimate took 3.828 ms versus caller hints 4.105 and prepared native 12.32. On the alternate trace lazy pages took 2.697 vs estimate 2.808. No consistent adaptive win over lazy. A 16-page budget forced 48,032 builds vs 145 with sufficient space. All retired. Preserve the targeted calm exception missed by random probes. No authority changes.
 
 [EF.2E reproduction](../experiments/Environmental.Features/README.md) · [Dashboard](../docs/evidence/ef.2e/visual.html). Plan b8f353b, initial wall failure aa7c2eb, common tracer boundary 4f956f0, local selection bed2027, measured build 6b4b033, evidence c2e31d0. Feature advanced independently in 4.46 ms versus Tuned 341.37 ms per 180 simulated seconds. Room means stayed within 0.21 K, but Feature reached lower B at 42.5 vs 76.4 s. One-way detail in B improved local averages but reached lower B at 40.8 s and borrowed 0.397 units nonlocally for return. Keep detailed transport and exposure. Matched knot materialization overtook virtual evaluation between 100 and 1,000 reads per publication. Cached repeating positions won at 100k over 2,048 distinct positions. Retain fine residuals for exact history. A conservative expansion lost 10.41 K locally. Verifier covers 25 cases, 192 demand rows and 24 clock tests including the rejected 0.2 s fine trial.
 
@@ -28,7 +30,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Proposed EF.2F would change observation preparation across varying demand while retaining one authority. Include nonrepeating positions, expiry, memory and deadlines. Await authorization. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+Proposed EF.2G would isolate delayed material availability from opening profile and mixing error on the EF.2E pair. EF.2H separately owns physical condensation and restart. Await authorization. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

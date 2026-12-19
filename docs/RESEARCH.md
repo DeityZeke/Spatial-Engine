@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.2F** · [Observation economics](EF.2F.md) · [Dynamic replay and charts](evidence/ef.2f/visual.html) · [Reproduction](../experiments/Environmental.Observations/README.md). Consumer demand can change preparation independently of authority. Sparse pages worked well for concentrated queries. A tight cache budget made the same strategy slower than direct sampling.
+
 **Environmental.Foundation.2E** · [Alternative environmental representations and consumer costs](EF.2E.md) · [Interactive comparison](evidence/ef.2e/visual.html) · [Reproduction](../experiments/Environmental.Features/README.md). Demand changed the preferred observation method at identical output. Independent room features recovered mean temperature and some direction while missing exposure and arrival. Keep detailed transport.
 
 **Environmental.Foundation.2D** · [Hierarchical pressure and independent observations](EF.2D.md) · [3D slices and plots](evidence/ef.2d/visual.html) · [Alternative representations](EF.2D-Representations.md) · [Reproduction](../experiments/Environmental.Hierarchy/README.md). Warm geometric correction cleared the complete performance screen only on the finest environmental grid. Preserve the [owner clarification](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) across all consumer tracks.
