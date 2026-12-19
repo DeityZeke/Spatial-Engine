@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>EF.3C · Movement reuse</title>
+<style>
+*{box-sizing:border-box}body{margin:4vh auto;padding:0 4vw;max-width:1120px;background:#101b26;color:#ecf3fa;font:16px/1.45 system-ui}
+h1{font-size:clamp(24px,4vw,40px);margin:.2em 0 .55em}small,p,label{color:#bed0df}h2{font-size:19px;margin:1.5em 0 .6em}
+nav,section{display:flex;flex-wrap:wrap;gap:1.2em;justify-content:space-between;padding:16px 0;border-block:1px solid #3c4b5d}
+select{font:inherit;background:#1a3045;color:inherit;padding:.45em .65em;border:1px solid #546b82;border-radius:5px;display:block;margin-top:.3em}
+strong{font-size:22px;display:block;color:#7be7d0}#chart{display:grid;gap:.55em;grid-template-columns:auto 1fr auto;align-items:center}
+i{display:block;border-radius:3px;background:#82abe1;height:17px}.hot{background:#7be7d0}.weak{background:#ffbf7f}
+td,th{padding:.5em .4em;border-bottom:1px solid #37485b;white-space:nowrap;text-align:right}td:first-child,th:first-child{text-align:left}
+table{border-collapse:collapse;width:100%}#chart,table{font-variant-numeric:tabular-nums}#details{overflow:auto}
+.fail{color:#ffbf7f}.ok{color:#7be7d0}#note{margin:12px 0}small{display:block}
+</style>
+<small>SPATIALLAB &nbsp; / &nbsp; EF.3C &nbsp; / &nbsp; RELEASE</small>
+<h1>When can movement be reused?</h1>
+<nav>
+<label>Workload<select id="trial"></select></label>
+<label>Process<select id="worker"><option>default0</option><option>default1</option><option>default2</option><option>pinned</option></select></label>
+<label>Measurement<select id="metric">
+<option value="medianMs">Complete replay · ms</option>
+<option value="usPerUpdate">Per update · µs</option>
+<option value="msPerSimSecond">Per simulated second · ms</option>
+<option value="usPerRoomStep">Per active room per update · µs</option>
+<option value="nsPerCellStep">Per pressure cell per update · ns</option>
+<option value="postUsPerTick">After formation · µs/update</option>
+<option value="postUsPerM3">After formation · µs/m³</option>
+<option value="allocated">Allocated per replay · B</option>
+</select></label>
+</nav>
+<p id="note"></p><section id="stats"></section>
+<h2 id="title"></h2><div id="chart"></div>
+<p>Shorter bars cost less. Blue shows the controls, teal shows guarded reuse and orange marks policies that failed other workloads. Missing timings were outside the timed subset.</p>
+<h2>Correctness against full calculation</h2><div id="details"></div>
+<p id="why"></p>
+<small>Full includes every update. Combined checks convergence and dependencies. Flux stores signed volumes. Weights prepares donor fractions shared by all channels. Certified allows proven rest in the nonlinear solver. Complete times use the median of three warmed batches per worker. After-formation costs use a separate instrumented run. Pinned disables tiering and PGO.</small>
+<script>
+const $=id=>document.getElementById(id);
+function csv(data){
+ const [fields,...lines]=data.split(/\r?\n/).map(x=>x.split(','));
+ return lines.map(row=>Object.fromEntries(fields.map((f,i)=>[f,row[i]])));
+}
+const timings=csv(`SUMMARY_DATA`),validation=csv(`QUALITY_DATA`),thermal=csv(`FEEDBACK_DATA`),gains=csv(`COMPARISONS_DATA`);
+const names={four:'8 rooms · 4 channels',eight:'8 rooms · 8 channels',doors:'Moving baffle & doors',drive:'Pressure & reversal',inlet:'Controlled inlet speed',fan:'Fan & impulse',churn:'Changes every 3 ticks',readers:'Observation & injection',still:'Passive still air',momentum:'Nonlinear impulse',thermal:'Heated circulation',hold:'10,000-step hold',exact:'Exact initial field',gap:'Restricted opening',drift:'Slow pressure drift'};
+const trial=$('trial'),worker=$('worker'),metric=$('metric');
+for(const key of new Set([...timings,...validation].map(x=>x.trial))){
+ trial.add(new Option(names[key]??key.replace('line','Open duct · ').replace('equal','Same duration · ')+' rooms',key));
+}
+trial.value='line32';
+const exp=x=>+x===0?'0':Number(x).toExponential(2);
+function draw(){
+ const key=trial.value;
+ const f=thermal.filter(t=>t.scene===key),q=validation.filter(t=>t.trial===key);
+ const values=timings.filter(t=>t.trial===key&&t.worker===worker.value);
+ const selected=values.filter(t=>t[metric.value]!=='');
+ const ref=f.length?'Certified':'Combined';
+ const b=values.find(t=>t.policy===ref),a=values.find(t=>t.policy==='Full');
+ const candidate=f.length?f[0]:q.find(t=>t.policy===ref);
+ const gain=gains.find(t=>t.trial===key&&t.baseline==='Full'&&t.candidate===ref);
+ $('note').textContent=f.length?'EF.3A · 2 rooms · 220 steps · nonlinear momentum and heat transfer':
+ 'EF.3B · 128 formation steps + '+candidate.steps+' transport updates · '+candidate.channels+' passive channel(s)';
+ const stat=[['Movement skips',(candidate.reused??candidate.skips)+' / '+candidate.steps],['Peak speed error · m/s',exp(candidate.speedError)]];
+ if(a&&b)stat.push(['Complete time saved',(100*(1-b.medianMs/a.medianMs)).toFixed(1)+'%'],['Across-worker gain test',gain.gain==='True'?'Passed':'Inconclusive']);
+ $('stats').innerHTML=stat.map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');
+ $('title').textContent=metric.selectedOptions[0].textContent;
+ const top=Math.max(...selected.map(t=>+t[metric.value]));
+ $('chart').innerHTML=selected.length?selected.map(t=>{
+   const p=t.policy,v=+t[metric.value],style=['Full','Historical'].includes(p)?'':['Dependency','Convergence','Fixed'].includes(p)?'weak':'hot';
+   return '<span>'+p+'</span><i class="'+style+'" style="width:'+(100*v/top)+'%"></i><span>'+v.toLocaleString('en-US',{maximumFractionDigits:4})+'</span>';
+ }).join(''):'No timing for this metric.';
+ const labels=f.length?['Policy','Skips','Δ speed','Δ temperature','Δ smoke','Result']:['Policy','Skips','Missed changes','Δ speed','Δ dye','Δ volume m³','Result'];
+ const rows=(f.length?f:q).map(t=>{
+  const valid=(t.pass??t.exact)==='True';
+  const cells=f.length?[t.policy,t.skips,exp(t.speedError),exp(t.temperatureError),exp(t.smokeError)]:[t.policy,t.reused,t.misses,exp(t.speedError),exp(t.dyeError),exp(t.volumeError)];
+  cells.push('<span class="'+(valid?'ok':'fail')+'">'+(valid?t.exact==='True'?'Exact':'Within bounds':'Failed')+'</span>');
+  return '<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+ });
+ $('details').innerHTML='<table><tr>'+labels.map(l=>'<th>'+l+'</th>').join('')+'</tr>'+rows.join('')+'</table>';
+ $('why').textContent=f.length?'Stale holds movement after step 31. Heat and smoke still advance. Certified resumes full calculation as soon as forcing begins.':'Δ values are peak absolute differences. Volume compares cumulative forward and reverse inlet movement independently. A steady-looking field can accumulate error. Try the slow drift, door and long-hold controls.';
+}
+for(const s of [trial,metric,worker])s.onchange=draw;
+draw();
+</script></html>
