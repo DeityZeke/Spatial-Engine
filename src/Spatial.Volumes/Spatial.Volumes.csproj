@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Spatial.Objects/Spatial.Objects.csproj" />
+  </ItemGroup>
+</Project>

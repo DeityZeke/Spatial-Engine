@@ -3,12 +3,13 @@ namespace Spatial.Objects;
 /// <summary>Nonempty half-open box, in the application's signed grid.</summary>
 public readonly record struct Box(long X, long Y, long Z, long EndX, long EndY, long EndZ)
 {
-    internal void Validate()
+    public void Validate()
     {
         if (X >= EndX || Y >= EndY || Z >= EndZ) throw new ArgumentException("Invalid object bounds");
     }
 
-    internal bool Overlaps(Box b) => X < b.EndX && EndX > b.X &&
+    /// <summary>Both boxes must be valid. Touching faces alone do not overlap.</summary>
+    public bool Overlaps(Box b) => X < b.EndX && EndX > b.X &&
         Y < b.EndY && EndY > b.Y && Z < b.EndZ && EndZ > b.Z;
 }
 

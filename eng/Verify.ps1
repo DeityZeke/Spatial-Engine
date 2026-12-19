@@ -22,4 +22,5 @@ try{
     }
     Invoke-RequiredDotnet @('run','--project','examples/Spatial.Occupancy.Sample','-c','Release')
     Invoke-RequiredDotnet @('run','--project','examples/Next.Sample','-c','Release')
+    Invoke-RequiredDotnet @('run','--project','examples/Spatial.Volumes.Sample','-c','Release')
 }finally{Pop-Location}

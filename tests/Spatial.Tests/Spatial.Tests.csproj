@@ -12,6 +12,7 @@
     <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
     <Compile Include="../../fixtures/SandboxStorage.cs" Link="SandboxStorage.cs" />
     <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <ProjectReference Include="../../src/Spatial.Volumes/Spatial.Volumes.csproj" />
     <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
     <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
     <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />

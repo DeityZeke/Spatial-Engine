@@ -2,6 +2,11 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Volume ownership, independent channel and structural revisions, retained metadata", VolumeTests.Lifecycle),
+    ("Volume signed seams, overlaps, truncation and shared geometry edits", VolumeTests.Discovery),
+    ("Volume restore, stale identity, validation and revision exhaustion", VolumeTests.Restore),
+    ("Volume discovery against independent randomized membership histories", VolumeTests.Randomized),
+    ("Volume metadata remains coherent across concurrent acquisition", VolumeTests.Concurrent),
     ("Patch unit-face oracle, tangential variation, directions, insulation and limits", ThermalTests.PatchSeams),
     ("Patch split, material transfer, deferred and successful merge, interrupted history", ThermalTests.PatchTransitions),
     ("Patch signed addressing, averages, local changes, gaps and full fallback", ThermalTests.PatchLocality),
