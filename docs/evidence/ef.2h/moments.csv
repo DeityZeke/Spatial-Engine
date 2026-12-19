@@ -1,0 +1,10 @@
+fill,volume,marked,centroid,spatialVariance,first,last,peak,canInherit
+Outlet,1000,100,950,833.25,900,999,1,False
+Inlet,1000,100,50,833.25,0,99,1,False
+Uniform,1000,99.9999999999986,500.00000000000693,83333.24999999779,0,999,0.1,False
+Middle,1000,100,400,833.25,350,449,1,False
+TwinA,1000,100,485,111808.25,0,999,1,False
+TwinB,1000,100,485,111808.25,0,999,1,False
+Speck,1000,1,999.5,0,999,999,1,False
+Stripe,1000,500,499.5,83333,0,998,1,False
+Clear,1000,0,,,-1,-1,0,True
