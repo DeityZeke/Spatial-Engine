@@ -1,0 +1,3 @@
+mode,readers,epochs,observations,elapsed,changedPageReleased
+local,3,64,196608,59009.3,True
+shared,3,64,196608,55686.4,True

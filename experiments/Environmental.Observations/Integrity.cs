@@ -41,6 +41,50 @@ sealed class DirectoryTest(int exponent)
 
 static partial class Bench
 {
+    // A caller that already knows its concrete source can bypass the entire
+    // experimental reader. Keep translation and consumption in both paths.
+    static void Concrete()
+    {
+        using var log=Csv("concrete","family,trial,reads,bypass,wrapped,check");
+        foreach(var k in Enum.GetValues<Family>())
+        {
+            var points=Points(Pattern.Moving,100000,k==Family.Wind);
+            var model=k is Family.Feature or Family.Knots or Family.Tuned?Source.Advance(k==Family.Tuned?Kind.Tuned:Kind.Feature,500):null;
+            var source=Source.Publish(k,model,k==Family.Wind?Source.Flow():null);
+            var reader=new Reader(source,Route.Native);
+            double Native()
+            {
+                double total=0;
+                if(k==Family.Ambient)
+                {
+                    foreach(var _ in points)total+=20;
+                }
+                else if(k==Family.Wind)
+                {
+                    foreach(var w in points)
+                    {
+                        var p=w-Lookup.Origin;
+                        total+=Sum(source.Wind!.Sample(new(p.X,p.Y,p.Z)));
+                    }
+                }
+                else foreach(var w in points)total+=source.State!.Read(w-Lookup.Origin).Value;
+                return total;
+            }
+            for(int i=-3;i<5;i++)
+            {
+                long start=GetTimestamp();
+                double first=i%2==0?Native():Consume(reader,points);
+                long mid=GetTimestamp();
+                double second=i%2==0?Consume(reader,points):Native();
+                long end=GetTimestamp();
+                Check(first==second,"concrete caller");
+                if(i<0)continue;
+                double direct=Us(i%2==0?mid-start:end-mid);
+                log.WriteLine($"{k},{i},{points.Length},{direct},{Us(end-start)-direct},{first:R}");
+            }
+        }
+    }
+
     static void Registry()
     {
         using var csv=Csv("world","repeat,extent,resident,active,reads,register,registryAlloc,discover,prepared,cache,build,heldPages,update,remove,teleport,check");
@@ -185,6 +229,19 @@ static partial class Bench
     }
     static void Accuracy()
     {
+        // Random probes can entirely miss an absolute calm override. Keep
+        // this small support test separate from the common room positions.
+        using var support=Csv("support","revision,resolution,x,y,z,referenceSpeed,observedSpeed,error");
+        var baseFlow=new Air(Source.Flow());
+        foreach(var source in new[]{baseFlow,baseFlow.Change("boundary",out _)})
+        foreach(var p in new[]{new Vector3(3.125f,1.125f,1.125f),new Vector3(3.625f,1.125f,1.125f),
+            new Vector3(.875f,.375f,.375f),new Vector3(1.125f,.375f,.375f)})
+        foreach(int scale in new[]{1,2,4})
+        {
+            var direct=source.Read(p);var snapped=source.Read(Reader.Snap(p,scale));
+            if(scale==4)Check(direct==snapped,"fine support");
+            support.WriteLine($"{source.Version},{1d/scale},{p.X},{p.Y},{p.Z},{direct.Length()},{snapped.Length()},{Vector3.Distance(direct,snapped)}");
+        }
         using var csv=Csv("accuracy","source,resolution,comparison,n,meanT,maxT,meanC,maxC,meanV,maxV,angle,boundaryT,doseDelta,wrong,eligible");
         var feature=Source.Advance(Kind.Feature,0);var grid=Source.Advance(Kind.Tuned,0);
         var pairs=new Dictionary<(string,double,string),Error>();

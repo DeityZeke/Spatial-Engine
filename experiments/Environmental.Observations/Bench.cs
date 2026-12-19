@@ -30,7 +30,7 @@ static partial class Bench
         switch(args[1])
         {
             case "dynamic":Dynamic();break;
-            case "audit":Registry();Readers();Accuracy();break;
+            case "audit":Registry();Readers();Accuracy();Concrete();break;
             case "change":Lifecycle();Complete();break;
             case "screen":Screen();Palette();break;
             default:throw new ArgumentException(args[1]);
