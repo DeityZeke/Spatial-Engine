@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+place Foundation (7, 0.18, 10) yaw 0 candidates 0
+place Foundation (9, 0.18, 10) yaw 900 candidates 1
+place Foundation (7, 0.18, 12) yaw 0 candidates 1
+place Foundation (9, 0.18, 12) yaw 900 candidates 2
+place Stud (6, 0.18, 9) yaw 1800 candidates 3
+place Stud (8, 0.18, 9) yaw 900 candidates 8
+place Beam (7, 2.58, 9) yaw 0 candidates 4
+place InfillPanel (7, 0.18, 9) yaw 0 candidates 1
+place Wall (9, 0.18, 9) yaw 0 candidates 8
+place Wall (6, 0.18, 10) yaw 2700 candidates 8
+place Wall (6, 0.18, 12) yaw 2700 candidates 5
+place Wall (10, 0.18, 10) yaw 900 candidates 7
+place Wall (10, 0.18, 12) yaw 900 candidates 3
+place Ceiling (7, 2.78, 10) yaw 1800 candidates 3
+place Ceiling (7, 2.78, 12) yaw 0 candidates 5
+place Ceiling (9, 2.78, 10) yaw 900 candidates 4
+place Ceiling (9, 2.78, 12) yaw 0 candidates 6
+place WindowBay (9, 0.18, 13) yaw 0 candidates 3
+place Shutter (9, 0.18, 13) yaw 0 candidates 1
+place Doorway (7, 0.18, 13) yaw 0 candidates 7
+place Door (7, 0.18, 13) yaw 0 candidates 1
+Saved 34 pieces
+buildTour PASS

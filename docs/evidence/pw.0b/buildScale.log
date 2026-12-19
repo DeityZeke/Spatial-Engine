@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+SCALE count=0 offset=0 local=0 sites=0 previewUs=13.900/14.500/17.600 previewB=328 pairUs=46.600/49.800/121.800 publishUs=13.92 cells=0 occupiedPayload=0 directoryB=2048 saveB=16 saveMs=8.73 loadMs=0.77 loadB=7280 distantBuildMs=0.00 distantAlloc=0
+SCALE count=38 offset=0 local=38 sites=1 previewUs=52.500/55.300/57.100 previewB=328 pairUs=1543.700/1598.600/1783.100 publishUs=14.84 cells=712 occupiedPayload=1304 directoryB=2336 saveB=890 saveMs=2.97 loadMs=3.83 loadB=111752 distantBuildMs=0.00 distantAlloc=0
+SCALE count=100 offset=50 local=38 sites=1 previewUs=37.900/40.300/42.400 previewB=328 pairUs=1100.600/1127.800/1156.000 publishUs=12.90 cells=2696 occupiedPayload=5272 directoryB=6944 saveB=2316 saveMs=3.75 loadMs=3.06 loadB=491912 distantBuildMs=1.73 distantAlloc=666160
+SCALE count=1000 offset=50 local=38 sites=1 previewUs=37.400/39.700/41.800 previewB=328 pairUs=1032.500/1058.800/1324.000 publishUs=8.53 cells=31496 occupiedPayload=62872 directoryB=19232 saveB=23016 saveMs=7.30 loadMs=20.00 loadB=4000056 distantBuildMs=22.57 distantAlloc=8177032
+SCALE count=1000 offset=3000 local=38 sites=1 previewUs=37.700/40.000/42.300 previewB=328 pairUs=1032.200/1051.700/1077.300 publishUs=8.19 cells=31496 occupiedPayload=62872 directoryB=19616 saveB=23016 saveMs=7.62 loadMs=19.14 loadB=4005568 distantBuildMs=21.29 distantAlloc=8181280
+SCALE count=10000 offset=50 local=38 sites=1 previewUs=39.600/40.600/43.900 previewB=328 pairUs=1099.100/1133.200/1273.200 publishUs=7.49 cells=319496 occupiedPayload=638872 directoryB=143264 saveB=230016 saveMs=8.35 loadMs=198.91 loadB=35960104 distantBuildMs=238.85 distantAlloc=86483728
+buildScale PASS

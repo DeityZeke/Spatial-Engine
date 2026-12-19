@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+Render (1920, 1080) NVIDIA GeForce RTX 4070 Ti SUPER cap=60
+FRAME empty n=180 count=0 ms=16.671/16.867/16.913 managedB=5760 gc=0/0/0 evals=0 previewUsPerFrame=0.00 rebuilt=0 publicationUs=0.00 collisionUs=0.00 visualUs=0.00
+FRAME cottage n=180 count=38 ms=16.700/16.863/16.899 managedB=10808 gc=0/0/0 evals=0 previewUsPerFrame=0.00 rebuilt=0 publicationUs=0.00 collisionUs=0.00 visualUs=0.00
+FRAME idle n=180 count=38 ms=16.687/16.860/16.910 managedB=6192 gc=0/0/0 evals=1 previewUsPerFrame=0.20 rebuilt=0 publicationUs=0.00 collisionUs=0.00 visualUs=0.00
+FRAME moving n=180 count=38 ms=16.715/16.905/17.020 managedB=101912 gc=0/0/0 evals=180 previewUsPerFrame=55.11 rebuilt=0 publicationUs=0.00 collisionUs=0.00 visualUs=0.00
+FRAME edits n=180 count=38 ms=16.624/16.898/16.939 managedB=170448 gc=0/0/0 evals=0 previewUsPerFrame=0.00 rebuilt=15 publicationUs=1087.40 collisionUs=646.10 visualUs=310.70 addMs=0.828/1.120/1.120 removeMs=0.694/2.125/2.125
+FRAME hinge n=180 count=38 ms=16.692/16.857/16.893 managedB=79688 gc=0/0/0 evals=0 previewUsPerFrame=0.00 rebuilt=10 publicationUs=342.90 collisionUs=333.90 visualUs=1522.40
+FRAME yard n=180 count=122 ms=16.715/16.872/16.903 managedB=5760 gc=0/0/0 evals=0 previewUsPerFrame=0.00 rebuilt=0 publicationUs=0.00 collisionUs=0.00 visualUs=0.00
+buildHD PASS
