@@ -20,6 +20,9 @@ public partial class Island : Node3D
 
     public override void _Ready()
     {
+        // Scripted replays drive the same input handler explicitly. Ignore
+        // unrelated desktop clicks and wheel events while a route is running.
+        if(mode!="")SetProcessInput(false);
         if(BuildTest&&(string.IsNullOrWhiteSpace(output)||!Path.IsPathFullyQualified(output)||
             Path.GetFullPath(output).StartsWith(ProjectSettings.GlobalizePath("user://").TrimEnd('/','\\'),StringComparison.OrdinalIgnoreCase)))
         {
