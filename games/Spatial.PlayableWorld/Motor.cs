@@ -82,7 +82,8 @@ internal sealed class Motor
         if(Body.IsOnFloor())ungrounded=0;else ungrounded+=dt;
         var actual=Body.GetRealVelocity();
         Pace=new Vector2(actual.X,actual.Z).Length();
-        Scout.Animate(Pace,rise,!leap&&ungrounded<.055f,Low,dt);
+        // Ignore short downward ground gaps, never interrupt takeoff with a run pose.
+        Scout.Animate(Pace,rise,Body.IsOnFloor()||rise<=0&&ungrounded<.055f,Low,dt);
     }
 }
 

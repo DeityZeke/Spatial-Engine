@@ -134,7 +134,7 @@ internal sealed partial class Landscape
             Box(new(x,4.47f,front+.556f),new(.078f,i%2==0?.96f:.64f,.06f),Trim,roll:i*Pi/4);
         Box(new(x,4.47f,front+.63f),new(.22f,.22f,.08f),Brick,roll:Pi/4);
         Box(new(x,4.38f+w*.5f,mid),new(.44f,.36f,depth+1.7f),Brick);
-        Box(new(x+w*.6f,5.1f,mid),new(1,4,1),Brick);
+        Box(new(x+w*.6f,5.65f,mid),new(1,2.9f,1),Brick);
         Box(new(x+w*.6f,7.1f,mid),new(1.24f,.36f,1.24f),Slate);
         Box(new(x,2.91f,front+.14f),new(3.26f,.26f,.62f),Beam);
         Box(new(x,3.43f,front+.65f),new(3.9f,.2f,1.6f),tile,pitch:.24f);

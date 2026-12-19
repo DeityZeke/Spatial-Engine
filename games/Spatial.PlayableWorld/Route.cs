@@ -55,15 +55,17 @@ public partial class Island
         if(tick==267)
         {
             Check(motor.Position.Y>.29f&&motor.Position.Z<10.5f,"small steps");
+            tune.Recenter=true;
             motor.Place(new(13,.02f,5));Home();
         }
         if(tick>=267&&tick<565)return new(Vector2.Right);
         if(tick==565)
         {
-            Check(motor.Position.Y>2,"east slope");motor.Place(new(0,-7,0));
+            Check(motor.Position.Y>2&&Abs(motor.Position.Z-5)<.3f&&Abs(orbit.Yaw)>1,"east slope and recenter");motor.Place(new(0,-7,0));
         }
         if(tick==570)
         {
+            tune.Recenter=false;
             Check(motor.Position.DistanceTo(Motor.Spawn)<.1f,"fall recovery");
             KeyPress(Key.F5);Check(motor.Position==Motor.Spawn,"reset");
             GD.Print("Controls, settings, pump house, steps, east slope and recovery checked");
@@ -120,6 +122,7 @@ public partial class Island
         if(tick==Tick(21.5f))Set(new(4,.02f,5));
         if(t<23)
         {
+            if(motor.Body.Velocity.Y>0.1f&&motor.Scout.State!="Jump")throw new InvalidDataException("takeoff interrupted");
             highest=Max(highest,motor.Position.Y);
             jumped|=motor.Position.Z<1.5f&&highest>.8f;
             return new(forward,Jump:tick==Tick(21.92f));

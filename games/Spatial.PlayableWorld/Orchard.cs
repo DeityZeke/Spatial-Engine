@@ -7,7 +7,7 @@ internal sealed partial class Landscape
 {
     void Wilds()
     {
-        foreach(var p in new Vector2[]{new(-15,7),new(-3,7),new(-16,-3),new(-1,-9),new(1,-2),new(16,1),new(-4,16),new(6,12),new(-17,17)})
+        foreach(var p in new Vector2[]{new(-15,7),new(-3,7),new(-16,-3),new(1,-11),new(1,-2),new(16,1),new(-4,16),new(6,12),new(-17,17)})
             Tree(p.X,p.Y,R(.93f,1.19f),false);
         for(int i=0;i<220;i++)
         {

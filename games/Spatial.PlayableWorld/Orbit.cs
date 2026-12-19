@@ -13,7 +13,17 @@ internal sealed class Orbit
     };
     public float Yaw,Pitch,Length;
     public bool Blocked,Free;
-    float extra,sinceMouse,lowBlend,tilt;
+    float extra,sinceMouse,lowBlend,tilt,heading;
+    bool steering;
+    Vector2 held;
+
+    // While the camera recentres, keep the held direction fixed in the world.
+    // The next input change or manual orbit immediately restores camera-relative steering.
+    public float MovementYaw(Vector2 axis)
+    {
+        if(axis!=held){held=axis;steering=false;sinceMouse=0;}
+        return steering?heading:Yaw;
+    }
     float Sweep(Vector3 start,Vector3 arm)
     {
         sweep.Transform=new(Basis.Identity,start);
@@ -24,20 +34,24 @@ internal sealed class Orbit
     public void Reset(Motor m,Tune t)
     {
         tilt=lowBlend=0;Pitch=t.Pitch;Yaw=m.Facing;extra=0;Length=t.Distance;
-        sinceMouse=0;Free=false;follow=m.Position+Up*t.Pivot;
+        sinceMouse=0;steering=false;Free=false;follow=m.Position+Up*t.Pivot;
     }
     public void Look(Vector2 motion,Tune t)
     {
         Yaw-=DegToRad(motion.X*t.X);
         Pitch=Clamp(Pitch+motion.Y*t.Y*(t.Invert?-1:1),-58,72);
-        sinceMouse=0;
+        sinceMouse=0;steering=false;
     }
     public void Update(Motor m,Tune t,float dt,Vector3 flight)
     {
         sinceMouse+=dt;
         Camera.Fov=t.Fov;
         if(!Free&&t.Recenter&&sinceMouse>2&&m.Pace>1)
+        {
+            if(!steering){steering=true;heading=Yaw;}
             Yaw=LerpAngle(Yaw,m.Facing,1-Exp(-dt*1.3f));
+        }
+        else steering=false;
         Basis basis=Basis.FromEuler(new(-DegToRad(Pitch),Yaw,0));
         if(Free)
         {

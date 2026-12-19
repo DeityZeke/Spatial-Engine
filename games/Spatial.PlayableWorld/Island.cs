@@ -99,7 +99,7 @@ public partial class Island : Node3D
         jumping=false;
         if(orbit.Free&&motor.Body.IsOnFloor())
             motor.Scout.Animate(0,0,true,motor.Low,(float)delta);
-        else motor.Step(orbit.Free?default:drive,orbit.Yaw,tune,(float)delta);
+        else motor.Step(orbit.Free?default:drive,orbit.MovementYaw(drive.Axis),tune,(float)delta);
         if(motor.Position.Y< -5||(motor.Position.Y< -1.15f&&motor.Position.Length()>32))Respawn();
     }
     public override void _Process(double delta)
