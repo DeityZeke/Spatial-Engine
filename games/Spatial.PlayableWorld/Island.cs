@@ -48,6 +48,11 @@ public partial class Island : Node3D
             InputMap.ActionAddEvent(name,new InputEventMouseButton{ButtonIndex=button});
         }
 
+        // Historical routes have fixed waypoint deadlines at the PW.0A.1 speeds.
+        if(mode!=""&&!mode.StartsWith("build",StringComparison.Ordinal))
+        {
+            tune.Walk=1.4f;tune.Normal=3.5f;tune.NormalRate=1.12f;
+        }
         island=new Landscape(this);
         motor=new Motor(this);
         AddChild(orbit.Camera);

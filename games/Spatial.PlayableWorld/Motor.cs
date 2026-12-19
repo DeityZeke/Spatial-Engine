@@ -119,9 +119,9 @@ internal readonly record struct Drive(Vector2 Axis,bool Walk=false,bool Run=fals
 internal sealed class Tune
 {
     public float Distance=3.05f,Pivot=1.53f,Shoulder=.215f,Fov=55,Pitch=7.5f,X=.135f,Y=.115f;
-    public float Follow=32,Lift=15,Recover=6,Walk=1.4f,Normal=3.5f,Run=5.5f,Sprint=7.5f;
+    public float Follow=32,Lift=15,Recover=6,Walk=1.3f,Normal=2f,Run=5.5f,Sprint=7.5f;
     public float Accel=29,Brake=37,Turn=17,Jump=6.1f,Gravity=18,Step=.22f,Slope=46,Snap=.32f;
     public bool Invert=false,Recenter=false,Dynamic=true;
     public bool Interpolate=true,Anticipate=true;
-    public float WalkRate=1.055f,NormalRate=1.12f,RunRate=1,SprintRate=1,SneakRate=1;
+    public float WalkRate=1.055f,NormalRate=1,RunRate=1,SprintRate=1,SneakRate=1;
 }
