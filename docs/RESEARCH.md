@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.4A** · [Spatial volume identity, registration and channel associations](EF.4A.md) · [Runnable client](../examples/Spatial.Volumes.Sample/Program.cs). Optional runtime library with a single dependency on Spatial.Objects. Spatial overlap and membership remain independent of physical connectivity.
+
 **Environmental.Foundation.3C** · [Stable movement-field reuse and prepared transport](EF.3C.md) · [Interactive comparisons](evidence/ef.3c/visual.html) · [Reproduction](../experiments/Environmental.MovementReuse/README.md). Test guarded reuse, directed transport weights, passive channels and thermal fallback independently.
 
 **Environmental.Foundation.3B** · [Sustained through-flow and long-range tracer transport](EF.3B.md) · [Follow a pulse](evidence/ef.3b/visual.html) · [Reproduction](../experiments/Environmental.ThroughFlow/README.md). Pressure-driven networks isolate ownership, aperture, distance, disturbance and observation costs.

@@ -16,7 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1
 dotnet run -c Release --project examples/Spatial.Occupancy.Sample -- --quick-start
 ```
 
-The runtime solution builds eight libraries. To depend on occupancy alone, reference [Spatial.Core](src/Spatial.Core/Spatial.Core.csproj). Verification adds the 176-group suite, Next differential and concurrent checks and both occupancy samples. The first sample prints an unresolved ray, a known candidate and different held and current states. [Full verification](docs/Consolidation.2F-Verification.md) adds research controls, isolated binary clients and the viewer build.
+The runtime solution builds nine libraries. To depend on occupancy alone, reference [Spatial.Core](src/Spatial.Core/Spatial.Core.csproj). Verification adds the 181-group suite, Next differential and concurrent checks, both occupancy samples and the [independent volume client](examples/Spatial.Volumes.Sample/Program.cs). The first occupancy sample prints an unresolved ray, a known candidate and different held and current states. [Full verification](docs/Consolidation.2F-Verification.md) adds research controls, isolated binary clients and the viewer build.
 
 ## A door with a held observation
 
@@ -47,6 +47,7 @@ For the independent candidate run `dotnet run -c Release --project examples/Next
 
 | Need | Maintained entry point |
 |---|---|
+| Volumes and channels | [Register, discover and restore overlapping volumes](docs/EF.4A.md) with the optional [Spatial.Volumes](src/Spatial.Volumes/Spatial.Volumes.csproj) library |
 | Application developer | [Public contracts, ownership and glossary](docs/Consolidation.2F-Dependencies.md) · [Implementation matrix](docs/Consolidation.2F-Inventory.md) |
 | Visual demonstration | [Godot launch and controls](docs/LABS.md) · [Independent HeatRoom](experiments/HeatRoom/README.md) |
 | Architecture | [Principles PDF](SpatialLab-Design-Principles.pdf) · [Design reference](SPATIALLAB_DESIGN_REFERENCE.md) |
