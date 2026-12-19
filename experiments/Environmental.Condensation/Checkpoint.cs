@@ -151,6 +151,7 @@ static partial class Transit
         {
             case "pipe":Pipes();break;
             case "room":RoomsTest();break;
+            case "time":Timings(int.Parse(args[2]));break;
             default:throw new ArgumentException(args[1]);
         }
     }
