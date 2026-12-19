@@ -1,5 +1,13 @@
 # Persistent environmental transport | research proposal
 
+## Evidence from [EF.2G](EF.2G.md)
+
+The research executable separates aggregate inventory (Mekanism analogy), deferred eligibility (BuildCraft analogy) and connection-owned contents (RedPower analogy). The analogies supply design questions only. At prescribed flow, the smallest successful pulse representation used a leading clear run, a marked run and a trailing clear run. It retained progress through a stop and withdrew from the opposite end after reversal. The 8,192-record admission bound is an experimental limit. Uniform mixing lost front timing even at the correct mean. A room with simultaneous upper and lower exchange requires composition by direction and potentially height. Four stages improved one local threshold but failed the wider transport checks.
+
+Identify the physical owner of each quantity through edits. A finite bridge can retain fill, capacity and ordered composition independently of its endpoints. A zero-length interface can use opposing transfers with no persistent stock. Only eligible material can be spent, subject to throughput and destination capacity. Resolve competing claims against one pre-commit budget. Keep transfer ledgers separate from pressure communication and consumer views. Inactive storage may sleep if every applicable process permits it. A disconnected bridge can still leak or exchange heat. Cache eviction never withdraws stock.
+
+Future condensation must test resumption and outlet composition, including identical totals with different internal order. Keep fluid-specific mathematics optional. [Dashboard](evidence/ef.2g/visual.html) · [Roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmentalfoundation).
+
 Deferred after [Sandbox.5D](Sandbox.5D.md). Keep [5A](Sandbox.5A.md) corrected unit flux and [5B](Sandbox.5B.md) balanced mixed air as numerical controls. No new packet, scheduler, wind or field runtime is authorized.
 
 ## Emergent reservoirs and moving segments

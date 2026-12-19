@@ -2,9 +2,11 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.2F](../docs/EF.2F.md) complete for independent review.** EF.0 through EF.2E accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2G or push.
+18 December 2026 · **[EF.2G](../docs/EF.2G.md) complete for independent review.** EF.0 through EF.2F accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.2H or push.
 
 ## Environmental foundation
+
+[EF.2G reproduction](../experiments/Environmental.Transit/README.md) · [Dashboard](../docs/evidence/ef.2g/visual.html). Plan 0e2e2d4, attribution 361f452, duct 78fced2, room freeze 272ffbe, application 0dd2a95, lifecycle 0f14b2e, measured build 8a7833b, evidence 3062b77 and fractional drain fix c04589c. First material timing miss at entry into B. Changing passive entry profile moved lower arrival 42.5 → 51.7 s. Four stages reached 56.4 vs 76.4. All five held-out errors shrank versus Feature but none passed transport. Staged complete replay took 14.0 vs 319.1 ms with 1,536 vs 493,824 tracked B. Strong ordinary warmup effects. Keep Tuned for local exposure. Three ordered runs held a 10 L pulse in a 1,000 L filled pipe, including an hour asleep and a separate reversal. Preserve ownership and outlet eligibility independently of observation caches. Archived verifier and ordinary suite passed.
 
 [EF.2F reproduction](../experiments/Environmental.Observations/README.md) · [Dashboard](../docs/evidence/ef.2f/visual.html). Design reference 1.21 page 20 and plan de57f16, static and lifecycle implementation 4d0f2a3, policy freeze 358eee2, replay 7d495da, evidence 16b6866. Keep direct access, explicit preparation, valid immutable association reuse and selective pages. On the primary 379,944 reads the batch estimate took 3.828 ms versus caller hints 4.105 and prepared native 12.32. On the alternate trace lazy pages took 2.697 vs estimate 2.808. No consistent adaptive win over lazy. A 16-page budget forced 48,032 builds vs 145 with sufficient space. All retired. Preserve the targeted calm exception missed by random probes. No authority changes.
 
@@ -30,7 +32,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Proposed EF.2G would isolate delayed material availability from opening profile and mixing error on the EF.2E pair. EF.2H separately owns physical condensation and restart. Await authorization. Preserve sustained through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+Proposed EF.2H would test physical condensation and restart on equal-inventory states with different future outlet composition. Await authorization. Preserve sustained spatial through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 
