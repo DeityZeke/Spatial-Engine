@@ -7,8 +7,8 @@
 | Milestone | Provisional focus |
 |---|---|
 | PW.0A | Third-person character, camera and navigable island. Accepted. |
-| [PW.0A.1](../docs/PW.0A.1.md) | Character interpolation, gait cadence, upper-body actions and live rendering comparisons. Ready for playtesting. |
-| PW.0B | Modular construction and destruction, doors, windows and basic edit persistence |
+| [PW.0A.1](../docs/PW.0A.1.md) | Character interpolation, gait cadence, upper-body actions and live rendering comparisons. Accepted after personal playtesting. |
+| [PW.0B](../docs/PW.0B.md) | Hybrid modular building, independent parts, grounded support, doors, shutters and persistent edits. Ready for personal playtesting. |
 | PW.0C | Environmental information overlays, inspection and spatial probes |
 | PW.0D | Wind, shelter, flow visualization and environmental wind response |
 | PW.0E | Thermal sources, material interaction and thermal vision |
@@ -17,6 +17,8 @@
 | PW.0H | Extended persistence, environmental restoration and prolonged playtesting |
 
 Later milestones require separate direction. PlayableWorld and environmental research have independent review cycles.
+
+Preserve the vibrant low-poly style, playtested controls and editable piece identity. Optional manual framing and direct sections must coexist. Keep the 0.5 m starting grid adjustable, offer nearby compatible joints first and allow precise freeform authoring. Require grounded support. Evaluate structural connections at their own geometric tolerance. Future collision, rendering, wind, thermal and light consumers can merge or subdivide parts independently. Investigate real spans, material-specific loads, reinforcement, selective panel replacement after damage, partial protection and resource availability separately. Preserve the distinction between material properties, component geometry and current environmental conditions.
 
 ## Environmental.Foundation
 

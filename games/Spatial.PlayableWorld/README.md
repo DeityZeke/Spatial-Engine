@@ -1,4 +1,6 @@
-# Windward · PlayableWorld.0A.1
+# Windward · PlayableWorld.0B
+
+[Build a house in Windward](../../docs/evidence/pw.0b/build.mp4) · [Construction report and evidence](../../docs/PW.0B.md)
 
 [Punches in motion](../../docs/evidence/pw.0a.1/actions.mp4) · [Movement and lighting tests](../../docs/PW.0A.1.md) · [Original route](../../docs/evidence/pw.0a/trail.mp4) · [Roadmap](../../PROJECT_MEMORY/FUTURE_RESEARCH.md#playableworld)
 
@@ -30,13 +32,44 @@ Follow the path straight into the workshop. Turn left before the stair rail and 
 | F6 | Freeze the current view and open Rendering & atmosphere |
 | F7 / Tab inside F6 | Toggle the original look / hide or reveal the panel |
 
-## Try the new controls
+## Build your first home
+
+At spawn, turn right and walk around the near end of the fence. The clear meadow east of the trail is approximately X 3–13, Z 8–17. F2 shows coordinates. The red-roofed cottage with teal shutters north of the courtyard barriers is editable. The large workshop and pump house are scenery.
+
+1. Press **B** and aim down at the grass. Press **M** for stone and click to set a foundation. Aim toward each outside edge to add three more in a square. Green previews can be placed. Red previews explain the obstruction.
+2. Cycle **M** back to timber. Choose **2** and aim at a foundation edge to build a complete wall. **Q** cycles nearby options, including shared edges. The gold dot marks the proposed anchor.
+3. Use **3** for a doorway wall, then **4** aimed into the opening for the door. Use **5** then **6** for a window wall and shutter. Aim at headers with **7** for a flat ceiling or **8** for a roof slope. A pair of opposing slopes spans 4 m.
+4. Press **B** again. Aim at the door and press **E** from a step back. Leave room for the swing. Open shutters the same way. Aim at the swung leaf to close it.
+5. **F9** saves. A dirty world also saves every six active seconds and on normal exit. The next launch loads the same building. Player position resets at the trailhead.
+
+For manual framing, **Tab** to the frame kit. Place two **1** posts 2 m apart, aim at their tops for a **2** header, then aim between them for **3** infill, **4** door frame or **5** window frame. Use **6** to add a brace. Direct placement shares those same parts.
+
+| Key | Action in Build |
+|---|---|
+| B, right click, Esc | Leave Build. Outside Build, B enters and left click punches |
+| Tab, 1–9 | Cycle three kits, select a slot |
+| M, F | Timber / stone / iron, optional / required / direct-first framing |
+| R, Shift+R, T | Turn forward or backward, cycle 90°, 45°, 15°, 1° or 0.1° |
+| G, Shift+G | Cycle 2, 1, 0.5 (default), 0.25, 0.1 m and off |
+| V, Q | Toggle object snaps, cycle nearby joints |
+| L | Set local grid from a target, or return to world axes over bare ground |
+| Arrows, Page Up/Down | Nudge in the piece's horizontal axes or vertically by 100 mm. Hold Ctrl for 10 mm or Alt for 1 mm |
+| X | Clear rotation and offsets |
+| C, Delete | Replace targeted material at full durability, dismantle one piece |
+| Ctrl+Z, Ctrl+Y | Undo / redo up to 96 edits during this session |
+| F10 twice within four seconds | Archive the current save and start a completely empty plot |
+
+For full freeform control turn off **both** grid and object snaps. Selecting a new piece resets its offsets. Required framing needs existing posts and a header. Direct-first selects the wall kit. All materials are unlimited. If a piece still carries another, remove its dependents first.
+
+Windows stores `windward.bin` beside the separate preferences under `%APPDATA%\Godot\app_userdata\SpatialLab - Windward`. Keep a copy before experimenting. A bad primary file opens a protected view using the previous backup if possible. Restore a known good file with the game closed, or use the deliberate fresh start after copying any saves you want to keep.
+
+## Movement and presentation
 
 In **F3 → Movement speed**, change **Normal · WASD** for ordinary movement. **Slow walk · Alt** applies while you hold Alt with a movement key. The panel shows the active mode and measured speed in m/s. Changes apply immediately. Save keeps them for the next launch.
 
-Run diagonally across the courtyard. **F2** shows the projected root's frame-to-frame motion on the logical canvas. **F3** lets you toggle interpolation and obstacle prediction independently. Keep the camera still and travel at constant speed for a meaningful comparison. Adjust the five animation multipliers separately from speed. The default normal stride is 12% faster and slow walking is 5.5% faster. Run, sprint and crouch retain their previous rates.
+Run diagonally across the courtyard. **F2** shows the projected root's frame-to-frame motion on the logical canvas. **F3** lets you toggle interpolation and obstacle prediction independently. Keep the camera still and travel at constant speed for a meaningful comparison. Adjust the five animation multipliers separately from speed. Normal playback defaults to 1.0× and slow walking to 1.055×. Run, sprint and crouch retain their previous rates.
 
-Click while moving or jumping. The [action layer](ActionLayer.cs) winds up, turns the chest, extends one fist and guards with the other. One follow-up can be buffered at a time. The pose releases automatically. There are no hits or damage.
+Click while moving or jumping. The [action layer](ActionLayer.cs) winds up, turns the chest, extends one fist and guards with the other. One follow-up can be buffered at a time. The pose releases automatically. An aimed strike can damage editable pieces.
 
 Use **F6** on the trail or inside the workshop. Try Original, Vibrant, Soft natural, Stylized depth (default) and Indirect lighting. Adjustments create a custom look. **F7** temporarily shows the PW.0A lighting and materials. **Tab** keeps the comparison active with the panel hidden. Select Original from the menu to keep it after closing. Esc, F6 and Done resume the game. Save to one of three slots in `user://atmosphere.cfg` to persist a look. The last saved slot loads on launch. Loading a different slot previews it until you save. The measured interval includes rendering and any frame cap. Allow the sample to settle after changes.
 
@@ -44,7 +77,7 @@ Use **F6** on the trail or inside the workshop. Try Original, Vibrant, Soft natu
 
 Settings live in `user://trail.cfg`. Default camera arm 3.05 m, pivot 1.53 m, right offset 0.215 m, pitch 7.5° down, vertical FOV 55°, zoom 1.5–5 m. Look 0.135/0.115 degrees per pixel, pitch −58° to 72°, inversion and recentering off. Follow rates 32/15 per second and obstruction recovery 6. Dynamic framing adds up to 15% distance and 2.75° pitch. [Orbit](Orbit.cs) sweeps a 17 cm sphere from inside the capsule, anticipates lateral obstructions and fades the player at close range. A low exit can hold the camera down until the arm clears.
 
-[Motor](Motor.cs) uses a 90 Hz CharacterBody3D with 0.32 m radius and 1.82/1.43 m standing/crouching heights. Speeds 1.4 / 3.5 / 5.5 / 7.5 / 1.5 m/s for walk, normal, run, sprint and crouch. Acceleration 29, braking 37 and gravity 18 m/s². Turn rate 17 per second. Jump 6.1 m/s with 105 ms grace and 140 ms input buffer. Step assist 0.22 m, snap 0.32 m, slope limit 46°. Headroom query gates standing.
+[Motor](Motor.cs) uses a 90 Hz CharacterBody3D with 0.32 m radius and 1.82/1.43 m standing/crouching heights. Speeds 1.3 / 2.0 / 5.5 / 7.5 / 1.5 m/s for walk, normal, run, sprint and crouch. Acceleration 29, braking 37 and gravity 18 m/s². Turn rate 17 per second. Jump 6.1 m/s with 105 ms grace and 140 ms input buffer. Step assist 0.22 m, snap 0.32 m, slope limit 46°. Headroom query gates standing.
 
 ## Character and world
 
@@ -52,7 +85,7 @@ The supplied [Y Bot](Scout) imported with 65 Mixamo bones, two skinned surfaces,
 
 Moved the five original FBXs and their import descriptors from tmp/Mobiles/y_bot. The alternate X Bot, the separately textured Ch36 mesh with different bone prefix, remaining clips and historical prefab files remain in tmp/Mobiles. Those prefab references belong to an older application. No licence or attribution file was found in the supplied set. Confirm rights before external distribution. The two supplied screenshots informed framing only.
 
-One metre per unit, +Y up, initial forward −Z. The sandbox's workshop, pump house, cellar, open court and raised perimeter informed a new human-scale layout. [Landscape](Landscape.cs), [Village](Village.cs) and [Orchard](Orchard.cs) build deterministic visual batches, physical solids and a separate half-metre Spatial.Core.Next occupancy publication. The planting pass uses the latter to reject structural overlap. It covers static axis-aligned building boxes, with separate exclusion areas for open interiors. It is not a full physics proxy. Godot handles terrain, ramps, collisions and shadows. Scenery, water and the beacon are illustrative. No construction, environmental solver, swimming or saved world state yet.
+One metre per unit, +Y up, initial forward −Z. The sandbox's workshop, pump house, cellar, open court and raised perimeter informed a new human-scale layout. [Landscape](Landscape.cs), [Village](Village.cs) and [Orchard](Orchard.cs) build deterministic visual batches, physical solids and a separate half-metre Spatial.Core.Next occupancy publication. The planting pass uses the latter to reject structural overlap. It covers static axis-aligned building boxes, with separate exclusion areas for open interiors. It is not a full physics proxy. Godot handles terrain, ramps, collisions and shadows. Scenery, water and the beacon are illustrative. Editable construction has its own independent occupancy publication and world file. Environmental simulation and swimming remain deferred.
 
 ## Rendered verification
 
@@ -80,4 +113,4 @@ Godot 4.7.2 .NET Debug on Windows, Ryzen 7 7800X3D and RTX 4070 Ti SUPER. Forwar
 
 No measured managed collections or GC pauses. No sustained physics bottleneck evident. GPU costs were not isolated. The paced camera arm reached 1.28 m, with a largest recorded change of 0.34 m between samples. Fast corners can still contract abruptly. Initial renders exposed a flooded basement, interior tree, close-camera snaps and unreleased clip imports. The corrected route passed the checks for transitions, jump, overhead clearance, settings, free flight, step assist, recentering, slopes and recovery. Fresh-cache launch and repeated shutdown worked. Debug, ExportDebug, ExportRelease and the existing Viewer build passed. No packaged game export was tested.
 
-**Human review remains important.** Try the workshop turn at varying speeds, orbit against a corner and assess mouse sensitivity, stride and camera comfort over a longer session. Next proposed milestone is PW.0B, modular building edits and basic edit persistence.
+**Human review remains important.** Try the workshop turn at varying speeds, orbit against a corner and assess mouse sensitivity, stride and camera comfort over a longer session. PW.0A and PW.0A.1 were accepted after human playtesting. The historical automated routes retain their original speeds for reproducibility.
