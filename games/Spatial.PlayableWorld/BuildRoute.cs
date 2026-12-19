@@ -18,6 +18,9 @@ public partial class Island
             if(scenario==null)
             {
                 scenario=(mode switch{
+                    "buildSurveyPaced" or "buildSurveyUnlimited"=>SurveyMetrics(),
+                    "buildSurveyChecks"=>SurveyChecks(),
+                    "buildSurvey"=>SurveyTrail(),"buildSurveyRestore"=>SurveyRestore(),
                     "buildTour"=>Tour(),"buildRestore"=>Restored(),"buildScale"=>ScaleCases(),
                     "buildStairs"=>StairTrial(),"buildVillage"=>VillageTrial(),_=>Benchmarks()
                 }).GetEnumerator();
