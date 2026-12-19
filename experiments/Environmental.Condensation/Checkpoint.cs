@@ -150,6 +150,7 @@ static partial class Transit
         switch(args[1])
         {
             case "pipe":Pipes();break;
+            case "room":RoomsTest();break;
             default:throw new ArgumentException(args[1]);
         }
     }

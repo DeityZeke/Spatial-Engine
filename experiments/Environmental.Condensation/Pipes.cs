@@ -84,6 +84,14 @@ static partial class Transit
                     expected[i]=Shift(control,Sign(i)>0);
                     Close(continuous.Move(Sign(i)*10,0),expected[i],"native oracle");
                     continuous.Audit();Close(continuous.Marker,control.Sum(),"native resident");
+                    int at=0;
+                    for(int r=0;r<continuous.Count;r++)
+                    {
+                        var segment=continuous[r];
+                        for(int j=0;j<segment.Litres;j++)
+                            Require(control[at++]==segment.Fraction,"ordered position");
+                    }
+                    Require(at==control.Length,"native coverage");
                 }
                 int First(double[] values,double target)
                 {
@@ -117,6 +125,7 @@ static partial class Transit
                         x=next;checks++;
                     }
                     Restart(image);
+                    var saved=(double[])x.Clone();
                     for(int i=0;i<expected.Length;i++)
                     {
                         if(i>0&&schedule=="Cycles"&&i%7==0||i==40&&schedule is "Pause" or "Return")
@@ -137,6 +146,7 @@ static partial class Transit
                             trace.WriteLine($"{fill},{schedule},{form},{Time(i)},{actual[i]/10},{expected[i]/10},{discharged},{resident}");
                     }
                     var old=new double[1000];image.Restore(old);
+                    Require(saved.AsSpan().SequenceEqual(old),"pipe snapshot alias");
                     Close(old.Sum(),total,"immutable snapshot");
                     int front=First(actual,1e-8),p01=First(actual,Max(1e-8,.01*total));
                     bool Near(int a,int b)=>a<0||b<0?a==b:Abs(a-b)<=1;
