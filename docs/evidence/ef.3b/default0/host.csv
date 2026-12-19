@@ -1,0 +1,2 @@
+runtime,os,arch,cpus,serverGC,latency,tiering,pgo,worker
+.NET 11.0.1,Microsoft Windows 10.0.19045,X64,16,False,Interactive,host,host,0

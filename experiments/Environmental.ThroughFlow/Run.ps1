@@ -23,3 +23,5 @@ try {
     $env:DOTNET_TieredCompilation=$t
     $env:DOTNET_TieredPGO=$p
 }
+& "$PSScriptRoot/Verify.ps1" -Root $Root -Summary
+& "$PSScriptRoot/Dashboard.ps1" -Root $Root
