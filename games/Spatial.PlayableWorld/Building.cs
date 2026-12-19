@@ -48,12 +48,25 @@ internal sealed partial class Building
     public Action<Change>? Refresh{get;set;}
     public Building(Landscape? terrain)=>land=terrain; // null only in isolated, flat synthetic tests
     public float Ground(Vector3 point)=>land==null?0:Landscape.SurfaceY(point);
-    public float BaseY(Piece p)
+    (float Low,float High) Footprint(Piece p)
     {
-        float high=float.NegativeInfinity;
+        float low=float.PositiveInfinity,high=float.NegativeInfinity;
+        var pose=p.Pose;
         for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
-            high=Max(high,Ground(p.Pose*new Vector3(x,0,z)));
-        return high+.18f;
+        {
+            float ground=Ground(pose*new Vector3(x*Width(p.Kind)*.5f,0,z));
+            if(!float.IsFinite(ground))return (float.NaN,float.NaN);
+            low=Min(low,ground);high=Max(high,ground);
+        }
+        return (low,high);
+    }
+    public float BaseY(Piece p)=>Footprint(p).High+(p.Kind==Foundation?.18f:0);
+    bool TerrainRoot(Piece p)
+    {
+        if(p.Kind==Foundation)return true; // checked during placement and load
+        if(!FloorPanel(p.Kind))return false;
+        var (low,high)=Footprint(p);
+        return high-low<=.362f&&Abs(p.P.Y-high)<=.001f;
     }
     static Vector3I Bucket(Vector3 p)=>new(FloorToInt(p.X/3),FloorToInt(p.Y/3),FloorToInt(p.Z/3));
     public void Nearby(Vector3 p,float radius,List<Member> result)
@@ -123,9 +136,19 @@ internal sealed partial class Building
     }
 
     static bool Pair(Piece a,Piece b)=>a.Leaf&&b.Kind==InsertKind(a.Kind)&&Match(a with{Kind=b.Kind},b);
+    // A partition may end on the centreline of a plain bay. Only the end
+    // stud and the end of its header can intersect the receiving wall.
+    static bool Tee(Piece end,Piece receiver)
+    {
+        if(end.Y!=receiver.Y||Abs(end.Angle-receiver.Angle)%1800!=900)return false;
+        var local=receiver.Pose.AffineInverse()*end.P;
+        if(Abs(local.X)>.82f)return false;
+        if(end.Kind==Stud&&receiver.Kind==InfillPanel)return Abs(local.Z)<.003f;
+        return end.Kind==Beam&&receiver.Kind==Beam&&Abs(Abs(local.Z)-1)<.003f;
+    }
     static bool Joint(Piece a,Piece b)
     {
-        if(Pair(a,b)||Pair(b,a))return true;
+        if(Pair(a,b)||Pair(b,a)||Tee(a,b)||Tee(b,a))return true;
         if(a.Kind==Roof&&b.Kind==Roof&&a.Y==b.Y&&Math.Abs(a.Angle-b.Angle)==1800&&
             (a.Pose*(Forward*2)).DistanceTo(b.Pose*(Forward*2))<.01f)return true;
         if(a.Kind==Roof&&b.Kind==Gable||a.Kind==Gable&&b.Kind==Roof)
@@ -175,11 +198,13 @@ internal sealed partial class Building
         }
         if(p.Kind==Foundation)
         {
-            for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
-            {
-                float gap=p.P.Y-Ground(p.Pose*new Vector3(x,0,z));
-                if(!(gap is >=.025f and <=.542f))return "Foundation needs ground under all corners";
-            }
+            var (low,high)=Footprint(p);
+            if(!(p.P.Y-high>=.025f&&p.P.Y-low<=.542f))return "Foundation needs ground under all corners";
+        }
+        else if(FloorPanel(p.Kind))
+        {
+            var (_,high)=Footprint(p);
+            if(!(high<=p.P.Y+.018f))return "Ground rises through the floor";
         }
         else foreach(var box in m.Parts)
         {
@@ -199,10 +224,10 @@ internal sealed partial class Building
     }
 
     static bool Carries(Part k)=>Deck(k)||Upright(k)||Bar(k)||k is HalfWall or NarrowWall or Roof or Stairs;
-    static bool Supports(Member m,List<Member> neighbors,HashSet<int>? grounded=null)
+    bool Supports(Member m,List<Member> neighbors,HashSet<int>? grounded=null)
     {
         Piece p=m.Data;
-        if(p.Kind==Foundation)return true;
+        if(TerrainRoot(p))return true;
         int frame=0;
         foreach(var n in neighbors)
         {
@@ -222,6 +247,7 @@ internal sealed partial class Building
             }
             if(!Carries(q.Kind)||!m.Touches(n,.014f))continue;
             if(Deck(p.Kind)&&Deck(q.Kind))return true;
+            if(Deck(p.Kind)&&q.Kind==Stairs&&Abs(m.Bounds.End.Y-n.Bounds.End.Y)<.014f)return true;
             if(p.Kind==Ridge&&q.Kind!=Roof)continue;
             if(Upright(p.Kind)&&q.Kind==Roof)continue;
             if(n.Bounds.End.Y<=m.Bounds.Position.Y+.05f||Bar(p.Kind)&&Bar(q.Kind)||
@@ -230,6 +256,7 @@ internal sealed partial class Building
         return false;
     }
     static string Missing(Part k)=>Infill(k)||k==Brace?"Needs two 2.4 m posts and a header":
+        FloorPanel(k)?"Rest the floor on gentle terrain or connect it to a support":
         k is Door or Shutter?"Aim at a matching frame":"Needs a grounded support";
     public string Preview(Piece[] batch,Vector3? feet)
     {

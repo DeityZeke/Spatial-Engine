@@ -13,7 +13,7 @@ internal sealed partial class Building
     public bool Dirty{get;private set;}
 
     // Check only the contact islands beside the cut. A closed cycle cannot
-    // bootstrap itself. Foundations terminate the search and need no other owner.
+    // bootstrap itself. Pieces grounded directly on terrain terminate the search.
     static bool Adjacent(Member a,Member b)=>a.Touches(b,.014f)||Pair(a.Data,b.Data)||Pair(b.Data,a.Data)||
         (a.Data.Kind==Brace||b.Data.Kind==Brace)&&a.Data.P.DistanceTo(b.Data.P)<3;
     bool Grounded(IEnumerable<Member> subset)
@@ -21,7 +21,7 @@ internal sealed partial class Building
         HashSet<int> ok=[];
         List<Member> pending=[];
         foreach(var m in subset)
-            if(m.Data.Kind==Foundation)ok.Add(m.Data.Id);
+            if(TerrainRoot(m.Data))ok.Add(m.Data.Id);
             else pending.Add(m);
         while(pending.Count>0)
         {
@@ -49,7 +49,7 @@ internal sealed partial class Building
                 if(!island.Contains(n)&&Adjacent(m,n))
                 {
                     island.Add(n);
-                    if(n.Data.Kind!=Foundation)queue.Enqueue(n);
+                    if(!TerrainRoot(n.Data))queue.Enqueue(n);
                 }
         }
         return Grounded(island);

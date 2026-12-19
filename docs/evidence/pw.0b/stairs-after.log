@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+Stairs Slow walk up=True peakMm=10.34 reverseMm=0.00 air=0 interiorMm=7.26..10.34 n=235 end=(7.3, 2.9626808, 8.192835)
+Stairs Slow walk up=False peakMm=13.69 reverseMm=1.07 air=0 interiorMm=5.47..13.69 n=231 end=(7.3, 0.18248953, 12.957314)
+Stairs Normal up=True peakMm=17.45 reverseMm=0.00 air=0 interiorMm=11.46..15.57 n=151 end=(7.3, 2.9623535, 8.194224)
+Stairs Normal up=False peakMm=17.01 reverseMm=0.00 air=0 interiorMm=13.62..17.01 n=150 end=(7.3, 0.1824678, 12.965892)
+Stairs Run up=True peakMm=42.74 reverseMm=2.11 air=0 interiorMm=29.74..42.74 n=55 end=(7.3, 2.9625418, 8.181822)
+Stairs Run up=False peakMm=43.91 reverseMm=0.27 air=0 interiorMm=41.06..43.91 n=55 end=(7.3, 0.18251368, 12.993035)
+Stairs Sprint up=True peakMm=57.96 reverseMm=0.00 air=0 interiorMm=53.24..57.96 n=40 end=(7.3, 2.9610639, 8.127136)
+Stairs Sprint up=False peakMm=60.07 reverseMm=1.55 air=0 interiorMm=56.57..60.07 n=40 end=(7.3, 0.18168518, 12.965563)
+buildStairs PASS

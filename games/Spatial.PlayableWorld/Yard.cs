@@ -12,6 +12,23 @@ internal sealed class Yard(Node3D root)
     readonly Dictionary<(Part,Stock),ArrayMesh> meshes=[];
     readonly Dictionary<int,StaticBody3D> bodies=[];
     readonly Dictionary<Vector3,BoxShape3D> shapes=[];
+    // Treads stay in the visual mesh and spatial records. Give the capsule
+    // one walkable face ending exactly at the landing, with open space below.
+    static ConvexPolygonShape3D StairRamp()
+    {
+        List<Vector3> points=[];
+        foreach(float x in new[]{-StairWidth/2,StairWidth/2})
+        {
+            points.Add(new(x,0,0));
+            points.Add(new(x,0,-StairRun/15));
+            points.Add(new(x,StairRise-.19f,-StairRun));
+            points.Add(new(x,StairRise,-StairRun));
+            // Finish on the final tread before the adjoining floor's vertical lip.
+            points.Add(new(x,StairRise,-StairRun+.14f));
+        }
+        return new(){Points=points.ToArray()};
+    }
+    ConvexPolygonShape3D? ramp;
     readonly Dictionary<ulong,int> targets=[];
     readonly StandardMaterial3D paint=new(){VertexColorUseAsAlbedo=true,VertexColorIsSrgb=true,Roughness=.78f};
     readonly StandardMaterial3D metal=new(){VertexColorUseAsAlbedo=true,VertexColorIsSrgb=true,Roughness=.34f,Metallic=.65f};
@@ -125,7 +142,8 @@ internal sealed class Yard(Node3D root)
         {
             long start=GetTimestamp();
             var body=new StaticBody3D{Transform=p.Pose};
-            foreach(var box in Boxes(p.Kind,p.Open))
+            if(p.Kind==Stairs)body.AddChild(new CollisionShape3D{Shape=ramp??=StairRamp()});
+            else foreach(var box in Boxes(p.Kind,p.Open))
             {
                 if(!shapes.TryGetValue(box.Size,out var shape))shapes[box.Size]=shape=new(){Size=box.Size};
                 body.AddChild(new CollisionShape3D{Transform=box.Pose,Shape=shape});

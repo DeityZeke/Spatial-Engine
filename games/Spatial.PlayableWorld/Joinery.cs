@@ -27,7 +27,7 @@ internal sealed class Joinery
     {
         Page=page;Slot=slot;Kind=Pages[Page][Slot];Reset();
     }
-    public void Reset(){Turn=0;Trim=Zero;prior=null;cycle=false;}
+    public void Reset(){Turn=0;Trim=Zero;prior=null;cycle=locked=false;}
     public static Vector3 Align(Vector3 point,int mm,Piece? origin)
     {
         if(mm==0)return point;
@@ -47,6 +47,7 @@ internal sealed class Joinery
     readonly List<(float Score,Piece Part)> sites=[];
     Piece? prior;
     bool cycle,locked;
+    Vector3 lockedAt;
     public void Cycle()=>cycle=true;
     public bool Joined=>prior!=null;
     public int Candidates=>sites.Count;
@@ -55,23 +56,26 @@ internal sealed class Joinery
     public Piece Find(Building world,Vector3 point,Vector3 eye,Vector3 dir,Vector3 feet)
     {
         sites.Clear();
+        if(locked&&lockedAt.DistanceTo(point)>.2f)locked=false;
         var grid=Align(point,Spacing[Grid],Origin);
         int angle=(Origin?.Angle??0)+Turn;
         var raw=Piece.At(Kind,grid,angle,Material);
-        if(Kind==Foundation)
+        if(Kind==Foundation||FloorPanel(Kind)&&Abs(point.Y-world.Ground(point))<.025f)
         {
             float y=world.BaseY(raw);
             raw=raw with{Y=float.IsFinite(y)?RoundToInt(y*1000):0};
         }
         float reach=eye.DistanceTo(point);
         bool socket=Kind is Door or Shutter||Infill(Kind)||Kind==Brace;
-        void Offer(Piece slot,Vector3 focus)
+        void Offer(Piece slot,Vector3 focus,bool surface=false)
         {
             var d=focus-eye;
             float along=d.Dot(dir);
             if(along<0||along>reach+1.35f||slot.P.DistanceTo(feet)>8.1f)return;
             float miss=(d-dir*along).Length();
-            float score=Min(miss+.085f*Abs(reach-along),point.DistanceTo(focus));
+            // A deliberate hit on the walking surface beats a nearby edge
+            // projected onto the same ray, especially at a shallow angle.
+            float score=surface?point.DistanceTo(focus)-2:Min(miss+.085f*Abs(reach-along),point.DistanceTo(focus));
             if(score>(socket?1.85f:1.32f))return;
             var p=Stabilize(slot with{Stock=Material,Angle=PosMod(slot.Angle+Turn,3600)});
             for(int i=0;i<sites.Count;i++)if(sites[i].Part==p)
@@ -110,6 +114,9 @@ internal sealed class Joinery
             if(Deck(q.Kind))
             {
                 float half=Width(q.Kind)/2;
+                if((Direct(Kind)||Upright(Kind)||Kind is HalfWall or NarrowWall or Fence or Rail or Stairs)
+                    &&SurfaceSite(q,point,top,half) is {} site)
+                    Offer(site,site.P,true);
                 for(int j=0;j<4;j++)
                 {
                     var side=q with{Angle=PosMod(q.Angle+j*900,3600)};
@@ -117,7 +124,8 @@ internal sealed class Joinery
                     var edge=side.Offset(Kind,0,top,depth);
                     if(Deck(Kind))
                     {
-                        if((Kind==Foundation)!=(q.Kind==Foundation))continue;
+                        if((Kind==Foundation&&q.Kind!=Foundation&&!FloorPanel(q.Kind))||
+                            (q.Kind==Foundation&&Kind==Ceiling))continue;
                         var next=side.Offset(Kind,0,top-Height(Kind),depth+(Turn%1800==0?1:Width(Kind)/2));
                         Offer(next,edge.P);Offer(next,next.P);
                     }
@@ -165,19 +173,50 @@ internal sealed class Joinery
             }
             if(Infill(q.Kind)&&Direct(Kind)){At(-2,0,0);At(2,0,0);}
             if(q.Kind==Roof&&Kind==Ridge)At(0,1.16f,-2);
-            if(q.Kind==Stairs&&Deck(Kind)&&Kind!=Foundation)At(0,2.6f,-4);
+            if(q.Kind==Stairs&&Deck(Kind)&&Kind!=Foundation)At(0,StairRise-Height(Kind),-StairRun-1);
         }
         sites.Sort(static(a,b)=>a.Score!=b.Score?a.Score.CompareTo(b.Score):a.Part.Angle.CompareTo(b.Part.Angle));
         if(sites.Count>0)
         {
             int i=0;
             if(prior is {} old)
-                for(int j=0;j<sites.Count;j++)if(sites[j].Part==old&&(locked||sites[j].Score<sites[0].Score+.16f)){i=j;break;}
-            if(cycle){i=(i+1)%sites.Count;locked=true;}
+                for(int j=0;j<sites.Count;j++)if(sites[j].Part==old&&(locked||sites[j].Score<sites[0].Score+Min(.16f,Spacing[Grid]*.00035f))){i=j;break;}
+            if(cycle){i=(i+1)%sites.Count;locked=true;lockedAt=point;}
             raw=sites[i].Part;prior=raw;
         }
         else {prior=null;locked=false;}
         cycle=false;Marker=raw.P;
         return Piece.At(Kind,raw.P+raw.Axis*Trim,raw.Angle,Material);
+    }
+
+    Piece? SurfaceSite(Piece tile,Vector3 point,float top,float half)
+    {
+        var hit=tile.Pose.AffineInverse()*point;
+        if(Abs(hit.Y-top)>.022f||Abs(hit.X)>half+.002f||Abs(hit.Z)>1.002f)return null;
+        float spacing=Spacing[Grid]/1000f;
+        float SnapAxis(float v,float extent)
+        {
+            if(spacing==0)return v;
+            // Retain both the centre and edges even for a grid wider than this tile.
+            float line=Round(v/spacing)*spacing;
+            return Abs(Abs(v)-extent)<Abs(v-line)?Sign(v)*extent:Clamp(line,-extent,extent);
+        }
+        if(Kind==Stairs)
+        {
+            // A tile can have been added from any of its four edges. Keep the
+            // heading stable across adjacent tiles and rotate the lanes with R.
+            int basis=Origin is {} seed&&seed.Angle%900==tile.Angle%900?seed.Angle:tile.Angle%900;
+            var heading=tile with{Angle=PosMod(basis+Turn,3600)};
+            var local=heading.Pose.AffineInverse()*point;
+            bool cross=(heading.Angle-tile.Angle)%1800!=0;
+            float width=cross?1:half;
+            float lane=Max(0,width-StairWidth/2-.11f); // clear a stud and its trim
+            float x=lane>0&&Abs(local.X)>lane/2?Sign(local.X)*lane:0;
+            float z=SnapAxis(local.Z,cross?half:1);
+            return heading.Offset(Stairs,x,top,z,-Turn);
+        }
+        float u=SnapAxis(hit.X,half),v=SnapAxis(hit.Z,1);
+        int face=Abs(u)>Abs(v)?(u>0?900:2700):(v<0?1800:0);
+        return tile.Offset(Kind,u,top,v,face);
     }
 }

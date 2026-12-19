@@ -56,6 +56,7 @@ internal readonly record struct Solid(Transform3D Pose,Vector3 Size)
 }
 internal static class Kit
 {
+    public const float StairRun=3f,StairRise=2.78f,StairWidth=1.18f;
     public static readonly StockSpec[] Materials=[
         new("Timber","c88548","734129",.6f,50,1,1,"Insulating","Light"),
         new("Stone","a2a5a4","545d68",2.3f,130,0,3,"High thermal mass","Compression"),
@@ -70,10 +71,11 @@ internal static class Kit
     public static bool Infill(Part k)=>k is InfillPanel or DoorFrame or WindowFrame;
     public static bool Upright(Part k)=>k is Stud or Post or ShortPost;
     public static bool Bar(Part k)=>k is Beam or LongBeam or ShortBeam;
-    public static bool Deck(Part k)=>k is Foundation or FloorTile or HalfFloor or Ceiling;
+    public static bool FloorPanel(Part k)=>k is FloorTile or HalfFloor;
+    public static bool Deck(Part k)=>k is Foundation or Ceiling||FloorPanel(k);
     public static float Width(Part k)=>k switch{ShortBeam or NarrowWall or HalfFloor=>1,LongBeam=>4,_=>2};
     public static float Height(Part k)=>k switch{Stud=>2.4f,Post=>2,ShortPost or Roof=>1,Beam or LongBeam or ShortBeam=>.2f,
-        Foundation=>0,FloorTile or Ceiling or HalfFloor=>.18f,Stairs=>2.78f,NarrowWall=>2.6f,HalfWall=>1.3f,_=>2.4f};
+        Foundation=>0,FloorTile or Ceiling or HalfFloor=>.18f,Stairs=>StairRise,NarrowWall=>2.6f,HalfWall=>1.3f,_=>2.4f};
     public static Transform3D Hinge(Part k,float fraction)
     {
         float x=k==Door?-.52f:-.6f;
@@ -111,7 +113,7 @@ internal static class Kit
                 for(int i=0;i<10;i++)Box(0,.05f+i*.1f,0,3.8f-i*.4f,.1f,.12f);
                 break;
             case Stairs:
-                for(int i=0;i<15;i++)Box(0,(i+1)*2.78f/15-.095f,-(i+.5f)*.2f,1.18f,.19f,.2f);
+                for(int i=0;i<15;i++)Box(0,(i+1)*StairRise/15-.095f,-(i+.5f)*(StairRun/15),StairWidth,.19f,StairRun/15);
                 break;
             case Fence:case Rail:
                 float height=k==Rail?.92f:1.28f;

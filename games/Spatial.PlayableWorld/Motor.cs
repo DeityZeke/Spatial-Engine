@@ -24,6 +24,7 @@ internal sealed class Motor
     public float Facing {get;private set;}
     public Vector3 Position=>Body.GlobalPosition;
     float coyote,queue,ungrounded,previousYaw;
+    readonly KinematicCollision3D lip=new();
     Vector3 previous;
     readonly Node3D visual=new(){Name="PresentedScout"};
     public Vector3 Presented=>visual.GlobalPosition;
@@ -98,7 +99,7 @@ internal sealed class Motor
         {
             var motion=planar*dt;
             var pose=Body.GlobalTransform;
-            if(Body.TestMove(pose,motion)&&!Body.TestMove(pose,Up*t.Step)
+            if(Body.TestMove(pose,motion,lip)&&lip.GetNormal().Y<Cos(Body.FloorMaxAngle)&&!Body.TestMove(pose,Up*t.Step)
                 &&!Body.TestMove(pose.Translated(Up*t.Step),motion))
             {
                 Body.GlobalPosition+=Up*t.Step;

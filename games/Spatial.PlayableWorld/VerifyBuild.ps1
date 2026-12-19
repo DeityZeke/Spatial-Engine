@@ -30,6 +30,7 @@ try{
     Invoke-BuilderCheck buildChecks checks '--headless --fixed-fps 60'
     Invoke-BuilderCheck buildTour tour '--fixed-fps 60'
     Invoke-BuilderCheck buildRestore tour '--fixed-fps 60'
+    Invoke-BuilderCheck buildStairs stairs '--fixed-fps 90'
     if($Timing){
         Invoke-BuilderCheck buildScale scale '--headless --fixed-fps 60'
         Invoke-BuilderCheck buildPaced paced '--max-fps 60'

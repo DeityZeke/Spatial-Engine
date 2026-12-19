@@ -98,6 +98,7 @@ public partial class Island
         var rise=hillside.BaseY(slope);
         Need(rise>.18f,"uneven trial");
         Accept(hillside.Place(slope with{Y=Mathf.RoundToInt(rise*1000)}));
+        SurfaceChecks(file);
         var deep=new Building(null);
         for(int i=0;i<97;i++)Accept(deep.Place(Tile(Foundation,x:i*3)));
         for(int i=0;i<96;i++)Accept(deep.History(true,Zero));
@@ -116,5 +117,54 @@ public partial class Island
         Press(Key.B);Press(Key.F10);Need(b.World.Pieces.Count==1,"reset first press");
         Press(Key.F10);Need(b.World.Pieces.Count==0&&Building.Load(Path.Combine(output,"exercise.bin"),island).Pieces.Count==0,"confirmed reset");
         GD.Print("BUILD CHECKS PASS");
+    }
+
+    void SurfaceChecks(string file)
+    {
+        static Piece AimDown(Joinery tool,Building w,Vector3 p)=>
+            tool.Find(w,p,p+Vector3.Up*4,Vector3.Down,p+Back*3);
+        foreach(var kind in new[]{Foundation,FloorTile})
+        foreach(int angle in new[]{0,237})
+        foreach(float offset in new[]{-.5f,0,.5f})
+        {
+            Building w=new(null);
+            var tile=Piece.At(kind,new(-6,kind==Foundation?.18f:0,-8),angle);
+            Accept(w.Place(tile));
+            var top=tile.P+Vector3.Up*Kit.Height(kind);
+            var target=top+tile.Axis.Z*offset;
+            var tool=new Joinery{Kind=Wall,Origin=tile};
+            var wall=AimDown(tool,w,target);
+            Need(tool.Joined&&wall.P.DistanceTo(target)<.002f,"partition grid");
+            // The partition must still fit after both perpendicular outer bays.
+            foreach(int side in new[]{-1,1})
+                Accept(w.Place(tile.Offset(Wall,side,Kit.Height(kind),0,side*900)));
+            Accept(w.Place(wall));
+            Need(w.Remove(1)!="","support removal");
+            w.Save(file);
+            Need(Building.Load(file,null).Pieces.Count==w.Pieces.Count,"partition reload");
+        }
+        foreach(var kind in new[]{FloorTile,HalfFloor})
+        {
+            Building terrain=new(island);
+            var point=new Vector3(8,0,21);point.Y=terrain.Ground(point);
+            var floor=AimDown(new(){Kind=kind},terrain,point);
+            Accept(terrain.Place(floor));terrain.Save(file);
+            Need(Building.Load(file,island).Pieces[1].Data.P==floor.P,"slope reload");
+            Need(new Building(null).Place(Piece.At(kind,new(0,.1f,0)))!="","floating floor");
+        }
+        foreach(int turn in new[]{0,900,1800,2700})
+        {
+            Building w=new(null);
+            var tile=Piece.At(Foundation,new(0,.18f,0),237);
+            Accept(w.Place(tile));
+            Joinery tool=new(){Kind=Stairs,Origin=tile,Turn=turn};
+            var axis=(tile with{Angle=tile.Angle+turn}).Axis;
+            foreach(int side in new[]{-1,0,1})
+            {
+                var stairs=AimDown(tool,w,tile.P+axis.X*(side*.55f));
+                Need(stairs.P.DistanceTo(tile.P+axis.X*(side*.3f))<.002f&&stairs.Angle==237+turn,"stair lanes");
+                Accept(w.Preview(w.Plan(stairs,Framing.Optional),null));
+            }
+        }
     }
 }

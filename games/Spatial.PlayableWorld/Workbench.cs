@@ -154,7 +154,7 @@ internal sealed class Workbench
             if(button.ButtonIndex!=MouseButton.Left)return false;
             if(Reason!=""||previous==null){Tell(Reason!=""?Reason:"Aim at a surface");return true;}
             string why=World.Place(Proposed,Tool.Mode,motor.Position);
-            if(why==""&&Proposed.Kind==Foundation)Tool.Origin??=Proposed;
+            if(why==""&&(Proposed.Kind==Foundation||FloorPanel(Proposed.Kind)))Tool.Origin??=Proposed;
             Result(why,"Built   ·   "+Title(Proposed.Kind));return true;
         }
         if(ev is not InputEventKey{Pressed:true,Echo:false} e)return false;

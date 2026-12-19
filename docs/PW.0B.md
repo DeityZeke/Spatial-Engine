@@ -55,6 +55,14 @@ The local binary format starts with WNDB, version 1, next ID and count (16 bytes
 
 Dirty saves run synchronously every six active seconds and at normal shutdown. F9 forces a write. A temporary sibling is flushed and replaces the primary with a .bak fallback. Missing files seed the cottage. Invalid primary data protects the original, attempts the backup and blocks ordinary edits. A confirmed F10 reset copies the prior primary to a timestamped archive and writes an empty world. Check both primary and backup before resetting a damaged save. The loader validates bounds, lengths, identities, poses, intersections and grounded support. There is no checksum or cross-version migration yet.
 
+## Placement and stair follow-up
+
+After playtesting, the tile surface itself supplies wall, post and stair sites. Aimed floor positions take priority over projected edge centres. Q still cycles alternatives. Moving the aim more than 20 cm releases that selection. A perpendicular partition can join the body of a plain panel and its header. Openings retain collision checks. Stair centres can shift 30 cm either way across a 2 m tile, leaving 11 cm from the stair edge to the wall centreline.
+
+Full and half floors can now root directly on terrain within 1 mm of the highest of nine footprint samples over at most 362 mm of relief. Adjacent floor and foundation tops snap flush. Terrain roots count during placement, support removal and reload. Elevated floors still require a valid path. Saves retain version 1.
+
+Visible steps, edit checks and occupancy keep the tread geometry. Player and camera collision use a single walkable ramp with a 14 cm flat exit. The motor only applies step assist to steep contacts. In the [90 Hz traversal check](../games/Spatial.PlayableWorld/StairTrial.cs), maximum normal ascent motion fell from 220 mm to 17.45 mm per tick. Normal descent fell from 44.44 to 17.01 mm. Ground contact held throughout all eight passes at default movement and slope settings. Individual boot contact remains approximate. [Before](evidence/pw.0b/stairs-before.log) · [After](evidence/pw.0b/stairs-after.log) · [Wall placement](evidence/pw.0b/wall-stairs.png). The original performance table below predates these changes.
+
 ## Performance
 
 One short development run per mode on Windows, Godot 4.7.2 .NET Forward+ Vulkan, RTX 4070 Ti SUPER, VSync off. Figures are median / p95 / p99 milliseconds between process callbacks. The 60 cap uses 180 measured frames per condition, uncapped uses 500. Each scenario settles for at least a second. The empty island and cottage share a camera. The 122-piece view deliberately changes visible demand. [1080p capped](evidence/pw.0b/buildHD.log) · [720p capped](evidence/pw.0b/buildPaced.log) · [720p uncapped](evidence/pw.0b/buildUnlimited.log).

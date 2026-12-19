@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+Stairs run=False up=True peakMm=220.00 reverseMm=13.38 air=105 interiorMm=-13.33..220.00 n=114 end=(7.3, 2.9628012, 8.179163)
+Stairs run=False up=False peakMm=44.44 reverseMm=0.04 air=104 interiorMm=-0.00..44.44 n=109 end=(7.3, 0.18178807, 12.959288)
+Stairs run=True up=True peakMm=220.00 reverseMm=17.78 air=103 interiorMm=-17.78..220.00 n=119 end=(7.3, 2.962585, 8.151612)
+Stairs run=True up=False peakMm=106.67 reverseMm=0.00 air=49 interiorMm=-0.00..82.22 n=39 end=(7.3, 0.18249807, 12.957145)
+buildStairs PASS

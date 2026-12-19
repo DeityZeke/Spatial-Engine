@@ -18,7 +18,8 @@ public partial class Island
             if(scenario==null)
             {
                 scenario=(mode switch{
-                    "buildTour"=>Tour(),"buildRestore"=>Restored(),"buildScale"=>ScaleCases(),_=>Benchmarks()
+                    "buildTour"=>Tour(),"buildRestore"=>Restored(),"buildScale"=>ScaleCases(),
+                    "buildStairs"=>StairTrial(),_=>Benchmarks()
                 }).GetEnumerator();
                 if(film)System.IO.Directory.CreateDirectory(output+"/frames");
             }

@@ -44,6 +44,10 @@ At spawn, turn right and walk around the near end of the fence. The clear meadow
 
 For manual framing, **Tab** to the frame kit. Place two **1** posts 2 m apart, aim at their tops for a **2** header, then aim between them for **3** infill, **4** door frame or **5** window frame. Use **6** to add a brace. Direct placement shares those same parts.
 
+**Interior walls and stairs.** Aim at the top of a floor or foundation. Walls and posts follow the tile's grid, including the centre and 0.5 m offsets at the default setting. Rotate with **R**. A partition can meet a plain wall between its corner posts. For stairs, aim at the floor toward the left or right of the run to tuck them beside a wall, or aim down the middle to centre them. The side positions leave clearance for timber trim. Turn off object snapping with **V** for independent positioning.
+
+Full and half floors can sit directly on gentle terrain. Their top matches a neighbouring foundation on level ground. They rest on the highest sampled point, so the downhill edge can show a gap. Use foundations for a deeper base.
+
 | Key | Action in Build |
 |---|---|
 | B, right click, Esc | Leave Build. Outside Build, B enters and left click punches |
