@@ -23,6 +23,8 @@ internal sealed class FieldGuide
     readonly ScrollContainer scroll=new();
     readonly HBoxContainer buttons=new();
     readonly Label status=new();
+    readonly Label movement=new();
+    readonly HSlider slowSpeed,normalSpeed;
     public bool Editing=>panel.Visible&&scroll.Visible;
     public bool Showing=>panel.Visible;
     public bool Diagnostics {get=>stats.Visible;set=>stats.Visible=value;}
@@ -49,6 +51,7 @@ internal sealed class FieldGuide
         stack.AddThemeConstantOverride("separation",12);
         stack.AddChild(new Label{Text="W I N D W A R D    /    0 A . 1",Modulate=Gold});
         title.AddThemeFontSizeOverride("font_size",26);stack.AddChild(title);
+        movement.Modulate=Mint;stack.AddChild(movement);
         stack.AddChild(guide);
         guide.Text="WASD       Move relative to camera\nMouse      Look around\nWheel       Zoom\nHome        Reset camera\n\nAlt             Slow walk\nShift          Run\nShift + W   Hold 0.8 s to sprint\nSpace       Jump\nCtrl            Crouch\nLeft click   Punch / chain\n\nF1              Field guide\nF2              Diagnostics\nF3              Live tuning\nF4              Free flight / return\nF5              Return to trailhead\nF6              Rendering & atmosphere\nEsc            Pause / resume\n\nFlight         WASD · E up · Q down\n                  Shift for fast flight\n\nWorkshop cellar\nGo inside, turn left and follow the\nsteps beside the west wall.";
         stack.AddChild(scroll);
@@ -72,17 +75,18 @@ internal sealed class FieldGuide
         Toggle("Speed framing",nameof(Tune.Dynamic));
         Toggle("Interpolate character and camera",nameof(Tune.Interpolate));
         Toggle("Predict lateral obstructions",nameof(Tune.Anticipate));
+        Section("MOVEMENT SPEED   /   m/s");
+        normalSpeed=Slider("Normal · WASD",nameof(Tune.Normal),1,6,.1f);
+        slowSpeed=Slider("Slow walk · Alt",nameof(Tune.Walk),.5f,3,.1f);
+        Slider("Run · Shift",nameof(Tune.Run),2,9,.1f);
+        Slider("Sprint · Shift+W",nameof(Tune.Sprint),3,12,.1f);
         Section("ANIMATION   /   PLAYBACK MULTIPLIER");
-        Slider("Slow walk",nameof(Tune.WalkRate),.75f,1.4f,.005f);
-        Slider("Normal",nameof(Tune.NormalRate),.75f,1.4f);
+        Slider("Normal · WASD",nameof(Tune.NormalRate),.75f,1.4f);
+        Slider("Slow walk · Alt",nameof(Tune.WalkRate),.75f,1.4f,.005f);
         Slider("Run",nameof(Tune.RunRate),.75f,1.4f);
         Slider("Sprint",nameof(Tune.SprintRate),.75f,1.4f);
         Slider("Crouch",nameof(Tune.SneakRate),.75f,1.4f);
-        Section("MOVEMENT");
-        Slider("Walk",nameof(Tune.Walk),.5f,3,.1f);
-        Slider("Normal",nameof(Tune.Normal),1,6,.1f);
-        Slider("Run",nameof(Tune.Run),2,9,.1f);
-        Slider("Sprint",nameof(Tune.Sprint),3,12,.1f);
+        Section("MOVEMENT RESPONSE");
         Slider("Acceleration",nameof(Tune.Accel),5,60,1);
         Slider("Braking",nameof(Tune.Brake),5,70,1);
         Slider("Turning",nameof(Tune.Turn),3,36,1);
@@ -111,7 +115,7 @@ internal sealed class FieldGuide
     {
         content.AddChild(new Label{Text=name,Modulate=Mint,CustomMinimumSize=new(0,34)});
     }
-    void Slider(string label,string key,float min,float max,float step=.01f)
+    HSlider Slider(string label,string key,float min,float max,float step=.01f)
     {
         var field=typeof(Tune).GetField(key)!;
         var line=new HBoxContainer{CustomMinimumSize=new(0,34)};
@@ -128,6 +132,7 @@ internal sealed class FieldGuide
         }
         bar.ValueChanged+=v=>{Set(v);if(key==nameof(Tune.Pitch))home();};
         sync.Add(()=>{bar.SetValueNoSignal((float)field.GetValue(tune)!);Set(bar.Value);});
+        return bar;
     }
     void Toggle(string label,string key)
     {
@@ -157,6 +162,11 @@ internal sealed class FieldGuide
         }
         status.Text="Loaded local settings";
     }
+    public void TestSpeeds(float normal,float walk)
+    {
+        normalSpeed.Value=normal;
+        slowSpeed.Value=walk;
+    }
     public void TestSettings()
     {
         tune.Run=6.3f;tune.Invert=true;tune.NormalRate=1.19f;Save();
@@ -170,12 +180,13 @@ internal sealed class FieldGuide
         panel.Visible=page!=""&&(!Showing||title.Text!=page);
         title.Text=page;
         bool editing=page=="Live tuning";
-        guide.Visible=!editing;scroll.Visible=buttons.Visible=status.Visible=editing;
+        guide.Visible=!editing;movement.Visible=scroll.Visible=buttons.Visible=status.Visible=editing;
         if(editing)Refresh();
         Input.MouseMode=Showing?Input.MouseModeEnum.Visible:Input.MouseModeEnum.Captured;
     }
     public void Update(Motor m,Orbit o)
     {
+        if(Editing)movement.Text=o.Free?"Free flight · F4 to return after closing":$"{m.Gait}    ·    {m.Pace:F2} m/s";
         if(!Diagnostics)return;
         var foot=o.Camera.UnprojectPosition(m.Presented);
         float height=(foot.Y-o.Camera.UnprojectPosition(m.Presented+Vector3.Up*1.8f).Y)

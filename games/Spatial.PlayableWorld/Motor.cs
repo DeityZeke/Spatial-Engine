@@ -20,6 +20,7 @@ internal sealed class Motor
     public readonly Outfitter Scout;
     public bool Low {get;private set;}
     public float Pace {get;private set;}
+    public string Gait {get;private set;}="Normal";
     public float Facing {get;private set;}
     public Vector3 Position=>Body.GlobalPosition;
     float coyote,queue,ungrounded,previousYaw;
@@ -76,7 +77,11 @@ internal sealed class Motor
         Body.FloorMaxAngle=DegToRad(t.Slope);
         Body.FloorSnapLength=t.Snap;
         var direction=new Vector3(action.Axis.X,0,action.Axis.Y).Rotated(Up,yaw);
-        float limit=Low?1.5f:action.Walk?t.Walk:action.Sprint?t.Sprint:action.Run?t.Run:t.Normal;
+        var (gait,limit,cadence)=Low?("Crouch",1.5f,t.SneakRate):
+            action.Walk?("Slow walk",t.Walk,t.WalkRate):
+            action.Sprint?("Sprint",t.Sprint,t.SprintRate):
+            action.Run?("Run",t.Run,t.RunRate):("Normal",t.Normal,t.NormalRate);
+        Gait=gait;
         var v=Body.Velocity;
         var planar=new Vector3(v.X,0,v.Z);
         planar=planar.MoveToward(direction*limit,(direction.IsZeroApprox()?t.Brake:t.Accel)*dt*(grounded?1:.44f));
@@ -105,7 +110,6 @@ internal sealed class Motor
         var actual=Body.GetRealVelocity();
         Pace=new Vector2(actual.X,actual.Z).Length();
         // Ignore short downward ground gaps, never interrupt takeoff with a run pose.
-        float cadence=Low?t.SneakRate:action.Walk?t.WalkRate:action.Sprint?t.SprintRate:action.Run?t.RunRate:t.NormalRate;
         Scout.Animate(Pace,rise,Body.IsOnFloor()||rise<=0&&ungrounded<.055f,Low,cadence);
     }
 }

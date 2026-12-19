@@ -114,7 +114,7 @@ public partial class Island : Node3D
         var axis=Axis();
         runTime=fast&&axis.Y<-.4f?runTime+(float)delta:0;
         Drive drive=new(axis,Input.IsActionPressed(Slow),fast,runTime>.8f,jumping,Input.IsActionPressed(Low));
-        if(mode=="checks")drive=Checks();
+        if(mode=="checks")drive=Checks(drive);
         else if(mode=="looks"){tick++;drive=default;}
         else if(mode=="motion"||mode=="actions")drive=PolishDrive();
         else if(mode!="")drive=Exercise();

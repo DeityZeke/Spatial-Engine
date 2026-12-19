@@ -32,6 +32,8 @@ Follow the path straight into the workshop. Turn left before the stair rail and 
 
 ## Try the new controls
 
+In **F3 → Movement speed**, change **Normal · WASD** for ordinary movement. **Slow walk · Alt** applies while you hold Alt with a movement key. The panel shows the active mode and measured speed in m/s. Changes apply immediately. Save keeps them for the next launch.
+
 Run diagonally across the courtyard. **F2** shows the projected root's frame-to-frame motion on the logical canvas. **F3** lets you toggle interpolation and obstacle prediction independently. Keep the camera still and travel at constant speed for a meaningful comparison. Adjust the five animation multipliers separately from speed. The default normal stride is 12% faster and slow walking is 5.5% faster. Run, sprint and crouch retain their previous rates.
 
 Click while moving or jumping. The [action layer](ActionLayer.cs) winds up, turns the chest, extends one fist and guards with the other. One follow-up can be buffered at a time. The pose releases automatically. There are no hits or damage.

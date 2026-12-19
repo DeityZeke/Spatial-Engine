@@ -20,7 +20,8 @@ public partial class Island
     int lastShot=-1;
     static int Tick(float time)=>RoundToInt(time*90);
 
-    Drive Checks()
+    float speedStart;
+    Drive Checks(Drive live)
     {
         tick++;
         void KeyPress(Key key)
@@ -71,6 +72,40 @@ public partial class Island
             tune.Recenter=false;
             Check(motor.Position.DistanceTo(Motor.Spawn)<.1f,"fall recovery");
             KeyPress(Key.F5);Check(motor.Position==Motor.Spawn,"reset");
+            KeyPress(Key.F3);
+            SetKey(Key.W,true);
+        }
+        // Exercise the actual slider signals and physical key bindings. Leave W
+        // held while changing the speeds, then measure one second after settling.
+        static void SetKey(Key key,bool pressed)
+        {
+            using var ev=new InputEventKey{PhysicalKeycode=key,Keycode=key,Pressed=pressed};
+            Input.ParseInputEvent(ev);
+            Input.FlushBufferedEvents();
+        }
+        if(tick>=570&&tick<1170)
+        {
+            int trial=(tick-570)/120,frame=(tick-570)%120;
+            if(frame==0)
+            {
+                if(trial==2)SetKey(Key.Alt,true);
+                if(trial==4)SetKey(Key.Alt,false);
+                guide.TestSpeeds(trial==4?2:3.5f,trial%2==0?.5f:3);
+            }
+            if(frame==29)speedStart=motor.Position.Z;
+            if(frame==119)
+            {
+                float distance=speedStart-motor.Position.Z;
+                float expected=trial switch {0 or 1=>3.5f,2=>.5f,3=>3,_=>2};
+                GD.Print($"F3 trial {trial} {motor.Gait} normal={tune.Normal:F1} walk={tune.Walk:F1} distance={distance:F3} m in 1 s");
+                Check(Abs(distance-expected)<.01f,"live speed");
+            }
+            return live;
+        }
+        if(tick==1170)
+        {
+            SetKey(Key.W,false);
+            KeyPress(Key.F3);
             GD.Print("Controls, settings, pump house, steps, east slope and recovery checked");
             GetTree().Quit();
         }
