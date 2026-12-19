@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Environmental.ThroughFlow/Cases.cs;../Environmental.ThroughFlow/Projection.cs;../Environmental.ThroughFlow/Replay.cs" />
+    <Compile Include="../Environmental.Grouping/World.cs;../Environmental.Grouping/Group.cs;../Environmental.Grouping/Topology.cs" />
+    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+    <Compile Include="../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs" />
+    <Compile Include="../Environmental.Convergence/Schedules.cs;../Environmental.Convergence/Solve.cs" />
+  </ItemGroup>
+</Project>
