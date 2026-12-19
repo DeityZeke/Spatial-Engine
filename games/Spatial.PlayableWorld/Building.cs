@@ -1,0 +1,244 @@
+using Godot;
+using Spatial.Next;
+using static Godot.Vector3;
+using static Godot.Mathf;
+using static Windward.Part;
+using static Windward.Kit;
+using static System.Diagnostics.Stopwatch;
+
+namespace Windward;
+
+internal sealed class Member
+{
+    public readonly Piece Data;
+    public readonly Solid[] Parts;
+    public readonly Aabb Bounds;
+    public Member(Piece p)
+    {
+        Data=p;
+        var t=p.Pose;
+        var local=Boxes(p.Kind,p.Open);
+        Parts=new Solid[local.Length];
+        for(int i=0;i<local.Length;i++)
+        {
+            Parts[i]=local[i].World(t);
+            Bounds=i==0?Parts[i].Bounds:Bounds.Merge(Parts[i].Bounds);
+        }
+    }
+    public bool Touches(Member other,float tolerance)
+    {
+        if(!Bounds.Grow(tolerance).Intersects(other.Bounds))return false;
+        foreach(var a in Parts)foreach(var b in other.Parts)if(a.Overlaps(b,tolerance))return true;
+        return false;
+    }
+}
+
+internal readonly record struct Change(Piece[] Before,Piece[] After);
+internal sealed partial class Building
+{
+    public readonly Dictionary<int,Member> Pieces=[];
+    readonly Dictionary<Vector3I,List<Member>> local=[];
+    readonly Dictionary<GridPoint,int> counts=[];
+    readonly OccupancyWorld spatial=new();
+    readonly Landscape? land;
+    public OccupancyView Observation=>spatial.Acquire();
+    public int Cells=>counts.Count;
+    public long PublicationTicks,Revision;
+    public int NextId=1;
+    public Action<Change>? Refresh{get;set;}
+    public Building(Landscape? terrain)=>land=terrain; // null only in isolated, flat synthetic tests
+    public float Ground(Vector3 point)=>land==null?0:Landscape.SurfaceY(point);
+    public float BaseY(Piece p)
+    {
+        float high=float.NegativeInfinity;
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
+            high=Max(high,Ground(p.Pose*new Vector3(x,0,z)));
+        return high+.18f;
+    }
+    static Vector3I Bucket(Vector3 p)=>new(FloorToInt(p.X/3),FloorToInt(p.Y/3),FloorToInt(p.Z/3));
+    public void Nearby(Vector3 p,float radius,List<Member> result)
+    {
+        result.Clear();
+        var lo=Bucket(p-One*radius);var hi=Bucket(p+One*radius);
+        for(int x=lo.X;x<=hi.X;x++)for(int y=lo.Y;y<=hi.Y;y++)for(int z=lo.Z;z<=hi.Z;z++)
+            if(local.TryGetValue(new(x,y,z),out var list))
+                foreach(var m in list)if(m.Data.P.DistanceSquaredTo(p)<=radius*radius)result.Add(m);
+    }
+    void Insert(Member m)
+    {
+        Pieces.Add(m.Data.Id,m);
+        var key=Bucket(m.Data.P);
+        if(!local.TryGetValue(key,out var list))local.Add(key,list=[]);
+        list.Add(m);
+    }
+    Member Erase(int id)
+    {
+        var m=Pieces[id];Pieces.Remove(id);
+        var key=Bucket(m.Data.P);
+        local[key].Remove(m);
+        if(local[key].Count==0)local.Remove(key);
+        return m;
+    }
+    void Occupy(Member m,int delta)
+    {
+        // Conservative 50 cm discovery cells. Count every contributing box so
+        // removing one owner or changing a hinge cannot erase another owner.
+        foreach(var b in m.Parts)
+        {
+            var lo=(Vector3I)(b.Bounds.Position*2+One*.0001f).Floor();
+            var hi=(Vector3I)(b.Bounds.End*2-One*.0001f).Ceil();
+            for(int x=lo.X;x<hi.X;x++)for(int y=lo.Y;y<hi.Y;y++)for(int z=lo.Z;z<hi.Z;z++)
+            {
+                var key=new GridPoint(x,y,z);
+                int n=counts.GetValueOrDefault(key)+delta;
+                if(n==0){counts.Remove(key);spatial.Set(key,PointOccupancy.Empty);}
+                else
+                {
+                    counts[key]=n;
+                    if(n==1&&delta>0)spatial.Set(key,PointOccupancy.Occupied);
+                }
+            }
+        }
+    }
+    public static bool Match(Piece p,Piece q,bool angle=true)=>p.Kind==q.Kind&&
+        (!angle||p.Angle==q.Angle)&&p.P.DistanceSquaredTo(q.P)<.003f*.003f;
+    public static Part InsertKind(Part k)=>k==Door?DoorFrame:WindowFrame;
+    public static Part Filling(Part k)=>k switch{Doorway=>DoorFrame,WindowBay=>WindowFrame,Wall=>InfillPanel,_=>k};
+    readonly List<Member> around=[];
+    public Piece[] Plan(Piece p,Framing mode)
+    {
+        int id=NextId;
+        if(!Direct(p.Kind))return [p with{Id=id}];
+        Nearby(p.P,3,around);
+        List<Piece> batch=[];
+        void Add(Piece part,bool angle)
+        {
+            foreach(var m in around)if(Match(m.Data,part,angle))return;
+            if(mode!=Framing.Required)batch.Add(part with{Id=id++});
+        }
+        Add(p.Offset(Stud,-1,0,0),false);Add(p.Offset(Stud,1,0,0),false);
+        Add(p.Offset(Beam,0,2.4f,0),true);
+        batch.Add(p with{Kind=Filling(p.Kind),Id=id});
+        return batch.ToArray();
+    }
+
+    static bool Pair(Piece a,Piece b)=>a.Leaf&&b.Kind==InsertKind(a.Kind)&&Match(a with{Kind=b.Kind},b);
+    static bool Joint(Piece a,Piece b)
+    {
+        if(Pair(a,b)||Pair(b,a))return true;
+        if(a.Kind==Roof&&b.Kind==Roof&&a.Y==b.Y&&Math.Abs(a.Angle-b.Angle)==1800&&
+            (a.Pose*(Forward*2)).DistanceTo(b.Pose*(Forward*2))<.01f)return true;
+        if(a.Kind==Roof&&b.Kind==Gable||a.Kind==Gable&&b.Kind==Roof)
+        {
+            var slope=a.Kind==Roof?a:b;
+            var end=a.Kind==Gable?a:b;
+            var delta=slope.Pose.AffineInverse()*end.P;
+            return Abs(Abs(delta.X)-1)<.01f&&Abs(delta.Z+2)<.01f&&Abs(delta.Y)<.01f&&
+                Abs(a.Angle-b.Angle)%1800==900;
+        }
+        if(Bar(a.Kind)&&Bar(b.Kind)&&a.Y==b.Y&&a.Angle%1800!=b.Angle%1800)
+        {
+            foreach(int x in new[]{-1,1})foreach(int y in new[]{-1,1})
+                if((a.Pose*(Right*x*Width(a.Kind)/2)).DistanceTo(b.Pose*(Right*y*Width(b.Kind)/2))<.01f)return true;
+        }
+        if(a.Kind==Brace||b.Kind==Brace)
+        {
+            var other=a.Kind==Brace?b:a;
+            return other.Kind==Stud||other.Kind==Beam||other.Kind==InfillPanel;
+        }
+        return false;
+    }
+
+    public static bool HitsPlayer(Member m,Vector3? feet)
+    {
+        if(feet is not {} p)return false;
+        var body=new Solid(new(Basis.Identity,p+Up*.93f),new(.63f,1.79f,.63f));
+        foreach(var box in m.Parts)if(box.Overlaps(body))return true;
+        return false;
+    }
+    string Space(Member m,Vector3? feet)
+    {
+        var p=m.Data;
+        if(HitsPlayer(m,feet))return "Step clear of the piece";
+        if(land!=null)
+        {
+            if(m.Bounds.Intersects(new Aabb(Motor.Spawn-new Vector3(.5f,.6f,.5f),new(1,2.7f,1))))return "Keep the trailhead clear";
+            foreach(var b in land.Obstacles)
+                if(m.Bounds.Intersects(b.Bounds))foreach(var a in m.Parts)
+                    if(a.Overlaps(b,-.006f))return "Blocked by island scenery";
+            if(m.Bounds.End.Y>36)return "Above build limit";
+        }
+        if(p.Kind==Foundation)
+        {
+            for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
+            {
+                float gap=p.P.Y-Ground(p.Pose*new Vector3(x,0,z));
+                if(!(gap is >=.025f and <=.542f))return "Foundation needs ground under all corners";
+            }
+        }
+        else foreach(var box in m.Parts)
+        {
+            var bounds=box.Bounds;
+            for(int i=0;i<4;i++)
+            {
+                var corner=bounds.Position+new Vector3(i%2*bounds.Size.X,0,i/2*bounds.Size.Z);
+                if(!(Ground(corner)<=corner.Y+.018f))return "Outside buildable terrain";
+            }
+        }
+        foreach(var n in around)
+        {
+            if(Match(n.Data,p))return "Already built here";
+            if(m.Touches(n,-.006f)&&!Joint(n.Data,p))return "Overlaps "+Title(n.Data.Kind);
+        }
+        return "";
+    }
+
+    static bool Carries(Part k)=>Deck(k)||Upright(k)||Bar(k)||k is HalfWall or NarrowWall or Roof or Stairs;
+    static bool Supports(Member m,List<Member> neighbors,HashSet<int>? grounded=null)
+    {
+        Piece p=m.Data;
+        if(p.Kind==Foundation)return true;
+        int frame=0;
+        foreach(var n in neighbors)
+        {
+            var q=n.Data;
+            if(q.Id==p.Id||grounded!=null&&!grounded.Contains(q.Id))continue;
+            if(p.Leaf){if(Pair(p,q))return true;continue;}
+            if(Infill(p.Kind)||p.Kind==Brace)
+            {
+                if(q.Kind==Stud)
+                {
+                    if(Match(q,p.Offset(Stud,-1,0,0),false))frame|=1;
+                    if(Match(q,p.Offset(Stud,1,0,0),false))frame|=2;
+                }
+                if(q.Kind==Beam&&Match(q,p.Offset(Beam,0,2.4f,0),false)&&q.Angle%1800==p.Angle%1800)frame|=4;
+                if(frame==7)return true;
+                continue;
+            }
+            if(!Carries(q.Kind)||!m.Touches(n,.014f))continue;
+            if(Deck(p.Kind)&&Deck(q.Kind))return true;
+            if(p.Kind==Ridge&&q.Kind!=Roof)continue;
+            if(Upright(p.Kind)&&q.Kind==Roof)continue;
+            if(n.Bounds.End.Y<=m.Bounds.Position.Y+.05f||Bar(p.Kind)&&Bar(q.Kind)||
+                p.Kind==Roof&&q.Kind==Roof||p.Kind==Stairs&&Deck(q.Kind))return true;
+        }
+        return false;
+    }
+    static string Missing(Part k)=>Infill(k)||k==Brace?"Needs two 2.4 m posts and a header":
+        k is Door or Shutter?"Aim at a matching frame":"Needs a grounded support";
+    public string Preview(Piece[] batch,Vector3? feet)
+    {
+        // Validate the same ordered assembly without changing any live index.
+        List<Member> staged=[];
+        foreach(var p in batch)
+        {
+            var m=new Member(p);
+            Nearby(p.P,9,around);around.AddRange(staged);
+            string why=Space(m,feet);
+            if(why!="")return why;
+            if(!Supports(m,around))return Missing(p.Kind);
+            staged.Add(m);
+        }
+        return "";
+    }
+}

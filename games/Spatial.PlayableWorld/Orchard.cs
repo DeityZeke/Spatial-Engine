@@ -7,13 +7,13 @@ internal sealed partial class Landscape
 {
     void Wilds()
     {
-        foreach(var p in new Vector2[]{new(-15,7),new(-3,7),new(-16,-3),new(1,-11),new(1,-2),new(16,1),new(-4,16),new(6,12),new(-17,17)})
+        foreach(var p in new Vector2[]{new(-15,7),new(-3,7),new(-16,-3),new(1,-11),new(1,-2),new(16,1),new(-4,16),new(15,14),new(-17,17)})
             Tree(p.X,p.Y,R(.93f,1.19f),false);
         for(int i=0;i<220;i++)
         {
             float x=R(-39,39),z=R(-39,39);
             float d=Coast(x,z);
-            if((x> -18&&x< -1&&z> -18&&z<0)||(x>4&&x<16&&z> -17&&z< -4)||d<18||d>38||PathDistance(x,z)<2.7f||Built(x,z)||Abs(x-21)+Abs(z+20)<6)continue;
+            if((x> -18&&x< -1&&z> -18&&z<0)||(x>4&&x<16&&z> -17&&z< -4)||(x>2&&x<15&&z>7&&z<19)||d<18||d>38||PathDistance(x,z)<2.7f||Built(x,z)||Abs(x-21)+Abs(z+20)<6)continue;
             if(i%4==0)
             {
                 float r=R(.6f,2.35f);
@@ -29,6 +29,7 @@ internal sealed partial class Landscape
             float x=R(-38,38),z=R(-38,38);
             if(Coast(x,z)>36||Built(x,z)||x>=-15&&x<=-3&&z>=-15&&z<=-3||x>=6&&x<=14&&z>=-14&&z<=-7)continue;
             var p=new Vector3(x,H(x,z)-.03f,z);
+            if(x>2&&x<14&&z>7&&z<18||x>5&&x<11&&z> -5&&z<1)continue;
             if(PathDistance(x,z)<1.69f)
             {
                 if(i%4==0)Rock(p,new(.105f,.07f,.09f),"af956d",4);

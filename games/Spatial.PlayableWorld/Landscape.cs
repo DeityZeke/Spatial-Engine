@@ -123,8 +123,15 @@ internal sealed partial class Landscape
         "228fa2"=>Finish.Water,"90d8cc" or "51b8ba"=>Finish.Glints,
         _=>Finish.Timber
     };
+    public readonly List<Solid> Obstacles=[];
     void Shape(Shape3D shape,Vector3 p,Basis basis)
-        =>solids.AddChild(new CollisionShape3D{Shape=shape,Transform=new(basis,p)});
+    {
+        solids.AddChild(new CollisionShape3D{Shape=shape,Transform=new(basis,p)});
+        var size=shape switch{
+            BoxShape3D b=>b.Size,CylinderShape3D c=>new Vector3(c.Radius*2,c.Height,c.Radius*2),
+            SphereShape3D s=>One*s.Radius*2,_=>Zero};
+        if(size!=Zero)Obstacles.Add(new(new(basis,p),size));
+    }
 
     // Centre and full dimensions. Keep observation cells separate from collision.
     void Box(Vector3 p,Vector3 size,string color,bool solid=false,float roll=0,float pitch=0,float yaw=0)
@@ -204,6 +211,16 @@ internal sealed partial class Landscape
             SmoothStep(15,27,-x)*2.5f+SmoothStep(19,32,z)*1.3f;
         float y=hills*(1+.12f*Sin(x*.42f)*Sin(z*.54f));
         return Lerp(y,-3,SmoothStep(35,44,d));
+    }
+    // Same two triangles as Ground, including the cellar cutout.
+    public static float SurfaceY(Vector3 p)
+    {
+        int x=FloorToInt(p.X),z=FloorToInt(p.Z);
+        if(Abs(x)>40||Abs(z)>40||Coast(p.X,p.Z)>35||x is >=-14 and <-10&&z is >=-14 and <-6)
+            return float.NaN;
+        float u=p.X-x,v=p.Z-z;
+        return H(x,z)*(1-Max(u,v))+H(x+1,z+1)*Min(u,v)+
+            (u>v?H(x+1,z)*(u-v):H(x,z+1)*(v-u));
     }
     static float PathDistance(float x,float z)=>Min(Abs(x+9-.9f*Sin(Max(0,z)*.39f)),
         Min(Abs(z-5-1.1f*Sin(x*.32f)),Abs(x-10)*.9f+Max(0,z-6)));
