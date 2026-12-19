@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EF.4B · Workshop connections</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1825;color:#f3f6fa;font:16px/1.5 system-ui}
+main{max-width:1050px;margin:4vh auto;padding:0 22px}h1{font:500 clamp(28px,5vw,48px) Georgia;margin:10px 0}
+small{letter-spacing:.15em;color:#8ac9df}p{color:#bfd0df;max-width:85ch}
+form{display:flex;gap:24px;flex-wrap:wrap;align-items:center}select{color:white;background:#21384c;font:inherit;border:1px solid #6b8699;border-radius:6px;padding:7px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+article{padding:18px;border:1px solid #42586a;border-radius:14px;background:#122435}
+h2{font-size:18px;margin:0}svg{width:100%;display:block}text{fill:#f4f9ff;font:14px system-ui}
+.room{stroke:#e5f3fb;fill:#21384c;stroke-width:1.6}.air{stroke:#7ad7ff}.water{stroke:#4895ff}.heat{stroke:#fea54c}.light{stroke:#f8db5b}
+path,line{stroke-width:4;fill:none} .off{opacity:.28;stroke-dasharray:5 6} .minor{font-size:12px;fill:#bccee1}
+output{display:block;min-height:56px}strong{color:#7ad7ff} @media(max-width:760px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<small>SPATIALLAB &nbsp; / &nbsp; EF.4B</small>
+<h1>One opening, several permissions</h1>
+<p>Compare a retained view with a staged workshop edit. Arrows show permitted paths. Dashed paths are blocked. The drawing illustrates structural metadata and makes no prediction of flow or travel time.</p>
+<form>
+<label>Door <select id="door"><option value="0">Closed</option><option value=".35">35% open</option><option value="1">Open</option><option value="new">Replaced</option></select></label>
+<label><input id="shutter" type="checkbox"> Open shutter</label>
+<label><input id="pipe" type="checkbox" checked> Disconnect drain</label>
+</form>
+<section><article><h2>Retained publication</h2><div id="held"></div></article>
+<article><h2>Current publication</h2><div id="current" aria-live="polite"></div></article></section>
+<p><strong>Air</strong> uses two opposing routes on D1. Smoke can follow the upper route. Water uses the sill. At 35% the consumer must still check which heights are clear. Replacing the door creates D2 with no inherited paths.</p>
+<p>The closed glass keeps <b style="color:#fea54c">heat</b> and <b style="color:#f8db5b">light</b> permissions. The <b style="color:#4895ff">pipe</b> is a separate volume. Its drain can disconnect without changing supply. The external owner retains the example's 1,000 L independently of the two registry views.</p>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+function draw(target,door,shutter,disconnected){
+ const replacement=door==='new', shut=door==='0', muted=shut||replacement?' off':'';
+ const name=replacement?'D2 · unbound':shut?'D1 · closed':door==='1'?'D1 · open':'D1 · 35%';
+ target.innerHTML=`<svg viewBox="0 0 430 310" role="img" aria-label="Workshop rooms, shared door, glass, external atmosphere, pipe and reservoir">
+ <rect class="room" x="12" y="20" width="152" height="43" rx="7"/><text x="39" y="47">Atmosphere</text>
+ <path class="heat" d="M46 63v49"/><path class="light" d="M65 63v49"/><path class="air${shutter?'':' off'}" d="M84 63v49"/>
+ <text x="100" y="93" class="minor">glass</text>
+ <rect class="room" x="12" y="112" width="134" height="95" rx="7"/><text x="34" y="152">Workshop</text>
+ <text x="34" y="174" class="minor">west</text><rect class="room" x="284" y="112" width="134" height="95" rx="7"/>
+ <text x="301" y="152">Workroom</text><text x="301" y="174" class="minor">east</text>
+ <text text-anchor="middle" x="215" y="120">${name}</text>
+ ${replacement?'':`<path class="air${muted}" d="M146 145H283m-10 -7l10 7 -10 7M284 171H147m10 -7l-10 7 10 7"/>
+ <path class="water${muted}" d="M146 192H284"/>`}
+ <path class="water${disconnected?' off':''}" d="M79 207v63h76"/>
+ <rect class="room" x="155" y="247" width="100" height="46" rx="7"/><text x="191" y="275">Pipe</text>
+ <path class="water" d="M255 270h55"/><rect class="room" x="310" y="247" width="108" height="46" rx="7"/>
+ <text x="330" y="275">Reservoir</text>
+ <text x="96" y="230" class="minor">${disconnected?'drain disconnected':'drain connected'}</text></svg>
+ <output>${name}. ${shutter?'Shutter open':'Shutter closed'}. ${disconnected?'Supply only.':'Both pipe ends connected.'}</output>`;
+}
+function render(){draw(get('current'),get('door').value,get('shutter').checked,get('pipe').checked)}
+draw(get('held'),'1',false,false);render();document.querySelector('form').addEventListener('change',render);
+</script></html>

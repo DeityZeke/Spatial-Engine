@@ -4,7 +4,7 @@
 
 19 December 2026 · **[PW.0B.1](../docs/PW.0B.1.md) implemented for review** in 08c16d9. The [starting settlement](../docs/evidence/pw.0b.1/harbour.png) is now ordinary construction. Preserve the independent game direction in Design Reference 1.22. No voxel project or scaffolding until the first environmental bridge and separate approval.
 
-19 December 2026 · **[EF.4A](../docs/EF.4A.md) implemented for review.** Proceeded from EF.3C to the optional shared foundation. EF.3D remains conditional. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No solver migration or bridge yet.
+19 December 2026 · **[EF.4B](../docs/EF.4B.md) implemented for review.** EF.4A accepted. EF.3D remains conditional. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No solver migration or bridge yet.
 
 ## PlayableWorld
 
@@ -19,6 +19,8 @@ Construction authority e22b6b0, gameplay 71fd21f, rendered verification fc96673.
 Keep the 90 Hz motor independent of the interpolated model, yaw and camera anchor. Avoid applying a second interpolation pass. F2 reports root motion, F3 separates cadence from movement. Left click outside Build layers alternating punches on locomotion. F6 freezes the view for lighting edits. F7 temporarily restores the original look. Tab hides the panel. Three local slots live in atmosphere.cfg separately from trail.cfg. Verify.ps1 -Polish retains historical speeds for timed route controls. PW.0F spatial lighting and environmental solver work remain separate.
 
 ## Environmental foundation
+
+[EF.4B workshop](../examples/Spatial.Volumes.Sample/Workshop.cs) · [Quick start](../examples/Spatial.Volumes.Sample/QuickStart.cs) · [Diagram](../docs/evidence/ef.4b/workshop.html) · [Performance](../docs/EF.4B-performance.md). Library d179411, measurement revision 111aa58, final checks bca1d7f. Keep scoped port and link IDs distinct from bare world-local volume numbers. Requery adjacency to detect replacements. Closure, disconnection and removal differ. Retain external state and history separately. Format 2 imports volume-only EF.4A JSON. All 188 groups, Next lanes, public integration, Release builds and standalone client passed. At 16,384 volumes the two-link query used zero measured allocations, but a door publication copied 16,383 rows and allocated about 1.97 MB. Preserve the first timing set and corrected warm-up separately.
 
 [EF.4A client](../examples/Spatial.Volumes.Sample/Program.cs) · [Volume registry](../src/Spatial.Volumes/VolumeRegistry.cs) · [Checks](../tests/Spatial.Tests/VolumeTests.cs). Roadmap 03686b1, implementation 665ca03. Spatial.Volumes references only Spatial.Objects. One writer, immutable metadata views, world-local IDs from the edit sequence, independently revised structure and memberships, external payload ownership and explicit restore. Preserve the revision even in empty saves. Signed half-open bounds give unordered physical overlap with deterministic ID output. Discovery is linear. No solver or consumer cache attaches automatically. Release build, 181/181 groups, Next checks, public integration and the 20-panel sample passed.
 
@@ -58,7 +60,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Next proposed checkpoint is EF.4B connections, ports and channel-specific connectivity. Preserve the EF.4A volume lifetime and independent piece contracts. Hold observation preparation for EF.4C, groups and feedback for EF.4D, combined integration for EF.4E. Reserve EF.3D for demonstrated remaining consumer costs with global verification. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Keep the following spatial pilot as a separate option.
+Next proposed checkpoint is EF.4C for direct and independently prepared observations, pending authorization. Then propose PW × EF Bridge.0 for authored volumes and openings, EF.4D for groups and feedback, EF.4E for combined integration and PW × EF Bridge.1 for interactive behaviour. Reserve EF.3D for demonstrated remaining consumer costs with global verification. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

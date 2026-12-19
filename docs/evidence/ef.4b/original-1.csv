@@ -1,0 +1,14 @@
+fixture,volumes,links,degree,channels,operation,history,repeats,ns,allocatedBytes,gen0,copiedRecords,logicalBytes,extraHistoryBytes,checksum
+boxes,1,0,0,0,firstBuild,0,1,4051800.00,848.00,0,0,0,0,1
+boxes,1,0,0,0,registerPublish,0,1000,197.60,568.00,0,1,0,0,1000
+boxes,1,0,0,0,query,0,100000,7.41,0.00,0,0,0,0,50000
+boxes,16,0,0,0,registerPublish,0,1000,832.70,3616.00,0,16,0,0,16000
+boxes,16,0,0,0,query,0,100000,16.85,0.00,0,0,0,0,400000
+boxes,100,0,0,0,registerPublish,0,500,5007.40,20448.00,0,100,0,0,50000
+boxes,100,0,0,0,query,0,60000,100.42,0.00,0,0,0,0,1498152
+boxes,1000,0,0,0,registerPublish,0,50,116498.00,200548.64,1,1000,0,0,50000
+boxes,1000,0,0,0,query,0,6000,1353.18,0.00,0,0,0,0,1485616
+boxes,10000,0,0,0,registerPublish,0,5,878320.00,2000616.00,0,10000,0,0,50000
+boxes,10000,0,0,0,query,0,600,15997.33,0.00,0,0,0,0,1456712
+boxes,100000,0,0,0,registerPublish,0,3,15617733.33,20000664.00,2,100000,0,0,300000
+boxes,100000,0,0,0,query,0,256,161985.94,0.00,0,0,0,0,6331392

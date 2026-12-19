@@ -1,5 +1,7 @@
 # Design decisions
 
+**19 December 2026 · [Connection ownership](../docs/EF.4B.md).** Share physical identities and structural permission. Each channel resolves its own paths, active support, transmission and inventory. Keep opposing routes distinct. A zero opening can preserve other permissions. Reject owner removal while dependents remain. Retire links explicitly and preserve external versions for historical readers. Use an explicit external owner for ambient boundaries. Keep publication and discovery costs separate.
+
 **19 December 2026 · [Settlement authority](../docs/PW.0B.1.md).** A starting recipe creates ordinary editable pieces. Reopening a version 2 world never fills missing buildings. Keep terrain, furnishings, natural objects, sources and trim distinct. Derive future environmental observations from actual contributors and openings. The Windward and future voxel Godot projects own their gameplay independently. Defer even voxel scaffolding until the first environmental bridge and separate approval.
 
 **19 December 2026 · [Independent volume registrations](../docs/EF.4A.md).** Share stable world-local identities, signed bounds, contributor revisions and channel associations. Keep editable pieces and channel resources with their own authorities. A published view retains metadata only. Preserve the allocation revision even after removing the final volume. Bounds overlap does not imply enclosure, exchange, membership in a solve or physical merging. A single piece can contribute to several independently derived representations.
