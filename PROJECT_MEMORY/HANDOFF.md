@@ -2,7 +2,7 @@
 
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
-18 December 2026 · **[EF.2H](../docs/EF.2H.md) complete for independent review.** EF.0 through EF.2G accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.3A or push.
+18 December 2026 · **[EF.3A](../docs/EF.3A.md) complete for independent review.** EF.0 through EF.2H accepted. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No production changes, migration, EF.3B or push.
 
 ## PlayableWorld
 
@@ -11,6 +11,8 @@ PW.0A accepted. [PW.0A.1](../docs/PW.0A.1.md) is ready for playtesting on the se
 Keep the 90 Hz motor independent of the interpolated model, yaw and camera anchor. Avoid applying a second interpolation pass. F2 reports root motion, F3 separates cadence from movement. Left click layers alternating procedural punches on locomotion. F6 freezes the view for live lighting edits. F7 temporarily restores the original look. Tab hides the panel. Three local slots live in atmosphere.cfg separately from trail.cfg. Use Verify.ps1 -Polish for the new checks. Playtest foot contact, clicks while turning, camera compression and the Stylized depth default. Keep the close avatar, independent orbit and accessible stairs. Proposed PW.0B adds modular edits and persistence after review. PW.0F spatial lighting and environmental solver work remain separate.
 
 ## Environmental foundation
+
+[EF.3A reproduction](../experiments/Environmental.Grouping/README.md) · [Pressure groups](../docs/evidence/ef.3a/visual.html). Plan be74468, solver 1a00b22, controls 6b467d6, evidence aa53dc5. Reference-based groups preserve volume owners. Five prior Exact schedules matched bitwise. All 14 scenes passed. Align pressure references on joins, check alternate paths on closure, stop disconnected solves independently. Skip only proven untouched unforced zero states. Two unaligned still controls showed artificial motion. Original historical replay 379.50 → 334.26 ms, frequent toggles 96.00 → 98.18 ms against Common. Eight active rooms plus 24 idle took the same 22,192 room sweeps as eight alone. Storage and observation copies still scale. Incremental labels showed no qualified complete gain. Keep [observation independence and channel-specific connectivity](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md#coordination-and-persistence).
 
 [EF.2H reproduction](../experiments/Environmental.Condensation/README.md) · [Restart comparison](../docs/evidence/ef.2h/visual.html). Plan 205997e, pipe 535d9c6, room d25c67e, first timing e351c4e, minimum interval repair 295a546, evidence e885c86. Preserve a stopped ordered path when valid. Matched inventories, centroid, variance, extent and peak still differed by 80 L integrated absolute delivery. An aligned 90 s front became 63 s under repeated averaging. Equal layer profiles put B over threshold at 6.7 s or never within 40 s. Resetting only velocity moved lower B from 76.4 to 85.7 s. Exact patch payload grew from 600 to 92,160 B. All lossless cases passed, no qualifying room window improvement. No physical simplification cleared the original replay. Separate sleep eligibility from encoding and view eviction. Verifiers and ordinary suite passed.
 
@@ -42,7 +44,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-EF.2H stops at research evidence. Proposed EF.3A would test connected pressure groups under edits. Await separate direction. Preserve sustained spatial through-flow for EF.3B. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
+EF.3A stops at research evidence. Proposed EF.3B would test sustained spatial through-flow under compatible external forcing. Await separate direction. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Defer the production registry, independent room clocks and spatial migration. Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

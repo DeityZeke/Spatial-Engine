@@ -8,6 +8,38 @@ Identify the physical owner of each quantity through edits. A finite bridge can 
 
 [Dashboard](evidence/ef.2g/visual.html) · [Roadmap](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmentalfoundation).
 
+## Coordination and persistence
+
+**Consumer presence, observation preparation and presentation changes should not independently alter authoritative physical behaviour, except through explicitly defined and accepted simulation policies.** Repeated averaging moved a 90 s front to 63 s in [EF.2H](EF.2H.md). Walking into and out of view must not silently perform a destructive restart.
+
+Separate four decisions. Storage chooses the encoding. Simulation evolves quantities over elapsed time. Observation prepares answers for consumers. Coordination chooses which owners must participate in a shared calculation. In [EF.3A](EF.3A.md), changing a pressure group left the room stores in place.
+
+| Equivalence | What must agree | Example test |
+|---|---|---|
+| Inventory | Total quantities over a declared region | Heat and smoke ledgers |
+| Observational | Specified queries at a stated time and tolerance | Vertical profile, mean, occupied extent |
+| Evolutionary | Subsequent histories under the admitted interventions within tolerance | Reopen a valve, reverse a flow or reconnect rooms and compare delivery and exposure over time |
+
+The first two can hold at restart while the third fails. Prefer avoiding unnecessary computation, retiring unused derived observations, retaining inexpensive authority, then economical lossless compression. Consider valid cadence reduction and explicitly bounded physical approximation after those options. Forget unrecoverable information only where permitted. Measure costs over repeated transitions and change this order where the workload warrants it.
+
+**Future generation hypothesis.** Unresolved detail has never been established. A new village might start with population, inventories, regional temperature, atmospheric conditions and reservoir totals, then generate compatible detail. Once simulation or interaction resolves detail, identify which facts must persist. Outlet contamination, trapped smoke, furnace heat or a specific NPC's ownership can constrain later actions. Disposable views or explicitly forgettable facts can retire separately. Preserve commitments when regenerating detail. These classifications are future research.
+
+### Connectivity belongs to the channel
+
+Share physical volume and interface IDs. Derive enabled edges, direction, weights and solve membership per channel. A closed glass door might stop advective exchange while still transmitting light, heat and some sound. Example relationships for a single building follow.
+
+| Channel | Applicable relationship |
+|---|---|
+| Air pressure | Open pressure-coupled faces, including alternate routes |
+| Advected smoke | Eligible shared airflow with directional transfers and local stock |
+| Heat | Air exchange plus applicable conduction through walls |
+| Water | Wetted openings subject to elevation and capacity |
+| Sound | Frequency-dependent transmission and acoustic paths |
+| Light | Visibility and optical transmission |
+| Electricity | Wiring, switches and circuit constraints |
+
+Maintain overlapping graphs only where useful. Re-evaluate each affected channel on edits. Pressure disconnection alone gives no permission to sleep other processes.
+
 ## Persistent information after [EF.2H](EF.2H.md)
 
 Ask which next observations, withdrawals, exposures and edits are allowed. Compare their histories after restart with continuous evolution, including stops, reversals and repeated transitions. Equal totals, moments, mean residence or current point samples alone cannot establish equivalence. If a later interaction could need lost detail, retain that detail or restrict the contract before simplifying. Returning to a fine grid cannot recover discarded history.

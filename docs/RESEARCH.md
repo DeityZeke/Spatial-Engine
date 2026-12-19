@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental.Foundation.3A** · [Dynamic pressure groups](EF.3A.md) · [Replay joins, splits and wake events](evidence/ef.3a/visual.html) · [Reproduction](../experiments/Environmental.Grouping/README.md). Each room keeps its own state while connected systems solve together. The measured benefit depends on how much unrelated work can stop.
+
 **PlayableWorld.0A.1** · [Windward launch and controls](../games/Spatial.PlayableWorld/README.md) · [Presentation and movement measurements](PW.0A.1.md) · [Action reel](evidence/pw.0a.1/actions.mp4) · [Original route](evidence/pw.0a/trail.mp4) · [Permanent playable track](../PROJECT_MEMORY/FUTURE_RESEARCH.md#playableworld). Keep standalone application development and laboratory acceptance independent.
 
 **Environmental.Foundation.2H** · [What must survive a restart?](EF.2H.md) · [Compare deliveries and smoke](evidence/ef.2h/visual.html) · [Reproduction](../experiments/Environmental.Condensation/README.md). Identical totals and matched moments can hide different future deliveries. Preserve position and motion when the next interaction depends on them.
