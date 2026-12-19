@@ -146,6 +146,17 @@ internal static class ConnectivityTests
         Equal(prior.StructuralRevision, now.StructuralRevision);
         Equal(true, prior.MembershipRevision < now.MembershipRevision);
         Equal(1, w.Acquire().QueryRoutes(f.A, Air, []));
+        w.SetState(f.Door, new(0));
+        var closed = w.Publish();
+        w.RemoveConnection(f.Door, out _);
+        var replacement = w.Connect(f.P, f.Q, new(1));
+        Equal(closed, w.Acquire());
+        var next = w.Publish();
+        Equal(1d, Get(open, f.Door).State.Openness);
+        Equal(0d, Get(closed, f.Door).State.Openness);
+        Equal(false, next.TryGetConnection(f.Door, out _));
+        Equal(true, Get(next, replacement).Paths.IsEmpty);
+        Equal(0, next.QueryRoutes(f.A, Air, []));
     }
 
     public static void Geometry()
@@ -371,18 +382,21 @@ internal static class ConnectivityTests
         w.SetPath(f.Door, new(Air, 1));
         var initial = w.Publish();
         using var barrier = new Barrier(4);
+        using var replaced = new ManualResetEventSlim();
         var readers = Enumerable.Range(0, 3).Select(_ => Task.Run(() =>
         {
             var old = initial;
             barrier.SignalAndWait();
             for (int i = 0; i < 6000; i++)
             {
+                if (i == 1000) Equal(true, replaced.Wait(TimeSpan.FromSeconds(10)));
                 var read = w.Acquire();
+                if (i >= 1000) Equal(false, read.TryGetConnection(f.Door, out _));
                 Equal(true, read.Revision >= old.Revision);
                 var link = read.Connections.Single();
                 Equal(f.A, Get(read, link.A).Volume);
                 Equal(f.B, Get(read, link.B).Volume);
-                Equal(true, link.Paths.Single().ResourceId % 2 == 1 == (link.State.Openness == 1));
+                Equal(link.Paths.Single().ResourceId % 2 == 1, link.State.Openness == 1);
                 Equal((int)link.State.Openness, read.QueryRoutes(f.A, Air, [], Both));
                 Equal(1, old.QueryConnections(f.A, []));
                 old = read;
@@ -405,6 +419,7 @@ internal static class ConnectivityTests
             w.SetState(door, new(i % 2));
             w.SetPath(door, new(Air, i));
             w.Publish();
+            if (i == 7) replaced.Set();
         }
         Task.WaitAll(readers);
         Equal(1d, Get(initial, f.Door).State.Openness);

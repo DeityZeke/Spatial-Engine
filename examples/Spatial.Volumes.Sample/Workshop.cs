@@ -15,7 +15,7 @@ internal static class Workshop
     public static void Run(VolumeRegistry world, VolumeId west, VolumeId east, GeometryRef[] panels)
     {
         // A registered external provider has a finite interface. Missing ports never mean outside.
-        var outside = world.Register(99, new(-500, 0, 0, 0, 5000, 4000));
+        var outside = world.Register(99, new(-500, 0, 0, 6000, 5000, 4000));
         var reservoir = world.Register(43, new(-3500, -1000, -1000, -500, 500, 0));
         var pipe = world.Register(44, new(-500, -200, -200, 100, 200, 100));
         Box wall = new(5999, 0, 900, 6001, 2200, 1900);
