@@ -1,0 +1,8 @@
+TEST embedded=True viewport=(1920, 1080) window=(1920, 1080)
+MOTION 0 cap=144 n=200 median=6.940 p95=7.139 rmsPx=0.9039 maxPx=1.5010 speed=3.500
+MOTION 1 cap=144 n=200 median=6.939 p95=7.172 rmsPx=0.0064 maxPx=0.0255 speed=3.500
+MOTION 2 cap=144 n=200 median=6.946 p95=7.149 rmsPx=3.9259 maxPx=5.2125 speed=3.500
+MOTION 3 cap=144 n=200 median=6.943 p95=7.136 rmsPx=0.0044 maxPx=0.0176 speed=3.500
+MOTION 4 cap=144 n=200 median=6.949 p95=7.145 rmsPx=3.9259 maxPx=5.2125 speed=3.500
+MOTION 5 cap=144 n=200 median=6.948 p95=7.144 rmsPx=0.0044 maxPx=0.0176 speed=3.500
+motion PASS

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+MOTION 0 cap=144 n=200 median=6.944 p95=7.141 rmsPx=0.9039 maxPx=1.5010 speed=3.500
+MOTION 1 cap=144 n=200 median=6.943 p95=7.125 rmsPx=0.0066 maxPx=0.0264 speed=3.500
+MOTION 2 cap=144 n=200 median=6.944 p95=7.154 rmsPx=3.9259 maxPx=5.2128 speed=3.500
+MOTION 3 cap=144 n=201 median=6.939 p95=7.146 rmsPx=0.0056 maxPx=0.0203 speed=3.500
+MOTION 4 cap=144 n=200 median=6.945 p95=7.142 rmsPx=3.9259 maxPx=5.2129 speed=3.500
+MOTION 5 cap=144 n=200 median=6.947 p95=7.156 rmsPx=0.0044 maxPx=0.0177 speed=3.500
+motion PASS

@@ -49,7 +49,7 @@ internal sealed class Orbit
         if(!Free&&t.Recenter&&sinceMouse>2&&m.Pace>1)
         {
             if(!steering){steering=true;heading=Yaw;}
-            Yaw=LerpAngle(Yaw,m.Facing,1-Exp(-dt*1.3f));
+            Yaw=LerpAngle(Yaw,m.PresentedYaw,1-Exp(-dt*1.3f));
         }
         else steering=false;
         Basis basis=Basis.FromEuler(new(-DegToRad(Pitch),Yaw,0));
@@ -60,14 +60,14 @@ internal sealed class Orbit
         }
         // Keep the camera low until its path out of a crawlspace clears the lintel.
         if(m.Low)lowBlend=1;
-        else if(lowBlend>0&&Sweep(m.Position+Up*1.46f,basis.Z*t.Distance+basis.X*t.Shoulder)>.96f)
+        else if(lowBlend>0&&Sweep(m.Presented+Up*1.46f,basis.Z*t.Distance+basis.X*t.Shoulder)>.96f)
             lowBlend=MoveToward(lowBlend,0,dt*3);
         float bias=lowBlend*.62f;
-        var target=m.Position+Up*(t.Pivot-bias);
+        var target=m.Presented+Up*(t.Pivot-bias);
         follow=new(Lerp(follow.X,target.X,1-Exp(-t.Follow*dt)),
             Lerp(follow.Y,target.Y,1-Exp(-t.Lift*dt)),Lerp(follow.Z,target.Z,1-Exp(-t.Follow*dt)));
         // Start inside the capsule. Sweep the entire arm including any follow lag.
-        var origin=m.Position+Up*Clamp(t.Pivot-bias,.65f,m.Low?1.16f:1.55f);
+        var origin=m.Presented+Up*Clamp(t.Pivot-bias,.65f,m.Low?1.16f:1.55f);
         extra=Lerp(extra,t.Dynamic?.15f*t.Distance*Clamp((m.Pace-1)/6.5f,0,1):0,1-Exp(-dt*3));
         var arm=follow-origin+basis.Z*(t.Distance+extra)+basis.X*t.Shoulder;
         float hit=Sweep(origin,arm);
@@ -76,7 +76,7 @@ internal sealed class Orbit
         float request=allowed;
         // Anticipate lateral motion across a jamb. Never soften the hard collision limit.
         var lateral=basis.X*m.Body.GetRealVelocity().Dot(basis.X);
-        if(lateral.LengthSquared()>.1f)
+        if(t.Anticipate&&lateral.LengthSquared()>.1f)
             request=Min(request,Sweep(origin+lateral.LimitLength(4)*.23f,arm)*arm.Length());
         Length=Min(allowed,request<Length?MoveToward(Length,request,dt*9):Lerp(Length,request,1-Exp(-dt*t.Recover)));
         tilt=Lerp(tilt,t.Dynamic?SmoothStep(0,1.35f,m.Pace)*DegToRad(2.75f):0,1-Exp(-dt*5));

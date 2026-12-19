@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+ACTION idle layer=0 rate=1.000 arms=0 reach=0.000 minFoot=0.107 contacts=125 meanFootDzMm=0.04
+ACTION idle layer=1 rate=1.000 arms=3 reach=0.623 minFoot=0.107 contacts=125 meanFootDzMm=0.04
+ACTION walk layer=0 rate=0.923 arms=0 reach=0.000 minFoot=0.102 contacts=59 meanFootDzMm=0.32
+ACTION walk layer=1 rate=0.923 arms=3 reach=0.637 minFoot=0.102 contacts=59 meanFootDzMm=0.32
+ACTION normal layer=0 rate=0.925 arms=0 reach=0.000 minFoot=0.102 contacts=31 meanFootDzMm=0.75
+ACTION normal layer=1 rate=0.925 arms=3 reach=0.854 minFoot=0.102 contacts=31 meanFootDzMm=0.75
+ACTION run layer=0 rate=1.297 arms=0 reach=0.000 minFoot=0.102 contacts=27 meanFootDzMm=4.03
+ACTION run layer=1 rate=1.297 arms=3 reach=0.739 minFoot=0.102 contacts=27 meanFootDzMm=4.03
+ACTION sprint layer=0 rate=1.680 arms=0 reach=0.000 minFoot=0.102 contacts=24 meanFootDzMm=8.61
+ACTION sprint layer=1 rate=1.680 arms=3 reach=0.824 minFoot=0.102 contacts=24 meanFootDzMm=8.61
+ACTION crouch layer=0 rate=0.937 arms=0 reach=0.000 minFoot=0.095 contacts=74 meanFootDzMm=10.85
+ACTION crouch layer=1 rate=0.937 arms=3 reach=0.780 minFoot=0.095 contacts=74 meanFootDzMm=10.85
+ACTION jump layer=0 rate=0.925 arms=0 reach=0.000 minFoot=0.102 contacts=15 meanFootDzMm=1.42
+ACTION jump layer=1 rate=0.925 arms=3 reach=0.741 minFoot=0.102 contacts=15 meanFootDzMm=1.42
+ACTION walk1x layer=0 rate=0.875 arms=0 reach=0.000 minFoot=0.099 contacts=69 meanFootDzMm=0.79
+ACTION walk1x layer=1 rate=0.875 arms=3 reach=0.648 minFoot=0.099 contacts=69 meanFootDzMm=0.79
+ACTION normal1x layer=0 rate=0.825 arms=0 reach=0.000 minFoot=0.102 contacts=17 meanFootDzMm=2.48
+ACTION normal1x layer=1 rate=0.825 arms=3 reach=0.839 minFoot=0.102 contacts=17 meanFootDzMm=2.48
+actions PASS

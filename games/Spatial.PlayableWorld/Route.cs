@@ -38,6 +38,9 @@ public partial class Island
             KeyPress(Key.F1);Check(guide.Showing,"guide");KeyPress(Key.Escape);
             KeyPress(Key.F2);Check(guide.Diagnostics,"diagnostics");KeyPress(Key.F2);
             KeyPress(Key.F3);Check(guide.Editing,"tune");guide.TestSettings();KeyPress(Key.F3);
+            KeyPress(Key.F6);Check(desk.Open,"render");desk.Check();KeyPress(Key.F6);
+            using var click=new InputEventMouseButton{ButtonIndex=MouseButton.Left,Pressed=true};
+            _Input(click);Check(motor.Scout.Striking,"punch");
             KeyPress(Key.F4);Check(orbit.Free,"flight");KeyPress(Key.F4);
             using var wheel=new InputEventMouseButton{ButtonIndex=MouseButton.WheelUp,Pressed=true};
             _Input(wheel);Check(tune.Distance<3,"zoom");

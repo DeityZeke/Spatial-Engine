@@ -22,25 +22,48 @@ internal sealed class Motor
     public float Pace {get;private set;}
     public float Facing {get;private set;}
     public Vector3 Position=>Body.GlobalPosition;
-    float coyote,queue,ungrounded;
+    float coyote,queue,ungrounded,previousYaw;
+    Vector3 previous;
+    readonly Node3D visual=new(){Name="PresentedScout"};
+    public Vector3 Presented=>visual.GlobalPosition;
+    public float PresentedYaw {get;private set;}
 
     public Motor(Node owner)
     {
         owner.AddChild(Body);
         collider=new(){Shape=capsule,Position=Up*.91f};
         Body.AddChild(collider);
-        Scout=new(Body);
+        owner.AddChild(visual);
+        Scout=new(visual);
         Place(Spawn);
     }
     public void Place(Vector3 p,float angle=0)
     {
         Body.GlobalPosition=p;Body.Velocity=Zero;
-        Facing=angle;
-        Scout.Model.Rotation=new(0,angle+Pi,0);
+        previous=p;
+        previousYaw=Facing=angle;
+        Scout.ResetPose();
+        Pose(1);
         coyote=queue=ungrounded=Pace=0;
+    }
+    void Pose(float fraction)
+    {
+        PresentedYaw=LerpAngle(previousYaw,Facing,fraction);
+        visual.GlobalTransform=new(new Basis(Up,PresentedYaw+Pi),previous.Lerp(Position,fraction));
+    }
+    public void Present(Tune tune,float dt)
+    {
+        Pose(tune.Interpolate?Clamp((float)Engine.GetPhysicsInterpolationFraction(),0,1):1);
+        Scout.Present(dt);
+    }
+    public void Hold()
+    {
+        previous=Position;previousYaw=Facing;Pace=0;
+        Scout.Animate(0,0,true,Low);
     }
     public void Step(Drive action,float yaw,Tune t,float dt)
     {
+        previous=Position;previousYaw=Facing;
         bool grounded=Body.IsOnFloor();
         if(Low&&!action.Crouch)
         {
@@ -59,7 +82,6 @@ internal sealed class Motor
         planar=planar.MoveToward(direction*limit,(direction.IsZeroApprox()?t.Brake:t.Accel)*dt*(grounded?1:.44f));
         if(!direction.IsZeroApprox())
             Facing=LerpAngle(Facing,Atan2(-direction.X,-direction.Z),1-Exp(-dt*t.Turn));
-        Scout.Model.Rotation=new(0,Facing+Pi,0);
         coyote=grounded?.105f:coyote-dt;
         queue=action.Jump?.14f:queue-dt;
         bool leap=queue>0&&coyote>0&&!Low;
@@ -83,7 +105,8 @@ internal sealed class Motor
         var actual=Body.GetRealVelocity();
         Pace=new Vector2(actual.X,actual.Z).Length();
         // Ignore short downward ground gaps, never interrupt takeoff with a run pose.
-        Scout.Animate(Pace,rise,Body.IsOnFloor()||rise<=0&&ungrounded<.055f,Low,dt);
+        float cadence=Low?t.SneakRate:action.Walk?t.WalkRate:action.Sprint?t.SprintRate:action.Run?t.RunRate:t.NormalRate;
+        Scout.Animate(Pace,rise,Body.IsOnFloor()||rise<=0&&ungrounded<.055f,Low,cadence);
     }
 }
 
@@ -95,4 +118,6 @@ internal sealed class Tune
     public float Follow=32,Lift=15,Recover=6,Walk=1.4f,Normal=3.5f,Run=5.5f,Sprint=7.5f;
     public float Accel=29,Brake=37,Turn=17,Jump=6.1f,Gravity=18,Step=.22f,Slope=46,Snap=.32f;
     public bool Invert=false,Recenter=false,Dynamic=true;
+    public bool Interpolate=true,Anticipate=true;
+    public float WalkRate=1.055f,NormalRate=1.12f,RunRate=1,SprintRate=1,SneakRate=1;
 }

@@ -3,7 +3,7 @@ using static Godot.Mathf;
 
 namespace Windward;
 
-internal sealed class Outfitter
+internal sealed partial class Outfitter
 {
     readonly AnimationPlayer player;
     readonly Skeleton3D rig;
@@ -12,14 +12,35 @@ internal sealed class Outfitter
     public readonly Node3D Model;
     public string State {get;private set;}="";
     readonly int leftToe,rightToe,leftFoot,rightFoot;
-    public bool Paused {set=>player.Active=!value;}
+    public float Playback=>player.SpeedScale;
+    public void ResetPose()
+    {
+        CancelAction();
+        State="";landing=0;Model.Position=Vector3.Zero;
+        player.Stop();player.SpeedScale=1;
+        Animate(0,0,true,false);
+        player.Advance(0);
+    }
+    float cadence=1,targetRate=1;
+    bool lowered;
     float landing;
     float fade;
     const string Boots="172c41", Shell="316379", Leather="934428", Brass="f6bc54", Scarf="e44723";
-    static StandardMaterial3D Fabric(string hex)=>new()
+    readonly List<(StandardMaterial3D Item,string Color)> fabrics=[];
+    StandardMaterial3D Fabric(string hex)
     {
-        AlbedoColor=new(hex),Roughness=.68f,Metallic=hex==Shell?.34f:.05f
-    };
+        var item=new StandardMaterial3D{AlbedoColor=new(hex)};
+        fabrics.Add((item,hex));
+        return item;
+    }
+    public void Finishes(bool enabled)
+    {
+        foreach(var (item,color) in fabrics)
+        {
+            item.Roughness=enabled?color switch {Brass=>.31f,Leather or "522e24" or "c16a32"=>.51f,Shell=>.61f,_=>.83f}:.68f;
+            item.Metallic=enabled?(color==Brass?.6f:color==Shell?.21f:0):color==Shell?.34f:.05f;
+        }
+    }
     public Outfitter(Node3D parent)
     {
         Model=GD.Load<PackedScene>("res://Scout/Y Bot.fbx").Instantiate<Node3D>();
@@ -28,7 +49,9 @@ internal sealed class Outfitter
         leftToe=rig.FindBone("mixamorig_LeftToeBase");rightToe=rig.FindBone("mixamorig_RightToeBase");
         leftFoot=rig.FindBone("mixamorig_LeftFoot");rightFoot=rig.FindBone("mixamorig_RightFoot");
         player=Model.GetNode<AnimationPlayer>("AnimationPlayer");
+        player.CallbackModeProcess=AnimationMixer.AnimationCallbackModeProcess.Manual;
         player.Stop();
+        PrepareLayer();
         foreach(var n in Model.FindChildren("*","MeshInstance3D"))
         {
             var mesh=(MeshInstance3D)n;
@@ -46,7 +69,7 @@ internal sealed class Outfitter
             Gradient=new Gradient{Colors=[new Color("241926cd"),new Color("261c2300")]}
         };
         parent.AddChild(new Decal{Size=new(1.06f,.75f,.9f),TextureAlbedo=shadow,CullMask=1,NormalFade=.6f});
-        Animate(0,0,true,false,.01f);
+        Animate(0,0,true,false);
         player.Advance(0);
     }
     void Load(string file,string label,bool low=false)
@@ -83,32 +106,53 @@ internal sealed class Outfitter
         node.Free();
         clips.AddAnimation(label,anim);
     }
-    public void Animate(float speed,float rise,bool floor,bool crouch,float dt)
+    public void Present(float dt)
     {
+        RestoreLayer();
+        player.SpeedScale=State=="Jump"&&player.CurrentAnimationPosition>=1.22?0:
+            State is "Jump" or "Idle" or "Low"?targetRate:Lerp(player.SpeedScale,targetRate,1-Exp(-dt*22));
+        player.Advance(dt);
+        ApplyLayer(dt);
         // The supplied walk is upright. Compensate for the change in leg reach
         // in the derived crouch pose without changing the physics origin.
         float correction=0;
-        if(crouch&&floor)
+        if(lowered)
         {
-            float toes=Min(rig.GetBoneGlobalPose(leftToe).Origin.Y,rig.GetBoneGlobalPose(rightToe).Origin.Y)-.033f;
-            float heels=Min(rig.GetBoneGlobalPose(leftFoot).Origin.Y,rig.GetBoneGlobalPose(rightFoot).Origin.Y)-.105f;
+            float toes=Min(Pose(leftToe).Origin.Y,Pose(rightToe).Origin.Y)-.033f;
+            float heels=Min(Pose(leftFoot).Origin.Y,Pose(rightFoot).Origin.Y)-.105f;
             correction=Clamp(-Min(toes,heels),-.21f,.055f);
         }
-        Model.Position=Vector3.Up*Lerp(Model.Position.Y,correction,1-Exp(-dt*36));
-        if(floor&&State=="Jump")landing=.14f;
+        float height=Lerp(Model.Position.Y,correction,1-Exp(-dt*36));
+        if(State is "Walk" or "Run"&&!IsEqualApprox(cadence,1))
+        {
+            // Pitching the thigh can lower the planted ankle slightly.
+            float floor=.099f-Min(Pose(leftFoot).Origin.Y,Pose(rightFoot).Origin.Y);
+            height=Max(height,Min(.025f,floor));
+        }
+        Model.Position=Vector3.Up*height;
         landing-=dt;
-        string next=!floor?"Jump":crouch?speed>.15f?"Sneak":"Low":speed<.16f?"Idle":speed<2.45f?"Walk":"Run";
+    }
+    public void Animate(float speed,float rise,bool floor,bool crouch,float rate=1)
+    {
+        lowered=floor&&crouch;
+        if(floor&&State=="Jump")landing=.14f;
+        string next=!floor?"Jump":crouch?speed>.15f?"Sneak":"Low":speed<.16f?"Idle":
+            speed<(State=="Run"?2.25f:2.55f)?"Walk":"Run";
         if(next!=State)
         {
-            player.Play("travel/"+next,next=="Jump"?.08:landing>0?.14:.16);
+            bool match=State is "Walk" or "Run"&&next is "Walk" or "Run";
+            double phase=match?player.CurrentAnimationPosition/player.CurrentAnimationLength:0;
+            player.Play("travel/"+next,next=="Jump"?.08:match?.13:landing>0?.14:.16);
+            if(match)player.Seek(phase*player.CurrentAnimationLength);
             if(next=="Jump")player.Seek(rise>0?.61:1.04,true);
             State=next;
         }
-        player.SpeedScale=next switch
+        cadence=rate;
+        targetRate=next switch
         {
-            "Walk" or "Sneak"=>Clamp(speed/1.6f,.45f,1.45f),
-            "Run"=>Clamp(speed/4.24f,.66f,1.68f),
-            "Jump"=>player.CurrentAnimationPosition>1.22?0:.86f,
+            "Walk" or "Sneak"=>Clamp(speed/1.6f,.45f,1.45f)*rate,
+            "Run"=>Clamp(speed/4.24f,.66f,1.68f)*rate,
+            "Jump"=>.86f,
             _=>1
         };
     }

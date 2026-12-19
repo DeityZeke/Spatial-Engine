@@ -12,6 +12,9 @@ internal sealed class FieldGuide
     readonly Tune tune;
     readonly Action home;
     readonly Label stats=new();
+    Vector2? lastRoot;
+    double sumMotion;
+    int rendered;
     readonly List<Action> sync=[];
     readonly PanelContainer panel=new();
     readonly Label title=new();
@@ -44,10 +47,10 @@ internal sealed class FieldGuide
             BgColor=new("102334df"),ContentMarginLeft=15,ContentMarginTop=12,ContentMarginRight=15,ContentMarginBottom=12});
         var stack=new VBoxContainer();panel.AddChild(stack);
         stack.AddThemeConstantOverride("separation",12);
-        stack.AddChild(new Label{Text="W I N D W A R D    /    0 A",Modulate=Gold});
+        stack.AddChild(new Label{Text="W I N D W A R D    /    0 A . 1",Modulate=Gold});
         title.AddThemeFontSizeOverride("font_size",26);stack.AddChild(title);
         stack.AddChild(guide);
-        guide.Text="WASD       Move relative to camera\nMouse      Look around\nWheel       Zoom\nHome        Reset camera\n\nAlt             Slow walk\nShift          Run\nShift + W   Hold 0.8 s to sprint\nSpace       Jump\nCtrl            Crouch\n\nF1              Field guide\nF2              Diagnostics\nF3              Live tuning\nF4              Free flight / return\nF5              Return to trailhead\nEsc            Pause / resume\n\nFlight         WASD · E up · Q down\n                  Shift for fast flight\n\nWorkshop cellar\nGo inside, turn left and follow the\nsteps beside the west wall.";
+        guide.Text="WASD       Move relative to camera\nMouse      Look around\nWheel       Zoom\nHome        Reset camera\n\nAlt             Slow walk\nShift          Run\nShift + W   Hold 0.8 s to sprint\nSpace       Jump\nCtrl            Crouch\nLeft click   Punch / chain\n\nF1              Field guide\nF2              Diagnostics\nF3              Live tuning\nF4              Free flight / return\nF5              Return to trailhead\nF6              Rendering & atmosphere\nEsc            Pause / resume\n\nFlight         WASD · E up · Q down\n                  Shift for fast flight\n\nWorkshop cellar\nGo inside, turn left and follow the\nsteps beside the west wall.";
         stack.AddChild(scroll);
         scroll.SizeFlagsVertical=SizeFlags.ExpandFill;
         scroll.HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled;
@@ -67,6 +70,14 @@ internal sealed class FieldGuide
         Toggle("Invert vertical",nameof(Tune.Invert));
         Toggle("Recenter after 2 s",nameof(Tune.Recenter));
         Toggle("Speed framing",nameof(Tune.Dynamic));
+        Toggle("Interpolate character and camera",nameof(Tune.Interpolate));
+        Toggle("Predict lateral obstructions",nameof(Tune.Anticipate));
+        Section("ANIMATION   /   PLAYBACK MULTIPLIER");
+        Slider("Slow walk",nameof(Tune.WalkRate),.75f,1.4f,.005f);
+        Slider("Normal",nameof(Tune.NormalRate),.75f,1.4f);
+        Slider("Run",nameof(Tune.RunRate),.75f,1.4f);
+        Slider("Sprint",nameof(Tune.SprintRate),.75f,1.4f);
+        Slider("Crouch",nameof(Tune.SneakRate),.75f,1.4f);
         Section("MOVEMENT");
         Slider("Walk",nameof(Tune.Walk),.5f,3,.1f);
         Slider("Normal",nameof(Tune.Normal),1,6,.1f);
@@ -148,10 +159,11 @@ internal sealed class FieldGuide
     }
     public void TestSettings()
     {
-        tune.Run=6.3f;tune.Invert=true;Save();
-        tune.Run=4;tune.Invert=false;Load();Refresh();
-        if(tune.Run!=6.3f||!tune.Invert)throw new InvalidDataException("settings");
-        tune.Run=5.5f;tune.Invert=false;Refresh();
+        tune.Run=6.3f;tune.Invert=true;tune.NormalRate=1.19f;Save();
+        tune.Run=4;tune.Invert=false;tune.NormalRate=1;Load();Refresh();
+        if(!Mathf.IsEqualApprox(tune.Run,6.3f)||!tune.Invert||!Mathf.IsEqualApprox(tune.NormalRate,1.19f))
+            throw new InvalidDataException("settings");
+        tune.Run=5.5f;tune.Invert=false;tune.NormalRate=1.12f;Refresh();
     }
     public void Open(string page)
     {
@@ -165,11 +177,21 @@ internal sealed class FieldGuide
     public void Update(Motor m,Orbit o)
     {
         if(!Diagnostics)return;
-        float height=(o.Camera.UnprojectPosition(m.Position).Y-o.Camera.UnprojectPosition(m.Position+Vector3.Up*1.8f).Y)
+        var foot=o.Camera.UnprojectPosition(m.Presented);
+        float height=(foot.Y-o.Camera.UnprojectPosition(m.Presented+Vector3.Up*1.8f).Y)
             /o.Camera.GetViewport().GetVisibleRect().Size.Y;
         stats.Text=$"{Engine.GetFramesPerSecond()} FPS  ·  {Performance.GetMonitor(Performance.Monitor.TimeProcess)*1000:F2} ms  ·  physics {Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess)*1000:F2} ms\n"+
             $"XYZ   {m.Position.X:F1}   {m.Position.Y:F1}   {m.Position.Z:F1}  ·  {m.Pace:F1} m/s\n"+
-            $"{m.Scout.State}  ·  {(m.Body.IsOnFloor()?"Ground":"Air")}  ·  {(o.Free?"Free flight":o.Blocked?"Blocked":"Clear")}\n"+
+            $"{m.Scout.State} ×{m.Scout.Playback:F2}  ·  {(m.Body.IsOnFloor()?"Ground":"Air")}  ·  {(o.Free?"Free flight":o.Blocked?"Blocked":"Clear")}\n"+
+            $"Root Δ RMS {Math.Sqrt(sumMotion/Math.Max(1,rendered)):F3} px/frame   ·   {(tune.Interpolate?"Interpolated":"Physics")}\n"+
             $"Arm {o.Length:F2} m   ·   {o.Camera.Fov:F0}°   ·   projected {height:P0}";
+        sumMotion=0;rendered=0;
+    }
+    public void Sample(Motor m,Orbit o)
+    {
+        if(!Diagnostics||o.Free){lastRoot=null;return;}
+        var root=o.Camera.UnprojectPosition(m.Presented);
+        if(lastRoot is Vector2 previous){sumMotion+=previous.DistanceSquaredTo(root);rendered++;}
+        lastRoot=root;
     }
 }

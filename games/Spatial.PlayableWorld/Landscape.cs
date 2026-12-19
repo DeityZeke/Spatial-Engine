@@ -5,7 +5,7 @@ using static Godot.Vector3;
 
 namespace Windward;
 
-// A single vertex-colour batch per district. Only nominated solids enter physics.
+// Group vertex colours by finish within each district. Only nominated solids enter physics.
 internal sealed partial class Landscape
 {
     readonly Node3D root;
@@ -13,8 +13,34 @@ internal sealed partial class Landscape
     readonly Random rng = new(7707);
     readonly OccupancyWorld structures = new();
     OccupancyView plan = null!;
-    readonly List<Vector3> points = [], normals = [], terrain = [];
-    readonly List<Color> colors = [];
+    readonly List<Vector3> terrain = [];
+    enum Finish { Meadow, Timber, Paint, Stone, Steel, Pane, Water, Glints }
+    MeshInstance3D glints=null!;
+    float seaTime;
+    bool detailed;
+    public void Tide(float dt)
+    {
+        if(!detailed)return;
+        seaTime+=dt;
+        glints.Position=new(.28f*Sin(seaTime*.81f),.006f*Sin(seaTime*1.17f),.14f*Cos(seaTime*.67f));
+    }
+    sealed class Batch
+    {
+        public readonly List<Vector3> Points=[], Normals=[];
+        public readonly List<Color> Colors=[];
+    }
+    readonly Batch[] batches=Enum.GetValues<Finish>().Select(_=>new Batch()).ToArray();
+    readonly List<(MeshInstance3D Node,Material Finish)> surfaces=[];
+    Finish current;
+    public readonly Godot.Environment SkyLight=new();
+    public readonly DirectionalLight3D Sun=new(){ShadowEnabled=true};
+    public void Finishes(bool enabled)
+    {
+        detailed=enabled;
+        if(enabled)Tide(0);
+        else glints.Position=Zero;
+        foreach(var (node,material) in surfaces)node.MaterialOverride=enabled?material:paint;
+    }
     readonly StandardMaterial3D paint = new() { VertexColorUseAsAlbedo=true,VertexColorIsSrgb=true, Roughness=.89f };
     readonly Dictionary<string,Color> palette = new();
     const string Beam="66412f", Oak="ac7041", Trim="f6d89a", Brick="994131", Roof="c95132",
@@ -42,6 +68,8 @@ internal sealed partial class Landscape
 
     void Tri(Vector3 a,Vector3 b,Vector3 c,Color tint,bool solid=false)
     {
+        var batch=batches[(int)current];
+        var points=batch.Points;var normals=batch.Normals;var colors=batch.Colors;
         var n=(c-a).Cross(b-a).Normalized();
         points.Add(a);points.Add(b);points.Add(c);
         for(int i=0;i<3;i++){normals.Add(n);colors.Add(tint);}
@@ -53,6 +81,15 @@ internal sealed partial class Landscape
     }
     void Flush(string name)
     {
+        foreach(var finish in Enum.GetValues<Finish>())
+        {
+            var batch=batches[(int)finish];
+            if(batch.Points.Count==0)continue;
+            Build(name+finish,batch.Points,batch.Normals,batch.Colors,finish);
+        }
+    }
+    void Build(string name,List<Vector3> points,List<Vector3> normals,List<Color> colors,Finish finish)
+    {
         var mesh=new ArrayMesh();
         using var data=new Godot.Collections.Array();
         data.Resize((int)Mesh.ArrayType.Max);
@@ -60,9 +97,32 @@ internal sealed partial class Landscape
         data[(int)Mesh.ArrayType.Normal]=normals.ToArray();
         data[(int)Mesh.ArrayType.Color]=colors.ToArray();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles,data);
-        root.AddChild(new MeshInstance3D{Name=name,Mesh=mesh,MaterialOverride=paint});
+        var node=new MeshInstance3D{Name=name,Mesh=mesh,MaterialOverride=paint};
+        var material=(StandardMaterial3D)paint.Duplicate();
+        material.Roughness=finish switch
+        {
+            Finish.Meadow=>.96f,Finish.Timber=>.74f,Finish.Paint=>.52f,
+            Finish.Steel=>.29f,Finish.Pane=>.14f,Finish.Water=>.23f,Finish.Glints=>.36f,_=>.85f
+        };
+        if(finish==Finish.Glints)glints=node;
+        if(finish==Finish.Steel)material.Metallic=.72f;
+        if(finish==Finish.Pane)
+        {
+            material.ClearcoatEnabled=true;
+            material.Transparency=BaseMaterial3D.TransparencyEnum.Alpha;
+            material.AlbedoColor=new(1,1,1,.81f);
+        }
+        surfaces.Add((node,material));
+        root.AddChild(node);
         points.Clear();normals.Clear();colors.Clear();
     }
+    static Finish Surface(string color)=>color switch
+    {
+        Iron=>Finish.Steel, "44838c"=>Finish.Pane,Blue or "398683" or Trim=>Finish.Paint,
+        Slate or Brick or Roof or "77818a" or "869098" or "7f7572" or "887a70"=>Finish.Stone,
+        "228fa2"=>Finish.Water,"90d8cc" or "51b8ba"=>Finish.Glints,
+        _=>Finish.Timber
+    };
     void Shape(Shape3D shape,Vector3 p,Basis basis)
         =>solids.AddChild(new CollisionShape3D{Shape=shape,Transform=new(basis,p)});
 
@@ -70,6 +130,7 @@ internal sealed partial class Landscape
     void Box(Vector3 p,Vector3 size,string color,bool solid=false,float roll=0,float pitch=0,float yaw=0)
     {
         Basis basis=Basis.FromEuler(new(pitch,yaw,roll));
+        current=Surface(color);
         var x=basis.X*size.X*.5f;var y=basis.Y*size.Y*.5f;var z=basis.Z*size.Z*.5f;
         Color c=C(color,R(.94f,1.03f));
         void Face(Vector3 axis,Vector3 u,Vector3 v)
@@ -91,6 +152,7 @@ internal sealed partial class Landscape
     void Round(Vector3 p,float radius,float top,float h,string color,int sides=9)
     {
         float angle=R(0,1);
+        current=Surface(color);
         Vector3 Arm(int i)=>new(Cos(angle+i*Tau/sides),0,Sin(angle+i*Tau/sides));
         var end=p+Up*h;
         for(int i=0;i<sides;i++)
@@ -107,6 +169,7 @@ internal sealed partial class Landscape
     void Rock(Vector3 p,Vector3 r,string color,int sides=7)
     {
         Span<Vector3> ring=stackalloc Vector3[2*sides];
+        current=color is "808786" or "c7ac85" or "af956d" or "537e8d"?Finish.Stone:Finish.Meadow;
         float offset=R(0,3);
         for(int i=0;i<sides;i++)
         {
@@ -125,22 +188,13 @@ internal sealed partial class Landscape
     }
     void Lighting()
     {
-        var env=new Godot.Environment
-        {
-            BackgroundMode=Godot.Environment.BGMode.Sky,
-            Sky=new Sky{SkyMaterial=new ProceduralSkyMaterial{
+        SkyLight.BackgroundMode=Godot.Environment.BGMode.Sky;
+        SkyLight.Sky=new Sky{SkyMaterial=new ProceduralSkyMaterial{
                 SkyTopColor=new("2778bc"),SkyHorizonColor=new("bee7f1"),SkyCurve=.22f,
-                GroundHorizonColor=new("c2e6ee"),GroundBottomColor=new("6e928d")}},
-            AmbientLightSource=Godot.Environment.AmbientSource.Color,
-            AmbientLightColor=new("adc8ef"),AmbientLightEnergy=1.05f,
-            TonemapMode=Godot.Environment.ToneMapper.Filmic,TonemapExposure=1.07f,TonemapWhite=4.5f,
-            FogEnabled=true,FogLightColor=new("badfed"),FogDensity=.0028f,FogSkyAffect=.12f,
-            SsaoEnabled=true,SsaoRadius=1.3f,SsaoIntensity=2.2f
-        };
-        root.AddChild(new WorldEnvironment{Environment=env});
-        root.AddChild(new DirectionalLight3D{
-            RotationDegrees=new(-40,-51,0),LightColor=new("ffe5ba"),LightEnergy=1.64f,
-            ShadowEnabled=true,DirectionalShadowMaxDistance=85,ShadowBias=.08f,LightAngularDistance=0});
+                GroundHorizonColor=new("c2e6ee"),GroundBottomColor=new("6e928d")}};
+        SkyLight.FogSkyAffect=.12f;
+        root.AddChild(new WorldEnvironment{Environment=SkyLight});
+        root.AddChild(Sun);
     }
     static float Coast(float x,float z)=>Sqrt(x*x+z*z)+2*Sin(z*.24f)+1.6f*Cos(x*.35f);
     static float H(float x,float z)

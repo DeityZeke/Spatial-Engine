@@ -7,6 +7,8 @@ public partial class Island : Node3D
     readonly Orbit orbit=new();
     readonly Tune tune=new();
     FieldGuide guide=null!;
+    LightDesk desk=null!;
+    Landscape island=null!;
     float runTime;
     double lastStats;
     bool jumping;
@@ -36,6 +38,7 @@ public partial class Island : Node3D
         Bind("trail_tune",Key.F3);
         Bind("trail_flight",Key.F4);
         Bind("trail_reset",Key.F5);
+        Bind("trail_render",Key.F6);
         Bind("trail_home",Key.Home);
         Bind("flight_up",Key.E);
         Bind("flight_down",Key.Q);
@@ -45,10 +48,11 @@ public partial class Island : Node3D
             InputMap.ActionAddEvent(name,new InputEventMouseButton{ButtonIndex=button});
         }
 
-        _=new Landscape(this);
+        island=new Landscape(this);
         motor=new Motor(this);
         AddChild(orbit.Camera);
         guide=new FieldGuide(this,tune,Home,mode==""?"":output);
+        desk=new LightDesk(this,island,motor.Scout,mode==""?"":output);
         Home();
         if(mode=="")Input.MouseMode=Input.MouseModeEnum.Captured;
     }
@@ -68,6 +72,21 @@ public partial class Island : Node3D
     public override void _Input(InputEvent e)
     {
         if(mode!=""&&mode!="checks")return;
+        if(e.IsActionPressed("trail_render"))
+        {
+            if(guide.Showing)guide.Open("");
+            desk.Show(!desk.Open);jumping=false;return;
+        }
+        if(desk.Open)
+        {
+            if(e.IsActionPressed("trail_pause"))desk.Show(false);
+            else if(e is InputEventKey{Pressed:true,Echo:false} key)
+            {
+                if(key.PhysicalKeycode==Key.F7)desk.Compare();
+                if(key.PhysicalKeycode==Key.Tab){desk.HidePanel();GetViewport().SetInputAsHandled();}
+            }
+            return;
+        }
         if(e is InputEventMouseMotion mouse)
         {
             if(!guide.Showing&&mode=="")orbit.Look(mouse.ScreenRelative,tune);
@@ -82,34 +101,43 @@ public partial class Island : Node3D
         else if(guide.Showing)return;
         else if(e.IsActionPressed("trail_flight"))Flight();
         else if(e.IsActionPressed("trail_jump")&&!orbit.Free)jumping=true;
+        else if(!orbit.Free&&e is InputEventMouseButton{ButtonIndex:MouseButton.Left,Pressed:true})motor.Scout.Punch();
         else if(e.IsActionPressed("trail_in"))tune.Distance=Mathf.Max(1.5f,tune.Distance-.2f);
         else if(e.IsActionPressed("trail_out"))tune.Distance=Mathf.Min(5,tune.Distance+.2f);
     }
     Vector2 Axis()=>Input.GetVector(West,East,North,South);
     public override void _PhysicsProcess(double delta)
     {
-        motor.Scout.Paused=guide.Showing&&!guide.Editing;
-        if(guide.Showing&&!guide.Editing){jumping=false;return;}
+        if(mode=="looks"&&tick>=90)return;
+        if(desk.Open||guide.Showing&&!guide.Editing){jumping=false;return;}
         bool fast=Input.IsActionPressed(Fast);
         var axis=Axis();
         runTime=fast&&axis.Y<-.4f?runTime+(float)delta:0;
         Drive drive=new(axis,Input.IsActionPressed(Slow),fast,runTime>.8f,jumping,Input.IsActionPressed(Low));
         if(mode=="checks")drive=Checks();
+        else if(mode=="looks"){tick++;drive=default;}
+        else if(mode=="motion"||mode=="actions")drive=PolishDrive();
         else if(mode!="")drive=Exercise();
         jumping=false;
         if(orbit.Free&&motor.Body.IsOnFloor())
-            motor.Scout.Animate(0,0,true,motor.Low,(float)delta);
+            motor.Hold();
         else motor.Step(orbit.Free?default:drive,orbit.MovementYaw(drive.Axis),tune,(float)delta);
         if(motor.Position.Y< -5||(motor.Position.Y< -1.15f&&motor.Position.Length()>32))Respawn();
     }
     public override void _Process(double delta)
     {
+        if(mode=="looks"&&tick>=90){ReviewLooks();return;}
+        if(desk.Open){desk.Measure();return;}
         if(guide.Showing&&!guide.Editing)return;
         var axis=Axis();
         var flight=new Vector3(axis.X,Input.GetAxis(Down,Up),axis.Y).LimitLength()*(Input.IsActionPressed(Fast)?23:7);
+        motor.Present(tune,(float)delta);
+        island.Tide((float)delta);
         orbit.Update(motor,tune,(float)delta,flight);
+        guide.Sample(motor,orbit);
         lastStats+=delta;
         if(lastStats>.15){lastStats=0;guide.Update(motor,orbit);}
-        if(mode!=""&&mode!="checks")Record();
+        if(mode=="motion"||mode=="actions")ReviewMotion();
+        else if(mode!=""&&mode!="checks"&&mode!="looks")Record();
     }
 }

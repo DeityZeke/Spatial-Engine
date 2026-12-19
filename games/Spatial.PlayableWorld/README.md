@@ -1,8 +1,8 @@
-# Windward · PlayableWorld.0A
+# Windward · PlayableWorld.0A.1
 
-[35-second gameplay route](../../docs/evidence/pw.0a/trail.mp4) · [All captures](../../docs/evidence/pw.0a) · [Roadmap](../../PROJECT_MEMORY/FUTURE_RESEARCH.md#playableworld)
+[Punches in motion](../../docs/evidence/pw.0a.1/actions.mp4) · [Movement and lighting tests](../../docs/PW.0A.1.md) · [Original route](../../docs/evidence/pw.0a/trail.mp4) · [Roadmap](../../PROJECT_MEMORY/FUTURE_RESEARCH.md#playableworld)
 
-![Scout on the workshop trail](../../docs/evidence/pw.0a/standing.png)
+![Scout on the workshop trail](../../docs/evidence/pw.0a.1/depth.png)
 
 ## Play
 
@@ -21,11 +21,24 @@ Follow the path straight into the workshop. Turn left before the stair rail and 
 | WASD / mouse / wheel | Move relative to camera / orbit / zoom |
 | Alt / Shift / Shift + forward | Walk / run / sprint after 0.8 s |
 | Space / Ctrl | Jump / hold to crouch |
+| Left click | Punch. Click again during the swing to queue the opposite hand. |
 | Esc / Home | Pause and release cursor / restore camera behind player |
 | F1 / F2 | Guide / diagnostics |
 | F3 | Live tuning, save, load or restore defaults. WASD remains active. |
 | F4 | Detach camera or return. WASD, E/Q and Shift control flight. |
 | F5 | Reset to trailhead |
+| F6 | Freeze the current view and open Rendering & atmosphere |
+| F7 / Tab inside F6 | Toggle the original look / hide or reveal the panel |
+
+## Try the new controls
+
+Run diagonally across the courtyard. **F2** shows the projected root's frame-to-frame motion on the logical canvas. **F3** lets you toggle interpolation and obstacle prediction independently. Keep the camera still and travel at constant speed for a meaningful comparison. Adjust the five animation multipliers separately from speed. The default normal stride is 12% faster and slow walking is 5.5% faster. Run, sprint and crouch retain their previous rates.
+
+Click while moving or jumping. The [action layer](ActionLayer.cs) winds up, turns the chest, extends one fist and guards with the other. One follow-up can be buffered at a time. The pose releases automatically. There are no hits or damage.
+
+Use **F6** on the trail or inside the workshop. Try Original, Vibrant, Soft natural, Stylized depth (default) and Indirect lighting. Adjustments create a custom look. **F7** temporarily shows the PW.0A lighting and materials. **Tab** keeps the comparison active with the panel hidden. Select Original from the menu to keep it after closing. Esc, F6 and Done resume the game. Save to one of three slots in `user://atmosphere.cfg` to persist a look. The last saved slot loads on launch. Loading a different slot previews it until you save. The measured interval includes rendering and any frame cap. Allow the sample to settle after changes.
+
+![Lighting controls](../../docs/evidence/pw.0a.1/desk.png)
 
 Settings live in `user://trail.cfg`. Default camera arm 3.05 m, pivot 1.53 m, right offset 0.215 m, pitch 7.5° down, vertical FOV 55°, zoom 1.5–5 m. Look 0.135/0.115 degrees per pixel, pitch −58° to 72°, inversion and recentering off. Follow rates 32/15 per second and obstruction recovery 6. Dynamic framing adds up to 15% distance and 2.75° pitch. [Orbit](Orbit.cs) sweeps a 17 cm sphere from inside the capsule, anticipates lateral obstructions and fades the player at close range. A low exit can hold the camera down until the arm clears.
 
@@ -41,6 +54,10 @@ One metre per unit, +Y up, initial forward −Z. The sandbox's workshop, pump ho
 
 ## Rendered verification
 
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Verify.ps1 -Polish -Output artifacts/pw01/replay` for the new action pairs, matched camera captures and actual frame caps in addition to controls and traversal. Tests use separate settings files. See [PW.0A.1](../../docs/PW.0A.1.md) for results and remaining limitations.
+
+### Original PW.0A baseline
+
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Verify.ps1 -Timing` from the repository root. Omit `-Timing` for just controls and shots. The default output is artifacts/pw0a. The [route](Route.cs) uses automated input and camera commands. The player walks into the workshop, descends, turns, climbs back out and exits without teleporting. Subsequent independent test scenes reset position. The silent 720p30 clip samples every other frame of a fixed 60 Hz render. It includes these cuts. Capture runs are separate from timing.
 
 The [standing view](../../docs/evidence/pw.0a/standing.png) places the hat near 41%, feet near 96% and centre near 46% of width. The silhouette spans about 55% of screen height. The 1.81 m centreline projects from 41.2% to 94.8%, with the boot and hat extending past it. [4:3 check](../../docs/evidence/pw.0a/standing43.png) retains the same vertical projection.
@@ -52,7 +69,7 @@ The [standing view](../../docs/evidence/pw.0a/standing.png) places the hat near 
 | [Side](../../docs/evidence/pw.0a/side.png) | [Stairs](../../docs/evidence/pw.0a/stairs.png) | [Near wall](../../docs/evidence/pw.0a/wall.png) |
 | [Approach](../../docs/evidence/pw.0a/approach.png) | [Cellar](../../docs/evidence/pw.0a/cellar.png) | [Crouch clearance](../../docs/evidence/pw.0a/crouch.png) |
 
-Godot 4.7.2 .NET Debug on Windows, Ryzen 7 7800X3D and RTX 4070 Ti SUPER. Forward+ Vulkan, 2× MSAA, 1600×900, VSync off. One run per mode. Frame intervals measure time between process callbacks for 33.5 s, excluding the first second and the final pose. These are engine timings, not display latency or GPU counters.
+Godot 4.7.2 .NET Debug on Windows, Ryzen 7 7800X3D and RTX 4070 Ti SUPER. Forward+ Vulkan, 1600×900, VSync off. The project setting of 2 maps to 4× MSAA, verified in PW.0A.1. One run per mode. Frame intervals measure time between process callbacks for 33.5 s, excluding the first second and the final pose. These are engine timings. Display latency and GPU counters were outside this test.
 
 | Mode | Frames | Median ms | p95 | p99 | Max | Mean reported physics ms | Managed B |
 |---|---:|---:|---:|---:|---:|---:|---:|
