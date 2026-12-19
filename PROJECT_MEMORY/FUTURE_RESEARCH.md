@@ -6,12 +6,13 @@
 
 | Milestone | Provisional focus |
 |---|---|
-| PW.0A | Third-person character, camera and navigable island. Implemented for playtesting. |
+| PW.0A | Third-person character, camera and navigable island. Accepted. |
+| [PW.0A.1](../docs/PW.0A.1.md) | Character interpolation, gait cadence, upper-body actions and live rendering comparisons. Ready for playtesting. |
 | PW.0B | Modular construction and destruction, doors, windows and basic edit persistence |
 | PW.0C | Environmental information overlays, inspection and spatial probes |
 | PW.0D | Wind, shelter, flow visualization and environmental wind response |
 | PW.0E | Thermal sources, material interaction and thermal vision |
-| PW.0F | Lighting interaction, shadows and illumination inspection |
+| PW.0F | Spatial light interaction, shadows and illumination inspection. Preserve the Godot rendering controls as a separate presentation layer. |
 | PW.0G | Smoke, fireplaces, ventilation and integrated environmental behaviour |
 | PW.0H | Extended persistence, environmental restoration and prolonged playtesting |
 
