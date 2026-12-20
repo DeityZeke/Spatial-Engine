@@ -1,0 +1,69 @@
+﻿AIR dt=100 errorK=-2.31444E-009 residualJ=-9.61125E-007
+AIR dt=200 errorK=-9.25559E-009 residualJ=-1.25542E-006
+AIR t=60 lower=10.38561 upper=11.29231 residualJ=-2.10332E-007
+AIR t=300 lower=12.10266 upper=15.85075 residualJ=-1.80968E-007
+AIR t=1200 lower=19.13479 upper=27.22562 residualJ=-1.22422E-006
+AIR t=1800 lower=20.46214 upper=25.41697 residualJ=-4.58676E-007
+AIR t=3600 lower=16.08184 upper=15.89259 residualJ=9.62056E-007
+PASS Portable two-layer air balance, clocks and restart
+189/189 groups passed.
+PASS 6000 revisions, 616249 acquisitions, 5991 transitions
+PASS 6000 revisions, 644096 acquisitions, 5963 transitions
+PASS 6000 revisions, 593421 acquisitions, 5996 transitions
+PASS 6000 revisions, 637898 acquisitions, 5999 transitions
+Public integration passed on all three profiles.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+broken
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+buildSurveyHeatDamaged PASS
+checks
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+LOCAL volumes=11 scanUs=0.3004 boundCheckUs=0.1817 retainedUs=2.0168 builds=0
+LOCAL volumes=111 scanUs=1.1382 boundCheckUs=0.1998 retainedUs=2.0287 builds=0
+LOCAL volumes=1112 scanUs=9.4962 boundCheckUs=0.2574 retainedUs=1.9919 builds=0
+HEAT independent time, structure, persistence, collision and observation checks passed
+buildSurveyHeatChecks PASS
+small
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+AWAY start=AirState { LowerK = 290.6750541123402, UpperK = 298.2757893792882, Milliseconds = 1035300, Steps = 10353, SuppliedJ = 7904000, AmbientJ = -1511841.363287673, ToLowerJ = 764093.1457699713 } end=AirState { LowerK = 292.5362422771659, UpperK = 300.6881306123217, Milliseconds = 1281300, Steps = 12813, SuppliedJ = 9872000, AmbientJ = -2273834.273093791, ToLowerJ = 1074979.1388773597 } reads=0
+HEAT END AirState { LowerK = 293.6273112271309, UpperK = 300.0927384317828, Milliseconds = 1574300, Steps = 15743, SuppliedJ = 11036000, AmbientJ = -3297952.3060547775, ToLowerJ = 1440080.9058170845 } 58fc8bc7-6078-4a41-8e21-8188c25d28d3 room=4 view=22
+buildSurveyHeat PASS
+walkthrough
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+AWAY start=AirState { LowerK = 290.6750541123402, UpperK = 298.2757893792882, Milliseconds = 1035300, Steps = 10353, SuppliedJ = 7904000, AmbientJ = -1511841.363287673, ToLowerJ = 764093.1457699713 } end=AirState { LowerK = 292.5362422771659, UpperK = 300.6881306123217, Milliseconds = 1281300, Steps = 12813, SuppliedJ = 9872000, AmbientJ = -2273834.273093791, ToLowerJ = 1074979.1388773597 } reads=0
+HEAT END AirState { LowerK = 293.6273112271309, UpperK = 300.0927384317828, Milliseconds = 1574300, Steps = 15743, SuppliedJ = 11036000, AmbientJ = -3297952.3060547775, ToLowerJ = 1440080.9058170845 } 7f072c5e-13be-4b56-ba2d-a7435c07907d room=4 view=22
+buildSurveyHeat PASS
+walkthrough
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+RESTORE 7f072c5e-13be-4b56-ba2d-a7435c07907d saved=AirState { LowerK = 293.6273112271309, UpperK = 300.0927384317828, Milliseconds = 1574300, Steps = 15743, SuppliedJ = 11036000, AmbientJ = -3297952.3060547775, ToLowerJ = 1440080.9058170845 } live=AirState { LowerK = 293.6291124349612, UpperK = 300.09584038834254, Milliseconds = 1574600, Steps = 15746, SuppliedJ = 11038400, AmbientJ = -3298968.613451247, ToLowerJ = 1440391.2775442342 }
+buildSurveyHeatRestore PASS
+actions PASS
+LOOKS PASS
+motion PASS
+motion PASS
+motion PASS
+motion PASS
+motion PASS
+BUILD CHECKS PASS
+buildStairs PASS
+buildRestore PASS
+buildTour PASS
+buildVillage PASS
+SURVEY resident=38 offset=50 local=38 cells=240 inspectUs=24.900/25.600/29.000
+SURVEY resident=1000 offset=50 local=38 cells=240 inspectUs=25.000/25.500/29.300
+SURVEY resident=1000 offset=3000 local=38 cells=240 inspectUs=25.000/25.500/29.100
+buildSurveyChecks PASS
+buildSurvey PASS
+buildSurveyRestore PASS
+buildSurveyUX PASS
+buildSurveyRestore PASS
+buildSurveyUX PASS

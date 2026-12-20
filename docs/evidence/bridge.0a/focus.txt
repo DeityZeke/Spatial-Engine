@@ -1,0 +1,32 @@
+﻿edit0
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+DISPLAY (1920, 1080) NVIDIA GeForce RTX 4070 Ti SUPER cap=0 vsync=Disabled pieces=357
+FRAME active n=1639 ms=1.151/1.539/1.583 max=1.76 slow25=0 metres=0.0 B=1 gc=0/0/0 heap=42482216 steps=20 pubs=10 registry=0 revisionDelta=0 support=0 reads=0 checks=0 bindings=0 samples=0 advanceUs=0.034 publishUs=0.028 supportUs=0.000 checkUs=0.000 readUs=0.000 probeUs=0.000 uiUs=0.000 firstMeshUs=0.0 prepUs=0.000 submitUs=0.000 meshes=0 colours=0 survey=0 markers=0 volumeUs=0.00 saveUs=0.00 airSaveUs=0.00 editMs=- drawnMs=-
+FRAME overlay n=1499 ms=1.264/1.648/1.744 max=1.82 slow25=0 metres=0.0 B=39 gc=0/0/0 heap=42719384 steps=20 pubs=10 registry=0 revisionDelta=0 support=0 reads=20 checks=21 bindings=10 samples=0 advanceUs=0.037 publishUs=0.022 supportUs=0.000 checkUs=0.040 readUs=0.046 probeUs=0.000 uiUs=1.326 firstMeshUs=2707.2 prepUs=0.000 submitUs=0.071 meshes=0 colours=10 survey=0 markers=0 volumeUs=0.00 saveUs=0.00 airSaveUs=0.00 editMs=- drawnMs=1.174/1.369/1.536
+FRAME slice n=1574 ms=1.200/1.583/1.650 max=1.77 slow25=0 metres=0.0 B=36 gc=0/0/0 heap=42883928 steps=20 pubs=10 registry=0 revisionDelta=0 support=0 reads=20 checks=21 bindings=10 samples=0 advanceUs=0.036 publishUs=0.021 supportUs=0.000 checkUs=0.032 readUs=0.044 probeUs=0.000 uiUs=1.127 firstMeshUs=170.6 prepUs=0.000 submitUs=0.069 meshes=0 colours=10 survey=0 markers=0 volumeUs=0.00 saveUs=0.00 airSaveUs=0.00 editMs=- drawnMs=1.119/1.504/1.511
+FRAME edits n=1445 ms=1.266/1.651/1.787 max=19.16 slow25=0 metres=0.0 B=2069 gc=0/0/0 heap=46172048 steps=20 pubs=16 registry=8 revisionDelta=40 support=8 reads=112 checks=56 bindings=16 samples=80 advanceUs=0.036 publishUs=0.031 supportUs=3.257 checkUs=0.041 readUs=0.203 probeUs=0.842 uiUs=3.268 firstMeshUs=778.5 prepUs=3.735 submitUs=0.930 meshes=8 colours=16 survey=8 markers=8 volumeUs=3.69 saveUs=0.00 airSaveUs=0.00 editMs=11.817/16.858/16.858 drawnMs=1.560/2.519/2.615
+FRAME hinges n=1478 ms=1.266/1.649/1.802 max=6.18 slow25=0 metres=0.0 B=1632 gc=0/0/0 heap=48662008 steps=20 pubs=16 registry=8 revisionDelta=36 support=8 reads=108 checks=56 bindings=14 samples=80 advanceUs=0.034 publishUs=0.031 supportUs=3.101 checkUs=0.039 readUs=0.188 probeUs=0.746 uiUs=3.361 firstMeshUs=0.0 prepUs=3.646 submitUs=0.486 meshes=8 colours=14 survey=8 markers=8 volumeUs=1.18 saveUs=0.00 airSaveUs=0.00 editMs=2.326/3.993/3.993 drawnMs=1.272/2.369/2.568
+buildSurveyHeatEdit PASS
+edit60
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+DISPLAY (1920, 1080) NVIDIA GeForce RTX 4070 Ti SUPER cap=60 vsync=Disabled pieces=357
+FRAME active n=121 ms=16.663/16.714/16.730 max=16.75 slow25=0 metres=0.0 B=18 gc=0/0/0 heap=37225584 steps=20 pubs=10 registry=0 revisionDelta=0 support=0 reads=0 checks=0 bindings=0 samples=0 advanceUs=0.298 publishUs=0.517 supportUs=0.000 checkUs=0.000 readUs=0.000 probeUs=0.000 uiUs=0.000 firstMeshUs=0.0 prepUs=0.000 submitUs=0.000 meshes=0 colours=0 survey=0 markers=0 volumeUs=0.00 saveUs=0.00 airSaveUs=0.00 editMs=- drawnMs=-
+FRAME overlay n=121 ms=16.675/16.802/16.901 max=16.94 slow25=0 metres=0.0 B=490 gc=0/0/0 heap=37472352 steps=20 pubs=10 registry=0 revisionDelta=0 support=0 reads=22 checks=21 bindings=11 samples=0 advanceUs=0.237 publishUs=0.231 supportUs=0.000 checkUs=0.576 readUs=0.639 probeUs=0.000 uiUs=16.066 firstMeshUs=2812.9 prepUs=0.000 submitUs=1.010 meshes=0 colours=11 survey=0 markers=0 volumeUs=0.00 saveUs=0.00 airSaveUs=0.00 editMs=- drawnMs=1.014/1.221/1.221
+FRAME slice n=121 ms=16.671/16.755/16.769 max=16.81 slow25=0 metres=0.0 B=469 gc=0/0/0 heap=37636008 steps=21 pubs=10 registry=0 revisionDelta=0 support=0 reads=20 checks=21 bindings=10 samples=0 advanceUs=0.193 publishUs=0.177 supportUs=0.000 checkUs=0.255 readUs=0.569 probeUs=0.000 uiUs=12.959 firstMeshUs=277.1 prepUs=0.000 submitUs=0.817 meshes=0 colours=10 survey=0 markers=0 volumeUs=0.00 saveUs=0.00 airSaveUs=0.00 editMs=- drawnMs=1.010/1.118/1.118
+FRAME edits n=121 ms=16.666/17.970/18.626 max=18.87 slow25=0 metres=0.0 B=24713 gc=0/0/0 heap=40941400 steps=20 pubs=16 registry=8 revisionDelta=40 support=8 reads=112 checks=56 bindings=16 samples=80 advanceUs=0.249 publishUs=0.445 supportUs=39.442 checkUs=0.637 readUs=2.449 probeUs=10.120 uiUs=44.674 firstMeshUs=756.7 prepUs=43.576 submitUs=6.854 meshes=8 colours=16 survey=8 markers=8 volumeUs=45.87 saveUs=0.00 airSaveUs=0.00 editMs=11.863/16.395/16.395 drawnMs=1.463/7.586/8.371
+FRAME hinges n=121 ms=16.651/17.997/18.150 max=18.21 slow25=0 metres=0.0 B=19946 gc=0/0/0 heap=43454432 steps=20 pubs=16 registry=8 revisionDelta=36 support=8 reads=112 checks=56 bindings=16 samples=80 advanceUs=0.186 publishUs=0.312 supportUs=38.091 checkUs=0.473 readUs=2.467 probeUs=8.975 uiUs=37.279 firstMeshUs=0.0 prepUs=43.159 submitUs=5.819 meshes=8 colours=16 survey=8 markers=8 volumeUs=14.02 saveUs=0.00 airSaveUs=0.00 editMs=2.320/4.065/4.065 drawnMs=1.413/2.593/2.648
+buildSurveyHeatEdit PASS
+short
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+DISPLAY (1920, 1080) NVIDIA GeForce RTX 4070 Ti SUPER cap=60 vsync=Disabled pieces=357
+EVENT t=1.066 frameMs=91.04 gc=0 constructionSaveUs=9219.6 inspectionUs=42558.4 airSaveUs=19960.7 advanceUs=1.0 publishUs=0.0 surveyUs=1139.2 maskUs=0.0 constructionPubUs=0.0 submitUs=332.2
+EVENT t=7.079 frameMs=39.33 gc=0 constructionSaveUs=13071.8 inspectionUs=4735.8 airSaveUs=4677.6 advanceUs=0.0 publishUs=0.0 surveyUs=0.0 maskUs=0.0 constructionPubUs=0.0 submitUs=0.0
+EVENT t=13.079 frameMs=40.88 gc=0 constructionSaveUs=12865.1 inspectionUs=5103.3 airSaveUs=4405.4 advanceUs=0.0 publishUs=0.0 surveyUs=1049.8 maskUs=0.0 constructionPubUs=0.0 submitUs=333.8
+FRAME sustained n=898 ms=16.610/18.249/19.728 max=91.04 slow25=3 metres=18.2 B=33170 gc=0/0/0 heap=74579848 steps=150 pubs=80 registry=10 revisionDelta=50 support=10 reads=2528 checks=334 bindings=80 samples=2368 advanceUs=0.225 publishUs=0.214 supportUs=6.619 checkUs=0.483 readUs=7.166 probeUs=14.697 uiUs=88.893 firstMeshUs=1869.2 prepUs=7.469 submitUs=1.548 meshes=10 colours=80 survey=55 markers=55 volumeUs=6.71 saveUs=129.84 airSaveUs=32.34 editMs=2.673/13.187/13.187 drawnMs=2.014/4.538/5.541
+buildSurveyHeatShort PASS
