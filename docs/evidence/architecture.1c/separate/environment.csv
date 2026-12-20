@@ -1,0 +1,3 @@
+"Name","Value"
+"DOTNET_gcConcurrent","1"
+"DOTNET_GCHeapHardLimit","80000000"

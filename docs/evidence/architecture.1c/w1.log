@@ -1,0 +1,2 @@
+11.0.1 ServerGC=False latency=Interactive clock=10000000 heapCap=2147483648
+cases=239 seconds=49.316822 cpu=49.96875 peakWorkingSet=94412800
