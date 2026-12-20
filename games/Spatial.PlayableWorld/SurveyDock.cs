@@ -310,9 +310,11 @@ internal sealed partial class Survey
         Buttons["delete"].Disabled=count==0||region&&!map.Areas[Area].User;
         Buttons["pause"].Disabled=Buttons["rate"].Disabled=count==0;
         Buttons["pin"].Disabled=count==0||comparison.Count==4&&!comparison.Contains(map.Probes[Probe].Id);
+        if(count==0)Buttons["pause"].Text="Pause";
         if(!region&&count>0)
         {
             Buttons["rate"].Text=map.Probes[Probe].Interval+" ms";
+            Buttons["pause"].Text=map.Probes[Probe].Enabled?"Pause":"Resume";
             Buttons["pin"].Text=comparison.Contains(map.Probes[Probe].Id)?"Unpin":"Pin";
         }
         Buttons["step"].Text=$"Step    {Steps[Step]*1000:0} mm    ·    G";

@@ -28,7 +28,11 @@ internal sealed class Measurements
         Values[Next]=point;
         Next=(Next+1)%Values.Length;
         Count=Math.Min(Count+1,Values.Length);
-        Due=point.Time+ms*.001;
+        double period=ms*.001;
+        // Preserve the requested phase across frame jitter. Skip missed slots,
+        // since a new sample cannot reconstruct a past measurement.
+        if(Due==0)Due=point.Time+period;
+        else Due+=period*Math.Max(1,1+Math.Floor((point.Time-Due+1e-6)/period));
     }
 }
 
@@ -158,9 +162,11 @@ internal sealed class SurveyMap
             (hit,pieces)=(prior.Last.Piece,prior.Last.Contributors);
         else
         {
+            var extent=new Aabb(Origin(cell),One*.5f).Grow(.0001f);
             world.Nearby(p,9,candidates);
             foreach(var member in candidates)
             {
+                if(!member.Bounds.Intersects(extent))continue;
                 bool contributes=false;
                 foreach(var part in member.Parts)
                 {
@@ -179,7 +185,7 @@ internal sealed class SurveyMap
         foreach(var p in Probes)
         {
             var h=Readings[p.Id];
-            if(!p.Enabled||h.Due>time)continue;
+            if(!p.Enabled||h.Due>time+1e-6)continue;
             var next=Sample(p.Point,time,h);
             if(h.Count==0||next.State!=h.Last.State)MarkerVersion++;
             h.Record(next,p.Interval);

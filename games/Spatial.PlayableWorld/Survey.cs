@@ -173,7 +173,7 @@ internal sealed partial class Survey
                 if(Page==0||!Manage(k,key.ShiftPressed,move))return false;
                 break;
         }
-        if(Page==2&&k is Key.T or Key.C or Key.N or Key.V or Key.Delete or Key.X or Key.Enter||Page==2&&move)
+        if(Page==2&&(move||k is Key.T or Key.C or Key.N or Key.V or Key.Delete or Key.X or Key.Enter))
             nextSample=0;
         else Dirty();
         return true;
@@ -330,7 +330,7 @@ internal sealed partial class Survey
         if(rebuild||physicalChanged||selected)ShowAction();
         if(Page==2&&!bench.Active)Preview();else if(preview.Vertices>0){preview.Clear();preview.Submit(false);}
         ObservationTicks+=GetTimestamp()-start;
-        if(rebuild||markerStamp!=map.MarkerVersion||markerSelection!=Probe)DrawMarkers();
+        if(Markers?(rebuild||markerStamp!=map.MarkerVersion||markerSelection!=Probe):Pins!=0)DrawMarkers();
         start=GetTimestamp();
         if(!Hidden)Card();
         UiTicks+=GetTimestamp()-start;

@@ -210,10 +210,10 @@ internal sealed partial class Survey
     {
         if(tagCount==tags.Length||camera.IsPositionBehind(p))return;
         var pos=camera.UnprojectPosition(p);
-        if(pos.X<(Drawer<0?300:700)||pos.X>size.X-496||pos.Y<60||pos.Y>size.Y-95)return;
+        if(pos.X<(Drawer<0?380:744)||pos.X>size.X-546||pos.Y<60||pos.Y>size.Y-95)return;
         for(int i=0;i<tagCount;i++)
             if(Math.Abs(tags[i].Position.X+75-pos.X)<173&&Math.Abs(tags[i].Position.Y-pos.Y)<45)return;
-        var label=tags[tagCount++];label.Visible=true;label.Text=text;label.Position=pos-new Vector2(75,0);
+        var label=tags[tagCount++];label.Visible=true;label.Text=text.Length>15?text[..14]+"…":text;label.ResetSize();label.Position=pos-new Vector2(75,0);
         label.AddThemeColorOverride("font_color",color);
     }
     void Card()
