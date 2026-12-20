@@ -20,6 +20,7 @@ public partial class Island
                 scenario=(mode switch{
                     "buildSurveyPaced" or "buildSurveyUnlimited"=>SurveyMetrics(),
                     "buildSurveyLong"=>SurveyLong(),"buildSurveyScale"=>ContributorCosts(),
+                    "buildSurveyBaseline" or "buildSurveyHeatTime" or "buildSurveyHeatLong"=>HeatMetrics(),
                     "buildSurveyHeatChecks"=>HeatChecks(),"buildSurveyHeatRestore"=>RestoreHeat(false),
                     "buildSurveyHeatDamaged"=>RestoreHeat(true),
                     "buildSurveyHeat"=>HeatRoute(),

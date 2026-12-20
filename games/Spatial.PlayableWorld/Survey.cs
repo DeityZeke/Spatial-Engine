@@ -83,7 +83,7 @@ internal sealed partial class Survey
         if(Mode==GridMode.History)Mode=GridMode.Published;
     }
 
-    internal long MarkerChangedAt;
+    internal long MarkerChangedAt,MeasuredAt;
     internal void Dirty(){redraw=true;nextSample=0;}
     public void Suspend(bool hidden)=>hud.Visible=Active&&!hidden&&!Hidden;
     public bool Editing=>rename.Visible;
@@ -309,6 +309,7 @@ internal sealed partial class Survey
         Aim=aimed==0?eye-camera.GlobalBasis.Z*6:location;
         if(!Locked)Point=Aim;
         Target=Locked?LockedId:aimed;
+        MeasuredAt=GetTimestamp();
         if(Markers)
         {
             long version=map.MarkerVersion;
