@@ -61,7 +61,7 @@ foreach($kind in 'fixed','tiered'){
         foreach($key in 'DOTNET_TieredCompilation','DOTNET_TieredPGO','DOTNET_ReadyToRun'){Remove-Item "Env:$key"}
     }
     foreach($v in 'A','C'){
-        $env:DOTNET_JitDisasm='Hot:StaticCalls Hot:Identity Hot:Copy Hot:Shared Hot:Native Hot:Rebuild Hot:Checked'
+        $env:DOTNET_JitDisasm='Hot:StaticCalls Hot:Identity Hot:Copy Hot:Shared Hot:Native Hot:Rebuild Hot:Checked Driver:Scan'
         $env:DOTNET_JitStdOutFile="$dir/$v-$kind.asm"
         dotnet (Get-ProbeDll $v) $v jit *> "$dir/$v-$kind.log"
         if($LASTEXITCODE -or !(Test-Path "$dir/$v-$kind.asm")){throw "Disassembly $v"}

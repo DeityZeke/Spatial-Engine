@@ -45,11 +45,13 @@ static class Driver
     }
     static void Add(string name,Scene s,Func<Scene,int,ulong> op,int n=4096)
     {
-        cases.Add((name,n,()=>{
-            ulong sum=0;
-            for(int i=0;i<n;i++)sum+=op(s,s.Tape[i]);
-            return sum;
-        }));
+        cases.Add((name,n,()=>Scan(s,op,n)));
+    }
+    static ulong Scan(Scene s,Func<Scene,int,ulong> op,int n)
+    {
+        ulong sum=0;
+        for(int i=0;i<n;i++)sum+=op(s,s.Tape[i]);
+        return sum;
     }
 
     public static void Run(string[] args)
@@ -123,9 +125,7 @@ static class Driver
             cases.Add(("Prepare",256,()=>{main.Refresh();return main.Prepared[0].Bits;}));
             cases.Add(("PreparedAll",4096,()=>{
                 main.Refresh();
-                ulong sum=0;
-                foreach(int j in main.Tape)sum+=Hot.Cached(main,j);
-                return sum;
+                return Scan(main,Hot.Cached,4096);
             }));
             var edit=Data("edit");
             var first=edit.Native[0];
@@ -177,6 +177,13 @@ static class Driver
         csv.WriteLine("op,count,rep,batches,ms,nsPerOp,threadB,totalB,cpuMs,workingB,peakB,check");
         if(worker==2)cases.Reverse(0,13);
         if(worker==3){cases.AddRange(cases.Take(5).ToArray());cases.RemoveRange(0,5);}
+        // Interleave paths to exercise tiering before row calibration, including late rows.
+        for(int round=0;round<4;round++)
+            foreach(var row in cases)
+            {
+                long begin=GetTimestamp();
+                do { sink^=row.Work(); } while(GetElapsedTime(begin).TotalMilliseconds<12);
+            }
         foreach(var row in cases)
         {
             var work=row.Work;
