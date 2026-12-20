@@ -1,5 +1,20 @@
 # Future SpatialLab research
 
+## Environmental Dynamics
+
+Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) is for review. Later steps are provisional and may be reorganized.
+
+| Stage | Main question |
+|---|---|
+| ED.0 | How much regional weather evolves on a calm island from solar forcing, terrain and material properties? [Replay](../docs/evidence/ed.0/island.html) · [Cost](../docs/ED.0-performance.md) |
+| ED.1 | Test regional fidelity, resolution and performance. Separate rigid-lid height, vertical spacing and wet refinement before trusting cloud or rain. |
+| ED.2 | Local wind, pressure, wakes and terrain. Coordinate with EF.6 and [adaptive wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md). |
+| ED.3 | Couple local air, heat, smoke and combustion using [thermal](../docs/THERMAL_REVISIT.md), [smoke](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) and [fluid](../docs/ENVIRONMENTAL_FLUID_METHODS.md) controls. |
+| ED.4 | Conservative regional and local boundary exchange. Reuse [transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) evidence and preserve independent ownership. |
+| ED.5 | Adaptive resolution, persistent activity and scaling. Coordinate with EF.4D dependencies and [weather](../docs/ENVIRONMENTAL_WEATHER_RESEARCH.md) fronts and moving regions. |
+
+Use existing experiments as controls where their assumptions match. Preserve EF, Architecture Review and Windward sequences independently. No shared solver or production integration selected.
+
 ## Architecture review
 
 Independent of the playable track. The following is provisional. [Architecture Review.1A](../docs/Architecture-Review.1A.md) records evidence and [rejection criteria](../docs/Architecture-Review.1A.md#documentation-and-priorities). Consolidation remains closed.

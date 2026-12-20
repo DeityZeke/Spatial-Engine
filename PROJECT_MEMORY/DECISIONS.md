@@ -1,5 +1,7 @@
 # Design decisions
 
+**20 December 2026 · [Environmental Dynamics](../docs/ED.0.md).** Owner objective for game environments is causal realism. Identify what is forced, parameterized and independently reproduced. Preserve scientific and numerical accuracy for the behavior claimed. The island's hydrostatic model is an experimental choice. Independent ownership permits tightly coupled advancement where thermal, pressure and moisture feedback require it.
+
 **20 December 2026 · [Architecture Review.1A](../docs/Architecture-Review.1A.md).** Recorded queries must preserve the backing's regional capabilities and word order. A 4³ Core terminal and a Next mask differ at 56 of 64 bit positions. Match coordinates, order and coverage explicitly. Existing Compact and Next roles stand. Shared arithmetic and a thermal shadow reader remain proposals. Owner direction for future change discovery favors spatially scoped information which independently scheduled consumers can inspect. No event, delivery, cache or scheduling design was selected.
 
 **20 December 2026 · [Workshop air](../docs/Bridge.0A.md).** One authored room, two numerical layers and a portable energy ledger. Construction edits replace immutable physical support without resetting heat. Validate against live EF.4C owner references. Preserve old geometry with held snapshots. Temperature alone never changes a registration. Keep openings out of heat exchange until Bridge.0B. Keep construction authoritative and pair environmental saves by Survey token, history, room, geometry and provider identity.

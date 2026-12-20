@@ -1,5 +1,7 @@
 # Research index
 
+**Environmental Dynamics · ED.0** · [Independent island](ED.0.md) · [Atmospheric replay](evidence/ed.0/island.html) · [Costs](ED.0-performance.md) · [Frozen plan](ED.0-plan.md) · [Provisional ED.1–5](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmental-dynamics). For review. Coastal circulation survived controls. Cloud and rain remain sensitive to the atmospheric model.
+
 **Architecture Review.1A** · [Engine map and priorities](Architecture-Review.1A.md) · [Compatibility, execution and build limits](Architecture-Review.1A-contracts.md) · [Provisional sequence](../PROJECT_MEMORY/FUTURE_RESEARCH.md#architecture-review). Independent of Windward gameplay.
 
 **PW × EF Bridge.0A** · [Live workshop air](Bridge.0A.md) · [Measurement limits](Bridge.0A-performance.md). Implemented for review. Bridge.0B remains proposed for construction-driven exchange and topology migration.

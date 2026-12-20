@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[Environmental Dynamics](FUTURE_RESEARCH.md#environmental-dynamics)** · Independent [ED.0 island](../docs/ED.0.md), [recorded atmosphere](../docs/evidence/ed.0/island.html) and [costs](../docs/ED.0-performance.md).
+
 **[Architecture Review.1A](../docs/Architecture-Review.1A.md)** · Current project boundaries, ownership, consumer call paths, [conversion checks and build qualification](../docs/Architecture-Review.1A-contracts.md) and [provisional experiments](FUTURE_RESEARCH.md#architecture-review). Keep the parallel Windward review status in [HANDOFF](HANDOFF.md).
 
 **[Authority and prepared observations](../SPATIALLAB_DESIGN_REFERENCE.md#6211-authority-and-prepared-observations)** · Observation preparation and retirement preserve authoritative state. Document provider, channel, fidelity, support, age and lifetime. A shared index does not require universal caching or per-read accounting.
