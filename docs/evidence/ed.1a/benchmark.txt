@@ -1,0 +1,6 @@
+worker 1, .NET 11.0.1, server False, latency Interactive, heap 2147483648, frequency 10000000
+All restart windows matched before measurement
+worker 2, .NET 11.0.1, server False, latency Interactive, heap 2147483648, frequency 10000000
+All restart windows matched before measurement
+worker 3, .NET 11.0.1, server False, latency Interactive, heap 2147483648, frequency 10000000
+All restart windows matched before measurement
