@@ -45,7 +45,9 @@ static class Scalar
         {
             double t=293.15-lapse*z,pressure=101325*Pow(t/293.15,9.81/(287.05*lapse));
             double e=611.2*Exp(17.67*(t-273.15)/(t-29.65));
-            col.WriteLine($"{z},{t},{.003*z},{101325*Exp(-z/8400)},{pressure},{pressure/(287.05*t)},{Atmosphere.Saturation(t,z)},{.622*e/(pressure-e)},{293.15-9.81*z/1005}");
+            double background=101325*Exp(-z/8400d);
+            Checks.Need(Abs(.622*e/(background-e)-Atmosphere.Saturation(t,z))<1e-12,"pressure column");
+            col.WriteLine($"{z},{t},{.003*z},{background},{pressure},{pressure/(287.05*t)},{Atmosphere.Saturation(t,z)},{.622*e/(pressure-e)},{293.15-9.81*z/1005}");
         }
     }
 }
