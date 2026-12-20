@@ -25,7 +25,7 @@ if(view.Kind!=Lane.A && view.Kind!=Lane.Clone) return view.Read(p).Require();
 '@)
         if(!$s.Contains('return Original(')){throw 'Material boundary'}
     }
-    Write-Generated $f.Name $s
+    Write-Generated $f.Name ("#pragma warning disable CS0649 // optional stock diagnostics`n"+$s)
     [pscustomobject]@{file=$f.Name;gitBlob=(git rev-parse "${base}:src/Spatial.Thermal/$($f.Name)");original=(Get-FileHash $f.FullName).Hash;generated=(Get-FileHash "$dir/$($f.Name)").Hash}
 }
 $records | Export-Csv -NoTypeInformation "$dir/sources.csv"
