@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Control,[Parameter(Mandatory)][string]$Output,[switch]$Measure)
+param([Parameter(Mandatory)][string]$Control,[Parameter(Mandatory)][string]$Output,[switch]$Measure,[switch]$Confirm)
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/../.."
 $Control=(Resolve-Path $Control).Path
@@ -23,7 +23,7 @@ foreach($row in Import-Csv docs/evidence/architecture.1c/sources.csv){
 }
 $trial=[IO.File]::ReadAllText("$Control/experiments/Architecture.1C/Trial.cs")
 if([IO.File]::ReadAllText("$lab/Stock.cs") -cne $trial.Replace('class Trial','class Stock').Replace('SpatialLab.Pilot.','SpatialLab.Thermal.').Replace('.ViewArg','.Core')){throw 'Stock driver'}
-dotnet build "$PSScriptRoot/Compare.csproj" -c Release "-p:Control=$Control"
+dotnet build "$PSScriptRoot/Compare.csproj" -c Release "-p:Control=$Control" "-p:Confirm=$($Confirm.IsPresent)"
 if($LASTEXITCODE){throw 'Build'}
 New-Item -ItemType Directory -Force "$bin/old"|Out-Null
 Copy-Item "$lab/bin/Release/net11.0/Spatial.Thermal.dll" "$bin/old"
