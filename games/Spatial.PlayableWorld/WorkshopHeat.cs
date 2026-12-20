@@ -13,6 +13,37 @@ internal sealed class AirSpace(IEnumerable<Solid> parts)
 {
     readonly record struct Shape(Aabb Bounds,Transform3D Inverse,Aabb Local);
     readonly Shape[] shapes=parts.Select(s=>new Shape(s.Bounds,s.Pose.AffineInverse(),new(-s.Size*.5f,s.Size))).ToArray();
+    // Project each candidate onto a bounded display plane. The exact centre predicate
+    // is identical to a point read. No acceleration structure persists with the provider.
+    public void Mask(int axis,int mm,int a0,int a1,int b0,int b1,Span<bool> excluded)
+    {
+        int u=axis==0?2:0,v=axis==1?2:1;
+        int width=(a1-a0+124)/125,height=(b1-b0+124)/125;
+        excluded.Clear();
+        float plane=mm/1000f;
+        foreach(ref readonly var shape in shapes.AsSpan())
+        {
+            var box=shape.Bounds;
+            if(plane<box.Position[axis]||plane>box.End[axis])continue;
+            int left=Math.Max(0,(int)((box.Position[u]*1000-a0)/125)-1);
+            int right=Math.Min(width,(int)((box.End[u]*1000-a0)/125)+2);
+            int top=Math.Max(0,(int)((box.Position[v]*1000-b0)/125)-1);
+            int bottom=Math.Min(height,(int)((box.End[v]*1000-b0)/125)+2);
+            Vector3 point=default;
+            point[axis]=plane;
+            for(int y=top;y<bottom;y++)
+            {
+                int start=b0+y*125;
+                point[v]=((start+Math.Min(start+125,b1))/2)/1000f;
+                for(int x=left;x<right;x++)
+                {
+                    start=a0+x*125;
+                    point[u]=((start+Math.Min(start+125,a1))/2)/1000f;
+                    if(box.HasPoint(point)&&shape.Local.HasPoint(shape.Inverse*point))excluded[y*width+x]=true;
+                }
+            }
+        }
+    }
     public bool Clear(Point p)
     {
         Vector3 v=new(p.X/1000f,p.Y/1000f,p.Z/1000f);

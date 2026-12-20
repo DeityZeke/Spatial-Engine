@@ -11,12 +11,13 @@ public partial class Island
         var mesh=s.heatMesh;
         int Find(Part part,int x)=>w.Pieces.Values.Single(a=>a.Data.Kind==part&&a.Data.X==x&&a.Data.Z==-4000).Data.Id;
         int door=Find(Door,-9000),window=Find(Casement,-13000),panel=Find(InfillPanel,-11000);
-        bool sustained=mode=="buildSurveyHeatLong";
+        bool shortRun=mode=="buildSurveyHeatShort";
+        bool sustained=shortRun||mode=="buildSurveyHeatLong";
         GD.Print($"DISPLAY {DisplayServer.WindowGetSize()} {RenderingServer.GetVideoAdapterName()} cap={Engine.MaxFps} vsync={DisplayServer.WindowGetVsyncMode()} pieces={w.Pieces.Count}");
         if(sustained)foreach(int f in Go(-9,3))yield return f;
         else LookFrom(new(-8,2,-6),new(-7,1.2f,-11));
         yield return 80;
-        string[] names=h==null?["baseline"]:sustained?["sustained"]:
+        string[] names=mode=="buildSurveyHeatEdit"?["active","overlay","slice","edits","hinges"]:h==null?["baseline"]:sustained?["sustained"]:
             ["off","active","overlay","slice","body","pins4","pins16","pins64","pins256","history","combined","edits","hinges","outside","held","save"];
         foreach(string name in names)
         {
@@ -66,7 +67,7 @@ public partial class Island
             }
             RenderingServer.FramePostDraw+=Draw;
             long bytes=Allocated(),begin=GetTimestamp();
-            double duration=sustained?60:2;
+            double duration=shortRun?15:sustained?60:2;
             while((GetTimestamp()-begin)/(double)Frequency<duration)
             {
                 var pos=motor.Position;
@@ -74,7 +75,7 @@ public partial class Island
                 double sec=(frame-begin)/(double)Frequency;
                 var before=GC.CollectionCount(0);
                 long sa=b.ConstructionSaveTicks,si=m.SaveTicks,se=h?.SaveTicks??0,a=h?.AdvanceTicks??0,
-                    p=h?.PublishTicks??0,geo=s.PrepareTicks,sent=s.SubmitTicks+mesh.SubmitTicks,ed=w.PublicationTicks;
+                    p=h?.PublishTicks??0,geo=s.PrepareTicks,mask=mesh.PrepareTicks,sent=s.SubmitTicks+mesh.SubmitTicks,ed=w.PublicationTicks;
                 if(sustained)
                 {
                     float dz=((int)(sec/3)%2==0?-.8f:3)-pos.Z;
@@ -101,12 +102,12 @@ public partial class Island
                 double elapsed=Micros(GetTimestamp()-frame)/1000;
                 frames.Add(elapsed);
                 if(sustained&&(elapsed>25||si!=m.SaveTicks||before!=GC.CollectionCount(0)))
-                    GD.Print($"EVENT t={sec:F3} frameMs={elapsed:F2} gc={GC.CollectionCount(0)-before} constructionSaveUs={Micros(b.ConstructionSaveTicks-sa):F1} inspectionUs={Micros(m.SaveTicks-si-(h!.SaveTicks-se)):F1} airSaveUs={Micros(h.SaveTicks-se):F1} advanceUs={Micros(h.AdvanceTicks-a):F1} publishUs={Micros(h.PublishTicks-p):F1} surveyUs={Micros(s.PrepareTicks-geo):F1} constructionPubUs={Micros(w.PublicationTicks-ed):F1} submitUs={Micros(s.SubmitTicks+mesh.SubmitTicks-sent):F1}");
+                    GD.Print($"EVENT t={sec:F3} frameMs={elapsed:F2} gc={GC.CollectionCount(0)-before} constructionSaveUs={Micros(b.ConstructionSaveTicks-sa):F1} inspectionUs={Micros(m.SaveTicks-si-(h!.SaveTicks-se)):F1} airSaveUs={Micros(h.SaveTicks-se):F1} advanceUs={Micros(h.AdvanceTicks-a):F1} publishUs={Micros(h.PublishTicks-p):F1} surveyUs={Micros(s.PrepareTicks-geo):F1} maskUs={Micros(mesh.PrepareTicks-mask):F1} constructionPubUs={Micros(w.PublicationTicks-ed):F1} submitUs={Micros(s.SubmitTicks+mesh.SubmitTicks-sent):F1}");
             }
             long alloc=Allocated()-bytes;
             RenderingServer.FramePostDraw-=Draw;
             if(edits.Count==0)Need(view==m.View.Revision,"registry churn");
-            if(sustained)Need(changes==40&&distance>40,"exercise");
+            if(sustained)Need(changes==(shortRun?10:40)&&distance>(shortRun?10:40),"exercise");
             string Dist(List<double> values)=>values.Count==0?"-":Stats(values.ToArray());
             int n=frames.Count;
             double Per(long? ticks)=>Micros(ticks??0)/n;

@@ -52,6 +52,9 @@ public partial class Island
         h.Switch();Accept(w.Remove(floor.Data.Id));Need(!h.Installed&&!h.Lit,"retire stove");
         Accept(w.History(true,motor.Position));Need(h.Installed&&!h.Lit,"recover stove");
         Need(IronStove.Conflicts(new Member(Piece.At(Wall,IronStove.Foot))),"reserved footprint");
+        s.heatMesh.VerifyMask=true;
+        foreach(int plane in new[]{0,1,2})s.heatMesh.Update(h,h.Current,plane,plane==1?1200:-11000,5,30,40,false,0);
+        s.heatMesh.Hide();s.heatMesh.VerifyMask=false;
         Press(Key.I);Press(Key.F7);h.Paused=false;yield return 20;
         Need(h.Model.State.Milliseconds>state.Milliseconds,"cursor clock");
         Press(Key.F7);Press(Key.I);

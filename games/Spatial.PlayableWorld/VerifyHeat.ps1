@@ -3,6 +3,7 @@ param(
     [string]$Output='artifacts/bridge/replay',
     [switch]$Film,
     [switch]$Timing,
+    [switch]$EditOnly,
     [switch]$MeasureOnly
 )
 $ErrorActionPreference='Stop'
@@ -28,7 +29,11 @@ try{
             throw "$test failed in $dest"
         }
     }
-    if(!$MeasureOnly){
+    if($EditOnly){
+        Invoke-SurveyCheck buildSurveyHeatEdit edit60 '--max-fps 60'
+        Invoke-SurveyCheck buildSurveyHeatEdit edit0 '--max-fps 0'
+        Invoke-SurveyCheck buildSurveyHeatShort short '--max-fps 60'
+    }elseif(!$MeasureOnly){
         Invoke-SurveyCheck buildSurveyHeatChecks checks '--headless --fixed-fps 60'
         Invoke-SurveyCheck buildSurveyHeat small '--fixed-fps 60' '1280x720'
         Invoke-SurveyCheck buildSurveyHeat walkthrough '--fixed-fps 60'

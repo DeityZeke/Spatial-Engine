@@ -13,6 +13,7 @@ internal sealed class ThermalSurface
     (long Revision,int Min,int Max,int Opacity,bool Through,int Layer) style;
     public long Builds,ColorsChanged,PrepareTicks,SubmitTicks;
     public int Vertices;
+    internal bool VerifyMask;
     static StandardMaterial3D Paint()=>new(){
         Transparency=BaseMaterial3D.TransparencyEnum.Alpha,CullMode=BaseMaterial3D.CullModeEnum.Disabled,
         ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,RenderPriority=1};
@@ -67,6 +68,10 @@ internal sealed class ThermalSurface
         {
             Vector3 V(int a,int c)=>axis switch{1=>new(a/1000f,pos/1000f,c/1000f),
                 2=>new(a/1000f,c/1000f,pos/1000f),_=>new(pos/1000f,c/1000f,a/1000f)};
+            int width=(a1-a0+124)/125;
+            Span<bool> excluded=stackalloc bool[width*((b1-b0+124)/125)];
+            ((AirField)obs.Field).Space.Mask(axis,pos,a0,a1,b0,b1,excluded);
+            int slot=0;
             for(int j=b0;j<b1;j+=125)
             {
                 int end=Math.Min(j+125,b1);
@@ -75,7 +80,9 @@ internal sealed class ThermalSurface
                 {
                     int right=Math.Min(a1,x+125);
                     Vector3 centre=V((x+right)/2,(j+end)/2);
-                    bool air=obs.Read(WorkshopHeat.Location(centre)).Status==Status.Available;
+                    bool air=!excluded[slot++];
+                    if(VerifyMask&&air!=(obs.Read(WorkshopHeat.Location(centre)).Status==Status.Available))
+                        throw new InvalidDataException($"Air mask mismatch {centre}");
                     if(air&&run==int.MinValue){run=x;samples[index]=centre;}
                     if(run==int.MinValue||air&&right!=a1)continue;
                     int last=air?right:x;
