@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DllDir)' == ''">
+    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DllDir)' != ''">
+    <Reference Include="$(DllDir)/Spatial.Observations.dll" />
+    <Reference Include="$(DllDir)/Spatial.Objects.dll" />
+    <Reference Include="$(DllDir)/Spatial.Volumes.dll" />
+    <Reference Include="$(DllDir)/Spatial.Core.dll" />
+    <Reference Include="$(DllDir)/Spatial.Flow.dll" />
+  </ItemGroup>
+</Project>

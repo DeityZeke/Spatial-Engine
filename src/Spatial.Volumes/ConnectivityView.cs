@@ -5,6 +5,9 @@ namespace Spatial.Volumes;
 public sealed partial class VolumeView
 {
     public Guid History { get; }
+    /// <summary>Shared by publications of one live registry. Reloads and forks get a fresh identity.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Guid Instance { get; }
     public ImmutableArray<Port> Ports { get; }
     public ImmutableArray<Connection> Connections { get; }
 
@@ -21,6 +24,7 @@ public sealed partial class VolumeView
     internal VolumeView(Guid history)
     {
         History = history;
+        Instance = Guid.NewGuid();
         Volumes = [];
         Ports = [];
         Connections = [];
@@ -30,6 +34,7 @@ public sealed partial class VolumeView
         ImmutableArray<Port> ports, ImmutableArray<Connection> connections, bool topologyChanged)
     {
         History = previous.History;
+        Instance = previous.Instance;
         Revision = revision;
         Volumes = volumes;
         Ports = ports;

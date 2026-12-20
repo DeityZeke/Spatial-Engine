@@ -5,6 +5,7 @@
   <Project Path="../src/Spatial.Flow/Spatial.Flow.csproj" />
   <Project Path="../src/Spatial.Objects/Spatial.Objects.csproj" />
   <Project Path="../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+  <Project Path="../src/Spatial.Observations/Spatial.Observations.csproj" />
   <Project Path="../src/Spatial.Smoke/Spatial.Smoke.csproj" />
   <Project Path="../src/Spatial.Thermal/Spatial.Thermal.csproj" />
   <Project Path="../src/Spatial.Wind/Spatial.Wind.csproj" />
