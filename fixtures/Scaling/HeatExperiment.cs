@@ -115,7 +115,7 @@ internal sealed class HeatExperiment
         {
             if(solid[i]) continue;
             var a=sample(Point(Center(i)));
-            if(a.State<=AirState.Solid || !float.IsFinite(a.Velocity.LengthSquared()))
+            if(a.State<=SpatialLab.Flow.AirState.Solid || !float.IsFinite(a.Velocity.LengthSquared()))
                 throw new InvalidOperationException("Invalid wind coverage.");
             v[i]=a.Velocity;
             Samples++;
