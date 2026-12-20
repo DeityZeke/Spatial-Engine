@@ -14,7 +14,7 @@ function New-VariantProject([string]$Name,[string[]]$Files,[string[]]$References
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <DefineConstants>$Define</DefineConstants>
+    <DefineConstants>TRACE;$Define</DefineConstants>
     <OutputType>$kind</OutputType>
     <UseAppHost>false</UseAppHost>
   </PropertyGroup>
@@ -40,7 +40,11 @@ $rows=foreach($v in 'A','B','C','D','E'){
     $mathFiles=@($math)
     $mathRefs=@()
     switch($v){
-        A {$sources+=$math,$a,$b}
+        A {
+            $projects.Add('<Project Path="'+[Security.SecurityElement]::Escape($core)+'" />')
+            $projects.Add('<Project Path="'+[Security.SecurityElement]::Escape($next)+'" />')
+            $sources+=$math,$a,$b
+        }
         B {
             $core=New-VariantProject Unified @($c,$n) @() ''
             $next=$core
@@ -73,10 +77,17 @@ $rows=foreach($v in 'A','B','C','D','E'){
     [IO.File]::WriteAllText("$root/Variants.slnx","<Solution>$projects</Solution>",$utf8)
     dotnet publish "$root/Variants.slnx" -c Release --nologo *> "$root/build.log"
     if($LASTEXITCODE){Get-Content "$root/build.log" -Tail 20|Out-Host;throw "build $v"}
+    if(Select-String -Path "$root/build.log" -SimpleMatch '\bin\Debug\'){throw "Debug reference in $v"}
     foreach($client in 'CoreClient','NextClient','BothClient','MathClient','Probe'){
         $dir="$root/$client/bin/Release/net11.0/publish"
         $files=Get-ChildItem -File $dir|Where-Object Extension -ne '.pdb'
         $dlls=$files|Where-Object Extension -eq '.dll'
+        if($v -eq 'A'){
+            foreach($dll in $dlls|Where-Object Name -like 'Spatial.Core*.dll'){
+                $stock=Get-FileHash "$src/$($dll.BaseName)/bin/Release/net11.0/$($dll.Name)"
+                if($stock.Hash -ne (Get-FileHash $dll.FullName).Hash){throw 'Release binary mismatch'}
+            }
+        }
         if($client -ne 'Probe'){
             dotnet "$dir/$client.dll" *> "$root/$client.log"
             if($LASTEXITCODE){throw "$client failed"}
