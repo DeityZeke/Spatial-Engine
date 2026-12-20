@@ -153,11 +153,12 @@ internal sealed partial class Survey
         head.AddChild(caption);caption.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
         caption.AddThemeFontSizeOverride("font_size",22);
         ButtonIn(head,"dismiss","×","Collapse settings",()=>Open(-1)).SizeFlagsHorizontal=Control.SizeFlags.ShrinkEnd;
-        foreach(int id in new[]{0,6,7,8,9})
+        foreach(int id in new[]{0,6,7,8,9,11,12})
         {
             var page=new VBoxContainer();pages[id]=page;sheet.AddChild(page);
         }
-        SetupLayers();SetupAuthoring();
+        SetupLayers();SetupAuthoring();SetupHeat();
+        rail.MoveChild(Buttons["thermal"].GetParent(),12);
         ButtonIn(controls,"details","Details   J","Expand technical information",()=>{showCard=true;if(Page==2)Open(-1);Hot(Key.J);},()=>Detail);
         ButtonIn(controls,"lock","Lock   L","Freeze the survey selection",()=>Hot(Key.L),()=>Locked);
         ButtonIn(controls,"card","Hide","Show or hide the selection card",()=>showCard=!showCard);
@@ -355,7 +356,7 @@ internal sealed partial class Survey
             hint.Text=Cursor?"  F7  /  RMB    Resume":"  F7    Use mouse";
             if(sheetBox.Visible)
             {
-                caption.Text=Drawer switch{6=>"Occupancy",7=>"Volumes",8=>"Probes",9=>"Cutaway",_=>"Display"};
+                caption.Text=Drawer switch{6=>"Occupancy",7=>"Volumes",8=>"Probes",9=>"Cutaway",11=>"Temperature",12=>"Air history",_=>"Display"};
                 foreach(var pair in pages)pair.Value.Visible=Drawer==pair.Key;
                 manager.Visible=Page!=0;
                 if(Page!=0)UpdateList();
@@ -390,9 +391,11 @@ internal sealed partial class Survey
             if(!build&&Page!=0&&indices.Count==0)info+="\n\nNo matching selection";
             else if(!build&&Page==1)info+="\n\n"+RegionInfo();
             else if(!build&&Page==2)info+="\n\n"+ProbeInfo();
+            if(!build&&Drawer is 11 or 12)info=ThermalInfo();
             if(map.RecoveryWarning!="")info+="\n"+Ink(Dawn,map.RecoveryWarning);
             card.Text=info;card.ResetSize();card.Position=new(size.X-442,build?26:97);
         }
+        if(map.Heat!=null)ThermalHud(size,build);
         watch.Visible=comparison.Count!=0;
         if(watch.Visible)
         {
@@ -400,7 +403,7 @@ internal sealed partial class Survey
             foreach(int id in comparison)
             {
                 var p=map.Probes.Find(m=>m.Id==id);
-                if(p!=null)text+="\n"+Safe(p.Name[..Math.Min(14,p.Name.Length)])+"    "+ReadingText(p);
+                if(p!=null)text+="\n"+Safe(p.Name[..Math.Min(11,p.Name.Length)])+"    "+(AirPins?AirText(p):ReadingText(p));
             }
             watch.Text=text;watch.ResetSize();watch.Position=new(size.X-442,size.Y-(build?330:190));
             if(card.Visible&&card.Position.Y+card.Size.Y>watch.Position.Y-10)watch.Position=new(294,size.Y-(build?330:185));

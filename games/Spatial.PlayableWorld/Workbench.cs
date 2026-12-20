@@ -23,9 +23,9 @@ internal sealed class Workbench
     public void EnableMap(bool thermal=true)
     {
         Map=new(World,path,!blocked);
-        if(!thermal||blocked)return;
-        var air=new WorkshopHeat(World,Map,new IronStove(root),path,true);
-        if(air.Recovery!=""||air.Issue!="")Tell(air.Recovery!=""?air.Recovery:air.Issue,10);
+        if(!thermal)return;
+        var air=new WorkshopHeat(World,Map,new IronStove(root),path,!blocked);
+        if(!blocked&&(air.Recovery!=""||air.Issue!=""))Tell(air.Recovery!=""?air.Recovery:air.Issue,10);
     }
     public readonly Joinery Tool=new();
     public Building World{get;private set;}

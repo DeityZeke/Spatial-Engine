@@ -66,12 +66,13 @@ internal sealed partial class Survey
         SetCursor(false);Open(-1);Minimal=false;
         if(!Active)
         {
-            ClearExtras();ClearPaint();layer.Clear();focus.Clear();layer.Submit(false);focus.Submit(false);
+            heatMesh.Hide();ClearExtras();ClearPaint();layer.Clear();focus.Clear();layer.Submit(false);focus.Submit(false);
             gridBatch?.Show(0,0,0,false);Cells=0;
             Release();Locked=false;corner=chimney=null;Bore="";hud.Visible=false;rename.Visible=false;
         }
         else
         {
+            foreach(var record in map.Readings.Values)record.Due=0;
             if(map.Notice!="")bench.Tell(map.Notice,5);
             redraw=true;nextSample=0;
         }
@@ -128,7 +129,7 @@ internal sealed partial class Survey
                 Open(Page==0?-1:Page+6);
                 break;
             case Key.Backspace when Page==0:
-                Open(-1);Release();Surface=Tint.None;Grid=Collision=Regions=Markers=Through=Slice=Isolate=Locked=false;
+                Open(-1);ShowHeat(false);Release();Surface=Tint.None;Grid=Collision=Regions=Markers=Through=Slice=Isolate=Locked=false;
                 chimney=null;Bore="";break;
             case Key.H:SetCursor(false);Open(-1);Hidden=!Hidden;break;
             case Key.J:Detail=!Detail;break;
@@ -289,7 +290,7 @@ internal sealed partial class Survey
     {
         if(map!=bench.Map)
         {
-            map=bench.Map!;Area=3;Probe=0;Isolate=Locked=false;corner=chimney=null;Bore="";
+            heldAir=null;Open(-1);map=bench.Map!;Area=3;Probe=0;Isolate=Locked=false;corner=chimney=null;Bore="";
             ClearExtras();comparison.Clear();listSignature="";painted.Clear();cut.Clear();Release();Dirty();
         }
         if(!Active)return;
@@ -311,9 +312,10 @@ internal sealed partial class Survey
         if(Markers)
         {
             long version=map.MarkerVersion;
-            map.Observe(time);
+            map.Observe(time,true);
             if(version!=map.MarkerVersion)MarkerChangedAt=GetTimestamp();
         }
+        if(Thermal)heatMesh.Update(Heat,Heat.Acquire(out _),Plane,SectionMm,HeatMin,HeatMax,Alpha,Through,AirLayer);
         bool selected=lastSelected!=Target||Grid&&Cell(Point)!=lastCell;
         lastCell=Cell(Point);
         float spacing=Mode is GridMode.Overlap or GridMode.Centre?Sizes[Resolution]:.5f;

@@ -7,6 +7,26 @@ public partial class Island : Node3D
     readonly Orbit orbit=new();
     readonly Tune tune=new();
     Survey? survey;
+    Label? heatClock;
+    int shownSpeed=-1;
+    void AirClock(WorkshopHeat heat)
+    {
+        int value=survey?.Active==true&&!survey.Hidden||guide.Showing||desk.Open?1:heat.Paused?0:heat.Speed;
+        if(value==shownSpeed)return;
+        shownSpeed=value;
+        if(value==1&&heatClock==null)return;
+        if(heatClock==null)
+        {
+            var layer=new CanvasLayer{Layer=5};AddChild(layer);
+            heatClock=new(){Position=new(28,335),MouseFilter=Control.MouseFilterEnum.Ignore};
+            heatClock.AddThemeColorOverride("font_color",new("ffda89"));
+            heatClock.AddThemeFontSizeOverride("font_size",19);
+            heatClock.AddThemeConstantOverride("outline_size",6);
+            layer.AddChild(heatClock);
+        }
+        heatClock.Visible=value!=1;
+        heatClock.Text=value==0?"THERMAL TIME   PAUSED":$"THERMAL TIME   {value}×";
+    }
     FieldGuide guide=null!;
     LightDesk desk=null!;
     Landscape island=null!;
@@ -180,7 +200,11 @@ public partial class Island : Node3D
     }
     public override void _Process(double delta)
     {
-        if(!guide.Showing&&!desk.Open)bench?.Heat?.Tick(delta);
+        if(bench?.Heat is {} heat)
+        {
+            if(!guide.Showing&&!desk.Open)heat.Tick(delta);
+            AirClock(heat);
+        }
         bool building=bench?.Active==true;
         if(survey?.Active==true)survey.Suspend(desk.Open||guide.Showing);
         if(survey?.Editing==true)return;

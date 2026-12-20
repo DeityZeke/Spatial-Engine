@@ -20,6 +20,15 @@ internal readonly record struct Reading(double Time,GridPoint Cell,PointOccupanc
 internal sealed class Measurements
 {
     public readonly Reading[] Values=new Reading[24];
+    public readonly AirSample[] Air=new AirSample[240];
+    public int AirCount,AirNext;
+    public AirSample Latest=>Air[(AirNext+Air.Length-1)%Air.Length];
+    public AirSample At(int i)=>Air[(AirNext+Air.Length-AirCount+i)%Air.Length];
+    public void RecordAir(AirSample sample)
+    {
+        Air[AirNext]=sample;AirNext=(AirNext+1)%Air.Length;
+        AirCount=Math.Min(Air.Length,AirCount+1);
+    }
     public int Count,Next;
     public double Due;
     public Reading Last=>Values[(Next+Values.Length-1)%Values.Length];
@@ -183,9 +192,11 @@ internal sealed class SurveyMap
         }
         return new(time,cell,view.GetCell(cell),boxes,Query(p,[]),view.Revision,hit,pieces,world.Revision);
     }
-    public void Observe(double time)
+    public void Observe(double time,bool temperature=false)
     {
         long start=Stopwatch.GetTimestamp();
+        Spatial.Observations.Status status=default;
+        var source=temperature?Heat?.Acquire(out status):null;
         foreach(var p in Probes)
         {
             var h=Readings[p.Id];
@@ -193,6 +204,7 @@ internal sealed class SurveyMap
             var next=Sample(p.Point,time,h);
             if(h.Count==0||next.State!=h.Last.State)MarkerVersion++;
             h.Record(next,p.Interval);
+            if(temperature&&Heat!=null)h.RecordAir(Heat.Sample(source,p.Point,time,status));
         }
         MeasureTicks+=Stopwatch.GetTimestamp()-start;
     }

@@ -35,7 +35,7 @@ internal sealed partial class Survey
             box.AddThemeConstantOverride("line_separation",2);
             box.AddThemeStyleboxOverride("normal",Backdrop(19));
         }
-        Panel(menu,277,17);Panel(card,418,18);Panel(watch,410,18);
+        Panel(menu,235,16);Panel(card,418,18);Panel(watch,410,18);
         SetupDock();
         hud.AddChild(cross);cross.AddThemeFontSizeOverride("font_size",27);cross.AddThemeConstantOverride("outline_size",5);
         for(int i=0;i<tags.Length;i++)
@@ -164,8 +164,20 @@ internal sealed partial class Survey
             $"\n[b]{Safe(tag.Name)}[/b]    #{tag.Id}    {(tag.Visible?"Visible":"Hidden")}"+
             $"\nStructure {v.StructuralRevision}   ·   Membership {v.MembershipRevision}"+
             $"\nSize   {PositionText(b.Size)}\n{v.Geometry.Length} contributors   ·   {overlaps} overlaps"+
-            $"\nChannels   {channels}    ·    fields unavailable"+
+            $"\nChannels   {channels}    ·    {(v.Id==Heat.Room?"Workshop air":"No air binding")}"+
             (Detail?"\n"+Dim("IDs  ")+ListIds(v.Geometry.Select(g=>(int)g.PieceId)):"");
+    }
+    string AirText(Marker p)
+    {
+        var h=map.Readings[p.Id];
+        if(!p.Enabled)return Dim("Paused");
+        if(!Markers)return Dim("Sampling off");
+        if(h.AirCount==0)return Dim("Waiting");
+        var a=h.Latest;
+        if(a.Geometry!=Heat.Geometry||a.Lifetime!=Heat.Lifetime)
+            return Dim("Changed · waiting");
+        if(time-a.At>p.Interval*.001+.25)return Dim("Stale");
+        return a.Label+$"   {time-a.At:0.0}s";
     }
     string ReadingText(Marker p)
     {
@@ -181,12 +193,13 @@ internal sealed partial class Survey
         {
             if(PlacementMode!=Placement.Free)
                 text+=$"\nHit {(HitId>0?"#"+HitId:"terrain / prop")}   {PositionText(Face)}\nNormal   {Normal.X:0.00}   {Normal.Y:0.00}   {Normal.Z:0.00}";
-            text+="\n"+PointInfo(ProposedReading);
+            text+="\n"+PointInfo(ProposedReading)+"\nAir   "+Heat.Read(Proposed,time).Label;
         }
         if(map.Probes.Count>0)
         {
             var p=map.Probes[Probe];var h=map.Readings[p.Id];
             text+="\n\n"+Title($"#{p.Id}   {Safe(p.Name)}")+$"\n{PositionText(p.Point)}\n"+ReadingText(p)+$"   ·   {p.Interval} ms";
+            if(h.AirCount>0)text+="\nAir   "+AirText(p)+$"\nr{h.Latest.Revision}   ·   source {h.Latest.SourceMs*.001:0.0} s";
             if(h.Count>0)
             {
                 text+="\n"+PointInfo(h.Last)+$"\n{h.Last.Time:0.0}s    r{h.Last.Revision}    [{CellText(h.Last.Cell)}]\n";
@@ -197,11 +210,11 @@ internal sealed partial class Survey
                 }
             }
         }
-        text+="\n\n"+Title("BODY")+"    "+Dim("Fields unavailable");
+        text+="\n\n"+Title("BODY")+"    "+Dim("Cell / Air");
         foreach(var (name,y) in new[]{("Feet",.04f),("Knees",.48f),("Torso",player.Low?.76f:1.03f),("Eyes",player.Low?1.29f:1.64f)})
         {
             var r=map.Sample(player.Position+Vector3.Up*y,time);
-            text+=$"\n{name}  +{y:0.00} m   {r.State}   ·   {r.Regions} regions";
+            text+=$"\n{name}  +{y:0.00} m   {r.State}   ·   {Heat.Read(player.Position+Vector3.Up*y,time).Label}";
         }
         return text;
     }
