@@ -5,6 +5,54 @@ namespace IslandLab;
 
 static class Report
 {
+    // Secondary diagnostics of saved states only. No solver steps or fitted thresholds.
+    public static void Paired(string dir)
+    {
+        using var file=new StreamWriter($"{dir}/paired.csv");
+        file.WriteLine("id,reference,hours,stationRmsK,sensibleMJm2,peakUp,hour,x,y,faceASL,halfMaxEWm,halfMaxNSm");
+        foreach(var (id,control,n) in new (string,string,int)[]{
+            ("A","A",72),("B","A",72),("C","A",72),("D","B",72),("D","C",72),
+            ("Exchange","B",72),("Terrain","B",72),("Drag","C",72),("NoRain","A",72),
+            ("Flat","A",72),("FlatB","Flat",48),("CoastB","Coast",48),("Short","A",48),("Fine","A",24)})
+        {
+            Atmosphere Open(string key)=>new(Run.Case(key)){Trace=new(Run.Case(key))};
+            var a=Open(id);var b=Open(control);
+            double square=0,peak=0;
+            int at=0,cell=0;
+            static double Low(Atmosphere a,int x,int y)
+            {
+                int j=a.S.Index(x,y);
+                int count=(int)(300/a.S.Dz);
+                double sum=0;
+                for(int i=0;i<count;i++)sum+=a.Air(j+(a.Bottom[j]+i)*a.S.Area);
+                return sum/count;
+            }
+            for(int h=1;h<=n;h++)
+            {
+                Run.Load(a,h);Run.Load(b,h);
+                foreach(var site in Terrain.Sites)
+                {
+                    double delta=Low(a,site.X,site.Y)-Low(b,site.X,site.Y);
+                    square+=delta*delta;
+                }
+                for(int i=0;i<a.W.Length;i++)
+                    if(a.W[i]>peak){peak=a.W[i];cell=i;at=h;}
+            }
+            double rms=Sqrt(square/(n*Terrain.Sites.Length)),heat=a.Sensible/1e6;
+            Run.Load(a,at);
+            int size=a.S.N,col=cell%size,row=cell/size%size;
+            int Count(int stride,int limit)
+            {
+                int k=0;
+                while(k<limit && a.W[cell+(k+1)*stride]>=.5*peak)k++;
+                return k;
+            }
+            double ew=(1+Count(-1,col)+Count(1,size-1-col))*a.S.Dx;
+            double ns=(1+Count(-size,row)+Count(size,size-1-row))*a.S.Dx;
+            file.WriteLine($"{id},{control},{n},{rms},{heat},{peak},{at},{col},{row},{(cell/a.S.Area+1)*a.S.Dz},{ew},{ns}");
+        }
+    }
+
     public static List<Hour> Rows(string dir,string id,StreamWriter budgets)
     {
         string dest=Path.Combine(dir,"profiles");

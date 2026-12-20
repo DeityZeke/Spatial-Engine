@@ -4,6 +4,7 @@ Directory.CreateDirectory(dir);
 switch(args[0])
 {
     case "report":Report.Build(dir,args[1..]);break;
+    case "paired":Report.Paired(dir);break;
     case "pack":Atlas.Build(dir,args[1..]);break;
     case "verify":Checks.Verify();break;
     case "drag":Checks.DragLedger(dir,args[1],int.Parse(args[2]));break;
