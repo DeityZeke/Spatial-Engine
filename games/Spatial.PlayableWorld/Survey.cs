@@ -63,7 +63,7 @@ internal sealed partial class Survey
     internal void Toggle()
     {
         Active=!Active;Hidden=false;
-        SetCursor(false);Drawer=-1;Minimal=false;
+        SetCursor(false);Open(-1);Minimal=false;
         if(!Active)
         {
             ClearExtras();ClearPaint();layer.Clear();focus.Clear();layer.Submit(false);focus.Submit(false);
@@ -103,6 +103,7 @@ internal sealed partial class Survey
         if(!Active||bench.Active)return false;
         if(k==Key.F7){if(!key.Echo)SetCursor(!Cursor);return true;}
         if(k==Key.Escape&&Drawer>=0){Open(-1);return true;}
+        if(k==Key.B)Open(-1);
         if(k==Key.B||k==Key.F4||k is Key.F1 or Key.F3 or Key.F6)SetCursor(false);
         int d=key.ShiftPressed?-1:1;
         bool move=k is Key.Up or Key.Down or Key.Right or Key.Left or Key.Pageup or Key.Pagedown;
@@ -129,7 +130,7 @@ internal sealed partial class Survey
             case Key.Backspace when Page==0:
                 Open(-1);Release();Surface=Tint.None;Grid=Collision=Regions=Markers=Through=Slice=Isolate=Locked=false;
                 chimney=null;Bore="";break;
-            case Key.H:SetCursor(false);Hidden=!Hidden;break;
+            case Key.H:SetCursor(false);Open(-1);Hidden=!Hidden;break;
             case Key.J:Detail=!Detail;break;
             case Key.M:Labels=!Labels;break;
             case Key.L:Locked=!Locked;LockedId=Locked?Target:0;chimney=null;Bore="";break;
@@ -182,18 +183,21 @@ internal sealed partial class Survey
     Vector3 Snap(Vector3 p)=>(p/Steps[Step]).Round()*Steps[Step];
     bool Manage(Key k,bool reverse,bool move)
     {
+        if(!Managing)return false;
+        if(k is not (Key.N or Key.Backspace)&&!CanEdit())return false;
         bool region=Page==1;
         var tag=map.Areas[Area];
         var mark=map.Probes.Count==0?null:map.Probes[Probe];
         if(k==Key.T)
         {
             int delta=reverse?-1:1;
-            if(region)Area=PosMod(Area+delta,map.Areas.Count);
-            else if(mark!=null)Probe=PosMod(Probe+delta,map.Probes.Count);
+            int item=indices[PosMod(indices.IndexOf(SelectedIndex)+delta,indices.Count)];
+            if(region)Area=item;else Probe=item;
             return true;
         }
         if(k==Key.N)
         {
+            search.Clear();
             if(!Valid(Aim)&&region){bench.Tell("Outside the 100 m survey limit");return true;}
             if(region)
             {
@@ -217,6 +221,7 @@ internal sealed partial class Survey
         if(!region&&mark==null)return false;
         if(k==Key.R)
         {
+            renameId=ManagedId;
             rename.Text=region?tag.Name:mark!.Name;
             Hidden=false;rename.Visible=true;rename.GrabFocus();rename.SelectAll();return true;
         }

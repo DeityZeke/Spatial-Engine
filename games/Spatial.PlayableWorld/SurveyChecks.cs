@@ -75,6 +75,26 @@ public partial class Island
         yield return 8;Need(map.Readings[stationary.Id].Count>0,"new point sampled");
         Press(Key.Delete);Press(Key.I);Press(Key.F4);
 
+        Press(Key.I);
+        foreach(bool region in new[]{false,true})
+        {
+            int first=region?map.AddArea(new(0,0,0,1,1,1),"TestShop"):map.AddProbe(Vector3.Zero,"TestShop");
+            int second=region?map.AddArea(new(1,0,0,2,1,1),"TestFlue"):map.AddProbe(Vector3.One,"TestFlue");
+            s.Open(region?7:8);
+            if(region)s.Area=first;else {s.Probe=first;s.comparison.Add(map.Probes[first].Id);}
+            s.search.Text="TestFlue";Press(Key.T);Press(Key.V);
+            Need(region?map.Areas[first].Visible&&!map.Areas[second].Visible:
+                map.Probes[first].Visible&&!map.Probes[second].Visible&&s.comparison.Count==1,"filtered selection");
+            s.search.Text="NoSuchName";Press(Key.Delete);Press(Key.R);Press(Key.X);Press(Key.Enter);
+            Need(!s.Editing&&s.Buttons["delete"].Disabled,"empty search blocks edits");
+            s.search.Clear();Press(Key.I);Press(Key.I);Press(Key.Delete);
+            Need(s.Page==0&&s.Drawer<0,"no hidden shortcut");
+            s.Open(region?7:8);Press(Key.H);Press(Key.Delete);Press(Key.H);
+            Need(region?map.Areas.Count==second+1:map.Probes.Count==second+1,"preserved records");
+            if(region){map.DropArea(second);map.DropArea(first);s.Area=3;}
+            else {s.comparison.Clear();map.DropProbe(second);map.DropProbe(first);s.Probe=0;}
+        }
+        Press(Key.I);
         string file=Path.Combine(output,"fixture.bin");
         Building room=new(null);
         var m=new SurveyMap(room,file,false);

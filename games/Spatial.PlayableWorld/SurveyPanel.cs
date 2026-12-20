@@ -51,7 +51,7 @@ internal sealed partial class Survey
     internal void FinishName(string text)
     {
         string name=Safe(text.Trim());
-        if(name.Length is >0 and <=32)
+        if(name.Length is >0 and <=32&&CanEdit()&&ManagedId==renameId)
         {
             if(Page==1)map.Style(Area,map.Areas[Area] with{Name=name});
             if(Page==2)map.Edit(Probe,map.Probes[Probe] with{Name=name});

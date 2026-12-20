@@ -235,10 +235,11 @@ internal sealed partial class Survey
         ButtonIn(region,"island","Isolate   X","Show only selected region contributors",()=>Hot(Key.X),()=>Isolate);
         sheet.AddChild(manager);
         manager.AddChild(search);search.CustomMinimumSize=new(0,39);
-        search.TextChanged+=_=>{listSignature="";nextSample=0;};
+        search.TextChanged+=_=>{listSignature="";if(Managing)UpdateList();nextSample=0;};
         manager.AddChild(list);list.CustomMinimumSize=new(0,188);list.AddThemeFontSizeOverride("font_size",19);
         list.AddThemeConstantOverride("v_separation",7);
         list.ItemSelected+=i=>{
+            if(!Managing||i<0||i>=indices.Count)return;
             if(Page==1){Area=indices[(int)i];Dirty();}
             else {Probe=indices[(int)i];nextSample=0;}
         };
@@ -254,6 +255,7 @@ internal sealed partial class Survey
             ()=>map.Probes.Count>0&&!map.Probes[Probe].Enabled);
         ButtonIn(row,"pin","Pin","Monitor up to four points",Pin,()=>map.Probes.Count>0&&comparison.Contains(map.Probes[Probe].Id));
         ButtonIn(manager,"focus","Inspect centre","Lock Survey to the selected world position",()=>{
+            if(!CanEdit())return;
             Point=Page==1?Bounds(Selected.Bounds).GetCenter():map.Probes[Probe].Point;
             Locked=true;LockedId=0;Bore="";chimney=null;Dirty();
         });
@@ -276,9 +278,19 @@ internal sealed partial class Survey
         }
         number.ReleaseFocus();nextSample=0;
     }
+    bool Managing=>Active&&!Hidden&&!Minimal&&!bench.Active&&Page is 1 or 2&&Drawer==Page+6;
+    int SelectedIndex=>Page==1?Area:Probe;
+    long ManagedId=>Page==1?map.Areas[Area].Id:map.Probes[Probe].Id;
+    long renameId;
+    bool CanEdit()
+    {
+        if(!Managing)return false;
+        UpdateList();
+        return indices.Contains(SelectedIndex);
+    }
     void Pin()
     {
-        if(map.Probes.Count==0)return;
+        if(!CanEdit()||Page!=2)return;
         int id=map.Probes[Probe].Id;
         if(!comparison.Remove(id)&&comparison.Count<4)comparison.Add(id);
         Markers=true;
@@ -300,7 +312,13 @@ internal sealed partial class Survey
             }
         }
         int selected=indices.IndexOf(index);
+        if(selected<0&&indices.Count>0)
+        {
+            selected=0;
+            if(region){Area=indices[0];Dirty();}else Probe=indices[0];
+        }
         if(selected>=0&&!list.IsSelected(selected)){list.Select(selected);list.EnsureCurrentIsVisible();}
+        if(selected<0)list.DeselectAll();
         Buttons["corner"].Text=corner==null?"First corner   N":"Finish box   N";
         Buttons["place"].Disabled=!CanPlace||count>=MaxProbes;
         Buttons["relocate"].Disabled=!CanPlace||count==0;
@@ -310,6 +328,12 @@ internal sealed partial class Survey
         Buttons["delete"].Disabled=count==0||region&&!map.Areas[Area].User;
         Buttons["pause"].Disabled=Buttons["rate"].Disabled=count==0;
         Buttons["pin"].Disabled=count==0||comparison.Count==4&&!comparison.Contains(map.Probes[Probe].Id);
+        if(selected<0)foreach(string id in new[]{"name","focus","visible","delete","pause","rate","pin","relocate"})
+            Buttons[id].Disabled=true;
+        Buttons["color"].Disabled=Buttons["island"].Disabled=selected<0;
+        foreach(var (id,button) in Buttons)
+            if(id.StartsWith("move",StringComparison.Ordinal)||id.StartsWith("resize",StringComparison.Ordinal))
+                button.Disabled=selected<0;
         if(count==0)Buttons["pause"].Text="Pause";
         if(!region&&count>0)
         {
@@ -363,8 +387,9 @@ internal sealed partial class Survey
                 info=Ink(Blocked(ActionId)?"ff907e":Sea,$"[b]{status}   {(ActionId>0?"#"+ActionId:"")}[/b]")+
                     (conflict&&ActionId!=Target?"\nSurvey selection differs":"")+"\n"+info;
             }
-            if(!build&&Page==1)info+="\n\n"+RegionInfo();
-            if(!build&&Page==2)info+="\n\n"+ProbeInfo();
+            if(!build&&Page!=0&&indices.Count==0)info+="\n\nNo matching selection";
+            else if(!build&&Page==1)info+="\n\n"+RegionInfo();
+            else if(!build&&Page==2)info+="\n\n"+ProbeInfo();
             if(map.RecoveryWarning!="")info+="\n"+Ink(Dawn,map.RecoveryWarning);
             card.Text=info;card.ResetSize();card.Position=new(size.X-442,build?26:97);
         }
