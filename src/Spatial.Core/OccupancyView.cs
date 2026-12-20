@@ -73,7 +73,12 @@ public readonly struct OccupancyView
         _ => OccupancyProfile.Lean
     };
 
-    public bool SupportsRegionalCells => Backing is not BrickGridSnapshot;
+    public bool SupportsRegionalCells => Backing switch
+    {
+        OccupancyRayRecording recording => recording.Source.SupportsRegionalCells,
+        BrickGridSnapshot => false,
+        _ => true
+    };
 
     /// <summary>Whether both acquired views refer to the same immutable publication.</summary>
     public bool SharesPublicationWith(OccupancyView other) => _snapshot is not null && ReferenceEquals(_snapshot, other._snapshot);
@@ -92,6 +97,7 @@ public readonly struct OccupancyView
         TreeSnapshot compact => compact.Classify(region, maxInspectionDepth, maxWork),
         UniformSnapshot uniform => uniform.Classify(region, maxInspectionDepth, maxWork),
         WsvtSnapshot wide => wide.Classify(region, maxInspectionDepth, maxWork),
+        OccupancyRayRecording recording => recording.Source.Classify(region, maxInspectionDepth, maxWork),
         _ => ((BrickGridSnapshot)Backing).Classify(region, maxInspectionDepth, maxWork)
     };
 
@@ -137,7 +143,8 @@ public readonly struct OccupancyView
         TreeSnapshot compact => compact.ReadRegion(compact.Lattice.GetFinestBounds(region), ref visitor, new RegionBox(), maxWork: maxWork),
         UniformSnapshot uniform => uniform.ReadRegion(uniform.Lattice.GetFinestBounds(region), ref visitor, new RegionBox(), maxWork: maxWork),
         WsvtSnapshot wide => wide.ReadRegion(wide.Lattice.GetFinestBounds(region), ref visitor, maxWork),
-        _ => throw new NotSupportedException("The Lean profile supports regional classification.")
+        OccupancyRayRecording recording => recording.Source.ReadRegion(region, ref visitor, maxWork),
+        _ => throw new NotSupportedException("Lean supports Classify. CountOccupied, CopyOccupied and HasOccupied require Compact or Uniform.")
     };
 }
 
