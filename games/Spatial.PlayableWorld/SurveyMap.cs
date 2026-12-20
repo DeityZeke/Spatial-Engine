@@ -15,7 +15,8 @@ internal sealed record Marker(int Id,string Name,int X,int Y,int Z,int Interval=
 {
     internal Vector3 Point=>new Vector3(X,Y,Z)/1000f;
 }
-internal readonly record struct Reading(double Time,GridPoint Cell,PointOccupancy State,int Boxes,int Regions,long Revision);
+internal readonly record struct Reading(double Time,GridPoint Cell,PointOccupancy State,int Boxes,int Regions,long Revision,
+    int Piece,int Contributors,long Construction);
 internal sealed class Measurements
 {
     public readonly Reading[] Values=new Reading[24];
@@ -45,6 +46,8 @@ internal sealed class SurveyMap
     int nextProbe=1;
     public bool Dirty {get;private set;}
     public string Notice="";
+    public string RecoveryWarning="";
+    public long Examined,Copied,MeasureTicks,MarkerVersion;
     public long PublicationTicks,QueryTicks,Queries,SampleCount,RevisedAreas;
     public const int MaxProbes=256,MaxAreas=128;
     public static readonly string[] Palette=["68d9ff","ffb568","86e1bd","e897ca","a99dff","ffdc74","75aaff","d8ef8c"];
@@ -125,8 +128,10 @@ internal sealed class SurveyMap
         foreach(var v in View.Volumes)
         {
             if(!old.Any(m=>Meets(m,v.Bounds))&&!edit.After.Any(p=>Meets(world.Pieces[p.Id],v.Bounds)))continue;
+            Examined+=v.Geometry.Length;
             var refs=v.Geometry.Where(r=>!removed.Contains(r.PieceId)).ToList();
             foreach(var p in edit.After)if(Meets(world.Pieces[p.Id],v.Bounds))refs.Add(new(p.Id,stamps[p.Id]));
+            Copied+=refs.Count;
             if(Registry.SetGeometry(v.Id,refs.ToArray()))RevisedAreas++;
         }
         Registry.Publish();
@@ -140,20 +145,46 @@ internal sealed class SurveyMap
         Queries++;QueryTicks+=Stopwatch.GetTimestamp()-start;
         return count;
     }
-    public Reading Sample(Vector3 p,double time)
+    readonly List<Member> candidates=[];
+    public Reading Sample(Vector3 p,double time,Measurements? prior=null)
     {
         var cell=Cell(p);
         var view=world.Observation;
         SampleCount++;
-        return new(time,cell,view.GetCell(cell),world.Contributions(cell),Query(p,[]),view.Revision);
+        int pieces=0,hit=0,boxes=world.Contributions(cell);
+        // Only construction solids depend on the build revision. A probe move
+        // replaces its history. Region queries still see the latest registration.
+        if(prior is {Count:>0}&&prior.Last.Construction==world.Revision)
+            (hit,pieces)=(prior.Last.Piece,prior.Last.Contributors);
+        else
+        {
+            world.Nearby(p,9,candidates);
+            foreach(var member in candidates)
+            {
+                bool contributes=false;
+                foreach(var part in member.Parts)
+                {
+                    if(Building.Contributes(part,cell))contributes=true;
+                    if(part.Bounds.HasPoint(p)&&new Aabb(-part.Size*.5f,part.Size).HasPoint(part.Pose.AffineInverse()*p))
+                        hit=member.Data.Id;
+                }
+                if(contributes)pieces++;
+            }
+        }
+        return new(time,cell,view.GetCell(cell),boxes,Query(p,[]),view.Revision,hit,pieces,world.Revision);
     }
     public void Observe(double time)
     {
+        long start=Stopwatch.GetTimestamp();
         foreach(var p in Probes)
         {
-            var history=Readings[p.Id];
-            if(p.Enabled&&history.Due<=time)history.Record(Sample(p.Point,time),p.Interval);
+            var h=Readings[p.Id];
+            if(!p.Enabled||h.Due>time)continue;
+            var next=Sample(p.Point,time,h);
+            if(h.Count==0||next.State!=h.Last.State)MarkerVersion++;
+            h.Record(next,p.Interval);
         }
+        MeasureTicks+=Stopwatch.GetTimestamp()-start;
     }
     public static bool Valid(Box b)=>b.X>=-100000&&b.Y>=-100000&&b.Z>=-100000&&b.EndX<=100000&&b.EndY<=100000&&b.EndZ<=100000
         &&b.X<b.EndX&&b.Y<b.EndY&&b.Z<b.EndZ;
@@ -188,7 +219,7 @@ internal sealed class SurveyMap
         if(!Valid(p)||Probes.Count>=MaxProbes||nextProbe==int.MaxValue)return -1;
         int id=nextProbe++;
         var mm=(Vector3I)(p*1000).Round();
-        Probes.Add(new(id,name,mm.X,mm.Y,mm.Z));
+        MarkerVersion++;Probes.Add(new(id,name,mm.X,mm.Y,mm.Z));
         Readings[id]=new();Dirty=true;return Probes.Count-1;
     }
     public void Edit(int index,Marker marker)
@@ -197,11 +228,12 @@ internal sealed class SurveyMap
         if(!Valid(marker.Point))return;
         Probes[index]=marker;
         if(prior.Point!=marker.Point)Readings[prior.Id]=new();
-        Readings[prior.Id].Due=0;Dirty=true;
+        if(prior.Enabled!=marker.Enabled||prior.Interval!=marker.Interval)Readings[prior.Id].Due=0;
+        MarkerVersion++;Dirty=true;
     }
     public void DropProbe(int index)
     {
-        Readings.Remove(Probes[index].Id);Probes.RemoveAt(index);Dirty=true;
+        MarkerVersion++;Readings.Remove(Probes[index].Id);Probes.RemoveAt(index);Dirty=true;
     }
 
     sealed record Archive(int Format,string Construction,long WrittenUtc,int MillimetresPerMetre,
@@ -215,7 +247,10 @@ internal sealed class SurveyMap
         {
             if(new FileInfo(file).Length>16000000)throw new InvalidDataException();
             var a=JsonSerializer.Deserialize<Archive>(File.ReadAllBytes(file),options)!;
-            if(a.Format!=1||a.MillimetresPerMetre!=1000||a.Construction!=Fingerprint(path)||
+            string fingerprint=Fingerprint(path);
+            if(a.Construction==fingerprint&&a.WrittenUtc!=File.GetLastWriteTimeUtc(path).Ticks)
+                throw new InvalidDataException("Construction time changed");
+            if(a.Format!=1||a.MillimetresPerMetre!=1000||a.Construction!=fingerprint||
                 a.WrittenUtc!=File.GetLastWriteTimeUtc(path).Ticks||a.Areas.Length is <11 or >MaxAreas||
                 a.Probes.Length>MaxProbes||a.NextProbe<=0||a.Stamp<0||a.Stamp>long.MaxValue-int.MaxValue)
                 throw new InvalidDataException("Incompatible history");
@@ -241,7 +276,7 @@ internal sealed class SurveyMap
         catch(Exception ex)
         {
             Readings.Clear();stamps.Clear();stamp=0;
-            Notice="Inspection history differs or is unreadable. Using fresh regions.";
+            Notice=RecoveryWarning=ex.Message=="Construction time changed"?"Save time changed. Previous survey preserved. New survey history.":"Inspection save mismatch or damage. Previous survey preserved. New history.";
             GD.PushWarning(Notice+" "+ex.Message);
             return false;
         }
@@ -256,7 +291,11 @@ internal sealed class SurveyMap
                 Areas.ToArray(),Probes.ToArray(),nextProbe,stamp,stamps);
             string temp=file+".tmp";
             File.WriteAllBytes(temp,JsonSerializer.SerializeToUtf8Bytes(a));
-            if(File.Exists(file))File.Replace(temp,file,Notice==""?file+".bak":file+"."+DateTime.UtcNow.Ticks);
+            if(File.Exists(file))
+            {
+                if(RecoveryWarning!=""&&Notice!="")File.Copy(file,file+".recovered-"+DateTime.UtcNow.Ticks);
+                File.Replace(temp,file,file+".bak");
+            }
             else File.Move(temp,file);
             Dirty=false;Notice="";
         }

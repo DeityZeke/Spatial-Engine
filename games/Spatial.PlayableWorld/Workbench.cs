@@ -166,6 +166,14 @@ internal sealed class Workbench
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){Tell(e.Message);}
     }
     void Result(string reason,string success){Tell(reason==""?success:reason,reason==""?.85f:2);previous=null;}
+    internal bool Flying;
+    internal Func<int,bool>? SurveyBlock;
+    bool Obscured()
+    {
+        if(Target==0||SurveyBlock?.Invoke(Target)!=true)return false;
+        Tell($"Blocked   ·   #{Target} is hidden by Survey   ·   I to restore visibility");
+        return true;
+    }
     public bool InputEvent(InputEvent ev)
     {
         if(blocked&&ev is InputEventMouseButton{ButtonIndex:MouseButton.Left,Pressed:true}&&Active)
@@ -189,6 +197,7 @@ internal sealed class Workbench
         {
             Tell("Recovery view · F10 twice in Build to start fresh");return true;
         }
+        if((key==Key.E||Active&&key is Key.C or Key.Delete)&&Obscured())return true;
         if(key==Key.E&&!e.CtrlPressed)
         {
             if(Target!=0&&World.Pieces.TryGetValue(Target,out var m)&&m.Data.Leaf&&distance<=3.4f)
@@ -286,6 +295,7 @@ internal sealed class Workbench
             if(!blocked&&strike&&Target!=0&&distance<1.65f&&
                 Forward.Rotated(Up,motor.Facing).Dot((point-chest).Normalized())>.35f)
             {
+                if(Obscured())return;
                 string reason=World.Hit(Target);
                 Result(reason,World.Pieces.TryGetValue(Target,out var part)?$"Hit   ·   {target.Stock}   {part.Data.Life-part.Data.Wear}/{part.Data.Life}":"Broken");
             }

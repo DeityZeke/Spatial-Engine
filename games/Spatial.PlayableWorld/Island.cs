@@ -101,6 +101,7 @@ public partial class Island : Node3D
             orbit.Free=true;
             if(motor.Body.IsOnFloor())motor.Body.Velocity=Vector3.Zero;
         }
+        if(bench!=null)bench.Flying=orbit.Free;
         jumping=false;
     }
 
@@ -113,6 +114,11 @@ public partial class Island : Node3D
             {
                 survey.InputEvent(e);
                 if(!survey.Editing)GetViewport().SetInputAsHandled();
+                return;
+            }
+            if(survey.Cursor&&survey.PointerInput(e,out bool handled))
+            {
+                if(handled)GetViewport().SetInputAsHandled();
                 return;
             }
             if(survey.InputEvent(e)){GetViewport().SetInputAsHandled();return;}
@@ -156,7 +162,7 @@ public partial class Island : Node3D
     public override void _PhysicsProcess(double delta)
     {
         if(mode=="looks"&&tick>=90)return;
-        if(desk.Open||guide.Showing&&!guide.Editing||survey?.Editing==true){jumping=false;return;}
+        if(desk.Open||guide.Showing&&!guide.Editing||survey?.Editing==true||survey?.Cursor==true){jumping=false;return;}
         bool fast=Input.IsActionPressed(Fast);
         var axis=Axis();
         runTime=fast&&axis.Y<-.4f?runTime+(float)delta:0;
@@ -184,7 +190,7 @@ public partial class Island : Node3D
         var axis=Axis();
         float vertical=building?Input.GetAxis("trail_crouch","trail_jump"):Input.GetAxis(Down,Up);
         var flight=new Vector3(axis.X,vertical,axis.Y).LimitLength()*(Input.IsActionPressed(Fast)?23:7);
-        if(BuildTest)flight=Vector3.Zero;
+        if(BuildTest||survey?.Cursor==true)flight=Vector3.Zero;
         motor.Present(tune,(float)delta);
         island.Tide((float)delta);
         orbit.Update(motor,tune,(float)delta,flight,bench?.Active==true);

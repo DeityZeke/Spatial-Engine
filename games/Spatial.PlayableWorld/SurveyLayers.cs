@@ -51,7 +51,7 @@ internal sealed partial class Survey
     {
         long start=GetTimestamp();
         ClearPaint();layer.Clear();
-        Pieces=Cells=Volumes=Pins=Candidates=0;Warning="";
+        Pieces=Cells=Volumes=Candidates=0;Warning="";
         world.Nearby(eye,Range+6,local);
         Candidates=local.Count;
         var area=Selected;
@@ -88,16 +88,6 @@ internal sealed partial class Survey
                 if(!bounds.Grow(Range).HasPoint(eye)||!InSlice(bounds))continue;
                 layer.Box(bounds,new(Palette[tag.Hue]),Opacity*(picked?.28f:.095f),Border*(picked?1:.6f));
                 Volumes++;
-            }
-        }
-        if(Markers)
-        {
-            foreach(var p in map.Probes)
-            {
-                if(!p.Visible||p.Point.DistanceTo(eye)>Range||!InSlice(new(p.Point,One*.01f))||!InArea(new(p.Point,One*.01f)))continue;
-                Color color=!p.Enabled?Colors.Gray:map.Readings[p.Id].Last.State==PointOccupancy.Occupied?gold:mint;
-                layer.Box(new(p.Point-One*.068f,One*.136f),color,.65f,1);
-                layer.Line(p.Point,p.Point+Vector3.Up*.55f,color);Pins++;
             }
         }
         PrepareTicks+=GetTimestamp()-start;
@@ -177,7 +167,7 @@ internal sealed partial class Survey
         focus.Clear();supports.Clear();dependents.Clear();
         if(world.Pieces.TryGetValue(Target,out var member))
         {
-            foreach(var solid in member.Parts)focus.Box(solid.Pose,solid.Size+One*.021f,gold,.025f,1);
+            foreach(var solid in member.Parts)focus.Box(solid.Pose,solid.Size+One*.021f,Locked?violet:gold,.025f,1);
             if(Collision&&member.Data.Kind is Part.CellarFlight or Part.Stairs)focus.Collider(bench.View.Body(Target),cyan,.67f);
             if(Detail)focus.Box(member.Bounds.Grow(.024f),Colors.White,0,.4f);
             if(Surface==Tint.Support||Detail)

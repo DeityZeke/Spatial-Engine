@@ -52,6 +52,12 @@ internal sealed class SurveyMesh
         ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,
         Transparency=BaseMaterial3D.TransparencyEnum.Alpha,CullMode=BaseMaterial3D.CullModeEnum.Disabled,
         DepthDrawMode=BaseMaterial3D.DepthDrawModeEnum.Disabled};
+    internal int LineVertices=>lines.Count;
+    internal Color SubmittedLine(int i)
+    {
+        using var arrays=mesh.SurfaceGetArrays(mesh.GetSurfaceCount()-1);
+        return arrays[(int)Mesh.ArrayType.Color].AsColorArray()[i];
+    }
     public void Clear()
     {
         points.Clear();colors.Clear();lines.Clear();ink.Clear();

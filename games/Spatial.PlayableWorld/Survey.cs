@@ -18,7 +18,7 @@ internal sealed partial class Survey
     readonly Camera3D camera;
     readonly Workbench bench;
     readonly Motor player;
-    readonly SurveyMesh layer,focus;
+    readonly SurveyMesh layer,focus,markers,action,preview;
     SurveyMesh.GridBatch? gridBatch;
     readonly PhysicsRayQueryParameters3D ray=new(){CollisionMask=1};
     readonly Godot.Collections.Array<Rid> cut=[];
@@ -43,7 +43,7 @@ internal sealed partial class Survey
     bool redraw=true;
     double time,nextSample;
     public long PrepareTicks,SubmitTicks,ObservationTicks,Refreshes;
-    public int Vertices=>layer.Vertices+focus.Vertices+60*Cells;
+    public int Vertices=>markers.Vertices+action.Vertices+preview.Vertices+layer.Vertices+focus.Vertices+60*Cells;
     internal int Pieces,Cells,Volumes,Pins,Candidates;
     internal string Warning="";
     internal string Bore="";
@@ -56,15 +56,17 @@ internal sealed partial class Survey
     public Survey(Node3D owner,Camera3D cam,Workbench builder,Motor actor)
     {
         root=owner;camera=cam;bench=builder;player=actor;map=builder.Map!;
-        layer=new(root);focus=new(root);Setup();
+        layer=new(root);focus=new(root);markers=new(root);action=new(root);preview=new(root);
+        bench.SurveyBlock=Blocked;Setup();
     }
 
     internal void Toggle()
     {
         Active=!Active;Hidden=false;
+        SetCursor(false);Drawer=-1;Minimal=false;
         if(!Active)
         {
-            ClearPaint();layer.Clear();focus.Clear();layer.Submit(false);focus.Submit(false);
+            ClearExtras();ClearPaint();layer.Clear();focus.Clear();layer.Submit(false);focus.Submit(false);
             gridBatch?.Show(0,0,0,false);Cells=0;
             Release();Locked=false;corner=chimney=null;Bore="";hud.Visible=false;rename.Visible=false;
         }
@@ -80,6 +82,7 @@ internal sealed partial class Survey
         if(Mode==GridMode.History)Mode=GridMode.Published;
     }
 
+    internal long MarkerChangedAt;
     internal void Dirty(){redraw=true;nextSample=0;}
     public void Suspend(bool hidden)=>hud.Visible=Active&&!hidden&&!Hidden;
     public bool Editing=>rename.Visible;
@@ -98,6 +101,9 @@ internal sealed partial class Survey
             return true;
         }
         if(!Active||bench.Active)return false;
+        if(k==Key.F7){if(!key.Echo)SetCursor(!Cursor);return true;}
+        if(k==Key.Escape&&Drawer>=0){Open(-1);return true;}
+        if(k==Key.B||k==Key.F4||k is Key.F1 or Key.F3 or Key.F6)SetCursor(false);
         int d=key.ShiftPressed?-1:1;
         bool move=k is Key.Up or Key.Down or Key.Right or Key.Left or Key.Pageup or Key.Pagedown;
         if(key.Echo&&!move)return false;
@@ -118,11 +124,12 @@ internal sealed partial class Survey
                 Page=PosMod(Page+d,3);corner=null;Hidden=false;
                 if(Page==1)Regions=true;
                 if(Page==2)Markers=true;
+                Open(Page==0?-1:Page+6);
                 break;
             case Key.Backspace when Page==0:
-                Release();Surface=Tint.None;Grid=Collision=Regions=Markers=Through=Slice=Isolate=Locked=false;
+                Open(-1);Release();Surface=Tint.None;Grid=Collision=Regions=Markers=Through=Slice=Isolate=Locked=false;
                 chimney=null;Bore="";break;
-            case Key.H:Hidden=!Hidden;break;
+            case Key.H:SetCursor(false);Hidden=!Hidden;break;
             case Key.J:Detail=!Detail;break;
             case Key.M:Labels=!Labels;break;
             case Key.L:Locked=!Locked;LockedId=Locked?Target:0;chimney=null;Bore="";break;
@@ -166,7 +173,10 @@ internal sealed partial class Survey
                 if(Page==0||!Manage(k,key.ShiftPressed,move))return false;
                 break;
         }
-        Dirty();return true;
+        if(Page==2&&k is Key.T or Key.C or Key.N or Key.V or Key.Delete or Key.X or Key.Enter||Page==2&&move)
+            nextSample=0;
+        else Dirty();
+        return true;
     }
 
     Vector3 Snap(Vector3 p)=>(p/Steps[Step]).Round()*Steps[Step];
@@ -184,7 +194,7 @@ internal sealed partial class Survey
         }
         if(k==Key.N)
         {
-            if(!Valid(Aim)){bench.Tell("Outside the 100 m survey limit");return true;}
+            if(!Valid(Aim)&&region){bench.Tell("Outside the 100 m survey limit");return true;}
             if(region)
             {
                 var point=Snap(Aim);
@@ -197,7 +207,8 @@ internal sealed partial class Survey
             }
             else
             {
-                int i=map.AddProbe(Aim,"Probe "+(map.Probes.Count+1));
+                if(!CanPlace)return true;
+                int i=map.AddProbe(Proposed,"Probe "+(map.Probes.Count+1));
                 if(i>=0){Probe=i;Markers=true;}else bench.Tell("Probe limit reached");
             }
             return true;
@@ -231,11 +242,12 @@ internal sealed partial class Survey
                 if(!tag.User){bench.Tell("Settlement designation · hide with V");return true;}
                 map.DropArea(Area);Area--;Isolate=false;
             }
-            else {map.DropProbe(Probe);Probe=Max(0,Probe-1);}
+            else {comparison.Remove(mark!.Id);map.DropProbe(Probe);Probe=Max(0,Probe-1);}
         }
         else if(!region&&k==Key.Enter)
         {
-            var p=(Vector3I)(Aim*1000).Round();
+            if(!CanPlace)return true;
+            var p=(Vector3I)(Proposed*1000).Round();
             map.Edit(Probe,mark! with{X=p.X,Y=p.Y,Z=p.Z});
         }
         else if(move)
@@ -256,12 +268,15 @@ internal sealed partial class Survey
         return true;
     }
 
-    int Hit(Vector3 from,Vector3 to,out Vector3 at)
+    int Hit(Vector3 from,Vector3 to,out Vector3 at,bool reticle=false)
     {
         ray.From=from;ray.To=to;
         using var hit=root.GetWorld3D().DirectSpaceState.IntersectRay(ray);
         if(hit.Count==0){at=to;return 0;}
-        at=hit["position"].AsVector3()+ (to-from).Normalized()*.002f;
+        var normal=hit["normal"].AsVector3();
+        var face=hit["position"].AsVector3();
+        if(reticle){Normal=normal;Face=face;}
+        at=face-normal*.002f;
         int id=bench.View.Identify(hit["collider"].AsGodotObject());
         return id==0?-1:id;
     }
@@ -270,23 +285,30 @@ internal sealed partial class Survey
         if(map!=bench.Map)
         {
             map=bench.Map!;Area=3;Probe=0;Isolate=Locked=false;corner=chimney=null;Bore="";
-            painted.Clear();cut.Clear();Release();Dirty();
+            ClearExtras();comparison.Clear();listSignature="";painted.Clear();cut.Clear();Release();Dirty();
         }
         if(!Active)return;
         time+=dt;
         hud.Visible=!Hidden;
         bool changed=lastConstruction!=world.Revision||lastMap!=map.View.Revision;
-        if(!redraw&&!changed&&time<nextSample)return;
+        bool physicalChanged=ActionId!=Physical||inBuild!=bench.Active;
+        if(!redraw&&!changed&&!physicalChanged&&time<nextSample)return;
         long start=GetTimestamp();
         nextSample=time+.095;
         var eye=camera.GlobalPosition;
         ray.Exclude=cut;
-        int aimed=Hit(eye,eye-camera.GlobalBasis.Z*55,out var location);
+        int aimed=Hit(eye,eye-camera.GlobalBasis.Z*55,out var location,true);
+        HitId=aimed;
         ray.Exclude=[];
         Aim=aimed==0?eye-camera.GlobalBasis.Z*6:location;
         if(!Locked)Point=Aim;
         Target=Locked?LockedId:aimed;
-        if(Markers)map.Observe(time);
+        if(Markers)
+        {
+            long version=map.MarkerVersion;
+            map.Observe(time);
+            if(version!=map.MarkerVersion)MarkerChangedAt=GetTimestamp();
+        }
         bool selected=lastSelected!=Target||Grid&&Cell(Point)!=lastCell;
         lastCell=Cell(Point);
         float spacing=Mode is GridMode.Overlap or GridMode.Centre?Sizes[Resolution]:.5f;
@@ -305,8 +327,13 @@ internal sealed partial class Survey
             lastSelected=Target;
             Highlight();
         }
-        if(!Hidden)Card();
+        if(rebuild||physicalChanged||selected)ShowAction();
+        if(Page==2&&!bench.Active)Preview();else if(preview.Vertices>0){preview.Clear();preview.Submit(false);}
         ObservationTicks+=GetTimestamp()-start;
+        if(rebuild||markerStamp!=map.MarkerVersion||markerSelection!=Probe)DrawMarkers();
+        start=GetTimestamp();
+        if(!Hidden)Card();
+        UiTicks+=GetTimestamp()-start;
         redraw=false;
     }
 }

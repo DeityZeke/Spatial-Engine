@@ -9,7 +9,7 @@ namespace Windward;
 internal sealed partial class Survey
 {
     readonly CanvasLayer hud=new(){Layer=4,Visible=false};
-    readonly RichTextLabel menu=new(),card=new(),tools=new();
+    readonly RichTextLabel menu=new(),card=new(),watch=new();
     readonly Label cross=new(){Text="+"};
     readonly LineEdit rename=new(){MaxLength=32,PlaceholderText="Name · Enter to apply"};
     readonly Label[] tags=new Label[16];
@@ -35,7 +35,8 @@ internal sealed partial class Survey
             box.AddThemeConstantOverride("line_separation",2);
             box.AddThemeStyleboxOverride("normal",Backdrop(19));
         }
-        Panel(menu,370,19);Panel(card,443,19);Panel(tools,370,18);
+        Panel(menu,277,17);Panel(card,418,18);Panel(watch,410,18);
+        SetupDock();
         hud.AddChild(cross);cross.AddThemeFontSizeOverride("font_size",27);cross.AddThemeConstantOverride("outline_size",5);
         for(int i=0;i<tags.Length;i++)
         {
@@ -55,7 +56,7 @@ internal sealed partial class Survey
             if(Page==1)map.Style(Area,map.Areas[Area] with{Name=name});
             if(Page==2)map.Edit(Probe,map.Probes[Probe] with{Name=name});
         }
-        rename.Visible=false;Dirty();
+        rename.Visible=false;listSignature="";Dirty();
     }
 
     string CandidateNames(Vector3 p)
@@ -166,44 +167,50 @@ internal sealed partial class Survey
             $"\nChannels   {channels}    ·    fields unavailable"+
             (Detail?"\n"+Dim("IDs  ")+ListIds(v.Geometry.Select(g=>(int)g.PieceId)):"");
     }
+    string ReadingText(Marker p)
+    {
+        var h=map.Readings[p.Id];
+        if(!p.Enabled)return Dim("Paused");
+        if(h.Count==0)return Ink("c5a6ff","Waiting");
+        return Ink(PinColor(p).ToHtml(false),$"{h.Last.State}  {time-h.Last.Time:0.0}s ago");
+    }
     string ProbeInfo()
     {
-        string text=Title("PHYSICAL PROBES")+"    "+Dim("No environmental field");
+        string text=Title("PLACEMENT")+"   "+PlacementMode+"\n"+(CanPlace?PositionText(Proposed):"Aim at a surface");
+        if(CanPlace)
+        {
+            if(PlacementMode!=Placement.Free)
+                text+=$"\nHit {(HitId>0?"#"+HitId:"terrain / prop")}   {PositionText(Face)}\nNormal   {Normal.X:0.00}   {Normal.Y:0.00}   {Normal.Z:0.00}";
+            text+="\n"+PointInfo(ProposedReading);
+        }
+        if(map.Probes.Count>0)
+        {
+            var p=map.Probes[Probe];var h=map.Readings[p.Id];
+            text+="\n\n"+Title($"#{p.Id}   {Safe(p.Name)}")+$"\n{PositionText(p.Point)}\n"+ReadingText(p)+$"   ·   {p.Interval} ms";
+            if(h.Count>0)
+            {
+                text+="\n"+PointInfo(h.Last)+$"\n{h.Last.Time:0.0}s    r{h.Last.Revision}    [{CellText(h.Last.Cell)}]\n";
+                for(int i=h.Count;i>0;i--)
+                {
+                    var r=h.Values[(h.Next-i+h.Values.Length)%h.Values.Length];
+                    text+=Ink(r.State==PointOccupancy.Occupied?Dawn:Sea,r.State==PointOccupancy.Occupied?"■":"·");
+                }
+            }
+        }
+        text+="\n\n"+Title("BODY")+"    "+Dim("Fields unavailable");
         foreach(var (name,y) in new[]{("Feet",.04f),("Knees",.48f),("Torso",player.Low?.76f:1.03f),("Eyes",player.Low?1.29f:1.64f)})
         {
             var r=map.Sample(player.Position+Vector3.Up*y,time);
             text+=$"\n{name}  +{y:0.00} m   {r.State}   ·   {r.Regions} regions";
         }
-        text+="\n\n"+Title($"SAVED POINTS    {map.Probes.Count}");
-        if(map.Probes.Count==0)return text+"\nAim and press N to place a probe.";
-        var p=map.Probes[Probe];
-        var hist=map.Readings[p.Id];
-        text+=$"\n[b]{Safe(p.Name)}[/b]    #{p.Id}   ·   {(p.Enabled?p.Interval+" ms":"Paused")}   {(p.Visible?"":"Hidden")}"+
-            "\n"+Dim(PositionText(p.Point));
-        for(int i=0;i<Math.Min(map.Probes.Count,4);i++)
-        {
-            var q=map.Probes[(Probe+i)%map.Probes.Count];
-            var h=map.Readings[q.Id];
-            string state=!q.Enabled?"Paused":h.Count==0?"Waiting":$"{h.Last.State}   {Boxes(h.Last.Boxes)}   {h.Last.Regions} areas";
-            text+=$"\n{Safe(q.Name)[..Math.Min(12,q.Name.Length)]}   "+Dim(state);
-        }
-        if(hist.Count>0)
-        {
-            text+=$"\n{hist.Last.Time:0.0} s   [{CellText(hist.Last.Cell)}]   r{hist.Last.Revision}\n";
-            for(int i=hist.Count;i>0;i--)
-            {
-                var r=hist.Values[(hist.Next-i+24)%24];
-                text+=Ink(r.State==PointOccupancy.Occupied?Dawn:Sea,r.State==PointOccupancy.Occupied?"■":"·");
-            }
-            text+="\n"+Dim("Occupancy   ·   oldest to latest");
-        }
         return text;
     }
+    static string PointInfo(Reading r)=>$"Kit solid   {(r.Piece==0?"clear":"#"+r.Piece)}    ·    Cell   {r.State}\n{Boxes(r.Boxes)}   ·   {r.Contributors} {(r.Contributors==1?"part":"parts")}   ·   {r.Regions} areas";
     void Tag(Vector3 p,string text,Color color,Vector2 size)
     {
         if(tagCount==tags.Length||camera.IsPositionBehind(p))return;
         var pos=camera.UnprojectPosition(p);
-        if(pos.X<415||pos.X>size.X-496||pos.Y<60||pos.Y>size.Y-95)return;
+        if(pos.X<(Drawer<0?300:700)||pos.X>size.X-496||pos.Y<60||pos.Y>size.Y-95)return;
         for(int i=0;i<tagCount;i++)
             if(Math.Abs(tags[i].Position.X+75-pos.X)<173&&Math.Abs(tags[i].Position.Y-pos.Y)<45)return;
         var label=tags[tagCount++];label.Visible=true;label.Text=text;label.Position=pos-new Vector2(75,0);
@@ -213,44 +220,18 @@ internal sealed partial class Survey
     {
         var size=camera.GetViewport().GetVisibleRect().Size;
         bool build=bench.Active;
-        var title=Page==0?"Layers":Page==1?"Regions":"Probes";
-        string Item(bool on,string name)=>on?Ink(Sea,"● "+name):Dim("○ "+name);
-        menu.Visible=tools.Visible=cross.Visible=!build;
-        cross.Position=size/2-new Vector2(10,21);
-        menu.Position=new(28,32);
-        menu.Text=Title("W I N D W A R D     /     SURVEY")+"\n[font_size=27][b]"+title+"[/b][/font_size]     "+Dim("Tab   Switch panel")+"\n\n"+
-            Item(Surface==Tint.Material,"1  Material")+"        "+Item(Surface==Tint.Durability,"2  Durability")+"\n"+
-            Item(Surface==Tint.Support,"3  Support")+"         "+Item(Surface==Tint.Identity,"4  Identity")+"\n"+
-            Item(Collision,"5  Collision")+"         "+Item(Grid,"6  Occupancy")+"\n"+
-            Item(Regions,"7  Regions")+"         "+Item(Markers,"8  Probes")+"\n"+
-            Item(Slice,"9  Slice")+"                 "+Item(Through,"0  X-ray")+"\n\n"+Legend()+
-            $"\n\n− / +   Fill {Opacity:P0}    Shift   Edge {Border:P0}\n[ / ]   Range {Range} m    M   Labels"+
-            (Slice?$"\nSlice  {"XYZ"[Axis]} {Height:0.###} m    ± {Thickness/2:0.###} m":"")+
-            $"\n"+Dim($"{Pieces} parts  ·  {Cells} cells  ·  {Volumes} regions")+
-            (Warning==""?"":"\n"+Ink(Dawn,Warning));
-        string instructions=Page switch{
-            1=>(corner==null?"N   First corner":"N   Finish box    Backspace   Cancel")+
-                "\nT   Cycle     X   Isolate     V   Visibility\nC   Colour    R   Name     Del   Delete\nArrows / PgUp / PgDn   Move\nShift + move   Resize from minimum",
-            2=>"N   Place     T   Cycle     Enter   Move\nR   Name     C   Rate     X   Pause\nV   Marker    Del   Delete\nArrows / PgUp / PgDn   Nudge",
-            _=>"O   Grid mode     U   Resolution\nK   Hold / release     P   Flue test\nY   Slice axis     PgUp / PgDn   Level\n, / .   Slab    Backspace   Clear"
-        };
-        tools.Text=Title("CONTROLS")+"\n"+instructions+$"\nG   Step {Steps[Step]} m     Shift   Reverse"+
-            "\n\nL   Lock     J   Details     H   Hide UI\n"+Ink(Dawn,"I / F8   Leave inspection");
-        tools.Position=new(28,size.Y-320);
-        card.Position=new(size.X-471,32);
-        card.Text=AimInfo()+(Page==1?"\n\n"+RegionInfo():Page==2?"\n\n"+ProbeInfo():"")+
-            (build?"\n\n"+Ink(Dawn,"Build controls active   ·   B to return"):"");
+        RenderDock(size,build);
         rename.Position=size/2-new Vector2(212,85);
         foreach(var l in tags)l.Visible=false;
         tagCount=0;
-        if(!Labels||build)return;
+        if(!Labels||build||Minimal)return;
         if(Markers)foreach(var p in map.Probes)
             if(p.Visible&&p.Point.DistanceTo(camera.GlobalPosition)<=Range&&InSlice(new(p.Point,One*.01f))&&InArea(new(p.Point,One*.01f)))
-                Tag(p.Point+Vector3.Up*.55f,p.Name,p.Enabled?mint:Colors.Gray,size);
+                Tag(p.Point+Vector3.Up*.55f,p.Name,PinColor(p),size);
         if(Regions)foreach(var t in map.Areas)
             if(t.Visible&&(!Isolate||Selected.Id.Value==t.Id)&&map.View.TryGet(new(t.Id),out var v)&&
                 Bounds(v.Bounds).Grow(Range).HasPoint(camera.GlobalPosition)&&InSlice(Bounds(v.Bounds)))
                 Tag(Bounds(v.Bounds).GetCenter(),t.Name+"   #"+t.Id,new(Palette[t.Hue]),size);
-        if(tagCount==tags.Length)menu.AppendText("\n"+Ink(Dawn,"16 label limit"));
+        if(tagCount==tags.Length&&menu.Visible)menu.AppendText("\n"+Ink(Dawn,"16 label limit"));
     }
 }
