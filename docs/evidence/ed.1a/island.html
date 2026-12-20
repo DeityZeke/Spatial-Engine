@@ -194,7 +194,11 @@ function pane(i,r,h,data){
 function chart(cursor=null){
  const c=$('daily').getContext('2d'),field=$('metric').value;
  const detail=byHour(),starts=runs.map((r,i)=>(+$('day'+i).value-1)*24);
- const rows=runs.map((r,i)=>detail?r.hoursData.slice(starts[i],starts[i]+25).map(p=>({...p,stored:p.storedJ/1e6})):r.daily);
+ const rows=runs.map((r,i)=>{
+   if(!r.s.Moist&&['vapour','cloud','evap','form','formed'].includes(field))return [];
+   if(!r.s.Rain&&['rain','fall'].includes(field))return [];
+   return detail?r.hoursData.slice(starts[i],starts[i]+25).map(p=>({...p,stored:p.storedJ/1e6})):r.daily;
+ });
  let available=rows.flatMap(row=>row.map(p=>p[field])).filter(x=>x!=null);
  c.clearRect(0,0,1320,220);
  let low=Math.min(...available),high=Math.max(...available),d=detail?25:Math.max(...rows.map(row=>row.length));
@@ -215,7 +219,7 @@ function chart(cursor=null){
      if(j&&arr[j-1][field]!=null)line(c,X(j-1),Y(arr[j-1][field]),X(j),Y(v),col,2);
      c.fillStyle=col;c.beginPath();c.arc(X(j),Y(v),j===key?5:2,0,7);c.fill();
    });c.setLineDash([]);
-   let stamp=detail?'Day '+$('day'+i).value+' · '+clock(key):key<0?'Partial day':'Day '+(key+1);
+   let stamp=detail?'Day '+$('day'+i).value+' · '+clock(key):key<0?(r.daily.length?'Disabled':'Partial day'):'Day '+(key+1);
    legend+='<span style="color:'+col+'">'+names[r.id]+' · '+stamp+' · '+fmt(arr[key]?.[field],3)+'</span>';
  });
  $('trend').innerHTML=legend;

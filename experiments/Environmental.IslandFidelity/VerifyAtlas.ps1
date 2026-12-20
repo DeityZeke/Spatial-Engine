@@ -57,6 +57,7 @@ try{
     Test-IslandPage '($("preset").value="2",$("field").value=3,$("mapField").value=5,$("metric").value="formed",preset().then(()=>runs[1].s.Layers===24 && ready))'
     Save-IslandImage 'motion'
     Test-IslandPage '($("preset").value="4",$("field").value=6,$("mapField").value=15,preset().then(()=>read(runs[1],60)).then(d=>val(runs[1],d,512,2,15)===null))'
+    Test-IslandPage '($("metric").value="rain",chart(),$("trend").textContent.includes("Disabled"))'
     Test-IslandPage '($("height").value=2,$("datum").value="AGL",$("site").value=7,$("site").onchange(),render().then(()=>$("probe0").textContent.includes("150 AGL")))'
     Test-IslandPage '($("map0").dispatchEvent(new MouseEvent("click",{clientX:230,clientY:960})),render().then(()=>$("site").value==="-1"))'
     Test-IslandPage '($("scale").selectedIndex=1,$("preset").value="0",preset().then(()=>levels.join()==="1800,3600"))'
