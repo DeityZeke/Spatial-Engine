@@ -1,0 +1,15 @@
+# EF.4C · Independent observations
+
+Start on clean main 7daa0dd. EF.4B accepted. PW.0C accepted and PW.0C.1 implemented for review. Keep Windward, its save protocol and the numerical systems untouched. Follow [design §§6.2.10–11](../SPATIALLAB_DESIGN_REFERENCE.md), [experiment method](../SpatialLab-Experiment-Method.md), [Regression.1](Regression.1.md) and [EF.2F](EF.2F.md).
+
+## Decisions to test
+
+* Can an ordinary external Survey-like reader obtain typed observations cheaply after resolving membership once? Compare concrete, public direct, bound, known owner, full positional discovery and explicit batch. Test signed millimetres, overlapping workshop, chimney, user region, reservoir pair, uniform and layered temperatures, discrete material, analytical and factorized wind, pipe inventory and a split opening.
+* Can numerical publication change independently? Require zero extra registry publications, exact current and retained values for a changing source, rejected wrong lifetimes, incompatible geometry, missing history and mixed pairs. Detect changes to local pathways even when volume revisions stay fixed. Include restore, concurrent reads and retirement.
+* When does materialization pay including construction and retirement? Compare direct with same-rule centre samples of a cell-constant velocity field, explicit full region and lazy bounded tiles. Require identical statuses and values on supported exact reads including held-out random probes. Expose differences at coarse resolution separately, including lost calm and bore clearance. Forbid silent approximation. Never infer transport from sampled fields.
+
+## Bounded comparison
+
+Ordinary Release console, unpaced. Three serial independent processes with first use separated, warm-up per scenario, report per-worker times, median and range, thread allocations and logical backing separately. Separate work accounting from timing. No rendered or scheduler study. Sweep 1, 16, 256, 1,024, 10k, 100k and 1M selectively. Compare one-shot through repeated access, fixed/nearby, broad uniform, two hotspots, moving, teleport and mixed frequencies. Freeze tile size at four cells per horizontal side and test insufficient, just-fitting, comfortable and bypass budgets. Hold a separate mixed replay and random seed out of parameter choice. Compare analytical amortization with observed complete runs.
+
+Include numerical, observation, remote, local and batched edits, shared readers, revalidation versus rebuild versus direct, 0/1/8 histories. Separate registration, lookup, validation, preparation, publication and release where measurable. Test 1,000× physical extent at fixed demand and 16/1,024/16,384 resident controls plus 100k discovery only. Record work as well as cost. A repeatable 20% complete saving merits attention. Treat unstable small changes as inconclusive. Preserve negative results. Stop after this matrix, at most one documented corrective rerun for a measurement defect with original retained. No tuning search, new infrastructure for dependencies, game bridge or EF.4D.
