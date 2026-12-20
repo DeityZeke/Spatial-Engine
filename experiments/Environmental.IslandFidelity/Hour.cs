@@ -9,6 +9,7 @@ sealed class Hour
         PeakRain,ExportLake,PeakGain,PeakLoss,Speed,MeanSpeed,Shore,Return,Upper,SeaT,BeachT,AirLand,AirSea,
         PressureDifference,Head,TopWind,Wall,MaxRH;
     public double[] Probe=[];
+    public bool HasLake;
     public Profiles P=null!;
 
     public Hour(Atmosphere a,int h,double ms,StreamWriter layers,StreamWriter covers,StreamWriter stations)
@@ -58,7 +59,7 @@ sealed class Hour
                 PeakLoss=Min(PeakLoss,gain);
             }
             if(count==0)continue;
-            if(type==Cover.Lake)Lake=degrees/count;
+            if(type==Cover.Lake){HasLake=true;Lake=degrees/count;}
             else if(type==Cover.Ocean)Ocean=degrees/count;
             else {Land+=degrees;land+=count;}
             Depleted+=dry;

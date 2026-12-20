@@ -29,7 +29,8 @@ static class Report
             int h=rows.Count;
             Run.Load(a,h);
             ledger.Check(a,h);
-            if(h>0 && (h%24==0 || id=="E" && h==12)) ledger.Output(budgets,h);
+            if(h>0 && (h%24==0 || id=="E" && h==12 || (id is "Positive" or "Negative") && h==6))
+                ledger.Output(budgets,h);
             var row=new Hour(a,h,double.Parse(line.Split(',')[4]),layers,covers,stations);
             form+=row.P.Form;rain+=row.P.Fall;reverse+=row.P.Reverse;
             Checks.Need(Abs(form-a.Condensed)<1e-6 && Abs(rain-a.Deposited)<1e-6 &&
@@ -48,7 +49,7 @@ static class Report
             var window=rows.GetRange(24*(day-1)+1,24);
             var light=window.Take(12);var dark=window.Skip(12);
             Hour e=window[^1],b=rows[24*(day-1)];
-            string? lake=e.Lake==0?null:window.Average(x=>x.Lake).ToString();
+            string? lake=e.HasLake?window.Average(x=>x.Lake).ToString():null;
             object?[] values=[id,day,window.Average(x=>x.Land),window.Average(x=>x.Ocean),lake,window.Average(x=>x.Air),
                 light.Max(x=>x.MaxT),dark.Min(x=>x.MinT),(e.SolarIn-b.SolarIn)/1e6,(e.Cooling-b.Cooling)/1e6,
                 (e.Stored-b.Stored)/1e6,(e.Stored-b.Stored)/86400,e.Vapour,e.P.Mass,e.Vapour+e.P.Mass-b.Vapour-b.P.Mass,
@@ -94,6 +95,10 @@ static class Report
     public static void Build(string dir,string[] ids)
     {
         using var days=new StreamWriter($"{dir}/daily.csv");
+        using var windows=new StreamWriter($"{dir}/rolling.csv");
+        using var coast=new StreamWriter($"{dir}/reversal.csv");
+        windows.WriteLine("id,endDay,maxAbsDailyK,maxAbsDailyMm,maxAbsDailyW,absWeekK,weekMm,passes");
+        coast.WriteLine("id,day,peakOnshore,firstSurface,firstLowAir,firstColumn,firstPressure,firstOffshore,firstThreshold,longestHours,qualifies,minHour,minWind,upperAtMin,columnAtMin,pressureAtMin");
         using var budgets=new StreamWriter($"{dir}/budget.csv");
         budgets.WriteLine("id,hour,maxLayerJm2,maxLayerMm,maxCloudMm,maxSlabJm2,maxStoreMm,topFormMm,topReverseMm,cloudFromBelowMm,topRainMm,topRemainingMm");
         using var summary=new StreamWriter($"{dir}/summary.csv");
@@ -104,6 +109,7 @@ static class Report
             var rows=Rows(dir,id,budgets);
             reference??=rows;
             Daily(id,rows,days);
+            Trend.Check(id,rows,windows,coast);
             foreach(int n in new[]{24,48,72,168,336,720,rows.Count-1}.Distinct().Where(n=>n<rows.Count))
                 Summary(id,rows,reference,summary,n);
             Console.WriteLine($"{id} {rows.Count} frames reconciled");

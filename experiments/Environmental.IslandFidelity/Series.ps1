@@ -2,7 +2,7 @@ param([string]$Cases='A720 B72 C168 D72 E72',[string]$Mode='series',[string]$Bin
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/../.."
 $env:DOTNET_GCHeapHardLimit='80000000'
-$dest='docs/evidence/ed.1a'
+$dest=if($env:ED1_OUT){$env:ED1_OUT}else{'docs/evidence/ed.1a'}
 function Get-LoadSample {
     $map=@{}
     foreach($item in Get-Process -ErrorAction SilentlyContinue){

@@ -12,7 +12,7 @@ sealed class Profiles(Atmosphere a,StreamWriter output)
     public double AbsoluteVapour,PlaneCloud,UpArea,DownArea,UpWidth,Active50,Active95,LayerEnergy;
     public int PeakLayer,PeakCell;
     public double? Base,Roof;
-    internal const string Header="hour,baseASL,centre,airCells,meanC,meanTheta,meanRH,vapourMm,cloudMm,formedMm,recycledMm,rainMadeMm,coldCloudMm,wetKm3,maxUp,minDown,risingKm2,sinkingKm2,upM3s,downM3s,netM3s,dryStaticWm2,vapourMmHr,cloudMmHr,meanDiv,meanAbsDiv,energyJm2,topWAbsP50,topWAbsP95";
+    internal const string Header="hour,baseASL,centre,airCells,meanC,meanTheta,meanRH,vapourMm,cloudMm,formedMm,recycledMm,rainMadeMm,coldCloudMm,wetKm3,maxUp,minDown,risingKm2,sinkingKm2,upM3s,downM3s,netM3s,dryStaticWm2,vapourMmHr,cloudMmHr,meanDiv,meanAbsDiv,energyJm2,topWAbsP50,topWAbsP95,donorSensibleWm2";
     public void Measure(int h)
     {
         double high=-1;
@@ -79,7 +79,9 @@ sealed class Profiles(Atmosphere a,StreamWriter output)
             if(pos>high){high=pos;PeakLayer=k;}
             double energy=theta*mass*Cp+Latent*q;
             LayerEnergy+=energy;
-            output.WriteLine($"{h},{k*s.Dz},{z},{count},{temp/count},{theta/count},{humid/count},{q},{c},{pos},{neg},{fall},{cold},{km3},{max},{min},{up/1e6},{down/1e6},{rise},{sink},{rise-sink},{heat},{vapour},{cloud},{div/count},{absDiv/count},{energy},{Quantile(.5)},{Quantile(.95)}");
+            // Reconstruct signed cp*(T - reference) from the two donor heights.
+            double sensible=heat-Rho*Gravity*(z*rise-(z+s.Dz)*sink)/(m*area);
+            output.WriteLine($"{h},{k*s.Dz},{z},{count},{temp/count},{theta/count},{humid/count},{q},{c},{pos},{neg},{fall},{cold},{km3},{max},{min},{up/1e6},{down/1e6},{rise},{sink},{rise-sink},{heat},{vapour},{cloud},{div/count},{absDiv/count},{energy},{Quantile(.5)},{Quantile(.95)},{sensible}");
         }
     }
 }

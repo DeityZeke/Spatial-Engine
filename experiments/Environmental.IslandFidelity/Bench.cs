@@ -4,6 +4,22 @@ using static System.Diagnostics.Stopwatch;
 namespace IslandLab;
 static partial class Checks
 {
+    public static void DragLedger(string dir,string name,int hours)
+    {
+        var a=new Atmosphere(Run.Case("Drag"));
+        var expected=new Atmosphere(a.S);
+        using var file=new StreamWriter($"{dir}/{name}.csv"){AutoFlush=true};
+        file.WriteLine("hour,impulsePaS,lossJm2,matchedSHA256");
+        for(int h=0;h<=hours;h++)
+        {
+            a.Advance(h*3600);
+            Run.Load(expected,h);
+            string hash=Fingerprint(a);
+            Need(hash==Fingerprint(expected),"drag trajectory "+h);
+            file.WriteLine($"{h},{a.DragImpulse/a.S.Area},{a.DragEnergy/a.S.Area},{hash}");
+        }
+    }
+
     public static void Verify()
     {
         var a=new Atmosphere(Run.Case("A"));

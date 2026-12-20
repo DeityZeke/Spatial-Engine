@@ -197,9 +197,12 @@ sealed partial class Atmosphere
         double dt=Min(S.Dt,limit);
         while(true)
         {
+            double impulse=DragImpulse,energy=DragEnergy;
             Predict(dt);
             double cfl=Continuity(dt);
             if(cfl<=.85) { MaxCfl=Max(MaxCfl,cfl); break; }
+            // Reject the trial drag diagnostics along with the predicted velocities.
+            DragImpulse=impulse;DragEnergy=energy;
             dt*=.5;
             if(dt<.25) throw new ArithmeticException("CFL exhausted at "+Time);
         }
