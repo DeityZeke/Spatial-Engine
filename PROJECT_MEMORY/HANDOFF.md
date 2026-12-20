@@ -1,5 +1,9 @@
 # SpatialLab · current handoff
 
+19 December 2026 · **[EF.4C](../docs/EF.4C.md) implemented for review** · [Offline Survey replay](../docs/evidence/ef.4c/workshop.html) · [160 comparisons](../docs/evidence/ef.4c/results.md). Optional Spatial.Observations and registry instance identity efefe92. Keep original and corrected workers separate. 10275aa fixed early warm-up, ede67e9 includes the replay and corrected evidence. 188 existing groups, Next, public samples, 13 new groups, portable probes and isolated DLL client passed. No game or save changes.
+
+Resolve once and validate the owner's actual current immutable reference against the current structure. Retain external history explicitly. Numerical updates alone required no registry publications. Wind medians at 100k reads were 14.32 ns native, 14.31 public and 15.29 bound with outliers. Preparing the 1,024-cell slice lost at 1,024 reads and won at 4,096. A single slot alternating two patches rebuilt every read. Coarse wind lost the calm exception. Proposed next step after review is PW × EF Bridge.0 with direct workshop temperature through Survey. Keep its port rejection until a separately validated archive migration.
+
 **Owner direction.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) is permanent. Separate locating a region from evaluating its contents. Environmental solver grids are local choices. Preserve object, gameplay, observation and network-interest research alongside the environmental track.
 
 19 December 2026 · **[PW.0C.1](../docs/PW.0C.1.md) implemented for review** · [Rendered interaction](../docs/evidence/pw.0c.1/survey.mp4). I or F8 opens Survey, F7 toggles the pointer and right-click resumes. Try pinning the workshop door plus a surface and adjacent pair. Keep the first full environmental bridge separate.
@@ -8,7 +12,7 @@
 
 19 December 2026 · **[PW.0B.1](../docs/PW.0B.1.md) implemented for review** in 08c16d9. The [starting settlement](../docs/evidence/pw.0b.1/harbour.png) is now ordinary construction. Preserve the independent game direction in Design Reference 1.22. No voxel project or scaffolding until the first environmental bridge and separate approval.
 
-19 December 2026 · **[EF.4B](../docs/EF.4B.md) implemented for review.** EF.4A accepted. EF.3D remains conditional. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No solver migration or bridge yet.
+19 December 2026 · **[EF.4B](../docs/EF.4B.md) accepted.** EF.4A accepted. EF.3D remains conditional. Consolidation.2F stays closed. Compact is installed, Next remains the preferred ordinary migration candidate. No solver migration or bridge yet.
 
 ## PlayableWorld
 
@@ -70,7 +74,7 @@ The shared transfer added in c09383c produced a separate per-face call in the or
 
 ## Next development sequence
 
-Next proposed checkpoint is EF.4C for direct and independently prepared observations, pending authorization. Then propose PW × EF Bridge.0 for authored volumes and openings, EF.4D for groups and feedback, EF.4E for combined integration and PW × EF Bridge.1 for interactive behaviour. Reserve EF.3D for demonstrated remaining consumer costs with global verification. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Keep the following spatial pilot as a separate option.
+After Bridge.0 propose EF.4D for groups and feedback, EF.4E for combined integration and PW × EF Bridge.1 for interactive behaviour. Reserve EF.3D for demonstrated remaining consumer costs with global verification. [Provisional roadmap](FUTURE_RESEARCH.md#environmentalfoundation). Keep the following spatial pilot as a separate option.
 
 Recommend a separately approved pilot on one read-only material acquisition path. Compare Next words against Compact extraction with identical geometry, coverage, publications, material outputs and held views. Include conversion, invalidation, edits and complete caller cost. Keep the original reader available. [Selection and blockers](../docs/Consolidation.2F-Decision.md) · [Research index](../docs/RESEARCH.md) · [Roadmap](FUTURE_RESEARCH.md).
 

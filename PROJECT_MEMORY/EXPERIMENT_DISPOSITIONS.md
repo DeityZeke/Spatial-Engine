@@ -1,5 +1,7 @@
 # Experiment dispositions
 
+**EF.4C · 19 December 2026** · [Prepared observations](../docs/EF.4C-performance.md) for review. Use validated direct access for low demand or frequent source changes. Reconsider explicit materialization for stable dense rereads and bounded tiles for predictable local demand. Require direct fallback or a demonstrated working set under pressure. Preserve the cheap native controls, exact coverage exceptions and cold versus warm evidence. No default cache, generic invalidation system or dispatch redesign.
+
 **EF.3C · 18 December 2026** · [Movement reuse](../docs/EF.3C.md) retained for EF.4D. Keep connected convergence plus dependency checks for the bounded linear passive model. Fixed refresh, convergence alone and dependency alone failed changing inputs. Retain directed weights for long stable use across compatible channels. Signed volumes alone showed no qualifying incremental benefit. Revisit preparation under different laws, arithmetic, lifetimes or storage pressure. A long hold accumulated bias. Heated circulation requires live feedback. Preserve the nonlinear fallback and pressure churn controls.
 
 **EF.3B · 18 December 2026** · [Sustained through-flow](../docs/EF.3B.md) accepted. Retain the pressure-driven passive baseline and analytical diffusion checks. Keep active transport independent of movement-field convergence. Tiny local residuals and small apertures cannot certify inactivity. Preserve global fine-grid checks, the closed-route reversal control and censored delivery. No runtime substitution.
