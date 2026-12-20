@@ -12,6 +12,7 @@ switch(args[0])
     case "water": Checks.Water(); break;
     case "readers": Checks.Readers(); break;
     case "series": Recorder.Run(dir); break;
+    case "cost": Costs.Run(dir,int.Parse(args[2])); break;
     default: throw new ArgumentException(args[0]);
 }
 Console.WriteLine($"PASS {args[0]} wall={clock.Elapsed.TotalSeconds:F3}s");
