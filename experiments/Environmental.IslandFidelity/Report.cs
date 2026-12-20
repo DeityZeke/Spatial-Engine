@@ -5,7 +5,7 @@ namespace IslandLab;
 
 static class Report
 {
-    public static List<Hour> Rows(string dir,string id)
+    public static List<Hour> Rows(string dir,string id,StreamWriter budgets)
     {
         string dest=Path.Combine(dir,"profiles");
         Directory.CreateDirectory(dest);
@@ -20,6 +20,7 @@ static class Report
         hourly.WriteLine(Hour.Header);
         var s=Run.Case(id);
         var a=new Atmosphere(s){Trace=new(s)};
+        var ledger=new Budget(s);
         bool lake=a.Type.Contains(Cover.Lake);
         List<Hour> rows=[];
         double rain=0,form=0,reverse=0;
@@ -27,6 +28,8 @@ static class Report
         {
             int h=rows.Count;
             Run.Load(a,h);
+            ledger.Check(a,h);
+            if(h>0 && (h%24==0 || id=="E" && h==12)) ledger.Output(budgets,h);
             var row=new Hour(a,h,double.Parse(line.Split(',')[4]),layers,covers,stations);
             form+=row.P.Form;rain+=row.P.Fall;reverse+=row.P.Reverse;
             Checks.Need(Abs(form-a.Condensed)<1e-6 && Abs(rain-a.Deposited)<1e-6 &&
@@ -91,12 +94,14 @@ static class Report
     public static void Build(string dir,string[] ids)
     {
         using var days=new StreamWriter($"{dir}/daily.csv");
+        using var budgets=new StreamWriter($"{dir}/budget.csv");
+        budgets.WriteLine("id,hour,maxLayerJm2,maxLayerMm,maxCloudMm,maxSlabJm2,maxStoreMm,topFormMm,topReverseMm,cloudFromBelowMm,topRainMm,topRemainingMm");
         using var summary=new StreamWriter($"{dir}/summary.csv");
         days.WriteLine(DailyHeader);summary.WriteLine(SummaryHeader);
         List<Hour>? reference=null;
         foreach(string id in ids)
         {
-            var rows=Rows(dir,id);
+            var rows=Rows(dir,id,budgets);
             reference??=rows;
             Daily(id,rows,days);
             foreach(int n in new[]{24,48,72,168,336,720,rows.Count-1}.Distinct().Where(n=>n<rows.Count))

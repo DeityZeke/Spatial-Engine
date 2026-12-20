@@ -38,9 +38,10 @@ static partial class Checks
                     test.Theta.Take(low.S.Count).SequenceEqual(low.Theta) &&
                     test.Vapour.Take(low.S.Count).SequenceEqual(low.Vapour),"initial lower mesh");
             }
-            Run.Load(test,59);Run.Load(east,59);
-            east.Advance(60*3600);
-            Run.Load(test,60);
+            int hour=id=="E"?12:60;
+            Run.Load(test,hour-1);Run.Load(east,hour-1);
+            east.Advance(hour*3600);
+            Run.Load(test,hour);
             Equal(test,east);
             var frame=new Frame(test);var moved=new Frame(east);
             foreach(var site in Terrain.Sites)
@@ -52,6 +53,15 @@ static partial class Checks
                     frame.Sample(site.X,site.Y,s.Ceiling-.1,test.Time)?.LayerCentre==s.Ceiling-.5*s.Dz,"terrain, ceiling or frame");
             }
             Console.WriteLine($"{id} wet restart and translated samples pass. Frame {frame.Bytes} B");
+            if(id=="E")
+            {
+                try{test.Advance(13*3600);throw new InvalidDataException("Expected E validity stop");}
+                catch(ArithmeticException error)
+                {
+                    Console.WriteLine($"E stopped at step {test.Steps} after {test.Solves} solves. {error.Message}");
+                    Need(test.MaxSpeed>50 && test.Blocked()==0,"unexpected stop");
+                }
+            }
         }
         var b=new Atmosphere(Run.Case("B"));
         Need(a.Bottom.Select(x=>2*x).SequenceEqual(b.Bottom),"fixed geometry");
