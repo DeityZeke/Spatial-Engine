@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alder Island · Atmospheric atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1eb;color:#143842;font:14px/1.45 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:18px 26px}header,.row,.controls,.tools,.bar,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}h1,h2,p{margin:0}h1{font:normal 34px Georgia;letter-spacing:-1px}h2{font:normal 22px Georgia}
+small,.muted{font-size:12px;color:#527077}.kicker{font-size:10px;font-weight:750;letter-spacing:1.8px;color:#277266;text-transform:uppercase}
+.mark{display:grid;place-items:center;background:#114851;width:44px;height:44px;border-radius:50%}select,button{border:1px solid #c5d4d0;border-radius:7px;background:#fff;color:#153d44;font:600 13px 'Segoe UI';padding:8px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#ecf6f2}input{accent-color:#147a72;cursor:pointer}button.on,#play{background:#146e65;color:white;border-color:#146e65}
+label{font-size:12px;display:flex;align-items:center;gap:5px}label.stacked{align-items:start;flex-direction:column;font-weight:600;gap:3px}
+.bar{background:#123943;color:white;border-radius:12px;padding:12px 16px;margin-bottom:16px;gap:14px}.bar small{color:#b9d7d6}.bar button,.bar select{background:#244d56;color:white;border-color:#4c727a}#play{min-width:82px;background:#f2ba62;color:#153744}
+#clock{font-size:21px;min-width:130px}#light{display:block;color:#ffe4ac}.scrub{flex:1;min-width:160px}#time{width:100%;margin:0}.between{display:flex;justify-content:space-between;gap:6px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.panel,details{background:#fff;border:1px solid #d5dfda;border-radius:13px;overflow:hidden}aside{display:grid;gap:14px;min-width:0}
+.tools{padding:11px 14px;justify-content:space-between;gap:7px}.pad{padding:14px 17px}
+canvas{display:block;width:100%;height:auto}#map{cursor:crosshair;background:#164963}#graph{cursor:ew-resize}
+.key{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px}.ramp{height:8px;border-radius:4px;flex:1;min-width:90px}
+.key i{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:4px}
+#legend{margin-bottom:7px}.pill{border-radius:20px;background:#e6f3eb;color:#206451;padding:4px 10px;font-size:11px;font-weight:700}
+.station{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.loc{border-top:3px solid #0a8079;padding-top:7px;min-width:0}.loc+div{border-color:#c56a3a}.loc select{width:100%}.read{font-size:21px;font-weight:600;line-height:1.6}
+.title{justify-content:space-between}.title select{max-width:180px}.facts{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2px 8px;font-size:12px}.facts div{border-bottom:1px solid #eef2f1;padding:2px 0}
+.facts div:nth-child(3n+2){color:#087568;text-align:right}.facts div:nth-child(3n){color:#ad542c;text-align:right}
+details{margin-top:15px;padding:13px 17px}summary{cursor:pointer;font-weight:600}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:15px 0}#metrics b{display:block;font-size:16px}
+footer{padding:18px 4px}.copy{margin-top:8px;font-size:12px;color:#496970}
+#notice{padding:6px 12px;background:#fff1d7;color:#714621;border-radius:5px;margin-top:6px;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{max-width:720px;padding:12px}#metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.bar{gap:8px}.scrub{order:5;flex-basis:100%}.title select{max-width:150px}#metrics{grid-template-columns:1fr}.read{font-size:17px}.pad{padding:12px}}
+</style>
+<main>
+<header><div class="row"><div class="mark"><svg width="32" height="32" viewBox="0 0 32 32"><path fill="#f6d495" d="M3 19L12 7l4 5 3-3 10 10Z"/><path fill="none" stroke="#b5e4da" stroke-width="2" d="M3 22q4-3 8 0t9 0t9 0M6 26q3-2 7 0t8 0t6 0"/></svg></div>
+<div><div class="kicker">SpatialLab &nbsp; / &nbsp; ED.0 &nbsp; · &nbsp; Recorded atmosphere</div><h1>Alder Island</h1></div></div>
+<div class="controls"><label class="stacked">Scenario<select id="scenario"></select></label><label class="stacked">Grid & step<select id="resolution"></select></label><button id="diagnose">Diagnostics ↓</button></div></header>
+<div class="bar"><div><div id="clock">Loading…</div><small id="light">Recorded hourly</small></div>
+<button id="play">▶ Play</button><button id="reset" title="Restart replay">↺ Start</button><button id="step" title="Next recorded hour">+1 h</button>
+<div class="scrub"><input type="range" min="0" max="72" value="8" id="time" aria-label="Elapsed hours"><div class="between"><small>06:00 sunrise</small><small id="elapsed"></small><small>18:00 sunset</small></div></div>
+<select id="speed" aria-label="Replay speed"><option value="1500">Slow · 1 h / 1.5 s</option><option selected value="650">1 h / 0.65 s</option><option value="200">Fast · 5 h / s</option></select></div>
+<div class="grid"><div class="panel">
+<div class="tools"><select id="field" aria-label="Map layer"></select><select id="level" aria-label="Height"></select><button id="tilt">Oblique</button></div>
+<canvas id="map" width="1080" height="1080" aria-label="Island map, select to set a probe"></canvas>
+<div class="pad">
+<div class="key" id="legend"></div>
+<div class="row"><label><input type="checkbox" id="arrows" checked>Wind</label><label><input type="checkbox" id="lines">Streamlines</label><label><input type="checkbox" id="names" checked>Names</label><label>Density<input id="density" type="range" min="6" max="28" value="16" style="width:78px"></label></div>
+<p id="mapNote" class="copy"></p>
+</div></div>
+<aside>
+<div class="panel pad">
+<div class="title"><h2>Field stations</h2><span class="pill" id="gridInfo"></span></div>
+<div class="station"><div class="loc"><select id="site0" aria-label="Probe A"></select><div class="read" id="val0"></div><small id="info0"></small></div>
+<div class="loc"><select id="site1" aria-label="Probe B"></select><div class="read" id="val1"></div><small id="info1"></small></div></div>
+<div class="between"><label>Plot <select id="plot"></select></label><label>Map sets<select id="target"><option value="0">A</option><option value="1">B</option></select></label></div>
+<canvas id="graph" width="920" height="280" aria-label="Probe histories"></canvas>
+<label>Compare A against<select id="compare"></select></label><small id="reference"></small>
+<div class="facts" id="facts" style="margin-top:7px"></div></div>
+<div class="panel pad"><div class="title"><h2>West to east</h2><select id="section"><option value="375">Coast & summit</option><option value="1125">Lake</option><option value="-1125">Valley</option><option value="A">Through A</option></select></div>
+<div class="row" style="margin:8px 0"><select id="slice"></select><small id="transect"></small></div>
+<canvas id="cross" width="920" height="340" aria-label="Vertical cross section"></canvas>
+<div class="key" id="sliceLegend"></div><p class="copy">Terrain blocks sampling. Vectors show east and vertical flow with a shared speed scale. Height exaggerated.</p></div>
+</aside></div>
+<details id="diagnostics"><summary>Conservation, numerical checks & measured cost</summary><div id="metrics"></div>
+<p id="notice"></p><p class="copy">Markers follow the replay clock. Residual and Courant peaks are cumulative. Heap includes the recorder and unreclaimed objects. Zero traces are shown on a fixed floor. The cloud and instant fallout model is exploratory.</p></details>
+<footer class="muted">ED.0 &nbsp; / &nbsp; Hydrostatic experiment · Calm start · Closed sides and lid. Accelerating playback skips no simulated work. Map values are hourly snapshots of the containing cells. This is a laboratory replay, not a forecast.</footer>
+</main>
+<script>
+'use strict';
+const db=/*DATA*/,pack={/*FRAMES*/};
+const $=id=>document.getElementById(id), ctx=id=>$(id).getContext('2d'), min=Math.min,max=Math.max,clamp=(x,a,b)=>max(a,min(x,b));
+const terrain=['#146487','#ebcf8c','#adbb73','#508459','#a2917f','#4fb5c3'];
+const warm=['#30447d','#3ba6c3','#f3e8b0','#f09851','#ad3542'],wet=['#f6f0cd','#76cdc4','#1679a3','#392758'],div=['#275790','#8bc8d1','#fff7da','#ef9057','#a63046'];
+const fields=[
+ ['Terrain','m',0,900,['#8ebe78','#507655','#94785f','#ece6d5']],['Surface material','',0,5,terrain],
+ ['Surface temperature','°C',9,34,warm],['Absorbed sun','W/m²',0,800,['#12324b','#da6551','#fff3ae']],
+ ['Evaporation','mm/h',0,.14,wet],['Rain rate','mm/h',0,1.2,wet],['Rain total','mm',0,12,wet],['Surface water','kg/m²',0,3000,wet],
+ ['Air temperature','°C',8,26,warm],['Wind speed','m/s',0,2,['#1d3456','#126d86','#7fc9ac','#fcdf78','#de614b']],
+ ['Wind toward','°',0,360,['#5c378b','#d86650','#efdc78','#199e93','#5c378b']],
+ ['Vertical motion','m/s',-1,1,div],['Pressure anomaly','Pa',-70,70,div],['Water vapour','g/kg',3,15,wet],
+ ['Relative humidity','%',45,100,wet],['Cloud water','g/kg',0,1,wet],['Lake tracer','g/kg',0,.5,wet],
+ ['East wind','m/s',-1,1,div],['North wind','m/s',-1,1,div]
+];
+const opt=(x,t)=>'<option value="'+x+'">'+t+'</option>', stations=db.sites;
+function options(ids){return ids.map(i=>opt(i,fields[i][0])).join('')}
+$('field').innerHTML=options(fields.map((_,i)=>i));$('slice').innerHTML=options([8,11,9,17,12,13,14,15,16]);$('plot').innerHTML=options([2,8,9,11,17,18,3,4,5,6,12,13,14,15,16,7]);
+let sites=[stations[1],stations[2]], group=['Island','Dry island','Flat island','Ridge','No lift','Coast','Wide sea','Ocean'];
+$('scenario').innerHTML=group.map(x=>opt(x,x)).join('');
+$('compare').innerHTML=opt('','Off')+db.runs.map(x=>opt(x.Name,x.Name)).join('');
+for(let i=0;i<2;i++){
+ const el=$('site'+i);
+ el.innerHTML=stations.map((s,k)=>opt(k,(i?'B':'A')+' · '+s.Name)).join('')+opt(-1,'Map position');
+ el.value=i+1;el.onchange=()=>{if(el.value!=-1)sites[i]=stations[+el.value];draw()};
+}
+let run,ref,timer,tilt=false,seq=0,refSeq=0,H=8,cache=new Map();
+const get=name=>db.runs.find(s=>s.Name===name);
+async function read(s){
+ if(cache.has(s.Name))return cache.get(s.Name);
+ let raw=atob(pack[s.file]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ let values=new Int32Array(await new Response(stream).arrayBuffer());
+ s.stride=6+s.Layers*9;
+ if(values.length!==s.stride*s.N*s.N*(s.hours+1))throw Error('Missing frames');
+ let r={...s,values};cache.set(s.Name,r);if(cache.size>3)cache.delete(cache.keys().next().value);return r;
+}
+function grids(){
+ let names=$('scenario').value==='Coast'?['Coast','Short step','Fine coast','Tall coast']:[$('scenario').value];
+ $('resolution').innerHTML=names.map(name=>{let s=get(name);return opt(name,s.N+'² × '+s.Layers+' · '+s.Dt+' s')}).join('');
+ load();
+}
+async function load(){
+ stop();let ticket=++seq;$('clock').textContent='Loading…';
+ const r=await read(get($('resolution').value));if(ticket!==seq)return;
+ run=r;H=min(H,r.hours);$('time').max=r.hours;
+ $('level').innerHTML=opt(-1,'Lowest air')+Array.from({length:r.Layers},(_,k)=>opt(k,(k+.5)*1800/r.Layers+' m ASL')).join('');
+ draw();
+}
+function index(r,x,y){
+ const i=Math.floor((.5+x/r.Width)*r.N),j=Math.floor((.5+y/r.Width)*r.N);
+ return i<0||j<0||i>=r.N||j>=r.N?-1:j*r.N+i;
+}
+const at=(r,p)=>index(r,p.X,p.Y);
+function valid(r,f){return !([4,13,14,15,16].includes(f)&&!r.Moist||[5,6].includes(f)&&!r.Rain)}
+function value(r,h,j,k,f){
+ if(j<0||h>r.hours||!valid(r,f))return null;
+ const b=r.Bottom[j],v=r.values,p=(h*r.N*r.N+j)*r.stride;
+ if(f===0)return b*1800/r.Layers;
+ if(f===1)return r.Type[j];
+ if(f<8)return v[p+f-2]/[100,10,1e5,1e5,1e5,1e3][f-2];
+ if(k===-1)k=b;if(k<b||k>=r.Layers)return null;
+ let a=p+6+9*k,u=v[a+1]/1e4,n=v[a+2]/1e4;
+ switch(f){
+ case 8:return v[a]/100;
+ case 9:return Math.hypot(u,n);
+ case 10:return Math.hypot(u,n)>=.02?(Math.atan2(u,n)*180/Math.PI+360)%360:null;
+ case 11:return v[a+3]/1e4;
+ case 12:return v[a+4]/100;
+ case 13:return v[a+5]/1e5;
+ case 14:return v[a+6]/100;
+ case 15:return v[a+7]/1e5;
+ case 16:return v[a+8]/1e5;
+ case 17:return u;
+ case 18:return n;
+ }}
+function mix(a,b,t){const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
+return '#'+[16,8,0].map(k=>Math.round(((x>>k)&255)*(1-t)+((y>>k)&255)*t).toString(16).padStart(2,'0')).join('')}
+function color(f,v){if(v==null)return '#465c62';let [,unit,l,h,p]=fields[f];
+let x=clamp((v-l)/(h-l),0,.99999)*(p.length-1),i=Math.floor(x);return mix(p[i],p[i+1],x-i)}
+function legend(id,f){
+ let [,unit,l,h,p]=fields[f];
+ $(id).innerHTML=!valid(run,f)?'Unavailable in this scenario':f===1?terrain.map((c,i)=>'<span><i style="background:'+c+'"></i>'+db.materials[i]+'</span>').join(''):
+ (f===0?'<span><i style="background:#1b7298"></i>Sea &nbsp;<i style="background:#54c8ca"></i>Lake</span>':'')+l+' '+unit+'<div class="ramp" style="background:linear-gradient(90deg,'+p.join(',')+')"></div>'+h+' '+unit;
+}
+function arrow(c,x,y,u,v,length){
+ let speed=Math.hypot(u,v);if(speed<.02)return;
+ c.save();c.translate(x,y);c.rotate(Math.atan2(-v,u));
+ const a=length*(.2+.8*Math.min(1,speed/1.4))*.5;
+ c.beginPath();c.moveTo(-a,0);c.lineTo(a,0);c.moveTo(a-5,-4);c.lineTo(a,0);c.lineTo(a-5,4);
+ c.strokeStyle='#082a39a8';c.lineWidth=5;c.stroke();c.lineWidth=2.4;c.strokeStyle='#fff';c.stroke();c.restore()
+}
+function line(c,x,y,x2,y2,color,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function label(c,t,x,y,fg='#fff',size=22){
+ c.save();c.font='600 '+size+'px Segoe UI';c.textAlign='center';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#103943bd';
+ c.strokeText(t,x,y);c.fillStyle=fg;c.fillText(t,x,y);c.restore();
+}
+
+const inks=['#087d75','#c0592b','#6c509d'],level=()=>+$('level').value;
+const cut=()=>$('section').value==='A'?sites[0].Y:+$('section').value;
+function relief(r){
+ if(r.shades)return r.shades;
+ let n=r.N,land=r.Type.map((t,i)=>t?i:-1).filter(i=>i>=0);
+ return r.shades=r.Type.map((t,j)=>{
+  if(!t){
+   let d=10;for(let i of land)d=min(d,Math.hypot(i%n-j%n,Math.floor(i/n)-Math.floor(j/n)));
+   return mix('#50b9be','#10466e',Math.sqrt((d-1)/9))
+  }
+  if(t===5)return '#54c8ca';
+  let b=r.Bottom[j],sun=((r.Bottom[j-1]??b)-(r.Bottom[j+1]??b)+(r.Bottom[j+n]??b)-(r.Bottom[j-n]??b))*.09;
+  return mix(color(0,b*1800/r.Layers),sun>0?'#fffad4':'#002831',Math.abs(sun))
+ })
+}
+function plotMap(){
+ let r=run,n=r.N,p=1080/n,f=+$('field').value,c=ctx('map'),k=level(),shades=relief(r);
+ const y0=tilt?300:0,dy=p*(tilt?.64:1),row=j=>n-1-Math.floor(j/n),y=j=>y0+row(j)*dy-(tilt?r.Bottom[j]*1800/r.Layers*.21:0);
+ c.fillStyle='#d6e9eb';c.fillRect(0,0,1080,1080);
+ for(let a=0;a<n;a++)for(let i=0;i<n;i++){
+  let j=i+(n-1-a)*n,x=i*p,Y=y(j),v=value(r,H,j,k,f);
+  if(tilt){c.fillStyle=r.Type[j]?'#695e50':'#133c57';c.fillRect(x,Y,p+.5,y0+(a+1)*dy+24-Y)}
+  c.fillStyle=f===0?shades[j]:color(f,v);c.fillRect(x,Y,p+.4,dy+.4);
+  if(!f&&!r.Type[j]&&j%7===3)line(c,x+5,Y+8,x+p*.55,Y+8,'#ffffff2d',1.4);
+  if(r.Type[j]&&r.Type[j]!==5){
+   for(let [d,l,t,u,b] of [[-1,0,0,0,1],[1,1,0,1,1],[n,0,0,1,0],[-n,0,1,1,1]]){
+    if((Math.abs(d)>1||i+d>=0&&i+d<n)&&[0,5].includes(r.Type[j+d]))
+     line(c,x+l*p,Y+t*dy,x+u*p,Y+b*dy,'#fff4ca',f?2:4);
+   }
+  }
+ }
+ let spacing=max(1,Math.round(n/+$('density').value));
+ if($('lines').checked&&!tilt){
+  c.beginPath();
+  for(let a=.5;a<n;a+=spacing*2)for(let i=.5;i<n;i+=spacing*2){
+   let x=i,y=a,previous=-1,last=-1;c.moveTo(x*p,y*p);
+   for(let b=0;b<90;b++){
+    if(x<0||y<0||x>=n||y>=n)break;
+    let j=Math.floor(x)+Math.floor(n-y-1e-9)*n,u=value(r,H,j,k,17),v=value(r,H,j,k,18),s=Math.hypot(u,v);
+    if(s<.02||j===previous)break;
+    if(last!==j){previous=last;last=j}
+    c.lineTo(x*p,y*p);x+=.14*u/s;y-=.14*v/s;
+   }
+  }
+  c.strokeStyle='#10294277';c.lineWidth=4;c.stroke();c.strokeStyle='#fffffac0';c.lineWidth=1.8;c.stroke()
+ }
+ if($('arrows').checked)for(let i=Math.floor(spacing/2);i<n;i+=spacing)for(let a=Math.floor(spacing/2);a<n;a+=spacing){
+  let j=i+a*n;arrow(c,(i+.5)*p,y(j)+dy*.5,value(r,H,j,k,17),value(r,H,j,k,18),min(78,p*spacing*1.5))
+ }
+ let j0=index(r,0,cut());c.setLineDash([9,8]);
+ if(j0>=0&&!tilt)line(c,0,y(j0)+dy/2,1080,y(j0)+dy/2,'#fff9daaa',2);
+ c.setLineDash([]);
+ if($('names').checked){
+  let coast=$('scenario').value==='Coast';
+  for(let [j,name] of coast?[[0,'Ocean'],[8,'Land']]:r.Name==='Ocean'?[[0,'Ocean']]:[[0,'Sea'],[5,r.Name==='Flat island'?'Rock':'Summit'],[6,'Valley'],[7,'Lake']]){
+   let i=at(r,stations[j]);if(j===7&&r.Type[i]!==5)continue;
+   label(c,name,(i%n+.5)*p,y(i)+dy*.5+(j===6?57:-46),'#fff',25)
+  }
+ }
+ sites.forEach((s,i)=>{
+  let j=at(r,s);if(j<0)return;
+  let X=(j%n+.5)*p,Y=y(j)+dy/2;
+  c.fillStyle=inks[i];c.beginPath();c.arc(X,Y,20,0,7);c.fill();c.lineWidth=3;c.strokeStyle='white';c.stroke();label(c,i?'B':'A',X,Y+8)
+ });
+ label(c,'N',1020,54);label(c,'▲',1020,85);let l=3000/r.Width*1080;
+ line(c,40,1035,40+l,1035,'white',6);label(c,'3 km',40+l/2,1018);
+ label(c,f===10?'Toward · clockwise from N':fields[f][0],540,1040,'#fff',26);
+ legend('legend',f);
+ $('mapNote').textContent=(tilt?'Oblique relief · switch to plan to place probes or trace flow. ':'Click to set a probe. Dashed line marks the section. ')+
+ 'Station names refer to the original island. '+
+ 'Arrows start at 0.02 and cap at 1.4 m/s. Streamlines trace instantaneous horizontal flow on the selected level. Lowest air follows steps. Grey indicates missing data or rock. Colours clip at scale limits.'+
+ (f===0?' Relief shading and ocean tint are illustrative.':'');
+}
+function section(){
+ let r=run,c=ctx('cross'),f=+$('slice').value,n=r.N,p=836/n,d=286/r.Layers,j0=index(r,0,cut());
+ c.clearRect(0,0,920,340);legend('sliceLegend',f);
+ $('transect').textContent=j0<0?'Outside domain':(Math.floor(j0/n)+.5-n/2)*r.Width/n+' m north · ASL';
+ if(j0<0)return;
+ for(let i=0;i<n;i++){
+  let j=j0-Math.floor(n/2)+i;
+  for(let k=0;k<r.Layers;k++){
+   let x=72+i*p,y=298-(k+1)*d;
+   c.fillStyle=k<r.Bottom[j]?'#38342b':color(f,value(r,H,j,k,f));c.fillRect(x,y,p+.6,d+.5);
+   if(k===r.Bottom[j])line(c,x,y+d,x+p,y+d,terrain[r.Type[j]],6)
+  }
+ }
+ for(let i=0;i<n;i++)for(let k=0;k<r.Layers;k++){
+  let j=j0-Math.floor(n/2)+i;
+  arrow(c,72+(i+.5)*p,298-(k+.5)*d,value(r,H,j,k,17),value(r,H,j,k,11),p*1.55)
+ }
+ c.fillStyle='#33575d';c.font='21px Segoe UI';c.textAlign='right';
+ for(let i=0;i<=3;i++)c.fillText(i*600+' m',66,305-i*286/3);
+ for(let i=0;i<=4;i++){c.textAlign=i===0?'left':i===4?'right':'center';c.fillText((i-2)*r.Width/4000+' km',72+i*209,331)}
+}
+function chart(c,series,lo,hi,big=false){
+ let w=c.canvas.width,h=c.canvas.height,L=big?99:6,R=w-14,T=20,B=h-(big?46:10);
+ const x=i=>L+(R-L)*i/run.hours,y=v=>B-(v-lo)*(B-T)/(hi-lo);
+ c.clearRect(0,0,w,h);c.font='21px Segoe UI';c.fillStyle='#e8edf3';
+ for(let i=12;i<run.hours;i+=24)c.fillRect(x(i),T,x(min(i+12,run.hours))-x(i),B-T);
+ for(let i=0;i<=4;i++){
+  let v=lo+i*(hi-lo)/4;line(c,L,y(v),R,y(v),'#d1e0dd',1.5);
+  if(big){c.fillStyle='#476569';c.textAlign='right';c.fillText(+v.toPrecision(4),L-12,y(v)+8)}
+ }
+ if(big)for(let i=0;i<=run.hours;i+=run.hours/6){c.textAlign=i===run.hours?'right':'center';c.fillText('+'+i+' h',x(i),h-9)}
+ line(c,x(H),T,x(H),B,'#324b53',2);
+ series.forEach((arr,i)=>{
+  c.beginPath();c.strokeStyle=inks[i];c.lineWidth=big?4:3;c.setLineDash(i===2?[10,6]:[]);
+  let gap=true;arr.forEach((v,k)=>{if(v==null){gap=true;return}if(gap)c.moveTo(x(k),y(v));else c.lineTo(x(k),y(v));gap=false});
+  c.stroke();c.setLineDash([]);
+  if(arr[H]!=null){c.fillStyle=inks[i];c.beginPath();c.arc(x(H),y(arr[H]),big?7:4,0,7);c.fill()}
+ })
+}
+function probes(){
+ let k=level(),f=+$('plot').value;
+ const fmt=(v,i)=>v==null?'—':v.toFixed([4,5,6,11,15,16,17,18].includes(i)?4:i===10?0:2)+' '+fields[i][1];
+ const rows=[2,8,9,10,11,12,14,15,5,6],facts=rows.map(i=>'<div>'+fields[i][0]+'</div>');
+ let series=sites.map((s,a)=>{
+  let pin=$('site'+a);
+  pin.lastElementChild.textContent=(a?'B':'A')+' · '+s.X+', '+s.Y+' m';
+  let j=at(run,s),v=i=>value(run,H,j,k,i);
+  $('val'+a).textContent=fmt(v(f),f);
+  $('info'+a).textContent=j<0?'Beyond grid':db.materials[run.Type[j]]+' · '+(v(8)==null?'Solid':((k===-1?run.Bottom[j]:k)+.5)*1800/run.Layers+' m ASL');
+  rows.forEach((i,b)=>facts[b]+='<div>'+fmt(v(i),i)+'</div>');
+  return run.points.map((_,t)=>value(run,t,j,k,f))
+ });
+ $('facts').innerHTML=facts.join('');
+ $('reference').textContent='Shaded hours are night. Select a time on the plot.';
+ if(ref){
+  let z=k<0?run.Bottom[at(run,sites[0])]:k;
+  let l=Math.floor((z+.5)*ref.Layers/run.Layers),arr=run.points.map((_,t)=>Number.isFinite(l)?value(ref,t,at(ref,sites[0]),l,f):null);
+  series.push(arr);$('reference').textContent='Purple dashes · same coordinates and target altitude through +'+min(ref.hours,run.hours)+' h · '+fmt(arr[H],f)
+ }
+ let points=series.flat().filter(v=>v!=null);
+ chart(ctx('graph'),series,min(fields[f][2],...points),max(fields[f][3],...points),true);
+}
+
+function diagnostics(){
+ if(!$('diagnostics').open)return;
+ const rows=[['Stored energy','energy','MJ/m²',1e-6,25],['Absorbed sunlight','solar','MJ/m²',1e-6,65],['Sky loss','loss','MJ/m²',1e-6,40],
+ ['Energy error','error','J/m²',1,.0001],['Water error','water','mm',1,1e-9],['Max speed · 3D','speed','m/s',1,4],
+ ['Continuity defect','residual','per step',1,1e-12],['Peak outgoing CFL','cfl','',1,.85],['Solver wall','seconds','s',1,20],['Managed heap','heap','MiB',1/1048576,64]];
+ if(run.Moist)rows.push(['Suspended cloud','cloud','mm',1,.2],['Evaporated','evap','mm',1,4],['Deposited','rain','mm',1,1]);
+ $('metrics').innerHTML=rows.map(([name,key,unit,m])=>'<div>'+name+'<b>'+ +(run.points[H][key]*m).toPrecision(4)+' '+unit+'</b><canvas width="500" height="110" id="m'+key+'"></canvas></div>').join('');
+ rows.forEach(([,key,,m,top])=>{
+  let a=run.points.map(p=>p[key]*m);
+  chart(ctx('m'+key),[a],min(...a,['error','water'].includes(key)?-top:0),max(...a,top))
+ });
+ $('notice').textContent='No stop limits triggered in the recorded runs. CFL limit 0.85 · continuity limit 10⁻⁸ per step. Air motion is hydrostatic. Vertical speeds are resolution sensitive.';
+}
+function draw(){
+ if(!run)return;
+ let h=(H+6)%24;
+ $('clock').textContent='Day '+(Math.floor((H+6)/24)+1)+' · '+String(h).padStart(2,'0')+':00';
+ $('light').textContent=h===6?'☀ Sunrise':h===18?'◐ Sunset':h<6||h>18?'☾ Night':'☀ Daylight';
+ $('time').value=H;$('elapsed').textContent=H+' / '+run.hours+' h';
+ $('gridInfo').textContent=run.Width/1000+' km · '+run.Width/run.N+' m cells';
+ plotMap();probes();section();diagnostics()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function seek(h){H=clamp(h,0,run.hours);draw();if(H===run.hours)stop()}
+function play(){if(!run)return;if(timer)return stop();if(H===run.hours)seek(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>seek(H+1),+$('speed').value)}
+$('play').onclick=play;$('speed').onchange=()=>{if(timer){stop();play()}};
+$('step').onclick=()=>{stop();seek(H+1)};$('reset').onclick=()=>{stop();seek(0)};
+$('time').oninput=e=>{stop();if(run)seek(+e.target.value)};
+$('scenario').onchange=grids;$('resolution').onchange=load;
+$('compare').onchange=async e=>{let ticket=++refSeq,r=e.target.value?await read(get(e.target.value)):null;if(ticket===refSeq){ref=r;draw()}};
+$('map').onclick=e=>{
+ if(tilt||!run)return;
+ let b=e.target.getBoundingClientRect(),a=+$('target').value;
+ sites[a]={X:Math.floor(e.offsetX/b.width*run.Width-run.Width/2),Y:Math.ceil(run.Width/2-e.offsetY/b.height*run.Width)-1};
+ $('site'+a).value=-1;draw()
+};
+$('graph').onclick=e=>{stop();seek(Math.round((920*e.offsetX/e.target.clientWidth-99)*run.hours/807))};
+$('tilt').onclick=()=>{tilt=!tilt;$('tilt').classList.toggle('on',tilt);$('lines').disabled=tilt;draw()};
+for(let id of ['field','plot','level','section','slice','arrows','lines','density','names'])$(id).oninput=draw;
+$('diagnostics').ontoggle=diagnostics;
+$('diagnose').onclick=()=>{$('diagnostics').open=true;diagnostics();$('diagnostics').scrollIntoView({behavior:'smooth'})};
+window.onunhandledrejection=e=>{$('clock').textContent='Replay failed. Use a browser with gzip DecompressionStream support.';console.error(e.reason)};
+grids();
+</script>
+</html>

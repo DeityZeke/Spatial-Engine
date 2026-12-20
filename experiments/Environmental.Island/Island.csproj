@@ -4,4 +4,7 @@
     <RootNamespace>IslandLab</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
+  <ItemGroup>
+    <None Update="Island.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
