@@ -124,6 +124,8 @@ internal static class Trial
         Reject<InvalidOperationException>(()=>New(b,gap));
         h.Bind(fresh,1);
         Capture(h,next,log);
+        Reject<InvalidOperationException>(()=>h.Bind(Bind(gap),1));
+        h.Bind(Bind(next),1);
         h.Advance(.125);
         Capture(h,next,log);
         Check(h.Input==30 && h.Streams==2);

@@ -60,6 +60,7 @@ internal static partial class Proof
             return;
         }
         Masks();
+        Lifetime();
         Shadow.Replay(true);
         var settle=Compare("settle");
         Check(settle.States[^1][8]>0,"merge not exercised");
