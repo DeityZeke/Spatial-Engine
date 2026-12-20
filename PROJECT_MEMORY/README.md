@@ -1,6 +1,8 @@
 # SpatialLab project memory
 
-**[Architecture Review.1B](../docs/Architecture-Review.1B.md)** · [Interoperability](../docs/Architecture-Review.1B-mathematics.md), [DLL and source inventory](../docs/Architecture-Review.1B-assemblies.md) and [acquisition costs](../docs/Architecture-Review.1B-performance.md). 1A accepted, full build corrected, 1B for review.
+**[Architecture Review.1C](../docs/Architecture-Review.1C.md) for review** · [Room inspection](../docs/evidence/architecture.1c/room.html) and [performance](../docs/Architecture-Review.1C-performance.md). Keep ownership independent. Compact word access recovered most of the measured thermal gain.
+
+**[Architecture Review.1B](../docs/Architecture-Review.1B.md)** · [Interoperability](../docs/Architecture-Review.1B-mathematics.md), [DLL and source inventory](../docs/Architecture-Review.1B-assemblies.md) and [acquisition costs](../docs/Architecture-Review.1B-performance.md). 1A accepted, full build corrected, 1B accepted.
 
 **[Environmental Dynamics](FUTURE_RESEARCH.md#environmental-dynamics)** · Independent [ED.0 island](../docs/ED.0.md), [recorded atmosphere](../docs/evidence/ed.0/island.html) and [costs](../docs/ED.0-performance.md).
 

@@ -1,6 +1,8 @@
 # Experiment dispositions
 
-**Architecture Review.1B · 20 December 2026** · [Five builds and broader estimate](../docs/Architecture-Review.1B-assemblies.md) for review. Retain stock dependencies. Revisit packaging with a joint deployment requirement or measured consumer gain. Next native mixed masks beat point reconstruction in the isolated acquisition. Require equivalent unknown handling, held edits and complete heat costs before any migration.
+**Architecture Review.1C · 20 December 2026** · [RoomHeat pilot](../docs/Architecture-Review.1C-performance.md) for review. Consider Compact word access for frequent material replacements, public enumeration for mixed support, Next masks for existing Next owners. Reject unconditional point reconstruction. Defer redundant preparation until repeated reads are demonstrated. Known edits reduced reads but left reconciliation, contacts and stability global. Revisit with measured downstream invalidation savings.
+
+**Architecture Review.1B · 20 December 2026** · [Five builds and broader estimate](../docs/Architecture-Review.1B-assemblies.md) accepted. Retain stock dependencies. Revisit packaging with a joint deployment requirement or measured consumer gain. Next native mixed masks beat point reconstruction in the isolated acquisition. Require equivalent unknown handling, held edits and complete heat costs before any migration.
 
 **Bridge.0A · 20 December 2026** · [Workshop](../docs/Bridge.0A.md) for review. Retain direct point observations and projected display masks. Revisit preparation if probe demand grows. Revisit synchronous save cost before expanding archives. The fixed loss coefficients cannot test ventilation or construction-dependent exchange.
 

@@ -1,6 +1,8 @@
 # SpatialLab · current handoff
 
-20 December 2026 · **[Architecture Review.1B](../docs/Architecture-Review.1B.md) for review** · Started clean c5a0135. Plan 6267b15, characterization 50da402, variants 60f3996, harness 9c0a597, warmup correction ae98e08, evidence 7353f00 and reports c760842. Keep native occupancy APIs and separate deployment. The acquisition method dominated the paired packaging differences. No production math library or consumer migration.
+20 December 2026 · **[Architecture Review.1C](../docs/Architecture-Review.1C.md) implemented for review** · Clean 138b5e3 on architecture-review-1b, new local architecture-review-1c. Plan c0b9849, controls 854ae5c, visitor 2e75e8d, writers 0b9bc6e and f97ff44, proofs e25ab9f, primary 49bab8a, separate scan diagnostic d84f7f8, retained-history checks f77ab07, evidence 2247174, reports 0758cf6. Stock Release builds, both verification modes, 190 groups, 1A, 1B, differential and independent rollback passed. Installed → Compact word → Next word with writers measured 44.89 → 39.64 → 38.21 µs. No permanent migration. See [noise, retention and cadence qualifications](../docs/Architecture-Review.1C-performance.md).
+
+20 December 2026 · **[Architecture Review.1B](../docs/Architecture-Review.1B.md) accepted** · Started clean c5a0135. Plan 6267b15, characterization 50da402, variants 60f3996, harness 9c0a597, warmup correction ae98e08, evidence 7353f00 and reports c760842. Keep native occupancy APIs and separate deployment. The acquisition method dominated the paired packaging differences. No production math library or consumer migration.
 
 20 December 2026 · **[ED.0](../docs/ED.0.md) implemented for review** · Independent Environmental Dynamics track from 7aabdce. Plan 62b1c54, model 446b684, controls cb35307, timing 8c95f8b, [offline island](../docs/evidence/ed.0/island.html) 95b57ea / f25c42f, upper-layer audit c38812d, [reports](../docs/ED.0-performance.md) edb3749. Standalone Release and replay checks passed. Daytime onshore flow from calm survived controls. 96.94% of hourly cloud mass summed over time sat against the lid. [ED.1](FUTURE_RESEARCH.md#environmental-dynamics) remains proposed. Other tracks retain their own review and authorization.
 
@@ -8,7 +10,7 @@
 
 **Build qualification resolved.** 6488ff2 qualified three Flow.AirState uses after reproducing CS0104. [Stock runtime, full solution, both verification scripts and 1A controls](../docs/evidence/architecture.1b/verification.txt) passed without the historical workaround.
 
-Propose [1C bounded pilots](FUTURE_RESEARCH.md#architecture-review) next. No mandate to merge APIs or retire either core. The first proposed 1C reader is RoomHeat.MaterialMask. Windward uses independent LayeredAir alongside Next. Preserve separate Windward scheduling and the existing bridge prerequisites.
+Hold [1D](FUTURE_RESEARCH.md#architecture-review) for independent review of the pilot. Windward uses independent LayeredAir alongside Next. Preserve separate Windward and Bridge.0B scheduling, ED research and existing bridge prerequisites.
 
 20 December 2026 · **[PW × EF Bridge.0A](../docs/Bridge.0A.md) implemented for review** · [Walkthrough](../docs/evidence/bridge.0a/workshop.mp4) · [Cost and stalls](../docs/Bridge.0A-performance.md). From 542b00c. Survey selection and drawer fixes 69f1109, numerical owner 0e1dac0, gameplay and save 8bcd10c, overlays and probes 38e53df, verification 44e9b52, coverage optimization 9871dc1. 189 groups plus independent checks passed. VerifyHeat.ps1 uses isolated worlds.
 
