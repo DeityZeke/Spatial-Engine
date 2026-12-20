@@ -49,6 +49,7 @@ internal static partial class Proof
 
     static void Main(string[] args)
     {
+        if(args.Length==2){Measure(int.Parse(args[0]),args[1]);return;}
         if(args.Contains("rollback"))
         {
             var log=new Log(Box.Small);
