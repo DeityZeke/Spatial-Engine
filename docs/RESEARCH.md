@@ -1,5 +1,7 @@
 # Research index
 
+**PlayableWorld.0C.1** · [Survey usability and measurement checks](PW.0C.1.md) · [Mouse walkthrough](evidence/pw.0c.1/survey.mp4). Includes bounded broad-volume publication scaling and scheduled measurement validation.
+
 **PlayableWorld.0C** · [Interactive spatial inspection](PW.0C.md) · [Rendered walkthrough](evidence/pw.0c/survey.mp4) · [Play Windward](../games/Spatial.PlayableWorld/README.md). First game use of Spatial.Volumes for authored bounds and contributor history. The environmental simulation bridge remains a later milestone.
 
 **Environmental.Foundation.4B** · [Ports, connections and independent channel paths](EF.4B.md) · [Workshop diagram](evidence/ef.4b/workshop.html) · [Scaling and storage](EF.4B-performance.md) · [Public client](../examples/Spatial.Volumes.Sample/QuickStart.cs). Coherent topology, explicit boundaries, opposing routes and external state ownership.

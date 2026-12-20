@@ -1,4 +1,6 @@
-# Windward · PlayableWorld.0C
+# Windward · PlayableWorld.0C.1
+
+[Mouse controls, measurement guide and performance](../../docs/PW.0C.1.md) · [Watch the new walkthrough](../../docs/evidence/pw.0c.1/survey.mp4)
 
 [Spatial inspection guide and results](../../docs/PW.0C.md) · [Watch the survey](../../docs/evidence/pw.0c/survey.mp4)
 
@@ -36,8 +38,15 @@ Follow the path straight into the workshop. Turn left before the stair rail and 
 | F6 | Freeze the current view and open Rendering & atmosphere |
 | F7 / Tab inside F6 | Toggle the original look / hide or reveal the panel |
 | I / F8 | Enter or leave Survey. The standalone window avoids editor shortcuts. |
+| F7 in Survey | Release the pointer. F7 or right click returns to the camera. |
 
 ## Inspect a building
+
+**Start with I, then F7.** Click a layer name to toggle it. The chevrons open controls for occupancy, volumes, probes and cutaways. Click **Details** to expand the card, **Lock** to keep the selection, or **Minimal** to keep pinned readings while walking. F7 restores the toolbar. Escape dismisses text entry, settings and pointer control in that order. H hides the interface for a clean capture.
+
+On **Probes**, choose **Surface** for a point 2 mm inside the hit face, **Adjacent** for an outward offset, or **Free** for depth along the camera ray. Enter a distance in millimetres and click **Set**. Use F7 to aim, N to place, or release the pointer again and click **Place**. Select by name or number in the scrollable list. **Pin** compares up to four chosen points. Measurements stay fixed as construction changes. The marker shows the latest published cell reading. A clear point can share an occupied cell with a nearby wall.
+
+**Build uses physical targets.** Gold highlights the Survey selection and violet marks a lock. The physical target uses mint or red with an ID. Reveal a hidden part before using, punching, replacing or dismantling it. Press I to restore all visibility.
 
 Approach the workshop, press **I** and point at a panel. Press **J** for its contributors and material definition. **2** shows condition. Punch with the left button, then use **3** to inspect support. Press **L** to pin the selection and **K** to hold the published grid. Enter **B**, dismantle with **Delete**, leave Build and inspect the red cells. **B**, **Ctrl+Z**, **B** restores the part. Press **K** to release the comparison. Build retains its normal keys while the selected overlays remain visible.
 
