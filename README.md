@@ -18,7 +18,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1
 dotnet run -c Release --project examples/Spatial.Occupancy.Sample -- --quick-start
 ```
 
-The runtime solution builds ten libraries. To depend on occupancy alone, reference [Spatial.Core](src/Spatial.Core/Spatial.Core.csproj). Verification adds the 190-group suite, Next differential and concurrent checks, both occupancy samples, the [independent volume client](examples/Spatial.Volumes.Sample/Program.cs) and the [observation workshop](docs/EF.4C.md). The first occupancy sample prints an unresolved ray, a known candidate and different held and current states. [Full verification](docs/Consolidation.2F-Verification.md) adds research controls, isolated binary clients and the viewer build. See the [current full solution build issue and temporary verification procedure](docs/Architecture-Review.1A-contracts.md#reproduction-and-scope-of-verification).
+The runtime solution builds ten libraries. To depend on occupancy alone, reference [Spatial.Core](src/Spatial.Core/Spatial.Core.csproj). Verification adds the 190-group suite, Next differential and concurrent checks, both occupancy samples, the [independent volume client](examples/Spatial.Volumes.Sample/Program.cs) and the [observation workshop](docs/EF.4C.md). The first occupancy sample prints an unresolved ray, a known candidate and different held and current states. [Full verification](docs/Consolidation.2F-Verification.md) adds research controls, isolated binary clients and the viewer build. The [1B maintenance correction](docs/Architecture-Review.1B.md#baseline-correction-and-reproduction) restored stock full verification without a compiler alias.
 
 ## A door with a held observation
 

@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[Architecture Review.1B](../docs/Architecture-Review.1B.md)** · [Interoperability](../docs/Architecture-Review.1B-mathematics.md), [DLL and source inventory](../docs/Architecture-Review.1B-assemblies.md) and [acquisition costs](../docs/Architecture-Review.1B-performance.md). 1A accepted, full build corrected, 1B for review.
+
 **[Environmental Dynamics](FUTURE_RESEARCH.md#environmental-dynamics)** · Independent [ED.0 island](../docs/ED.0.md), [recorded atmosphere](../docs/evidence/ed.0/island.html) and [costs](../docs/ED.0-performance.md).
 
 **[Architecture Review.1A](../docs/Architecture-Review.1A.md)** · Current project boundaries, ownership, consumer call paths, [conversion checks and build qualification](../docs/Architecture-Review.1A-contracts.md) and [provisional experiments](FUTURE_RESEARCH.md#architecture-review). Keep the parallel Windward review status in [HANDOFF](HANDOFF.md).

@@ -21,8 +21,8 @@ Independent of the playable track. The following is provisional. [Architecture R
 
 | Stage | Question and limits |
 |---|---|
-| 1A · for review | Current ownership, dependencies, contracts, activity and alignment. [Executed cases and remaining build issue](../docs/Architecture-Review.1A-contracts.md). |
-| 1B · proposed | Can existing types, checked boundary conversions or a little shared mathematics express signed regions, units, edge and centre precision, directional resolution and moving frames? Keep independent representations as a control. |
+| 1A · accepted | Current ownership, dependencies, contracts, activity and alignment. [Original qualification](../docs/Architecture-Review.1A-contracts.md) resolved in 6488ff2. |
+| 1B · for review | [Mathematics and packaging](../docs/Architecture-Review.1B.md). Separate deployment, explicit scale and coverage. Test the repeated stepper and quarter-metre formulas before sharing private source. |
 | 1C · proposed | Shadow RoomHeat.MaterialMask first. Compare complete acquisition, numerical correctness, allocations, maintenance, publication and held storage against Compact, point and conventional controls. Extend only on evidence. |
 | 1D · proposed | Decide what to keep independent, adapt, share, isolate or archive. Preserve rollback and avoid predetermined retirement. |
 

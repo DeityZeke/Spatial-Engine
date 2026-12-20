@@ -1,5 +1,7 @@
 # Design decisions
 
+**20 December 2026 · [Architecture Review.1B](../docs/Architecture-Review.1B.md) for review.** Agreement on frame, units, half-open support, coverage and applicable lifetime can live at the operation boundary. 256,000 ticks/m bridges millimetres and tested binary centres through 1/1,024 m. Preserve native storage and API identities. No packaging variant cleared the paired speed threshold. A shared 84-line stepper tail and quarter-metre formulas merit differential tests.
+
 **20 December 2026 · [Environmental Dynamics](../docs/ED.0.md).** Owner objective for game environments is causal realism. Identify what is forced, parameterized and independently reproduced. Preserve scientific and numerical accuracy for the behavior claimed. The island's hydrostatic model is an experimental choice. Independent ownership permits tightly coupled advancement where thermal, pressure and moisture feedback require it.
 
 **20 December 2026 · [Architecture Review.1A](../docs/Architecture-Review.1A.md).** Recorded queries must preserve the backing's regional capabilities and word order. A 4³ Core terminal and a Next mask differ at 56 of 64 bit positions. Match coordinates, order and coverage explicitly. Existing Compact and Next roles stand. Shared arithmetic and a thermal shadow reader remain proposals. Owner direction for future change discovery favors spatially scoped information which independently scheduled consumers can inspect. No event, delivery, cache or scheduling design was selected.
