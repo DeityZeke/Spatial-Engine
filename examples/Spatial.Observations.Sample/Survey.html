@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop · EF.4C</title>
+<style>
+*{box-sizing:border-box}body{background:#10191f;color:#eaf3f8;font:16px/1.5 system-ui;margin:4vw auto;padding:0 4vw;max-width:1120px}
+h1{font-size:clamp(26px,4vw,46px);letter-spacing:-.04em;margin:5px 0}small,footer{color:#aec0c9}
+header,.time{display:flex;align-items:center;gap:1rem}header{justify-content:space-between}
+main{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1em 0}
+svg{background:#172a34;width:100%;border-radius:12px}text{fill:white;font:13px system-ui}
+button{background:#9ddaff;color:#10191f;border:none;padding:10px 16px;font-weight:700;border-radius:6px;cursor:pointer}
+input{width:100%;accent-color:#98deff}output{min-width:76px;text-align:right}
+article{border-top:1px solid #42606b;padding:.7rem 0}b{font-size:18px;font-weight:550}p{margin:.3em 0}
+#wind{color:#91d8ff}#temp{color:#ffaf68}#tank{color:#75a9ff}#light{color:#ffe498}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:1em}}
+</style>
+<header><small>SPATIALLAB　/　EF.4C</small><small>Observation replay　·　2 s</small></header>
+<h1>Inside the workshop</h1>
+<p>Follow a probe from a local wind boost into calm air, outside coverage and through the flue.</p>
+<div class="time"><button id="play">Play</button><input type="range" min="0" max="40" value="0" id="seek" aria-label="Replay frame"><output id="clock"></output></div>
+<main><section>
+<svg viewBox="0 0 480 414" role="img" aria-label="Workshop plan with inspection point and prepared wind coverage">
+<defs><pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#72c6f0" opacity=".3"/></pattern></defs>
+<rect x="40" y="12" width="384" height="384" fill="none" stroke="white"/>
+<rect x="72" y="44" width="320" height="320" fill="none" stroke="white" stroke-dasharray="5 5"/>
+<rect id="page" x="136" y="76" width="256" height="256" fill="url(#grid)" stroke="#72c6f0"/>
+<rect x="232" y="172" width="64" height="64" fill="#426daa" stroke="#8cc3ff"/>
+<rect x="264" y="204" width="8" height="8" fill="white"/>
+<rect x="312" y="156" width="32" height="32" stroke="white" fill="#30363c"/>
+<rect x="319.04" y="163.04" width="17.92" height="17.92" fill="#14222b"/>
+<text x="312" y="146">Flue</text><text x="164" y="255">Tank + wind boost</text>
+<text x="274" y="222">Calm</text><text x="82" y="65">Room</text><text x="50" y="31">Workshop</text>
+<circle id="dot" r="8" stroke="#15212d" stroke-width="3" fill="#ffe498"/>
+</svg>
+<b id="position"></b><p><small>Plan at 1.1 m · grid cells 250 mm · yellow probe</small></p>
+<div id="probes"></div>
+</section>
+<section>
+<article><b id="wind"></b><p id="source"></p><small id="stamp"></small></article>
+<article><b id="prepared"></b><p id="changes"></p><small id="held"></small></article>
+<article><b id="tank"></b><p id="temp"></p><p id="material"></p></article>
+<article><b id="light"></b><p id="structure"></p><small>The shutter changes a light permission. No light or air transfer is simulated.</small></article>
+</section></main>
+<footer>Actual portable replay · world millimetres · velocity vectors in m/s · historical wind sampled at the same position from the first retained page. The tank depth is a column measurement. Outside indicates no coverage.</footer>
+<script>
+const rows=/*DATA*/;
+const el=id=>document.getElementById(id), put=(id,s)=>el(id).textContent=s;
+function show(){
+ const r=rows[+el('seek').value];
+ put('clock',r.ms+' ms');
+ el('dot').setAttribute('cx',40+(15000+r.x)*.032);
+ el('dot').setAttribute('cy',12+(16000+r.z)*.032);
+ el('page').style.display=r.prepared==='Absent'?'none':'';
+ put('position',[r.x,r.y,r.z].join(' / ')+' mm');
+ put('wind','Direct wind　'+r.wind);
+ put('source','AHFF · source r'+r.rev+' · age '+r.age+' ms · evolving base '+r.speed.toFixed(3)+' m/s');
+ put('stamp','Max age 0 ms → '+r.exact+'　·　direct accepts 50 ms');
+ put('prepared','Prepared　'+r.prepared);
+ put('changes',r.action+' · builds '+r.builds+' · 32 × 32 slice');
+ put('held','Held at 0 ms　'+r.historical);
+ put('tank','Tank '+r.litres+' L · depth '+r.water+(r.water==='Outside'?'':' m'));
+ put('temp','Thermal layers　'+r.heat+(r.heat==='Outside'?'':' K'));
+ put('material','Flue material　'+r.material);
+ put('light','Light route　'+(r.allowed?'permitted':'blocked'));
+ put('structure','Registry revision '+r.registry);
+ put('probes','10 Hz boost　'+r.a+' · '+r.ageA+' ms　 /　2 Hz calm　'+r.b+' · '+r.ageB+' ms');
+}
+let timer;
+function stop(){clearInterval(timer);timer=null;put('play','Play')}
+el('seek').oninput=()=>{stop();show()};
+el('play').onclick=()=>{
+ if(timer){stop();return}
+ if(+el('seek').value===40)el('seek').value=0;
+ show();put('play','Pause');
+ timer=setInterval(()=>{el('seek').stepUp();show();if(+el('seek').value===40)stop()},250)
+};
+show();
+</script></html>

@@ -67,8 +67,9 @@ internal static class Check
         Require(At(v, w.Water, Depth, Probe, 0, 0).Status == Status.Ambiguous);
         var ids = new VolumeId[v.Query(Probe.Bounds, [], Depth.Channel)];
         Require(v.Query(Probe.Bounds, ids, Depth.Channel) == 2);
-        var owners = new[] { w.Water, second };
-        var depths = ids.Select(id => owners.Single(o => o.Volume.Id == id).Read(Probe).Value).ToArray();
+        var owners = new[] { second, w.Water };
+        var depths = QuickStart.Resolve(v, Probe, Depth, owners, 0, 0).Select(o => o.Read(Probe).Value).ToArray();
+        Require(depths.Length == 2);
         Require(depths[0] == 1.25 && depths.Max() == 1.5); // first registration vs greatest depth
         w.Registry.Detach(w.Room, Depth.Channel);
         Require(w.Water.Check(w.Registry.Publish(), w.Water, Depth, 0, 0) == Status.Incompatible);
@@ -90,6 +91,16 @@ internal static class Check
         var coarse = new Region<Vector3>(w.Air, slab, 500, 256, true);
         Require(coarse.Read(Still).Status == Status.Incompatible && coarse.Read(Still, 500, true).Value.X == 4);
         Require(coarse.Read(Still, 250, true).Status == Status.Incompatible);
+        double total = 0, worst = 0;
+        for (int i = 0; i < 1024; i++)
+        {
+            Point p = new(-11875 + i % 32 * 250, 1125, -13875 + i / 32 * 250);
+            double error = Vector3.Distance(page.Read(p).Value, coarse.Read(p, 500, true).Value);
+            total += error;
+            worst = Math.Max(worst, error);
+        }
+        Require(worst > 4 && total / 1024 < .07);
+        Console.WriteLine($"Wind centre error over 1024 points, mean {total/1024:F6}, max {worst:F6} m/s");
         var tiles = new Tiles(w.Air, 1, true);
         Require(tiles.Read(Still).Value == Vector3.Zero && tiles.Read(Probe).Value == w.Air.Read(Probe).Value);
         tiles.Retire();
@@ -147,12 +158,13 @@ internal static class Check
         Require(At(view, replacement, Wind, Probe, 0, 0).Value.X == 9);
     }
 
-    private sealed record SavedTank(Guid History, long ViewRevision, VolumeId Owner, long Key,
+    private sealed record SavedTank(Guid SaveId, Guid History, long ViewRevision, VolumeId Owner, long Key,
         Guid Lifetime, long Revision, long Ms, double Litres)
     {
-        public Observation<double> Bind(VolumeView view)
+        public Observation<double> Bind(VolumeView view, Guid saveId)
         {
-            if (History != view.History || ViewRevision != view.Revision) throw new ArgumentException("Wrong save");
+            if (SaveId == Guid.Empty || saveId != SaveId || History != view.History ||
+                ViewRevision != view.Revision) throw new ArgumentException("Wrong save");
             return new(view, Owner, Depth, Key, Lifetime, Revision, Ms, new Tank(Litres));
         }
     }
@@ -161,19 +173,20 @@ internal static class Check
     {
         var w = new Workshop();
         var s = w.Water;
-        byte[] structure = VolumeRegistry.Save(w.View);
-        var external = JsonSerializer.SerializeToUtf8Bytes(new SavedTank(w.View.History, w.View.Revision,
+        var archive = (Id: Guid.NewGuid(), Structure: VolumeRegistry.Save(w.View));
+        var external = JsonSerializer.SerializeToUtf8Bytes(new SavedTank(archive.Id, w.View.History, w.View.Revision,
             w.Room, s.Resource, s.Lifetime, s.Revision, s.SourceMs, ((Tank)s.Field).Litres));
         var saved = JsonSerializer.Deserialize<SavedTank>(external)!;
         var future = new Observation<double>(w.View, w.Room, Depth, 33, s.Lifetime, 2, 10, new Tank(2000));
-        var a = VolumeRegistry.Load(structure).Acquire();
-        var b = VolumeRegistry.Load(structure).Acquire();
-        var restored = saved.Bind(a);
+        var a = VolumeRegistry.Load(archive.Structure).Acquire();
+        var b = VolumeRegistry.Load(archive.Structure).Acquire();
+        var restored = saved.Bind(a, archive.Id);
         Require(restored.Read(Probe).Value == 1.25 && future.Read(Probe).Value == .5 && a.History == b.History);
         Require(future.Check(a, future, Depth, 10, 0) == Status.Incompatible);
         Require(restored.Check(b, restored, Depth, 0, 0) == Status.Incompatible);
-        Reject(() => saved.Bind(new Workshop().View));
-        Reject(() => (saved with { Key = 22 }).Bind(a));
+        Reject(() => saved.Bind(new Workshop().View, archive.Id));
+        Reject(() => saved.Bind(a, Guid.NewGuid()));
+        Reject(() => (saved with { Key = 22 }).Bind(a, archive.Id));
         static Reading<double> History(Observation<double>? retained) =>
             retained?.Read(Probe) ?? Reading<double>.Absent(Status.HistoryUnavailable);
         Require(History(null).Status == Status.HistoryUnavailable && History(s).Value == 1.25);

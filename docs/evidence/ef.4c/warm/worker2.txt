@@ -1,0 +1,2 @@
+﻿11.0.1 server=False sizes velocity=16 scalar=16 category=2 AHFF=396
+retained heap delta for 256=4468712 bytes, page payload=16384
