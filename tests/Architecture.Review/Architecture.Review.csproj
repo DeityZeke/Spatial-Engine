@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+    <!-- Exercise the exact private index formula without expanding friend access. -->
+    <Compile Include="../../src/Spatial.Core/SpatialBlock64.cs" Link="SpatialBlock64.cs" />
+  </ItemGroup>
+</Project>
