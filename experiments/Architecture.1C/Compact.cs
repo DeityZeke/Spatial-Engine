@@ -29,7 +29,10 @@ internal struct Gather(GridPoint origin) : IRegionVisitor
         if(view.Backing is not TreeSnapshot tree) throw new NotSupportedException("Compact only");
         if(((o.X|o.Y|o.Z)&3)!=0) throw new ArgumentException("unaligned");
         var bounds=new GridBounds(o,new(checked(o.X+4),checked(o.Y+4),checked(o.Z+4)));
-        if(!RegionGeometry.Contains(tree.Bounds,bounds)) throw new ArgumentOutOfRangeException(nameof(o));
+        // tree.Bounds encloses resident content only. Outside it the default is known air.
+        const long limit=DomainLattice.MaxFinestCoordinateExclusive;
+        if(o.X< -limit || o.Y< -limit || o.Z< -limit || bounds.Max.X>limit ||
+           bounds.Max.Y>limit || bounds.Max.Z>limit) throw new ArgumentOutOfRangeException(nameof(o));
         var visitor=new Gather(o);
         var read=tree.ReadRegion(bounds,ref visitor,new RegionBox(),maxWork:budget,trace:trace);
         if(read.Stop!=RegionStop.Complete || read.HasUnavailable!=(visitor.Missing!=0) ||
