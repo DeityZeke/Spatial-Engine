@@ -1,0 +1,19 @@
+﻿[manual clock smoke check]
+Paused between commands. step | hour | day | reset | quit
++0s, 0 steps, max 0 m/s, deposited 0 mm
++12s, 1 steps, max 0 m/s, deposited 0 mm
++0s, 0 steps, max 0 m/s, deposited 0 mm
++12s, 1 steps, max 0 m/s, deposited 0 mm
+PASS clock wall=0.027s
+[post-run replay audit]
+Day 1 · 14:00
+True
+{"lowestLayerMaxGkg":0.0093,"minCloudCentreAboveGroundM":150,"topLayerShareOfHourlyCloud":0.9694277758063775,"lakeCells":9,"lakeEvapMm":0.04143765625000029,"meanRainMm":0.7254034375000002,"peakColumnRainMm":19.15157}
+True
+True
+True
+True
+11
+Unavailable in this scenario
+True
+PASS offline replay

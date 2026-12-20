@@ -8,6 +8,7 @@ Directory.CreateDirectory(dir);
 if(args.Length==0) throw new ArgumentException("Specify a lane");
 switch(args[0])
 {
+    case "clock": ManualClock(); break;
     case "dry": Checks.Dry(); break;
     case "water": Checks.Water(); break;
     case "readers": Checks.Readers(); break;
@@ -17,6 +18,26 @@ switch(args[0])
     default: throw new ArgumentException(args[0]);
 }
 Console.WriteLine($"PASS {args[0]} wall={clock.Elapsed.TotalSeconds:F3}s");
+
+static void ManualClock()
+{
+    var scene=new Scene("Island",Moist:true,Rain:true);
+    var a=new Atmosphere(scene);
+    Console.WriteLine("Paused between commands. step | hour | day | reset | quit");
+    while(true)
+    {
+        Console.WriteLine($"+{a.Time}s, {a.Steps} steps, max {a.MaxSpeed:G6} m/s, deposited {a.Deposited:G6} mm");
+        switch(Console.ReadLine()?.Trim().ToLowerInvariant())
+        {
+            case null or "quit": return;
+            case "reset": a=new Atmosphere(scene); break;
+            case "step" when a.Time<259200: a.Step(259200-a.Time); break;
+            case "hour": a.Advance(Min(259200,a.Time+3600)); break;
+            case "day": a.Advance(Min(259200,a.Time+86400)); break;
+            default: Console.WriteLine("Use step, hour, day, reset or quit. Limit 72 hours."); break;
+        }
+    }
+}
 
 namespace IslandLab
 {

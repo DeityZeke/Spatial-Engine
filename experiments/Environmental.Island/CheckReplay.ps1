@@ -51,6 +51,33 @@ try{
     Test-IslandPage 'run.Name==="Island" && H===8 && $("clock").textContent'
     Test-IslandPage 'value(run,H,at(run,sites[0]),-1,2)===20.94 && value(run,H,at(run,sites[1]),-1,11)===-.0017 && value(run,H,at(run,stations[5]),0,8)===null'
     Save-IslandImage 'island'
+    # Post-run observations from quantized frames. No solver input or calibration.
+    Test-IslandPage @'
+    (()=>{
+        let low=0,minHeight=Infinity,lake=0,rain=0,peak=0,lakeCells=0,top=0,cloud=0;
+        for(let j=0;j<run.N**2;j++){
+            for(let h=0;h<=run.hours;h++)for(let k=run.Bottom[j];k<run.Layers;k++){
+                let v=value(run,h,j,k,15);
+                if(k===run.Bottom[j])low=Math.max(low,v);
+                if(v>0)minHeight=Math.min(minHeight,(k-run.Bottom[j]+.5)*300);
+                if(k===run.Layers-1)top+=v;
+                cloud+=v;
+            }
+            let deposit=value(run,72,j,-1,6);
+            peak=Math.max(peak,deposit);
+            rain+=deposit;
+            if(run.Type[j]===5){
+                lakeCells++;
+                lake+=value(run,0,j,-1,7)+deposit-value(run,72,j,-1,7);
+            }
+        }
+        let area=run.N**2;
+        if(Math.abs(rain/area-run.points[72].rain)>0.000006)throw Error('Deposition mismatch');
+        return JSON.stringify({lowestLayerMaxGkg:low,minCloudCentreAboveGroundM:minHeight,
+            topLayerShareOfHourlyCloud:top/cloud,lakeCells,lakeEvapMm:lake/area,
+            meanRainMm:rain/area,peakColumnRainMm:peak});
+    })()
+'@
     Test-IslandPage '$("reset").click(); $("step").click(); H===1 && value(run,0,at(run,sites[0]),-1,9)===0'
     Test-IslandPage '$("play").click();new Promise(resolve=>setTimeout(()=>{$("play").click();resolve(!timer && H>1)},1000))'
     Test-IslandPage '$("time").value=35;$("time").dispatchEvent(new Event("input"));$("lines").click();$("field").value=14;$("slice").value=15;$("plot").value=9;$("compare").value="No lift";$("compare").onchange({target:$("compare")}).then(()=>ref.Name==="No lift" && H===35)'
