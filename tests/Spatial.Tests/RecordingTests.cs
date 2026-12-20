@@ -4,6 +4,19 @@ internal static class RecordingTests
 {
     public static void Profiles()
     {
+        // The copy visitor's bit order belongs to the wrapped backing.
+        var wideGrid = new DomainLattice(6, 6, 6, 6);
+        var wide = new WsvtWorld(wideGrid, WsvtLayout.Paged);
+        GridPoint target = new(2, 0, 0);
+        wide.StageCell(target, true);
+        var direct = new OccupancyView(wide.Publish());
+        var recorded = new OccupancyView(new OccupancyRayRecording(direct,
+            (_, _, _, _, _, _) => throw new InvalidOperationException("Unexpected cast")));
+        var word = wideGrid.ResolveFinest(target, 4);
+        var points = new GridPoint[1];
+        Check.Equal(direct.CopyOccupied(word, points), recorded.CopyOccupied(word, points));
+        Check.Equal(target, points[0]);
+
         List<string> failures = [];
         foreach (var profile in Enum.GetValues<OccupancyProfile>())
         {
