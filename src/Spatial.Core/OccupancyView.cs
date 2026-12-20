@@ -125,6 +125,9 @@ public readonly struct OccupancyView
     /// <summary>Writes an unordered completed set or a representation-dependent prefix of occupied cells.</summary>
     public OccupiedCells CopyOccupied(CellAddress region, Span<GridPoint> output, int maxWork = int.MaxValue)
     {
+        // Select the copy visitor against the source's word layout.
+        if (_snapshot is OccupancyRayRecording recording)
+            return recording.Source.CopyOccupied(region, output, maxWork);
         RegionCells visitor = new(output, _snapshot is WsvtSnapshot);
         var result = ReadRegion(region, ref visitor, maxWork);
         return new(visitor.Written, (OccupancyRegionStop)result.Stop, result.HasUnavailable);
