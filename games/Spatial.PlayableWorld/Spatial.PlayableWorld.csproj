@@ -5,5 +5,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
     <ProjectReference Include="../../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
   </ItemGroup>
 </Project>

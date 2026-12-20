@@ -2,6 +2,7 @@ using SpatialLab;
 
 var tests = new (string Name, Action Run)[]
 {
+    ("Portable two-layer air balance, clocks and restart", AirTests.Balance),
     ("Volume ownership, independent channel and structural revisions, retained metadata", VolumeTests.Lifecycle),
     ("Volume signed seams, overlaps, truncation and shared geometry edits", VolumeTests.Discovery),
     ("Volume restore, stale identity, validation and revision exhaustion", VolumeTests.Restore),
