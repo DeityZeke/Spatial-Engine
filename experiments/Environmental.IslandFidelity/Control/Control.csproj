@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><InvariantGlobalization>true</InvariantGlobalization></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Environmental.Island/Atmosphere.cs;../../Environmental.Island/Physics.cs;../../Environmental.Island/Terrain.cs;../../Environmental.Island/Lid.cs;../../Environmental.Island/Observation.cs;../Fingerprint.cs"/>
+  </ItemGroup>
+</Project>
