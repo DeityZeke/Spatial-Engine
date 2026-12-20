@@ -81,7 +81,7 @@ public partial class Island : Node3D
                 Path.Combine(output,"exercise.bin");
             bool inspect=mode==""||mode.StartsWith("buildSurvey",StringComparison.Ordinal);
             bench=new Workbench(this,motor,orbit.Camera,island,path,inspect||mode=="buildVillage");
-            if(inspect){bench.EnableMap();survey=new(this,orbit.Camera,bench,motor);}
+            if(inspect){bench.EnableMap(mode!="buildSurveyBaseline");survey=new(this,orbit.Camera,bench,motor);}
             if(mode=="buildChecks")
             {
                 try{BuildChecks();GetTree().Quit();}
@@ -180,6 +180,7 @@ public partial class Island : Node3D
     }
     public override void _Process(double delta)
     {
+        if(!guide.Showing&&!desk.Open)bench?.Heat?.Tick(delta);
         bool building=bench?.Active==true;
         if(survey?.Active==true)survey.Suspend(desk.Open||guide.Showing);
         if(survey?.Editing==true)return;

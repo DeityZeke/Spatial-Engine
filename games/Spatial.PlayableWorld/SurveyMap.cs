@@ -38,6 +38,10 @@ internal sealed class Measurements
 
 internal sealed class SurveyMap
 {
+    internal static readonly Box MainBounds=new(-14000,180,-16000,-4000,4080,-4000);
+    internal WorkshopHeat? Heat;
+    internal Guid AirSave;
+    internal long SaveTicks;
     readonly Building world;
     readonly string file;
     internal VolumeRegistry Registry {get;private set;}=new();
@@ -93,7 +97,7 @@ internal sealed class SurveyMap
         Area("Island",new(-40000,-5000,-40000,40000,36000,40000),0,false);
         Area("Settlement",new(-17000,-4000,-24000,25000,22000,16000),1,false);
         Area("Workshop",new(-15000,-3180,-16000,-3000,7180,-4000),2);
-        Area("Main room",new(-14000,180,-16000,-4000,4080,-4000),0);
+        Area("Main room",MainBounds,0);
         Area("Cellar",new(-14000,-3000,-14000,-4000,0,-6000),4);
         Area("Roof space",new(-14000,4080,-16000,-4000,6800,-4000),1);
         Area("Workshop flue",new(-6440,180,-11440,-5560,7180,-10560),5);
@@ -243,7 +247,7 @@ internal sealed class SurveyMap
     }
 
     sealed record Archive(int Format,string Construction,long WrittenUtc,int MillimetresPerMetre,
-        byte[] Registry,Designation[] Areas,Marker[] Probes,int NextProbe,long Stamp,Dictionary<int,long> Pieces);
+        byte[] Registry,Designation[] Areas,Marker[] Probes,int NextProbe,long Stamp,Dictionary<int,long> Pieces) { public Guid AirSave {get;init;} }
     static string Fingerprint(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
     static readonly JsonSerializerOptions options=new(){RespectRequiredConstructorParameters=true};
     bool TryLoad(string path)
@@ -271,6 +275,9 @@ internal sealed class SurveyMap
             foreach(var probe in a.Probes)
                 if(probe.Id<=0||probe.Id>=a.NextProbe||probe.Interval is <100 or >60000||
                     probe.Name.Length is 0 or >32||!Valid(probe.Point)||!Readings.TryAdd(probe.Id,new()))throw new InvalidDataException();
+            if(a.Areas[3].User||!view.TryGet(new(a.Areas[3].Id),out var room)||room.Bounds!=MainBounds)
+                throw new InvalidDataException("Workshop designation mismatch");
+            AirSave=a.AirSave;
             stamp=a.Stamp;
             foreach(int id in world.Pieces.Keys)
                 stamps[id]=a.Pieces.TryGetValue(id,out var r)&&r>0&&r<=a.Stamp?r:++stamp;
@@ -290,11 +297,13 @@ internal sealed class SurveyMap
 
     public void Save(string path,bool constructionChanged)
     {
-        if(!Dirty&&!constructionChanged)return;
+        if(!Dirty&&!constructionChanged&&Heat==null)return;
+        long started=Stopwatch.GetTimestamp();
         try
         {
+            if(Heat!=null)AirSave=Heat.Stage();
             var a=new Archive(1,Fingerprint(path),File.GetLastWriteTimeUtc(path).Ticks,1000,VolumeRegistry.Save(View),
-                Areas.ToArray(),Probes.ToArray(),nextProbe,stamp,stamps);
+                Areas.ToArray(),Probes.ToArray(),nextProbe,stamp,stamps){AirSave=AirSave};
             string temp=file+".tmp";
             File.WriteAllBytes(temp,JsonSerializer.SerializeToUtf8Bytes(a));
             if(File.Exists(file))
@@ -307,7 +316,8 @@ internal sealed class SurveyMap
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException)
         {
-            Notice="Inspection save failed";GD.PushWarning(ex.Message);
+            Dirty=true;Notice="Inspection save failed";GD.PushWarning(ex.Message);
         }
+        finally{SaveTicks+=Stopwatch.GetTimestamp()-started;}
     }
 }

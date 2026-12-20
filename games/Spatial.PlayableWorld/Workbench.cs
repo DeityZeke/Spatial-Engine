@@ -17,7 +17,16 @@ internal sealed class Workbench
     readonly string path;
     public readonly Yard View;
     public SurveyMap? Map {get;private set;}
-    public void EnableMap()=>Map=new(World,path,!blocked);
+    public WorkshopHeat? Heat=>Map?.Heat;
+    public long ConstructionSaveTicks;
+    internal bool StoveTarget;
+    public void EnableMap(bool thermal=true)
+    {
+        Map=new(World,path,!blocked);
+        if(!thermal||blocked)return;
+        var air=new WorkshopHeat(World,Map,new IronStove(root),path,true);
+        if(air.Recovery!=""||air.Issue!="")Tell(air.Recovery!=""?air.Recovery:air.Issue,10);
+    }
     public readonly Joinery Tool=new();
     public Building World{get;private set;}
     public bool Active{get;private set;}
@@ -127,10 +136,10 @@ internal sealed class Workbench
     {
         if(blocked){if(force)Tell("Original file protected · F10 twice to start fresh");return;}
         bool write=force||World.Dirty;
-        if(!write&&Map?.Dirty!=true)return;
+        if(!write&&Map?.Dirty!=true&&Heat==null)return;
         try
         {
-            if(write)World.Save(path);
+            if(write){long start=GetTimestamp();World.Save(path);ConstructionSaveTicks+=GetTimestamp()-start;}
             Map?.Save(path,write);
             if(force)Tell(Map?.Dirty==true?"Construction saved · inspection save failed":"Saved   ·   "+World.Pieces.Count+" pieces");
         }
@@ -154,12 +163,19 @@ internal sealed class Workbench
             if(File.Exists(path))File.Copy(path,archive);
             if(Map!=null&&File.Exists(path+".inspection.json"))
                 File.Copy(path+".inspection.json",archive+".inspection.json");
+            if(File.Exists(path+".air.json"))File.Copy(path+".air.json",archive+".air.json");
             var next=settlement?Settlement.New(land):new Building(land);
             next.Save(path);
             View.Clear();World=next;blocked=false;Tool.Origin=null;Target=0;previous=null;
             World.Refresh=View.Refresh;
             View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
-            if(Map!=null){Map.Detach();Map=new(World,path,false);Map.Save(path,true);}
+            if(Map!=null)
+            {
+                var stove=Heat?.Stove;
+                Heat?.Detach();Map.Detach();Map=new(World,path,false);
+                _=new WorkshopHeat(World,Map,stove??new IronStove(root),path,false);
+                Map.Save(path,true);StoveTarget=false;
+            }
             if(settlement)motor.Place(Motor.Spawn);
             Tell(settlement?"Settlement restored · prior file archived":"Construction cleared · prior file archived");
         }
@@ -200,6 +216,12 @@ internal sealed class Workbench
         if((key==Key.E||Active&&key is Key.C or Key.Delete)&&Obscured())return true;
         if(key==Key.E&&!e.CtrlPressed)
         {
+            if(StoveTarget&&Heat is {Installed:true} heat&&!Flying)
+            {
+                heat.Switch();lastRevision=-1;
+                Tell(heat.Lit?$"Stove lit   ·   {heat.Power/1000d:0.#} kW":"Stove extinguished");
+                return true;
+            }
             if(Target!=0&&World.Pieces.TryGetValue(Target,out var m)&&m.Data.Leaf&&distance<=3.4f)
                 Result(World.Toggle(Target,motor.Position),m.Data.Open?"Closed":"Opened");
             return true;
@@ -285,9 +307,17 @@ internal sealed class Workbench
         Target=hit.Count==0||distance>8?0:View.Identify(hit["collider"].AsGodotObject());
         var chest=flight?ray.From:motor.Position+Up*1.33f;
         if(Target!=0&&!Clear(chest,point,Target))Target=0;
+        StoveTarget=false;
+        if(!flight&&Heat is {Installed:true} air&&distance<=3.4f&&hit.Count>0&&hit["collider"].AsGodotObject()==air.Stove.Body)
+        {
+            sight.From=chest;sight.To=point+(point-chest).Normalized()*.02f;
+            using var line=root.GetWorld3D().DirectSpaceState.IntersectRay(sight);
+            StoveTarget=line.Count>0&&line["collider"].AsGodotObject()==air.Stove.Body;
+        }
         var target=Target!=0?World.Pieces[Target].Data:default;
         string use=target.Leaf&&distance<=3.4f?"E   "+(target.Open?"Close":"Open")+"   ·   ":"";
-        string Info()=>Target!=0?$"{use}{Title(target.Kind)} #{Target}   {target.Stock}   {target.Life-target.Wear}/{target.Life}":"";
+        if(StoveTarget)use=Heat!.Lit?"E   Extinguish stove":"E   Light stove";
+        string Info()=>StoveTarget?use+"   ·   Foundry 01":Target!=0?$"{use}{Title(target.Kind)} #{Target}   {target.Stock}   {target.Life-target.Wear}/{target.Life}":"";
         if(!Active)
         {
             hint.Visible=use!="";cross.Visible=hint.Visible;
@@ -312,6 +342,8 @@ internal sealed class Workbench
                 lastAllowed=permitted;lastBody=lastFeet;cachedRevision=revision;
                 var plan=World.Plan(Proposed,Tool.Mode);
                 Reason=permitted?World.Preview(plan,motor.Position):"Aim closer · 8 m reach";
+                if(Reason==""&&Heat?.Installed==true&&plan.Any(p=>IronStove.Conflicts(new(p))))
+                    Reason="Stove installation · leave clearance";
                 bool valid=Reason=="";
                 preview.AlbedoColor=new(1,1,1,.61f);
                 preview.Emission=valid?new("308675"):new("df4139");
