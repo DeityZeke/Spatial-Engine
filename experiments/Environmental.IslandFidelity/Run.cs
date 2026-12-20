@@ -20,6 +20,7 @@ static class Run
             "Flat"=>a with {Land="flat"},"FlatB"=>a with {Land="flat",Layers=12},
             "Coast"=>new(id,"coast"),"CoastB"=>new(id,"coast",Layers:12),
             "Warm"=>new(id,"coast",Sun:false,Contrast:2),"Cool"=>new(id,"coast",Sun:false,Contrast:-2),
+            "Positive"=>new(id,"coast",Sun:false,Contrast:2),"Negative"=>new(id,"coast",Sun:false,Contrast:-2),
             "NoLift"=>a with {Lift=false},"NoRain"=>a with {Rain=false},
             "RH60"=>a with {RH=.6},"RH90"=>a with {RH=.9},
             "Short"=>a with {Dt=6},"Fine"=>a with {N=48},

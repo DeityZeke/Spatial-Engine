@@ -1,0 +1,2 @@
+hour,steps,solves,minDt,wallMs,thermal,momentum,pressure,substitution,continuity,transport,water,evaporation,audit,adjustCalls,bisections,cloudy,saturated,condensing,recycling,falling,cfl,continuityMax,energyRatio,waterRatio,peakSpeed,blocked,dragImpulse,dragEnergy,alloc,recordMs
+0,0,0,1.7976931348623157E+308,0.0535,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.7581

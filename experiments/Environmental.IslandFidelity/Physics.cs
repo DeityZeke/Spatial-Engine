@@ -146,7 +146,13 @@ sealed partial class Atmosphere
             if(!(Ground[j]>=230 && Ground[j]<=355 && Store[j]>=-1e-12))
                 throw new ArithmeticException($"Surface at {Time} cell {j} K {Ground[j]} water {Store[j]}");
         var b=Balance();
-        MaxEnergyError=Max(MaxEnergyError,Abs(b.EnergyError)/Max(1,Solar+Abs(Loss)));
+        double scale=Max(1,Solar+Abs(Loss));
+        if(S.Name is "Positive" or "Negative")
+        {
+            scale=Abs(S.Contrast)*.5*(Terrain.Surface[(int)Cover.Ocean].Capacity+Terrain.Surface[(int)Cover.Soil].Capacity);
+            if(!(Abs(b.EnergyError)<.001)) throw new ArithmeticException("Closed contrast absolute budget");
+        }
+        MaxEnergyError=Max(MaxEnergyError,Abs(b.EnergyError)/scale);
         MaxWaterError=Max(MaxWaterError,Abs(b.WaterError)/Max(1,initialWater));
         if(!(WorstResidual<1e-8 && MaxEnergyError<1e-7 && MaxWaterError<1e-8))
             throw new ArithmeticException($"Ledger at {Time} continuity {WorstResidual} energy {MaxEnergyError} water {MaxWaterError}");
