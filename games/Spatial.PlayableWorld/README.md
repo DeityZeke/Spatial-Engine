@@ -1,4 +1,16 @@
-# Windward · PlayableWorld.0C.1
+# Windward · PW × EF Bridge.0A
+
+## Workshop air · Bridge.0A
+
+From the courtyard, walk into the timber workshop through its open south entrance. The dark iron stove is just left of the red chimney as you face the back of the room, at **X −7, Z −11 m**. Approach within 3.4 m and aim at the firebox until the E prompt appears. E lights or extinguishes it. The initial room and ambient reference are 10°C. At 8 kW the upper layer gains about 1.3°C in the first minute. You can walk away, close Survey and come back.
+
+1. Press **I**, then **F7**. Click **Temperature** to toggle the overlay, or its arrow to inspect settings. Try **30×** to speed up air only. The overlay shows two aggregate air layers split at Y 2.13 m. No buoyant plume is simulated. Through walls shares Survey's X-ray switch.
+2. Compare **Volume**, **Height** and **Vertical**. Choose Floor, Torso or Ceiling in Height. Set Z to −11 m to cut through the stove. Adjust the fixed scale and opacity. Clear gaps are excluded at the overlay's sampling resolution. For a precise test use a probe.
+3. Open **Probes** and select **Free** for points above the floor and near the ceiling. Use Surface on a wall, then Adjacent with 100 mm on its room side. Choose **Air °C** for the pinned strip. Pin up to four. **Air history** compares their recent measurements and can hold or release a thermal snapshot. **L** locks a position. K still controls occupancy history.
+4. **Minimal** keeps pins visible. Right-click or F7 returns to gameplay. Use B for construction while inspecting. I closes Survey. Esc in ordinary play pauses the world. Flight and Survey cursor mode leave air time running. The temperature panel can pause, change rates, set delivered power or reset the thermal experiment alone.
+5. **F9** saves. Keep `windward.bin`, `windward.bin.inspection.json` and `windward.bin.air.json` together, preserving file times. No heat accrues while the game is closed. A mismatched or missing air save starts a new cold experiment with a warning. Keep recovered files before attempting manual restoration.
+
+An occupied half-metre cell can contain usable air. Solid timber, chimney stone and the stove exclude air. The room uses a fixed heat-loss model even after doors or walls change. A missing floor or obstructed installation switches the stove off. Restore the workshop floor tile centred at (−7, 0, −11) m and clear the footprint to recover it. A substantially dismantled room suspends the model. See [the report](../../docs/Bridge.0A.md) and [watch the walkthrough](../../docs/evidence/bridge.0a/workshop.mp4).
 
 [Mouse controls, measurement guide and performance](../../docs/PW.0C.1.md) · [Watch the new walkthrough](../../docs/evidence/pw.0c.1/survey.mp4)
 
@@ -52,7 +64,7 @@ Approach the workshop, press **I** and point at a panel. Press **J** for its con
 
 **Tab** cycles Layers, Regions and Probes. On Regions, **N** marks two opposite corners, **R** names the box and **X** isolates it. On Probes, aim at a closed door, press **N**, name it with **R**, then toggle the door with **E** in reach. Use **T** to select the next item. **9** slices the scene. **Backspace** on Layers clears the filters. Fly above the workshop with **F4**, aim at the chimney and press **P**, then **U** to inspect the bore at finer local resolutions.
 
-The version 2 construction file remains authoritative. Keep its adjacent `windward.bin.inspection.json` together with the original file and modification time when backing up. Survey records box candidates, piece associations and point samples. Environmental fields remain unavailable. See the [full key map, save policy, limits and isolated verification](../../docs/PW.0C.md).
+The version 2 construction file remains authoritative. Keep its adjacent `windward.bin.inspection.json` and `windward.bin.air.json` together with the original file and modification time when backing up. Survey records box candidates, piece associations and point samples. The main workshop now has an independent air provider. See the [full key map, save policy, limits and isolated verification](../../docs/PW.0C.md).
 
 ## Build your first home
 
@@ -114,7 +126,7 @@ The supplied [Y Bot](Scout) imported with 65 Mixamo bones, two skinned surfaces,
 
 Moved the five original FBXs and their import descriptors from tmp/Mobiles/y_bot. The alternate X Bot, the separately textured Ch36 mesh with different bone prefix, remaining clips and historical prefab files remain in tmp/Mobiles. Those prefab references belong to an older application. No licence or attribution file was found in the supplied set. Confirm rights before external distribution. The two supplied screenshots informed framing only.
 
-One metre per unit, +Y up, initial forward −Z. [Settlement](Settlement.cs) supplies a starting recipe. [Building](Building.cs) owns all construction, including the workshop and lighthouse. Its half-metre observation counts overlapping contributors. Use piece geometry to resolve narrow features. [Yard](Yard.cs) supplies Godot visuals and collisions. [Landscape](Landscape.cs), [Village](Village.cs) and [Orchard](Orchard.cs) own terrain, fixed props and vegetation. The planting pass uses a separate prop footprint mask. Environmental simulation and swimming remain deferred.
+One metre per unit, +Y up, initial forward −Z. [Settlement](Settlement.cs) supplies a starting recipe. [Building](Building.cs) owns all construction, including the workshop and lighthouse. Its half-metre observation counts overlapping contributors. Use piece geometry to resolve narrow features. [Yard](Yard.cs) supplies Godot visuals and collisions. [Landscape](Landscape.cs), [Village](Village.cs) and [Orchard](Orchard.cs) own terrain, fixed props and vegetation. The planting pass uses a separate prop footprint mask. Workshop heating runs independently of this planting pass. Environmental airflow and swimming remain deferred.
 
 ## Rendered verification
 

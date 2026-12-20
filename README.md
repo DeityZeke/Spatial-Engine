@@ -1,5 +1,7 @@
 # SpatialLab
 
+**[Heat Windward's workshop](docs/Bridge.0A.md)** · [Actual game replay](docs/evidence/bridge.0a/workshop.mp4) · Light the stove with E and inspect the two air layers with Survey (I, F7, Temperature). See [controls and save compatibility](games/Spatial.PlayableWorld/README.md).
+
 **[Play Windward](games/Spatial.PlayableWorld/README.md)** · Explore the island on foot in the standalone Godot .NET application. Launch from the repository root with `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Play.ps1`. [Gameplay video](docs/evidence/pw.0a/trail.mp4) · [Screenshots](docs/evidence/pw.0a)
 
 SpatialLab is a C# spatial engine for locating, sampling, storing, publishing and communicating spatial information across independently implemented systems. Applications can publish immutable occupancy observations and query signed cells, regions and rays. A game or simulation can use continuous geometry, functions, graphs, grids or its own external storage. [Representation independence](SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) applies throughout. Environmental research is one consumer track. Godot is optional.
@@ -16,7 +18,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1
 dotnet run -c Release --project examples/Spatial.Occupancy.Sample -- --quick-start
 ```
 
-The runtime solution builds ten libraries. To depend on occupancy alone, reference [Spatial.Core](src/Spatial.Core/Spatial.Core.csproj). Verification adds the 188-group suite, Next differential and concurrent checks, both occupancy samples, the [independent volume client](examples/Spatial.Volumes.Sample/Program.cs) and the [observation workshop](docs/EF.4C.md). The first occupancy sample prints an unresolved ray, a known candidate and different held and current states. [Full verification](docs/Consolidation.2F-Verification.md) adds research controls, isolated binary clients and the viewer build.
+The runtime solution builds ten libraries. To depend on occupancy alone, reference [Spatial.Core](src/Spatial.Core/Spatial.Core.csproj). Verification adds the 189-group suite, Next differential and concurrent checks, both occupancy samples, the [independent volume client](examples/Spatial.Volumes.Sample/Program.cs) and the [observation workshop](docs/EF.4C.md). The first occupancy sample prints an unresolved ray, a known candidate and different held and current states. [Full verification](docs/Consolidation.2F-Verification.md) adds research controls, isolated binary clients and the viewer build.
 
 ## A door with a held observation
 
