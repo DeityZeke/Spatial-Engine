@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[Architecture Review.1A](../docs/Architecture-Review.1A.md)** · Current project boundaries, ownership, consumer call paths, [conversion checks and build qualification](../docs/Architecture-Review.1A-contracts.md) and [provisional experiments](FUTURE_RESEARCH.md#architecture-review). Keep the parallel Windward review status in [HANDOFF](HANDOFF.md).
+
 **[Authority and prepared observations](../SPATIALLAB_DESIGN_REFERENCE.md#6211-authority-and-prepared-observations)** · Observation preparation and retirement preserve authoritative state. Document provider, channel, fidelity, support, age and lifetime. A shared index does not require universal caching or per-read accounting.
 
 **Read first.** The [owner clarification](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) keeps the engine independent of game and simulation representation. A spatial index can refer to externally computed observations. Never infer a required numerical mesh, voxel world or universal update cadence from an experiment.

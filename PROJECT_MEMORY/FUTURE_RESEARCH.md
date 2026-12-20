@@ -1,5 +1,18 @@
 # Future SpatialLab research
 
+## Architecture review
+
+Independent of the playable track. The following is provisional. [Architecture Review.1A](../docs/Architecture-Review.1A.md) records evidence and [rejection criteria](../docs/Architecture-Review.1A.md#documentation-and-priorities). Consolidation remains closed.
+
+| Stage | Question and limits |
+|---|---|
+| 1A · for review | Current ownership, dependencies, contracts, activity and alignment. [Executed cases and remaining build issue](../docs/Architecture-Review.1A-contracts.md). |
+| 1B · proposed | Can existing types, checked boundary conversions or a little shared mathematics express signed regions, units, edge and centre precision, directional resolution and moving frames? Keep independent representations as a control. |
+| 1C · proposed | Shadow RoomHeat.MaterialMask first. Compare complete acquisition, numerical correctness, allocations, maintenance, publication and held storage against Compact, point and conventional controls. Extend only on evidence. |
+| 1D · proposed | Decide what to keep independent, adapt, share, isolate or archive. Preserve rollback and avoid predetermined retirement. |
+
+Keep [scaling opportunities](../docs/Architecture-Review.1A.md#10-performance-research-inventory) conditional on real demand. These include alternative immutable directories, object and volume indexes, word reuse and traversal precision, summary maintenance, connectivity publication, prepared observation invalidation and experimental runtime isolation. Preserve consumer-specific operating bands, geometry-dependent wind influence and optional change discovery for networking and area of interest. Windward can proceed independently unless a real dependency emerges.
+
 ## PlayableWorld
 
 [Windward](../games/Spatial.PlayableWorld/README.md) is a permanent cumulative game track alongside engine development and the laboratories. Keep a directly playable application after each milestone. Judge changes through actual rendered traversal and human playtesting. Preserve the physics, observation and presentation boundaries. The island can grow into an integrated setting for objects, biomes, NPCs, vehicles and independent environmental systems. Keep research controls reproducible independently.
@@ -56,6 +69,12 @@ Close local synchronization frequency. The EF.2B cost difference of about 167 ms
 * **[EF.4C](../docs/EF.4C.md)** · Accepted after independent architectural review. Optional typed readers, explicit batches, compatible prepared regions and external retention. Preserve direct controls and [budget failures](../docs/EF.4C-performance.md). Future measured opportunities include localized immutable connection publication, separating volatile link state from static topology, compact internals behind validated public identities, optional volume discovery indexes, high-degree atmosphere and shared owners, economical local adjacency checks, demand-sensitive preparation and retirement, and specialized consumer access. Keep obstacle-responsive wind block and split volumes separate.
 * **PW × EF Bridge.0** · A implements temperature observation. B should connect the workshop to an ambient boundary through explicitly modelled openings and conserve energy across exchange. Survey still rejects ports. Version and validate associations, construction IDs, aperture geometry, endpoints and external lifetimes first. Preserve independent authorization and review for EF.4D and EF.4E.
 * **EF.4D** · Channel-specific groups, convergence, feedback dependencies, structural invalidation, selective wake and persistent sleep. Keep movement reuse and transfer preparation optional. Consumers retain numerical authority. Preserve EF.3A and EF.3C controls.
+  * **Provisional subdivisions** · [Evidence and counterexamples](../docs/Architecture-Review.1A.md#8-invalidation-activation-and-history). Combine or reorder if a smaller experiment answers multiple questions.
+  * **EF.4D.1** · Spatial change discovery, affected versus potential extent, independent revision cursors, bounded retention, replacement and conservative recovery.
+  * **EF.4D.2** · Selective activation, independent clocks, autonomous work, wake and sleeping against an always-active control.
+  * **EF.4D.3** · Persistent sources, transient contributions and ownership. Include ignition and extinction between polls.
+  * **EF.4D.4** · Conservative exchanges, opposing flows, feedback, convergence and dependency groups.
+  * **EF.4D.5** · Combined lifecycle and scalability verification including churn, disconnected regions, missed changes and retained history.
 * **EF.4E** · Exercise an ordinary application lifecycle with independent rooms, hallway, windows, doors, heat source, smoke, external wind and passive consumer. Keep the foundation usable outside Windward. Indefinite movement reuse, nonlinear scaling, compatible passive laws, churn, untested geometric influence volumes and loss of future detail under condensation remain open.
 * **PW × EF Bridge.1** · Interactive environmental behaviour and visualization after combined integration. Keep the bridge optional for both the engine and the game. Neither bridge authorizes starting another application.
 * **EF.5** · Cross-representation sampling, translation and conservative interaction across incompatible representations. Require explicit ownership at each interface.

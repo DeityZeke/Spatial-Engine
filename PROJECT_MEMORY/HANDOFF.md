@@ -1,5 +1,11 @@
 # SpatialLab · current handoff
 
+20 December 2026 · **[Architecture Review.1A](../docs/Architecture-Review.1A.md) for review** · Started at clean e94710f. Regressions 369d6be and a64ad1c. Corrections 3770276 and 97da881 preserve recorded regional operations, actual bit order and Lean capability reporting. [Characterization](../tests/Architecture.Review/Program.cs) 8bd0e3f and [contract record](../docs/Architecture-Review.1A-contracts.md) 9dd0401. Ordinary Release verification passed 190 groups, Next, public and observation checks.
+
+**Build qualification.** Stock full solution fails CS0104 in scaling fixtures importing both Flow.AirState and Thermal.AirState. The [disposable compiler alias](../docs/Architecture-Review.1A-contracts.md#reproduction-and-scope-of-verification) allowed full verification to pass. Separately qualify the Flow enum and verify without the alias before claiming a clean full build. No game changes or new performance runs.
+
+Propose [1B addressing](FUTURE_RESEARCH.md#architecture-review) next. No mandate to merge APIs or retire either core. The first proposed 1C reader is RoomHeat.MaterialMask. Windward uses independent LayeredAir alongside Next. Preserve separate Windward scheduling and the existing bridge prerequisites.
+
 20 December 2026 · **[PW × EF Bridge.0A](../docs/Bridge.0A.md) implemented for review** · [Walkthrough](../docs/evidence/bridge.0a/workshop.mp4) · [Cost and stalls](../docs/Bridge.0A-performance.md). From 542b00c. Survey selection and drawer fixes 69f1109, numerical owner 0e1dac0, gameplay and save 8bcd10c, overlays and probes 38e53df, verification 44e9b52, coverage optimization 9871dc1. 189 groups plus independent checks passed. VerifyHeat.ps1 uses isolated worlds.
 
 Enter the workshop, aim at the stove near (−7, −11) and press E. I then F7 opens Survey controls. Choose Temperature and try 30×. Two gross air layers, 8 kW, 10 Hz simulation and 5 Hz publication. Construction affects available air and installation. Heat loss is fixed. Upper air warmed from 25.13 to 27.54°C with zero reads in 246 thermal seconds away. Preserve independent observation history and unobserved evolution. The 15-second corrected run had three frames above 25 ms during synchronous saves, max 91.04 ms. Investigate save cost separately. Keep the original minute distinct.
