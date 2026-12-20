@@ -1,0 +1,158 @@
+369d6be recording regression
+System.InvalidOperationException: Compact classify InvalidCastException | Compact count NotSupportedException |
+Compact presence NotSupportedException | Compact copy NotSupportedException | Lean capability | Lean classify
+InvalidCastException | The Lean profile supports regional classification. | The Lean profile supports regional
+classification. | Uniform classify InvalidCastException | Uniform count NotSupportedException | Uniform presence
+NotSupportedException | Uniform copy NotSupportedException
+189/190 groups passed.
+a64ad1c experimental row order
+System.InvalidOperationException: Expected GridPoint { X = 2, Y = 0, Z = 0 }; got GridPoint { X = 0, Y = 1, Z = 0 }.
+189/190 groups passed.
+Stock solution, via eng/Verify.ps1 -Full at 3770276
+
+<repo>\fixtures\Scaling\HeatExperiment.cs(118,25): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [<repo>\examples\Spatial.Scaling.Sample\Spatial.Scaling.Sample.csproj]
+<repo>\fixtures\Scaling\PortAir.cs(142,25): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [<repo>\examples\Spatial.Scaling.Sample\Spatial.Scaling.Sample.csproj]
+<repo>\examples\Spatial.Scaling.Sample\HeatChecks.cs(112,52): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [<repo>\examples\Spatial.Scaling.Sample\Spatial.Scaling.Sample.csproj]
+    0 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:02.95
+First partial alias attempt, linked fixtures still fail
+
+<repo>\fixtures\Scaling\HeatExperiment.cs(118,25): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [<repo>\scripts\Consolidation2A\Experiment.csproj]
+<repo>\fixtures\Scaling\PortAir.cs(142,25): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [<repo>\scripts\Consolidation2A\Experiment.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:01.78
+97da881 Release runtime, selected checks and public clients
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Spatial.Objects -> <repo>\src\Spatial.Objects\bin\Release\net11.0\Spatial.Objects.dll
+  Spatial.Carrier -> <repo>\src\Spatial.Carrier\bin\Release\net11.0\Spatial.Carrier.dll
+  Spatial.Core.Next -> <repo>\src\Spatial.Core.Next\bin\Release\net11.0\Spatial.Core.Next.dll
+  Spatial.Core -> <repo>\src\Spatial.Core\bin\Release\net11.0\Spatial.Core.dll
+  Spatial.Volumes -> <repo>\src\Spatial.Volumes\bin\Release\net11.0\Spatial.Volumes.dll
+  Spatial.Observations -> <repo>\src\Spatial.Observations\bin\Release\net11.0\Spatial.Observations.dll
+  Spatial.Wind -> <repo>\src\Spatial.Wind\bin\Release\net11.0\Spatial.Wind.dll
+  Spatial.Thermal -> <repo>\src\Spatial.Thermal\bin\Release\net11.0\Spatial.Thermal.dll
+  Spatial.Smoke -> <repo>\src\Spatial.Smoke\bin\Release\net11.0\Spatial.Smoke.dll
+  Spatial.Flow -> <repo>\src\Spatial.Flow\bin\Release\net11.0\Spatial.Flow.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.77
+PASS Ray recording preserves profile, history, regional reads and cast reporting
+PASS Portable two-layer air balance, clocks and restart
+PASS Volume ownership, independent channel and structural revisions, retained metadata
+PASS Volume signed seams, overlaps, truncation and shared geometry edits
+PASS Volume restore, stale identity, validation and revision exhaustion
+PASS Volume discovery against independent randomized membership histories
+PASS Volume metadata remains coherent across concurrent acquisition
+PASS Endpoint identities, foreign histories, parallel links and removal
+PASS Port and channel permissions, opposing paths and retained closures
+PASS Connection inventory, external provider, bridge and alternate routes
+PASS Topology archive, invalid references and original format
+PASS Randomized staged topology versus global scan
+PASS Atomic endpoint replacement with concurrent readers
+PASS Thermal matched source support, resolution and physical coefficients
+PASS Thermal decimal gather and partial volume averages
+PASS Expanded lanes, remote edits, historical isolation and teleportation agree
+PASS Sandbox local discovery stays bounded across extent, residency and teleport distance
+PASS Prevailing flow supports every axis mask, signed anisotropic full references, and finite composition
+PASS Compressed local views support concurrent readers and release retired history
+PASS Directional clearance is unresolved beyond the supported lattice while occupied witnesses survive
+PASS Compressed columns preserve all 64 ranks, endpoint types and immutable numeric spans
+PASS Combined explicit backing retires and unsupported storage is rejected
+PASS Native uniform authority, wide volume and repeated collapse
+PASS Distance frontier releases retired backing and supports concurrent immutable readers
+PASS 5 volumes, 11 ports, 5 connections. Opposing paths, shutter, flue replacement, spare socket, atmosphere and 990 L retained by the owner.
+PASS Aggregate concurrent readers and weak cache reclamation
+PASS Bounded physical and virtual inspection
+PASS Public occupancy rays preserve signed seams, ties and incomplete evidence
+PASS Public occupancy publication preserves chronology, held views and reclamation
+PASS Independent public readers observe coherent revisions during publication
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 623988 acquisitions, 5987 transitions
+PASS 6000 revisions, 619471 acquisitions, 5973 transitions
+PASS 6000 revisions, 597569 acquisitions, 5917 transitions
+PASS 6000 revisions, 632412 acquisitions, 5970 transitions
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+PASS basic
+PASS editor
+PASS history
+PASS traversal
+PASS material
+PASS attachment
+PASS independent binary
+Workshop has 20 independently identified panels.
+PASS overlapping discovery, shared panel edit, held metadata and identity after reload
+PASS 5 volumes, 11 ports, 5 connections. Opposing paths, shutter, flue replacement, spare socket, atmosphere and 990 L retained by the owner.
+Wind centre error over 1024 points, mean 0.066357, max 4.012188 m/s
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+97da881 separate characterization
+PASS named adapter subset and two unsupported reverse stops
+PASS all 64 positions at -16 and -17, 56 index differences, gaps and retained views
+PASS extent 64, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS extent 16777216, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS dyadic centres, signed edges, integer mm, translated seam and checked limits
+97da881 qualified full verification with disposable global using
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.92
+PASS standalone observation Spatial.Activity, Spatial.Core.Next
+PASS controls 38 1.30s
+TRANSFER PASS 134
+BEGIN Next1
+END Next1 ok 0.1828376
+BEGIN Objects1
+END Objects1 ok 0.1315296
+BEGIN Carrier1
+END Carrier1 ok 0.1312811
+BEGIN Wind1
+END Wind1 ok 0.2314695
+BEGIN Flow1
+END Flow1 ok 0.2284186
+BEGIN Thermal1
+END Thermal1 ok 0.2502524
+BEGIN Smoke1
+END Smoke1 ok 0.2465728
+2271 rows / 6813 workers x cases / 4068 pairs / 0 failed runs
+Verified summary.csv
+Verified workers.csv
+Verified pairs.csv
+Verified phases.csv
+Verified index.html
+Verified dashboard.json
+Verified latency.json
+Verified diagnostics.json
+Verified ownership.json
+PASS shared ticks, immutable opening, independent material resolution and traversal
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+PASS basic
+PASS editor
+PASS history
+PASS traversal
+PASS material
+PASS attachment
+PASS independent binary
+Workshop has 20 independently identified panels.
+PASS overlapping discovery, shared panel edit, held metadata and identity after reload
+PASS 5 volumes, 11 ports, 5 connections. Opposing paths, shutter, flue replacement, spare socket, atmosphere and 990 L retained by the owner.
+Wind centre error over 1024 points, mean 0.066357, max 4.012188 m/s
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
