@@ -172,6 +172,7 @@ internal sealed partial class Survey
         var h=map.Readings[p.Id];
         if(!p.Enabled)return Dim("Paused");
         if(!Markers)return Dim("Sampling off");
+        if(Heat?.Current==null)return Dim("No provider");
         if(h.AirCount==0)return Dim("Waiting");
         var a=h.Latest;
         if(a.Geometry!=Heat.Geometry||a.Lifetime!=Heat.Lifetime)
