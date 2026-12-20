@@ -12,6 +12,8 @@ internal static partial class Measurements
     // One operation is a whole batch or lifecycle. Keep inputs, delegates and console IO outside.
     private static void Time(string test, string path, int n, Func<double> run, int cap = 1000000)
     {
+        // Avoid timing large batches after only seven calls. Give each call site at least 64.
+        for (int i = 0; i < 64; i++) sink += run();
         int loops = 1;
         for (int i = 0; i < 7; i++)
         {
@@ -44,6 +46,16 @@ internal static partial class Measurements
         Console.WriteLine($"{Environment.Version} server={System.Runtime.GCSettings.IsServerGC} " +
             $"sizes velocity={Unsafe.SizeOf<Reading<Vector3>>()} scalar={Unsafe.SizeOf<Reading<double>>()} " +
             $"category={Unsafe.SizeOf<Reading<Material>>()} AHFF={((Breeze)w.Air.Field).Flow.RawBackingBytes}");
+        // Exercise actual discovery, batch and materialization before the smallest steady-state row.
+        var warm = Points(1024, "uniform");
+        var scratch = new Reading<Vector3>[1024];
+        var timer = Stopwatch.StartNew();
+        do
+        {
+            w.Air.Read(warm, scratch);
+            sink += Demand(w, warm, "full") + Demand(w, warm, "lazy8");
+            foreach (var x in warm) sink += At(w.View, w.Air, Wind, x, 0, 0).Value.X;
+        } while (timer.ElapsedMilliseconds < 2000);
         var field = (Breeze)w.Air.Field;
         foreach (int n in new[] { 1, 16, 256, 1024, 10000, 100000 })
         {
