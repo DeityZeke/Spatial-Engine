@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoomHeat · 1C</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1210px;background:#eff1ed;color:#182e30;font:15px/1.5 Segoe UI,Arial,sans-serif;padding:3vw}h1{letter-spacing:-.045em;font-size:clamp(32px,4vw,52px);margin:8px 0}h2{letter-spacing:-.03em;margin:0 0 12px}small,label{color:#465e62}b,code,output{font-variant-numeric:tabular-nums}header{border-top:4px solid #146561;padding:20px 0}header b{letter-spacing:.16em;color:#146561}section{border-radius:14px;background:white;padding:22px;margin-bottom:16px}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}select,button{font:inherit;background:white;border:1px solid #abbebc;padding:6px 10px;border-radius:6px;color:inherit;cursor:pointer}label{display:inline-grid;gap:4px;margin:0 6px 8px 0;font-size:14px}#roots{display:grid;gap:5px;margin:18px 0}.r{padding:0;border:0;aspect-ratio:1;font-size:12px;background:#e4ebe9}.r.changed{background:#ffba71}.r.read{background:#acdcd2}.r.selected{outline:3px solid #164442;outline-offset:1px}.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:8px 0 12px}.cells div{aspect-ratio:1;display:grid;place-items:center;font-size:12px;border-radius:3px}.row{display:grid;grid-template-columns:1.4fr 2fr 100px 86px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.row div{background:#eff3ef;border-radius:3px}.row i{display:block;background:#188277;height:14px;border-radius:3px}.row b,.row small{text-align:right}p{margin:8px 0 14px}.tag{color:#8d4909}#counts{font-size:19px;font-weight:600;margin-top:12px}code{display:block;font-size:13px}summary{cursor:pointer} @media(max-width:850px){.grid{display:block}.row{grid-template-columns:1fr .7fr 74px 62px}.row,.r{font-size:11px}section{padding:15px}}
+</style>
+<header><b>SPATIALLAB &nbsp; / &nbsp; ARCHITECTURE 1C</b><h1>What changes after a single edit?</h1>Explore a recorded thermal replacement, then compare the cost of acquiring material and running the solver.</header>
+<div class="grid"><section><h2>Material roots</h2>
+<label>Fixture<select id="fixture"><option value="one">One cell</option><option value="few">Three cells</option><option value="seam">Across a seam</option><option value="eight">Eight roots</option><option value="shop">Workshop door</option></select></label>
+<label>Acquisition<select id="method"><option value="A">A · Compact</option><option value="C">C · Compact visitor</option><option value="E">E · Next mask</option><option value="H">H · Local refresh</option></select></label>
+<div id="counts"></div><div id="roots"></div>
+<p id="legend"></p><small>Each row runs along X. Rows advance in Y, grouped by Z. Orange roots changed. Teal roots were read again without material changes. Grey roots reuse a cached word. All roots still undergo thermal reconciliation.</small></section>
+<section><h2 id="position"></h2>
+<label>Observation<select id="stage"><option value="before">Previous view</option><option value="after" selected>Replacement</option><option value="advanced">After 125 ms</option><option value="rejected">Separate gap test</option></select></label>
+<label>Bit order<select id="order"><option value="linear">Linear</option><option value="morton">Morton</option></select></label>
+<div id="cells" class="cells"></div><code id="bits"></code><code id="gaps"></code><p id="sample"></p>
+<small>Read left to right in groups of eight. Labels give the linear cell index. Dark cells are solid, magenta is unavailable. Air runs from blue at 20 °C to gold at 23 °C. Hover for local coordinates and temperature.</small>
+</section></div>
+<section><h2>Elapsed cost per operation</h2><label>Matched workload<select id="cost"></select></label>
+<div id="bars"></div><p id="note"></p><small>Median of three ordinary worker medians. * marks a failed spread screen. The pinned confirmation and all four paired gains are in pairs.csv. Phase timings are independent. Prepared scan rows omit preparation. The writers row includes two publications. Dual also checks both simulations.</small></section>
+<script>
+const scenes=SCENE_DATA, rows=COST_DATA, $=id=>document.getElementById(id);
+const labels={A:'Compact points',Clone:'Original copy',B:'Compact copy',C:'Compact word',D:'Next points',E:'Next mask',F:'Bounded array',G:'Prepare all',H:'Local refresh',Dual:'Dual check',Morton:'Permutation'};
+let selected=0;
+function render(){
+ const s=scenes[$('fixture').value], local=$('method').value==='H', r=$('roots');
+ let changed=0;
+ r.style.gridTemplateColumns='repeat('+s.X+',1fr)';r.replaceChildren();
+ s.after.forEach((q,i)=>{
+  const diff=q.bits!==s.before[i].bits;
+  changed+=+diff;
+  const b=document.createElement('button');
+  b.className='r '+(diff?'changed':local?'':'read')+(i===selected?' selected':'');
+  b.textContent=i;b.title=[q.x,q.y,q.z].join(', ')+' m';
+  b.onclick=()=>{selected=i;render()};r.appendChild(b);
+ });
+ $('counts').textContent=changed+' changed · '+(local?changed:s.after.length)+' acquired · '+s.after.length+' reconciled';
+ $('legend').textContent=local?'The writer repairs touched masks in a copied table.':'The reader visits every 4 m root on replacement.';
+ const reject=$('stage').value==='rejected',q=reject?scenes.rejected:s[$('stage').value][selected];
+ const morton=$('order').value==='morton';
+ $('position').textContent=reject?'Unavailable support': 'Root '+selected+' · ('+[q.x,q.y,q.z].join(', ')+') m';
+ const bits=BigInt('0x'+q.bits),gap=BigInt('0x'+q.gaps);
+ $('bits').textContent='Occupied '+(morton?'Morton ':'linear ')+(morton?q.morton:q.bits);
+ $('gaps').textContent='Missing  linear '+q.gaps;
+ const cells=$('cells');cells.replaceChildren();
+ for(let j=0;j<64;j++){
+  const i=morton?(j&1)|((j&2)<<1)|((j&4)<<2)|((j&8)>>2)|((j&16)>>1)|(j&32):j;
+  const d=document.createElement('div'),m=1n<<BigInt(i),t=q.temperature?.[i],w=Math.min(1,Math.max(0,(t-20)/3));
+  d.textContent=i;d.style.background=gap&m?'#b02a76':bits&m?'#29464b':reject?'#dee9e9':'hsl('+(196-154*w)+' 68% 79%)';
+  d.style.color=(gap|bits)&m?'white':'#20322d';
+  d.title=[i%4,(i>>2)%4,i>>4].join(', ')+(reject?'':' · '+t.toFixed(6)+' °C');cells.appendChild(d);
+ }
+ $('sample').textContent=reject?'Rejected before replacement. No temperature was published.':'Range '+Math.min(...q.temperature).toFixed(4)+' to '+Math.max(...q.temperature).toFixed(4)+' °C';
+}
+const cost=$('cost');
+for(const name of [...new Set(rows.map(x=>x.scenario))])cost.add(new Option(name,name));
+cost.value='views';
+function chart(){
+ const set=rows.filter(x=>x.scenario===cost.value).sort((a,b)=>a.us-b.us);
+ const max=Math.max(...set.map(x=>+x.us));
+ $('bars').innerHTML=set.map(x=>'<div class="row"><span>'+x.lane+' · '+labels[x.lane]+'</span><div><i style="width:'+100*x.us/max+'%"></i></div><b>'+Number(x.us).toFixed(3)+' µs'+(x.stable==='False'?'*':'')+'</b><small>'+Math.round(x.bytes)+' B</small></div>').join('');
+ $('note').textContent=['A','C','E'].map(l=>{
+  const time=name=>+rows.find(x=>x.lane===l&&x.scenario===name).us;
+  return l+' · '+time('acquire8').toFixed(2)+' µs for eight masks / '+time('replace').toFixed(2)+' µs for replacement';
+ }).join('   |   ');
+}
+$('fixture').onchange=()=>{selected=0;render()};
+for(const id of ['method','stage','order'])$(id).onchange=render;
+cost.onchange=chart;render();chart();
+</script></html>

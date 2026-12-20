@@ -1,4 +1,4 @@
-param([string]$Output='artifacts/ar1c/primary')
+param([string]$Output='artifacts/ar1c/primary',[switch]$Separate)
 # Invoke with a fresh PowerShell process. Settings below apply only to its children.
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/../.."
@@ -18,9 +18,12 @@ function Get-OtherWork {
     }
     return $times
 }
-dotnet $dll | Set-Content "$dir/check.jsonl" -Encoding ascii
-if($LASTEXITCODE){throw 'Thermal checks'}
-dotnet $dll 0 "$dir/preflight.csv"
+$extra=@()
+if($Separate){$extra+='separate'}else{
+    dotnet $dll | Set-Content "$dir/check.jsonl" -Encoding ascii
+    if($LASTEXITCODE){throw 'Thermal checks'}
+}
+dotnet $dll 0 "$dir/preflight.csv" @extra
 if($LASTEXITCODE){throw 'Preflight'}
 foreach($i in 1..4){
     if($i -eq 4){
@@ -30,7 +33,7 @@ foreach($i in 1..4){
     }
     $before=Get-OtherWork
     $watch=[Diagnostics.Stopwatch]::StartNew()
-    dotnet $dll $i "$dir/w$i.csv" | Set-Content "$dir/w$i.log" -Encoding ascii
+    dotnet $dll $i "$dir/w$i.csv" @extra | Set-Content "$dir/w$i.log" -Encoding ascii
     if($LASTEXITCODE){throw "worker $i"}
     $watch.Stop()
     $after=Get-OtherWork

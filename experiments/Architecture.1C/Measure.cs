@@ -48,7 +48,7 @@ internal sealed class Case(string scenario,string lane,Func<long> run,Action? se
 
 internal static partial class Proof
 {
-    static void Measure(int worker,string output)
+    static void Measure(int worker,string output,bool separate=false)
     {
         var watch=StartNew();
         Console.WriteLine($"{Environment.Version} ServerGC={GCSettings.IsServerGC} latency={GCSettings.LatencyMode} clock={Frequency} heapCap={GC.GetGCMemoryInfo().TotalAvailableMemoryBytes}");
@@ -64,7 +64,7 @@ internal static partial class Proof
             Check(sum==c.Answer*count,c.Scenario);
             file.WriteLine($"{worker},{c.Scenario},{c.Lane},{repeat},{count},{ticks},{bytes},{1e9*ticks/Frequency/count:F3},{(double)bytes/count:F2},{c.Answer},{sum},{GC.CollectionCount(0)-a},{GC.CollectionCount(1)-b},{GC.CollectionCount(2)-d},{pause.Ticks}");
         }
-        var cases=Cases();
+        var cases=separate?Separate():Cases();
         if(worker==2) cases.Reverse();
         if(worker>=3) cases=[..cases.Skip(cases.Count/3),..cases.Take(cases.Count/3)];
         if(worker==4)cases.Reverse();

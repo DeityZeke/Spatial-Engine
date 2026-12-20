@@ -49,6 +49,8 @@ internal static partial class Proof
 
     static void Main(string[] args)
     {
+        if(args.Length==2 && args[0]=="diagnose"){Diagnostics(args[1]);return;}
+        if(args.Length==3 && args[2]=="separate"){Measure(int.Parse(args[0]),args[1],true);return;}
         if(args.Length==2){Measure(int.Parse(args[0]),args[1]);return;}
         if(args.Contains("rollback"))
         {
