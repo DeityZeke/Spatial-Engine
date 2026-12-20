@@ -2,12 +2,15 @@
 
 ## Environmental Dynamics
 
-Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) is for review. Later steps are provisional and may be reorganized.
+Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) accepted with qualifications. [ED.1A](../docs/ED.1A.md) implemented for review. See [The Storm and the Hearth and provisional sequence](ENVIRONMENTAL_DYNAMICS.md). Future stages may be consolidated, reordered or rejected.
 
 | Stage | Main question |
 |---|---|
 | ED.0 | How much regional weather evolves on a calm island from solar forcing, terrain and material properties? [Replay](../docs/evidence/ed.0/island.html) · [Cost](../docs/ED.0-performance.md) |
-| ED.1 | Test regional fidelity, resolution and performance. Separate rigid-lid height, vertical spacing and wet refinement before trusting cloud or rain. |
+| ED.1A | [Atmospheric height, vertical resolution, boundaries and persistence](../docs/ED.1A.md). The 30-day island did not settle. |
+| ED.1B | Compare atmospheric movement, vertical transport and momentum with independent references. |
+| ED.1C | Test the moisture cycle, precipitation, cloud feedback and surface hydrology. |
+| ED.1D | Test regional scalability, pressure alternatives, numerical cost and optimization. |
 | ED.2 | Local wind, pressure, wakes and terrain. Coordinate with EF.6 and [adaptive wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md). |
 | ED.3 | Couple local air, heat, smoke and combustion using [thermal](../docs/THERMAL_REVISIT.md), [smoke](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) and [fluid](../docs/ENVIRONMENTAL_FLUID_METHODS.md) controls. |
 | ED.4 | Conservative regional and local boundary exchange. Reuse [transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) evidence and preserve independent ownership. |

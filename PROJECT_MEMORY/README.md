@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[Environmental Dynamics status and owner direction](ENVIRONMENTAL_DYNAMICS.md)** · ED.0 accepted with qualifications. [ED.1A](../docs/ED.1A.md) in review · [Compare island atmospheres](../docs/evidence/ed.1a/island.html) · [Cost](../docs/ED.1A-performance.md).
+
 **[Environmental Dynamics](FUTURE_RESEARCH.md#environmental-dynamics)** · Independent [ED.0 island](../docs/ED.0.md), [recorded atmosphere](../docs/evidence/ed.0/island.html) and [costs](../docs/ED.0-performance.md).
 
 **[Architecture Review.1A](../docs/Architecture-Review.1A.md)** · Current project boundaries, ownership, consumer call paths, [conversion checks and build qualification](../docs/Architecture-Review.1A-contracts.md) and [provisional experiments](FUTURE_RESEARCH.md#architecture-review). Keep the parallel Windward review status in [HANDOFF](HANDOFF.md).
