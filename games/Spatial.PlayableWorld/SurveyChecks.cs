@@ -17,6 +17,17 @@ public partial class Island
         var old=map.View;
         var before=w.Observation;
         var panel=w.Pieces.Values.Single(m=>m.Data.Kind==InfillPanel&&m.Data.X==-11000&&m.Data.Z==-4000);
+        foreach(var item in w.Pieces.Values)
+        {
+            var point=item.Bounds.GetCenter();
+            var r=map.Sample(point,0);
+            int contributors=0;
+            foreach(var candidate in w.Pieces.Values)
+            {
+                if(candidate.Parts.Any(part=>Building.Contributes(part,r.Cell)))contributors++;
+            }
+            Need(contributors==r.Contributors,"local contributor equivalence "+item.Data.Id);
+        }
         List<Member> supports=[],users=[];
         w.Contacts(panel,supports,users);
         Need(supports.Count==3,"panel contacts");
@@ -38,6 +49,31 @@ public partial class Island
         Need(s.Held==null&&s.Prior==null&&s.Vertices==0&&b.View.Body(sash.Id).Visible,"release snapshots");
         long samples=map.SampleCount;
         yield return 16;Need(samples==map.SampleCount,"disabled");
+
+        // Reposition a fixed probe at a closed thin window. Flipping the object
+        // instead of the point must change the next reading at its original spot.
+        Press(Key.I);Press(Key.Backspace);Press(Key.Tab,true);
+        if(w.Pieces[sash.Id].Data.Open)Accept(w.Toggle(sash.Id,motor.Position));
+        var glass=w.Pieces[sash.Id].Parts[0];
+        var normal=glass.Pose.Basis.Z;
+        LookFrom(glass.Pose.Origin+normal*.3f,glass.Pose.Origin);
+        yield return 12;
+        Need(s.HitId==sash.Id&&s.ProposedReading.Piece==sash.Id,"thin surface");
+        Press(Key.N);yield return 8;
+        var stationary=map.Probes[0];
+        Accept(w.Toggle(sash.Id,motor.Position));yield return 36;
+        Need(map.Probes[0]==stationary&&map.Readings[stationary.Id].Last.Piece!=sash.Id,"fixed shutter probe");
+        var roof=w.Pieces.Values.First(item=>item.Data.Kind==Roof&&item.Data.X<0);
+        var solid=roof.Parts[0];var centre=solid.Pose.Origin;
+        LookFrom(centre+solid.Pose.Basis.Y*.3f,centre);yield return 14;
+        Need(s.HitId==roof.Data.Id&&s.ProposedReading.Piece==roof.Data.Id&&Math.Abs(s.Normal.Y) is >.7f and <.99f,"inclined physical surface");
+        s.PlacementMode=Placement.Adjacent;yield return 10;
+        Need(s.ProposedReading.Piece==0&&s.Proposed.DistanceTo(s.Face+s.Normal*.1f)<.001f,"normal offset");
+        Press(Key.Enter);
+        Need(map.Probes[0].Point.DistanceTo(s.Proposed)<.001f&&map.Readings[stationary.Id].Count==0&&
+            s.PinColor(map.Probes[0])==new Color("b891ff"),"waiting for relocated reading");
+        yield return 8;Need(map.Readings[stationary.Id].Count>0,"new point sampled");
+        Press(Key.Delete);Press(Key.I);Press(Key.F4);
 
         string file=Path.Combine(output,"fixture.bin");
         Building room=new(null);
@@ -71,6 +107,14 @@ public partial class Island
         Need(Total()==1&&room.Contributions(edge)==1&&room.Observation.GetCell(edge)==PointOccupancy.Occupied,"remaining post");
         Accept(room.Remove(4));Accept(room.Remove(3));
         Need(room.Contributions(edge)==0&&room.Observation.GetCell(edge)==PointOccupancy.Empty,"final removal");
+        var cadence=new Measurements();
+        foreach(double t in new[]{1,1.101,1.203,1.301})
+        {
+            Need(cadence.Due<=t,"interval drift");
+            cadence.Record(m.Sample(loc,t),100);
+        }
+        cadence.Record(m.Sample(loc,3.045),100);
+        Need(Math.Abs(cadence.Due-3.1)<1e-6,"missed slots");
         int p=m.AddProbe(loc,"Post");
         var mark=m.Probes[p];
         for(int i=0;i<40;i++)m.Observe(i);
@@ -88,6 +132,22 @@ public partial class Island
         Need(read.View.History==m.View.History&&read.Areas.Count==11&&read.View.Volumes[0].Geometry.Length==room.Pieces.Count,"reconciled");
         read.Detach();
         var bytes=File.ReadAllBytes(file);
+        string side=file+".inspection.json";
+        var metadata=File.ReadAllBytes(side);
+        File.SetLastWriteTimeUtc(file,File.GetLastWriteTimeUtc(file).AddSeconds(1));
+        var mismatch=new SurveyMap(room,file,true);
+        Need(mismatch.RecoveryWarning!=""&&mismatch.View.History!=m.View.History,"timestamp-only mismatch");
+        mismatch.Save(file,false);mismatch.Detach();
+        string saved=Directory.GetFiles(output,"fixture.bin.inspection.json.recovered-*").Single();
+        Need(metadata.SequenceEqual(File.ReadAllBytes(saved))&&bytes.SequenceEqual(File.ReadAllBytes(file)),"saved recovery copy");
+        File.Delete(side);
+        var missing=new SurveyMap(room,file,true);missing.Detach();
+        Need(missing.Areas.Count==11&&missing.Probes.Count==0&&missing.Notice=="","missing sidecar");
+        // Interrupt the metadata write after the construction file is complete.
+        Directory.CreateDirectory(side+".tmp");
+        missing.Save(file,true);
+        Need(missing.Notice!=""&&Building.Load(file,null).Pieces.Count==room.Pieces.Count,"independent construction");
+        Directory.Delete(side+".tmp");
         File.WriteAllText(file+".inspection.json","{");
         var fresh=new SurveyMap(room,file,true);
         Need(fresh.Notice!=""&&fresh.View.History!=m.View.History&&bytes.SequenceEqual(File.ReadAllBytes(file)),"bad metadata");
@@ -96,7 +156,20 @@ public partial class Island
         Need(b.World.Pieces.Count==0&&b.Map!.View.History!=map.View.History,"reset");
         Press(Key.F10,true);Press(Key.F10,true);yield return 4;
         Need(b.World.Pieces.Count>200,"reconstruct");
+        AlignmentCheck();
         SurveyScale();
+    }
+
+    static void AlignmentCheck()
+    {
+        // The same fixed 250 mm grid straddles masonry after a translation.
+        bool Intersects(float offset)
+        {
+            var stack=new Member(Piece.At(Chimney,new(offset,0,0)));
+            var voxel=new Solid(new(Basis.Identity,new(Mathf.Floor((offset+.12f)*4)/4+.125f,.375f,.125f)),One*.25f);
+            return stack.Parts.Any(part=>part.Overlaps(voxel,-.00001f));
+        }
+        Need(!Intersects(0)&&Intersects(.15f),"offset changes the off-centre bore cell");
     }
 
     static void SurveyScale()

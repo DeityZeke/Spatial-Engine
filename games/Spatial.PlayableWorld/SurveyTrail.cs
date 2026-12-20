@@ -76,10 +76,11 @@ public partial class Island
         LookFrom(new(-5.74f,9,-10.68f),new(-6,6.5f,-11));yield return 20;Snapshot("chimney");
         Press(Key.P);s.Thickness=.5f;
         yield return 26;Snapshot("published");
-        Need(s.Bore.Contains("clear")&&s.Bore.Contains("hit")&&s.Bore.Contains("Occupied"),s.Bore);
+        Need(s.Bore.Contains("Bore ray  clear")&&s.Bore.Contains("+360 mm  hit")&&s.Bore.Contains("Occupied"),s.Bore);
         foreach(string label in new[]{"250","125","1000","500"})
         {
             Press(Key.U);yield return 24;Snapshot("grid"+label);
+            Need(s.DiagnosticHit==(label is "1000" or "500"),"aligned chimney "+label);
         }
         Press(Key.Backspace);Press(Key.Tab,true);
         void Mark(string name)
@@ -140,7 +141,7 @@ public partial class Island
     IEnumerable<int> SurveyRestore()
     {
         var m=bench!.Map!;
-        Need(m.Probes.Count==3&&m.Areas.Last().Name=="Garden annex"&&
+        Need((m.Probes.Count==3&&m.Areas.Last().Name=="Garden annex"||m.Probes.Count==7&&m.Probes[6].Name=="Brick")&&
             File.ReadAllText(Path.Combine(output,"survey.txt"))==SurveyStamp(m),"survey restart "+SurveyStamp(m));
         yield return 4;
     }
