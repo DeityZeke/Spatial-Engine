@@ -55,17 +55,32 @@ sealed class Pressure
         int n=grid.N,z=grid.Z;
         if(east.Length!=n||up.Length!=n||rhs.Length!=n||phi.Length!=n||
             east==up||east==rhs||east==phi||up==rhs||up==phi||rhs==phi)throw new ArgumentException("workspace");
-        for(int i=0;i<n;i++)
-            if(!double.IsFinite(east[i]+up[i])||(!grid.East(i)&&east[i]!=0)||(!grid.Up(i)&&up[i]!=0))
-                throw new ArgumentException("invalid provisional face");
-        SolveVelocity(east,up,rhs,phi);
-        for(int i=0;i<n;i++)
+        // Only the connected column path is admitted by the constructor. Visit in storage
+        // order so west and lower neighbours are already corrected when checking residual.
+        double dx=grid.Dx,dz=grid.Dz;
+        for(int x=0;x<grid.X;x++)
         {
-            if(grid.East(i))east[i]+=(phi[i]-phi[i+z])/grid.Dx;
-            if(grid.Up(i))up[i]+=(phi[i]-phi[i+1])/grid.Dz;
+            int bottom=grid.Floor(x),right=x+1<grid.X?Max(bottom,grid.Floor(x+1)):z;
+            for(int k=0,i=x*z;k<z;k++,i++)
+            {
+                if(!double.IsFinite(east[i]+up[i])||(k<right&&east[i]!=0)||((k<bottom||k==z-1)&&up[i]!=0))
+                    throw new ArgumentException("invalid provisional face");
+                phi[i]=rhs[i]=-((east[i]-(x==0?0:east[i-z]))/dx+(up[i]-(k==0?0:up[i-1]))/dz);
+            }
         }
+        Solve(phi);
         double residual=0;
-        for(int i=0;i<n;i++)residual=Max(residual,Abs(grid.Div(east,up,i)));
+        for(int x=0;x<grid.X;x++)
+        {
+            int bottom=grid.Floor(x),right=x+1<grid.X?Max(bottom,grid.Floor(x+1)):z;
+            for(int k=bottom,i=x*z+k;k<z;k++,i++)
+            {
+                if(k>=right)east[i]+=(phi[i]-phi[i+z])/dx;
+                if(k<z-1)up[i]+=(phi[i]-phi[i+1])/dz;
+                double div=(east[i]-(x==0?0:east[i-z]))/dx+(up[i]-(k==0?0:up[i-1]))/dz;
+                residual=Max(residual,Abs(div));
+            }
+        }
         return residual;
     }
     internal void Solve(double[] rhs)

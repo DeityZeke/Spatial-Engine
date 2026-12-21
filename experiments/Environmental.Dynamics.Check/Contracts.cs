@@ -131,6 +131,20 @@ static partial class Compare
             Need(cache.Acquire(other,g,mask).Height(2)==0,"independent world");
             Console.WriteLine($"PASS {kind} mask={mask} translation={shift} refinement, gaps, mixed, overhang, edit, discard, held, restart rejection");
         }
+        foreach(string kind in new[]{"pulse","ridge"})
+        {
+            var old=new HistoricalScalar(new("projection",kind),true);
+            var grid=new SectionGrid(old.Floor,old.Z,old.Dx,old.Dz);
+            var pressure=new Pressure(grid);
+            double[] u=new double[old.N],w=new double[old.N],rhs=new double[old.N],phi=new double[old.N];
+            for(int i=0;i<old.N;i++){if(grid.East(i))u[i]=Sin(i);if(grid.Up(i))w[i]=Cos(i);}
+            u.CopyTo(old.U,0);w.CopyTo(old.W,0);
+            old.Project(old.U,old.W);
+            Need(pressure.Project(u,w,rhs,phi)<1e-10,"projected divergence");
+            Same(old.U,u,"east projection");Same(old.W,w,"up projection");
+            u[^1]=1;Reject(()=>pressure.Project(u,w,rhs,phi));
+        }
+        Console.WriteLine("PASS independent flat and ridge projection, wall rejection");
         Console.WriteLine("PASS contracts");
     }
 }

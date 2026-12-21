@@ -33,6 +33,17 @@ sealed class SectionGrid
     public bool Air(int i)=>graph==null?i%Z>=floor[i/Z]:(graph[i]&Active)!=0;
     public bool East(int i)=>graph==null?i+Z<N&&Air(i)&&Air(i+Z):(graph[i]&Right)!=0;
     public bool Up(int i)=>graph==null?i%Z<Z-1&&Air(i):(graph[i]&Top)!=0;
+    internal int Floor(int column)=>floor[column];
+
+    // Only called at active donors. A terrain stencil needs one column division,
+    // regardless of how many adjacent faces are checked.
+    internal bool Centered(int i,int stride)
+    {
+        if(graph!=null)return stride==1?i%Z!=0&&Up(i-1)&&Up(i):i>=Z&&East(i-Z)&&East(i);
+        int x=i/Z,z=i-x*Z;
+        return stride==1?z>floor[x]&&z+1<Z:x>0&&x+1<X&&z>=floor[x-1]&&z>=floor[x+1];
+    }
+
     public double Div(double[] u,double[] w,int i)=>
         (u[i]-(i<Z?0:u[i-Z]))/Dx+(w[i]-(i%Z==0?0:w[i-1]))/Dz;
 }

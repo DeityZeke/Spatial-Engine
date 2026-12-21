@@ -62,7 +62,7 @@ sealed class ScalarFlux
     }
     double Slope(int i,int stride)
     {
-        if(stride==1 ? i%Z==0||!Up(i-1)||!Up(i) : i<Z||!East(i-Z)||!East(i))return 0;
+        if(!Grid.Centered(i,stride))return 0;
         double a=T[i]-T[i-stride],b=T[i+stride]-T[i];
         if(a*b<=0)return 0;
         return CopySign(Min(.5*Abs(a+b),2*Min(Abs(a),Abs(b))),a);
@@ -107,10 +107,21 @@ sealed class ScalarFlux
             if(plus[i]==0&&minus[i]==0)continue;
             double lo=T[i],hi=T[i],lowState=T[i]+delta[i];
             void Include(int j){lo=Min(lo,T[j]);hi=Max(hi,T[j]);}
-            if(East(i))Include(i+Z);
-            if(i>=Z&&East(i-Z))Include(i-Z);
-            if(Up(i))Include(i+1);
-            if(i%Z>0&&Up(i-1))Include(i-1);
+            if(Grid.Terrain)
+            {
+                int x=i/Z,z=i-x*Z;
+                if(x+1<Grid.X&&z>=Grid.Floor(x+1))Include(i+Z);
+                if(x>0&&z>=Grid.Floor(x-1))Include(i-Z);
+                if(z+1<Z)Include(i+1);
+                if(z>Grid.Floor(x))Include(i-1);
+            }
+            else
+            {
+                if(East(i))Include(i+Z);
+                if(i>=Z&&East(i-Z))Include(i-Z);
+                if(Up(i))Include(i+1);
+                if(i%Z>0&&Up(i-1))Include(i-1);
+            }
             if(plus[i]>0)plus[i]=Min(1,Max(0,hi-lowState)/plus[i]);
             if(minus[i]>0)minus[i]=Min(1,Max(0,lowState-lo)/minus[i]);
         }
