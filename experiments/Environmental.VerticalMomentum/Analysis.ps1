@@ -40,3 +40,24 @@ $comparisons=foreach($key in 'Coast','CoastB','Perturb','Mirror','Tiny','Order',
     }
 }
 $comparisons|Export-Csv "$OutDir/growth.csv" -NoTypeInformation
+$cases=Import-Csv "$OutDir/summary.csv"
+$tests=foreach($model in 'B','C'){
+    $map=@{}
+    foreach($r in $cases|Where-Object model -eq $model){$map[$r.id]=$r}
+    foreach($pair in 'X750 Pulse','Pulse X187','X187 X93','Z300 Pulse','Pulse Z75','Z75 Z37',
+        'Pulse Both','Pulse Step3','Step3 Step1','Pulse Outer','Pulse High','High Stress','High Drag',
+        'Stable StableHigh','Coast CoastX','Coast CoastZ','Coast CoastStep','Coast CoastOuter',
+        'Coast CoastHigh','Ridge RidgeFine'){
+        $a,$b=$pair.Split(' ')
+        $limit=if($b -match 'Step'){10}else{25}
+        foreach($measure in 'peak','q600','maxLow','width'){
+            $old=[double]$map[$a].$measure
+            $new=[double]$map[$b].$measure
+            $pct=100*($new/$old-1)
+            $screen=if($old -lt .01 -or ($measure -eq 'q600' -and $old -lt 1)){'small reference'}
+                elseif([Math]::Abs($pct) -gt $limit){'sensitive'}else{'within'}
+            [pscustomobject]@{model=$model;baseline=$a;variant=$b;measure=$measure;before=$old;after=$new;pct=$pct;screen=$screen}
+        }
+    }
+}
+$tests|Export-Csv "$OutDir/sensitivity.csv" -NoTypeInformation
