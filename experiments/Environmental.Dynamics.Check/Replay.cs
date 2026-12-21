@@ -103,7 +103,7 @@ static partial class Compare
             case "attribution":Attribution(args[1],int.Parse(args[2]));break;
             case "analyze":Analyze(args[1]);break;
             case "timing":Timing(args[1],int.Parse(args[2]));break;
-            case "contracts":Contracts();break;
+            case "contracts":Wind();Contracts();break;
             case "prior":Prior.Vertical();Prior.Mixed();break;
             case "sections":Sections(args[1]);break;
             case "islands":Islands(args[1]);break;

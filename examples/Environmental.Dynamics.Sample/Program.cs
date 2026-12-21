@@ -1,3 +1,7 @@
+// Observable physical vectors in world XYZ. The closed loop below is supplied separately.
+var wind=Velocity.Procedural(new(new(3,0,1),new(1,0,.5f),.01,.1,7));
+Console.WriteLine($"Velocity at 5 s {wind.Sample(new(10,1,2),5)} m/s");
+
 // One-metre cells and a one-metre slice depth. An illustrative smoke-like concentration
 // in mg/m³ travels around a closed loop. No generation, chemistry, deposition or ventilation.
 var grid=SectionGrid.Flat(8,8,1,1);

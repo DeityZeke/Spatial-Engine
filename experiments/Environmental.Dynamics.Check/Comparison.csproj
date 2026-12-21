@@ -1,6 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><InvariantGlobalization>true</InvariantGlobalization></PropertyGroup>
+  <PropertyGroup>
+    <HistoryRoot Condition="'$(HistoryRoot)'==''">$(MSBuildThisFileDirectory)../../artifacts/ed13b/baseline/experiments</HistoryRoot>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Spatial.Wind" HintPath="$(HistoryRoot)/../src/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll"/>
+    <Reference Include="Spatial.Core" HintPath="$(HistoryRoot)/../src/Spatial.Wind/bin/Release/net11.0/Spatial.Core.dll"/>
     <ProjectReference Include="Frozen/Immediate/Immediate.csproj" Aliases="immediate"/>
     <ProjectReference Include="Frozen/Mixing/Mixing.csproj" Aliases="mix"/>
     <ProjectReference Include="Frozen/VerticalMomentum/VerticalMomentum.csproj" Aliases="vert"/>
