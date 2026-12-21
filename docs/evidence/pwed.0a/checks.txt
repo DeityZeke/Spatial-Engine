@@ -1,0 +1,54 @@
+﻿----- repository -----
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 657082 acquisitions, 5982 transitions
+PASS 6000 revisions, 655487 acquisitions, 5976 transitions
+PASS 6000 revisions, 641521 acquisitions, 5984 transitions
+PASS 6000 revisions, 655008 acquisitions, 5989 transitions
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+----- full -----
+PASS steps differential C24ECA7F71D27CD49D62CC8B7BCDA262BB8CB75FEE745A441BECD5573ADC8786
+PASS queries differential 741939F9144F1C3D4DEA5FE7577D5518EC92C4F741637A9B916777D42030FC49
+PASS quarter differential 86E95D57FC4149D8F27278345511ACBD98BA4675F4A2255B3E4397ECCBACB664
+Geometric and transcript failures 0
+2271 rows / 6813 workers x cases / 4068 pairs / 0 failed runs
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+----- suite -----
+Controls, settings, pump house, steps, east slope and recovery checked
+CHECK entered=True cellar=True climbed=True left=True blocked=True recovered=True flight=True jump=True crouched=True min=0.33 maxChange=1.32
+actions PASS
+LOOKS PASS
+MOTION 0 cap=60 n=84 median=16.763 p95=16.882 rmsPx=0.8304 maxPx=0.8305 speed=3.500
+motion PASS
+MOTION 0 cap=90 n=125 median=11.110 p95=11.175 rmsPx=0.0094 maxPx=0.0370 speed=3.500
+motion PASS
+MOTION 0 cap=120 n=167 median=8.333 p95=8.543 rmsPx=0.8445 maxPx=1.4580 speed=3.500
+motion PASS
+MOTION 0 cap=144 n=200 median=6.942 p95=7.155 rmsPx=0.9039 maxPx=1.5010 speed=3.500
+motion PASS
+MOTION 0 cap=0 n=1828 median=0.676 p95=1.204 rmsPx=0.4414 maxPx=1.6470 speed=3.500
+motion PASS
+----- suiteBuild -----
+BUILD CHECKS PASS
+buildVillage PASS
+buildTour PASS
+buildRestore PASS
+buildStairs PASS
+Verified artifacts\pwed0a\suiteBuild\20261221-102307-072
+----- suiteSurvey -----
+buildSurveyChecks PASS
+buildSurvey PASS
+buildSurveyRestore PASS
+buildSurveyUX PASS
+buildSurveyUX PASS
+buildSurveyRestore PASS
+Verified artifacts\pwed0a\suiteSurvey\20261221-102331-409
+----- suiteHeat -----
+buildSurveyHeatChecks checks
+buildSurveyHeat small
+buildSurveyHeat walkthrough
+buildSurveyHeatRestore walkthrough
+buildSurveyHeatDamaged broken
+Verified artifacts\pwed0a\suiteHeat\20261221-102231-927

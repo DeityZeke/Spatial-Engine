@@ -1,0 +1,25 @@
+﻿Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+UNSEEN EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B real edits, no Survey or requests
+PHYSICAL EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B pins=0 reads=0 requests=0
+PHYSICAL EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B pins=1 reads=66 requests=100
+PHYSICAL EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B pins=256 reads=2616 requests=100
+LOCAL volumes=11 scanUs=0.3118 boundCheckUs=0.2128 retainedUs=2.0614 builds=0
+LOCAL volumes=111 scanUs=1.1166 boundCheckUs=0.2411 retainedUs=1.9832 builds=0
+LOCAL volumes=1112 scanUs=11.0402 boundCheckUs=0.3264 retainedUs=2.0772 builds=0
+HEAT independent time, structure, persistence, collision and observation checks passed
+buildSurveyHeatChecks PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+AWAY start=RunState { Lifetime = 752dad6e-31ba-45c1-a96f-03deb8a0497d, Energy = HeatBalance { A = 290.67341809002335, B = 298.27412953496986, SuppliedJ = 7904000, ReservoirJ = -1512771.4700371516, IntoAJ = 764053.1423263097 }, Weather = Weather { ExteriorK = 283.15, Variable = False, Seed = 43 }, Support = Support { Valid = True, Appliance = True }, Milliseconds = 1037100, Steps = 10371, Pending = 44.444444444446844, Deadline = 1037200, StepMs = 100, PublishMs = 200, Speed = 30, Paused = False, Lit = True, Power = 8000, Wind = True } end=RunState { Lifetime = 752dad6e-31ba-45c1-a96f-03deb8a0497d, Energy = HeatBalance { A = 292.53474920402016, B = 300.686655177206, SuppliedJ = 9872000, ReservoirJ = -2274671.9980014656, IntoAJ = 1074939.079757817 }, Weather = Weather { ExteriorK = 283.15, Variable = False, Seed = 43 }, Support = Support { Valid = True, Appliance = True }, Milliseconds = 1283100, Steps = 12831, Pending = 44.444444444446844, Deadline = 1283200, StepMs = 100, PublishMs = 200, Speed = 30, Paused = False, Lit = True, Power = 8000, Wind = True } reads=0
+HEAT END RunState { Lifetime = 752dad6e-31ba-45c1-a96f-03deb8a0497d, Energy = HeatBalance { A = 292.59332729436284, B = 298.80425311890133, SuppliedJ = 11108000, ReservoirJ = -4025362.417056032, IntoAJ = 1447828.482366514 }, Weather = Weather { ExteriorK = 268.15, Variable = False, Seed = 43 }, Support = Support { Valid = True, Appliance = True }, Milliseconds = 1585100, Steps = 15851, Pending = 44.444444444446844, Deadline = 1585200, StepMs = 100, PublishMs = 200, Speed = 30, Paused = False, Lit = True, Power = 8000, Wind = True } 752dad6e-31ba-45c1-a96f-03deb8a0497d room=4 view=22
+buildSurveyHeat PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti SUPER
+
+RESTORE 752dad6e-31ba-45c1-a96f-03deb8a0497d saved=RunState { Lifetime = 752dad6e-31ba-45c1-a96f-03deb8a0497d, Energy = HeatBalance { A = 292.59332729436284, B = 298.80425311890133, SuppliedJ = 11108000, ReservoirJ = -4025362.417056032, IntoAJ = 1447828.482366514 }, Weather = Weather { ExteriorK = 268.15, Variable = False, Seed = 43 }, Support = Support { Valid = True, Appliance = True }, Milliseconds = 1585100, Steps = 15851, Pending = 44.444444444446844, Deadline = 1585200, StepMs = 100, PublishMs = 200, Speed = 30, Paused = False, Lit = True, Power = 8000, Wind = True } live=RunState { Lifetime = 752dad6e-31ba-45c1-a96f-03deb8a0497d, Energy = HeatBalance { A = 292.5935263701463, B = 298.80543074562956, SuppliedJ = 11110400, ReservoirJ = -4027373.906100426, IntoAJ = 1448126.6302936594 }, Weather = Weather { ExteriorK = 268.15, Variable = False, Seed = 43 }, Support = Support { Valid = True, Appliance = True }, Milliseconds = 1585400, Steps = 15854, Pending = 77.77777777778022, Deadline = 1585600, StepMs = 100, PublishMs = 200, Speed = 30, Paused = False, Lit = True, Power = 8000, Wind = True }
+buildSurveyHeatRestore PASS
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+buildSurveyHeatDamaged PASS

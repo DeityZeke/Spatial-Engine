@@ -71,8 +71,10 @@ Keep [scaling opportunities](../docs/Architecture-Review.1A.md#10-performance-re
 | [PW.0B.1](../docs/PW.0B.1.md) | Settlement reconstruction implemented for review. Check migration, tower placement, roof joints and indoor editing in ongoing playtests. |
 | [PW.0C](../docs/PW.0C.md) | Accepted after independent review and successful initial owner playtesting. Authored Spatial.Volumes, physical and published construction layers, probes and cutaways. |
 | [PW.0C.1](../docs/PW.0C.1.md) | Implemented and independently reviewed. Bridge.0A corrects filtered selection and hidden management commands. |
-| [PW × EF Bridge.0A](../docs/Bridge.0A.md) | Live workshop temperature, functional heating, observation and persistence. Implemented for review. |
-| PW × EF Bridge.0B | Construction-driven connectivity and thermal exchange. Version and validate the topology archive before adding ports. |
+| [PW × EF Bridge.0A](../docs/Bridge.0A.md) | Historical workshop control at 6593d58. |
+| [PW × ED.0A](../docs/PWED.0A.md) | Next and optional Dynamics in Windward. Awaiting review and owner playtesting. |
+| PW × ED.0B | Proposed successor to Bridge.0B. Version one exterior opening at the workshop south entrance. Start closed, then open and reclose, remove only the leaf, block, undo and restart. Keep background exchange separate. Test signed budgets and reversal. |
+| PW × ED.0C–E | Proposed independent quantities and a second space, spatial fields only with validated support, then regional forcing. Keep smoke, true 3D pressure and weather separately gated. |
 | PW.0B.2 | Furniture, furnishings and placeable objects |
 | PW.0D | Wind, shelter, flow visualization and environmental wind response |
 | PW.0E | Expanded temperature and material interaction |

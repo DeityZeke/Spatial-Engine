@@ -1,0 +1,19 @@
+﻿Exported 45 current files
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+Dynamics imports System.Runtime, System.Collections, System.Numerics.Vectors, System.Memory, System.Linq
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS live restart and rollback, uniform interval 1200 J/m², residual 8.4128E-12, B/C physical and accounting continuity
+PASS 1404 section and island axis probes, exact and adjacent faces, nonfinite inputs and translated origins
+PASS held terrain support across three ridge offsets, direct and supplied
+PASS wind axes, signed basis, translated double position and observed velocity
+PASS pulse 2 g, five schedules, pre/mid saves, delayed input, cancellation, retirement and slow consumption
+PASS 3 g donor, 5 g demand, 1 g captured, 2 g retained. Priority, exhaustion, failure after staged debit and retry
+PASS unseen pollen, four motion intervals, four retained checkpoints and every continuation
+PASS 100 seeds x 100 steps. Worst mass 2.3092638912203256E-14 g, concentration 9.992007221626409E-16 g/m³, air 2.3092638912203256E-14 g, system 2.1316282072803006E-14 g, max interval roundoff 0 g
+PAIR dt=60 exterior=283.15 C=10.385612130230925,11.29231330889803 errorK=1.5651266949134879E-09,-2.224112449766835E-09 residualJ=-2.103324732161127E-07 input=480000 reservoir=-6482.729375837517
+PAIR dt=240 exterior=283.15 C=12.102656875030448,15.850745225515823 errorK=5.108859113533981E-09,-7.890548658906482E-09 residualJ=-1.8096761777997017E-07 input=2400000 reservoir=-155518.11361723923
+PAIR dt=900 exterior=283.15 C=19.134787706545637,27.225616667960594 errorK=3.021568772965111E-09,-9.554469215800054E-09 residualJ=-1.2242235243320465E-06 input=9600000 reservoir=-2160988.443895606
+PAIR dt=600 exterior=283.15 C=20.462139078973053,25.416969934466465 errorK=-3.6470169106905814E-09,-7.400444701488595E-10 residualJ=-4.5867636799812317E-07 input=11400000 reservoir=-4096811.9199708584
+PAIR dt=1800 exterior=283.15 C=16.081835268208295,15.89258715296603 errorK=-1.7753905012796167E-09,2.585125002951827E-09 residualJ=9.620562195777893E-07 input=11400000 reservoir=-8020770.095055887
+PAIR dt=60 exterior=303.15 C=16.384479376484535,16.29636103667997 errorK=-1.4560441741195973E-09,2.002650489885127E-09 residualJ=1.1511147022247314E-06 input=11400000 reservoir=-7821416.112044472
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium

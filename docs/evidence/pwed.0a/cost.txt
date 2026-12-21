@@ -1,0 +1,28 @@
+﻿6593d58
+Process launch to DISPLAY line 1290.6005 ms
+0947824
+Process launch to DISPLAY line 1305.3695 ms
+Default Release exchange
+old=True HeatBalance { A = 289.2318352682083, B = 289.042587152966, SuppliedJ = 11400000, ReservoirJ = -8020770.095055887, IntoAJ = 1984752.4111082198 }
+old=False HeatBalance { A = 289.2318352682083, B = 289.042587152966, SuppliedJ = 11400000, ReservoirJ = -8020770.095055887, IntoAJ = 1984752.4111082198 }
+old=True histories=32 ms=132.1907 nsPerInterval=114.74887152777778 bytes=7680 sum=9255.41872858267
+old=False histories=32 ms=19.8906 nsPerInterval=17.266145833333333 bytes=1792 sum=9255.41872858267
+old=False histories=32 ms=19.6023 nsPerInterval=17.015885416666666 bytes=1792 sum=9255.41872858267
+old=True histories=32 ms=18.1552 nsPerInterval=15.759722222222223 bytes=7680 sum=9255.41872858267
+old=True histories=32 ms=18.1265 nsPerInterval=15.734809027777779 bytes=7680 sum=9255.41872858267
+old=False histories=32 ms=19.1604 nsPerInterval=16.632291666666667 bytes=1792 sum=9255.41872858267
+Targeted rerun, same binary DOTNET_TieredCompilation=0
+old=True HeatBalance { A = 289.2318352682083, B = 289.042587152966, SuppliedJ = 11400000, ReservoirJ = -8020770.095055887, IntoAJ = 1984752.4111082198 }
+old=False HeatBalance { A = 289.2318352682083, B = 289.042587152966, SuppliedJ = 11400000, ReservoirJ = -8020770.095055887, IntoAJ = 1984752.4111082198 }
+old=True histories=32 ms=24.9553 nsPerInterval=21.662586805555556 bytes=7680 sum=9255.41872858267
+old=False histories=32 ms=27.0483 nsPerInterval=23.479427083333334 bytes=1792 sum=9255.41872858267
+old=False histories=32 ms=26.5971 nsPerInterval=23.087760416666665 bytes=1792 sum=9255.41872858267
+old=True histories=32 ms=23.9408 nsPerInterval=20.781944444444445 bytes=7680 sum=9255.41872858267
+old=True histories=32 ms=24.2729 nsPerInterval=21.070225694444446 bytes=7680 sum=9255.41872858267
+old=False histories=32 ms=26.2898 nsPerInterval=22.821006944444445 bytes=1792 sum=9255.41872858267
+before 1 on disk 6 files 148786 bytes. exercise.bin=8227, exercise.bin.air.json=781, exercise.bin.air.json.bak=781, exercise.bin.bak=8227, exercise.bin.inspection.json=65345, exercise.bin.inspection.json.bak=65425
+before 2 on disk 6 files 148787 bytes. exercise.bin=8227, exercise.bin.air.json=782, exercise.bin.air.json.bak=781, exercise.bin.bak=8227, exercise.bin.inspection.json=65345, exercise.bin.inspection.json.bak=65425
+before 3 on disk 6 files 148787 bytes. exercise.bin=8227, exercise.bin.air.json=782, exercise.bin.air.json.bak=781, exercise.bin.bak=8227, exercise.bin.inspection.json=65345, exercise.bin.inspection.json.bak=65425
+after 1 on disk 6 files 148515 bytes. exercise.bin=8227, exercise.bin.inspection.json=65296, exercise.bin.inspection.json.bak=65376, exercise.bin.run0=694, exercise.bin.run1=695, exercise.bin.second=8227
+after 2 on disk 6 files 148513 bytes. exercise.bin=8227, exercise.bin.inspection.json=65296, exercise.bin.inspection.json.bak=65376, exercise.bin.run0=693, exercise.bin.run1=694, exercise.bin.second=8227
+after 3 on disk 6 files 148513 bytes. exercise.bin=8227, exercise.bin.inspection.json=65296, exercise.bin.inspection.json.bak=65376, exercise.bin.run0=693, exercise.bin.run1=694, exercise.bin.second=8227

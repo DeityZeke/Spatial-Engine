@@ -12,6 +12,8 @@ Maintain one ordinary spatial foundation with optional capabilities and speciali
 
 ## Current operations
 
+[Windward](../docs/PWED.0A.md) consumes Velocity and [HeatPair](../experiments/Environmental.Dynamics/HeatPair.cs) through internal access. Two positive capacities in J/K, three nonnegative conductances in W/K, delivered watts, prescribed K and accepted seconds yield two temperatures and signed joule ledgers. The game supplies the coefficients and owns saved state. The owner requires no occupancy or renderer. No library retirement follows.
+
 | Request | Inputs and output | Ownership and limits |
 |---|---|---|
 | Procedural or constant wind | Velocity.Sample accepts finite XYZ metres, time in seconds, returns Vector3 m/s. Horizontal X,Z cycles per metre, temporal cycles per second, Y up. | Immutable, no atmosphere. Preserves the archived seed, phase, float result and range guards. Unbounded analytical support subject to representable phase. No implicit flux conversion. |

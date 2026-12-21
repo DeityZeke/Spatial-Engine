@@ -1,16 +1,20 @@
-# Windward · PW × EF Bridge.0A
+# Windward · PW × ED.0A
 
-## Workshop air · Bridge.0A
+## Courtyard wind and workshop air
+
+Approach the workshop. The red tail and brass arrow on your right mark the courtyard station at (−6.8, 2.55, 0.5) m. The arrow points **downwind**. Press **I**, **F7**, then the arrow beside **Temperature**. The right card shows imposed free-stream speed and bearing toward travel, clockwise from north. **Wind** switches between a variable breeze and steady westward flow at 4 m/s. There is no indoor wind or shelter calculation.
+
+Try **−5**, **10** or **30 °C** with the stove off. Outside air can remove or add heat. The signed MJ figure is cumulative exchange into the room. Watch a temperature change, leave with Survey closed and check again. [Evidence and limits](../../docs/PWED.0A.md).
 
 From the courtyard, walk into the timber workshop through its open south entrance. The dark iron stove is just left of the red chimney as you face the back of the room, at **X −7, Z −11 m**. Approach within 3.4 m and aim at the firebox until the E prompt appears. E lights or extinguishes it. The initial room and ambient reference are 10°C. At 8 kW the upper layer gains about 1.3°C in the first minute. You can walk away, close Survey and come back.
 
-1. Press **I**, then **F7**. Click **Temperature** to toggle the overlay, or its arrow to inspect settings. Try **30×** to speed up air only. The overlay shows two aggregate air layers split at Y 2.13 m. No buoyant plume is simulated. Through walls shares Survey's X-ray switch.
+1. Press **I**, then **F7**. Click **Temperature** to toggle the overlay, or its arrow to inspect settings. Try **30×** to accelerate wind and heat together. The overlay shows two aggregate air layers split at Y 2.13 m. No buoyant plume is simulated. Through walls shares Survey's X-ray switch.
 2. Compare **Volume**, **Height** and **Vertical**. Choose Floor, Torso or Ceiling in Height. Set Z to −11 m to cut through the stove. Adjust the fixed scale and opacity. Clear gaps are excluded at the overlay's sampling resolution. For a precise test use a probe.
 3. Open **Probes** and select **Free** for points above the floor and near the ceiling. Use Surface on a wall, then Adjacent with 100 mm on its room side. Choose **Air °C** for the pinned strip. Pin up to four. **Air history** compares their recent measurements and can hold or release a thermal snapshot. **L** locks a position. K still controls occupancy history.
-4. **Minimal** keeps pins visible. Right-click or F7 returns to gameplay. Use B for construction while inspecting. I closes Survey. Esc in ordinary play pauses the world. Flight and Survey cursor mode leave air time running. The temperature panel can pause, change rates, set delivered power or reset the thermal experiment alone.
-5. **F9** saves. Keep `windward.bin`, `windward.bin.inspection.json` and `windward.bin.air.json` together, preserving file times. No heat accrues while the game is closed. A mismatched or missing air save starts a new cold experiment with a warning. Keep recovered files before attempting manual restoration.
+4. **Minimal** keeps pins visible. Right-click or F7 returns to gameplay. Use B for construction while inspecting. I closes Survey. Esc in ordinary play pauses the world. Flight and Survey cursor mode leave air time running. The temperature panel can pause, change rates, set delivered power or reset the environment to its initial conditions.
+5. **F9** saves. Restart and compare the readings. No time passes offline. Back up all `windward-ed01.bin*` files together, preserving modification times.
 
-An occupied half-metre cell can contain usable air. Solid timber, chimney stone and the stove exclude air. The room uses a fixed heat-loss model even after doors or walls change. A missing floor or obstructed installation switches the stove off. Restore the workshop floor tile centred at (−7, 0, −11) m and clear the footprint to recover it. A substantially dismantled room suspends the model. See [the report](../../docs/Bridge.0A.md) and [watch the walkthrough](../../docs/evidence/bridge.0a/workshop.mp4).
+An occupied half-metre cell can contain usable air. Solid timber, chimney stone and the stove exclude air. The room uses a fixed heat-loss model even after doors or walls change. A missing floor or obstructed installation switches the stove off. Restore the workshop floor tile centred at (−7, 0, −11) m and clear the footprint to recover it. Removing a corner upper bay suspends the fixed experiment. Historical control available in [the report](../../docs/Bridge.0A.md) and [watch the walkthrough](../../docs/evidence/bridge.0a/workshop.mp4).
 
 [Mouse controls, measurement guide and performance](../../docs/PW.0C.1.md) · [Watch the new walkthrough](../../docs/evidence/pw.0c.1/survey.mp4)
 
@@ -64,7 +68,7 @@ Approach the workshop, press **I** and point at a panel. Press **J** for its con
 
 **Tab** cycles Layers, Regions and Probes. On Regions, **N** marks two opposite corners, **R** names the box and **X** isolates it. On Probes, aim at a closed door, press **N**, name it with **R**, then toggle the door with **E** in reach. Use **T** to select the next item. **9** slices the scene. **Backspace** on Layers clears the filters. Fly above the workshop with **F4**, aim at the chimney and press **P**, then **U** to inspect the bore at finer local resolutions.
 
-The version 2 construction file remains authoritative. Keep its adjacent `windward.bin.inspection.json` and `windward.bin.air.json` together with the original file and modification time when backing up. Survey records box candidates, piece associations and point samples. The main workshop now has an independent air provider. See the [full key map, save policy, limits and isolated verification](../../docs/PW.0C.md).
+Survey annotations and probe setups are optional. Missing or mismatched inspection metadata starts a new Survey history. Construction and environmental state restore together from the newest verified generation.
 
 ## Build your first home
 
@@ -102,7 +106,7 @@ Full and half floors can sit directly on gentle terrain. Their top matches a nei
 
 For full freeform control turn off **both** grid and object snaps. Selecting a new piece resets its offsets. Required framing needs existing posts and a header. Direct-first selects the wall kit. All materials are unlimited. If a piece still carries another, remove its dependents first.
 
-Windows stores `windward.bin` beside the separate preferences under `%APPDATA%\Godot\app_userdata\SpatialLab - Windward`. The first load of a version 1 save archives the original as `windward.bin.v1.<ticks>`, retains your pieces and adds the new structures once. Conflicting blueprint placements are skipped and listed beside the archive. The cottage is never added during migration. Version 2 reloads exactly the saved construction, including an empty world. A bad primary file opens a protected view using the previous backup if possible. Restore a known good file with the game closed, or use the deliberate fresh start after copying any saves you want to keep.
+Windows stores `windward-ed01.bin*`, `ed01-trail.cfg` and `ed01-atmosphere.cfg` under `%APPDATA%\Godot\app_userdata\SpatialLab - Windward`. The old `windward.bin` lineage and preferences stay separate. If both generations fail validation the game protects them until you deliberately reset. Archive the whole folder before manual recovery.
 
 ## Movement and presentation
 

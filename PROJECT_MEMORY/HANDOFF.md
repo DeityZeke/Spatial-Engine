@@ -1,5 +1,7 @@
 # SpatialLab · current handoff
 
+21 December 2026 · **[PW × ED.0A ready for review](../docs/PWED.0A.md)** from 6593d58. Plan aad583e, exchange 4fab54a and dbe20e6, playable build 0947824, independent replay 72beeca. [Launch and controls](../games/Spatial.PlayableWorld/README.md) · [Timing and regressions](../docs/PWED.0A-performance.md). Use the new windward-ed01 lineage. The same physical history matched without Survey and with 256 probes. The first autosave still hitches and grew to 100–102 ms. Wind is prescribed, thermal support fixed. Await owner playtest. PW × ED.0B is proposed for one versioned exterior doorway only. Historical Bridge notes below describe the previous executable.
+
 **Git workflow** · Make all changes and commits directly on local `main` in the primary checkout. Do not create branches. Nathan handles pushing and syncing manually.
 
 21 December 2026 · **[ED.1B.3C ready for independent review](../docs/ED.1B.3C.md)** from 586846b. [Smoke and mineral dust replay](../docs/evidence/ed.1b.3c/replay.html). Keep the bare scalar option and T0 audit cost visible. ED.1B.3B.1 independently reviewed. See the [historical comparison and reuse rule](../SpatialLab-Experiment-Method.md). Start from the [implementation map](ENVIRONMENTAL_ARCHITECTURE.md) and [current build](../experiments/Environmental.Dynamics/README.md). Recover the five retired research trees only in isolation. Numerical replay matched. Keep the isolated pressure timing qualification. No supported migration or follow-on development authorized.

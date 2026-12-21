@@ -4,7 +4,7 @@
 
 **[Environmental Dynamics](experiments/Environmental.Dynamics/README.md)** · Current standalone numerical research, [implementation map](PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md) and [ED.1B.3B results](docs/ED.1B.3B.md).
 
-**[Heat Windward's workshop](docs/Bridge.0A.md)** · [Actual game replay](docs/evidence/bridge.0a/workshop.mp4) · Light the stove with E and inspect the two air layers with Survey (I, F7, Temperature). See [controls and save compatibility](games/Spatial.PlayableWorld/README.md).
+**[Windward on Next and Dynamics](docs/PWED.0A.md)** · Check the courtyard vane, light the stove with E and change the outside temperature in Survey (I, F7, Temperature). See [controls and separate saves](games/Spatial.PlayableWorld/README.md).
 
 **[Play Windward](games/Spatial.PlayableWorld/README.md)** · Explore the island on foot in the standalone Godot .NET application. Launch from the repository root with `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Play.ps1`. [Gameplay video](docs/evidence/pw.0a/trail.mp4) · [Screenshots](docs/evidence/pw.0a)
 

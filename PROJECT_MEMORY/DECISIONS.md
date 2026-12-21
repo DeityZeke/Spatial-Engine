@@ -1,5 +1,7 @@
 # Design decisions
 
+**21 December 2026 · [Windward PW × ED.0A](../docs/PWED.0A.md)** uses Next plus experimental Dynamics directly. Preserve editable game geometry and combine only its declared air support. Keep imposed exterior inputs independent of indoor ventilation. The game owns commands, time and generations. Survey has no numerical authority. Historical Bridge remains reproducible at 6593d58. This decision is local to Windward.
+
 **20 December 2026 · [One ordinary foundation](ENGINE_DIRECTION.md).** Independent packaging remains valuable. Two permanent ordinary engines are unnecessary. Next leads the successor candidates subject to evidence. Pause blanket environmental migration while evaluating the coupled reference and lightweight alternatives. Require consumer inventory and explicit replacement or preservation decisions before changing support.
 
 **20 December 2026 · [ED.1B.2](../docs/ED.1B.2.md) research awaiting review.** Separate connected peaks, fixed-plane transport and section spread. Require independent pitch and alignment checks before using local extremes. Retain thermal-only as the lower-cost ordinary width control, combined diffusion for comparisons of circulation and decay, and both unchanged historical formulations. Hold 3D adoption pending a stratified heat-flux and neutral upper-boundary test. No production coefficient or grid selected.
