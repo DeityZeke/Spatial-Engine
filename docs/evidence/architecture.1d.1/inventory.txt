@@ -1,0 +1,395 @@
+GridPoint bytes 24
+Spatial.Thermal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+requires Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+requires System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+requires System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+friend Spatial.Benchmarks
+friend Spatial.Scaling.Sample
+friend Spatial.Viewer
+type SpatialLab.Thermal.AirParameters : System.Object
+Method Boolean Equals(SpatialLab.Thermal.AirParameters)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.AirParameters, SpatialLab.Thermal.AirParameters)
+Method Boolean op_Inequality(SpatialLab.Thermal.AirParameters, SpatialLab.Thermal.AirParameters)
+Property Double AmbientK
+Property Double Between
+Property Double Density
+Method Double get_AmbientK()
+Method Double get_Between()
+Method Double get_Density()
+Method Double get_LowerCapacity()
+Method Double get_LowerLoss()
+Method Double get_LowerM3()
+Method Double get_SpecificHeat()
+Method Double get_UpperCapacity()
+Method Double get_UpperFraction()
+Method Double get_UpperLoss()
+Method Double get_UpperM3()
+Property Double LowerCapacity
+Property Double LowerLoss
+Property Double LowerM3
+Property Double SpecificHeat
+Property Double UpperCapacity
+Property Double UpperFraction
+Property Double UpperLoss
+Property Double UpperM3
+Method Int32 GetHashCode()
+Method SpatialLab.Thermal.AirParameters <Clone>$()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double, Double, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_AmbientK(Double)
+Method Void set_Between(Double)
+Method Void set_Density(Double)
+Method Void set_LowerLoss(Double)
+Method Void set_LowerM3(Double)
+Method Void set_SpecificHeat(Double)
+Method Void set_UpperFraction(Double)
+Method Void set_UpperLoss(Double)
+Method Void set_UpperM3(Double)
+type SpatialLab.Thermal.AirState : System.ValueType
+Method Boolean Equals(SpatialLab.Thermal.AirState)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.AirState, SpatialLab.Thermal.AirState)
+Method Boolean op_Inequality(SpatialLab.Thermal.AirState, SpatialLab.Thermal.AirState)
+Property Double AmbientJ
+Method Double get_AmbientJ()
+Method Double get_LowerK()
+Method Double get_SuppliedJ()
+Method Double get_ToLowerJ()
+Method Double get_UpperK()
+Property Double LowerK
+Property Double SuppliedJ
+Property Double ToLowerJ
+Property Double UpperK
+Method Int32 GetHashCode()
+Method Int64 get_Milliseconds()
+Method Int64 get_Steps()
+Property Int64 Milliseconds
+Property Int64 Steps
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Int64, Int64, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Int64 ByRef, Int64 ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_AmbientJ(Double)
+Method Void set_LowerK(Double)
+Method Void set_Milliseconds(Int64)
+Method Void set_Steps(Int64)
+Method Void set_SuppliedJ(Double)
+Method Void set_ToLowerJ(Double)
+Method Void set_UpperK(Double)
+type SpatialLab.Thermal.LayeredAir : System.Object
+Method Double get_InitialJ()
+Method Double get_ResidualJ()
+Method Double get_StoredJ()
+Property Double InitialJ
+Property Double ResidualJ
+Property Double StoredJ
+Method Int64 get_Revision()
+Property Int64 Revision
+Method SpatialLab.Thermal.AirParameters get_Parameters()
+Property SpatialLab.Thermal.AirParameters Parameters
+Method SpatialLab.Thermal.AirState get_Published()
+Method SpatialLab.Thermal.AirState get_State()
+Method SpatialLab.Thermal.AirState Publish()
+Property SpatialLab.Thermal.AirState Published
+Property SpatialLab.Thermal.AirState State
+Constructor Void .ctor(SpatialLab.Thermal.AirParameters, SpatialLab.Thermal.AirState, Int64, System.Nullable`1[System.Double])
+Method Void Advance(Int32, Double)
+type SpatialLab.Thermal.RefinedThermalField : System.Object
+Property Double ExportedJ
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_MaxMergeChangeK()
+Method Double get_MergeResidualJ()
+Method Double get_SeamAbsoluteJ()
+Method Double get_SeamToFineJ()
+Method Double get_SimulationSeconds()
+Method Double get_SplitResidualJ()
+Method Double get_StableSeconds()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Property Double MaxMergeChangeK
+Property Double MergeResidualJ
+Field Double MergeSpanK
+Property Double SeamAbsoluteJ
+Property Double SeamToFineJ
+Property Double SimulationSeconds
+Property Double SplitResidualJ
+Property Double StableSeconds
+Method Int32 Advance(Double)
+Property Int32 DeferredBlocks
+Property Int32 FaceCount
+Property Int32 FineBlocks
+Method Int32 get_DeferredBlocks()
+Method Int32 get_FaceCount()
+Method Int32 get_FineBlocks()
+Method Int32 get_LeafCount()
+Method Int32 get_SeamSubfaces()
+Method Int32 get_SourceCount()
+Property Int32 LeafCount
+Property Int32 SeamSubfaces
+Property Int32 SourceCount
+Property Int64 Deferrals
+Property Int64 GeometryRevision
+Method Int64 get_Deferrals()
+Method Int64 get_GeometryRevision()
+Method Int64 get_Merges()
+Method Int64 get_ProcessedFaces()
+Method Int64 get_ProcessedLeaves()
+Method Int64 get_Splits()
+Method Int64 get_Substeps()
+Property Int64 Merges
+Property Int64 ProcessedFaces
+Property Int64 ProcessedLeaves
+Property Int64 Splits
+Property Int64 Substeps
+Method SpatialLab.Thermal.RefinedThermalView Acquire()
+Method SpatialLab.Thermal.RefinedThermalView Publish()
+Method SpatialLab.Thermal.RefinementWork get_LastWork()
+Property SpatialLab.Thermal.RefinementWork LastWork
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Constructor Void .ctor(SpatialLab.Thermal.ThermalGrid, SpatialLab.OccupancyView, SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial, System.Func`2[SpatialLab.DomainPoint,System.Double], System.Collections.Generic.IEnumerable`1[SpatialLab.DomainPoint])
+Method Void BindGeometry(SpatialLab.OccupancyView)
+Method Void BindGeometry(SpatialLab.Thermal.ThermalChange)
+Method Void MoveSource(Int64, SpatialLab.DomainPoint)
+Method Void RegisterSource(Int64, SpatialLab.DomainPoint, Double)
+Method Void RemoveSource(Int64)
+Method Void SetPower(Int64, Double)
+Method Void SetRefined(SpatialLab.DomainPoint, Boolean)
+type SpatialLab.Thermal.RefinedThermalView : System.Object
+Method Boolean IsOccupied(SpatialLab.DomainPoint)
+Method Double Average(SpatialLab.DomainBounds)
+Method Double CapacityAt(SpatialLab.DomainPoint)
+Property Double ExportedJ
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_SimulationSeconds()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Method Double Sample(SpatialLab.DomainPoint)
+Property Double SimulationSeconds
+Method Int32 CellMetresAt(SpatialLab.DomainPoint)
+Property Int32 DeferredBlocks
+Property Int32 FineBlocks
+Method Int32 get_DeferredBlocks()
+Method Int32 get_FineBlocks()
+Method Int32 get_LeafCount()
+Property Int32 LeafCount
+Property Int64 GeometryRevision
+Method Int64 get_GeometryRevision()
+Method Int64 get_PayloadBytes()
+Method Int64 get_Revision()
+Method Int64 get_Substeps()
+Property Int64 PayloadBytes
+Property Int64 Revision
+Property Int64 Substeps
+Method SpatialLab.Thermal.ThermalBalance Measure()
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Method Void SamplePositions(System.ReadOnlySpan`1[SpatialLab.DomainPoint], System.Span`1[System.Double])
+type SpatialLab.Thermal.RefinementWork : System.ValueType
+Field Int32 Classifications
+Field Int32 Created
+Field Int32 Deferred
+Field Int32 FaceRecords
+Field Int32 FineInspections
+Field Int32 FullFallbacks
+Field Int32 Parents
+Field Int32 Points
+Field Int32 Replacements
+Field Int32 Retired
+Field Int32 StabilityLeaves
+Field Int32 StabilityParents
+Field Int64 FaceTicks
+Field Int64 MappingTicks
+Field Int64 StabilityTicks
+Field Int64 TransitionTicks
+type SpatialLab.Thermal.ThermalBalance : System.ValueType
+Method Boolean Equals(SpatialLab.Thermal.ThermalBalance)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalBalance, SpatialLab.Thermal.ThermalBalance)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalBalance, SpatialLab.Thermal.ThermalBalance)
+Property Double AbsoluteErrorJ
+Property Double BoundaryJ
+Property Double CurrentJ
+Property Double ExpectedJ
+Property Double ExportedJ
+Method Double get_AbsoluteErrorJ()
+Method Double get_BoundaryJ()
+Method Double get_CurrentJ()
+Method Double get_ExpectedJ()
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_MaxCelsius()
+Method Double get_MinCelsius()
+Method Double get_ResidualJ()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Property Double MaxCelsius
+Property Double MinCelsius
+Property Double ResidualJ
+Method Int32 GetHashCode()
+Method System.Nullable`1[System.Double] get_RelativeError()
+Property System.Nullable`1[System.Double] RelativeError
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_BoundaryJ(Double)
+Method Void set_CurrentJ(Double)
+Method Void set_ExportedJ(Double)
+Method Void set_ImportedJ(Double)
+Method Void set_InitialJ(Double)
+Method Void set_InjectedJ(Double)
+Method Void set_MaxCelsius(Double)
+Method Void set_MinCelsius(Double)
+type SpatialLab.Thermal.ThermalChange : System.Object
+Property SpatialLab.OccupancyView After
+Method SpatialLab.OccupancyView get_After()
+type SpatialLab.Thermal.ThermalEdit : System.ValueType
+Method Boolean Equals(SpatialLab.Thermal.ThermalEdit)
+Method Boolean Equals(System.Object)
+Method Boolean get_Occupied()
+Property Boolean Occupied
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalEdit, SpatialLab.Thermal.ThermalEdit)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalEdit, SpatialLab.Thermal.ThermalEdit)
+Method Int32 GetHashCode()
+Property SpatialLab.GridPoint Cell
+Method SpatialLab.GridPoint get_Cell()
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.GridPoint, Boolean)
+Method Void Deconstruct(SpatialLab.GridPoint ByRef, Boolean ByRef)
+Method Void set_Cell(SpatialLab.GridPoint)
+Method Void set_Occupied(Boolean)
+type SpatialLab.Thermal.ThermalField : System.Object
+Method Double get_SimulationSeconds()
+Method Double get_StableSeconds()
+Property Double SimulationSeconds
+Property Double StableSeconds
+Method Int32 Advance(Double)
+Method Int32 get_SourceCount()
+Field Int32 MaxSubsteps
+Property Int32 SourceCount
+Method Int64 get_Substeps()
+Property Int64 Substeps
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Method SpatialLab.Thermal.ThermalView Acquire()
+Method SpatialLab.Thermal.ThermalView Publish()
+Constructor Void .ctor(SpatialLab.Thermal.ThermalGrid, SpatialLab.OccupancyView, SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial, System.Func`2[SpatialLab.DomainPoint,System.Double], System.Nullable`1[SpatialLab.Thermal.ThermalPartition])
+Constructor Void .ctor(SpatialLab.Thermal.ThermalGrid, System.Func`2[SpatialLab.DomainPoint,System.Double])
+Method Void BindGeometry(SpatialLab.OccupancyView, System.Nullable`1[SpatialLab.Thermal.ThermalPartition])
+Method Void MoveSource(Int64, SpatialLab.DomainPoint)
+Method Void RegisterSource(Int64, SpatialLab.DomainPoint, Double)
+Method Void RemoveSource(Int64)
+Method Void SetPower(Int64, Double)
+type SpatialLab.Thermal.ThermalGeometry : System.Object
+Method SpatialLab.OccupancyView Acquire()
+Method SpatialLab.Thermal.ThermalChange Apply(System.ReadOnlySpan`1[SpatialLab.Thermal.ThermalEdit])
+Constructor Void .ctor()
+type SpatialLab.Thermal.ThermalGrid : System.Object
+Property Double Capacity
+Property Double Conductance
+Method Double get_Capacity()
+Method Double get_Conductance()
+Method Double get_StableSeconds()
+Field Double ReferenceCelsius
+Property Double StableSeconds
+Property Int32 CellMetres
+Property Int32 Count
+Property Int32 Depth
+Method Int32 get_CellMetres()
+Method Int32 get_Count()
+Method Int32 get_Depth()
+Method Int32 get_Height()
+Method Int32 get_Width()
+Property Int32 Height
+Property Int32 Width
+Property Int64 Faces
+Method Int64 get_Faces()
+Property SpatialLab.DomainBounds Bounds
+Method SpatialLab.DomainBounds get_Bounds()
+Method SpatialLab.DomainPoint Center(Int32, Int32, Int32)
+Method SpatialLab.GridPoint get_Origin()
+Property SpatialLab.GridPoint Origin
+Constructor Void .ctor(SpatialLab.GridPoint, Int32, Int32, Int32, Int32, Double, Double)
+type SpatialLab.Thermal.ThermalMaterial : System.ValueType
+Method Boolean Equals(SpatialLab.Thermal.ThermalMaterial)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial)
+Property Double Conductivity
+Method Double get_Conductivity()
+Method Double get_IntroducedCelsius()
+Method Double get_VolumetricCapacity()
+Property Double IntroducedCelsius
+Property Double VolumetricCapacity
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef)
+Method Void set_Conductivity(Double)
+Method Void set_IntroducedCelsius(Double)
+Method Void set_VolumetricCapacity(Double)
+type SpatialLab.Thermal.ThermalPartition : System.ValueType
+Method Boolean Equals(SpatialLab.Thermal.ThermalPartition)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalPartition, SpatialLab.Thermal.ThermalPartition)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalPartition, SpatialLab.Thermal.ThermalPartition)
+Method Int32 GetHashCode()
+Method Int64 get_MaxY()
+Method Int64 get_MaxZ()
+Method Int64 get_MinY()
+Method Int64 get_MinZ()
+Method Int64 get_X()
+Property Int64 MaxY
+Property Int64 MaxZ
+Property Int64 MinY
+Property Int64 MinZ
+Property Int64 X
+Method System.String ToString()
+Constructor Void .ctor(Int64, Int64, Int64, Int64, Int64)
+Method Void Deconstruct(Int64 ByRef, Int64 ByRef, Int64 ByRef, Int64 ByRef, Int64 ByRef)
+Method Void set_MaxY(Int64)
+Method Void set_MaxZ(Int64)
+Method Void set_MinY(Int64)
+Method Void set_MinZ(Int64)
+Method Void set_X(Int64)
+type SpatialLab.Thermal.ThermalView : System.Object
+Method Double Average(SpatialLab.DomainBounds)
+Method Double CapacityAt(SpatialLab.DomainPoint)
+Property Double ExportedJ
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_SimulationSeconds()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Method Double Sample(SpatialLab.DomainPoint)
+Property Double SimulationSeconds
+Method Int64 get_Revision()
+Method Int64 get_Substeps()
+Property Int64 Revision
+Property Int64 Substeps
+Method SpatialLab.Thermal.ThermalBalance Measure()
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Method System.Nullable`1[SpatialLab.Thermal.ThermalPartition] get_Partition()
+Property System.Nullable`1[SpatialLab.Thermal.ThermalPartition] Partition
+Property System.Nullable`1[System.Int64] GeometryRevision
+Method System.Nullable`1[System.Int64] get_GeometryRevision()
+Method Void SamplePositions(System.ReadOnlySpan`1[SpatialLab.DomainPoint], System.Span`1[System.Double])

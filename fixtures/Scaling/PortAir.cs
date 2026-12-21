@@ -139,7 +139,7 @@ internal sealed partial class PortAir
         {
             var s=view.Sample(HeatExperiment.Point(g.Center(x,y,z)));
             Samples++;
-            if(s.State<=AirState.Solid || !float.IsFinite(s.Velocity.LengthSquared()))
+            if(s.State<=SpatialLab.Flow.AirState.Solid || !float.IsFinite(s.Velocity.LengthSquared()))
                 throw new InvalidOperationException("Invalid air sample");
             return s.Velocity;
         }

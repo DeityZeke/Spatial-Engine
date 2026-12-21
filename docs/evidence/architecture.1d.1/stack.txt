@@ -1,0 +1,11 @@
+; Assembly listing for method SpatialLab.Thermal.RoomHeat:CopyMixed(SpatialLab.OccupancyView,SpatialLab.GridPoint):ulong (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX + EVEX on Windows
+       push     rbp
+       push     r14
+       push     rdi
+       push     rsi
+       push     rbx
+       sub      rsp, 208
+       sub      rsp, 0x600
+       lea      rsp, [rbp+0xB0]
+; Total bytes of code 620

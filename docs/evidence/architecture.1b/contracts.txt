@@ -1,0 +1,5 @@
+PASS named adapter subset and two unsupported reverse stops
+PASS all 64 positions at -16 and -17, 56 index differences, gaps and retained views
+PASS extent 64, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS extent 16777216, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS dyadic centres, signed edges, integer mm, translated seam and checked limits

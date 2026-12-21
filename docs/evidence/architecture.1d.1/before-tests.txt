@@ -1,0 +1,7 @@
+Compact 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Compact reject, repair, cancellation, remote rebinding and progress passed
+Lean 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Lean reject, repair, cancellation, remote rebinding and progress passed
+Uniform 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Uniform reject, repair, cancellation, remote rebinding and progress passed
+PASS inherited 4096 m, 64 fine gaps, WSVT recording, bounds and index semantics

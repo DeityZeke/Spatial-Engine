@@ -109,7 +109,7 @@ internal static partial class Program
         Reject(()=>field.Transport(multi,40,500,20));
         Reject(()=>field.Transport(multi,double.NaN,1,20));
         Reject(()=>_ = new ThermalField(a.Grid,shop.Geometry,new(0,1),new(1,1)));
-        Reject(()=>loop.Reconstruct(_=>new(default,AirState.Unresolved),1,false));
+        Reject(()=>loop.Reconstruct(_=>new(default,SpatialLab.Flow.AirState.Unresolved),1,false));
         Reject(()=>_ = new AirFlux(field.Materials,[new(0,1,1,double.NaN)],1));
         List<object> seams=[];
         foreach(double speed in new[]{1d,-1})

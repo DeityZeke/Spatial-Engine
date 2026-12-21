@@ -1,0 +1,30 @@
+cold 2.1461 ms load, 25.0349 ms use, 24824 B, answer 2
+module Original 29 public
+module Arithmetic 7 public
+module Candidate 22 public
+.NET 11.0.1, X64, 16 logical, serverGC=False, latency=Interactive
+DOTNET_TieredCompilation=default
+DOTNET_TieredPGO=default
+DOTNET_ReadyToRun=default
+DOTNET_JitDisasm=default
+DOTNET_TC_QuickJitForLoops=default
+COMPlus_TieredCompilation=default
+COMPlus_TieredPGO=default
+COMPlus_ReadyToRun=default
+COMPlus_JitDisasm=default
+COMPlus_TC_QuickJitForLoops=default
+fixture near setupMs=15.346 buildB=136872 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture shuffle setupMs=2.680 buildB=136464 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+verified Key 18446744073208711616
+verified NativeValue 18446744073707550832
+verified Copy 18446744073707550832
+verified Shared 18446744073707550832
+verified Native 9637130728388417440
+verified Shuffle 9637130728388417440
+verified Rebuild 9637130728388417440
+verified Checked 9637130728388417440
+verified Core 14437378725806439802
+verified CoreChecked 14437378725806439802
+verified Offset 14160779991075258368
+verified Reorder 9637130728388417440
+verified Prepared 9637130728388417440

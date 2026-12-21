@@ -21,10 +21,16 @@ Independent of the playable track. The following is provisional. [Architecture R
 
 | Stage | Question and limits |
 |---|---|
-| 1A · for review | Current ownership, dependencies, contracts, activity and alignment. [Executed cases and remaining build issue](../docs/Architecture-Review.1A-contracts.md). |
-| 1B · proposed | Can existing types, checked boundary conversions or a little shared mathematics express signed regions, units, edge and centre precision, directional resolution and moving frames? Keep independent representations as a control. |
-| 1C · proposed | Shadow RoomHeat.MaterialMask first. Compare complete acquisition, numerical correctness, allocations, maintenance, publication and held storage against Compact, point and conventional controls. Extend only on evidence. |
-| 1D · proposed | Decide what to keep independent, adapt, share, isolate or archive. Preserve rollback and avoid predetermined retirement. |
+| 1A · accepted | Current ownership, dependencies, contracts, activity and alignment. [Original qualification](../docs/Architecture-Review.1A-contracts.md) resolved in 6488ff2. |
+| 1B · accepted | [Mathematics and packaging](../docs/Architecture-Review.1B.md). Separate deployment, explicit scale and coverage. Test the repeated stepper and quarter-metre formulas before sharing private source. |
+| 1C · accepted | [RoomHeat.MaterialMask](../docs/Architecture-Review.1C.md). Compact word and public enumeration improved editable replays. Keep single-owner controls, airflow identity and the [complete costs](../docs/Architecture-Review.1C-performance.md). |
+| 1D.1 · for review | [Supported material acquisition](../docs/Architecture-Review.1D.1.md). Keep public mixed enumeration plus capability fallback. Revisit direct words only with incremental benefit. Reproduce historical transforms at c7cff42. |
+| 1D.2 · proposed | Demonstrate duplicated arithmetic and test independent private source sharing. Begin with Core and Next ray stepping and quarter-metre alignment. Consider child indexing, neighbours and repeated coordinate reconstruction only where independently proven. Preserve public semantics, constructor assumptions, signed boundaries, floating-point behavior, budgets and proof logic. No mandatory mathematics DLL without evidence. |
+| 1D.3 · proposed | Inventory supported, optional, experimental, historical and superseded implementations. Assess isolating experimental dispatch, instrumentation wrappers, WSVT and other research paths in supported projects. Require preserved behavior, reproducibility and a maintenance benefit. Separate enduring principles, checkpoint status and evidence indexes. No deletion without explicit disposition and reproduction checks. |
+
+After architecture review preserve the independent EF sequence. EF.4D.1 studies spatial change discovery and invalidation. EF.4D.2 covers independent clocks, activity and sleeping. EF.4D.3 distinguishes persistent sources from transient contributions. EF.4D.4 covers conservative exchange and coordinated feedback. EF.4D.5 tests combined lifecycle and scalability before EF.4E's combined environmental application.
+
+For EF.4D.1 carry forward [216 requests for eight changed masks](../docs/Architecture-Review.1D.1.md#what-an-edit-actually-changes). Distinguish source extent, potential influence, actual affected extent, current observable state, invalid support, accumulated contributions, ordered consequential transitions and authoritative transfers. Check publication provenance even when local material is unchanged. Revisit 5C-L and 5D storage and maintenance trade-offs before altering reconciliation. Environmental Dynamics and Windward proceed independently.
 
 Keep [scaling opportunities](../docs/Architecture-Review.1A.md#10-performance-research-inventory) conditional on real demand. These include alternative immutable directories, object and volume indexes, word reuse and traversal precision, summary maintenance, connectivity publication, prepared observation invalidation and experimental runtime isolation. Preserve consumer-specific operating bands, geometry-dependent wind influence and optional change discovery for networking and area of interest. Windward can proceed independently unless a real dependency emerges.
 
@@ -86,6 +92,7 @@ Close local synchronization frequency. The EF.2B cost difference of about 167 ms
 * **EF.4D** · Channel-specific groups, convergence, feedback dependencies, structural invalidation, selective wake and persistent sleep. Keep movement reuse and transfer preparation optional. Consumers retain numerical authority. Preserve EF.3A and EF.3C controls.
   * **Provisional subdivisions** · [Evidence and counterexamples](../docs/Architecture-Review.1A.md#8-invalidation-activation-and-history). Combine or reorder if a smaller experiment answers multiple questions.
   * **EF.4D.1** · Spatial change discovery, affected versus potential extent, independent revision cursors, bounded retention, replacement and conservative recovery.
+    * [1C](../docs/Architecture-Review.1C-performance.md) reduced 64 mask reacquisitions to one on a known edit. Full reconciliation, 1140 neighbour probes and 502 repacked contacts remained. Measure downstream work and missed-history fallback before adopting change lists.
   * **EF.4D.2** · Selective activation, independent clocks, autonomous work, wake and sleeping against an always-active control.
   * **EF.4D.3** · Persistent sources, transient contributions and ownership. Include ignition and extinction between polls.
   * **EF.4D.4** · Conservative exchanges, opposing flows, feedback, convergence and dependency groups.

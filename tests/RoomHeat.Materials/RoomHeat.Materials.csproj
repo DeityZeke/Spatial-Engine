@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Existing research visibility, private output. No new grant. -->
+    <AssemblyName>Spatial.Benchmarks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+  </ItemGroup>
+</Project>

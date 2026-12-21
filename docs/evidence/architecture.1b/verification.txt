@@ -1,0 +1,60 @@
+[before]
+Build FAILED.
+
+D:\MEGA\Godot Projects\Spatial Engine\fixtures\Scaling\HeatExperiment.cs(118,25): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\Spatial.Scaling.Sample.csproj]
+D:\MEGA\Godot Projects\Spatial Engine\fixtures\Scaling\PortAir.cs(142,25): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\Spatial.Scaling.Sample.csproj]
+D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\HeatChecks.cs(112,52): error CS0104: 'AirState' is an ambiguous reference between 'SpatialLab.Flow.AirState' and 'SpatialLab.Thermal.AirState' [D:\MEGA\Godot Projects\Spatial Engine\examples\Spatial.Scaling.Sample\Spatial.Scaling.Sample.csproj]
+    0 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:04.89
+[runtime]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.48
+[solution]
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.96
+[ordinary]
+PASS Independent cadence gives coherent held times, jumps, pause and refresh
+PASS Independent prepared consumers and exact particle strategies preserve complete state
+PASS Independent scenario scaling controls
+PASS Independent public readers observe coherent revisions during publication
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 637368 acquisitions, 5986 transitions
+PASS 6000 revisions, 630910 acquisitions, 5966 transitions
+PASS 6000 revisions, 648992 acquisitions, 5945 transitions
+PASS 6000 revisions, 626074 acquisitions, 5984 transitions
+Public integration passed on all three profiles.
+PASS independent binary
+PASS overlapping discovery, shared panel edit, held metadata and identity after reload
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+[full]
+END Next1 ok 0.180519
+END Objects1 ok 0.1312317
+END Carrier1 ok 0.1352439
+END Wind1 ok 0.2320002
+END Flow1 ok 0.2409805
+END Thermal1 ok 0.2496245
+END Smoke1 ok 0.2818399
+Verified summary.csv
+Verified workers.csv
+Verified pairs.csv
+Verified phases.csv
+Verified index.html
+Verified dashboard.json
+Verified latency.json
+Verified diagnostics.json
+Verified ownership.json
+Public integration passed on all three profiles.
+PASS independent binary
+PASS overlapping discovery, shared panel edit, held metadata and identity after reload
+13 observation groups passed
+Survey probe populations, timing, history and replay passed

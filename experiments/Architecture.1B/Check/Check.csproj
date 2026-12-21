@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Math.cs" />
+    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+    <ProjectReference Include="../../../src/Spatial.Flow/Spatial.Flow.csproj" />
+    <ProjectReference Include="../../../src/Spatial.Wind/Spatial.Wind.csproj" />
+    <ProjectReference Include="../../../src/Spatial.Observations/Spatial.Observations.csproj" />
+  </ItemGroup>
+</Project>

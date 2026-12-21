@@ -1,0 +1,11 @@
+case,thermalBytes,geometryRoots,nodeBytes,terminalBytes,heldManagedBytes,retired
+roots8,12416,1,24,16,14977,True
+extent128,12416,1,24,16,14977,True
+extent256,12416,1,24,16,14977,True
+extent536870912,12416,1,24,16,14977,True
+east,12416,1,24,16,14977,True
+west,12416,1,24,16,14977,True
+remote,12416,257,6168,2064,155089,True
+roots64,13312,2,48,16,19121,True
+roots256,26624,2,48,16,35225,True
+roots512,51200,2,48,16,57345,True

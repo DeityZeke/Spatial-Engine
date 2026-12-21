@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Spatial.Benchmarks</AssemblyName>
+    <StartupObject Condition="'$(Confirm)'=='true'">Confirmation</StartupObject>
+    <StartupObject Condition="'$(Retention)'=='true'">Retention</StartupObject>
+    <Control Condition="'$(Control)'==''">$(MSBuildThisFileDirectory)../../../ar1d1-control</Control>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Confirmation.cs" Condition="'$(Confirm)'!='true'" />
+    <Compile Remove="Retention.cs" Condition="'$(Retention)'!='true'" />
+    <!-- Only the experimental lanes use the pinned generated pilot. Stock.cs
+         is a driver against real Thermal types. Never copy the installed solver. -->
+    <Compile Include="$(Control)/artifacts/ar1c/build/*.cs" />
+    <Compile Include="../Architecture.1C/*.cs" Exclude="../Architecture.1C/Cases.cs" />
+    <Compile Include="../Architecture.1B/Math.cs" />
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+  </ItemGroup>
+</Project>

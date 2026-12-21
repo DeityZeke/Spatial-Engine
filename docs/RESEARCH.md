@@ -1,5 +1,7 @@
 # Research index
 
+**Architecture Review.1B** · [Decision](Architecture-Review.1B.md) · [Mathematics](Architecture-Review.1B-mathematics.md) · [Implementation inventory](Architecture-Review.1B-assemblies.md) · [Costs](Architecture-Review.1B-performance.md). 1A accepted and stock build restored. 1B for review, with 1C proposed.
+
 **Environmental Dynamics · ED.0** · [Independent island](ED.0.md) · [Atmospheric replay](evidence/ed.0/island.html) · [Costs](ED.0-performance.md) · [Frozen plan](ED.0-plan.md) · [Provisional ED.1–5](../PROJECT_MEMORY/FUTURE_RESEARCH.md#environmental-dynamics). For review. Coastal circulation survived controls. Cloud and rain remain sensitive to the atmospheric model.
 
 **Architecture Review.1A** · [Engine map and priorities](Architecture-Review.1A.md) · [Compatibility, execution and build limits](Architecture-Review.1A-contracts.md) · [Provisional sequence](../PROJECT_MEMORY/FUTURE_RESEARCH.md#architecture-review). Independent of Windward gameplay.

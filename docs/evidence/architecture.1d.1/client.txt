@@ -1,0 +1,7 @@
+134 cells, 3 steps, 1542000 J, input 20, imported 0, exported 3020, residual 0
+Spatial.Benchmarks, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Spatial.Thermal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+93320C406E0B00440AC294055DE43970B030B1E9DB0C86A6A71328BE7618832B Spatial.Benchmarks.dll
+E7B09C6DD74444C5E6EB79149EC60541C94AD3C3643248F1983AC28E8D930DA4 Spatial.Core.dll
+056C60C5800B0C7B002CC89ACDC5A46364660BE447203D883359B18110FDB8C5 Spatial.Thermal.dll

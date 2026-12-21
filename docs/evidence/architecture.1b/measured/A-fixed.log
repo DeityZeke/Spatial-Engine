@@ -1,0 +1,61 @@
+cold 10.3944 ms load, 52.0462 ms use, 30064 B, answer 2
+module Spatial.Core 28 public
+module Spatial.Core.Next 21 public
+.NET 11.0.1, X64, 16 logical, serverGC=False, latency=Interactive
+DOTNET_TieredCompilation=0
+DOTNET_TieredPGO=0
+DOTNET_ReadyToRun=0
+DOTNET_JitDisasm=Hot:StaticCalls Hot:Identity Hot:Copy Hot:Shared Hot:Native Hot:Rebuild Hot:Checked Driver:Scan
+DOTNET_TC_QuickJitForLoops=default
+COMPlus_TieredCompilation=default
+COMPlus_TieredPGO=default
+COMPlus_ReadyToRun=default
+COMPlus_JitDisasm=default
+COMPlus_TC_QuickJitForLoops=default
+fixture near setupMs=9.969 buildB=136672 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture shuffle setupMs=1.272 buildB=136464 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture half setupMs=0.446 buildB=136464 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture wide setupMs=0.440 buildB=136464 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture more setupMs=3.364 buildB=3635296 regions=4112 directory=199424 payload=8054 gaps=0 groups=256
+fixture plus setupMs=0.448 buildB=136488 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture minus setupMs=0.426 buildB=136464 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture limit setupMs=0.415 buildB=136488 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture limitMinus setupMs=0.408 buildB=136488 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture edge setupMs=0.416 buildB=136488 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+fixture edit setupMs=0.423 buildB=136464 regions=16 directory=2816 payload=8054 gaps=0 groups=256
+verified Key 18446744073208711616
+verified NativeValue 18446744073707550832
+verified Copy 18446744073707550832
+verified Shared 18446744073707550832
+verified Native 9637130728388417440
+verified Shuffle 9637130728388417440
+verified Rebuild 9637130728388417440
+verified Checked 9637130728388417440
+verified Core 14437378725806439802
+verified CoreChecked 14437378725806439802
+verified Offset 14160779991075258368
+verified Reorder 9637130728388417440
+verified Prepared 9637130728388417440
+verified NextPoints 14437378725806439802
+verified Native256 14437378725806439802
+verified Converted 9637130728388417440
+verified PreScale 9637130728388417440
+verified PerPoint 9637130728388417440
+verified HalfPitch 9637130728388417440
+verified Extent1 9637130728388417440
+verified Extent1024 9637130728388417440
+verified Resident 9637130728388417440
+verified RemotePlus 9637130728388417440
+verified RemoteMinus 9637130728388417440
+verified Limit 9637130728388417440
+verified LimitMinus 9637130728388417440
+verified OffsetFar 14160779991075258368
+verified Ref 9637130728388417440
+verified Lookup 9637130728388417440
+verified Swap 9637130728388417440
+verified MM256 18446744071612399616
+verified Wide256 18446744071612399616
+verified Prepare 9224501795791634985
+verified PreparedAll 9637130728388417440
+verified TwoEdits 827517383067283248
+13942751868106127592

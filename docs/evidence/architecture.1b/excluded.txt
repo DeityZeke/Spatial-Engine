@@ -1,0 +1,9 @@
+60f3996 plus uncommitted probe. Excluded configuration. No timed campaign.
+  Spatial.Core.Next -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core.Next\bin\Debug\net11.0\Spatial.Core.Next.dll
+  Spatial.Core -> D:\MEGA\Godot Projects\Spatial Engine\src\Spatial.Core\bin\Debug\net11.0\Spatial.Core.dll
+"Variant","Client","ClosureB","DllB","Modules"
+"A","CoreClient","401025","399872","CoreClient.dll=5120 Spatial.Core.dll=394752"
+"A","NextClient","52373","51200","NextClient.dll=5120 Spatial.Core.Next.dll=46080"
+"A","BothClient","447474","445952","BothClient.dll=5120 Spatial.Core.dll=394752 Spatial.Core.Next.dll=46080"
+"A","MathClient","12030","11264","MathClient.dll=11264"
+"A","Probe","472035","470528","Probe.dll=29696 Spatial.Core.dll=394752 Spatial.Core.Next.dll=46080"

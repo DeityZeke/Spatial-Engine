@@ -82,6 +82,10 @@ internal sealed partial class RoomHeat
         if(r.Occupancy==RegionOccupancy.Full) return ulong.MaxValue;
         if(r.Occupancy==RegionOccupancy.Empty) return 0;
         if(r.Occupancy!=RegionOccupancy.Mixed) throw new InvalidOperationException("Unknown block");
+#if !LOCAL_LAYOUTS
+        // Historical generated adapters and Lean require the point path.
+        if(view.SupportsRegionalCells) return CopyMixed(view,o);
+#endif
         ulong mask=0;
         for(int i=0;i<64;i++)
         {
@@ -92,6 +96,26 @@ internal sealed partial class RoomHeat
         }
         return mask;
     }
+
+#if !LOCAL_LAYOUTS
+    // Keep the 64-coordinate buffer off the homogeneous and fallback paths.
+    static ulong CopyMixed(OccupancyView view,GridPoint origin)
+    {
+        var lattice=view.Lattice;
+        var region=lattice.ResolveFinest(origin,lattice.MaxDepth-2);
+        Span<GridPoint> cells=stackalloc GridPoint[64];
+        var copy=view.CopyOccupied(region,cells);
+        if(!copy.IsExact) throw new InvalidOperationException("Unknown material");
+        ulong mask=0;
+        foreach(var cell in cells[..copy.Written])
+        {
+            long x=cell.X-origin.X,y=cell.Y-origin.Y,z=cell.Z-origin.Z;
+            if((ulong)(x|y|z)>3) throw new InvalidOperationException("Outside material block");
+            mask|=1UL<<(int)(x+4*y+16*z);
+        }
+        return mask;
+    }
+#endif
 
     void AddRoot(RoomPoint p,ulong mask)
     {

@@ -113,6 +113,8 @@ The left map colors actual heat volumes. Teal fill at right means activity in th
 
 [Results and captures](Sandbox.5C.md) · [Frozen protocol](Sandbox.5C-plan.md)
 
+The internal RoomHeat experiments use one-metre occupancy and aligned 4 m roots. [Architecture Review.1D.1](Architecture-Review.1D.1.md) reads mixed roots through a bounded regional copy where supported. Lean keeps 64 point reads per mixed root. Classes counts classifications and Reads counts individual point reads only. A zero point count can include regional work. Unavailable coverage rejects replacement before material changes. Supply airflow tied to the accepted geometry publication after replacement.
+
 ### Inspect thermal connections
 
 Use the bottom row of **Heater room**. **L0** rebuilds every contact. **L1** retains unaffected connections. **L2** also reuses eligible prediction and condensation decisions. **L3** creates an aligned halo only around current active heaters. Each selection resets the experiment. The original fixed, reactive and predictive buttons remain available. **Predictive** restores L0.
