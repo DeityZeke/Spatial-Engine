@@ -1,6 +1,8 @@
 # ED.0 · Regional cost and storage
 
-[Island results and reproduction](ED.0.md) · [Plan](ED.0-plan.md) · [Runs](evidence/ed.0/runs.csv) · [Worker 1](evidence/ed.0/worker1.csv) · [Worker 2](evidence/ed.0/worker2.csv) · [Worker 3](evidence/ed.0/worker3.csv) · [Timing source](../experiments/Environmental.Island/Costs.cs)
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
+[Island results and reproduction](ED.0.md) · [Plan](ED.0-plan.md) · [Runs](evidence/ed.0/runs.csv) · [Worker 1](evidence/ed.0/worker1.csv) · [Worker 2](evidence/ed.0/worker2.csv) · [Worker 3](evidence/ed.0/worker3.csv) · [Timing source](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Island/Costs.cs)
 
 **Measured 72 h in 19.649 s of solver wall time and 20.114 s with recording.** Logical solver storage was 1.207 MiB. This dense regional experiment fits its cost targets on one Ryzen 7 7800X3D, Windows, .NET 11.0.1, SDK 11.0.101, Release. The main uncertainty for a game is the cost of the fidelity actually required.
 

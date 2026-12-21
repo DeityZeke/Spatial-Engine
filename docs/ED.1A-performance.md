@@ -1,6 +1,8 @@
 # ED.1A · What makes the wet island slower?
 
-**The main cost is phase adjustment.** On the original grid an established dry hour of the moist simulation took 143 ms and a wet hour took 351 ms. Moisture work alone increased by 203 ms. Deep simulations also pay for smaller accepted steps and repeated pressure work. See the [fidelity findings](ED.1A.md), [plan](ED.1A-plan.md) and [reproduction instructions](../experiments/Environmental.IslandFidelity/README.md).
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
+**The main cost is phase adjustment.** On the original grid an established dry hour of the moist simulation took 143 ms and a wet hour took 351 ms. Moisture work alone increased by 203 ms. Deep simulations also pay for smaller accepted steps and repeated pressure work. See the [fidelity findings](ED.1A.md), [plan](ED.1A-plan.md) and [reproduction instructions](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.IslandFidelity/README.md).
 
 ## Continuous advancement
 
@@ -78,4 +80,4 @@ Calculated from wet median wall × game speed / 3600, no observers or rendering.
 
 One coarse region looks affordable for research on this machine. Even A at 60× normally performs five discrete updates per second. D can consume over 5 ms on a single update, and a catch-up burst could consume much of a frame. No measured multi-region, streaming, slower-device or Godot budget follows.
 
-[The original factor](../experiments/Environmental.Island/Lid.cs) removes one gauge column and stores N+1 doubles per remaining column. Each run asserts 8(N²−1)(N+1) bytes, 270,072 at 32 and 902,776 at 48. Calculated factor alone at 64, 128, 256, 512, 1024 is 2.03, 16.12, 128.50, 1026.00, 8199.99 MiB. Revisit an iterative or hierarchical solve before dense regional growth, particularly by 256 or multiple resident factors. EF.2D's room-scale hierarchy is precedent for matched residual and setup comparisons. Its operator, forcing and boundaries differ. No alternative pressure or storage implementation here.
+[The original factor](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Island/Lid.cs) removes one gauge column and stores N+1 doubles per remaining column. Each run asserts 8(N²−1)(N+1) bytes, 270,072 at 32 and 902,776 at 48. Calculated factor alone at 64, 128, 256, 512, 1024 is 2.03, 16.12, 128.50, 1026.00, 8199.99 MiB. Revisit an iterative or hierarchical solve before dense regional growth, particularly by 256 or multiple resident factors. EF.2D's room-scale hierarchy is precedent for matched residual and setup comparisons. Its operator, forcing and boundaries differ. No alternative pressure or storage implementation here.

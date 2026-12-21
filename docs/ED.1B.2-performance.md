@@ -1,6 +1,8 @@
 # ED.1B.2 · What did the additional spreading cost?
 
-[Physical findings](ED.1B.2.md) · [Reproduce](../experiments/Environmental.Mixing/README.md) · [Worker medians](evidence/ed.1b.2/timing/medians.csv)
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
+[Physical findings](ED.1B.2.md) · [Reproduce](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Mixing/README.md) · [Worker medians](evidence/ed.1b.2/timing/medians.csv)
 
 **On the ordinary C pulse, explicit thermal mixing added 7.40 ms per simulated hour. Momentum mixing added 12.04 ms. Both together added 18.89 ms (+69%).** M1 was sufficient for the ordinary paired width screen. M3 changed the return flow, spreading and decay. The additional cost buys a different response.
 

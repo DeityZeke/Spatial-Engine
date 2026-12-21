@@ -1,8 +1,10 @@
 # Environmental Dynamics.1A · Does the island outgrow its ceiling?
 
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
 **Implemented for independent review.** At the same terrain and vertical spacing, adding 1,800 m of atmosphere moved the suspended cloud centre up 1,777 m. Gross formation moved up 1,299 m. The original island ran for 30 days without a reset, developed a recurring nighttime offshore wind and still accumulated both heat and vapour. No tested grid establishes a credible cloud height or a sustainable climate.
 
-[Open the offline comparison](evidence/ed.1a/island.html) · [Frozen plan](ED.1A-plan.md) · [Performance](ED.1A-performance.md) · [Source and reproduction](../experiments/Environmental.IslandFidelity/README.md) · [All numerical evidence](evidence/ed.1a/)
+[Open the offline comparison](evidence/ed.1a/island.html) · [Frozen plan](ED.1A-plan.md) · [Performance](ED.1A-performance.md) · [Source and reproduction](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.IslandFidelity/README.md) · [All numerical evidence](evidence/ed.1a/)
 
 ![Same terrain and elapsed hour, different numerical ceilings](evidence/ed.1a/ceiling.jpg)
 
@@ -19,7 +21,7 @@ Started at main c5a0135 on environmental-dynamics-1a. [ED.0](ED.0.md) remains an
 
 ## What moved with the lid?
 
-Use a 24 km square, 32² columns at 750 m, initially calm at 06:00, nominal 12 s, no prescribed wind. Initial humidity is 76% of local liquid saturation. Fixed elevations rounded to 300 m, maximum 900 m. B and D subdivide identical physical terrain. C and D extend matching lower meshes, air and surface states upward. Added air also adds water and changes the depth constraint. Rain conversion still uses 1800 **seconds**. The original closed sides, terrain and impermeable top remain. [Run definitions](../experiments/Environmental.IslandFidelity/Run.cs) give all options.
+Use a 24 km square, 32² columns at 750 m, initially calm at 06:00, nominal 12 s, no prescribed wind. Initial humidity is 76% of local liquid saturation. Fixed elevations rounded to 300 m, maximum 900 m. B and D subdivide identical physical terrain. C and D extend matching lower meshes, air and surface states upward. Added air also adds water and changes the depth constraint. Rain conversion still uses 1800 **seconds**. The original closed sides, terrain and impermeable top remain. [Run definitions](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.IslandFidelity/Run.cs) give all options.
 
 [Hours 1–72](evidence/ed.1a/summary.csv). Shares are sums of hourly suspended mass divided by total mass-hours, with fractional layer overlap for bands. Altitudes in metres are mass-weighted layer centres, paired as ASL / AGL. Formation uses integrated positive phase change before recycling. Peak formation is the centre of the largest cumulative source layer.
 

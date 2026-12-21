@@ -1,12 +1,14 @@
 # ED.1B.1 · Cost of independently advancing vertical momentum
 
-[Results](ED.1B.1.md) · [Frozen limits](ED.1B.1-plan.md) · [Reproduction](../experiments/Environmental.VerticalMomentum/README.md) · [All comparisons](evidence/ed.1b.1/timing/cost.csv) · [Per-process medians](evidence/ed.1b.1/timing/medians.csv)
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
+[Results](ED.1B.1.md) · [Frozen limits](ED.1B.1-plan.md) · [Reproduction](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.VerticalMomentum/README.md) · [All comparisons](evidence/ed.1b.1/timing/cost.csv) · [Per-process medians](evidence/ed.1b.1/timing/medians.csv)
 
 In the default pulse, the projected section C added **9.40 ms per simulated hour (+51%)** over hydrostatic section B. Halving both pitches raised that premium to **62.70 ms/h (+85%)**. The extra pressure factor alone occupies almost as much space as B at default resolution. These results describe two scalar dry sections. Neither the original 3D coast nor a game update is priced by these ratios.
 
 ## Timing boundary
 
-Windows x64, Ryzen 7 7800X3D, SDK 11.0.101, .NET 11.0.1 Release, workstation GC, Interactive, 10 MHz clock, 2 GiB managed limit. [Timing harness](../experiments/Environmental.VerticalMomentum/Timing.cs) at 517d6ec. The later gross heat correction changes traced accounting and expands diagnostic fields. Ordinary loops have tracing disabled. Timings belong to the earlier revision. State replay confirmed the correction did not change advancement.
+Windows x64, Ryzen 7 7800X3D, SDK 11.0.101, .NET 11.0.1 Release, workstation GC, Interactive, 10 MHz clock, 2 GiB managed limit. [Timing harness](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.VerticalMomentum/Timing.cs) at 517d6ec. The later gross heat correction changes traced accounting and expands diagnostic fields. Ordinary loops have tracing disabled. Timings belong to the earlier revision. State replay confirmed the correction did not change advancement.
 
 [Worker 1](evidence/ed.1b.1/timing/worker1.csv), [2](evidence/ed.1b.1/timing/worker2.csv) and [3](evidence/ed.1b.1/timing/worker3.csv) used runtime defaults for tiering, PGO and ReadyToRun. [Worker 4](evidence/ed.1b.1/timing/worker4.csv) disabled all three as a diagnostic. No processor affinity. Sequential processes, normal, reversed, rotated seven positions and rotated reversed. Each ran 24 cases once for first use, once for warmup and three times with fresh state and alternating order. Results below take each worker's median then the median of the three ordinary workers by metric. Ratios in cost.csv use paired workers. All twelve C/B comparisons clear the frozen 5% direction and 1.15 spread rules.
 

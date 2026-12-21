@@ -1,8 +1,10 @@
 # ED.1B.3 · Thermal transport, atmospheric confinement and coastal instability
 
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
 **Ready for independent review.** Proceed to a bounded dry three-dimensional comparison after review. Use T2 with explicit mixing as a candidate and T0 for continuity. Preserve T1 as a stratification control. Confidence is highest in heat accounting, ordinary bulk transport and the direction of the mixing response. Neutral speed, coastal cell locations and detailed tracer dispersion remain unreliable.
 
-[Open the offline comparison](evidence/ed.1b.3/transport.html) · [Plan](ED.1B.3-plan.md) · [Costs](ED.1B.3-performance.md) · [Reproduce and read the data](../experiments/Environmental.Transport/README.md) · [Research memory](../PROJECT_MEMORY/ENVIRONMENTAL_DYNAMICS.md)
+[Open the offline comparison](evidence/ed.1b.3/transport.html) · [Plan](ED.1B.3-plan.md) · [Costs](ED.1B.3-performance.md) · [Reproduce and read the data](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Transport/README.md) · [Research memory](../PROJECT_MEMORY/ENVIRONMENTAL_DYNAMICS.md)
 
 ![Recorded 1800 s section, donor and limited transport](evidence/ed.1b.3/transport.jpg)
 
@@ -41,7 +43,7 @@ All rates kW/m averaged over 7200 s, upward positive. The final column is a diag
 
 ## B · Prescribed transport and coupled state
 
-[Flux implementation](../experiments/Environmental.Transport/Flux.cs). All methods use paired conservative exchanges on the same projected velocities within a step. T1 adds the signed half-cell reference difference to vertical donor samples. T2 reconstructs the full scalar in both directions with a monotonized central slope, a Courant-dependent predictor and zero slope on incomplete stencils. Both start with first-order donor, budget positive and negative proposed changes per cell, then apply the more restrictive of the two neighbor allowances to each common correction. This protects the previous stencil range for the solenoidal advection substep. Heating and subsequent anomaly mixing have separate budgets. Closed faces carry zero. These limits do not establish second-order accuracy for arbitrary multidimensional flow.
+[Flux implementation](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Transport/Flux.cs). All methods use paired conservative exchanges on the same projected velocities within a step. T1 adds the signed half-cell reference difference to vertical donor samples. T2 reconstructs the full scalar in both directions with a monotonized central slope, a Courant-dependent predictor and zero slope on incomplete stencils. Both start with first-order donor, budget positive and negative proposed changes per cell, then apply the more restrictive of the two neighbor allowances to each common correction. This protects the previous stencil range for the solenoidal advection substep. Heating and subsequent anomaly mixing have separate budgets. Closed faces carry zero. These limits do not establish second-order accuracy for arbitrary multidimensional flow.
 
 ### Published reversal
 
@@ -147,6 +149,6 @@ At 25, ordinary thermal-only transported +13.73 kW/m while momentum-only gave �
 
 ### Experimental reuse
 
-VerticalMomentum and Mixing duplicate the enclosing time step and portions of the numerical state. They remain executable historical controls. [Transport](../experiments/Environmental.Transport/Transport.csproj) links pressure, measurements, tests and widths. [Compose.ps1](../experiments/Environmental.Transport/Compose.ps1) reads hash-pinned Mixing sources and generates a build-only section with narrowly scoped hooks for coefficient, correction, lower-plane accounting, fixed-footprint forcing and memory. This avoids a third maintained solver copy. It costs a PowerShell build step and a source review if either historical hash changes. The independent reference assembly has no hooks.
+VerticalMomentum and Mixing duplicate the enclosing time step and portions of the numerical state. They remain executable historical controls. [Transport](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Transport/Transport.csproj) links pressure, measurements, tests and widths. [Compose.ps1](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Transport/Compose.ps1) reads hash-pinned Mixing sources and generates a build-only section with narrowly scoped hooks for coefficient, correction, lower-plane accounting, fixed-footprint forcing and memory. This avoids a third maintained solver copy. It costs a PowerShell build step and a source review if either historical hash changes. The independent reference assembly has no hooks.
 
 When a second living consumer needs the same operation, evaluate internal Environmental.Dynamics code for state layouts and open-face geometry, paired fluxes, limits, explicit mixing, momentum and buoyancy increments, boundary operators, projection residuals and conservative ledgers. Keep forcing, dimensions, pressure factorization and replay policy replaceable. Geometry, volume conventions, temporal stage order and accepted velocities must remain explicit dependencies. Never split a coupled advance into independently timed providers without reproducing the coupled reference. Preserve frozen controls, compare disablement storage and timing, then consider public extraction separately. No supported library was created.

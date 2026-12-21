@@ -1,6 +1,8 @@
 # ED.1B.3 · Cost of reducing thermal transport error
 
-[Findings](ED.1B.3.md) · [Reproduction](../experiments/Environmental.Transport/README.md) · [Worker medians](evidence/ed.1b.3/timing/medians.csv) · [Activity](evidence/ed.1b.3/timing/activity.csv)
+Historical source paths below use the [recovered experiment tree](../archive/Environmental.3A/README.md).
+
+[Findings](ED.1B.3.md) · [Reproduction](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Transport/README.md) · [Worker medians](evidence/ed.1b.3/timing/medians.csv) · [Activity](evidence/ed.1b.3/timing/activity.csv)
 
 **T2 M3 took 60.76 ms per simulated hour on the 768-cell section.** That is an additional 15.49 ms/h or 34% over the current donor. It adds 24,576 B of scratch and incurred no recurring step allocation. At the same mixing and pitch T1 took 55.14 ms/h. Neither replaces the cheap historical control universally.
 
