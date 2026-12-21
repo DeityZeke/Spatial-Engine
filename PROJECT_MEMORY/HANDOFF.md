@@ -2,6 +2,8 @@
 
 **Git workflow** · Make all changes and commits directly on local `main` in the primary checkout. Do not create branches. Nathan handles pushing and syncing manually.
 
+21 December 2026 · **[ED.1B.3B ready for independent review](../docs/ED.1B.3B.md)** from f9c155b. ED.1B.3A accepted. Start from the [implementation map](ENVIRONMENTAL_ARCHITECTURE.md) and [current build](../experiments/Environmental.Dynamics/README.md). Recover the five retired research trees only in isolation. Numerical replay matched. Keep the isolated pressure timing qualification. No supported migration or follow-on development authorized.
+
 20 December 2026 · **[Architecture Review.1D.2A](../docs/Architecture-Review.1D.2A.md) ready for independent review.** Began on integrated main 27fb83c. Frozen plan 8924497, permanent strict regressions 83ab83e, isolated supported correction 4d00a83, [owner direction](ENGINE_DIRECTION.md) fbb60d5 and evidence 226dbe6. Floor stationary coordinates in world space before shifting or translating. The historical strict failure below is superseded for current source. Both historical DLL replays failed as expected, both corrected runs and full verification passed. [Timing](../docs/Architecture-Review.1D.2A-performance.md) remains inconclusive for most rays. Recommend [1D.3A](FUTURE_RESEARCH.md#architecture-review) inventory next, pending authorization. Preserve independent ED and playable-world status.
 
 Local `main` includes Architecture Review.1D.2 through 3343f1d and ED.1B.2 through 85f03d4. Both sets of findings retain their documented limitations.

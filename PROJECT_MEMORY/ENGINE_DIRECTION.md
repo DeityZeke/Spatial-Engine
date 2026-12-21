@@ -2,6 +2,8 @@
 
 Owner direction · 20 December 2026. This is the long-term purpose of the [design reference](../SPATIALLAB_DESIGN_REFERENCE.md). See the [handoff](HANDOFF.md) for what is implemented and the [roadmap](FUTURE_RESEARCH.md#architecture-review) for proposed work. No migration or retirement follows from this direction alone.
 
+21 December 2026 · Keep the active workspace focused on current implementations, real consumers, necessary tools and live comparisons. Preserve findings and independently reproducible controls. Retire a superseded copy once its dependencies, verification and recovery are secure. Change one mechanism inside its living owner where possible. Keep specialized alternatives when their semantics or demonstrated costs warrant them. See the [environmental implementation map](ENVIRONMENTAL_ARCHITECTURE.md).
+
 ## The foundation
 
 Aim for **one coherent ordinary spatial engine**. It should serve Windward's continuous coordinates, irregular modular construction and independently simulated regions, a destructible voxel application, block construction and simulation, sparse large worlds, small dense simulations and possible non-game consumers. Each application owns its gameplay, world rules and presentation. Spatial queries must work without environmental simulation.
