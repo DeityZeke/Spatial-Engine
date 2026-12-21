@@ -4,7 +4,9 @@
 
 ## Current handoff
 
-[ED.1B.3B.1](../docs/ED.1B.3B.1.md) for review. Physical section restore begins a new accounting interval. Frames use the simulated terrain and half-open support. WindAxes defines one explicit Y-up convention. Compare with valid historical evidence and recover useful primitives in isolation under the [experiment method](../SpatialLab-Experiment-Method.md).
+[ED.1B.3C](../docs/ED.1B.3C.md) ready for review from 586846b. [Inspect the replay](../docs/evidence/ed.1b.3c/replay.html). Keep one optional inventory per substance on fixed closed support. A caller supplies the motion schedule. Test both air and system totals and retain physical consumption state through rollback. Bare Scalar remains cheaper, especially T0. No supported capability promotion.
+
+[ED.1B.3B.1](../docs/ED.1B.3B.1.md) independently reviewed. Physical section restore begins a new accounting interval. Frames use the simulated terrain and half-open support. WindAxes defines one explicit Y-up convention. Compare with valid historical evidence and recover useful primitives in isolation under the [experiment method](../SpatialLab-Experiment-Method.md).
 
 [ED.1B.3B](../docs/ED.1B.3B.md) accepted with qualifications from f9c155b. [Implementation map](ENVIRONMENTAL_ARCHITECTURE.md) · [Current code and verification](../experiments/Environmental.Dynamics/README.md) · [Recovery](../archive/Environmental.3A/README.md). Use the same living implementation for future numerical changes. Independent prescribed T0/T1/T2 scalars, pressure correction, mixing, exchange and constant/procedural wind are available internally. The five predecessor ED trees have left active development. All historical checks matched. Isolated projection cost remains sensitive to runtime settings. The standalone transport gain assumes 160 updates per movement. Measure replacement frequency for dynamic wind. The cleanup covered five ED predecessors only. Other Foundation studies and supported libraries remain independently owned.
 
@@ -50,7 +52,7 @@
 
 ## Provisional sequence
 
-The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.3B.1. ED.1B.4 remains the umbrella for 4A–4D and inserts a dry comparison before the existing ED.1C sequence. Local.0 runs on an independent research timetable once separately authorized.
+The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.3C. ED.1B.4 remains the umbrella for 4A–4D and inserts a dry comparison before the existing ED.1C sequence. Local.0 runs on an independent research timetable once separately authorized.
 
 | Stage | Question |
 |---|---|
@@ -61,8 +63,8 @@ The owner may consolidate, reorder or reject any proposed stage on evidence. Imp
 | ED.1B.3 | Thermal transport, atmospheric confinement and coastal instability, accepted with qualifications |
 | ED.1B.3A | Historical capsule, numerical consolidation and optional Next pilot, accepted |
 | ED.1B.3B | Reusable mechanisms, first migration and retirement of five predecessors, accepted |
-| ED.1B.3B.1 | Restore accounting, observation boundaries and wind axes, for review |
-| ED.1B.3C | Proposed independent quantity owners. Compare a single prescribed passive inventory with smoke and another substance sharing motion across a wall and enclosed cavity. Separate methods, generation rates, removal and collection, conservation, retained observations and history. Add a quantity without transport edits. |
+| ED.1B.3B.1 | Restore accounting, observation boundaries and wind axes, reviewed |
+| ED.1B.3C | Independent quantity owners, finite release, collection, loss, retention and restore, for review. |
 | ED.1B.3D | Proposed selectable capability combinations. Evaluate material heat, rooms, layers, networks, low-cost velocity and observations by need. |
 | ED.1B.4A | Proposed 3D pressure feasibility. Small direct control, matrix-free preconditioned conjugate gradient, previous-solution initialization and alternatives informed by EF pressure evidence |
 | ED.1B.4B | Proposed extruded dry section preserving invariant pulse and coastline trajectories |
@@ -93,6 +95,18 @@ Prescribe a simple controllable exterior atmosphere while a workshop evolves its
 ## Environmental history and geography
 
 Preserve accelerated climate history as future world-generation research alongside ED.1C and ED.5. Investigate precipitation distribution, runoff, drainage, streams, lakes, persistent groundwater, vegetation and ecological conditions across biomes. Require robustness to grid alignment, domain boundaries, timestep, ordering and seeds before permanent geography depends on simulated patterns.
+
+## Future environmental hazards
+
+Proposals for continuous modular and destructible voxel worlds. Start with controllable inputs and independent inventories. At matched gameplay budgets measure causal response, player-visible timing, numerical error, memory and tail cost. Use inspectable replays. None of these phenomena is established by the present closed transport example.
+
+| Question and prerequisites | Control and falsification |
+|---|---|
+| Dust storms and agricultural shelterbelts need near-ground wind, soil thresholds, finite pickup, porosity and interception. | Compare open plain, solid wall, sparse trees, dense porous belt and gaps at matched inflow. Toggle aerodynamic shelter and interception independently. Plot near-ground speed, threshold duration, crop exposure, deposition and recovery versus tree heights. Rotate wind and probe accelerated edges. Check whether benefits merely move damage elsewhere. |
+| Snowfall and blizzards need precipitation forcing, surface inventory, drifting, resuspension, deposition and thermal phase accounting. | Compare snowfall alone, wind-only redistribution and coupled freeze/melt under open and sheltered conditions. Balance water equivalent in air, ground and boundary transfers. Distinguish visibility from physical accumulation. |
+| Firestorms need fuel, oxygen, energy and material ledgers with independent vertical momentum. | Hold initial wind and release fixed. Compare passive smoke, imposed heating and coupled feedback. Measure inflow, ascent, spread, consumption and closure with feedback disabled and enabled. |
+| Tornadoes and hurricane-force winds need repeatable prescribed vortex and extreme fields, attachment and debris models. | Compare equal-speed straight wind against rotation. Map structural loads, failure timing, sheltered pockets, debris trajectories and particle leakage. Prescribing a vortex cannot validate spontaneous formation. |
+| A translating hurricane approximation needs regional position and time, eye, eyewall, radial wind profile, rain bands and local shelter. | Compare stationary, translating and uniform controls. Test eye calm, peak radius, rain arrival, local acceleration and cost. Self-development is a separate hypothesis requiring regional extent, rotation, moist dynamics and ocean energy exchange beyond the island solver. |
 
 ## The Storm and the Hearth
 

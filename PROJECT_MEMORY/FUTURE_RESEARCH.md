@@ -13,8 +13,8 @@ Independent game-oriented research. The owner wants causal realism, with the num
 | ED.1B.3 | [Thermal transport and confinement](../docs/ED.1B.3.md), accepted with qualifications. |
 | ED.1B.3A | Accepted historical archive, consolidation and optional Next geometry. |
 | ED.1B.3B | [Current foundation](ENVIRONMENTAL_ARCHITECTURE.md) accepted with qualifications. Reusable numerics, analytical wind migration and workspace cleanup. |
-| ED.1B.3B.1 | [Physical restart, observation boundaries and axis conventions](../docs/ED.1B.3B.1.md) for review. |
-| ED.1B.3C | Proposed single and multiple independently owned quantities with explicit sources, sinks and accounting. |
+| ED.1B.3B.1 | [Physical restart, observation boundaries and axis conventions](../docs/ED.1B.3B.1.md) independently reviewed. |
+| ED.1B.3C | [Independent inventories and collection](../docs/ED.1B.3C.md) for review. [Future dust, snow, fire and extreme weather controls](ENVIRONMENTAL_DYNAMICS.md#future-environmental-hazards) remain separate. |
 | ED.1B.3D | Proposed selectable capability combinations. Reassess material heat, room and layer models, networks, lightweight velocity and observations independently. |
 | ED.1B.4A–D | Proposed 3D pressure feasibility, extruded dry verification, controlled phenomena and mixing, then the bounded island. |
 | ED.Local.0 | Proposed parallel prescribed exterior workshop with arbitrary interior support, heat, airflow and smoke once the necessary foundation exists. |

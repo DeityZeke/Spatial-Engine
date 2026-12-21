@@ -4,6 +4,8 @@ Develop environmental numerics here. This internal assembly is independent of oc
 
 ## Current development
 
+[Independent inventory example](../../examples/Environmental.Dynamics.Sample/InventoryDemo.cs) · [3C decisions and reproduction](../../docs/ED.1B.3C.md) · [Offline replay](../../docs/evidence/ed.1b.3c/replay.html). Call Advance with one motion per accepted interval. Use Publish for held observations and Load with the same plan for physical rollback. Preserve the caller-owned future movement schedule. No inventory is required by bare Scalar.
+
 Use Windows PowerShell and SDK 11.0.101 at the repository root. Choose fresh disposable output folders.
 
 ~~~powershell
