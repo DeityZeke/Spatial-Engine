@@ -1,0 +1,62 @@
+﻿Development reproduction and verification excerpts
+First deterministic run failed seed=27 step=3 time=1.5 ArithmeticException unrepresentable transfer (Inventory.Exchange). Fixed before 25f3dec. Same seeds rerun.
+Exported 43 current files
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+Dynamics imports System.Runtime, System.Collections, System.Numerics.Vectors, System.Memory, System.Linq
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS live restart and rollback, uniform interval 1200 J/m², residual 8.4128E-12, B/C physical and accounting continuity
+PASS 1404 section and island axis probes, exact and adjacent faces, nonfinite inputs and translated origins
+PASS held terrain support across three ridge offsets, direct and supplied
+PASS wind axes, signed basis, translated double position and observed velocity
+PASS pulse 2 g, five schedules, pre/mid saves, delayed input, cancellation, retirement and slow consumption
+PASS 3 g donor, 5 g demand, 1 g captured, 2 g retained. Priority, exhaustion, failure after staged debit and retry
+PASS unseen pollen, four motion intervals, four retained checkpoints and every continuation
+PASS 100 seeds x 100 steps. Worst mass 2.3092638912203256E-14 g, concentration 9.992007221626409E-16 g/m³, air 2.3092638912203256E-14 g, system 2.1316282072803006E-14 g, max interval roundoff 0 g
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+Smoke air 1.4229970258481177 g, captured 0.4, lost 0.6770029741518833. Dust air 1.6984204699897856, ground 0, deposited 7.801579530010218 g
+Dust cross x=9 m east 13.729314213069705, west 5.010319433793715, net 8.71899477927599, gross 18.739633646863417 g
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+<title>PASS 178 records</title>
+PASS 4104 exact WindSource observations
+PASS 1 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 2 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 4 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 8 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS T1 interleaved vs independent limiting
+PASS T2 interleaved vs independent limiting
+PASS pulse mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS independent flat and ridge projection, wall rejection
+PASS contracts
+archive/recovered equal files 1283 including 0 after EOL normalization
+manufactured.csv identical 127 lines including headers if present. Exclusions (zero based) 25 26
+results.csv identical 133 lines including headers if present. Exclusions (zero based) 32
+planes.csv identical 12133 lines including headers if present. Exclusions (zero based)
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+regions.csv identical 9115 lines including headers if present. Exclusions (zero based)
+restricted.csv identical 11905 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency
+PASS sections 132 rows equal 3A trajectories and hashes
+PASS islands 80 rows equal 3A trajectories and hashes
+ordinary exit 0
+full exit 0
+Geometric and transcript failures 0
+2271 rows / 6813 workers x cases / 4068 pairs / 0 failed runs
+Public integration passed on all three profiles.
+PASS independent binary
+13 observation groups passed
+Survey probe populations, timing, history and replay passed

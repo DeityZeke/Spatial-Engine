@@ -1,0 +1,8 @@
+CPU=AMD Ryzen 7 7800X3D 8-Core Processor
+DOTNET_GCHeapHardLimit=80000000
+DOTNET_ReadyToRun=0
+DOTNET_TieredCompilation=0
+DOTNET_TieredPGO=0
+Microsoft Windows NT 10.0.19045.0 11.0.1 server=False latency=Interactive limit=2147483648
+peakWorkingSet=33738752 totalAlloc=3130952
+worker 4 seconds 1.3817013 otherCores 1.26655450060009
