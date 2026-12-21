@@ -1,6 +1,7 @@
 record Case(string Id,string Kind="pulse",double Dx=375,double Dz=150,int Lid=1800,int Width=24000,
     double Dt=6,double Slope=3,int Hours=2,int Patch=1500,double Flux=200,bool Single=false,
-    bool Sponge=false,bool Lift=true,bool Mirror=false,long Origin=0,long Extent=24000)
+    bool Sponge=false,bool Lift=true,bool Mirror=false,long Origin=0,long Extent=24000,
+    double Offset=0,int Mode=0,double Seed=0)
 {
     public bool Solar=>Kind=="solar";
     public bool Coast=>Kind is "coast" or "ridge" or "solar";
@@ -55,7 +56,7 @@ sealed partial class Slice
         tu=new double[N];tw=new double[N];delta=new double[N];head=new double[N];phi=new double[N];
         for(int x=0;x<X;x++)
         {
-            double r=Local(x);
+            double r=Local(x)-s.Offset;
             int k=s.Kind=="ridge"?(int)Round(Max(0,600*(1-Abs(r-3000)/1500))/Dz,MidpointRounding.AwayFromZero):0;
             Floor[x]=k;Active+=Z-k;
             Ground[x]=Ref;
@@ -63,6 +64,7 @@ sealed partial class Slice
                 s.Kind=="uniform"?s.Flux:s.Flux*Max(0,Min(r+Dx/2,s.Patch*.5)-Max(r-Dx/2,-s.Patch*.5))/Dx;
             for(int z=k;z<Z;z++)T[x*Z+z]=Base(z);
         }
+        if(s.Seed!=0)T[(X/2+(s.Seed<0?-2:1))*Z]+=Abs(s.Seed);
         long t=GetTimestamp();
         if(vertical)factor=new(this);
         Setup=GetTimestamp()-t;

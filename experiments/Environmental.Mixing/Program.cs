@@ -9,6 +9,7 @@ static partial class Program
         switch(args[0])
         {
             case "control": Test(); Compare(); break;
+            case "run": Run(args[1],args[2]=="mixed"); break;
             default: throw new ArgumentException();
         }
     }

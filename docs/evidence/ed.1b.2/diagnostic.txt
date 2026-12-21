@@ -1,0 +1,1 @@
+Pre-trajectory manufactured [0,1,-2,1,0] expected 1, actual 2/3. Correct signed half crossing is 1/2 + 1/6. Corrected fixture only.
