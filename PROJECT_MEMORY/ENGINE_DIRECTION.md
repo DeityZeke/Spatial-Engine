@@ -1,0 +1,40 @@
+# One spatial engine, selectable environmental capabilities
+
+Owner direction · 20 December 2026. This is the long-term purpose of the [design reference](../SPATIALLAB_DESIGN_REFERENCE.md). See the [handoff](HANDOFF.md) for what is implemented and the [roadmap](FUTURE_RESEARCH.md#architecture-review) for proposed work. No migration or retirement follows from this direction alone.
+
+## The foundation
+
+Aim for **one coherent ordinary spatial engine**. It should serve Windward's continuous coordinates, irregular modular construction and independently simulated regions, a destructible voxel application, block construction and simulation, sparse large worlds, small dense simulations and possible non-game consumers. Each application owns its gameplay, world rules and presentation. Spatial queries must work without environmental simulation.
+
+Core and Next are independently deployable during this transition. Next began as a simplified successor and leads the ordinary successor candidates. Selection depends on actual capability, correctness, maintenance and complete workload cost. This supersedes any reading of previous separation decisions as a requirement for two permanent ordinary engines. Keep [1B's deployment evidence](../docs/Architecture-Review.1B.md) and small dependency closures. A coherent contract can span several libraries and storage backends. Final name, packaging and architecture remain open.
+
+### Preserve requirements before selecting implementations
+
+| Requirement to assess | What a future inventory must establish |
+|---|---|
+| Logical identity and addressing | Domain-local coordinate frames, scale, origins, signed precision at large translations, lattice depth independent of records and traversal |
+| Different resolution needs | Independent operating bands, arbitrary logical-region operations, what each conversion preserves or loses |
+| Authority and availability | Sparse residency, proven empty versus unknown or unavailable, uniform inherited values and sparse exceptions |
+| Time and observation | Immutable publication, retained past views, reusable local readers, preparation lifetime and invalidation |
+| Query evidence | Point, region, occupancy masks and directional results, candidate versus proof, earlier gaps, work limits and stopping rules |
+| Representation choices | Independent storage, traversal and acceleration choices with matched coverage, editing and ownership costs |
+
+Trace each need to real consumers and future application requirements beyond Windward. It may belong in the ordinary successor, an optional module, private mathematics, a conversion boundary, a specialized backend, an adapter or a historical reference. Preserve a demonstrated capability even if its original API changes. An apparently equivalent name or common layout is insufficient evidence of equivalent semantics.
+
+## Why consumer migration paused
+
+The owner reconsidered porting all consumers while alternative environmental approaches were being investigated. Recreating every current algorithm in Next could duplicate work that subsequent simulation research changes substantially. Existing Wind, Flow, Thermal, Smoke and Carrier capabilities remain valuable as supported implementations where in use, runnable controls, tested algorithms and potentially cheaper independent alternatives. Inventory reuse, replacement, optional operation and retirement separately. Keep live consumers supported until an explicit disposition and verified replacement or preservation strategy exist. No blanket migration or deprecation.
+
+## Environmental simulation and optional libraries
+
+[Environmental Dynamics](ENVIRONMENTAL_DYNAMICS.md) aims to demonstrate independently evolving, causally connected environments. Validate the coordinated reference first. Later extract useful capabilities while retaining a reproducible full coupled calculation. A consumer should be able to choose inexpensive prescribed wind or a local heat model without installing or advancing complete weather.
+
+* Distinguish the physical quantity and units, authoritative state, numerical evolution, storage, observation, fidelity settings and application response. For example, sampled velocity can come from a constant, procedure, prescription or simulated pressure and buoyancy. These can support different claims about transport.
+* Preserve independent spatial ownership and channel associations, [connections](../docs/EF.4B.md) and [observation](../docs/EF.4C.md). Closely coupled processes can share state, ordered stages and an integration interval. Separate clocks, objects, event buses and assemblies for every variable would require justification.
+* Investigate spatial velocity and pressure, buoyancy and circulation, material heat storage and transport, moisture, evaporation, condensation, clouds and precipitation, smoke, ash and other transported substances. Include localized fire and combustion inputs, obstacle shelter, wakes, ventilation, surface water, drainage, streams, accumulation and flooding. Preserve lightweight options, prepared observations, history and persistent activity.
+
+## What players should experience
+
+Regional weather interacts locally with editable construction. A wall, window or opening can shelter or transmit different channels differently. Torches, stoves, campfires, forges and furnaces can leave heat pockets. Wind can carry smoke through vents. Rain can collect, feed streams and flood underground spaces. Consequences persist outside observation. Choose simulation detail by physical requirements, activity, gameplay relevance and available resources. A dormant source can leave an active field.
+
+Future accelerated environmental history could inform climate, lakes, rivers, vegetation and ecology during world generation. The goal is convincing causal behavior for games. Scientific forecasting is outside scope. Require robustness against resolution, arbitrary numerical ordering, boundaries and grid alignment before turning simulated structures into permanent geography. [Dry movement evidence](../docs/ED.1B.2.md) illustrates why a stable bulk statistic cannot certify a local extreme.

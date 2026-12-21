@@ -1,5 +1,7 @@
 # SpatialLab
 
+[Engine direction](PROJECT_MEMORY/ENGINE_DIRECTION.md) · The long-term goal is one ordinary spatial foundation with optional environmental capabilities. Core remains installed and Next is the leading successor candidate. Both can be deployed independently.
+
 **[Heat Windward's workshop](docs/Bridge.0A.md)** · [Actual game replay](docs/evidence/bridge.0a/workshop.mp4) · Light the stove with E and inspect the two air layers with Survey (I, F7, Temperature). See [controls and save compatibility](games/Spatial.PlayableWorld/README.md).
 
 **[Play Windward](games/Spatial.PlayableWorld/README.md)** · Explore the island on foot in the standalone Godot .NET application. Launch from the repository root with `powershell -NoProfile -ExecutionPolicy Bypass -File .\games\Spatial.PlayableWorld\Play.ps1`. [Gameplay video](docs/evidence/pw.0a/trail.mp4) · [Screenshots](docs/evidence/pw.0a)

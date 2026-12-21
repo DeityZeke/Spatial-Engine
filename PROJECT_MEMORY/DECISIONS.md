@@ -1,5 +1,7 @@
 # Design decisions
 
+**20 December 2026 · [One ordinary foundation](ENGINE_DIRECTION.md).** Independent packaging remains valuable. Two permanent ordinary engines are unnecessary. Next leads the successor candidates subject to evidence. Pause blanket environmental migration while evaluating the coupled reference and lightweight alternatives. Require consumer inventory and explicit replacement or preservation decisions before changing support.
+
 **20 December 2026 · [ED.1B.2](../docs/ED.1B.2.md) research awaiting review.** Separate connected peaks, fixed-plane transport and section spread. Require independent pitch and alignment checks before using local extremes. Retain thermal-only as the lower-cost ordinary width control, combined diffusion for comparisons of circulation and decay, and both unchanged historical formulations. Hold 3D adoption pending a stratified heat-flux and neutral upper-boundary test. No production coefficient or grid selected.
 
 **20 December 2026 · [Architecture Review.1D.2](../docs/Architecture-Review.1D.2.md) for review.** The same internal CellRayStepper compiles once per library with local types. Keep Core-only preparation and independent validation, proof and budgets. Next source packaging needs the linked file and SPATIAL_NEXT_STEPPER. The paired code and outcome checks support a maintenance saving of 98 net production lines. Retain checked Smoke and unchecked Thermal arithmetic locally. Keep differential parity distinct from geometric validity, especially at the negative side of a parallel plane.

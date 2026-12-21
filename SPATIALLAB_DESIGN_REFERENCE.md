@@ -1,6 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.22 · 2026-12-19
+**Revision:** 1.23 · 2026-12-20
+
+**One ordinary spatial foundation.** Support applications with different ownership, resolution and representation requirements through a coherent engine. Keep deployment small and capabilities selectable. Independent implementations can coexist during evaluation. Preserve demonstrated requirements through measured transitions. The [owner direction](PROJECT_MEMORY/ENGINE_DIRECTION.md) distinguishes this objective from the current selection of implementations.
 
 **Independent game applications.** Design the shared engine to serve both Windward (`games/Spatial.PlayableWorld/`) and a future voxel application (`games/Spatial.VoxelWorld/`) through independently chosen representations. Use separate Godot projects. Each owns its world, construction rules, destruction mechanics and presentation. Share runtime libraries, developer tools, profiling and environmental visualization only where the contracts fit. Defer the voxel project, including scaffolding, until the first environmental bridge is established and the application receives separate approval.
 
@@ -317,6 +319,8 @@ These are user-supplied inspirations for original experiments. They imply no kno
 Candidate causal chains include fire spreading as vegetation dries in wind, heat melting ice into water, electricity interacting with conductive water, smoke escaping in wind or attenuating light, rain increasing wetness outside shelter and fire driving upward air movement. Measure delay, consistency after edits, resource use and discrepancy from the intended outcome. Preserve separate authority for material properties and interacting fields.
 
 ### 6.2.3 Environmental observations and transport
+
+Keep the spatial foundation independently useful. Separate the meaning and units of an environmental quantity from its authority, update method, representation, observation, fidelity settings and application response. Validate optional mechanisms against reproducible coupled references. A coupled calculation may require shared state and an ordered integration interval even when observations and deployment are independently configurable.
 
 #### Native background representation and inactivity
 
