@@ -1,0 +1,825 @@
+﻿{
+    "revision":  "ad49eb113a04323e847caf0ce1427b976e66d77f",
+    "history":  [
+                    "c5a01350cbbe7616297e7249b98e5aa34268a980",
+                    "4c537e61d71515f9e59f2ab6f620e0788903c352",
+                    "ab5119ea13b459c3610c79a33306d58b1db2396a",
+                    "85f03d4e76d9b4e5273a79c50a7e542b20261b7d",
+                    "2d585868d91875822e262ce5ab9e3e3d6df5c14a",
+                    "ad49eb113a04323e847caf0ce1427b976e66d77f"
+                ],
+    "environment":  "Windows x64, SDK 11.0.101, net11.0 Release",
+    "bytes":  2883646,
+    "expanded":  7861927,
+    "files":  1283,
+    "bundle":  "994502C4F465BED74EE263C004EA0E539F63A285054BE4B931EB4B8803E56898",
+    "generated":  "3F48E0D6957157BC9399AA060CA251A063506FCCA8062A9C4A0188D18168F398",
+    "projects":  [
+                     {
+                         "path":  "benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "ProjectReference ../../src/Spatial.Wind/Spatial.Wind.csproj",
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "ProjectReference ../../src/Spatial.Reference/Spatial.Reference.csproj",
+                                        "Compile ../../fixtures/KickoffFixture.cs",
+                                        "Compile ../../fixtures/ThermalSlab.cs",
+                                        "Compile ../../fixtures/RefinementFixture.cs",
+                                        "Compile ../../fixtures/DoorCorridorFixture.cs",
+                                        "Compile ../../fixtures/ComparisonWorld.cs",
+                                        "Compile ../../fixtures/LabScenario.cs",
+                                        "Compile ../../fixtures/LabSession.cs",
+                                        "Compile ../../fixtures/PreparedFixture.cs",
+                                        "Compile ../../fixtures/SubtreeFixture.cs",
+                                        "Compile ../../fixtures/ThermalSlice.cs",
+                                        "Compile ../../fixtures/SandboxWindowsTiming.cs",
+                                        "Compile ../../fixtures/SandboxStorage.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxExpanded.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxChunks.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs",
+                                        "Compile ../../fixtures/Scaling/SandboxSeed.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxSurface.cs",
+                                        "Compile ../../fixtures/OctreeWorkloads/*.cs"
+                                    ],
+                         "build":  "dotnet build benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Activity.Sample/Activity.Sample.csproj",
+                         "inputs":  [
+                                        "Reference Spatial.Core.Next ../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll",
+                                        "Reference Spatial.Activity ../../experiments/Spatial.Activity/bin/Release/net11.0/Spatial.Activity.dll"
+                                    ],
+                         "build":  "dotnet build examples/Activity.Sample/Activity.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Modules.Sample/Modules.Sample.csproj",
+                         "inputs":  [
+                                        "Compile Program.cs",
+                                        "Reference Spatial.Core ../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll \u0027$(Route)\u0027!=\u0027Next\u0027 And \u0027$(Route)\u0027!=\u0027Objects\u0027 And \u0027$(Route)\u0027!=\u0027Carrier\u0027",
+                                        "Reference Spatial.Core.Next ../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll \u0027$(Route)\u0027==\u0027Next\u0027",
+                                        "Reference Spatial.Objects ../../src/Spatial.Objects/bin/Release/net11.0/Spatial.Objects.dll \u0027$(Route)\u0027==\u0027Objects\u0027",
+                                        "Reference Spatial.Carrier ../../src/Spatial.Carrier/bin/Release/net11.0/Spatial.Carrier.dll \u0027$(Route)\u0027==\u0027Carrier\u0027",
+                                        "Reference Spatial.Wind ../../src/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll \u0027$(Route)\u0027==\u0027Wind\u0027",
+                                        "Reference Spatial.Flow ../../src/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll \u0027$(Route)\u0027==\u0027Flow\u0027",
+                                        "Reference Spatial.Thermal ../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll \u0027$(Route)\u0027==\u0027Thermal\u0027",
+                                        "Reference Spatial.Smoke ../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll \u0027$(Route)\u0027==\u0027Smoke\u0027"
+                                    ],
+                         "build":  "dotnet build examples/Modules.Sample/Modules.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Next.Sample/Next.Sample.csproj",
+                         "inputs":  [
+                                        "Reference Spatial.Core.Next ../../src/Spatial.Core.Next/bin/$(Configuration)/$(TargetFramework)/Spatial.Core.Next.dll"
+                                    ],
+                         "build":  "dotnet build examples/Next.Sample/Next.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Downstream.Sample/Spatial.Downstream.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "Compile ../../fixtures/Downstream/*.cs"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Downstream.Sample/Spatial.Downstream.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Smoke/Spatial.Smoke.csproj",
+                                        "Compile ../../fixtures/Draft/*.cs",
+                                        "ProjectReference ../Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Fire.Sample/Spatial.Fire.Sample.csproj",
+                         "inputs":  [
+                                        "Reference Spatial.Core ../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll",
+                                        "Reference Spatial.Smoke ../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll",
+                                        "Reference Spatial.Thermal ../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Fire.Sample/Spatial.Fire.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "Reference Spatial.Flow $(SpatialFlowBinaryDirectory)/Spatial.Flow.dll",
+                                        "Reference Spatial.Core $(SpatialFlowBinaryDirectory)/Spatial.Core.dll"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Observations.Sample/Spatial.Observations.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Observations/Spatial.Observations.csproj",
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "Reference $(DllDir)/Spatial.Observations.dll",
+                                        "Reference $(DllDir)/Spatial.Objects.dll",
+                                        "Reference $(DllDir)/Spatial.Volumes.dll",
+                                        "Reference $(DllDir)/Spatial.Core.dll",
+                                        "Reference $(DllDir)/Spatial.Flow.dll"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Observations.Sample/Spatial.Observations.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "Reference Spatial.Core $(SpatialCoreAssembly)"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Refinement.Sample/Spatial.Refinement.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "Compile ../../fixtures/Refinement/*.cs"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Refinement.Sample/Spatial.Refinement.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "Compile ../../fixtures/Downstream/*.cs",
+                                        "Compile ../../fixtures/ThermalSlab.cs",
+                                        "Compile ../../fixtures/RefinementFixture.cs",
+                                        "Compile ../../fixtures/Scaling/*.cs",
+                                        "Compile ../../fixtures/Refinement/Scenarios.cs",
+                                        "Compile ../../fixtures/Refinement/Footprints.cs"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Smoke.Sample/Spatial.Smoke.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Smoke/Spatial.Smoke.csproj"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Smoke.Sample/Spatial.Smoke.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "Reference Spatial.Core $(ThermalBinaryDirectory)/Spatial.Core.dll",
+                                        "Reference Spatial.Thermal $(ThermalBinaryDirectory)/Spatial.Thermal.dll"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Volumes.Sample/Spatial.Volumes.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Volumes/Spatial.Volumes.csproj"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Volumes.Sample/Spatial.Volumes.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Wind/Spatial.Wind.csproj",
+                                        "Reference Spatial.Wind $(SpatialWindBinaryDirectory)/Spatial.Wind.dll",
+                                        "Reference Spatial.Core $(SpatialWindBinaryDirectory)/Spatial.Core.dll"
+                                    ],
+                         "build":  "dotnet build examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Architecture.1B/Check/Check.csproj",
+                         "inputs":  [
+                                        "Compile ../Math.cs",
+                                        "ProjectReference ../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "ProjectReference ../../../src/Spatial.Wind/Spatial.Wind.csproj",
+                                        "ProjectReference ../../../src/Spatial.Observations/Spatial.Observations.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Architecture.1B/Check/Check.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Architecture.1D.1/Compare.csproj",
+                         "inputs":  [
+                                        "Compile $(Control)/artifacts/ar1c/build/*.cs",
+                                        "Compile ../Architecture.1C/*.cs",
+                                        "Compile ../Architecture.1B/Math.cs",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Architecture.1D.1/Compare.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Architecture.1D.2/Compare.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "ProjectReference ../../src/Spatial.Smoke/Spatial.Smoke.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Architecture.1D.2/Compare.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Architecture.1D.2A/Compare.csproj",
+                         "inputs":  [
+                                        "Compile ../Architecture.1D.2/Consumers.cs",
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "ProjectReference ../../src/Spatial.Smoke/Spatial.Smoke.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Architecture.1D.2A/Compare.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Detail.Sample/Detail.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Detail/Spatial.Detail.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Detail.Sample/Detail.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Condensation/Condensation.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Transit/Duct.cs",
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs",
+                                        "Compile ../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Condensation/Condensation.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Convergence/Convergence.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs",
+                                        "Compile ../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Convergence/Convergence.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Coupling/Coupling.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Coupling/Coupling.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Features/Features.csproj",
+                         "inputs":  [
+                                        "Compile ../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs",
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs;../Environmental.Rooms/Simple.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs",
+                                        "Compile ../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs",
+                                        "Compile ../Environmental.Hierarchy/Level.cs;../Environmental.Hierarchy/Advance.cs",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Features/Features.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Foundation/EF.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "ProjectReference ../../src/Spatial.Carrier/Spatial.Carrier.csproj",
+                                        "Compile ../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs;../../fixtures/Downstream/WindScene.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Foundation/EF.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Grouping/Grouping.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs",
+                                        "Compile ../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs;../Environmental.Convergence/Solve.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Grouping/Grouping.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Hierarchy/Hierarchy.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs",
+                                        "Compile ../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs",
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Hierarchy/Hierarchy.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Island/Island.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Island/Island.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.IslandFidelity/Control/Control.csproj",
+                         "inputs":  [
+                                        "Compile ../../Environmental.Island/Atmosphere.cs;../../Environmental.Island/Physics.cs;../../Environmental.Island/Terrain.cs;../../Environmental.Island/Lid.cs;../../Environmental.Island/Observation.cs;../Fingerprint.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.IslandFidelity/Control/Control.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.IslandFidelity/Fidelity.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Island/Lid.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.IslandFidelity/Fidelity.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Mixing/Control/Control.csproj",
+                         "inputs":  [
+                                        "Compile ../../Environmental.VerticalMomentum/Slice.cs;../../Environmental.VerticalMomentum/Pressure.cs;../../Environmental.VerticalMomentum/Measurements.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Mixing/Control/Control.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Mixing/Mixing.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.VerticalMomentum/Pressure.cs;../Environmental.VerticalMomentum/Measurements.cs;../Environmental.VerticalMomentum/Tests.cs",
+                                        "ProjectReference Control/Control.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Mixing/Mixing.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.MovementReuse/MovementReuse.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.ThroughFlow/Cases.cs;../Environmental.ThroughFlow/Projection.cs;../Environmental.ThroughFlow/Replay.cs",
+                                        "Compile ../Environmental.Grouping/World.cs;../Environmental.Grouping/Group.cs;../Environmental.Grouping/Topology.cs",
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs",
+                                        "Compile ../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs;../Environmental.Convergence/Solve.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.MovementReuse/MovementReuse.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Observations/Observations.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "Compile ../Environmental.Features/*.cs",
+                                        "Compile ../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs",
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs;../Environmental.Rooms/Simple.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs",
+                                        "Compile ../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs",
+                                        "Compile ../Environmental.Hierarchy/Level.cs;../Environmental.Hierarchy/Advance.cs",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Observations/Observations.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Pressure/Pressure.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Pressure/Pressure.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Rooms/Rooms.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Rooms/Rooms.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.ThroughFlow/ThroughFlow.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.ThroughFlow/ThroughFlow.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Transit/Transit.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Features/*.cs",
+                                        "Compile ../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs",
+                                        "Compile ../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs;../Environmental.Rooms/Simple.cs",
+                                        "Compile ../Environmental.Convergence/Schedules.cs",
+                                        "Compile ../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs",
+                                        "Compile ../Environmental.Hierarchy/Level.cs;../Environmental.Hierarchy/Advance.cs",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Transit/Transit.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Transport/Reference/History.csproj",
+                         "inputs":  [
+                                        "Compile $(HistoryRoot)/Environmental.Mixing/Slice.cs;$(HistoryRoot)/Environmental.Mixing/Mixing.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Pressure.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Measurements.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Transport/Reference/History.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.Transport/Transport.csproj",
+                         "inputs":  [
+                                        "Compile $(IntermediateOutputPath)Section.g.cs",
+                                        "Compile ../Environmental.VerticalMomentum/Pressure.cs;../Environmental.VerticalMomentum/Measurements.cs;../Environmental.VerticalMomentum/Tests.cs;../Environmental.Mixing/Widths.cs",
+                                        "ProjectReference Reference/History.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.Transport/Transport.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Environmental.VerticalMomentum/Vertical.csproj",
+                         "inputs":  [
+                                        "Compile ../Environmental.Island/Lid.cs",
+                                        "Compile ../Environmental.IslandFidelity/Atmosphere.cs;../Environmental.IslandFidelity/Terrain.cs;../Environmental.IslandFidelity/Physics.cs;../Environmental.IslandFidelity/Stats.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Environmental.VerticalMomentum/Vertical.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/HeatRoom/Simulation/HeatRoom.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/HeatRoom/Simulation/HeatRoom.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Hybrid.Sample/Hybrid.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Hybrids/Spatial.Hybrids.csproj",
+                                        "ProjectReference ../Spatial.Micro/Spatial.Micro.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Hybrid.Sample/Hybrid.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Micro.Sample/Micro.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Micro/Spatial.Micro.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Micro.Sample/Micro.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Ordinary.Sample/Ordinary.Sample.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Ordinary/Spatial.Ordinary.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Ordinary.Sample/Ordinary.Sample.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Spatial.Activity/Spatial.Activity.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Spatial.Activity/Spatial.Activity.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Spatial.Detail/Spatial.Detail.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Ordinary/Spatial.Ordinary.csproj",
+                                        "Compile obj/Stepper.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Spatial.Detail/Spatial.Detail.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "Compile obj/$(Configuration)/Parent.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Spatial.Hybrids/Spatial.Hybrids.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Spatial.Micro/Spatial.Micro.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build experiments/Spatial.Micro/Spatial.Micro.csproj -c Release"
+                     },
+                     {
+                         "path":  "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "Compile obj/$(Configuration)/Shared.cs"
+                                    ],
+                         "build":  "dotnet build experiments/Spatial.Ordinary/Spatial.Ordinary.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1A/Client/Client.csproj",
+                         "inputs":  [
+                                        "Reference Spatial.Core $(Library)/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll",
+                                        "Reference Spatial.Wind $(Library)/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll \u0027$(Trial)\u0027==\u0027WIND\u0027",
+                                        "Reference Spatial.Flow $(Library)/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll \u0027$(Trial)\u0027==\u0027FLOW\u0027",
+                                        "Reference Spatial.Thermal $(Library)/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll \u0027$(Trial)\u0027==\u0027HEAT\u0027",
+                                        "Reference Spatial.Smoke $(Library)/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll $(Trial.StartsWith(\u0027SMOKE\u0027))",
+                                        "Reference Spatial.Scaling.Sample ../../../examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll \u0027$(Trial)\u0027==\u0027PRIVATE\u0027",
+                                        "Reference Spatial.Tests ../../../tests/Spatial.Tests/bin/Release/net11.0/Spatial.Tests.dll \u0027$(Trial)\u0027==\u0027PRIVATE\u0027"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1A/Client/Client.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1A/Inventory/Inventory.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1A/Inventory/Inventory.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1B/Baseline.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxSurface.cs;../../tools/Spatial.Viewer/SandboxDemand.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1B/Baseline.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1BReport/Report.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1BReport/Report.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1C/Chunks.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile obj/Host.cs;obj/Surface.cs;obj/Shapes.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1C/Chunks.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1CL/Layout.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs;../Consolidation1C/Local.cs",
+                                        "Compile obj/Host.cs;obj/Surface.cs;obj/Shapes.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1CL/Layout.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1D/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../experiments/Spatial.Micro/Spatial.Micro.csproj",
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../Consolidation1CL/Layouts.cs;../Consolidation1CL/Integration.cs",
+                                        "Compile ../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs",
+                                        "Compile obj/Host.cs;obj/Surface.cs;obj/Shapes.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1D/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1E/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Micro/Spatial.Micro.csproj",
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../Consolidation1CL/Layouts.cs",
+                                        "Compile ../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs",
+                                        "Compile obj/Host.cs;obj/Surface.cs;obj/Shapes.cs",
+                                        "Compile obj/Room*.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1E/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1F/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Micro/Spatial.Micro.csproj",
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../Consolidation1CL/Layouts.cs",
+                                        "Compile ../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs",
+                                        "Compile obj/Host.cs;obj/Surface.cs;obj/Shapes.cs;obj/Correction.cs",
+                                        "Compile obj/Room*.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1F/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation1G/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../experiments/Spatial.Detail/Spatial.Detail.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                                        "Compile obj/Host.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation1G/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2A/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Micro/Spatial.Micro.csproj",
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../fixtures/**/*.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../Consolidation1CL/Layouts.cs",
+                                        "Compile ../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs",
+                                        "Compile obj/Host.cs;obj/Surface.cs;obj/Shapes.cs",
+                                        "Compile obj/Room*.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2A/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2B/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "Compile ../../examples/Modules.Sample/Room.cs",
+                                        "Compile obj/Original.cs",
+                                        "Compile obj/Host.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2B/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2C/Experiment.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Activity/Spatial.Activity.csproj",
+                                        "Compile obj/Host.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2C/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2D/Experiment.csproj",
+                         "inputs":  [
+                                        "Compile ../../examples/Modules.Sample/Room.cs",
+                                        "ProjectReference ../../src/*/*.csproj",
+                                        "ProjectReference ../../experiments/Spatial.Activity/Spatial.Activity.csproj",
+                                        "Compile obj/Host.cs;obj/Inventory.cs;obj/Plume.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2D/Experiment.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2E/Batch/Batch.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2E/Batch/Batch.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2E/Cases/Cases.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../../src/Spatial.Smoke/Spatial.Smoke.csproj",
+                                        "ProjectReference ../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../../src/Spatial.Objects/Spatial.Objects.csproj",
+                                        "ProjectReference ../../../experiments/Spatial.Activity/Spatial.Activity.csproj",
+                                        "Compile obj/Host.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2E/Cases/Cases.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2E/Report/Report.csproj",
+                         "inputs":  [
+                                        "Compile obj/Program.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2E/Report/Report.csproj -c Release"
+                     },
+                     {
+                         "path":  "scripts/Consolidation2E/Room/Probe.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "Compile ../../../experiments/HeatRoom/Simulation/Room.cs;../../../experiments/HeatRoom/Simulation/Flow.cs;../../../experiments/HeatRoom/Simulation/Experiment.cs"
+                                    ],
+                         "build":  "dotnet build scripts/Consolidation2E/Room/Probe.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build src/Spatial.Carrier/Spatial.Carrier.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                         "inputs":  [
+                                        "Compile ../Spatial.Core/CellRayStepper.cs"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Core.Next/Spatial.Core.Next.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Core/Spatial.Core.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build src/Spatial.Core/Spatial.Core.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Flow/Spatial.Flow.csproj",
+                         "inputs":  [
+                                        "Compile ../Spatial.Wind/HorizontalShelter.cs",
+                                        "ProjectReference ../Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Flow/Spatial.Flow.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Objects/Spatial.Objects.csproj",
+                         "inputs":  [
+
+                                    ],
+                         "build":  "dotnet build src/Spatial.Objects/Spatial.Objects.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Observations/Spatial.Observations.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Volumes/Spatial.Volumes.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Observations/Spatial.Observations.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Reference/Spatial.Reference.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Reference/Spatial.Reference.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Smoke/Spatial.Smoke.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Thermal/Spatial.Thermal.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Objects/Spatial.Objects.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Volumes/Spatial.Volumes.csproj -c Release"
+                     },
+                     {
+                         "path":  "src/Spatial.Wind/Spatial.Wind.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../Spatial.Core/Spatial.Core.csproj"
+                                    ],
+                         "build":  "dotnet build src/Spatial.Wind/Spatial.Wind.csproj -c Release"
+                     },
+                     {
+                         "path":  "tests/Architecture.Review/Architecture.Review.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Observations/Spatial.Observations.csproj",
+                                        "Compile ../../src/Spatial.Core/SpatialBlock64.cs"
+                                    ],
+                         "build":  "dotnet build tests/Architecture.Review/Architecture.Review.csproj -c Release"
+                     },
+                     {
+                         "path":  "tests/Next.Tests/Next.Tests.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                                    ],
+                         "build":  "dotnet build tests/Next.Tests/Next.Tests.csproj -c Release"
+                     },
+                     {
+                         "path":  "tests/PrivateMath/PrivateMath.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "ProjectReference ../../src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                                        "ProjectReference ../../src/Spatial.Smoke/Spatial.Smoke.csproj",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj"
+                                    ],
+                         "build":  "dotnet build tests/PrivateMath/PrivateMath.csproj -c Release"
+                     },
+                     {
+                         "path":  "tests/RoomHeat.Materials/RoomHeat.Materials.csproj",
+                         "inputs":  [
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj"
+                                    ],
+                         "build":  "dotnet build tests/RoomHeat.Materials/RoomHeat.Materials.csproj -c Release"
+                     },
+                     {
+                         "path":  "tests/Spatial.Tests/Spatial.Tests.csproj",
+                         "inputs":  [
+                                        "Compile ../../tools/Spatial.Viewer/SandboxExpanded.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxChunks.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxWorld.cs",
+                                        "Compile ../../fixtures/Scaling/SandboxSeed.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxDemand.cs",
+                                        "Compile ../../tools/Spatial.Viewer/SandboxSurface.cs",
+                                        "Compile ../../fixtures/SandboxWindowsTiming.cs",
+                                        "Compile ../../fixtures/SandboxStorage.cs",
+                                        "ProjectReference ../../src/Spatial.Core/Spatial.Core.csproj",
+                                        "ProjectReference ../../src/Spatial.Volumes/Spatial.Volumes.csproj",
+                                        "ProjectReference ../../src/Spatial.Wind/Spatial.Wind.csproj",
+                                        "ProjectReference ../../src/Spatial.Flow/Spatial.Flow.csproj",
+                                        "ProjectReference ../../src/Spatial.Thermal/Spatial.Thermal.csproj",
+                                        "ProjectReference ../../src/Spatial.Reference/Spatial.Reference.csproj",
+                                        "Compile ../../fixtures/KickoffFixture.cs",
+                                        "Compile ../../fixtures/ThermalSlab.cs",
+                                        "Compile ../../fixtures/RefinementFixture.cs",
+                                        "Compile ../../fixtures/DoorCorridorFixture.cs",
+                                        "Compile ../../fixtures/ComparisonWorld.cs",
+                                        "Compile ../../fixtures/LabScenario.cs",
+                                        "Compile ../../fixtures/LabSession.cs",
+                                        "Compile ../../fixtures/PreparedFixture.cs",
+                                        "Compile ../../fixtures/SubtreeFixture.cs",
+                                        "Compile ../../fixtures/OctreeWorkloads/*.cs"
+                                    ],
+                         "build":  "dotnet build tests/Spatial.Tests/Spatial.Tests.csproj -c Release"
+                     }
+                 ]
+}

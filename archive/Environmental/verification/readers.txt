@@ -1,0 +1,5 @@
+observer cadence 1 steps publications 300 held 1 initial unchanged
+observer cadence 10 steps publications 30 held 1 initial unchanged
+observer cadence 50 steps publications 6 held 4 initial unchanged
+translation +/- 2^32 m and sample availability passed
+PASS readers wall=0.959s

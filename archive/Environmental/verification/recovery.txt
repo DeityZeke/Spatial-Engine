@@ -1,0 +1,31 @@
+PASS 1283 archived file hashes
+PASS build 8.6107782 s
+Built 35 projects
+PASS generated 3F48E0D6957157BC9399AA060CA251A063506FCCA8062A9C4A0188D18168F398
+PASS build-Wind 0.4794278 s
+PASS Wind 0.1864582 s
+{"files":["Spatial.Core","Spatial.Wind"],"loaded":["Spatial.Core","Spatial.Wind"],"elapsedMs":4.2511}
+PASS build-Thermal 0.5288786 s
+PASS Thermal 0.2084783 s
+{"files":["Spatial.Core","Spatial.Thermal"],"loaded":["Spatial.Core","Spatial.Thermal"],"elapsedMs":7.5775}
+PASS build-Smoke 0.5039804 s
+PASS Smoke 0.2501789 s
+{"files":["Spatial.Core","Spatial.Smoke"],"loaded":["Spatial.Core","Spatial.Smoke"],"elapsedMs":32.3939}
+PASS build-Flow 0.4626123 s
+PASS Flow 0.1912031 s
+{"files":["Spatial.Core","Spatial.Flow"],"loaded":["Spatial.Core","Spatial.Flow"],"elapsedMs":4.4985}
+PASS build-Carrier 0.4662862 s
+PASS Carrier 0.0908842 s
+{"files":["Spatial.Carrier"],"loaded":["Spatial.Carrier"],"elapsedMs":4.1887}
+PASS dry 3.5637828 s
+PASS water 0.2862883 s
+PASS readers 0.9919107 s
+PASS vertical 0.6825593 s
+PASS mixing 6.9404023 s
+PASS operators 1.3135033 s
+PASS manufactured 2.0922924 s
+PASS transport 20.2617999 s
+PASS original 19.8304913 s
+PASS 73 frozen island fingerprints
+PASS scalar 0.0384541 s
+Matched 126 manufactured rows excluding ms and bytes

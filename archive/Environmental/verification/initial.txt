@@ -1,0 +1,1 @@
+.\Frozen.slnx(13,2): error MSB4025: The project file could not be loaded. Microsoft.VisualStudio.SolutionPersistence.Model.SolutionException: Project name 'Control' already exists in the 'Root' solution folder.
