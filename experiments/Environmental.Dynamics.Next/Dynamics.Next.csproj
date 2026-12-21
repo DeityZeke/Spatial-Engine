@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Environmental.Dynamics/Dynamics.csproj;../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"/>
+    <InternalsVisibleTo Include="Comparison"/>
+  </ItemGroup>
+</Project>
