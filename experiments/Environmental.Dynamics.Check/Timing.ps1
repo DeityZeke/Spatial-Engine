@@ -18,7 +18,7 @@ foreach($i in 1..4){
         $env:DOTNET_ReadyToRun='0'
     }
     $before=Get-ActivitySample
-    "CPU=$((Get-CimInstance Win32_Processor).Name)" | Set-Content "$out/w$i.txt" -Encoding ascii
+    "CPU=$((Get-CimInstance Win32_Processor).Name.Trim())" | Set-Content "$out/w$i.txt" -Encoding ascii
     $clock=[Diagnostics.Stopwatch]::StartNew()
     Get-ChildItem Env:|Where-Object Name -Match '^(DOTNET|COMPlus)_(Tiered|ReadyToRun|GC|Jit)'|ForEach-Object {"$($_.Name)=$($_.Value)"}|Add-Content "$out/w$i.txt" -Encoding ascii
     dotnet "$PSScriptRoot/bin/Release/net11.0/Comparison.dll" timing $out $i | Add-Content "$out/w$i.txt" -Encoding ascii

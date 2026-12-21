@@ -100,6 +100,7 @@ static partial class Compare
         Directory.CreateDirectory(args[1]);
         switch(args[0])
         {
+            case "operators":OperationsTiming(args[1],int.Parse(args[2]));break;
             case "attribution":Attribution(args[1],int.Parse(args[2]));break;
             case "analyze":Analyze(args[1]);break;
             case "timing":Timing(args[1],int.Parse(args[2]));break;

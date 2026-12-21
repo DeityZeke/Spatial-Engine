@@ -318,6 +318,8 @@ static partial class Compare
             }
             log.Flush();
         }
+        OperationsTiming(dir,worker);
+        Attribution(dir,worker);
         Console.WriteLine($"elapsed={GetElapsedTime(start).TotalSeconds} cpu={Self.TotalProcessorTime.TotalSeconds} peakWorkingSet={Self.PeakWorkingSet64} peakPrivatePaged={Self.PeakPagedMemorySize64} totalAlloc={GC.GetTotalAllocatedBytes()}");
     }
 }

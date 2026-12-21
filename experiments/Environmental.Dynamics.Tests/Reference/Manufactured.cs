@@ -61,7 +61,7 @@ static partial class Program
             }
             Integrity(method);
         }
-        Console.WriteLine("PASS manufactured controls and observation, held frame, restart, retry, equilibrium");
+        Console.WriteLine("PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium");
         void Trial(Slice a,string id,int steps,double c,double[]? exact,Action<int>? velocity)
         {
             double[] start=[..a.T];
@@ -78,6 +78,16 @@ static partial class Program
             }
             double ms=GetElapsedTime(stamp).TotalMilliseconds;
             alloc=GC.GetAllocatedBytesForCurrentThread()-alloc;
+            // Replay the same motion without Slice state or pressure. Keep the historical clock clean.
+            var support=SectionGrid.Flat(a.X,a.Z,a.Dx,a.Dz);
+            var field=new Scalar(support,start,(Scheme)a.S.Method,a.S.Method==1?a.S.Slope*.001:null);
+            for(int j=0;j<steps;j++)
+            {
+                velocity?.Invoke(j);
+                field.Advance(new Movement(support,a.U,a.W,dt));
+            }
+            Require(System.Runtime.InteropServices.MemoryMarshal.AsBytes(field.Values).SequenceEqual(
+                System.Runtime.InteropServices.MemoryMarshal.AsBytes(a.T.AsSpan())),id+" standalone scalar");
             double err=a.T.Sum()-start.Sum(),over=Max(high-start.Max(),start.Min()-low);
             double[] errors=a.T.Zip(exact,(q,e)=>Abs(q-e)).Where(double.IsFinite).ToArray();
             Require(errors.Length>0,id+" support");

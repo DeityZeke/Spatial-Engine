@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ED.1B.3A · Before and after</title>
+<title>ED.1B.3B · Before and after</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#142e31;font:15px/1.5 system-ui}
 header{background:#12373b;color:#ebf7ed;padding:28px 5vw 24px}small{letter-spacing:.16em;font-weight:700;color:#9cdfcb}
@@ -15,9 +15,9 @@ tr:hover{background:#f0f7f5}td:last-child{text-align:left}
 .slower,.faster{font-weight:650}.slower{color:#a33218}.faster{color:#087357}
 a{color:#136766}footer{font-size:13px;padding-bottom:2em}
 </style>
-<header><small>SPATIALLAB &nbsp; / &nbsp; ED.1B.3A</small>
+<header><small>SPATIALLAB &nbsp; / &nbsp; ED.1B.3B</small>
 <h1>Environmental Dynamics · Before and after</h1>
-<p>Compare a complete run, isolate a stage or inspect the storage and numerical counters. Three ordinary workers and a separate pinned runtime used matched physical inputs.</p></header>
+<p>Frozen denotes the immediate 3A model. Constant and wave samples use the original Wind binary. Op rows isolate mechanisms. Three ordinary workers and a separate pinned runtime used matched physical inputs.</p></header>
 <main><section>
 <label>Compare<select id="pair"></select></label>
 <label>Metric<select id="metric"></select></label>
@@ -25,9 +25,9 @@ a{color:#136766}footer{font-size:13px;padding-bottom:2em}
 <p id="summary" aria-live="polite"></p>
 <div><table><thead><tr id="head"></tr></thead><tbody id="data"></tbody></table></div>
 <footer>
-<p>Values are medians of three ordinary worker medians. W1–W3 and pinned show individual percentage changes. Lower time or storage is cheaper. An empty percentage has no nonzero baseline. Zero may indicate an inactive measurement. Only Point → Mask compares two edit workflows.</p>
+<p>Values are medians of three ordinary worker medians. W1–W3 and pinned show individual percentage changes. Lower time or storage is cheaper. An empty percentage has no nonzero baseline. Zero may indicate an inactive measurement. Only Point → Mask compares two edit workflows. Op rows pair Frozen with Direct.</p>
 <p>Slower and faster require agreement beyond 5% across all four workers. Mixed signs or unstable spreads are inconclusive. Trace rows include instrumentation. CellStepNs covers all active fields together. Stage counters can overlap.</p>
-<a href="pairs.csv">All paired changes</a> · <a href="medians.csv">Worker medians</a> · <a href="../../../ED.1B.3A-performance.md">Method and interpretation</a>
+<a href="pairs.csv">All paired changes</a> · <a href="medians.csv">Worker medians</a> · <a href="../../../ED.1B.3B-performance.md">Method and interpretation</a>
 </footer></main>
 <script>
 const rows=`@@DATA@@`.split(/\r?\n/).slice(1).map(x=>x.split(','));

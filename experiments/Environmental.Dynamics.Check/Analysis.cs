@@ -10,7 +10,7 @@ static partial class Compare
         using var summary=File.CreateText(dir+"/medians.csv");
         summary.WriteLine("job,lane,worker,"+string.Join(',',metrics));
         List<Summary> rows=[];
-        foreach(string file in inputs)
+        foreach(string file in inputs.Concat(Enumerable.Range(1,4).Select(i=>$"{dir}/ops{i}.csv")))
         {
             var all=File.ReadLines(file).Skip(1).Select(l=>l.Split(',')).ToArray();
             foreach(var group in all.GroupBy(a=>(Job:a[3],Lane:a[4],Worker:int.Parse(a[0]))))
@@ -28,13 +28,13 @@ static partial class Compare
                 summary.WriteLine($"{job},{lane},{worker},"+string.Join(',',mid));
             }
         }
-        Need(rows.Count==Jobs().Sum(j=>j.Id=="Dry"?5:4)*4,"missing measurement");
+        Need(rows.Count==(Jobs().Sum(j=>j.Id=="Dry"?5:4)+Operators.Length*2)*4,"missing measurement");
         using var pairs=File.CreateText(dir+"/pairs.csv");
         pairs.WriteLine("job,before,after,metric,baseMedian,newMedian,absoluteChange,percent,w1pct,w2pct,w3pct,pinnedPct,flag");
         foreach(var job in rows.GroupBy(x=>x.Job).OrderBy(x=>x.Key))
         {
             bool passive=job.Key.StartsWith("Passive");
-            foreach(string from in passive?new[]{"Independent"}:new[]{"Frozen","Direct","Point"})
+            foreach(string from in passive?new[]{"Independent"}:job.Key.StartsWith("Op")?new[]{"Frozen"}:new[]{"Frozen","Direct","Point"})
             foreach(string to in job.Select(x=>x.Lane).Distinct().Order())
             {
                 if(to==from||to=="Frozen"||from=="Point"&&to!="Mask")continue;
