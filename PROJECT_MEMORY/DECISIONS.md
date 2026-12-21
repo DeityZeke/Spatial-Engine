@@ -1,5 +1,7 @@
 # Design decisions
 
+**20 December 2026 · [Architecture Review.1D.1](../docs/Architecture-Review.1D.1.md) for review.** Accept 1C with its qualifications. Use classification plus bounded exact CopyOccupied on supported mixed RoomHeat roots. Preserve point fallback, immutable publication identity and prevalidation. Direct Compact words cleared isolated scan thresholds only. Reconsider with incremental complete-operation evidence and capability, gap, work and compatibility proofs across actual consumers. Keep ownership and deployment independent. Unchanged masks alone cannot authorize skipping bindings or reconciliation.
+
 **20 December 2026 · [Architecture Review.1C](../docs/Architecture-Review.1C.md) for review.** Exact aligned linear material support on an identified publication is sufficient. Reject unknown or incomplete coverage before committing any thermal changes. C uses Compact's own traversal and the 1B permutation. E needs exact Next publication provenance for airflow. Matching values or revision numbers confer no binding rights. Keep supported access unchanged pending review.
 
 **20 December 2026 · [Architecture Review.1B](../docs/Architecture-Review.1B.md) accepted.** Agreement on frame, units, half-open support, coverage and applicable lifetime can live at the operation boundary. 256,000 ticks/m bridges millimetres and tested binary centres through 1/1,024 m. Preserve native storage and API identities. No packaging variant cleared the paired speed threshold. A shared 84-line stepper tail and quarter-metre formulas merit differential tests.
