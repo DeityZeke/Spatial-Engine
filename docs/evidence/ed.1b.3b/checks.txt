@@ -1,0 +1,49 @@
+﻿Fresh restore with corrected wrapper
+PASS 1283 archived file hashes
+PASS build 4.7349837 s
+Built 35 projects
+PASS generated 3F48E0D6957157BC9399AA060CA251A063506FCCA8062A9C4A0188D18168F398
+PASS build-Wind 0.4305469 s
+PASS Wind 0.2091357 s
+{"files":["Spatial.Core","Spatial.Wind"],"loaded":["Spatial.Core","Spatial.Wind"],"elapsedMs":4.6834}
+PASS build-Thermal 0.4335378 s
+PASS Thermal 0.2304807 s
+{"files":["Spatial.Core","Spatial.Thermal"],"loaded":["Spatial.Core","Spatial.Thermal"],"elapsedMs":7.8478}
+PASS build-Smoke 0.4748526 s
+PASS Smoke 0.2347026 s
+{"files":["Spatial.Core","Spatial.Smoke"],"loaded":["Spatial.Core","Spatial.Smoke"],"elapsedMs":30.9977}
+PASS build-Flow 0.3793776 s
+PASS Flow 0.191677 s
+{"files":["Spatial.Core","Spatial.Flow"],"loaded":["Spatial.Core","Spatial.Flow"],"elapsedMs":4.557}
+PASS build-Carrier 0.3852757 s
+PASS Carrier 0.0928529 s
+{"files":["Spatial.Carrier"],"loaded":["Spatial.Carrier"],"elapsedMs":4.3024}
+PASS dry 3.5889806 s
+PASS water 0.2910362 s
+PASS readers 1.0237883 s
+PASS vertical 0.5417881 s
+PASS mixing 7.4101566 s
+PASS operators 1.2299999 s
+PASS manufactured 2.179789 s
+PASS transport 25.6642416 s
+PASS original 23.2054537 s
+PASS 73 frozen island fingerprints
+PASS scalar 0.0405595 s
+PASS 3A executable baseline
+PASS contracts
+Clean export
+Exported 38 current files
+Velocity at 5 s <2.6685903, 0, 0.9881821> m/s
+10 s, 30.000000 mg, peak 6.7772 mg/m³, release 20 mg/m³
+T0 scratch 512 B, T2 scratch 2560 B, shared movement 1024 B
+Dynamics imports System.Runtime, System.Numerics.Vectors, System.Memory, System.Linq, System.Collections
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+Repository full verification (extract)
+Geometric and transcript failures 0
+2271 rows / 6813 workers x cases / 4068 pairs / 0 failed runs
+Public integration passed on all three profiles.
+PASS independent binary
+13 observation groups passed
+PASS sections 132 rows equal 3A trajectories and hashes
+PASS islands 80 rows equal 3A trajectories and hashes

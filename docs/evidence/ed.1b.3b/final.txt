@@ -1,0 +1,4 @@
+timing 91.2922622
+records 174.8380804
+sections 267.9203525
+prior 29.4636247
