@@ -1,0 +1,152 @@
+﻿Initial wrapper at 8cc40fc invoked ordinary twice. Superseded by explicit -Full in Verify.ps1.
+  Determining projects to restore...
+original 83CB94999245155227E8EABD48E7712BD86DC513A25D64FFA755EBBAEE2B925C
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.25
+runtime 24AA50F4515DCC99D4B6091B17EA0005CD5E64E09FB54B9D3B115C8D14E55109
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.33
+solution 1959484DB22FEF75D7B5ABA59F25340F7891DD154B42939631079D2001BBF659
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.68
+ordinary FFF37E05FBD1CD4DF3A5548F355241DEA36F3256F5475B89F4B5CA2106A9CC69
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 614139 acquisitions, 5999 transitions
+PASS 6000 revisions, 584180 acquisitions, 5962 transitions
+PASS 6000 revisions, 599190 acquisitions, 5988 transitions
+PASS 6000 revisions, 597673 acquisitions, 5905 transitions
+Public integration passed on all three profiles.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+full 8D286CE5DF3F59CF826C56F3075E77E8CC071EA2B10FD99E9100B2136F80DB9A
+Compact 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Lean 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Uniform 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+PASS inherited 4096 m, 64 fine gaps, WSVT recording, bounds and index semantics
+KNOWN parallel negative underflow: 576 wrong cells across 324 rays
+PASS steps differential A439B966C70DB5611B2C3FE29982CCC36BAC66486A8ED91A8F5732A64BDB7BA2
+PASS queries differential CF8E6FE07B69BF96699EC5EF29F752FF424A93EF71AE52A849FCC59C3F8AF498
+PASS quarter differential 86E95D57FC4149D8F27278345511ACBD98BA4675F4A2255B3E4397ECCBACB664
+Verified summary.csv
+Verified workers.csv
+Verified pairs.csv
+Verified phases.csv
+Verified index.html
+Verified dashboard.json
+Verified latency.json
+Verified diagnostics.json
+Verified ownership.json
+Public integration passed on all three profiles.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+contracts 6312F3D9F933E43A7E0D21DC2A8070F9EE91B52D8DA7127BC8B37413E727A8BB
+PASS named adapter subset and two unsupported reverse stops
+PASS all 64 positions at -16 and -17, 56 index differences, gaps and retained views
+PASS extent 64, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS extent 16777216, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS dyadic centres, signed edges, integer mm, translated seam and checked limits
+math E7BDB9CEF0ABFAC5750C2A598E6432A9A10A23E5967D324D5328FF94A954F4E6
+PASS 20000 x 4 policies, exact 5308, fractional 9628, truncated quotient beyond range 5064, 20000 intersections and enclosures
+width(m)   ticks per metre     integral edge/centre
+16/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+8/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+4/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/2 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/4 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/8 1000=True/False 1024=True/True 2048=True/True 256000=True/True
+1/16 1000=False/False 1024=True/True 2048=True/True 256000=True/True
+1/20 1000=True/True 1024=False/False 2048=False/False 256000=True/True
+1/32 1000=False/False 1024=True/True 2048=True/True 256000=True/True
+1/1000 1000=True/False 1024=False/False 2048=False/False 256000=True/True
+1/1024 1000=False/False 1024=True/False 2048=True/True 256000=True/True
+1/2048 1000=False/False 1024=False/False 2048=True/False 256000=True/False
+1/4096 1000=False/False 1024=False/False 2048=False/False 256000=False/False
+1/3 1000=False/False 1024=False/False 2048=False/False 256000=False/False
+100 rounded 62.5 mm advances end at 6200 instead of 6250 mm. Exact roundtrips 161 x 100.
+2^0 sign 1 1/2048 m global double error 0, single error 0, localized 0
+2^0 sign -1 1/2048 m global double error 0, single error 0, localized 0
+2^12 sign 1 1/2048 m global double error 0, single error 0, localized 0
+2^12 sign -1 1/2048 m global double error 0, single error 0, localized 0
+2^13 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^13 sign -1 1/2048 m global double error 0, single error 0, localized 0
+2^14 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^14 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^16 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^16 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^20 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^20 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^32 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^32 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^39 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^39 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^41 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^41 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^42 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^42 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^43 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^43 sign -1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^48 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^48 sign -1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^51 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^51 sign -1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+PASS 64 + 64 one-hot, 4096 random and empty/full, polarity, invalid pairs, signed Next history and offsets
+PASS 125 mm support, -62.5 mm centre, representative -62 mm misses calm -63 mm, chimney 560 mm
+PASS native Wind and Flow edge, centre, translated slab and column, source-bound index
+PASS representative atmosphere at +150 m AGL (526, 3, 20.14, <0, 0, 0>, 14, 0.013000000000000001), ASL rejected
+PASS rotating box half-extents 3/sqrt(2), envelope [-3,3), relative velocity, stale frames, 10000 absolute transforms
+old-client F924CAAAE4BA776302FB34F85D1512027B79D00DDF7960AD16D1AAB569164390
+Revision 1: Occupied, Unresolved (Nonresident)
+Verified occupied cell GridPoint { X = 0, Y = 1, Z = 1 }. Earlier coverage is unresolved.
+Known occupied: 1, exact: True. Written: 1.
+Revision 2: Empty, held revision 1: Occupied
+new-client F924CAAAE4BA776302FB34F85D1512027B79D00DDF7960AD16D1AAB569164390
+Revision 1: Occupied, Unresolved (Nonresident)
+Verified occupied cell GridPoint { X = 0, Y = 1, Z = 1 }. Earlier coverage is unresolved.
+Known occupied: 1, exact: True. Written: 1.
+Revision 2: Empty, held revision 1: Occupied
+old-proof 1FCE271C1061F15622E333489EACE9122A2DE348D0144791ED06913D6A274431
+new-proof 1FCE271C1061F15622E333489EACE9122A2DE348D0144791ED06913D6A274431
+old-pinned 1FCE271C1061F15622E333489EACE9122A2DE348D0144791ED06913D6A274431
+new-pinned 1FCE271C1061F15622E333489EACE9122A2DE348D0144791ED06913D6A274431
+old-inventory 7D04A2818B54D0C0B4C00F6760A0BE90D74DB961A94F0402DC86E022D875BDF3
+new-inventory 7D04A2818B54D0C0B4C00F6760A0BE90D74DB961A94F0402DC86E022D875BDF3
+tests
+PASS Public occupancy rays preserve signed seams, ties and incomplete evidence
+PASS Public occupancy publication preserves chronology, held views and reclamation
+PASS Independent public readers observe coherent revisions during publication
+190/190 groups passed.
+next-proof
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+controls
+PASS controls 38 1.41s
+transferChecks
+TRANSFER PASS 134
+next-concurrent
+PASS 6000 revisions, 618033 acquisitions, 5965 transitions
+PASS 6000 revisions, 609839 acquisitions, 5960 transitions
+PASS 6000 revisions, 633563 acquisitions, 5962 transitions
+PASS 6000 revisions, 649811 acquisitions, 5999 transitions
+Next1
+{"files":["Spatial.Core.Next"],"loaded":["Spatial.Core.Next"],"elapsedMs":16.6011}
+PASS public binary
+Smoke1
+{"files":["Spatial.Core","Spatial.Smoke"],"loaded":["Spatial.Core","Spatial.Smoke"],"elapsedMs":27.5689}
+PASS public binary
+Thermal1
+{"files":["Spatial.Core","Spatial.Thermal"],"loaded":["Spatial.Core","Spatial.Thermal"],"elapsedMs":9.7786}
+PASS public binary
+old-jit 65DE2E2F98348F42C2EDDFA30895D1FBF2C344B880A728B835B29B1C7FFB5D7B
+new-jit 65DE2E2F98348F42C2EDDFA30895D1FBF2C344B880A728B835B29B1C7FFB5D7B
+old --strict returned 1 after all differentials (known geometric failures)
+new --strict returned 1 after all differentials (known geometric failures)

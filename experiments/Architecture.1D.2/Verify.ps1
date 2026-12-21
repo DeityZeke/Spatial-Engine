@@ -17,7 +17,10 @@ Invoke-LabCheck original @('build',"$Control/eng/SpatialLab.Runtime.slnx",'-c','
 Invoke-LabCheck runtime @('build','eng/SpatialLab.Runtime.slnx','-c','Release')
 Invoke-LabCheck solution @('build','SpatialLab.slnx','-c','Release')
 Invoke-LabCheck ordinary @('-Output',"$dir/ordinary")
-Invoke-LabCheck full @('-Output',"$dir/full")
+Invoke-LabCheck full @('-Full','-Output',"$dir/full")
+if(!(Test-Path "$dir/full/verify/controls.log") -or
+    !(Select-String "$dir/full.log" -Pattern 'PASS quarter differential') -or
+    !(Select-String "$dir/full.log" -Pattern 'PASS inherited 4096 m')){throw 'Incomplete full verification'}
 Invoke-LabCheck contracts @('run','--project','tests/Architecture.Review','-c','Release')
 Invoke-LabCheck math @('run','--project','experiments/Architecture.1B/Check','-c','Release')
 Invoke-LabCheck core @('build','examples/Spatial.Occupancy.Sample','-c','Release',
@@ -30,6 +33,7 @@ foreach($lane in 'old','new'){
         Copy-Item "$root/src/Spatial.$lib/$bin/Spatial.$lib.dll" $path
     }
     Invoke-LabCheck "$lane-inventory" @("$path/Spatial.Benchmarks.dll",'--inventory')
+    if(!(Select-String "$dir/$lane-inventory.log" -Pattern '^stepper ')){throw 'Missing inventory'}
     Invoke-LabCheck "$lane-proof" @("$path/Spatial.Benchmarks.dll")
     Copy-Item "$path/Spatial.Core.dll" "$dir/client" -Force
     Invoke-LabCheck "$lane-client" @("$dir/client/Spatial.Occupancy.Sample.dll",'--quick-start')
