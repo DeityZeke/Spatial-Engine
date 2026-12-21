@@ -48,6 +48,7 @@ static partial class Program
             Require(Abs(a.T.Sum()-4)<1e-10&&Abs(first)<1e-8&&Abs(measured-expected)<1e-7,"translation");
             line.WriteLine($"{(east?"x":"z")},{(momentum?"momentum":"scalar")},{h},{c},{k},{travel},{expected},{measured}");
         }
+        using var tagFrames=File.CreateText(dir+"/marker.tmp");
         using var marker=File.CreateText(dir+"/marker.csv");
         marker.WriteLine("mode,slope,dx,t,inventory,inside,above600,above1200,peak,meanZ,rmsX,risingAir,markedRising,up600,down600,insideSeconds");
         foreach(int mode in new[]{0,1,2,3})
@@ -96,6 +97,14 @@ static partial class Program
                     mean+=z*q;xx+=Pow(a.Local(i/a.Z),2)*q;
                 }
                 Require(Abs(tag.Sum()*area-450000)<1e-5&&Abs(z6-up+down)<1e-5&&tag.Min()>=-1e-12&&tag.Max()<=1+1e-10,"marker");
+                if(t<=3600||t is 5400 or 7200)
+                {
+                    var id=(slope==3?(fine?"Both":"Pulse"):(slope==0?"Neutral":"Stable")+(fine?"Both":""));
+                    using var bytes=new MemoryStream();
+                    using(var writer=new BinaryWriter(new System.IO.Compression.GZipStream(bytes,System.IO.Compression.CompressionLevel.Fastest,true)))
+                        foreach(double value in tag)writer.Write((float)value);
+                    tagFrames.WriteLine($"C{mode}-{id}/{t},{Convert.ToBase64String(bytes.ToArray())}");
+                }
                 marker.WriteLine($"{mode},{slope},{s.Dx},{t},{tag.Sum()*area},{inside},{z6},{z12},{tag.Max()},{mean/450000},{Sqrt(xx/450000)},{rise},{marked},{up},{down},{residence}");
             }
         }

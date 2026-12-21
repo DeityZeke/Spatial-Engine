@@ -13,6 +13,7 @@ static partial class Program
             case "test": OperatorChecks(); break;
             case "passive": Passive(args[1]); break;
             case "timing": Timing(int.Parse(args[1]),args[2]); break;
+            case "pack": Pack(args[1]); break;
             default: throw new ArgumentException();
         }
     }

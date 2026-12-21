@@ -1,0 +1,10 @@
+77 recorded cases ? offline
+True
+1155 frames, max W error 1.898478947381932e-7
+True
+True
+True
+True
+True
+300 matched tracer inventories
+PASS offline mixing
