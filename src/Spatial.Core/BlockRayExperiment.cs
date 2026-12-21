@@ -78,8 +78,9 @@ internal static class BlockRayExperiment
             return false;
 
         int axis = signs.Axis;
-        double acrossA = axis == 0 ? ray.Origin.Y - min.Y : ray.Origin.X - min.X;
-        double acrossB = axis == 2 ? ray.Origin.Y - min.Y : ray.Origin.Z - min.Z;
+        var originPoint = ray.Origin;
+        long acrossA = axis == 0 ? (long)Math.Floor(originPoint.Y) - min.Y : (long)Math.Floor(originPoint.X) - min.X;
+        long acrossB = axis == 2 ? (long)Math.Floor(originPoint.Y) - min.Y : (long)Math.Floor(originPoint.Z) - min.Z;
         if (acrossA < 0 || acrossA >= 4 || acrossB < 0 || acrossB >= 4)
             return false;
         ulong row = RayRows.Mask(axis, (int)acrossA, (int)acrossB);

@@ -148,7 +148,9 @@ internal static class BlockRayTraversal
             return (min + 3 - origin) / direction <= entry ? 2 : 3;
         }
 
-        return (int)(origin - min);
+        // The stationary axis was clipped to [min, min + 4). Translating
+        // the double first can round across an interior plane or past cell 3.
+        return (int)((long)Math.Floor(origin) - min);
     }
 
     internal static double ExitTime(int index, int step, double origin, double direction, long min) =>

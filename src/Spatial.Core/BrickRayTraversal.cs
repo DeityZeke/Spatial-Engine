@@ -182,6 +182,9 @@ internal static class BrickRayTraversal
 
     private static long InitialBrick(long min, long max, double origin, double direction, double enter)
     {
+        if (direction == 0)
+            return CellRayStepper.Stationary(origin, 2);
+
         long minBrick = min >> 2;
         long lastBrick = (max >> 2) - 1;
         double atEntry = Math.FusedMultiplyAdd(direction, enter, origin);

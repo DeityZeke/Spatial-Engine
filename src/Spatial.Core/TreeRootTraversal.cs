@@ -115,9 +115,8 @@ internal static partial class TreeRayTraversal
             if ((lastBoundary - origin) / direction == range.Exit)
                 last -= step; // The next nominal root owns the boundary, but the query interval excludes its exit.
 
-            long width = 1L << shift;
-            var anchor = new GridPoint((long)Math.Floor(ray.Origin.X / width) << shift,
-                (long)Math.Floor(ray.Origin.Y / width) << shift, (long)Math.Floor(ray.Origin.Z / width) << shift);
+            var anchor = new GridPoint(CellRayStepper.Stationary(ray.Origin.X, shift) << shift,
+                CellRayStepper.Stationary(ray.Origin.Y, shift) << shift, CellRayStepper.Stationary(ray.Origin.Z, shift) << shift);
             line = new RootLine(axis, step, shift, origin, direction, anchor, range, first, last + step);
             return true;
         }

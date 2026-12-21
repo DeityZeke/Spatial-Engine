@@ -73,10 +73,7 @@ internal struct CellRayStepper
         int step, int shift, RayInterval interval)
     {
         if (step == 0)
-        {
-            long stationary = (long)Math.Floor(origin / (1L << shift));
-            return (Math.Clamp(stationary, min >> shift, (max >> shift) - 1), double.PositiveInfinity);
-        }
+            return (Stationary(origin, shift), double.PositiveInfinity);
 
         long index = Initial(min, max, origin, direction, shift, interval.Enter);
         long far = step > 0 ? (max >> shift) - 1 : min >> shift;
@@ -142,8 +139,16 @@ internal struct CellRayStepper
         return enter < exit;
     }
 
+    // Clipping already proved containment. Floor before scaling so even the
+    // smallest negative double stays in the slab below zero. Signed shift
+    // implements floor division on the validated integral world coordinate.
+    internal static long Stationary(double origin, int shift) => (long)Math.Floor(origin) >> shift;
+
     internal static long Initial(long min, long max, double origin, double direction, int shift, double enter)
     {
+        if (direction == 0)
+            return Stationary(origin, shift);
+
         long first = min >> shift;
         long last = (max >> shift) - 1;
         double atEntry = Math.FusedMultiplyAdd(direction, enter, origin);
