@@ -1,5 +1,7 @@
 # Experiment dispositions
 
+**Architecture Review.1D.2 · 20 December 2026** · [Private source trial](../docs/Architecture-Review.1D.2.md). Retain the whole-stepper candidate for review. Primitive-only extraction leaves setup and tie handling duplicated. Revisit tick helpers if a larger compatible operation emerges. Keep 1B packaging at 138b5e3, 1C at c7cff42 and 1D.1 comparison at 7178abe. Preserve known parallel ray failures separately from the [performance screens](../docs/Architecture-Review.1D.2-performance.md).
+
 **Architecture Review.1C · 20 December 2026** · [RoomHeat pilot](../docs/Architecture-Review.1C-performance.md) for review. Consider Compact word access for frequent material replacements, public enumeration for mixed support, Next masks for existing Next owners. Reject unconditional point reconstruction. Defer redundant preparation until repeated reads are demonstrated. Known edits reduced reads but left reconciliation, contacts and stability global. Revisit with measured downstream invalidation savings.
 
 **Architecture Review.1B · 20 December 2026** · [Five builds and broader estimate](../docs/Architecture-Review.1B-assemblies.md) accepted. Retain stock dependencies. Revisit packaging with a joint deployment requirement or measured consumer gain. Next native mixed masks beat point reconstruction in the isolated acquisition. Require equivalent unknown handling, held edits and complete heat costs before any migration.

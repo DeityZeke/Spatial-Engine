@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[Architecture Review.1D.2](../docs/Architecture-Review.1D.2.md) for review** · Private stepper link, separate quarter-metre formulas, [timing qualifications](../docs/Architecture-Review.1D.2-performance.md) and [two historical geometric failures](../docs/Architecture-Review.1D.2.md#geometric-counterexamples). Full verification now runs both material and mathematical regression clients.
+
 **[Architecture Review.1D.1](../docs/Architecture-Review.1D.1.md) accepted** · 1A–C accepted with qualifications. Installed RoomHeat now uses existing regional copy capability for mixed materials, retaining Lean's exact fallback. [Confirmed workshop reduction of 16.00%](../docs/Architecture-Review.1D.1-performance.md). Keep Core and Next independent. [Provisional sequence](FUTURE_RESEARCH.md#architecture-review).
 
 **[Architecture Review.1C](../docs/Architecture-Review.1C.md) accepted** · [Room inspection](../docs/evidence/architecture.1c/room.html) and [performance](../docs/Architecture-Review.1C-performance.md). Keep ownership independent. Compact word access recovered most of the measured thermal gain.
