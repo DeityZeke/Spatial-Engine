@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air column · ED.1B.3</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1560px;background:#09151e;color:#edf4f5;font:14px/1.45 system-ui;padding:20px 3vw 32px}
+header,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:27px;letter-spacing:-.7px;margin:0}b{color:#fff}label,small,.dim{color:#a6bbc6}
+button,select{font:inherit;background:#183141;border:1px solid #345061;color:#f3f8fa;border-radius:6px;padding:7px 10px;cursor:pointer}
+button:hover,button.active,#play{background:#83e1ce;color:#0d242a;border-color:#83e1ce}
+button:disabled{opacity:.45}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 9px}#guide{color:#c8d9e2;min-height:23px}
+.bar{padding:12px 0}input{accent-color:#81e2d1}#time{flex:1;min-width:150px}#clock{font:600 16px monospace;color:#8eead7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{background:#102331;border:1px solid #28404e;padding:13px;border-radius:11px;min-width:0}
+article select{width:100%;background:#142e40;font-weight:600}article+article select{border-color:#967547}
+canvas{display:block;width:100%}.map{cursor:crosshair} .caption{font-size:12px;color:#a6bbc6;margin:6px 0} .meta{color:#b7cbd8;font-size:13px;padding:7px 0}
+.metric{font:13px/1.65 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:7px}.values div{border-bottom:1px solid #244252;display:flex;justify-content:space-between;gap:6px}
+.legend{height:8px;width:34%;background:linear-gradient(90deg,#4ac5ff,#112431,#ff9846);border-radius:2px}
+h3{font-size:13px;color:#b9ceda;letter-spacing:.5px;margin:10px 0 4px}
+.line{display:flex;justify-content:space-between;align-items:center;color:#b9ceda;font-size:12px}
+footer{margin:13px 0;color:#9eb6c3}#plots{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:920px){.grid,#plots{grid-template-columns:1fr}.metric{font-size:12px}}
+</style>
+<header><h1>Air column <span class="dim">/</span> Heat in motion</h1><span id="status">SpatialLab &nbsp; · &nbsp; ED.1B.3 &nbsp; / &nbsp; recorded dry sections</span></header>
+<nav id="nav"></nav><div id="guide"></div>
+<div class="bar"><button id="back">−</button><button id="play">Play</button><button id="next">+</button>
+<output id="clock"></output><input type="range" id="time" min="0" max="24" value="6" aria-label="Recorded time">
+<select id="rate" aria-label="Playback"><option value="1200">Slow</option><option value="550" selected>Normal</option><option value="180">Fast</option></select>
+<select id="field" aria-label="Scalar"><option>Thermal anomaly</option><option>Horizontal velocity</option><option>Vertical velocity</option><option>Pressure</option><option>Origin marker</option></select>
+<select id="plane" aria-label="Plane"><option>300</option><option selected>600</option><option>1200</option></select> m
+<label><input type="checkbox" id="shared" checked>Shared scale</label>
+<label><input type="checkbox" id="arrows" checked>Vectors</label><label><input type="checkbox" id="flow">Streamlines</label></div>
+<div class="grid" id="panels"></div>
+<div id="plots"></div>
+<footer>Five-minute records · vertical axis exaggerated · gold strip marks heating, grey after cutoff · dotted line marks the budget plane · crosshair samples the same physical location. Vectors show direction with speed-dependent length. Streamlines trace a frozen field. Pressure is relative to the section mean. Velocity colors sample east and upper faces. Teal points represent the left section and amber the right. Point histories show recorded samples, with the cursor at the current time. A dash marks unavailable data.<br>
+T0 donor · T1 limited background reconstruction · T2 limited full scalar. M0 unmixed · M3 thermal and momentum mixing. Origin marks initially heated air with donor advection only. Heat includes background, anomaly, correction and explicit mixing. Positive means upward. Inventories show change since release per metre alongshore.</footer>
+<script>
+const runs=[@@CASES@@],$=id=>document.getElementById(id);
+function csv(raw){let [header,...data]=raw.trim().split('\n'),cols=header.split(',');return data.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[cols[i],i===0||isNaN(+v)?v:v===''?null:+v])))}
+const planes=new Map(csv(`@@PLANES@@`).map(p=>[[p.key,p.t,p.h].join('/'),p])),tracks=new Map(csv(`@@TRACKS@@`).map(p=>[[p.key,p.t].join('/'),p])),all=csv(`@@SUMMARY@@`);
+const presets=[
+['01   Transport','O1-T0M3','O1-T2M3',6,0,'Compare actual upward heat and the inventory above 600 m. The right section limits reconstructed full-temperature fluxes.'],
+['02   Gradient','O1-T0M3','O2-T0M3',12,0,'Halve both pitches. Opposite flows sample the background at different heights. Compare the negative background contribution.'],
+['03   Ceiling','N2-T0M3','Tall2-T0M3',8,4,'Same initial marker and source. Watch arrival in the upper 300 m under two closed lids.'],
+['04   Coast','Sea1-T0M0','Sea1-T0M3',27,2,'Land begins at the center. Look for late rising air near the right wall and compare its position with the mixed section.'],
+['05   Mixing','O1-T0M3K6.25','O1-T0M3K100',6,2,'Both coefficients change together. Compare core width and speed under identical input.'],
+['06   Shutoff','O1-T2M3','N1-T0M3',9,2,'Heat stopped at 1800 s. Motion and heat transfer continue after the source shuts off.']];
+const units=['K','m/s','m/s','Pa','fraction'],colors=['#83e1ce','#ffbd71'];
+let timer=0,ready=false,serial=0,px=0,pz=600;
+const fmt=(x,n=2)=>x==null||!isFinite(x)?'—':Number(x).toFixed(n);
+function label(s){return s.Id+'  ·  '+(s.Coast?'Coast':s.Slope==0?'Neutral':s.Slope==9?'Stable':'Ordinary')+'  ·  '+s.Dx+' × '+s.Dz+' m  ·  lid '+s.Lid+' m  ·  K '+(s.Mode?s.Coefficient:0)}
+for(let i=0;i<2;i++){
+ $('panels').insertAdjacentHTML('beforeend','<article><select aria-label="Section '+(i+1)+'" id="pick'+i+'">'+runs.map(r=>'<option value="'+r.s.Id+'">'+label(r.s)+'</option>').join('')+'</select><div class="meta" id="meta'+i+'"></div><canvas class="map" width="1200" height="440" id="map'+i+'"></canvas><div class="line" id="scale'+i+'"></div><div class="metric" id="probe'+i+'"></div><div id="stats'+i+'"></div></article>');
+ $('pick'+i).onchange=()=>{stop();$('guide').textContent='Custom pair · linked time and position';document.querySelectorAll('nav button').forEach(b=>b.className='');draw()};
+ $('map'+i).onclick=e=>{let s=pair()[i].s,b=e.target.getBoundingClientRect();px=((e.clientX-b.left)/b.width*600-44)/540*s.Width-s.Width/2;pz=(195-(e.clientY-b.top)/b.height*220)/180*s.Lid;draw()};
+}
+for(let i=0;i<3;i++)$('plots').insertAdjacentHTML('beforeend','<article><b>'+['Maximum ascent · m/s','Half width at plane · m','Peak ascent by mesh · m/s'][i]+'</b><canvas width="760" height="210" id="plot'+i+'"></canvas></article>');
+function pair(){return [0,1].map(i=>runs.find(r=>r.s.Id===$('pick'+i).value))}
+async function decode(f){
+ if(!f.raw){let b=Uint8Array.from(atob(f.fields),c=>c.charCodeAt(0));f.raw=new Float32Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}return f.raw
+}
+const color=v=>{v=Math.max(-1,Math.min(1,v));let q=v<0?[74,197,255]:[255,152,70];return 'rgb('+[17,36,49].map((a,i)=>Math.round(a+Math.abs(v)*(q[i]-a))).join(',')+')'};
+function panel(i,r,a,f,limit,t,h){
+ const {s,X,Z}=r,n=X*Z,w=540/X,d=180/Z,c=$('map'+i).getContext('2d'),tr=tracks.get(s.Id+'/'+t),p=planes.get([s.Id,t,h].join('/')),res=all.find(v=>v.key===s.Id);
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,600,220);c.font='11px system-ui';
+ const vel=(x,z)=>{let k=x*Z+z;return [(a[n+k]+(x?a[n+k-Z]:0))/2,(a[2*n+k]+(z?a[2*n+k-1]:0))/2]};
+ for(let x=0;x<X;x++){
+  for(let z=0;z<Z;z++){c.fillStyle=color(a[n*f+x*Z+z]/limit);c.fillRect(44+w*x,195-(z+1)*d,w+.35,d+.35)}
+  if(r.Input[x]){c.fillStyle=t<s.Off?'#ffd66a':'#8194a1';c.fillRect(44+w*x,196,w+.2,4)}
+ }
+ c.save();c.beginPath();c.rect(44,15,540,180);c.clip();
+ if($('flow').checked){
+  c.strokeStyle='#d4effb77';c.lineWidth=.8;
+  for(let j=0;j<17;j++)for(let k=0;k<5;k++){
+   let x=(j+.5)*X/17,z=(k+.5)*Z/5;c.beginPath();c.moveTo(44+w*x,195-z*d);
+   for(let l=0;l<100&&x>=0&&x<X&&z>=0&&z<Z;l++){let [u,v]=vel(Math.floor(x),Math.floor(z)),m=Math.hypot(u,v);if(m<1e-5)break;
+    x+=.22*u/m;z+=.22*v/m*s.Dx/s.Dz;c.lineTo(44+w*x,195-z*d)}c.stroke()
+  }
+ }
+ if($('arrows').checked){
+  c.strokeStyle='#f2fbffbe';c.lineWidth=1;
+  for(let x=0;x<X;x+=Math.ceil(X/29))for(let z=0;z<Z;z+=Math.ceil(Z/10)){
+   let [u,v]=vel(x,z),m=Math.hypot(u,v);if(m<.001)continue;
+   c.save();c.translate(44+w*(x+.5),195-d*(z+.5));c.rotate(Math.atan2(-v*d/s.Dz,u*w/s.Dx));let b=3+Math.min(10,10*Math.sqrt(m));c.beginPath();c.moveTo(-b*.45,0);c.lineTo(b*.55,0);c.lineTo(b*.55-3,-2);c.moveTo(b*.55,0);c.lineTo(b*.55-3,2);c.stroke();c.restore()
+  }
+ }
+ c.restore();let yy=195-180*h/s.Lid;c.strokeStyle='#aec3cc';c.strokeRect(44,15,540,180);c.setLineDash([4,4]);c.strokeStyle='#ffeab1';c.beginPath();c.moveTo(44,yy);c.lineTo(584,yy);c.stroke();c.setLineDash([]);
+ c.fillStyle='#b1c5ce';c.textAlign='right';c.fillText(s.Lid+' m',40,18);c.fillText(h,40,yy+3);c.fillText('0',40,195);
+ c.textAlign='left';c.fillText('−'+s.Width/2000+' km',44,214);c.fillText('0',311,214);c.fillText('+'+s.Width/2000+' km',536,214);
+ let x=Math.floor((px+s.Width/2)/s.Dx),z=Math.floor(pz/s.Dz),probe='outside';
+ if(x>=0&&x<X&&z>=0&&z<Z){
+  c.strokeStyle='white';c.beginPath();c.arc(314+px*540/s.Width,195-pz*180/s.Lid,5,0,7);c.stroke();
+  probe=fmt(a[f*n+x*Z+z],5)+' '+units[f]
+ }
+ $('scale'+i).innerHTML='−'+fmt(limit,4)+' <div class="legend"></div> +'+fmt(limit,4)+' '+units[f]+' &nbsp; · &nbsp; '+s.Width/1000+' km';
+ $('probe'+i).textContent='Probe ('+Math.round(px)+', '+Math.round(pz)+') m   '+probe;
+ $('meta'+i).textContent=(t<s.Off?'Heating':'Off')+' · '+s.Flux+' W/m² through '+s.Off+' s   /   '+s.Slope+' K/km   /   Peak '+fmt(res.peak,3)+' m/s at '+res.at+' s';
+ let row=(k,v)=>'<div><span class="dim">'+k+'</span><b>'+v+'</b></div>';
+ let power=v=>t?fmt(v/t/1000):'—';
+ $('stats'+i).innerHTML='<h3>'+h+' m · average since start, kW/m</h3><div class="values metric">'+row('Background',power(p.bg))+row('Anomaly',power(p.anomaly))+row('Correction',power(p.correction))+row('Explicit mix',power(p.diffusion))+row('Net ↑',power(p.total))+row('Last 300 s ↑',t?fmt(p.intervalW/1000):'—')+'</div><h3>Stored heat · MJ/m &nbsp; / &nbsp; Motion now</h3><div class="values metric">'+row('Above',fmt(p.above/1e6))+row('Below',fmt(p.below/1e6))+row('Residual J/m',p.errAbove.toExponential(1))+row('Tag above',fmt(100*p.tagAbove/tr.tagMass,1)+'%')+row('Max W',fmt(tr.maxW,3)+' m/s')+row('Peak x, z m',tr.maxW?tr.x+', '+tr.z:'—')+row('Half width',fmt(p.half,0)+' m')+row('RMS spread',fmt(p.rms,0)+' m')+'</div>';
+}
+function plot(i,r,t,h,count){
+ const ctx=$('plot'+i).getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,380,105);ctx.font='11px system-ui';
+ let data=r.map(({s,frames})=>i===2?[1,2,3].map(l=>all.find(v=>v.key===s.Id.replace(/\d-T/,l+'-T'))?.peak):frames.slice(0,count).map(f=>i===0?tracks.get(s.Id+'/'+f.t).maxW:planes.get([s.Id,f.t,h].join('/')).half));
+ let top=Math.max(1e-8,...data.flat().filter(Number.isFinite)),end=i===2?2:count-1;
+ ctx.fillStyle='#b7cbd8';ctx.fillText(top<=1e-8?'—':fmt(top,i===1?0:3),0,14);ctx.fillText(i===2?'375 × 150':'0 s',44,101);ctx.fillText(i===2?'187.5 × 75':'',170,101);ctx.fillText(i===2?'93.75 × 37.5':end*300+' s',306,101);
+ ctx.strokeStyle='#446175';ctx.strokeRect(45,9,320,74);
+ if(i!==2){ctx.fillStyle='#91a9b6';ctx.fillRect(45+t/300*320/end,9,1,74)}
+ data.forEach((line,k)=>line.forEach((v,j)=>{if(!Number.isFinite(v))return;ctx.beginPath();ctx.arc(45+j*320/end,83-74*v/top,k?2.3:3.7,0,7);ctx.fillStyle=colors[k];ctx.fill()}));
+}
+async function draw(){
+ let token=++serial,r=pair(),count=Math.min(...r.map(x=>x.frames.length));$('time').max=count-1;
+ let j=+$('time').value,t=j*300,h=+$('plane').value,f=$('field').selectedIndex;
+ let fields=await Promise.all(r.map(x=>decode(x.frames[j])));if(token!==serial)return;
+ let limits=fields.map((a,i)=>{let n=r[i].X*r[i].Z;return Math.max(.0001,...a.subarray(n*f,n*(f+1)).map(Math.abs))});
+ $('clock').textContent=t+' s';r.forEach((x,i)=>panel(i,x,fields[i],f,$('shared').checked?Math.max(...limits):limits[i],t,h));for(let i=0;i<3;i++)plot(i,r,t,h,count);
+ ready=true
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
+async function preset(i){
+ stop();let [name,a,b,j,f,g]=presets[i];$('pick0').value=a;$('pick1').value=b;$('time').max=48;$('time').value=j;$('field').selectedIndex=f;$('guide').textContent=g;
+ document.querySelectorAll('nav button').forEach((b,k)=>b.className=i===k?'active':'');await draw()
+}
+presets.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>preset(i);$('nav').append(b)});
+function step(d){$('time').value=Math.max(0,Math.min(+$('time').max,+$('time').value+d));return draw()}
+$('back').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
+$('play').onclick=()=>{if(timer){stop();return}if($('time').value===$('time').max)$('time').value=0;$('play').textContent='Pause';timer=setInterval(()=>{step(1);if($('time').value===$('time').max)stop()},+$('rate').value)};
+$('rate').onchange=()=>{if(timer){stop();$('play').click()}};
+for(let id of ['field','plane','shared','arrows','flow','time'])$(id).oninput=draw;
+preset(0).catch(e=>$('status').textContent=e.stack);
+</script></html>

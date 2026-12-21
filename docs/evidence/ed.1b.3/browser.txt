@@ -1,0 +1,8 @@
+﻿SpatialLab   ·   ED.1B.3   /   recorded dry sections
+True
+595 frames peak error 1.1870479799114264e-7
+True
+True
+True
+True
+PASS offline transport
