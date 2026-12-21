@@ -1,8 +1,17 @@
 # Environmental Dynamics
 
-20 December 2026 · Independent research for persistent, spatially evolving, causally realistic game environments. Identify what the model imposes, what emerges and what breaks under changed support. Environmental processes continue while unobserved. Observations, visualization, saves and prepared data must preserve physical support, source time and ownership. Windward and the future voxel/destructible application remain independent consumers. They may use different geometry, storage, construction and presentation.
+21 December 2026 · Independent research for persistent, spatially evolving, causally realistic game environments. Identify what the model imposes, what emerges and what breaks under changed support. Environmental processes continue while unobserved. Observations, visualization, saves and prepared data must preserve physical support, source time and ownership. Windward and the future voxel/destructible application remain independent consumers. They may use different geometry, storage, construction and presentation.
 
 ## Current handoff
+
+[ED.1B.3A](../docs/ED.1B.3A.md) implemented for independent review on local main from ad49eb1. [Plan](../docs/ED.1B.3A-plan.md) · [Archive and recovery](../archive/Environmental/README.md) · [Numerical contracts and reproduction](../experiments/Environmental.Dynamics/README.md) · [Performance](../docs/ED.1B.3A-performance.md) · [Offline comparison](../docs/evidence/ed.1b.3a/timing/compare.html). Stop here. Neither a supported migration nor a new solver is authorized.
+
+* Continue regional experiments in the standalone internal Dynamics assembly. Shared conservative pairs, incoming momentum derivative and column validation preserve the specialized hydrostatic island and dry section layouts and stage order. Maintain separate historical executables, captures and numerical evidence. Keep the generator frozen in Transport. Supported Wind, Flow, Thermal, Smoke and Carrier retain their existing consumers and dependencies.
+* All 73 island hours, 24 VerticalMomentum and 25 Mixing pairs, 126 prescribed records and 132 trajectory replays passed. The Next replay compared 4,044 section states including initialization. Preserve exact frozen controls before changing numerical order. The dry minimal option saves 172,032 B of state. No new ongoing step allocation was observed.
+* Use the optional Next adapter where an occupancy owner exists. Point and mask compilation work through the public view. Refuse mixed or unknown support, overhangs and cavities, retain old domains and explicitly reinitialize after edits. Per-publication invalidation is conservative. Occupancy supplies no material information. No new public spatial capability was necessary. Historical → mask aggregate across 20 ordinary jobs was +0.89% and reversed under pinned runtime settings. Preserve the measured cost of checked frame reads. Independent passive scans beat all three alternatives in measured medians for 1–8 fields. No evidence for mandatory field preparation.
+* ED.1B.3 accepted with qualifications. At 1,800 s −17.47 and +15.00 MJ/m concern anomaly inventory above 600 m. T2 peak and width still change about 17–18% under refinement. Half-cell sensitivity, unmixed collapse, neutral and coastal variability, severe vortex loss, donor tag diffusion and first-order momentum remain. Compare coastal scales against measured boundary-layer depth, pitch and walls. K=25 m²/s is illustrative. Investigate established stability-aware mixing, TKE, stability-aware Smagorinsky and resolution-dependent partly resolved convection separately.
+
+### Previous handoff · ED.1B.3
 
 [ED.1B.3](../docs/ED.1B.3.md) implemented for independent review on local main from 2d58586. [Plan](../docs/ED.1B.3-plan.md) · [Offline sections](../docs/evidence/ed.1b.3/transport.html) · [Cost](../docs/ED.1B.3-performance.md) · [Reproduction](../experiments/Environmental.Transport/README.md). No automatic authorization of a follow-up.
 
@@ -35,7 +44,7 @@
 
 ## Provisional sequence
 
-The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.3. ED.1B.4 inserts a dry comparison before the existing ED.1C sequence. Local.0 runs on an independent research timetable once separately authorized.
+The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.3A. ED.1B.4 remains the umbrella for 4A–4D and inserts a dry comparison before the existing ED.1C sequence. Local.0 runs on an independent research timetable once separately authorized.
 
 | Stage | Question |
 |---|---|
@@ -43,8 +52,13 @@ The owner may consolidate, reorder or reject any proposed stage on evidence. Imp
 | ED.1A | Atmospheric depth, vertical resolution, boundary dependence and long-term balance, accepted with qualifications |
 | ED.1B.1 | Independent movement reference, dry coast and ridge, vertical transport and symmetry, accepted as research |
 | ED.1B.2 | Dry mixing and grid dependence, accepted with qualifications |
-| ED.1B.3 | Thermal transport, atmospheric confinement and coastal instability, implemented for review |
-| ED.1B.4 | Proposed three-dimensional dry atmospheric comparison and return to the island, conditional on review |
+| ED.1B.3 | Thermal transport, atmospheric confinement and coastal instability, accepted with qualifications |
+| ED.1B.3A | Historical capsule, numerical consolidation and optional Next pilot, implemented for review |
+| ED.1B.4A | Proposed 3D pressure feasibility. Small direct control, matrix-free preconditioned conjugate gradient, previous-solution initialization and alternatives informed by EF pressure evidence |
+| ED.1B.4B | Proposed extruded dry section preserving invariant pulse and coastline trajectories |
+| ED.1B.4C | Proposed transverse perturbations, isolated and interacting thermals, coastal organization, mixing sensitivity and physical versus numerical scales |
+| ED.1B.4D | Proposed bounded dry island, matched original hydrostatic and independently advanced 3D momentum |
+| ED.Local.0 | Proposed parallel workshop with prescribed exterior conditions, requiring separate authorization and independent of regional weather progress |
 | ED.1C.1 | Sustainable thermal and moisture balance |
 | ED.1C.2 | Clouds, precipitation and atmospheric feedback |
 | ED.1C.3 | Surface hydrology, drainage and groundwater |
