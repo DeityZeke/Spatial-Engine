@@ -1,5 +1,9 @@
 # SpatialLab · current handoff
 
+20 December 2026 · **[ED.1B.2](../docs/ED.1B.2.md) ready for independent review.** Started at ef0e627 in the requested isolated checkout. Frozen plan c460d16, parity 429bd20, unmixed 308a96d, physical controls and timing 8b1d6b5, offline comparison 6ecdd7d, return diagnostic b84b070, reports 6167ecc. All 105 dry trajectories finished within gates, 24 historical pairs matched and [offline checks](../docs/evidence/ed.1b.2/browser.txt) passed. Keep the [heat and boundary follow-up](ENVIRONMENTAL_DYNAMICS.md#current-handoff) proposed only. No runtime promotion. Stop here.
+
+Nathan handles pushing and syncing manually. Prepare future commits on local main in the primary checkout unless a separate branch is explicitly specified. For a named branch, preserve other worktrees and make the completed branch visible in the primary checkout when safe. ED.1B.2 explicitly requested environmental-dynamics-1b-2 and no merge.
+
 20 December 2026 · **Accepted on main.** Architecture Review through 1D.1 (7178abe) and Environmental Dynamics through ED.1B.1 (ab5119e) retain their full histories, raw measurements and visualizations. Permanent changes include the [AirState correction](../docs/Architecture-Review.1B.md#baseline-correction-and-reproduction), [RoomHeat material acquisition](../docs/Architecture-Review.1D.1.md) and [regression checks](../tests/RoomHeat.Materials/Program.cs). Compact word access and the [independent vertical momentum model](../docs/ED.1B.1.md) remain experimental. Core and Next remain independent. Windward integration is separate. The next proposed checkpoints are [1D.2](FUTURE_RESEARCH.md#architecture-review) and [ED.1B.2](ENVIRONMENTAL_DYNAMICS.md#provisional-sequence).
 
 ## Checkpoint history

@@ -9,8 +9,8 @@ Independent game-oriented research. The owner wants causal realism, with the num
 | ED.0 | How much regional weather evolves on a calm island from solar forcing, terrain and material properties? [Replay](../docs/evidence/ed.0/island.html) · [Cost](../docs/ED.0-performance.md) |
 | ED.1A | [Atmospheric height, vertical resolution, boundaries and persistence](../docs/ED.1A.md). The 30-day island did not settle. |
 | ED.1B.1 | [Independent vertical movement and symmetry](../docs/ED.1B.1.md). Strong cores stayed two cells wide in the horizontal pulse sweep. |
-| ED.1B.2 | Stability, physical mixing, entrainment and boundary sensitivity. Start with the smallest dry width test. |
-| ED.1B.3 | Three-dimensional island movement comparison if the section evidence warrants it. |
+| ED.1B.2 | [Dry width and physical mixing](../docs/ED.1B.2.md), for review. Ordinary bulk movement can be stable while extremes change. Test local refinement independently along each axis. |
+| ED.1B.3 | Proposed donor-gradient heat and neutral higher-lid tests with passive origin tracking. Reassess the three-dimensional island comparison after these checks. |
 | ED.1C.1 | Sustainable thermal and moisture balance. |
 | ED.1C.2 | Clouds, precipitation and atmospheric feedback. |
 | ED.1C.3 | Surface hydrology, drainage and groundwater. |
