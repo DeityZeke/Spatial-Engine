@@ -54,6 +54,15 @@ sealed partial class Slice
     public double Peak,MinW,PeakAt,PeakX,PeakZ,PeakCentre,LowMax,LowMin,PeakReturn,
         Onset=-1,AfterPeak,AfterTime,Reach,MaxLow,MostInflow,Windward,Lee,PeakAcceleration,PriorMax;
     public int PeakCells;
+    void ResetObservations()
+    {
+        LowPlane=Lower=Upper=default;
+        Peak=MinW=PeakAt=PeakX=PeakZ=PeakCentre=LowMax=LowMin=PeakReturn=0;
+        AfterPeak=AfterTime=Reach=MaxLow=MostInflow=Windward=Lee=PeakAcceleration=0;
+        Onset=-1;PeakCells=0;
+        // Acceleration uses the velocity at the interval boundary, even on rollback.
+        PriorMax=W.Max();
+    }
     double Low(int x)
     {
         double sum=0;

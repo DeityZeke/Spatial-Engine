@@ -104,8 +104,19 @@ sealed partial class Slice
         if(S.Solar)for(int x=0;x<X;x++)sum+=(Ground[x]-Ref)*(x<X/2?12e6:1.45e6);
         return sum/X;
     }
+    // A physical restart begins a new measurement interval at the restored clock.
+    // Setup belongs to this owner and is retained across intervals.
     public void ResetBudget()
     {
+        Steps=Retries=0;
+        Work=default;
+        External=GrossInput=GrossWork=HeatError=EnergyError=PeakHeatError=PeakEnergyError=0;
+        MaxImpulseError=WorstDiv=WorstPressure=MaxCfl=InternalHeat=0;
+        PredictTicks=SolveTicks=CorrectTicks=BoundaryTicks=TransportTicks=SurfaceTicks=AuditTicks=0;
+        ViscousTicks=ThermalTicks=RetryTicks=0;
+        mixing?.ResetMeasurements();
+        correction?.ResetMeasurements();
+        ResetObservations();
         initialHeat=Heat();initialKE=KE=.5*Scale*(U.Sum(q=>q*q)+W.Sum(q=>q*q));
         initialU=Scale*U.Sum();initialW=Scale*W.Sum();
     }

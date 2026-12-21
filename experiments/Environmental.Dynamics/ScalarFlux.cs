@@ -32,6 +32,11 @@ sealed class ScalarFlux
     public long ExtraBytes=>32L*ax.Length;
     public long Proposals,Limited,Blocked,BuildTicks,ApplyTicks;
     public double C300,C600,C1200,GrossCorrection;
+    internal void ResetMeasurements()
+    {
+        Proposals=Limited=Blocked=BuildTicks=ApplyTicks=0;
+        C300=C600=C1200=GrossCorrection=0;
+    }
 
     internal ScalarFlux(SectionGrid grid,double[] values,double[] increment,Scheme scheme,double? referenceGradient,
         bool trace=false,double density=1,double capacity=1)

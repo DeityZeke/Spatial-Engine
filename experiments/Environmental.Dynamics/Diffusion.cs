@@ -8,6 +8,7 @@ sealed class Diffusion
     readonly double[] delta;
     readonly bool Trace;
     public double Diff300,Diff600,Diff1200,InternalMix;
+    internal void ResetMeasurements()=>Diff300=Diff600=Diff1200=InternalMix=0;
     public Diffusion(SectionGrid support,double coefficient,double slopePerKm,double[] scratch,
         bool trace=false,double density=1,double capacity=1)
     {
