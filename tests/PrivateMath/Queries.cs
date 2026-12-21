@@ -96,21 +96,24 @@ static partial class Checks
             foreach(double z in new[]{-double.Epsilon,-1e-20,-1e-9,0})
             {
                 VoxelRay ray=new(new(0,.5,z),new(1,0,0),3);
-                long? cell;
-                try {cell=av.Cast(ray,RayQuery.Closest).Candidate?.Cell.Z;}
-                catch(ArgumentOutOfRangeException error) when(error.ParamName=="z" && z<0 && z+4==4)
+                long expected=z<0?-1:0;
+                void Compare(string lane,Func<long?> run)
                 {
-                    cell=98; // terminal local subtraction rounded up to 4
+                    long actual;
+                    try{actual=run()??99;}
+                    catch(ArgumentOutOfRangeException e) when(differences!=null&&e.ParamName=="z"){actual=98;}
+                    if(actual!=expected)
+                    {
+                        Fail("parallel",$"{lane}/{z:R}",actual.ToString(),expected.ToString());
+                        patches.Add(((int)log.BaseStream.Position,expected));
+                    }
+                    log.Write(actual);
                 }
-                var bc=bv.Cast(new(new(-16,-16,-16),new(16,16,16)),ConvertRay(ray)).Candidate;
-                string label=cell==98?"z-range":cell?.ToString()??"miss";
-                Console.WriteLine($"Parallel z {z:R} expected {Math.Floor(z)} {(OccupancyProfile)k} {label} {(N.Travel)k} {bc?.Cell.Z}");
-                log.Write(cell??99);log.Write(bc?.Cell.Z??99);
-                if(cell!=Math.Floor(z) || bc?.Cell.Z!=Math.Floor(z))defects++;
-                Require(cell==Math.Floor(z) || (z==-double.Epsilon && cell is null or 0) || cell==98,"parallel core");
-                Require(bc?.Cell.Z==Math.Floor(z) || (z==-double.Epsilon && bc?.Cell.Z==0),"parallel next");
+                Compare(((OccupancyProfile)k).ToString(),()=>av.Cast(ray,RayQuery.Closest).Candidate?.Cell.Z);
+                Compare(((N.Travel)k).ToString(),()=>bv.Cast(new(new(-16,-16,-16),new(16,16,16)),ConvertRay(ray)).Candidate?.Cell.Z);
             }
         }
+        Require(count==806400&&2*retained==403200,"query coverage");
         Console.WriteLine($"Results {count}, held {2*retained}, nonresident {gaps}, work stops {budgets}, earlier gaps {earlier}");
     }
 }

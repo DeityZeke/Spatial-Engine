@@ -13,14 +13,20 @@ static partial class Checks
 
     static void Record(string label,string baseline,Action<BinaryWriter> run)
     {
-        using var hash=SHA256.Create();
-        using var stream=new CryptoStream(Stream.Null,hash,CryptoStreamMode.Write);
+        using var stream=new MemoryStream();
         using var output=new BinaryWriter(stream);
+        patches.Clear();
         run(output);
-        stream.FlushFinalBlock();
-        string actual=Convert.ToHexString(hash.Hash!);
-        Require(actual==baseline,$"{label} differs from ef0e627: {actual}");
-        Console.WriteLine($"PASS {label} differential {actual}");
+        var bytes=stream.GetBuffer().AsSpan(0,(int)stream.Length);
+        string actual=Convert.ToHexString(SHA256.HashData(bytes));
+        // In historical diagnostics only, substitute oracle-owned coordinates
+        // in a second transcript. The real failures still give a nonzero exit.
+        foreach(var (offset,value) in patches)
+            System.Buffers.Binary.BinaryPrimitives.WriteInt64LittleEndian(bytes[offset..],value);
+        string projected=Convert.ToHexString(SHA256.HashData(bytes));
+        Console.WriteLine($"{label} raw {actual} oracle {projected}");
+        if(actual!=baseline)Fail("digest",label,actual,baseline);
+        else Console.WriteLine($"PASS {label} differential {actual}");
     }
 
     static int Main(string[] args)
@@ -30,15 +36,30 @@ static partial class Checks
             Inventory();
             return 0;
         }
-        // Freeze comparison to the independently built original, including known failures.
-        // A future boundary fix must intentionally update this characterization.
-        Record("steps","A439B966C70DB5611B2C3FE29982CCC36BAC66486A8ED91A8F5732A64BDB7BA2",Steps);
-        Record("queries","CF8E6FE07B69BF96699EC5EF29F752FF424A93EF71AE52A849FCC59C3F8AF498",Queries);
+        if(args is ["--diagnose",var path])
+        {
+            differences=File.CreateText(path);
+            differences.WriteLine("group,id,actual,expected");
+        }
+        System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+        Boundaries();
+        Record("steps","C24ECA7F71D27CD49D62CC8B7BCDA262BB8CB75FEE745A441BECD5573ADC8786",Steps);
+        Record("queries","741939F9144F1C3D4DEA5FE7577D5518EC92C4F741637A9B916777D42030FC49",Queries);
         Record("quarter","86E95D57FC4149D8F27278345511ACBD98BA4675F4A2255B3E4397ECCBACB664",Quarter);
-        return args.Contains("--strict") && defects>0?1:0;
+        differences?.Dispose();
+        Console.WriteLine($"Geometric and transcript failures {defects}");
+        return defects==0?0:1;
     }
 
     static int defects;
+    static StreamWriter? differences;
+    static readonly List<(int offset,long value)> patches=[];
+    static void Fail(string group,string id,string actual,string expected)
+    {
+        if(differences==null)throw new InvalidDataException($"{group} {id}: {actual} expected {expected}");
+        differences.WriteLine($"{group},{id.Replace(", ","+")},{actual},{expected}");
+        defects++;
+    }
 
     // Enumerate every candidate cube, including misses. No initial-cell or crossing logic.
     readonly record struct Visit(GridPoint Cell,double In,double Out);
@@ -77,7 +98,7 @@ static partial class Checks
     static void Steps(BinaryWriter log)
     {
         var hits=new List<Visit>();
-        int cases=0,visits=0,miss=0,axis=0,underflow=0,affected=0;
+        int cases=0,visits=0,miss=0,axis=0;
         void Test(VoxelRay r,int shift=0,long center=0,int half=2)
         {
             cases++;
@@ -123,19 +144,13 @@ static partial class Checks
                 if(!more)break;
                 if(hits[i]!=new Visit(cell,t.Enter,t.Exit))
                 {
-                    // Characterize ef0e627's parallel negative-subnormal defect precisely.
-                    // Never excuse a different interval, moving axis, or cross-build difference.
                     var expected=hits[i].Cell;
-                    bool Known(double o,double d,long want,long got) =>
-                        want==got || (want==-1 && got==0 && d==0 && o<0 && o/(1L<<shift)==0);
-                    var o=r.Origin; var d=r.Direction;
-                    if(t.Enter!=hits[i].In || t.Exit!=hits[i].Out ||
-                       !Known(o.X,d.X,expected.X,cell.X) || !Known(o.Y,d.Y,expected.Y,cell.Y) ||
-                       !Known(o.Z,d.Z,expected.Z,cell.Z))
-                        throw new Exception($"Oracle {cases}:{i} {r} {cell} {t} {hits[i]}");
-                    underflow++;
-                    defects++;
-                    if(i==0)affected++;
+                    Require(t.Enter==hits[i].In&&t.Exit==hits[i].Out,"moving interval");
+                    Fail("steps",$"{cases}/{i}/s{shift}",Point(cell),Point(expected));
+                    int offset=(int)log.BaseStream.Position;
+                    patches.Add((offset,expected.X));
+                    patches.Add((offset+8,expected.Y));
+                    patches.Add((offset+16,expected.Z));
                 }
                 log.Write(cell.X);log.Write(cell.Y);log.Write(cell.Z);
                 log.Write(i==0?0:(previous.X!=cell.X?1:0)|(previous.Y!=cell.Y?2:0)|(previous.Z!=cell.Z?4:0));
@@ -175,6 +190,6 @@ static partial class Checks
             Test(new(default,new(1,sign,near),4));
         }
         Console.WriteLine($"Rays {cases}, rejected {miss}, visits {visits}, specialized axes {axis}");
-        Console.WriteLine($"KNOWN parallel negative underflow: {underflow} wrong cells across {affected} rays");
+        Require(cases==118212&&visits==151580,"ray coverage");
     }
 }
