@@ -2,7 +2,7 @@
 
 **[Owner direction](ENGINE_DIRECTION.md)** · One eventual ordinary engine. Preserve capability by requirement and independent deployment where useful. Existing environmental consumers remain supported while alternatives are evaluated.
 
-**[Environmental implementation map](ENVIRONMENTAL_ARCHITECTURE.md)** · [Current code and verification](../experiments/Environmental.Dynamics/README.md) · [ED.1B.3B for review](../docs/ED.1B.3B.md) · [Research sequence](ENVIRONMENTAL_DYNAMICS.md).
+**[Environmental implementation map](ENVIRONMENTAL_ARCHITECTURE.md)** · [Current code and verification](../experiments/Environmental.Dynamics/README.md) · [ED.1B.3B.1 for review](../docs/ED.1B.3B.1.md) · [Research sequence](ENVIRONMENTAL_DYNAMICS.md).
 
 **[ED.1B.2 · Dry thermal width and mixing](../docs/ED.1B.2.md) accepted with qualifications** · [Replay](../docs/evidence/ed.1b.2/mixing.html) · [Performance](../docs/ED.1B.2-performance.md) · [Reproduce](https://github.com/DeityZeke/Spatial-Engine/blob/f9c155b5ad21ea423f250481c6542aee11847956/experiments/Environmental.Mixing/README.md). Ordinary width stabilized with thermal diffusion. Neutral extremes and signed heat need separate tests. See [current workflow and handoff](HANDOFF.md).
 

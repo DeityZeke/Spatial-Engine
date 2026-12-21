@@ -1,6 +1,6 @@
 # Environmental Dynamics · current experimental owner
 
-Develop environmental numerics here. This internal assembly is independent of occupancy, the five supported environmental libraries, Godot and the original experiments. See the [architecture and capability map](../../PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md), [checkpoint evidence](../../docs/ED.1B.3B.md) and [historical recovery index](../../archive/Environmental.3A/README.md). No stable public API.
+Develop environmental numerics here. This internal assembly is independent of occupancy, the five supported environmental libraries, Godot and the original experiments. See the [architecture and capability map](../../PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md), [checkpoint evidence](../../docs/ED.1B.3B.md), [restart and observation corrections](../../docs/ED.1B.3B.1.md) and [historical recovery index](../../archive/Environmental.3A/README.md). No stable public API.
 
 ## Current development
 

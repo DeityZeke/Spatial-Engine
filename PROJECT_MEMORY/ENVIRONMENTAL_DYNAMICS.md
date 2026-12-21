@@ -4,7 +4,9 @@
 
 ## Current handoff
 
-[ED.1B.3B](../docs/ED.1B.3B.md) ready for independent review from f9c155b. [Implementation map](ENVIRONMENTAL_ARCHITECTURE.md) · [Current code and verification](../experiments/Environmental.Dynamics/README.md) · [Recovery](../archive/Environmental.3A/README.md). Use the same living implementation for future numerical changes. Independent prescribed T0/T1/T2 scalars, pressure correction, mixing, exchange and constant/procedural wind are available internally. The five predecessor ED trees have left active development. All historical checks matched. Isolated projection cost remains sensitive to runtime settings. Stop here.
+[ED.1B.3B.1](../docs/ED.1B.3B.1.md) for review. Physical section restore begins a new accounting interval. Frames use the simulated terrain and half-open support. WindAxes defines one explicit Y-up convention. Compare with valid historical evidence and recover useful primitives in isolation under the [experiment method](../SpatialLab-Experiment-Method.md).
+
+[ED.1B.3B](../docs/ED.1B.3B.md) accepted with qualifications from f9c155b. [Implementation map](ENVIRONMENTAL_ARCHITECTURE.md) · [Current code and verification](../experiments/Environmental.Dynamics/README.md) · [Recovery](../archive/Environmental.3A/README.md). Use the same living implementation for future numerical changes. Independent prescribed T0/T1/T2 scalars, pressure correction, mixing, exchange and constant/procedural wind are available internally. The five predecessor ED trees have left active development. All historical checks matched. Isolated projection cost remains sensitive to runtime settings. The standalone transport gain assumes 160 updates per movement. Measure replacement frequency for dynamic wind. The cleanup covered five ED predecessors only. Other Foundation studies and supported libraries remain independently owned.
 
 ## Accepted ED.1B.3A
 
@@ -48,7 +50,7 @@
 
 ## Provisional sequence
 
-The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.3B. ED.1B.4 remains the umbrella for 4A–4D and inserts a dry comparison before the existing ED.1C sequence. Local.0 runs on an independent research timetable once separately authorized.
+The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.3B.1. ED.1B.4 remains the umbrella for 4A–4D and inserts a dry comparison before the existing ED.1C sequence. Local.0 runs on an independent research timetable once separately authorized.
 
 | Stage | Question |
 |---|---|
@@ -58,8 +60,10 @@ The owner may consolidate, reorder or reject any proposed stage on evidence. Imp
 | ED.1B.2 | Dry mixing and grid dependence, accepted with qualifications |
 | ED.1B.3 | Thermal transport, atmospheric confinement and coastal instability, accepted with qualifications |
 | ED.1B.3A | Historical capsule, numerical consolidation and optional Next pilot, accepted |
-| ED.1B.3B | Reusable mechanisms, first migration and retirement of predecessors, for review |
-| ED.1B.3C | Proposed composition of one passive inventory with explicit source and sink. Evaluate material heat, rooms, layers, networks, low-cost velocity and observations by need. |
+| ED.1B.3B | Reusable mechanisms, first migration and retirement of five predecessors, accepted |
+| ED.1B.3B.1 | Restore accounting, observation boundaries and wind axes, for review |
+| ED.1B.3C | Proposed independent quantity owners. Compare a single prescribed passive inventory with smoke and another substance sharing motion across a wall and enclosed cavity. Separate methods, generation rates, removal and collection, conservation, retained observations and history. Add a quantity without transport edits. |
+| ED.1B.3D | Proposed selectable capability combinations. Evaluate material heat, rooms, layers, networks, low-cost velocity and observations by need. |
 | ED.1B.4A | Proposed 3D pressure feasibility. Small direct control, matrix-free preconditioned conjugate gradient, previous-solution initialization and alternatives informed by EF pressure evidence |
 | ED.1B.4B | Proposed extruded dry section preserving invariant pulse and coastline trajectories |
 | ED.1B.4C | Proposed transverse perturbations, isolated and interacting thermals, coastal organization, mixing sensitivity and physical versus numerical scales |

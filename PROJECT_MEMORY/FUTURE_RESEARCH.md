@@ -12,8 +12,10 @@ Independent game-oriented research. The owner wants causal realism, with the num
 | ED.1B.2 | [Dry width and physical mixing](../docs/ED.1B.2.md), accepted with qualifications. Ordinary bulk movement can be stable while extremes change. Test local refinement independently along each axis. |
 | ED.1B.3 | [Thermal transport and confinement](../docs/ED.1B.3.md), accepted with qualifications. |
 | ED.1B.3A | Accepted historical archive, consolidation and optional Next geometry. |
-| ED.1B.3B | [Current foundation](ENVIRONMENTAL_ARCHITECTURE.md) for review. Reusable numerics, analytical wind migration and workspace cleanup. |
-| ED.1B.3C | Proposed capability composition. Start with one passive inventory and explicit sources and sinks. Reassess material heat, room and layer models, networks, lightweight velocity and observations independently. |
+| ED.1B.3B | [Current foundation](ENVIRONMENTAL_ARCHITECTURE.md) accepted with qualifications. Reusable numerics, analytical wind migration and workspace cleanup. |
+| ED.1B.3B.1 | [Physical restart, observation boundaries and axis conventions](../docs/ED.1B.3B.1.md) for review. |
+| ED.1B.3C | Proposed single and multiple independently owned quantities with explicit sources, sinks and accounting. |
+| ED.1B.3D | Proposed selectable capability combinations. Reassess material heat, room and layer models, networks, lightweight velocity and observations independently. |
 | ED.1B.4A–D | Proposed 3D pressure feasibility, extruded dry verification, controlled phenomena and mixing, then the bounded island. |
 | ED.Local.0 | Proposed parallel prescribed exterior workshop with arbitrary interior support, heat, airflow and smoke once the necessary foundation exists. |
 | ED.1C.1 | Sustainable thermal and moisture balance. |
