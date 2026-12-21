@@ -1,0 +1,14 @@
+Unhandled exception. System.ArgumentOutOfRangeException: z ('4') must be less than '4'. (Parameter 'z')
+Actual value was 4.
+   at System.ArgumentOutOfRangeException.ThrowGreaterEqual[T](T value, T other, String paramName)
+   at SpatialLab.BlockRayTraversal.Walk(UInt64 occupancy, VoxelRay ray, GridPoint brickMin, RayInterval interval, Span`1 visits, VoxelHit& hit, Int32& visitCount)
+   at SpatialLab.TreeRayTraversal.Terminal[TMode](BrickEntry entry, GridPoint min, GridBounds bounds, Int32 depth, RayInterval interval, CastState`1& state)
+   at SpatialLab.TreeRayTraversal.Visit[TCursor,TBranch,TMode](TCursor cursor, Int32 index, GridPoint min, Int32 depth, Boolean full, RayInterval interval, CastState`1& state)
+   at SpatialLab.TreeRayTraversal.VisitOnlyChild[TCursor,TBranch,TMode](TCursor cursor, GridBounds parent, TBranch node, Int32 depth, Int32 next, Int32 childShift, RayInterval interval, CastState`1& state)
+   at SpatialLab.TreeRayTraversal.Visit[TCursor,TBranch,TMode](TCursor cursor, Int32 index, GridPoint min, Int32 depth, Boolean full, RayInterval interval, CastState`1& state)
+   at SpatialLab.TreeRayTraversal.Query[TDirectory,TRoot,TCursor,TBranch,TMode](TreeSnapshot snapshot, TDirectory roots, VoxelRay ray, RayQuery query, Int32 cap, Int32 maxRegions, TreeRayTrace trace, RayInterval range, TMode mode)
+   at SpatialLab.TreeRayTraversal.QueryPageLayout[TDirectory,TMode](TreeSnapshot snapshot, TDirectory lookup, VoxelRay ray, RayQuery query, Int32 cap, Int32 maxRegions, TreeRayTrace trace, RayInterval range, TMode mode)
+   at SpatialLab.OccupancyView.Cast(VoxelRay ray, RayQuery query, Nullable`1 maxInspectionDepth, Int32 maxWork)
+   at Checks.Queries(BinaryWriter log) in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Queries.cs:line 99
+   at Checks.Record(String label, Action`1 run) in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Rays.cs:line 19
+   at Checks.Main() in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Rays.cs:line 27

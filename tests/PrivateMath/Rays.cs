@@ -1,0 +1,175 @@
+global using SpatialLab;
+global using SpatialLab.Thermal;
+global using SpatialLab.Smoke;
+global using N = Spatial.Next;
+using System.Security.Cryptography;
+
+static partial class Checks
+{
+    static void Require(bool ok,string reason)
+    {
+        if(!ok) throw new InvalidOperationException(reason);
+    }
+
+    static void Record(string label,string baseline,Action<BinaryWriter> run)
+    {
+        using var hash=SHA256.Create();
+        using var stream=new CryptoStream(Stream.Null,hash,CryptoStreamMode.Write);
+        using var output=new BinaryWriter(stream);
+        run(output);
+        stream.FlushFinalBlock();
+        string actual=Convert.ToHexString(hash.Hash!);
+        Require(actual==baseline,$"{label} differs from ef0e627: {actual}");
+        Console.WriteLine($"PASS {label} differential {actual}");
+    }
+
+    static int Main(string[] args)
+    {
+        // Freeze comparison to the independently built original, including known failures.
+        // A future boundary fix must intentionally update this characterization.
+        Record("steps","A439B966C70DB5611B2C3FE29982CCC36BAC66486A8ED91A8F5732A64BDB7BA2",Steps);
+        Record("queries","CF8E6FE07B69BF96699EC5EF29F752FF424A93EF71AE52A849FCC59C3F8AF498",Queries);
+        Record("quarter","86E95D57FC4149D8F27278345511ACBD98BA4675F4A2255B3E4397ECCBACB664",Quarter);
+        return args.Contains("--strict") && defects>0?1:0;
+    }
+
+    static int defects;
+
+    // Enumerate every candidate cube, including misses. No initial-cell or crossing logic.
+    readonly record struct Visit(GridPoint Cell,double In,double Out);
+    static (double,double) Span(long p,long length,double origin,double d)
+    {
+        if(d==0) return origin>=p && origin<p+length ? (0,double.PositiveInfinity) : (1,0);
+        long from=d>0?p:p+length, to=d>0?p+length:p;
+        return ((from-origin)/d,(to-origin)/d);
+    }
+    static void Oracle(List<Visit> hits,VoxelRay r,GridBounds b,int shift)
+    {
+        hits.Clear();
+        long h=1L<<shift;
+        var o=r.Origin; var d=r.Direction;
+        for(long x=b.Min.X;x<b.Max.X;x+=h)
+        for(long y=b.Min.Y;y<b.Max.Y;y+=h)
+        for(long z=b.Min.Z;z<b.Max.Z;z+=h)
+        {
+            var (a,u)=Span(x,h,o.X,d.X);
+            var (e,v)=Span(y,h,o.Y,d.Y);
+            var (f,w)=Span(z,h,o.Z,d.Z);
+            double start=Math.Max(0,Math.Max(a,Math.Max(e,f)));
+            double end=Math.Min(r.MaxParameter,Math.Min(u,Math.Min(v,w)));
+            if(start<end)hits.Add(new(new(x/h,y/h,z/h),start,end));
+        }
+        hits.Sort((left,right)=>left.In.CompareTo(right.In));
+    }
+
+    // Exercise the actual Next DLL without granting access to its private types.
+    static readonly Type Next=typeof(N.GridPoint).Assembly.GetType("Spatial.Next.CellRayStepper",true)!;
+    static readonly System.Reflection.MethodInfo Clip=Next.GetMethod("Clip")!, Move=Next.GetMethod("MoveNext")!;
+    static readonly System.Reflection.ConstructorInfo Construct=Next.GetConstructors().Single();
+    internal static N.VoxelRay ConvertRay(VoxelRay r)=>new(new(r.Origin.X,r.Origin.Y,r.Origin.Z),
+        new(r.Direction.X,r.Direction.Y,r.Direction.Z),r.MaxParameter);
+
+    static void Steps(BinaryWriter log)
+    {
+        var hits=new List<Visit>();
+        int cases=0,visits=0,miss=0,axis=0,underflow=0,affected=0;
+        void Test(VoxelRay r,int shift=0,long center=0,int half=2)
+        {
+            cases++;
+            long lo=center-((long)half<<shift),hi=center+((long)half<<shift);
+            GridBounds b=new(new(lo,lo,lo),new(hi,hi,hi));
+            Oracle(hits,r,b,shift);
+            bool clipped=CellRayStepper.Clip(r,b,out var range);
+            object?[] args=[ConvertRay(r),new N.GridBounds(new(lo,lo,lo),new(hi,hi,hi)),null];
+            bool n=(bool)Clip.Invoke(null,args)!;
+            var nr=(N.RayInterval)args[2]!;
+            void Times(RayInterval actual,double start,double end)
+            {
+                log.Write(actual.Enter);log.Write(actual.Exit);
+                if(BitConverter.DoubleToInt64Bits(actual.Enter)!=BitConverter.DoubleToInt64Bits(start) ||
+                   BitConverter.DoubleToInt64Bits(actual.Exit)!=BitConverter.DoubleToInt64Bits(end))
+                    throw new Exception($"Interval bits {cases} {r} {actual} {start} {end}");
+            }
+            log.Write(clipped);
+            Times(range,nr.Enter,nr.Exit);
+            if(n!=clipped || clipped!=(hits.Count!=0))throw new Exception($"Clip {cases} {r}");
+            if(!clipped){miss++;return;}
+            var basic=new CellRayStepper(r,b,shift,range);
+            var signs=new RayPreparation(RayOptions.PreparedSigns,r.Direction).Stepper(r,b,shift,range);
+            var prep=RayPreparation.ForTree(RayOptions.HierarchyAxis,r.Direction);
+            if(prep.UsesHierarchyAxis)axis++;
+            var preferred=prep.TreeStepper(r,b,shift,range);
+            var other=Construct.Invoke([args[0],args[1],shift,nr]);
+            object?[] values=[null,null];
+            GridPoint previous=default;
+            for(int i=0;i<=hits.Count;i++)
+            {
+                bool more=basic.MoveNext(out var cell,out var t);
+                bool ready=signs.MoveNext(out var sc,out var st);
+                bool fast=preferred.MoveNext(out var fc,out var ft);
+                bool alt=(bool)Move.Invoke(other,values)!;
+                var nc=(N.GridPoint)values[0]!;
+                var nt=(N.RayInterval)values[1]!;
+                log.Write(more);
+                if(more!=(i<hits.Count)||more!=ready||more!=fast||more!=alt||
+                   cell!=sc||cell!=fc||cell!=new GridPoint(nc.X,nc.Y,nc.Z))
+                    throw new Exception($"Step {cases}:{i} {r} {cell}");
+                Times(t,nt.Enter,nt.Exit); Times(st,t.Enter,t.Exit); Times(ft,t.Enter,t.Exit);
+                if(!more)break;
+                if(hits[i]!=new Visit(cell,t.Enter,t.Exit))
+                {
+                    // Characterize ef0e627's parallel negative-subnormal defect precisely.
+                    // Never excuse a different interval, moving axis, or cross-build difference.
+                    var expected=hits[i].Cell;
+                    bool Known(double o,double d,long want,long got) =>
+                        want==got || (want==-1 && got==0 && d==0 && o<0 && o/(1L<<shift)==0);
+                    var o=r.Origin; var d=r.Direction;
+                    if(t.Enter!=hits[i].In || t.Exit!=hits[i].Out ||
+                       !Known(o.X,d.X,expected.X,cell.X) || !Known(o.Y,d.Y,expected.Y,cell.Y) ||
+                       !Known(o.Z,d.Z,expected.Z,cell.Z))
+                        throw new Exception($"Oracle {cases}:{i} {r} {cell} {t} {hits[i]}");
+                    underflow++;
+                    defects++;
+                    if(i==0)affected++;
+                }
+                log.Write(cell.X);log.Write(cell.Y);log.Write(cell.Z);
+                log.Write(i==0?0:(previous.X!=cell.X?1:0)|(previous.Y!=cell.Y?2:0)|(previous.Z!=cell.Z?4:0));
+                previous=cell;
+                visits++;
+            }
+        }
+
+        var random=new Random(17117);
+        double Pos()=>random.Next(-24,25)/8d;
+        double Dir()=>random.Next(-6,7)/3d;
+        for(int i=0;i<100000;i++)
+        {
+            int shift=i%11;
+            double h=1<<shift;
+            var d=new DomainPoint(Dir(),Dir(),Dir());
+            if(d==default)d=new(1,0,0);
+            Test(new(new(Pos()*h,Pos()*h,Pos()*h),d,random.NextDouble()*10*h),shift);
+        }
+
+        foreach(int shift in new[]{0,1,2,4,10,20,30})
+        foreach(long mid in new[]{0L,1L<<40,-(1L<<40),N.GridPoint.Limit-(2L<<shift),-N.GridPoint.Limit+(2L<<shift)})
+        foreach(double o in new[]{(double)mid,Math.BitDecrement(mid),Math.BitIncrement(mid),mid-(2L<<shift),mid+(2L<<shift)})
+        foreach(int x in new[]{-1,0,1})
+        foreach(int y in new[]{-1,0,1})
+        foreach(int z in new[]{-1,0,1})
+        {
+            if((x|y|z)==0)continue;
+            foreach(double end in new[]{0d,double.Epsilon,1L<<shift,8L<<shift})
+                Test(new(new(o,o,o),new(x,y==0?-0d:y,z),end),shift,mid);
+        }
+        foreach(double near in new[]{Math.BitIncrement(1d),Math.BitDecrement(1d)})
+        foreach(int sign in new[]{-1,1})
+        {
+            Test(new(default,new(sign,near,1),4));
+            Test(new(default,new(near,1,sign),4));
+            Test(new(default,new(1,sign,near),4));
+        }
+        Console.WriteLine($"Rays {cases}, rejected {miss}, visits {visits}, specialized axes {axis}");
+        Console.WriteLine($"KNOWN parallel negative underflow: {underflow} wrong cells across {affected} rays");
+    }
+}
