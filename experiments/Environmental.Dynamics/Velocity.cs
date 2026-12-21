@@ -4,6 +4,17 @@ using System.Numerics;
 // Horizontal phase support is all finite X,Z with representable phase products.
 // Observation only. Conversion to conservative closed face motion requires separate validation.
 readonly record struct Position(double X,double Y,double Z);
+
+// Right-handed Y-up bridge with coincident origins. +X east, -Z north.
+// Positions keep double precision. Samples are velocities, never face fluxes.
+static class WindAxes
+{
+    public static Position WorldPosition(double east,double north,double up)=>new(east,up,-north);
+    public static (double East,double North,double Up) DomainPosition(Position p)=>(p.X,-p.Z,p.Y);
+    public static Vector3 WorldVelocity(float east,float north,float up)=>new(east,up,-north);
+    public static (float East,float North,float Up) DomainVelocity(Vector3 v)=>(v.X,-v.Z,v.Y);
+}
+
 readonly record struct Waves(Vector3 Mean,Vector3 Amplitude,double SpatialFrequency,double TemporalFrequency,int Seed);
 
 sealed class Velocity

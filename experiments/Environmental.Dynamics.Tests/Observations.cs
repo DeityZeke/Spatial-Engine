@@ -1,5 +1,21 @@
 static partial class Program
 {
+    static void WindCoordinates()
+    {
+        Require(WindAxes.DomainVelocity(System.Numerics.Vector3.UnitX)==(1,0,0),"east");
+        Require(WindAxes.DomainVelocity(-System.Numerics.Vector3.UnitZ)==(0,1,0),"north");
+        Require(WindAxes.DomainVelocity(System.Numerics.Vector3.UnitY)==(0,0,1),"up");
+        double east=(1L<<34)+.125,north=-(1L<<34)+.25;
+        var p=WindAxes.WorldPosition(east,north,150);
+        Require(p==new Position(east,150,-north)&&WindAxes.DomainPosition(p)==(east,north,150d),"position");
+        var wind=Velocity.Constant(WindAxes.WorldVelocity(2,7,-3));
+        var v=WindAxes.DomainVelocity(wind.Sample(p,10));
+        Require(v.East==2&&v.North==7&&v.Up==-3,"sample round trip");
+        var horizontal=Velocity.Procedural(new(new(1,0,3),new(.5f,0,2),.01,.1,42));
+        Require(WindAxes.DomainVelocity(horizontal.Sample(p,10)).Up==0,"horizontal waves");
+        Console.WriteLine("PASS wind axes, signed basis, translated double position and observed velocity");
+    }
+
     // Expected indices come from the enumerated face, independent of lookup arithmetic.
     static IEnumerable<(double point,int cell)> FaceProbes(double lower,double pitch,int count)
     {
