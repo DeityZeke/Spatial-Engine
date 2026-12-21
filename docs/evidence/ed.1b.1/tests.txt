@@ -1,0 +1,16 @@
+projection initial=0.006355515457597381 final=3.5342099617234156E-18 pressure=3.2526065174565133E-18 analytic=7.771561172376096E-16 dense=8.881784197001252E-16 preserve=7.771662562536701E-16
+vertical=False pulse lift=True flux=0 slope=0 speed=0 heat=0
+vertical=False pulse lift=True flux=0 slope=3 speed=0 heat=0
+vertical=False uniform lift=True flux=200 slope=3 speed=0 heat=4.48198989033699E-09
+vertical=False pulse lift=False flux=200 slope=3 speed=0 heat=2.874003257602453E-10
+perturbation=0.1 W=0.007878888632207561
+perturbation=-0.1 W=-0.007878888632207561
+reflection 0 exact cold restart, history, translated and unobserved equality
+vertical=True pulse lift=True flux=0 slope=0 speed=0 heat=0
+vertical=True pulse lift=True flux=0 slope=3 speed=0 heat=0
+vertical=True uniform lift=True flux=200 slope=3 speed=1.9938213067623528E-14 heat=4.540197551250458E-09
+vertical=True pulse lift=False flux=200 slope=3 speed=0 heat=2.874003257602453E-10
+perturbation=0.1 W=0.0029713180380956834
+perturbation=-0.1 W=-0.0029713180380956834
+reflection 1.7763568394002505E-15 exact cold restart, history, translated and unobserved equality
+PASS
