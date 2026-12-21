@@ -1,0 +1,26 @@
+location,status,consumer,contract,destination,prerequisite,verification,blocker,track
+experiments/Environmental.Dynamics,active experimental,Tests and Next and Check,numerics,same,extract in place,full ED parity,experimental API,ED
+experiments/Environmental.Dynamics.Next,active experimental,Check,optional occupancy,same,preserve independence,contracts and timing,columns only,ED
+experiments/Environmental.Dynamics.Tests,active experimental,developer and Check,verification definitions,same,own five imports,clean export,links to old experiments,ED
+experiments/Environmental.Dynamics.Check,active experimental,research,paired numerical and timing controls,same,recovery path,all matrices,needs explicit recovered controls,ED
+experiments/Environmental.Island,historical reference,Fidelity and Architecture 1B/1C,lid and original wet control,archive/Environmental,verify recovered fidelity and pin architecture revisions,73 hashes and dry/water/readers,old source links,ED
+experiments/Environmental.IslandFidelity,historical reference,Tests and Check,wet solver and fingerprint,archive/Environmental,own fingerprint,recover original and run islands,Tests import,ED
+experiments/Environmental.VerticalMomentum,historical reference,Mixing and Transport and Check,pressure and measurements,archive/Environmental,recover downstream projects,24 pairs,compile includes,ED
+experiments/Environmental.Mixing,historical reference,Transport and Tests and Check,generated section and widths,archive/Environmental,own widths and recover composition,25 pairs and generator,code generator,ED
+experiments/Environmental.Transport,historical reference,Tests and Check,campaign and manufactured controls,archive/Environmental,own three definitions,126 and 132 and intermediate arrays,imports,ED
+redundant tracked ED.0 through ED.1B.3 copies,superseded,none after recovery,reference only,archive/Environmental,all five preceding gates,hash identity,until gates pass,ED
+src/Spatial.Wind,transitional,Flow and examples and tests and benchmarks,wind representations and shelter,same,replace consumer contracts and linked shelter,binary Wind and Flow,Core dependency,environment
+src/Spatial.Flow,transitional,samples and tests and benchmarks,flow and linked HorizontalShelter,same,replace consumers and compile link,binary Flow,Core and Wind link,environment
+src/Spatial.Thermal,transitional,Windward and samples and tests and benchmarks,material and heat,same,independent consumer migration,binary Thermal and Windward,live Core dependency,environment and game
+src/Spatial.Smoke,transitional,Draft and Smoke samples and tests,substances and smoke,same,replace lifecycle and migrate clients,binary Smoke,live Core dependency,environment
+src/Spatial.Carrier,transitional,modules clients and tests,balanced exchange,same,select reusable exchange,binary Carrier,active verification,environment
+src/Spatial.Core,transitional,supported environment and Next,occupancy and linked ray code,same,architecture migration and resolve compile link,full and strict,live clients and source,architecture
+src/Spatial.Core.Next,active experimental,Windward and adapter,occupancy,same,architecture review,Next proof and strict,linked Core source,architecture
+src/Spatial.Objects + Volumes + Observations,active,game and samples,ownership and observation,same,retain,ordinary verification,live consumers,architecture
+games/Spatial.PlayableWorld,active,Windward,Thermal Next Volumes Observations,same,no edits,dependency build,game ownership,Windward
+experiments/HeatRoom and Spatial.Activity,transitional,full validation,verification controls,same,reproduce verification separately,full,full gate,consolidation
+experiments/Environmental.* EF studies,historical reference,research,closure and model evidence,same,independent audit,individual Verify scripts,outside first retirement,environment
+examples/Spatial.* and Modules.Sample,active,developers and verification,clients and conditional deployment,same,consumer migration,ordinary and full and binary,public clients,shared
+benchmarks/Spatial.Benchmarks,transitional,verification and longitudinal comparisons,benchmarks,same,pin independent baselines,full,mixed consumers,shared
+docs/ED.0 through ED.1B.3A and evidence,historical reference,reproduction and research,immutable results,same,index archive paths,retain baseline hashes,reference obligations,ED
+docs/ED.1B.3B and PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md,active experimental,current developers,entry points,same,checkpoint report,link audit,none,ED

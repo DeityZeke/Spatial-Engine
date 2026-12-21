@@ -1,0 +1,488 @@
+﻿f9c155b:SpatialLab.slnx:2:  <Project Path="src/Spatial.Carrier/Spatial.Carrier.csproj" />
+f9c155b:SpatialLab.slnx:3:  <Project Path="src/Spatial.Objects/Spatial.Objects.csproj" />
+f9c155b:SpatialLab.slnx:4:  <Project Path="src/Spatial.Volumes/Spatial.Volumes.csproj" />
+f9c155b:SpatialLab.slnx:5:  <Project Path="src/Spatial.Observations/Spatial.Observations.csproj" />
+f9c155b:SpatialLab.slnx:6:  <Project Path="examples/Spatial.Volumes.Sample/Spatial.Volumes.Sample.csproj" />
+f9c155b:SpatialLab.slnx:7:  <Project Path="examples/Spatial.Observations.Sample/Spatial.Observations.Sample.csproj" />
+f9c155b:SpatialLab.slnx:8:  <Project Path="src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:SpatialLab.slnx:9:  <Project Path="examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj" />
+f9c155b:SpatialLab.slnx:10:  <Project Path="src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:SpatialLab.slnx:11:  <Project Path="examples/Spatial.Smoke.Sample/Spatial.Smoke.Sample.csproj" />
+f9c155b:SpatialLab.slnx:12:  <Project Path="examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj" />
+f9c155b:SpatialLab.slnx:13:  <Project Path="examples/Spatial.Refinement.Sample/Spatial.Refinement.Sample.csproj" />
+f9c155b:SpatialLab.slnx:14:  <Project Path="examples/Spatial.Downstream.Sample/Spatial.Downstream.Sample.csproj" />
+f9c155b:SpatialLab.slnx:15:  <Project Path="src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:SpatialLab.slnx:16:  <Project Path="src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:SpatialLab.slnx:17:  <Project Path="src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:SpatialLab.slnx:18:  <Project Path="src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:SpatialLab.slnx:19:  <Project Path="examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj" />
+f9c155b:SpatialLab.slnx:20:  <Project Path="tests/Spatial.Tests/Spatial.Tests.csproj" />
+f9c155b:SpatialLab.slnx:21:  <Project Path="examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj" />
+f9c155b:SpatialLab.slnx:22:  <Project Path="examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj" />
+f9c155b:SpatialLab.slnx:23:  <Project Path="examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj" />
+f9c155b:SpatialLab.slnx:24:  <Project Path="benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj" />
+f9c155b:SpatialLab.slnx:25:  <Project Path="src/Spatial.Reference/Spatial.Reference.csproj" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:6:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:7:    <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:8:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:9:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:10:    <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:11:    <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:12:    <Compile Include="../../fixtures/ThermalSlab.cs" Link="ThermalSlab.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:13:    <Compile Include="../../fixtures/RefinementFixture.cs" Link="RefinementFixture.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:14:    <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:15:    <Compile Include="../../fixtures/ComparisonWorld.cs" Link="ComparisonWorld.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:16:    <Compile Include="../../fixtures/LabScenario.cs" Link="LabScenario.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:17:    <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:18:    <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:19:    <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:20:    <Compile Include="../../fixtures/ThermalSlice.cs" Link="ThermalSlice.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:21:    <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:22:    <Compile Include="../../fixtures/SandboxStorage.cs" Link="SandboxStorage.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:23:    <Compile Include="../../tools/Spatial.Viewer/SandboxDemand.cs" Link="SandboxDemand.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:24:    <Compile Include="../../tools/Spatial.Viewer/SandboxExpanded.cs" Link="SandboxExpanded.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:25:    <Compile Include="../../tools/Spatial.Viewer/SandboxChunks.cs" Link="SandboxChunks.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:26:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:27:    <Compile Include="../../fixtures/Scaling/SandboxSeed.cs" Link="SandboxSeed.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:28:    <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />
+f9c155b:benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj:29:    <Compile Include="../../fixtures/OctreeWorkloads/*.cs" Link="OctreeWorkloads/%(Filename)%(Extension)" />
+f9c155b:docs/ED.0-performance.md:3:[Island results and reproduction](ED.0.md) · [Plan](ED.0-plan.md) · [Runs](evidence/ed.0/runs.csv) · [Worker 1](evidence/ed.0/worker1.csv) · [Worker 2](evidence/ed.0/worker2.csv) · [Worker 3](evidence/ed.0/worker3.csv) · [Timing source](../experiments/Environmental.Island/Costs.cs)
+f9c155b:docs/ED.0.md:5:[Open the recorded island](evidence/ed.0/island.html) · [Map capture](evidence/ed.0/island.jpg) · [Moisture capture](evidence/ed.0/moisture.jpg) · [Costs and storage](ED.0-performance.md) · [Frozen plan](ED.0-plan.md) · [Standalone source](../experiments/Environmental.Island/)
+f9c155b:docs/ED.0.md:75:The [fixture and stations](../experiments/Environmental.Island/Terrain.cs) are the exact specification. East and north are signed metres about the centre. The square runs from −12 to +12 km with upper edges excluded. A 7.3 by 6.3 km semi-axis ellipse with angular harmonics 3, 5 and 9 forms the coast. Gaussian rises of 980, 535 and 405 m, a 220 m valley subtraction and coastal taper give a rounded summit of 900 m. The lake is an ellipse centred at (2.65, 1.05) km with radii 1.36 and 1.12 km. Terrain sampled at centres blocks whole layers. The 750 m pitch leaves several ocean columns and a resolvable ridge and lake while keeping 21,600 solves practical. Six 300 m layers give 5,999 open cells out of 6,144, 1,012.331 km³ of air inside a 1,036.8 km³ box. Finer tests use 500 m horizontally or 200 m vertically. None resolves slopes continuously.
+f9c155b:docs/ED.0.md:77:[Surface and phase laws](../experiments/Environmental.Island/Physics.cs) use illustrative effective constants, without tuning to a weather record.
+f9c155b:docs/ED.0.md:92:1. [Predict](../experiments/Environmental.Island/Atmosphere.cs) horizontal east and north face momentum from upwind cell-centre velocity derivatives, hydrostatic pressure and implicit linear drag with 310 s near the floor and 880 s elsewhere. Integrate the negative thermal buoyancy anomaly −g(θ−0.003z)/293.15 from lid down to the cell centre. No virtual-temperature correction, condensate loading, Coriolis force or prognostic vertical momentum.
+f9c155b:docs/ED.0.md:93:2. Impose zero integrated horizontal divergence per column. The [lid solve](../experiments/Environmental.Island/Lid.cs) weights each neighbour by shared open layer count, fixes the last gauge, and solves a banded Cholesky system with negative predicted net outflow on the right. Add the left minus right solution to each open face. Reuse the factor only. All columns share an open top layer. A disconnected graph would require separate gauges. Pressure observation combines the hydrostatic head and correction times pitch/step, multiplied by density with spatial mean removed.
+f9c155b:docs/ED.0.md:104:[Frame.Sample](../experiments/Environmental.Island/Observation.cs) takes signed horizontal metres, metres ASL and the exact publication time in simulated seconds. It uses the containing half-open cell with no interpolation, returns null outside, in solid or at a different time, and returns the column's surface alongside open air. Ground and layer centre are metres, temperatures °C, absorbed shortwave W/m², store kg/m², evaporation and deposition mm/h, accumulated deposit mm. Rates are from the last step, initialized to zero. Air carries centred east, north and vertical m/s, horizontal speed and clockwise degrees toward from north, pressure anomaly Pa, RH %, vapour, cloud and lake tag g/kg. Zero speed has no direction. Missing moisture or fallout has null readings, distinct from zero. Dry aggregate counters stay at zero and must be interpreted using the scenario.
+f9c155b:docs/ED.0.md:126:powershell -NoProfile -File experiments/Environmental.Island/Run.ps1 -CheckReplay
+f9c155b:docs/ED.0.md:127:dotnet run --project experiments/Environmental.Island -c Release -- clock
+f9c155b:docs/ED.0.md:130:The first command builds only Island and creates a fresh timestamped directory under artifacts/ed0. It invokes dry, water, readers, series, three serial cost processes and pack. Omit -CheckReplay without Edge. [CheckReplay.ps1](../experiments/Environmental.Island/CheckReplay.ps1) uses a fresh local Edge profile and saves two captures beside the supplied HTML. The second command starts paused. Use step for one solver step, hour or day for unpaced advancement to that interval, reset for the identical initial state and quit to finish. The 72 h clock cap is independent of replay speed.
+f9c155b:docs/ED.1A-performance.md:3:**The main cost is phase adjustment.** On the original grid an established dry hour of the moist simulation took 143 ms and a wet hour took 351 ms. Moisture work alone increased by 203 ms. Deep simulations also pay for smaller accepted steps and repeated pressure work. See the [fidelity findings](ED.1A.md), [plan](ED.1A-plan.md) and [reproduction instructions](../experiments/Environmental.IslandFidelity/README.md).
+f9c155b:docs/ED.1A-performance.md:81:[The original factor](../experiments/Environmental.Island/Lid.cs) removes one gauge column and stores N+1 doubles per remaining column. Each run asserts 8(N²−1)(N+1) bytes, 270,072 at 32 and 902,776 at 48. Calculated factor alone at 64, 128, 256, 512, 1024 is 2.03, 16.12, 128.50, 1026.00, 8199.99 MiB. Revisit an iterative or hierarchical solve before dense regional growth, particularly by 256 or multiple resident factors. EF.2D's room-scale hierarchy is precedent for matched residual and setup comparisons. Its operator, forcing and boundaries differ. No alternative pressure or storage implementation here.
+f9c155b:docs/ED.1A.md:5:[Open the offline comparison](evidence/ed.1a/island.html) · [Frozen plan](ED.1A-plan.md) · [Performance](ED.1A-performance.md) · [Source and reproduction](../experiments/Environmental.IslandFidelity/README.md) · [All numerical evidence](evidence/ed.1a/)
+f9c155b:docs/ED.1A.md:22:Use a 24 km square, 32² columns at 750 m, initially calm at 06:00, nominal 12 s, no prescribed wind. Initial humidity is 76% of local liquid saturation. Fixed elevations rounded to 300 m, maximum 900 m. B and D subdivide identical physical terrain. C and D extend matching lower meshes, air and surface states upward. Added air also adds water and changes the depth constraint. Rain conversion still uses 1800 **seconds**. The original closed sides, terrain and impermeable top remain. [Run definitions](../experiments/Environmental.IslandFidelity/Run.cs) give all options.
+f9c155b:docs/ED.1B.1-performance.md:3:[Results](ED.1B.1.md) · [Frozen limits](ED.1B.1-plan.md) · [Reproduction](../experiments/Environmental.VerticalMomentum/README.md) · [All comparisons](evidence/ed.1b.1/timing/cost.csv) · [Per-process medians](evidence/ed.1b.1/timing/medians.csv)
+f9c155b:docs/ED.1B.1-performance.md:9:Windows x64, Ryzen 7 7800X3D, SDK 11.0.101, .NET 11.0.1 Release, workstation GC, Interactive, 10 MHz clock, 2 GiB managed limit. [Timing harness](../experiments/Environmental.VerticalMomentum/Timing.cs) at 517d6ec. The later gross heat correction changes traced accounting and expands diagnostic fields. Ordinary loops have tracing disabled. Timings belong to the earlier revision. State replay confirmed the correction did not change advancement.
+f9c155b:docs/ED.1B.1.md:5:[Open the offline atmosphere](evidence/ed.1b.1/atmosphere.html) · [Frozen plan](ED.1B.1-plan.md) · [Performance](ED.1B.1-performance.md) · [Reproduce and interpret the files](../experiments/Environmental.VerticalMomentum/README.md) · [All 66 sections](evidence/ed.1b.1/summary.csv)
+f9c155b:docs/ED.1B.1.md:19:A is the historical dry [ED.1A solver](../experiments/Environmental.IslandFidelity/Atmosphere.cs), compiled directly with its original [ED.0 pressure factor](../experiments/Environmental.Island/Lid.cs). The new [section implementation](../experiments/Environmental.VerticalMomentum/Slice.cs) has one horizontal dimension and altitude. There is no north array or implicit thin third dimension. B and C start from rest on the same closed stepped geometry and adopt the same physical inputs. The dry comparison cannot resolve the wet island's cloud or precipitation errors.
+f9c155b:docs/ED.1B.1.md:24:* **C** advances U and W with buoyancy averaged to vertical faces. Solve −DGφ = −Dv* and subtract Gφ from tentative velocity, with face gradient G and cell divergence D. Pressure is ρφ/dt. The [band factor](../experiments/Environmental.VerticalMomentum/Pressure.cs) fixes the last air cell as gauge, keeps blocked rows separate, and checks even the omitted equation. Every column communicates through air above the terrain. This assumes one connected air body. See [Bridson and Müller-Fischer's projection material](https://www.cs.ubc.ca/~rbridson/fluidsimulation/) for numerical background. The two formulations differ in vertical dynamics and in how hydrostatic forcing, drag and projection split within a step.
+f9c155b:docs/ED.1B.2-performance.md:3:[Physical findings](ED.1B.2.md) · [Reproduce](../experiments/Environmental.Mixing/README.md) · [Worker medians](evidence/ed.1b.2/timing/medians.csv)
+f9c155b:docs/ED.1B.2.md:5:[Open the offline comparison](evidence/ed.1b.2/mixing.html) · [Mixing](evidence/ed.1b.2/mixing.jpg) · [Aspect ratio](evidence/ed.1b.2/aspect.jpg) · [Neutral](evidence/ed.1b.2/neutral.jpg) · [Origin marker](evidence/ed.1b.2/marker.jpg) · [Costs](ED.1B.2-performance.md) · [Reproduce and read the columns](../experiments/Environmental.Mixing/README.md)
+f9c155b:docs/ED.1B.2.md:13:[Widths](../experiments/Environmental.Mixing/Widths.cs) takes the first maximum and contiguous half-height core, retaining both the old cell count and linear crossings between signed face samples. An unbracketed crossing stays absent. RMS measures distance about the positive-flow centroid. Central 50/90% intervals include gaps between rising regions. Equivalent width is positive flow divided by the row maximum. Planes include individual spans above .01 m/s, total lengths above .01/.1 and nearest-rank p99 of upward speed including zeros. Section RMS instead uses every face above .01 at all heights, as in ED.1B.1. Undefined statistics stay blank. Separate the all-step extrema in summary from the 300 s cadence in tracks and planes.
+f9c155b:docs/ED.1B.2.md:15:* **Measurement-sensitive.** A manufactured Gaussian of exact width 706.45 m returned 1501.45 m interpolated at 750 m pitch between cells and 852.94 m at a quarter offset. At 46.875 m the three results ranged from 707.03 to 708.15 m. Interpolation cannot reconstruct an undersampled peak. [Gaussian sweep](evidence/ed.1b.2/base/gaussian.csv) and [manufactured cases](../experiments/Environmental.Mixing/Widths.cs) including plateaus, asymmetry, isolated peaks, translated and disconnected structures. The preliminary separated fixture expected a zero neighbor where it prescribed −2. Corrected its expected signed crossing to 2/3 before the campaign.
+f9c155b:docs/ED.1B.2.md:52:The [controlled copy](../experiments/Environmental.Mixing/Slice.cs) retains [historical pressure, drag, advection and heating](ED.1B.1.md). [New conservative pair exchanges](../experiments/Environmental.Mixing/Mixing.cs) diffuse the dry static anomaly after donor transport and tentative prognostic face velocities after drag before correction. This leaves the imposed stable reference gradient stationary. It excludes mixing of the background gradient itself. K=25 m²/s gives an isolated 300 m RMS increment in quadrature in 1800 s. It is an illustrative closure tied to the physical heating depth. No entrainment or meteorological calibration. Omission of closed links sets zero diffusive flux on the respective graphs. There is no resolved wall stress.
+f9c155b:docs/ED.1B.3-performance.md:3:[Findings](ED.1B.3.md) · [Reproduction](../experiments/Environmental.Transport/README.md) · [Worker medians](evidence/ed.1b.3/timing/medians.csv) · [Activity](evidence/ed.1b.3/timing/activity.csv)
+f9c155b:docs/ED.1B.3.md:5:[Open the offline comparison](evidence/ed.1b.3/transport.html) · [Plan](ED.1B.3-plan.md) · [Costs](ED.1B.3-performance.md) · [Reproduce and read the data](../experiments/Environmental.Transport/README.md) · [Research memory](../PROJECT_MEMORY/ENVIRONMENTAL_DYNAMICS.md)
+f9c155b:docs/ED.1B.3.md:44:[Flux implementation](../experiments/Environmental.Transport/Flux.cs). All methods use paired conservative exchanges on the same projected velocities within a step. T1 adds the signed half-cell reference difference to vertical donor samples. T2 reconstructs the full scalar in both directions with a monotonized central slope, a Courant-dependent predictor and zero slope on incomplete stencils. Both start with first-order donor, budget positive and negative proposed changes per cell, then apply the more restrictive of the two neighbor allowances to each common correction. This protects the previous stencil range for the solenoidal advection substep. Heating and subsequent anomaly mixing have separate budgets. Closed faces carry zero. These limits do not establish second-order accuracy for arbitrary multidimensional flow.
+f9c155b:docs/ED.1B.3.md:150:VerticalMomentum and Mixing duplicate the enclosing time step and portions of the numerical state. They remain executable historical controls. [Transport](../experiments/Environmental.Transport/Transport.csproj) links pressure, measurements, tests and widths. [Compose.ps1](../experiments/Environmental.Transport/Compose.ps1) reads hash-pinned Mixing sources and generates a build-only section with narrowly scoped hooks for coefficient, correction, lower-plane accounting, fixed-footprint forcing and memory. This avoids a third maintained solver copy. It costs a PowerShell build step and a source review if either historical hash changes. The independent reference assembly has no hooks.
+f9c155b:docs/ED.1B.3.md:152:When a second living consumer needs the same operation, evaluate internal Environmental.Dynamics code for state layouts and open-face geometry, paired fluxes, limits, explicit mixing, momentum and buoyancy increments, boundary operators, projection residuals and conservative ledgers. Keep forcing, dimensions, pressure factorization and replay policy replaceable. Geometry, volume conventions, temporal stage order and accepted velocities must remain explicit dependencies. Never split a coupled advance into independently timed providers without reproducing the coupled reference. Preserve frozen controls, compare disablement storage and timing, then consider public extraction separately. No supported library was created.
+f9c155b:docs/ED.1B.3A-performance.md:5:[Interactive comparison](evidence/ed.1b.3a/timing/compare.html) · [14,268 metric comparisons](evidence/ed.1b.3a/timing/pairs.csv) · [worker medians](evidence/ed.1b.3a/timing/medians.csv) · [run record](evidence/ed.1b.3a/verification.md) · [reproduction](../experiments/Environmental.Dynamics/README.md)
+f9c155b:docs/ED.1B.3A-performance.md:65:Held section reads are slower. For 32,768 queries the medians were 5.26 ns frozen, 6.67 direct, 8.31 point and 8.33 mask. The last difference costs about 0.10 ms per batch. The complete Demand run differed by 0.002 ms for mask amid mixed directions. Small batches are noisy. A [supplemental control](../experiments/Environmental.Dynamics.Check/Attribution.cs) removed occupancy registration and used manually supplied flat columns, keeping exact state. One million reads per batch reproduced the ordering. Ordinary medians were 4.49, 6.11 and 7.81 ns respectively for frozen, direct and supplied, pinned 5.17, 6.15 and 7.28. The new reader validates ownership and coordinates. Supplied geometry also resolves the actual floor. These checks remain warranted. No Next lookup occurs here. Prevalidate mapping once per batch if high observation demand becomes material. The separate repeated publication test did not reproduce a consistent slowdown. Copies allocated 25,272 vs 25,296 B with the new frame metadata. The original 1.5 vs 1.9 µs T1 publication flag had unstable spreads. No general publication regression established.
+f9c155b:docs/ED.1B.3A.md:3:**Experimental checkpoint for independent review.** Starting point ad49eb113a04323e847caf0ce1427b976e66d77f on local main. Read the [frozen plan](ED.1B.3A-plan.md), [source capsule](../archive/Environmental/README.md), [capabilities](../archive/Environmental/capabilities.md), [reproduction instructions](../experiments/Environmental.Dynamics/README.md), [cost report](ED.1B.3A-performance.md) and [offline comparison](evidence/ed.1b.3a/timing/compare.html).
+f9c155b:docs/ED.1B.3A.md:10:| Extracted | [Dynamics](../experiments/Environmental.Dynamics) owns one copy of the live source. IslandFidelity Atmosphere, Physics, Stats, Observation, Terrain and Island Lid supply Family A. The saved Transport section, Flux and VerticalMomentum Pressure and Measurements supply Family B. Their new source files are ordinary C# compiled together. Frozen solvers retain their own code and build scripts. Compose.ps1 is a historical recovery dependency only. |
+f9c155b:docs/ED.1B.3A.md:13:| Optional | [Dynamics.Next](../experiments/Environmental.Dynamics.Next) compiles public occupancy into heights. No Core or Next dependency for standalone builds or one-way supplied fields. The comparison host alone combines standalone, adapter and separate frozen controls. |
+f9c155b:docs/ED.1B.3A.md:44:[Comparison source](../experiments/Environmental.Dynamics.Check) compiles three independent historical assemblies from recovered files. The section reference is the saved formulation rebuilt from its original generated source. Living Dynamics contains no text substitutions. Existing and archived sources agree across the manifest after normalizing 95 mixed/CRLF working files to Git LF. The [column audit](evidence/ed.1b.3a/compare.txt) uses exact strings except wall, ms, allocation, ticks and frequency. Historical references were never regenerated.
+f9c155b:eng/SpatialLab.Runtime.slnx:2:  <Project Path="../src/Spatial.Carrier/Spatial.Carrier.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:3:  <Project Path="../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:4:  <Project Path="../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:5:  <Project Path="../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:6:  <Project Path="../src/Spatial.Objects/Spatial.Objects.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:7:  <Project Path="../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:8:  <Project Path="../src/Spatial.Observations/Spatial.Observations.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:9:  <Project Path="../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:10:  <Project Path="../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:eng/SpatialLab.Runtime.slnx:11:  <Project Path="../src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:eng/Verify.ps1:13:        Invoke-RequiredDotnet @('run','--project','tests/PrivateMath','-c','Release','--','--strict')
+f9c155b:eng/Verify.ps1:15:        Invoke-RequiredDotnet @('run','--project','experiments/Detail.Sample','-c','Release')
+f9c155b:examples/Activity.Sample/Activity.Sample.csproj:4:    <Reference Include="Spatial.Core.Next" HintPath="../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll" />
+f9c155b:examples/Activity.Sample/Activity.Sample.csproj:5:    <Reference Include="Spatial.Activity" HintPath="../../experiments/Spatial.Activity/bin/Release/net11.0/Spatial.Activity.dll" />
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:5:    <DefineConstants>$(DefineConstants);$(Route)</DefineConstants>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:10:    <Compile Include="Program.cs" />
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:12:      <HintPath>../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:15:      <HintPath>../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:18:      <HintPath>../../src/Spatial.Objects/bin/Release/net11.0/Spatial.Objects.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:21:      <HintPath>../../src/Spatial.Carrier/bin/Release/net11.0/Spatial.Carrier.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:24:      <HintPath>../../src/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:27:      <HintPath>../../src/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:30:      <HintPath>../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll</HintPath>
+f9c155b:examples/Modules.Sample/Modules.Sample.csproj:33:      <HintPath>../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll</HintPath>
+f9c155b:examples/Next.Sample/Next.Sample.csproj:5:      <HintPath>../../src/Spatial.Core.Next/bin/$(Configuration)/$(TargetFramework)/Spatial.Core.Next.dll</HintPath>
+f9c155b:examples/Spatial.Downstream.Sample/Spatial.Downstream.Sample.csproj:4:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:examples/Spatial.Downstream.Sample/Spatial.Downstream.Sample.csproj:5:    <Compile Include="../../fixtures/Downstream/*.cs" Link="%(Filename)%(Extension)" />
+f9c155b:examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj:4:    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj:5:    <Compile Include="../../fixtures/Draft/*.cs" Link="Draft/%(Filename)%(Extension)" />
+f9c155b:examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj:6:    <ProjectReference Include="../Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj" />
+f9c155b:examples/Spatial.Fire.Sample/Spatial.Fire.Sample.csproj:5:    <Reference Include="Spatial.Core"><HintPath>../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll</HintPath></Reference>
+f9c155b:examples/Spatial.Fire.Sample/Spatial.Fire.Sample.csproj:6:    <Reference Include="Spatial.Smoke"><HintPath>../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll</HintPath></Reference>
+f9c155b:examples/Spatial.Fire.Sample/Spatial.Fire.Sample.csproj:7:    <Reference Include="Spatial.Thermal"><HintPath>../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll</HintPath></Reference>
+f9c155b:examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj:6:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj:9:    <Reference Include="Spatial.Flow" HintPath="$(SpatialFlowBinaryDirectory)/Spatial.Flow.dll" />
+f9c155b:examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj:10:    <Reference Include="Spatial.Core" HintPath="$(SpatialFlowBinaryDirectory)/Spatial.Core.dll" />
+f9c155b:examples/Spatial.Observations.Sample/Spatial.Observations.Sample.csproj:9:    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+f9c155b:examples/Spatial.Observations.Sample/Spatial.Observations.Sample.csproj:10:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj:6:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj:9:    <Reference Include="Spatial.Core" HintPath="$(SpatialCoreAssembly)" />
+f9c155b:examples/Spatial.Refinement.Sample/Spatial.Refinement.Sample.csproj:4:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:examples/Spatial.Refinement.Sample/Spatial.Refinement.Sample.csproj:5:    <Compile Include="../../fixtures/Refinement/*.cs" Link="%(Filename)%(Extension)" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:4:    <InternalsVisibleTo Include="Spatial.Draft.Sample" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:5:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:6:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:7:    <Compile Include="../../fixtures/Downstream/*.cs" Link="Downstream/%(Filename)%(Extension)" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:8:    <Compile Include="../../fixtures/ThermalSlab.cs" Link="ThermalSlab.cs" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:9:    <Compile Include="../../fixtures/RefinementFixture.cs" Link="RefinementFixture.cs" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:10:    <Compile Include="../../fixtures/Scaling/*.cs" Link="Scaling/%(Filename)%(Extension)" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:11:    <Compile Include="../../fixtures/Refinement/Scenarios.cs" Link="Scenarios.cs" />
+f9c155b:examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj:12:    <Compile Include="../../fixtures/Refinement/Footprints.cs" Link="Footprints.cs" />
+f9c155b:examples/Spatial.Smoke.Sample/Spatial.Smoke.Sample.csproj:7:    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj:6:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj:9:    <Reference Include="Spatial.Core" HintPath="$(ThermalBinaryDirectory)/Spatial.Core.dll" />
+f9c155b:examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj:10:    <Reference Include="Spatial.Thermal" HintPath="$(ThermalBinaryDirectory)/Spatial.Thermal.dll" />
+f9c155b:examples/Spatial.Volumes.Sample/Spatial.Volumes.Sample.csproj:6:    <ProjectReference Include="../../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+f9c155b:examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj:6:    <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj:9:    <Reference Include="Spatial.Wind" HintPath="$(SpatialWindBinaryDirectory)/Spatial.Wind.dll" />
+f9c155b:examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj:10:    <Reference Include="Spatial.Core" HintPath="$(SpatialWindBinaryDirectory)/Spatial.Core.dll" />
+f9c155b:experiments/Architecture.1B/Build.ps1:10:    $items=foreach($f in $Files){'<Compile Include="'+[Security.SecurityElement]::Escape($f)+'"/>'}
+f9c155b:experiments/Architecture.1B/Build.ps1:11:    $deps=foreach($ref in ($References|Select-Object -Unique)){'<ProjectReference Include="'+[Security.SecurityElement]::Escape($ref)+'"/>'}
+f9c155b:experiments/Architecture.1B/Build.ps1:17:    <DefineConstants>TRACE;$Define</DefineConstants>
+f9c155b:experiments/Architecture.1B/Build.ps1:25:    $projects.Add('<Project Path="'+$Name+'/'+$Name+'.csproj" />')
+f9c155b:experiments/Architecture.1B/Build.ps1:44:            $projects.Add('<Project Path="'+[Security.SecurityElement]::Escape($core)+'" />')
+f9c155b:experiments/Architecture.1B/Build.ps1:45:            $projects.Add('<Project Path="'+[Security.SecurityElement]::Escape($next)+'" />')
+f9c155b:experiments/Architecture.1B/Check/Check.csproj:4:    <Compile Include="../Math.cs" />
+f9c155b:experiments/Architecture.1B/Check/Check.csproj:5:    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Architecture.1B/Check/Check.csproj:6:    <ProjectReference Include="../../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:experiments/Architecture.1B/Check/Check.csproj:7:    <ProjectReference Include="../../../src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:experiments/Architecture.1B/Check/Check.csproj:8:    <ProjectReference Include="../../../src/Spatial.Observations/Spatial.Observations.csproj" />
+f9c155b:experiments/Architecture.1B/Inventory.ps1:5:$paths=git ls-files 'src/*.cs' 'games/Spatial.PlayableWorld/*.cs' 'experiments/Environmental.Island/*.cs' 'scripts/Consolidation2A/Owners.cs'
+f9c155b:experiments/Architecture.1B/Inventory.ps1:14:        $refs=([regex]::Matches([IO.File]::ReadAllText((Resolve-Path $project).Path),'ProjectReference Include="../([^/]+)')|ForEach-Object {$_.Groups[1].Value}) -join ' '
+f9c155b:experiments/Architecture.1C/Build.ps1:4:git diff --exit-code $base -- src/Spatial.Core src/Spatial.Core.Next src/Spatial.Thermal experiments/Architecture.1B/Math.cs
+f9c155b:experiments/Architecture.1C/Build.ps1:43:    <Compile Include="../../../experiments/Architecture.1C/*.cs" />
+f9c155b:experiments/Architecture.1C/Build.ps1:44:    <Compile Include="../../../experiments/Architecture.1B/Math.cs" />
+f9c155b:experiments/Architecture.1C/Build.ps1:45:    <ProjectReference Include="../../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:experiments/Architecture.1C/Build.ps1:46:    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Architecture.1C/Rollback.ps1:4:git diff --exit-code 138b5e3 -- src games experiments/Environmental.Island docs/evidence/ed.0
+f9c155b:experiments/Architecture.1C/Rollback.ps1:14:    <ProjectReference Include="../../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:10:    <Compile Remove="Confirmation.cs" Condition="'$(Confirm)'!='true'" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:11:    <Compile Remove="Retention.cs" Condition="'$(Retention)'!='true'" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:14:    <Compile Include="$(Control)/artifacts/ar1c/build/*.cs" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:15:    <Compile Include="../Architecture.1C/*.cs" Exclude="../Architecture.1C/Cases.cs" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:16:    <Compile Include="../Architecture.1B/Math.cs" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:17:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:experiments/Architecture.1D.1/Compare.csproj:18:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Architecture.1D.1/Compare.ps1:7:git diff --exit-code $base -- src/Spatial.Core src/Spatial.Core.Next experiments/Architecture.1B experiments/Architecture.1C docs/evidence/architecture.1c
+f9c155b:experiments/Architecture.1D.1/Compare.ps1:24:$trial=[IO.File]::ReadAllText("$Control/experiments/Architecture.1C/Trial.cs")
+f9c155b:experiments/Architecture.1D.1/Compare.ps1:78:$summary=[IO.File]::ReadAllText("$Control/experiments/Architecture.1C/Summarize.ps1")
+f9c155b:experiments/Architecture.1D.2/Compare.csproj:7:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Architecture.1D.2/Compare.csproj:8:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Architecture.1D.2/Compare.csproj:9:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:experiments/Architecture.1D.2/Compare.csproj:10:    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:experiments/Architecture.1D.2/Verify.ps1:25:Invoke-LabCheck math @('run','--project','experiments/Architecture.1B/Check','-c','Release')
+f9c155b:experiments/Architecture.1D.2/Verify.ps1:31:    Copy-Item "tests/PrivateMath/$bin/Spatial.Benchmarks.*" $path
+f9c155b:experiments/Architecture.1D.2A/Baseline.ps1:6:git archive --format=tar "--output=$dir/source.tar" $rev -- Directory.Build.props global.json src eng/SpatialLab.Runtime.slnx tests/PrivateMath
+f9c155b:experiments/Architecture.1D.2A/Baseline.ps1:13:dotnet build "$dir/tests/PrivateMath" -c Release *> "$dir/build.log"
+f9c155b:experiments/Architecture.1D.2A/Baseline.ps1:15:$math="$dir/tests/PrivateMath/bin/Release/net11.0/Spatial.Benchmarks.dll"
+f9c155b:experiments/Architecture.1D.2A/Compare.csproj:7:    <Compile Include="../Architecture.1D.2/Consumers.cs" />
+f9c155b:experiments/Architecture.1D.2A/Compare.csproj:8:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Architecture.1D.2A/Compare.csproj:9:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Architecture.1D.2A/Compare.csproj:10:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:experiments/Architecture.1D.2A/Compare.csproj:11:    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:experiments/Architecture.1D.2A/Verify.ps1:24:Invoke-LabCheck math @('run','--project','experiments/Architecture.1B/Check','-c','Release')
+f9c155b:experiments/Architecture.1D.2A/Verify.ps1:41:    Copy-Item "tests/PrivateMath/$bin/Spatial.Benchmarks.*" $path
+f9c155b:experiments/Detail.Sample/Detail.Sample.csproj:3:  <ItemGroup><ProjectReference Include="../Spatial.Detail/Spatial.Detail.csproj" /></ItemGroup>
+f9c155b:experiments/Environmental.Condensation/Condensation.csproj:4:    <Compile Include="../Environmental.Transit/Duct.cs" />
+f9c155b:experiments/Environmental.Condensation/Condensation.csproj:5:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.Condensation/Condensation.csproj:6:    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+f9c155b:experiments/Environmental.Condensation/Condensation.csproj:7:    <Compile Include="../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs" />
+f9c155b:experiments/Environmental.Convergence/Convergence.csproj:4:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.Convergence/Convergence.csproj:5:    <Compile Include="../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs" />
+f9c155b:experiments/Environmental.Convergence/Run.ps1:9:    dotnet build experiments/Environmental.Convergence -c Release
+f9c155b:experiments/Environmental.Convergence/Run.ps1:11:    $exe='experiments/Environmental.Convergence/bin/Release/net11.0/Convergence.dll'
+f9c155b:experiments/Environmental.Coupling/Coupling.csproj:4:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.Coupling/Run.ps1:9:    dotnet build experiments/Environmental.Coupling -c Release
+f9c155b:experiments/Environmental.Coupling/Run.ps1:11:    $exe='experiments/Environmental.Coupling/bin/Release/net11.0/Coupling.dll'
+f9c155b:experiments/Environmental.Dynamics.Check/Comparison.csproj:4:    <ProjectReference Include="Frozen/Mixing/Mixing.csproj" Aliases="mix"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Comparison.csproj:5:    <ProjectReference Include="Frozen/VerticalMomentum/VerticalMomentum.csproj" Aliases="vert"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Comparison.csproj:6:    <Compile Remove="Frozen/**/*.cs"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Comparison.csproj:7:    <ProjectReference Include="Frozen/Frozen.csproj" Aliases="frozen"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Comparison.csproj:8:    <ProjectReference Include="../Environmental.Dynamics.Tests/Dynamics.Tests.csproj;../Environmental.Dynamics.Next/Dynamics.Next.csproj"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:4:    <I>$(HistoryRoot)/Environmental.IslandFidelity</I>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:5:    <V>$(HistoryRoot)/Environmental.VerticalMomentum</V>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:6:    <T>$(HistoryRoot)/Environmental.Transport</T>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:9:    <Compile Remove="Mixing/**/*.cs;VerticalMomentum/**/*.cs"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:10:    <InternalsVisibleTo Include="Comparison"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:11:    <Compile Include="$(I)/Atmosphere.cs;$(I)/Physics.cs;$(I)/Stats.cs;$(I)/Observation.cs;$(I)/Terrain.cs;$(I)/Fingerprint.cs;$(HistoryRoot)/Environmental.Island/Lid.cs"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj:12:    <Compile Include="$(T)/obj/Release/net11.0/Section.g.cs;$(T)/Flux.cs;$(V)/Measurements.cs;$(V)/Pressure.cs"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Mixing/Mixing.csproj:4:    <V>$(HistoryRoot)/Environmental.VerticalMomentum</V>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Mixing/Mixing.csproj:7:    <InternalsVisibleTo Include="Comparison"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/Mixing/Mixing.csproj:8:    <Compile Include="$(V)/Measurements.cs;$(V)/Pressure.cs;$(HistoryRoot)/Environmental.Mixing/Slice.cs;$(HistoryRoot)/Environmental.Mixing/Mixing.cs"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/VerticalMomentum/VerticalMomentum.csproj:4:    <V>$(HistoryRoot)/Environmental.VerticalMomentum</V>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/VerticalMomentum/VerticalMomentum.csproj:7:    <InternalsVisibleTo Include="Comparison"/>
+f9c155b:experiments/Environmental.Dynamics.Check/Frozen/VerticalMomentum/VerticalMomentum.csproj:8:    <Compile Include="$(V)/Measurements.cs;$(V)/Pressure.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Slice.cs"/>
+f9c155b:experiments/Environmental.Dynamics.Next/Dynamics.Next.csproj:3:    <ProjectReference Include="../Environmental.Dynamics/Dynamics.csproj;../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"/>
+f9c155b:experiments/Environmental.Dynamics.Next/Dynamics.Next.csproj:4:    <InternalsVisibleTo Include="Comparison"/>
+f9c155b:experiments/Environmental.Dynamics.Tests/Dynamics.Tests.csproj:4:    <InternalsVisibleTo Include="Comparison"/>
+f9c155b:experiments/Environmental.Dynamics.Tests/Dynamics.Tests.csproj:5:    <ProjectReference Include="../Environmental.Dynamics/Dynamics.csproj"/>
+f9c155b:experiments/Environmental.Dynamics.Tests/Dynamics.Tests.csproj:6:    <Compile Include="../Environmental.Transport/Campaign.cs;../Environmental.Transport/Manufactured.cs;../Environmental.Transport/Observations.cs;../Environmental.Mixing/Widths.cs;../Environmental.IslandFidelity/Fingerprint.cs"/>
+f9c155b:experiments/Environmental.Dynamics/Dynamics.csproj:3:    <InternalsVisibleTo Include="Dynamics.Next"/>
+f9c155b:experiments/Environmental.Dynamics/Dynamics.csproj:4:    <InternalsVisibleTo Include="Comparison"/>
+f9c155b:experiments/Environmental.Dynamics/Dynamics.csproj:5:    <InternalsVisibleTo Include="Dynamics.Tests"/>
+f9c155b:experiments/Environmental.Features/Features.csproj:4:    <Compile Include="../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs" />
+f9c155b:experiments/Environmental.Features/Features.csproj:5:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs;../Environmental.Rooms/Simple.cs" />
+f9c155b:experiments/Environmental.Features/Features.csproj:6:    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+f9c155b:experiments/Environmental.Features/Features.csproj:7:    <Compile Include="../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs" />
+f9c155b:experiments/Environmental.Features/Features.csproj:8:    <Compile Include="../Environmental.Hierarchy/Level.cs;../Environmental.Hierarchy/Advance.cs" />
+f9c155b:experiments/Environmental.Features/Features.csproj:9:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Environmental.Features/Features.csproj:10:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Environmental.Foundation/EF.csproj:6:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Environmental.Foundation/EF.csproj:7:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:experiments/Environmental.Foundation/EF.csproj:8:    <ProjectReference Include="../../src/Spatial.Carrier/Spatial.Carrier.csproj" />
+f9c155b:experiments/Environmental.Foundation/EF.csproj:9:    <Compile Include="../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs;../../fixtures/Downstream/WindScene.cs" />
+f9c155b:experiments/Environmental.Foundation/Run.ps1:7:    $project='experiments/Environmental.Foundation'
+f9c155b:experiments/Environmental.Grouping/Grouping.csproj:4:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.Grouping/Grouping.csproj:5:    <Compile Include="../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs" />
+f9c155b:experiments/Environmental.Grouping/Grouping.csproj:6:    <Compile Include="../Environmental.Convergence/Schedules.cs;../Environmental.Convergence/Solve.cs" />
+f9c155b:experiments/Environmental.Hierarchy/Hierarchy.csproj:4:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.Hierarchy/Hierarchy.csproj:5:    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+f9c155b:experiments/Environmental.Hierarchy/Hierarchy.csproj:6:    <Compile Include="../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs" />
+f9c155b:experiments/Environmental.Hierarchy/Hierarchy.csproj:7:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:experiments/Environmental.Hierarchy/Run.ps1:9:    dotnet build experiments/Environmental.Hierarchy -c Release
+f9c155b:experiments/Environmental.Hierarchy/Run.ps1:11:    $exe='experiments/Environmental.Hierarchy/bin/Release/net11.0/Hierarchy.dll'
+f9c155b:experiments/Environmental.IslandFidelity/Control/Control.csproj:4:    <Compile Include="../../Environmental.Island/Atmosphere.cs;../../Environmental.Island/Physics.cs;../../Environmental.Island/Terrain.cs;../../Environmental.Island/Lid.cs;../../Environmental.Island/Observation.cs;../Fingerprint.cs"/>
+f9c155b:experiments/Environmental.IslandFidelity/Fidelity.csproj:4:    <Compile Remove="Control/**/*.cs"/>
+f9c155b:experiments/Environmental.IslandFidelity/Fidelity.csproj:5:    <Compile Include="../Environmental.Island/Lid.cs"/>
+f9c155b:experiments/Environmental.Mixing/Control/Control.csproj:3:    <Compile Include="../../Environmental.VerticalMomentum/Slice.cs;../../Environmental.VerticalMomentum/Pressure.cs;../../Environmental.VerticalMomentum/Measurements.cs"/>
+f9c155b:experiments/Environmental.Mixing/Control/Control.csproj:4:    <InternalsVisibleTo Include="Mixing"/>
+f9c155b:experiments/Environmental.Mixing/Mixing.csproj:7:    <Compile Remove="Control/**/*.cs"/>
+f9c155b:experiments/Environmental.Mixing/Mixing.csproj:8:    <Compile Include="../Environmental.VerticalMomentum/Pressure.cs;../Environmental.VerticalMomentum/Measurements.cs;../Environmental.VerticalMomentum/Tests.cs"/>
+f9c155b:experiments/Environmental.Mixing/Mixing.csproj:9:    <ProjectReference Include="Control/Control.csproj" Aliases="history"/>
+f9c155b:experiments/Environmental.MovementReuse/MovementReuse.csproj:7:    <Compile Include="../Environmental.ThroughFlow/Cases.cs;../Environmental.ThroughFlow/Projection.cs;../Environmental.ThroughFlow/Replay.cs" />
+f9c155b:experiments/Environmental.MovementReuse/MovementReuse.csproj:8:    <Compile Include="../Environmental.Grouping/World.cs;../Environmental.Grouping/Group.cs;../Environmental.Grouping/Topology.cs" />
+f9c155b:experiments/Environmental.MovementReuse/MovementReuse.csproj:9:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.MovementReuse/MovementReuse.csproj:10:    <Compile Include="../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs" />
+f9c155b:experiments/Environmental.MovementReuse/MovementReuse.csproj:11:    <Compile Include="../Environmental.Convergence/Schedules.cs;../Environmental.Convergence/Solve.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:4:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:5:    <Compile Include="../Environmental.Features/*.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:6:    <Compile Include="../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:7:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs;../Environmental.Rooms/Simple.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:8:    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:9:    <Compile Include="../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:10:    <Compile Include="../Environmental.Hierarchy/Level.cs;../Environmental.Hierarchy/Advance.cs" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:11:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Environmental.Observations/Observations.csproj:12:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Environmental.Pressure/Pressure.csproj:4:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
+f9c155b:experiments/Environmental.Pressure/Pressure.csproj:5:    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+f9c155b:experiments/Environmental.Pressure/Run.ps1:9:    dotnet build experiments/Environmental.Pressure -c Release
+f9c155b:experiments/Environmental.Pressure/Run.ps1:11:    $exe='experiments/Environmental.Pressure/bin/Release/net11.0/Pressure.dll'
+f9c155b:experiments/Environmental.Rooms/Run.ps1:9:    dotnet build experiments/Environmental.Rooms -c Release
+f9c155b:experiments/Environmental.Rooms/Run.ps1:11:    $exe='experiments/Environmental.Rooms/bin/Release/net11.0/Rooms.dll'
+f9c155b:experiments/Environmental.Transit/Transit.csproj:4:    <Compile Include="../Environmental.Features/*.cs" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:5:    <Compile Include="../HeatRoom/Simulation/Room.cs;../HeatRoom/Simulation/Flow.cs" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:6:    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs;../Environmental.Rooms/Simple.cs" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:7:    <Compile Include="../Environmental.Convergence/Schedules.cs" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:8:    <Compile Include="../Environmental.Pressure/Pressure.cs;../Environmental.Pressure/Model.cs;../Environmental.Pressure/Case.cs" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:9:    <Compile Include="../Environmental.Hierarchy/Level.cs;../Environmental.Hierarchy/Advance.cs" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:10:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Environmental.Transit/Transit.csproj:11:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Environmental.Transport/Compose.ps1:6:    $file="$PSScriptRoot/../Environmental.Mixing/$Name.cs"
+f9c155b:experiments/Environmental.Transport/Control.ps1:6:$old='experiments/Environmental.Mixing'
+f9c155b:experiments/Environmental.Transport/Control.ps1:7:$vert='experiments/Environmental.VerticalMomentum'
+f9c155b:experiments/Environmental.Transport/Reference/History.csproj:6:    <Compile Include="$(HistoryRoot)/Environmental.Mixing/Slice.cs;$(HistoryRoot)/Environmental.Mixing/Mixing.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Pressure.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Measurements.cs"/>
+f9c155b:experiments/Environmental.Transport/Reference/History.csproj:7:    <InternalsVisibleTo Include="Transport"/>
+f9c155b:experiments/Environmental.Transport/Transport.csproj:7:    <Compile Include="$(IntermediateOutputPath)Section.g.cs"/>
+f9c155b:experiments/Environmental.Transport/Transport.csproj:8:    <Compile Remove="Reference/**/*.cs"/>
+f9c155b:experiments/Environmental.Transport/Transport.csproj:9:    <Compile Include="../Environmental.VerticalMomentum/Pressure.cs;../Environmental.VerticalMomentum/Measurements.cs;../Environmental.VerticalMomentum/Tests.cs;../Environmental.Mixing/Widths.cs"/>
+f9c155b:experiments/Environmental.Transport/Transport.csproj:10:    <ProjectReference Include="Reference/History.csproj" Aliases="history"/>
+f9c155b:experiments/Environmental.VerticalMomentum/Vertical.csproj:4:    <DefineConstants Condition="'$(Order)'=='reverse'">$(DefineConstants);REVERSE</DefineConstants>
+f9c155b:experiments/Environmental.VerticalMomentum/Vertical.csproj:9:    <Compile Include="../Environmental.Island/Lid.cs"/>
+f9c155b:experiments/Environmental.VerticalMomentum/Vertical.csproj:10:    <Compile Include="../Environmental.IslandFidelity/Atmosphere.cs;../Environmental.IslandFidelity/Terrain.cs;../Environmental.IslandFidelity/Physics.cs;../Environmental.IslandFidelity/Stats.cs"/>
+f9c155b:experiments/HeatRoom/Simulation/HeatRoom.csproj:6:    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Hybrid.Sample/Hybrid.Sample.csproj:4:    <ProjectReference Include="../Spatial.Hybrids/Spatial.Hybrids.csproj" />
+f9c155b:experiments/Hybrid.Sample/Hybrid.Sample.csproj:5:    <ProjectReference Include="../Spatial.Micro/Spatial.Micro.csproj" />
+f9c155b:experiments/Micro.Sample/Micro.Sample.csproj:3:  <ItemGroup><ProjectReference Include="../Spatial.Micro/Spatial.Micro.csproj" /></ItemGroup>
+f9c155b:experiments/Ordinary.Sample/Ordinary.Sample.csproj:3:  <ItemGroup><ProjectReference Include="../Spatial.Ordinary/Spatial.Ordinary.csproj" /></ItemGroup>
+f9c155b:experiments/Spatial.Activity/Spatial.Activity.csproj:3:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:experiments/Spatial.Detail/Spatial.Detail.csproj:3:    <ProjectReference Include="../Spatial.Ordinary/Spatial.Ordinary.csproj" />
+f9c155b:experiments/Spatial.Detail/Spatial.Detail.csproj:4:    <Compile Include="obj/Stepper.cs" />
+f9c155b:experiments/Spatial.Hybrids/Spatial.Hybrids.csproj:3:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Spatial.Hybrids/Spatial.Hybrids.csproj:4:    <Compile Include="obj/$(Configuration)/Parent.cs" />
+f9c155b:experiments/Spatial.Hybrids/Spatial.Hybrids.csproj:5:    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+f9c155b:experiments/Spatial.Micro/Spatial.Micro.csproj:3:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Spatial.Ordinary/Spatial.Ordinary.csproj:2:  <PropertyGroup><DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants></PropertyGroup>
+f9c155b:experiments/Spatial.Ordinary/Spatial.Ordinary.csproj:4:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:experiments/Spatial.Ordinary/Spatial.Ordinary.csproj:5:    <Compile Include="obj/$(Configuration)/Shared.cs" />
+f9c155b:experiments/Spatial.Ordinary/Spatial.Ordinary.csproj:6:    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+f9c155b:games/Spatial.PlayableWorld/Spatial.PlayableWorld.csproj:6:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:games/Spatial.PlayableWorld/Spatial.PlayableWorld.csproj:7:    <ProjectReference Include="../../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+f9c155b:games/Spatial.PlayableWorld/Spatial.PlayableWorld.csproj:8:    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+f9c155b:games/Spatial.PlayableWorld/Spatial.PlayableWorld.csproj:9:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:4:    <DefineConstants>$(DefineConstants);$(Trial)</DefineConstants>
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:8:    <Reference Include="Spatial.Core" HintPath="$(Library)/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll" />
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:9:    <Reference Condition="'$(Trial)'=='WIND'" Include="Spatial.Wind" HintPath="$(Library)/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll" />
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:10:    <Reference Condition="'$(Trial)'=='FLOW'" Include="Spatial.Flow" HintPath="$(Library)/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll" />
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:11:    <Reference Condition="'$(Trial)'=='HEAT'" Include="Spatial.Thermal" HintPath="$(Library)/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll" />
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:12:    <Reference Condition="$(Trial.StartsWith('SMOKE'))" Include="Spatial.Smoke" HintPath="$(Library)/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll" />
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:13:    <Reference Condition="'$(Trial)'=='PRIVATE'" Include="Spatial.Scaling.Sample" HintPath="../../../examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll"/>
+f9c155b:scripts/Consolidation1A/Client/Client.csproj:14:    <Reference Condition="'$(Trial)'=='PRIVATE'" Include="Spatial.Tests" HintPath="../../../tests/Spatial.Tests/bin/Release/net11.0/Spatial.Tests.dll"/>
+f9c155b:scripts/Consolidation1B/Baseline.csproj:8:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation1B/Baseline.csproj:9:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation1B/Baseline.csproj:10:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxSurface.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation1C/Chunks.csproj:8:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation1C/Chunks.csproj:9:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation1C/Chunks.csproj:10:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation1C/Chunks.csproj:11:    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs" />
+f9c155b:scripts/Consolidation1CL/Layout.csproj:5:    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+f9c155b:scripts/Consolidation1CL/Layout.csproj:9:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation1CL/Layout.csproj:10:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation1CL/Layout.csproj:11:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation1CL/Layout.csproj:12:    <Compile Include="../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs;../Consolidation1C/Local.cs" />
+f9c155b:scripts/Consolidation1CL/Layout.csproj:13:    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:5:    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+f9c155b:scripts/Consolidation1D/Experiment.csproj:9:    <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:10:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:11:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:12:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:13:    <Compile Include="../Consolidation1CL/Layouts.cs;../Consolidation1CL/Integration.cs" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:14:    <Compile Include="../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs" />
+f9c155b:scripts/Consolidation1D/Experiment.csproj:15:    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:5:    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+f9c155b:scripts/Consolidation1E/Experiment.csproj:9:    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:10:    <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:11:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:12:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:13:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:14:    <Compile Include="../Consolidation1CL/Layouts.cs" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:15:    <Compile Include="../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:16:    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs" />
+f9c155b:scripts/Consolidation1E/Experiment.csproj:20:    <ItemGroup><Compile Include="obj/Room*.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation1F/Experiment.csproj:5:    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+f9c155b:scripts/Consolidation1F/Experiment.csproj:9:    <ProjectReference Include="../../experiments/Spatial.Ordinary/Spatial.Ordinary.csproj" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:10:    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:11:    <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:12:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:13:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:14:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:15:    <Compile Include="../Consolidation1CL/Layouts.cs" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:16:    <Compile Include="../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:17:    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs;obj/Correction.cs" />
+f9c155b:scripts/Consolidation1F/Experiment.csproj:22:    <ItemGroup><Compile Include="obj/Room*.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation1G/Experiment.csproj:4:    <ProjectReference Include="../../experiments/Spatial.Detail/Spatial.Detail.csproj" />
+f9c155b:scripts/Consolidation1G/Experiment.csproj:5:    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
+f9c155b:scripts/Consolidation1G/Experiment.csproj:6:    <Compile Include="obj/Host.cs" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:5:    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+f9c155b:scripts/Consolidation2A/Experiment.csproj:9:    <ProjectReference Include="../../experiments/Spatial.Ordinary/Spatial.Ordinary.csproj" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:10:    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:11:    <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:12:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:13:    <Compile Include="../../fixtures/**/*.cs" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:14:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs;../../tools/Spatial.Viewer/SandboxChunks.cs;../../tools/Spatial.Viewer/SandboxExpanded.cs;../../tools/Spatial.Viewer/SandboxDemand.cs" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:15:    <Compile Include="../Consolidation1CL/Layouts.cs" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:16:    <Compile Include="../Consolidation1C/Chunks.cs;../Consolidation1C/Travel.cs;../Consolidation1C/Checks.cs" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:17:    <Compile Include="obj/Host.cs;obj/Surface.cs;obj/Shapes.cs" />
+f9c155b:scripts/Consolidation2A/Experiment.csproj:22:    <ItemGroup><Compile Include="obj/Room*.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation2B/Experiment.csproj:4:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation2B/Experiment.csproj:5:    <Compile Include="../../examples/Modules.Sample/Room.cs" />
+f9c155b:scripts/Consolidation2B/Experiment.csproj:6:    <Compile Include="obj/Original.cs" />
+f9c155b:scripts/Consolidation2B/Experiment.csproj:10:    <ItemGroup><Compile Include="obj/Host.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation2C/Experiment.csproj:4:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation2C/Experiment.csproj:5:    <ProjectReference Include="../../experiments/Spatial.Activity/Spatial.Activity.csproj" />
+f9c155b:scripts/Consolidation2C/Experiment.csproj:9:    <ItemGroup><Compile Include="obj/Host.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation2D/Experiment.csproj:4:    <Compile Include="../../examples/Modules.Sample/Room.cs" />
+f9c155b:scripts/Consolidation2D/Experiment.csproj:5:    <ProjectReference Include="../../src/*/*.csproj" />
+f9c155b:scripts/Consolidation2D/Experiment.csproj:6:    <ProjectReference Include="../../experiments/Spatial.Activity/Spatial.Activity.csproj" />
+f9c155b:scripts/Consolidation2D/Experiment.csproj:10:    <ItemGroup><Compile Include="obj/Host.cs;obj/Inventory.cs;obj/Plume.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation2E/Cases/Cases.csproj:4:    <ProjectReference Include="../../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:scripts/Consolidation2E/Cases/Cases.csproj:5:    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:scripts/Consolidation2E/Cases/Cases.csproj:6:    <ProjectReference Include="../../../src/Spatial.Objects/Spatial.Objects.csproj" />
+f9c155b:scripts/Consolidation2E/Cases/Cases.csproj:7:    <ProjectReference Include="../../../experiments/Spatial.Activity/Spatial.Activity.csproj" />
+f9c155b:scripts/Consolidation2E/Cases/Cases.csproj:11:    <ItemGroup><Compile Include="obj/Host.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation2E/Report/Report.csproj:5:    <ItemGroup><Compile Include="obj/Program.cs" /></ItemGroup>
+f9c155b:scripts/Consolidation2E/Room/Probe.csproj:4:    <ProjectReference Include="../../../src/Spatial.Core.Next/Spatial.Core.Next.csproj"/>
+f9c155b:scripts/Consolidation2E/Room/Probe.csproj:5:    <Compile Include="../../../experiments/HeatRoom/Simulation/Room.cs;../../../experiments/HeatRoom/Simulation/Flow.cs;../../../experiments/HeatRoom/Simulation/Experiment.cs"/>
+f9c155b:scripts/Consolidation2E/Verify.ps1:9:    'scripts/Consolidation2B','scripts/Consolidation2C','scripts/Consolidation2D','experiments/HeatRoom/Simulation',
+f9c155b:scripts/Consolidation2E/Verify.ps1:10:    'examples/Spatial.Scaling.Sample','examples/Spatial.Draft.Sample','tests/Next.Tests','experiments/Spatial.Activity',
+f9c155b:src/Spatial.Core.Next/Spatial.Core.Next.csproj:3:    <DefineConstants>$(DefineConstants);SPATIAL_NEXT_STEPPER</DefineConstants>
+f9c155b:src/Spatial.Core.Next/Spatial.Core.Next.csproj:6:    <Compile Include="../Spatial.Core/CellRayStepper.cs" Link="CellRayStepper.cs" />
+f9c155b:src/Spatial.Core/Spatial.Core.csproj:3:    <InternalsVisibleTo Include="Spatial.Tests" />
+f9c155b:src/Spatial.Core/Spatial.Core.csproj:4:    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+f9c155b:src/Spatial.Core/Spatial.Core.csproj:5:    <InternalsVisibleTo Include="Spatial.Viewer" />
+f9c155b:src/Spatial.Flow/Spatial.Flow.csproj:3:    <Compile Include="../Spatial.Wind/HorizontalShelter.cs" Link="HorizontalShelter.cs" />
+f9c155b:src/Spatial.Flow/Spatial.Flow.csproj:4:    <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
+f9c155b:src/Spatial.Flow/Spatial.Flow.csproj:5:    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+f9c155b:src/Spatial.Flow/Spatial.Flow.csproj:6:    <InternalsVisibleTo Include="Spatial.Viewer" />
+f9c155b:src/Spatial.Flow/Spatial.Flow.csproj:7:    <InternalsVisibleTo Include="Spatial.Scaling.Sample" />
+f9c155b:src/Spatial.Flow/Spatial.Flow.csproj:8:    <InternalsVisibleTo Include="Spatial.Tests" />
+f9c155b:src/Spatial.Observations/Spatial.Observations.csproj:3:    <ProjectReference Include="../Spatial.Volumes/Spatial.Volumes.csproj" />
+f9c155b:src/Spatial.Reference/Spatial.Reference.csproj:3:    <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
+f9c155b:src/Spatial.Smoke/Spatial.Smoke.csproj:7:    <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
+f9c155b:src/Spatial.Thermal/Spatial.Thermal.csproj:3:    <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
+f9c155b:src/Spatial.Thermal/Spatial.Thermal.csproj:4:    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+f9c155b:src/Spatial.Thermal/Spatial.Thermal.csproj:5:    <InternalsVisibleTo Include="Spatial.Scaling.Sample" />
+f9c155b:src/Spatial.Thermal/Spatial.Thermal.csproj:6:    <InternalsVisibleTo Include="Spatial.Viewer" />
+f9c155b:src/Spatial.Volumes/Spatial.Volumes.csproj:3:    <ProjectReference Include="../Spatial.Objects/Spatial.Objects.csproj" />
+f9c155b:src/Spatial.Wind/Spatial.Wind.csproj:3:    <ProjectReference Include="../Spatial.Core/Spatial.Core.csproj" />
+f9c155b:src/Spatial.Wind/Spatial.Wind.csproj:4:    <InternalsVisibleTo Include="Spatial.Benchmarks" />
+f9c155b:tests/Architecture.Review/Architecture.Review.csproj:7:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:tests/Architecture.Review/Architecture.Review.csproj:8:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:tests/Architecture.Review/Architecture.Review.csproj:9:    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+f9c155b:tests/Architecture.Review/Architecture.Review.csproj:11:    <Compile Include="../../src/Spatial.Core/SpatialBlock64.cs" Link="SpatialBlock64.cs" />
+f9c155b:tests/Next.Tests/Next.Tests.csproj:3:<ItemGroup><ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" /></ItemGroup>
+f9c155b:tests/PrivateMath/PrivateMath.csproj:8:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:tests/PrivateMath/PrivateMath.csproj:9:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:tests/PrivateMath/PrivateMath.csproj:10:    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:tests/PrivateMath/PrivateMath.csproj:11:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:tests/RoomHeat.Materials/RoomHeat.Materials.csproj:8:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:6:    <Compile Include="../../tools/Spatial.Viewer/SandboxExpanded.cs" Link="SandboxExpanded.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:7:    <Compile Include="../../tools/Spatial.Viewer/SandboxChunks.cs" Link="SandboxChunks.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:8:    <Compile Include="../../tools/Spatial.Viewer/SandboxWorld.cs" Link="SandboxWorld.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:9:    <Compile Include="../../fixtures/Scaling/SandboxSeed.cs" Link="SandboxSeed.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:10:    <Compile Include="../../tools/Spatial.Viewer/SandboxDemand.cs" Link="SandboxDemand.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:11:    <Compile Include="../../tools/Spatial.Viewer/SandboxSurface.cs" Link="SandboxSurface.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:12:    <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:13:    <Compile Include="../../fixtures/SandboxStorage.cs" Link="SandboxStorage.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:14:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:15:    <ProjectReference Include="../../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:16:    <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:17:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:18:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:19:    <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:20:    <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:21:    <Compile Include="../../fixtures/ThermalSlab.cs" Link="ThermalSlab.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:22:    <Compile Include="../../fixtures/RefinementFixture.cs" Link="RefinementFixture.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:23:    <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:24:    <Compile Include="../../fixtures/ComparisonWorld.cs" Link="ComparisonWorld.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:25:    <Compile Include="../../fixtures/LabScenario.cs" Link="LabScenario.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:26:    <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:27:    <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:28:    <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
+f9c155b:tests/Spatial.Tests/Spatial.Tests.csproj:29:    <Compile Include="../../fixtures/OctreeWorkloads/*.cs" Link="OctreeWorkloads/%(Filename)%(Extension)" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:5:    <DefineConstants>$(DefineConstants);LOCAL_LAYOUTS</DefineConstants>
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:8:    <ProjectReference Include="../../src/Spatial.Carrier/Spatial.Carrier.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:9:    <Compile Include="../../examples/Modules.Sample/Room.cs" Link="Modules/Room.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:10:    <Compile Include="../../scripts/Consolidation2A/Owners.cs" Link="Consolidation/Owners.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:11:    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:12:    <Compile Include="../../scripts/Consolidation1C/Chunks.cs;../../scripts/Consolidation1C/Travel.cs" Link="ChunkLab/%(Filename)%(Extension)" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:13:    <Compile Include="../../scripts/Consolidation1CL/Layouts.cs" Link="ChunkLab/Layouts.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:14:    <Compile Include="../../fixtures/Draft/*.cs" Link="Draft/%(Filename)%(Extension)" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:16:    <Compile Include="../../scripts/Consolidation1F/Owners.cs" Link="Ordinary/Owners.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:17:    <ProjectReference Include="../../experiments/Spatial.Ordinary/Spatial.Ordinary.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:18:    <ProjectReference Include="../../experiments/Spatial.Detail/Spatial.Detail.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:19:    <ProjectReference Include="../../experiments/Spatial.Activity/Spatial.Activity.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:20:    <ProjectReference Include="../../experiments/Spatial.Hybrids/Spatial.Hybrids.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:21:    <ProjectReference Include="../../experiments/Spatial.Micro/Spatial.Micro.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:22:    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:23:    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:24:    <ProjectReference Include="../../src/Spatial.Wind/Spatial.Wind.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:25:    <ProjectReference Include="../../src/Spatial.Flow/Spatial.Flow.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:26:    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:27:    <ProjectReference Include="../../src/Spatial.Reference/Spatial.Reference.csproj" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:28:    <Compile Include="../../fixtures/KickoffFixture.cs" Link="KickoffFixture.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:29:    <Compile Include="../../fixtures/DoorCorridorFixture.cs" Link="DoorCorridorFixture.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:30:    <Compile Include="../../fixtures/ComparisonWorld.cs" Link="ComparisonWorld.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:31:    <Compile Include="../../fixtures/LabScenario.cs" Link="LabScenario.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:32:    <Compile Include="../../fixtures/LabSession.cs" Link="LabSession.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:33:    <Compile Include="../../fixtures/PreparedFixture.cs" Link="PreparedFixture.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:34:    <Compile Include="../../fixtures/SubtreeFixture.cs" Link="SubtreeFixture.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:35:    <Compile Include="../../fixtures/Downstream/*.cs" Link="Downstream/%(Filename)%(Extension)" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:36:    <Compile Include="../../fixtures/Refinement/*.cs" Link="Refinement/%(Filename)%(Extension)" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:37:    <Compile Include="../../fixtures/Scaling/*.cs" Link="Scaling/%(Filename)%(Extension)" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:38:    <Compile Include="../../fixtures/ThermalSlice.cs" Link="ThermalSlice.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:39:    <Compile Include="../../fixtures/SandboxWindowsTiming.cs" Link="SandboxWindowsTiming.cs" />
+f9c155b:tools/Spatial.Viewer/Spatial.Viewer.csproj:40:    <Compile Include="../../fixtures/OctreeWorkloads/*.cs" Link="OctreeWorkloads/%(Filename)%(Extension)" />
