@@ -1,12 +1,12 @@
-param([string]$Run='artifacts/ed13a/living')
+param([string]$Run='artifacts/ed13b/current',[string]$Base='artifacts/ed13b/baseline')
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/../.."
 $manifest=Import-Csv archive/Environmental/files.csv
 $normalized=0
 foreach($f in $manifest) {
-    if ((Get-FileHash -LiteralPath $f.path).Hash -ne $f.sha256) {
+    if ((Get-FileHash -LiteralPath "$Base/$($f.path)").Hash -ne $f.sha256) {
         # Git archives store LF while some original working files have CRLF.
-        $bytes=[IO.File]::ReadAllBytes((Resolve-Path $f.path))
+        $bytes=[IO.File]::ReadAllBytes((Resolve-Path "$Base/$($f.path)"))
         $encoding=[Text.Encoding]::GetEncoding(28591)
         $lf=$encoding.GetBytes($encoding.GetString($bytes).Replace("`r`n","`n"))
         $hash=[Security.Cryptography.SHA256]::Create()
@@ -15,7 +15,7 @@ foreach($f in $manifest) {
         $normalized++
     }
 }
-"archive/current equal files $($manifest.Count) including $normalized after EOL normalization"
+"archive/recovered equal files $($manifest.Count) including $normalized after EOL normalization"
 foreach ($file in 'manufactured.csv','results.csv','planes.csv','tracks.csv','regions.csv','restricted.csv','ledgers.jsonl') {
     $before=[IO.File]::ReadAllLines((Resolve-Path "docs/evidence/ed.1b.3/$file"))
     $after=[IO.File]::ReadAllLines((Resolve-Path "$Run/$file"))

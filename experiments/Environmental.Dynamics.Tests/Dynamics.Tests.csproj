@@ -3,6 +3,5 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Comparison"/>
     <ProjectReference Include="../Environmental.Dynamics/Dynamics.csproj"/>
-    <Compile Include="../Environmental.Transport/Campaign.cs;../Environmental.Transport/Manufactured.cs;../Environmental.Transport/Observations.cs;../Environmental.Mixing/Widths.cs;../Environmental.IslandFidelity/Fingerprint.cs"/>
   </ItemGroup>
 </Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <HistoryRoot Condition="'$(HistoryRoot)'==''">$(MSBuildThisFileDirectory)../../../../artifacts/ed13b/baseline/experiments</HistoryRoot>
+    <D>$(HistoryRoot)/Environmental.Dynamics</D>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Comparison"/>
+    <Compile Include="$(D)/*.cs;$(D)/Sections/*.cs;$(D)/Island/*.cs"/>
+  </ItemGroup>
+</Project>

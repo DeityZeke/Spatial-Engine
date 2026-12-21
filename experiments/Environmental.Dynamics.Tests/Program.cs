@@ -12,6 +12,6 @@ static partial class Program
     {
         Directory.CreateDirectory(args[0]);
         Manufactured(args[0]);
-        Run(args[0]);
+        if(!args.Contains("--quick"))Run(args[0]);
     }
 }

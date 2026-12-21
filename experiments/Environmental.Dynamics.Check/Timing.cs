@@ -1,13 +1,15 @@
-extern alias frozen;
+extern alias immediate;
 using System.Diagnostics;
 using System.Runtime;
 using IslandLab;
-using OldIsland=frozen::IslandLab.Atmosphere;
-using OldFrame=frozen::IslandLab.Frame;
-using OldSlice=frozen::Slice;
+using OldIsland=immediate::IslandLab.Atmosphere;
+using OldFrame=immediate::IslandLab.Frame;
+using OldSlice=immediate::Slice;
 
 static partial class Compare
 {
+    static immediate::Case Baseline(Case s)=>System.Text.Json.JsonSerializer.Deserialize<immediate::Case>(
+        System.Text.Json.JsonSerializer.Serialize(s))!;
     enum Lane { Frozen, Direct, Point, Mask, Minimal }
     sealed record Job(string Id,Case? Section=null,bool C=true,bool Wet=false,bool Trace=false,
         int Seconds=1800,int Frames=1,int Readers=128,int Remote=0,long Shift=0,int Fields=0)
@@ -91,9 +93,9 @@ static partial class Compare
         bool historical=lane==Lane.Frozen,spatial=lane is Lane.Point or Lane.Mask,mask=lane==Lane.Mask;
         bool trace=job.Trace;
         var s=job.Section;
-        var prior=s==null?null:Historical(s);
+        var prior=s==null?null:Baseline(s);
         Scene scene=new("A",Moist:job.Wet,Rain:job.Wet);
-        frozen::IslandLab.Scene archivedScene=new("A",Moist:job.Wet,Rain:job.Wet);
+        immediate::IslandLab.Scene archivedScene=new("A",Moist:job.Wet,Rain:job.Wet);
         Row r=new(){Seconds=job.Seconds,Frames=job.Frames,Consumers=job.Readers*job.Frames,Remote=spatial?job.Remote:0};
         long[] samples=trace?new long[job.Seconds*4]:[];
         object[] held=new object[job.Frames];
@@ -164,7 +166,7 @@ static partial class Compare
                 double x=(j%31-15)*750;
                 check+=f switch
                 {
-                    frozen::Frame q=>q.Read(prior!,x+s!.Origin,1650),
+                    immediate::Frame q=>q.Read(prior!,x+s!.Origin,1650),
                     Frame q=>q.Read(s!,x+s!.Origin,1650),
                     OldFrame q=>q.Sample(x,0,1650,target)!.Value.AirC,
                     IslandLab.Frame q=>q.Sample(x,0,1650,target)!.Value.AirC,

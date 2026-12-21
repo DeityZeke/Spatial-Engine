@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <HistoryRoot Condition="'$(HistoryRoot)'==''">$(MSBuildThisFileDirectory)../../../../artifacts/ed13a/frozen/experiments</HistoryRoot>
+    <HistoryRoot Condition="'$(HistoryRoot)'==''">$(MSBuildThisFileDirectory)../../../../artifacts/ed13b/baseline/experiments</HistoryRoot>
     <V>$(HistoryRoot)/Environmental.VerticalMomentum</V>
   </PropertyGroup>
   <ItemGroup>

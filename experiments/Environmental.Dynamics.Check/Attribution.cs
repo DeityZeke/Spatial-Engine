@@ -1,4 +1,4 @@
-extern alias frozen;
+extern alias immediate;
 
 // Supplement only. Isolate publication and held-frame reads from occupancy and advancement.
 // The third lane uses the same heights supplied directly, without constructing a spatial world.
@@ -7,8 +7,8 @@ static partial class Compare
     static void Attribution(string dir,int worker)
     {
         Case s=new("T1M3",Method:1,Mode:3);
-        var prior=Historical(s);
-        var old=new frozen::Slice(prior,true);
+        var prior=Baseline(s);
+        var old=new immediate::Slice(prior,true);
         var live=new Slice(s,true);
         var mapped=new Slice(s,true,geometry:new(64,1,12,375,150,new int[64]));
         old.Advance(1800);live.Advance(1800);mapped.Advance(1800);
