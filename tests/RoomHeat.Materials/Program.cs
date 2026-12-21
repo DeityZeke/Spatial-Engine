@@ -170,6 +170,24 @@ static class Materials
 
     static void Main(string[] args)
     {
+        if(args.SequenceEqual(["inventory"]))
+        {
+            Console.WriteLine($"GridPoint bytes {Unsafe.SizeOf<GridPoint>()}");
+            var library=typeof(RoomHeat).Assembly;
+            Console.WriteLine(library.FullName);
+            foreach(var r in library.GetReferencedAssemblies().OrderBy(r=>r.Name))
+                Console.WriteLine($"requires {r.FullName}");
+            foreach(var f in library.GetCustomAttributes<InternalsVisibleToAttribute>().OrderBy(f=>f.AssemblyName))
+                Console.WriteLine($"friend {f.AssemblyName}");
+            foreach(var t in library.GetExportedTypes().OrderBy(t=>t.FullName))
+            {
+                Console.WriteLine($"type {t.FullName} : {t.BaseType}");
+                foreach(var m in t.GetMembers(BindingFlags.DeclaredOnly|BindingFlags.Public|
+                        BindingFlags.Instance|BindingFlags.Static).OrderBy(m=>m.ToString()))
+                    Console.WriteLine($"{m.MemberType} {m}");
+            }
+            return;
+        }
         bool original=args.Contains("original");
         Need(Unsafe.SizeOf<GridPoint>()==24);
         foreach(var profile in Enum.GetValues<OccupancyProfile>())

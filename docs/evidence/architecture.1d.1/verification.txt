@@ -1,0 +1,376 @@
+﻿Windows x64 .NET SDK 11.0.101
+runtime exit 0
+stock exit 0
+materials exit 0
+characterization exit 0
+math exit 0
+ordinary exit 0
+full exit 0
+=== runtime
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:01.43
+=== stock
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:04.00
+=== materials
+Compact 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Compact reject, repair, cancellation, remote rebinding and progress passed
+Lean 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Lean reject, repair, cancellation, remote rebinding and progress passed
+Uniform 4166 words, bare + recorded, four concurrent historical readers, mixed allocation 0 B
+Uniform reject, repair, cancellation, remote rebinding and progress passed
+PASS inherited 4096 m, 64 fine gaps, WSVT recording, bounds and index semantics
+=== characterization
+PASS named adapter subset and two unsupported reverse stops
+PASS all 64 positions at -16 and -17, 56 index differences, gaps and retained views
+PASS extent 64, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS extent 16777216, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS dyadic centres, signed edges, integer mm, translated seam and checked limits
+=== math
+PASS 20000 x 4 policies, exact 5308, fractional 9628, truncated quotient beyond range 5064, 20000 intersections and enclosures
+width(m)   ticks per metre     integral edge/centre
+16/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+8/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+4/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/1 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/2 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/4 1000=True/True 1024=True/True 2048=True/True 256000=True/True
+1/8 1000=True/False 1024=True/True 2048=True/True 256000=True/True
+1/16 1000=False/False 1024=True/True 2048=True/True 256000=True/True
+1/20 1000=True/True 1024=False/False 2048=False/False 256000=True/True
+1/32 1000=False/False 1024=True/True 2048=True/True 256000=True/True
+1/1000 1000=True/False 1024=False/False 2048=False/False 256000=True/True
+1/1024 1000=False/False 1024=True/False 2048=True/True 256000=True/True
+1/2048 1000=False/False 1024=False/False 2048=True/False 256000=True/False
+1/4096 1000=False/False 1024=False/False 2048=False/False 256000=False/False
+1/3 1000=False/False 1024=False/False 2048=False/False 256000=False/False
+100 rounded 62.5 mm advances end at 6200 instead of 6250 mm. Exact roundtrips 161 x 100.
+2^0 sign 1 1/2048 m global double error 0, single error 0, localized 0
+2^0 sign -1 1/2048 m global double error 0, single error 0, localized 0
+2^12 sign 1 1/2048 m global double error 0, single error 0, localized 0
+2^12 sign -1 1/2048 m global double error 0, single error 0, localized 0
+2^13 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^13 sign -1 1/2048 m global double error 0, single error 0, localized 0
+2^14 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^14 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^16 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^16 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^20 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^20 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^32 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^32 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^39 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^39 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^41 sign 1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^41 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^42 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^42 sign -1 1/2048 m global double error 0, single error -0.000488281, localized 0
+2^43 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^43 sign -1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^48 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^48 sign -1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^51 sign 1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+2^51 sign -1 1/2048 m global double error -0.000488281, single error -0.000488281, localized 0
+PASS 64 + 64 one-hot, 4096 random and empty/full, polarity, invalid pairs, signed Next history and offsets
+PASS 125 mm support, -62.5 mm centre, representative -62 mm misses calm -63 mm, chimney 560 mm
+PASS native Wind and Flow edge, centre, translated slab and column, source-bound index
+PASS representative atmosphere at +150 m AGL (526, 3, 20.14, <0, 0, 0>, 14, 0.013000000000000001), ASL rejected
+PASS rotating box half-extents 3/sqrt(2), envelope [-3,3), relative velocity, stale frames, 10000 absolute transforms
+=== ordinary
+PASS Ray recording preserves profile, history, regional reads and cast reporting
+PASS Portable two-layer air balance, clocks and restart
+PASS Volume ownership, independent channel and structural revisions, retained metadata
+PASS Volume signed seams, overlaps, truncation and shared geometry edits
+PASS Volume restore, stale identity, validation and revision exhaustion
+PASS Volume discovery against independent randomized membership histories
+PASS Volume metadata remains coherent across concurrent acquisition
+PASS Endpoint identities, foreign histories, parallel links and removal
+PASS Port and channel permissions, opposing paths and retained closures
+PASS Broad bounds, externally verified apertures and channel coverage
+PASS Connection inventory, external provider, bridge and alternate routes
+PASS Topology archive, invalid references and original format
+PASS Randomized staged topology versus global scan
+PASS Atomic endpoint replacement with concurrent readers
+PASS Patch unit-face oracle, tangential variation, directions, insulation and limits
+PASS Patch split, material transfer, deferred and successful merge, interrupted history
+PASS Patch signed addressing, averages, local changes, gaps and full fallback
+PASS Patch structural wall, narrow openings and integrated transfer
+PASS Patch source, common steps, profiles and representative coefficients
+PASS Patch sustained mixed edits, source overlap, independent cadence and population
+PASS Material mapping, aligned solids, mixed and unavailable coverage
+PASS Material exchange, heterogeneous stability, exponential and equilibrium
+PASS Thermal partition, door width, offset and reclosure
+PASS Thermal geometry ledger, coherence and retained capacities
+PASS Thermal sustained independent geometry and source ledger
+PASS Thermal matched source support, resolution and physical coefficients
+PASS Thermal two-cell exponential, discrete solution, refinement and equilibrium
+PASS Thermal persistent, moved, overlapping, adjusted and removed sources
+PASS Thermal decimal gather and partial volume averages
+PASS Thermal monotonicity, symmetry, bounds and sustained conservation
+PASS Thermal matched physical mode at three resolutions
+PASS Thermal independent cadences, private advances and interrupted batches
+PASS Thermal signed boundaries, invalid requests and source contracts
+PASS Responsive flow interrupted doorway batches and retained dependencies
+PASS Responsive binary proof, uncertain fallback and closest candidate behind gap
+PASS Responsive upstream direction, signed boundaries and arbitrary edits
+PASS Responsive independent clocks and failed publication rollback
+PASS Sandbox storage thresholds, exact densities, brick coverage and signed reads
+PASS Sandbox extended residency preserves remote content, bounds and terrain features
+PASS Sandbox original and mixed partitions preserve isolation, rollback, gaps and removal
+PASS Expanded signed chunks, closest proofs and faces match independent bounded truth
+PASS Expanded lanes, remote edits, historical isolation and teleportation agree
+PASS Published dictionary rollback, gap proofs and unchanged sharing
+PASS Every populated expanded region and shuffled closest hit matches independent truth
+PASS Sandbox demand and face identities match exhaustive discovery across navigation and reversals
+PASS Sandbox edits reconcile face neighbors, remote publications and simultaneous transitions
+PASS Sandbox enclosed regions and unavailable neighbors preserve exact exposed faces
+PASS Sandbox local discovery stays bounded across extent, residency and teleport distance
+PASS WSVT arithmetic slots, authority transitions, bounded reads and historical sharing
+PASS WSVT direct, brick and summary rays agree with the independent geometric oracle
+PASS WSVT publishes coherent observations to independent concurrent readers
+PASS Sandbox exposes the same face identities across signed WSVT render, page and region seams
+PASS Prevailing flow supports every axis mask, signed anisotropic full references, and finite composition
+PASS Flow ownership is implicit through depth 30 and bounds every future residual address
+PASS Weighted, signed, sign-only and packed flow encodings preserve their numerical contracts
+PASS Immutable prevailing sources preserve bulk order, bound contextual indices and independent readers
+PASS Local flow composes inherited deltas, absolute overrides and explicit calm in depth order
+PASS Local flow replacement and bounded sampling preserve old views and reject incompatible partitions
+PASS Local flow enforces Float3 rounding, finite composition and signed depth-30 coverage
+PASS Randomized local flow edits and held views match an independent exact spatial oracle
+PASS Concurrent local flow readers retain their view and ownership during serialized replacement
+PASS Compressed local flow preserves precedence, floating-point edge cases and bounded sampling
+PASS Compressed paths split and recompress across signed depths with equivalent diagnostic traces
+PASS Compressed local flow matches the independent edit oracle and future-edit sequences
+PASS Compressed local views support concurrent readers and release retired history
+PASS Direct flow records preserve authored precedence, compact bounds and populated depth masks
+PASS Direct flow randomized edits, historical masks and iteration agree with the independent list oracle
+PASS Direct flow preserves signed extremes, Float32 boundaries and atomic validation
+PASS Active local flow stages overlap, movement, exact retirement and independent sampling
+PASS Active flow rolls back invalid transitions and checks joint depth-30 velocity
+PASS Active flow replay matches independent list histories at different resolutions
+PASS Concurrent active flow readers acquire one coherent observation across owners
+PASS Wind wraps half-open seams and refreshes correctly on extreme simulation clocks
+PASS Directional clearance is unresolved beyond the supported lattice while occupied witnesses survive
+PASS Failed wind preparations preserve explicit binding and partial fill contracts
+PASS Exact per-cell wind direction reuse validates time, source, coverage and publication
+PASS Directional wind preserves symmetry, bounded speed, recovery, calm and disabled paths
+PASS Local paths respond to published doors, roofs, vertical clearance and blocked routes
+PASS Directional probes preserve unresolved, signed, half-open and anisotropic occupancy evidence
+PASS Directional preparation matches exact variable-wind trajectories and retained independent consumers
+PASS Shelter preserves physical upstream distances, height, anisotropy and signed face ownership
+PASS Shelter retains occupied, closest, missing and unresolved occupancy proofs
+PASS Prepared shelter preserves direction, height, query dependencies and historical door publications
+PASS Sheltered particles maintain complete exact trajectories and independent historical readers
+PASS Direct and prepared quantizers preserve signed lattice parity at every logical depth
+PASS Wind regional reuse preserves context, coverage, packed velocity and bounded capacity
+PASS Independent cadence gives coherent held times, jumps, pause and refresh
+PASS Independent prepared consumers and exact particle strategies preserve complete state
+PASS Wind sources preserve velocity, authored texture interpolation and periodic drift
+PASS Wind evaluation depth preserves backing and signed anisotropic address semantics
+PASS Wind bulk reads are bounded and concurrent over retained configurations
+PASS Wind advection preserves analytical displacement, wrap and deterministic initialization
+PASS Recursive parent columns preserve occupancy, proofs, and immutable backing
+PASS Field-aware masks, traversal traces and singleton residency transitions
+PASS Prepared numeric leaves preserve layout, chronology, and dependency identity
+PASS Finite position and half-open ownership
+PASS Integer lattice round trips
+PASS Parent and child geometry
+PASS Anisotropic physical size rounding
+PASS Coordinate and index limits
+PASS All 64 occupancy indices and edits
+PASS Virtual octant classification
+PASS Deterministic kickoff fixture
+PASS Analytical voxel ray ownership and ordering
+PASS Exhaustive discrete ray parity
+PASS Seeded randomized ray parity
+PASS Caller-owned ray diagnostics
+PASS Invalid and out-of-range ray inputs
+PASS Brick mutation, retirement and snapshot publication
+PASS Editable multi-brick door parity and odd levels
+PASS World query proofs, limits and bounded diagnostics
+PASS World ray seams, ties, clipping and far coordinates
+PASS Three-backend door trace and retirement
+PASS Hierarchy bounds, full summaries and unknown space
+PASS Packed summaries across depths and retained snapshots
+PASS Seeded three-backend offline oracle and edit parity
+PASS Seeded multi-brick dense oracle parity
+PASS Scenario operation traces and publication lifetimes
+PASS Scenario ray parity with independent voxel geometry
+PASS Independent scenario scaling controls
+PASS Shared backing storage across snapshots
+PASS Uniform any-hit diagnostic modes
+PASS Incremental randomized publications and capped proof parity
+PASS Incremental deduplicated paths, exact summaries and shared storage
+PASS Incremental extrema, availability and rejected writes
+PASS Incremental concurrent historical readers
+PASS Paged layout rollover, relocation, retirement and proof parity
+PASS Paged payload-only copy, immutable sharing and reader release
+PASS Upper compact-page paths preserve entry ranks, offsets and logical proof boundaries
+PASS Upper compact-page splits preserve immutable page ownership and reclamation
+PASS Subtree compression summaries, reader handoffs and immutable history
+PASS Tracked upper and column groups reclaim after the last reader
+PASS Partitioned directory signed extrema, ties and backing sharing
+PASS Partitioned metadata and proof parity after seeded edits
+PASS Partitioned publication revisions, reclamation and concurrent readers
+PASS Compressed path encoding, signed geometry and 84-bit limit
+PASS Compressed path split and recompression at every depth
+PASS Compressed path proof oracle and concurrent historical readers
+PASS Compressed columns preserve all 64 ranks, endpoint types and immutable numeric spans
+PASS Compressed column proof replay, concurrent history and weak reclamation
+PASS Direct compressed-column root reads preserve dense, sparse and held occupancy
+PASS Root index completeness, candidate order and capped DDA parity
+PASS Root index signed extremes, finite work budgets and sparse proof parity
+PASS Root index immutable membership, rejected edits and historical readers
+PASS Explicit compositions preserve exact and capped proofs through retained publications
+PASS Combined explicit backing retires and unsupported storage is rejected
+PASS Native uniform authority, wide volume and repeated collapse
+PASS Split and inherited coverage against explicit trees and the oracle
+PASS Uniform seams, partial nonresidency, budgets and retained readers
+PASS Grouped chronology, native proofs and independent dense histories
+PASS Grouped terminal and ancestor deduplication across construction and excavation
+PASS Grouped wide authority, canceled identity and scratch lifetime
+PASS Grouped mutations with optional publication and backing aggregates
+PASS Native mask bounds and traversal preserve deep analytical authority and held readers
+PASS Native composed cancellation, aggregate dependency reuse and weak reclamation
+PASS Native partition publication shares roots and preserves observation dependencies
+PASS Native Hash64 and Hash256 readers match independent signed authority
+PASS Native partition depth-30 history survives concurrent publication and reclaims backing
+PASS Compact native tags, terminal ranks, and authority across inherited bases
+PASS Direct compact points preserve packed and referenced authority at every rank
+PASS Traversal lookup tables and signed axis rays across every local cell
+PASS Incremental Morton and octant rejection against independent tied and grazing rays
+PASS Traversal candidates preserve world proofs, work budgets and storage modes
+PASS Hierarchy axis setup preserves exact clipped intervals at signed extremes
+PASS Explicit analytical closest hits preserve logical work, proof gaps and immutable history
+PASS Depth-30 diagnostic readers and publishers run on a bounded-stack thread
+PASS Conventional copy-on-write occupancy preserves pruning, history and exact ray proofs
+PASS Fixed H5 application compositions preserve independent directed and region proofs
+PASS Conventional mutable and pruned octrees match signed occupancy and exact ray proofs
+PASS Loose object buckets and published bins match repeated identities, nearest ties and collision pairs
+PASS Retained region readers preserve exact cells, logical LOD, availability and stop reasons
+PASS Native regional authority counts depth-30 coverage and preserves inherited exceptions
+PASS Region readers retain and reclaim published backing while concurrent writers change roots
+PASS Retained bin masks, sphere and frustum preserve exact object outputs
+PASS Distance lower bounds and envelopes agree with wide integer arithmetic and half-open ownership
+PASS Exact distance orders preserve identity, ties, mutation and bounded output
+PASS Distance readers preserve analytical authority, unknown coverage and resource stops
+PASS Distance frontier releases retired backing and supports concurrent immutable readers
+PASS Compact object ranks, singleton transitions and large occupant ranges
+PASS Mutable compact associations match independent regional, nearest, and collision results
+PASS Coherent object publication shares the correct backing and preserves generation history
+PASS Randomized coherent object queries retain exact historical membership and payload
+PASS Optional aggregate policies against independent dense histories
+PASS Wide aggregate arithmetic, inherited coverage and retirement
+PASS Aggregate backing reuse, synthetic dependencies and eviction
+PASS Aggregate concurrent readers and weak cache reclamation
+PASS Bounded physical and virtual inspection
+PASS Public occupancy rays preserve signed seams, ties and incomplete evidence
+PASS Public occupancy publication preserves chronology, held views and reclamation
+PASS Independent public readers observe coherent revisions during publication
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 645750 acquisitions, 5973 transitions
+PASS 6000 revisions, 653153 acquisitions, 5999 transitions
+PASS 6000 revisions, 631928 acquisitions, 5937 transitions
+PASS 6000 revisions, 628065 acquisitions, 5913 transitions
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+PASS basic
+PASS editor
+PASS history
+PASS traversal
+PASS material
+PASS attachment
+PASS independent binary
+PASS overlapping discovery, shared panel edit, held metadata and identity after reload
+PASS 5 volumes, 11 ports, 5 connections. Opposing paths, shutter, flue replacement, spare socket, atmosphere and 990 L retained by the owner.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+=== full
+BEGIN Next1
+END Next1 ok 0.1827702
+BEGIN Objects1
+END Objects1 ok 0.12163
+BEGIN Carrier1
+END Carrier1 ok 0.1387918
+BEGIN Wind1
+END Wind1 ok 0.2442957
+BEGIN Flow1
+END Flow1 ok 0.2383978
+BEGIN Thermal1
+END Thermal1 ok 0.2569515
+BEGIN Smoke1
+END Smoke1 ok 0.2601316
+2271 rows / 6813 workers x cases / 4068 pairs / 0 failed runs
+Verified summary.csv
+Verified workers.csv
+Verified pairs.csv
+Verified phases.csv
+Verified index.html
+Verified dashboard.json
+Verified latency.json
+Verified diagnostics.json
+Verified ownership.json
+PASS shared ticks, immutable opening, independent material resolution and traversal
+PASS Compact signed scene, directed evidence, capabilities and retained views
+PASS Lean signed scene, directed evidence, capabilities and retained views
+PASS Uniform signed scene, directed evidence, capabilities and retained views
+PASS uniform wide authority, partial availability and ordered replacements
+Public integration passed on all three profiles.
+PASS basic
+PASS editor
+PASS history
+PASS traversal
+PASS material
+PASS attachment
+PASS independent binary
+Workshop has 20 independently identified panels.
+PASS overlapping discovery, shared panel edit, held metadata and identity after reload
+PASS 5 volumes, 11 ports, 5 connections. Opposing paths, shutter, flue replacement, spare socket, atmosphere and 990 L retained by the owner.
+Wind centre error over 1024 points, mean 0.066357, max 4.012188 m/s
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+=== full Activity.log
+PASS standalone observation Spatial.Activity, Spatial.Core.Next
+=== full Carrier1.log
+{"files":["Spatial.Carrier"],"loaded":["Spatial.Carrier"],"elapsedMs":5.1758}
+PASS public binary
+=== full controls.log
+PASS controls 38 1.33s
+=== full Flow1.log
+{"files":["Spatial.Core","Spatial.Flow"],"loaded":["Spatial.Core","Spatial.Flow"],"elapsedMs":4.6401}
+PASS public binary
+=== full next-concurrent.log
+PASS 6000 revisions, 646814 acquisitions, 5963 transitions
+PASS 6000 revisions, 650702 acquisitions, 5977 transitions
+PASS 6000 revisions, 649369 acquisitions, 5999 transitions
+=== full next-proof.log
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+=== full Next1.log
+{"files":["Spatial.Core.Next"],"loaded":["Spatial.Core.Next"],"elapsedMs":14.5757}
+PASS public binary
+=== full Objects1.log
+{"files":["Spatial.Objects"],"loaded":["Spatial.Objects"],"elapsedMs":6.5804}
+PASS public binary
+=== full Smoke1.log
+{"files":["Spatial.Core","Spatial.Smoke"],"loaded":["Spatial.Core","Spatial.Smoke"],"elapsedMs":27.3757}
+PASS public binary
+=== full tests.log
+PASS Public occupancy publication preserves chronology, held views and reclamation
+PASS Independent public readers observe coherent revisions during publication
+190/190 groups passed.
+=== full Thermal1.log
+{"files":["Spatial.Core","Spatial.Thermal"],"loaded":["Spatial.Core","Spatial.Thermal"],"elapsedMs":9.8917}
+PASS public binary
+=== full transferChecks.log
+TRANSFER PASS 134
+=== full Wind1.log
+{"files":["Spatial.Core","Spatial.Wind"],"loaded":["Spatial.Core","Spatial.Wind"],"elapsedMs":4.2497}
+PASS public binary
