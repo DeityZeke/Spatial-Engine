@@ -11,6 +11,7 @@ static partial class Program
         Directory.CreateDirectory(args[^1]);
         switch(args[0])
         {
+            case "test": Manufactured(args[1]);break;
             case "control": Control(args[1]);break;
             default:throw new ArgumentException();
         }
