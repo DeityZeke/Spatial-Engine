@@ -5,8 +5,7 @@ sealed partial class Slice
     {
         if(Vertical)
         {
-            for(int i=0;i<N;i++)phi[i]=delta[i]=-Div(tu,tw,i);
-            factor!.Solve(phi);
+            factor!.SolveVelocity(tu,tw,delta,phi);
         }
         else
         {

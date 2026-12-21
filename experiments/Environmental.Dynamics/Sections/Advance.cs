@@ -17,7 +17,8 @@ sealed partial class Slice
             if(U[i]!=0)Move(T,delta,i,i+Z,U[i]*(dt/Dx));
             if(W[i]!=0)Move(T,delta,i,i+1,W[i]*(dt/Dz));
         }
-        if(S.Method!=0)Reconstruct(dt); for(int i=0;i<N;i++)T[i]+=delta[i];
+        correction?.Reconstruct(U,W,dt);
+        for(int i=0;i<N;i++)T[i]+=delta[i];
     }
     void HeatSurface(double dt)
     {

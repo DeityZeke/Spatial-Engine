@@ -9,8 +9,11 @@ sealed class Pressure
     readonly int count, radius, stride;
     readonly double[] l;
     public long Bytes=>8L*l.Length;
-    public Pressure(Slice a)
+    readonly SectionGrid grid;
+    public Pressure(SectionGrid a)
     {
+        if(!a.Terrain)throw new ArgumentException("Band factor requires connected columns with a common lid");
+        grid=a;
         count=a.N-1;
         radius=a.Z;
         stride=radius+1;
@@ -40,6 +43,30 @@ sealed class Pressure
                 l[row+j]=i==j?Sqrt(sum):sum/l[other+j];
             }
         }
+    }
+    // Pressure impulse per density, no normal flux. Last cell is the gauge.
+    internal void SolveVelocity(double[] east,double[] up,double[] rhs,double[] phi)
+    {
+        for(int i=0;i<grid.N;i++)phi[i]=rhs[i]=-grid.Div(east,up,i);
+        Solve(phi);
+    }
+    public double Project(double[] east,double[] up,double[] rhs,double[] phi)
+    {
+        int n=grid.N,z=grid.Z;
+        if(east.Length!=n||up.Length!=n||rhs.Length!=n||phi.Length!=n||
+            east==up||east==rhs||east==phi||up==rhs||up==phi||rhs==phi)throw new ArgumentException("workspace");
+        for(int i=0;i<n;i++)
+            if(!double.IsFinite(east[i]+up[i])||(!grid.East(i)&&east[i]!=0)||(!grid.Up(i)&&up[i]!=0))
+                throw new ArgumentException("invalid provisional face");
+        SolveVelocity(east,up,rhs,phi);
+        for(int i=0;i<n;i++)
+        {
+            if(grid.East(i))east[i]+=(phi[i]-phi[i+z])/grid.Dx;
+            if(grid.Up(i))up[i]+=(phi[i]-phi[i+1])/grid.Dz;
+        }
+        double residual=0;
+        for(int i=0;i<n;i++)residual=Max(residual,Abs(grid.Div(east,up,i)));
+        return residual;
     }
     internal void Solve(double[] rhs)
     {

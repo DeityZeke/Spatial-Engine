@@ -58,7 +58,7 @@ sealed partial class Atmosphere
             for (int i=floor[j];i<count;i+=m)
             {
                 Theta[i]=Background(Height(i/m));
-                if (s.Moist) Vapour[i]=s.RH*Saturation(Air(i),Height(i/m));
+                if (s.Moist) Vapour[i]=s.RH*Exchange.Saturation(Air(i),Height(i/m));
             }
         }
         cells=Enumerable.Range(0,count).Where(i=>i>=floor[i%m]).ToArray();

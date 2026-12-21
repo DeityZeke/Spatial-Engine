@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <InternalsVisibleTo Include="Dynamics.Sample"/>
     <InternalsVisibleTo Include="Dynamics.Next"/>
     <InternalsVisibleTo Include="Comparison"/>
     <InternalsVisibleTo Include="Dynamics.Tests"/>

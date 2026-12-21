@@ -44,7 +44,7 @@ sealed class Frame
                 values[h+4]=a.Pressure[i];
                 if(!a.S.Moist) continue;
                 values[h+5]=a.Vapour[i]*1000;
-                values[h+6]=a.Vapour[i]*100/Atmosphere.Saturation(a.Air(i),a.Height(k));
+                values[h+6]=a.Vapour[i]*100/Exchange.Saturation(a.Air(i),a.Height(k));
                 values[h+7]=a.Cloud[i]*1000;
                 values[h+8]=a.Tag[i]*1000;
             }

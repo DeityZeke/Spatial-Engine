@@ -37,6 +37,7 @@ sealed partial class Slice
     public readonly double Dx,Dz;
     public readonly double[] U,W,T,P,Ground,Input;
     readonly double[] u,w,du,dw,tu,tw,delta,head,phi;
+    readonly SectionGrid grid;
     readonly Pressure? factor;
     public long Logical=>ExtraBytes+8L*(13L*N+2L*X)+4L*X+(factor?.Bytes??0);
     public long FactorBytes=>factor?.Bytes??0;
@@ -70,12 +71,17 @@ sealed partial class Slice
             Floor[x]=k;Active+=Z-k;
             Ground[x]=Ref;
             Input[x]=s.Solar?0:s.Coast?((r>0)^s.Mirror?s.Flux:0):
-                s.Kind=="uniform"?s.Flux:s.Flux*Max(0,Min(r+Dx/2,s.Patch*.5)-Max(r-Dx/2,-s.Patch*.5))/Dx;
+                s.Kind=="uniform"?s.Flux:Forcing.Patch(s.Flux,r,Dx,s.Patch);
             for(int z=k;z<Z;z++)T[x*Z+z]=Base(z);
         }
         if(s.Seed!=0)T[(X/2+(s.Seed<0?-2:1))*Z]+=Abs(s.Seed);
-        InitializeTransfer(); long t=GetTimestamp();
-        if(vertical)factor=new(this);
+        if(s.FixedLand)
+            for(int x=0;x<X;x++)if(Abs(Local(x))>12000)Input[x]=0;
+        grid=new(Floor,Z,Dx,Dz);
+        if(s.Mode!=0)mixing=new(grid,s.Coefficient,s.Slope,delta,Trace,Rho,Cp);
+        if(s.Method!=0)correction=new(grid,T,delta,(Scheme)s.Method,s.Method==1?s.Slope*.001:null,Trace,Rho,Cp);
+        long t=GetTimestamp();
+        if(vertical)factor=new(grid);
         Setup=GetTimestamp()-t;
         ResetBudget();
     }
@@ -84,7 +90,7 @@ sealed partial class Slice
     public bool Up(int i)=>i%Z<Z-1&&Air(i);
     public double Local(int x)=>S.Origin+(x+.5)*Dx-S.Width*.5-S.Origin;
     public double Base(int z)=>S.Slope*.001*((z+.5)*Dz);
-    public double Buoy(int i)=>S.Lift?G*(T[i]-Base(i%Z))/Ref:0;
+    public double Buoy(int i)=>S.Lift?Forcing.Buoyancy(T[i],Base(i%Z),G,Ref):0;
     public double Temp(int i)=>Ref+T[i]-G*((i%Z+.5)*Dz)/Cp;
     public double Left(double[] f,int i)=>i>=Z?f[i-Z]:0;
     public double Below(double[] f,int i)=>i%Z>0?f[i-1]:0;

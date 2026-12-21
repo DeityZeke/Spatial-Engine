@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../experiments/Environmental.Dynamics/Dynamics.csproj"/>
+  </ItemGroup>
+</Project>
