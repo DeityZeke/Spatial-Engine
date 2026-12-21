@@ -1,0 +1,19 @@
+Rays 118212, rejected 65009, visits 151580, specialized axes 2746
+KNOWN parallel negative underflow: 576 wrong cells across 324 rays
+PASS steps differential A439B966C70DB5611B2C3FE29982CCC36BAC66486A8ED91A8F5732A64BDB7BA2
+Parallel z -5E-324 expected -1 Compact miss Direct 0
+Parallel z -1E-20 expected -1 Compact z-range Direct -1
+Parallel z -1E-09 expected -1 Compact -1 Direct -1
+Parallel z 0 expected 0 Compact 0 Direct 0
+Parallel z -5E-324 expected -1 Lean 0 Clip 0
+Parallel z -1E-20 expected -1 Lean z-range Clip -1
+Parallel z -1E-09 expected -1 Lean -1 Clip -1
+Parallel z 0 expected 0 Lean 0 Clip 0
+Parallel z -5E-324 expected -1 Uniform miss Coarse 0
+Parallel z -1E-20 expected -1 Uniform z-range Coarse -1
+Parallel z -1E-09 expected -1 Uniform -1 Coarse -1
+Parallel z 0 expected 0 Uniform 0 Coarse 0
+Results 806400, held 403200, nonresident 41930, work stops 63930, earlier gaps 19810
+PASS queries differential CF8E6FE07B69BF96699EC5EF29F752FF424A93EF71AE52A849FCC59C3F8AF498
+Ticks 145008, 1280 child positions, checked Smoke and unchecked Thermal
+PASS quarter differential 86E95D57FC4149D8F27278345511ACBD98BA4675F4A2255B3E4397ECCBACB664
