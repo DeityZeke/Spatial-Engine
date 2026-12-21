@@ -1,5 +1,7 @@
 # Design decisions
 
+**20 December 2026 · [ED.1B.1](../docs/ED.1B.1.md).** Retain the dry hydrostatic section for regional direction and cost comparisons and the independently projected section for local movement research. Neither establishes resolved plume width. Require independent horizontal and vertical refinement, tests of source support, symmetry and boundary sensitivity before giving emerging structures physical significance. Keep prescribed heating, mechanical work, dry thermal balance and observer costs distinct. No production solver selected.
+
 **20 December 2026 · [ED.1A](../docs/ED.1A.md).** Preserve ED.0 as the accepted feasibility control. Compare fixed terrain, exchange depth and common physical support independently of mesh pitch. Record condensation separately from suspended inventory. Do not infer fidelity from a closed budget or select a weather configuration from these results. [The Storm and the Hearth](ENVIRONMENTAL_DYNAMICS.md#the-storm-and-the-hearth) is a future causal demonstration.
 
 **20 December 2026 · [Environmental Dynamics](../docs/ED.0.md).** Owner objective for game environments is causal realism. Identify what is forced, parameterized and independently reproduced. Preserve scientific and numerical accuracy for the behavior claimed. The island's hydrostatic model is an experimental choice. Independent ownership permits tightly coupled advancement where thermal, pressure and moisture feedback require it.

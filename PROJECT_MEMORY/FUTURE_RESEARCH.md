@@ -2,14 +2,18 @@
 
 ## Environmental Dynamics
 
-Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) accepted with qualifications. [ED.1A](../docs/ED.1A.md) implemented for review. See [The Storm and the Hearth and provisional sequence](ENVIRONMENTAL_DYNAMICS.md). Future stages may be consolidated, reordered or rejected.
+Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) and [ED.1A](../docs/ED.1A.md) accepted with qualifications. [ED.1B.1](../docs/ED.1B.1.md) implemented for review. See [The Storm and the Hearth and provisional sequence](ENVIRONMENTAL_DYNAMICS.md). Future stages may be consolidated, reordered or rejected.
 
 | Stage | Main question |
 |---|---|
 | ED.0 | How much regional weather evolves on a calm island from solar forcing, terrain and material properties? [Replay](../docs/evidence/ed.0/island.html) · [Cost](../docs/ED.0-performance.md) |
 | ED.1A | [Atmospheric height, vertical resolution, boundaries and persistence](../docs/ED.1A.md). The 30-day island did not settle. |
-| ED.1B | Compare atmospheric movement, vertical transport and momentum with independent references. |
-| ED.1C | Test the moisture cycle, precipitation, cloud feedback and surface hydrology. |
+| ED.1B.1 | [Independent vertical movement and symmetry](../docs/ED.1B.1.md). Strong cores stayed two cells wide in the horizontal pulse sweep. |
+| ED.1B.2 | Stability, physical mixing, entrainment and boundary sensitivity. Start with the smallest dry width test. |
+| ED.1B.3 | Three-dimensional island movement comparison if the section evidence warrants it. |
+| ED.1C.1 | Sustainable thermal and moisture balance. |
+| ED.1C.2 | Clouds, precipitation and atmospheric feedback. |
+| ED.1C.3 | Surface hydrology, drainage and groundwater. |
 | ED.1D | Test regional scalability, pressure alternatives, numerical cost and optimization. |
 | ED.2 | Local wind, pressure, wakes and terrain. Coordinate with EF.6 and [adaptive wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md). |
 | ED.3 | Couple local air, heat, smoke and combustion using [thermal](../docs/THERMAL_REVISIT.md), [smoke](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) and [fluid](../docs/ENVIRONMENTAL_FLUID_METHODS.md) controls. |
@@ -17,6 +21,12 @@ Independent game-oriented research. The owner wants causal realism, with the num
 | ED.5 | Adaptive resolution, persistent activity and scaling. Coordinate with EF.4D dependencies and [weather](../docs/ENVIRONMENTAL_WEATHER_RESEARCH.md) fronts and moving regions. |
 
 Use existing experiments as controls where their assumptions match. Preserve EF, Architecture Review and Windward sequences independently. No shared solver or production integration selected.
+
+### Environmental history during world generation
+
+Future research only. Start with geology and terrain, then assign ocean, land and surface properties. Accelerate atmospheric evolution, collect seasonal temperature and moisture statistics and estimate precipitation geography. Follow runoff and infiltration into lakes, rivers, groundwater and persistent springs. Test vegetation suitability and how vegetation and water bodies change local conditions. Derive ecological regions and descriptive biome labels. Hand the evolved state into gameplay so the player can experience the history that shaped the world.
+
+Approximate or multirate history may be sufficient without tracking every tree or geological second. Require persistence across numerical resolution, ordering, boundaries and small perturbations before letting a pattern determine permanent geography or ecology. The [historical coast sensitivity](../docs/ED.1B.1.md#why-the-original-3d-coast-loses-symmetry) illustrates this risk.
 
 ## Architecture review
 

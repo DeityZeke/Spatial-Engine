@@ -4,6 +4,14 @@
 
 ## Current handoff
 
+[ED.1B.1](../docs/ED.1B.1.md) ready for independent review from environmental-dynamics-1a 4c537e6. [Plan](../docs/ED.1B.1-plan.md) · [Standalone reproduction](../experiments/Environmental.VerticalMomentum/README.md) · [Offline replay](../docs/evidence/ed.1b.1/atmosphere.html) · [Costs](../docs/ED.1B.1-performance.md). ED.0 and ED.1A accepted with their limitations.
+
+* Across 33 matched dry pairs the strongest neutral pulse slowed from 5.29 to 1.58 m/s and peaked later with independent vertical momentum. Stable air limited reach well below two lids. The default horizontal refinement sweep kept cores two cells wide in both formulations. Default projected advancement cost 51% more per simulated hour, rising to 85% more on joint refinement.
+* Reversing historical pressure ordering and the gauge nearly reflected the 3D coast pattern. Perturbations advanced symmetry loss. Physical wavelength remains unresolved. Preserve the warning for [future world generation](FUTURE_RESEARCH.md#environmental-history-during-world-generation).
+* Stop for review. The narrowest proposed follow-up compares physical mixing against existing donor transport in neutral and stable fixed-power sections. Hold the lid fixed, vary each spacing independently and compare width, timing, impulse, dissipation and heat transport. Revisit boundaries before investing in 3D.
+
+## Earlier checkpoints
+
 [ED.0](../docs/ED.0.md) accepted with fidelity qualifications. Reproducible circulation and phase changes from rest establish feasibility. A shallow closed domain, simplified radiation, diagnosed vertical motion, liquid-only moisture and no drainage limit conclusions. Preserve the original [executable](../experiments/Environmental.Island/) and [replay](../docs/evidence/ed.0/island.html).
 
 [ED.1A](../docs/ED.1A.md) implemented for review from c5a0135. [Plan](../docs/ED.1A-plan.md) · [experiment](../experiments/Environmental.IslandFidelity/README.md) · [replay](../docs/evidence/ed.1a/island.html) · [work attribution](../docs/ED.1A-performance.md).
@@ -14,14 +22,18 @@
 
 ## Provisional sequence
 
-The owner may consolidate, reorder or reject any proposed stage on evidence. Only ED.0 and ED.1A have been implemented here.
+The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.1.
 
 | Stage | Question |
 |---|---|
 | ED.0 | Independently evolving island from calm, accepted with qualifications |
-| ED.1A | Atmospheric depth, vertical resolution, boundary dependence and long-term balance, in review |
-| ED.1B | Movement, vertical transport and momentum fidelity. Start small with matched dry coast and ridge sections against an independent vertical momentum reference |
-| ED.1C | Moisture cycle, precipitation, qualified cloud feedback, surface hydrology and runoff |
+| ED.1A | Atmospheric depth, vertical resolution, boundary dependence and long-term balance, accepted with qualifications |
+| ED.1B.1 | Independent movement reference, dry coast and ridge, vertical transport and symmetry, in review |
+| ED.1B.2 | Stability, mixing, entrainment and boundaries |
+| ED.1B.3 | Three-dimensional island movement comparison |
+| ED.1C.1 | Sustainable thermal and moisture balance |
+| ED.1C.2 | Clouds, precipitation and atmospheric feedback |
+| ED.1C.3 | Surface hydrology, drainage and groundwater |
 | ED.1D | Regional scalability, pressure alternatives, numerical cost and optimization |
 | ED.2 | Local wind, obstructions, wakes, eddies and terrain response |
 | ED.3 | Local air, heat, fire, oxygen and smoke interactions |
