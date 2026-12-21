@@ -1,0 +1,41 @@
+projection initial=0.006355515457597381 final=3.5342099617234156E-18 pressure=3.2526065174565133E-18 analytic=7.771561172376096E-16 dense=8.881784197001252E-16 preserve=7.771662562536701E-16
+vertical=False pulse lift=True flux=0 slope=0 speed=0 heat=0
+vertical=False pulse lift=True flux=0 slope=3 speed=0 heat=0
+vertical=False uniform lift=True flux=200 slope=3 speed=0 heat=4.48198989033699E-09
+vertical=False pulse lift=False flux=200 slope=3 speed=0 heat=2.874003257602453E-10
+perturbation=0.1 W=0.007878888632207561
+perturbation=-0.1 W=-0.007878888632207561
+reflection 0 exact cold restart, history, translated and unobserved equality
+vertical=True pulse lift=True flux=0 slope=0 speed=0 heat=0
+vertical=True pulse lift=True flux=0 slope=3 speed=0 heat=0
+vertical=True uniform lift=True flux=200 slope=3 speed=1.9938213067623528E-14 heat=4.540197551250458E-09
+vertical=True pulse lift=False flux=200 slope=3 speed=0 heat=2.874003257602453E-10
+perturbation=0.1 W=0.0029713180380956834
+perturbation=-0.1 W=-0.0029713180380956834
+reflection 1.7763568394002505E-15 exact cold restart, history, translated and unobserved equality
+PASS
+PulseB bitwise frames=24 archived peak=0.2505677125852364 t=1914 width=750 Q600=27.249568988971287
+PulseC bitwise frames=24 archived peak=0.23068814074585764 t=1920 width=750 Q600=25.28914401586344
+NeutralB bitwise frames=24 archived peak=5.287766979260206 t=1284 width=375 Q600=937.8163010518989
+NeutralC bitwise frames=24 archived peak=1.5805208762379728 t=2436 width=750 Q600=489.2889006742064
+StableB bitwise frames=24 archived peak=0.10172181317180314 t=1884 width=1500 Q600=16.137002044572004
+StableC bitwise frames=24 archived peak=0.09947552931727509 t=1890 width=1500 Q600=15.25849024114565
+X750B bitwise frames=24 archived peak=0.16214290011681082 t=1848 width=1500 Q600=25.4307283978946
+X750C bitwise frames=24 archived peak=0.1567861880861479 t=1866 width=1500 Q600=24.179441743680588
+X187B bitwise frames=24 archived peak=0.38579099745844686 t=1896 width=375 Q600=30.342896952776616
+X187C bitwise frames=24 archived peak=0.34418101036985943 t=2010 width=375 Q600=26.966766810707604
+X93B bitwise frames=24 archived peak=0.6728800441919909 t=1872 width=187.5 Q600=37.51566327514294
+X93C bitwise frames=24 archived peak=0.5220796671213964 t=2106 width=187.5 Q600=28.171575163192443
+Z300B bitwise frames=24 archived peak=0.4147861485447901 t=2058 width=750 Q600=38.18525801616117
+Z300C bitwise frames=24 archived peak=0.3506606247003841 t=2112 width=750 Q600=30.535282795799016
+Z75B bitwise frames=24 archived peak=0.20574110880095683 t=1890 width=1500 Q600=24.15939717834453
+Z75C bitwise frames=24 archived peak=0.1993321623916381 t=1872 width=1500 Q600=22.552585154276297
+Z37B bitwise frames=24 archived peak=0.19102908292266896 t=1878 width=1500 Q600=23.517015908598147
+Z37C bitwise frames=24 archived peak=0.18712517390302463 t=1854 width=1500 Q600=22.16155795456929
+BothB bitwise frames=24 archived peak=0.2589241714934707 t=1884 width=750 Q600=25.285463627098846
+BothC bitwise frames=24 archived peak=0.25475479402685974 t=1896 width=750 Q600=23.190313427663657
+Step3B bitwise frames=24 archived peak=0.2504174736013341 t=1914 width=750 Q600=27.227067601208798
+Step3C bitwise frames=24 archived peak=0.23094929606857656 t=1917 width=750 Q600=25.305636228751208
+CoastB bitwise frames=48 archived peak=1.407360528034772 t=7110 width=375 Q600=120.77431733617696
+CoastC bitwise frames=48 archived peak=0.8288153548982606 t=8178 width=375 Q600=86.72462358331983
+PASS historical parity

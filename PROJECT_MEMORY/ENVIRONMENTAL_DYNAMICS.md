@@ -4,6 +4,12 @@
 
 ## Current handoff
 
+[ED.1B.2](../docs/ED.1B.2.md) implemented for review from ef0e627. [Plan](../docs/ED.1B.2-plan.md) · [Replay](../docs/evidence/ed.1b.2/mixing.html) · [Performance](../docs/ED.1B.2-performance.md) · [Reproduction](../experiments/Environmental.Mixing/README.md).
+
+* Ordinary C with both K=25 m²/s operators gave interpolated peak widths 1142 → 1000 → 965 m across the final three paired pitches. Thermal-only also passed, momentum-only failed. Gross upward flow was steadier than extreme velocity. A change in peak height can reverse the width comparison at a fixed height. Keep independent per-axis storage and separately prove physical suitability.
+* Signed dry heat, alignment, weak late movement and neutral peaks still limit inference. Use C 187.5 × 75 m plus finer checks for local research and B 375 × 150 m as a regional control. Resolve the role of donor sampling on a stable gradient and repeat neutral C M0/M3 with a higher lid and an origin tracer before a 3D island. Tracer dilution alone cannot establish entrainment.
+* Source shutoff preceded peak motion and continuing transport. EF.4D.2 and EF.4D.3 should retain independent activity, observation demand, physical retirement criteria and restart. Test local refinement when gradients or flux discrepancies exceed consumer requirements. A future climate history needs stable statistics and controlled geographical seeds across ordering and refinement. Do not drive permanent world generation from these peaks.
+
 [ED.1B.1](../docs/ED.1B.1.md) accepted as experimental research at ab5119e from 4c537e6. [Plan](../docs/ED.1B.1-plan.md) · [Standalone reproduction](../experiments/Environmental.VerticalMomentum/README.md) · [Offline replay](../docs/evidence/ed.1b.1/atmosphere.html) · [Costs](../docs/ED.1B.1-performance.md). ED.0 and ED.1A accepted with their limitations.
 
 * Across 33 matched dry pairs the strongest neutral pulse slowed from 5.29 to 1.58 m/s and peaked later with independent vertical momentum. Stable air limited reach well below two lids. The default horizontal refinement sweep kept cores two cells wide in both formulations. Default projected advancement cost 51% more per simulated hour, rising to 85% more on joint refinement.
@@ -22,15 +28,15 @@
 
 ## Provisional sequence
 
-The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.1.
+The owner may consolidate, reorder or reject any proposed stage on evidence. Implementation stops at ED.1B.2.
 
 | Stage | Question |
 |---|---|
 | ED.0 | Independently evolving island from calm, accepted with qualifications |
 | ED.1A | Atmospheric depth, vertical resolution, boundary dependence and long-term balance, accepted with qualifications |
 | ED.1B.1 | Independent movement reference, dry coast and ridge, vertical transport and symmetry, accepted as research |
-| ED.1B.2 | Stability, mixing, entrainment and boundaries |
-| ED.1B.3 | Three-dimensional island movement comparison |
+| ED.1B.2 | Dry mixing and grid dependence, implemented for review |
+| ED.1B.3 | Proposed stratified heat and neutral confinement controls before a three-dimensional island comparison |
 | ED.1C.1 | Sustainable thermal and moisture balance |
 | ED.1C.2 | Clouds, precipitation and atmospheric feedback |
 | ED.1C.3 | Surface hydrology, drainage and groundwater |

@@ -1,6 +1,14 @@
 # SpatialLab · current handoff
 
+**Git workflow** · Make all changes and commits directly on local `main` in the primary checkout. Do not create branches. Nathan handles pushing and syncing manually.
+
+Local `main` includes Architecture Review.1D.2 through 3343f1d and ED.1B.2 through 85f03d4. Both sets of findings retain their documented limitations.
+
+20 December 2026 · **[ED.1B.2](../docs/ED.1B.2.md) ready for independent review.** Started at ef0e627 in the requested isolated checkout. Frozen plan c460d16, parity 429bd20, unmixed 308a96d, physical controls and timing 8b1d6b5, offline comparison 6ecdd7d, return diagnostic b84b070, reports 6167ecc. All 105 dry trajectories finished within gates, 24 historical pairs matched and [offline checks](../docs/evidence/ed.1b.2/browser.txt) passed. Keep the [heat and boundary follow-up](ENVIRONMENTAL_DYNAMICS.md#current-handoff) proposed only. No runtime promotion. Stop here.
+
 20 December 2026 · **[Architecture Review.1D.2](../docs/Architecture-Review.1D.2.md) ready for independent review** · Separate architecture-review-1d-2 from integrated main ef0e627. Plan 82c2b77, historical characterization d4b6f68, isolated link 321e8b9, timing host 2107d35, verification 8cc40fc and [corrected wrapper, comparisons and reports](../experiments/Architecture.1D.2/README.md) 27986e4. Release, ordinary, full and historical differential checks passed. Strict geometry still fails on both revisions for parallel negative coordinates near zero. Preserve the witnesses for a separately authorized correction. No general timing parity claim. Stop before [1D.3](FUTURE_RESEARCH.md#architecture-review) and EF.4D.
+
+## Earlier integration
 
 20 December 2026 · **Accepted on main.** Architecture Review through 1D.1 (7178abe) and Environmental Dynamics through ED.1B.1 (ab5119e) retain their full histories, raw measurements and visualizations. Permanent changes include the [AirState correction](../docs/Architecture-Review.1B.md#baseline-correction-and-reproduction), [RoomHeat material acquisition](../docs/Architecture-Review.1D.1.md) and [regression checks](../tests/RoomHeat.Materials/Program.cs). Compact word access and the [independent vertical momentum model](../docs/ED.1B.1.md) remain experimental. Core and Next remain independent. Windward integration is separate. The next proposed checkpoints are [1D.2](FUTURE_RESEARCH.md#architecture-review) and [ED.1B.2](ENVIRONMENTAL_DYNAMICS.md#provisional-sequence).
 

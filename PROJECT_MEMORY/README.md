@@ -1,5 +1,7 @@
 # SpatialLab project memory
 
+**[ED.1B.2 · Dry thermal width and mixing](../docs/ED.1B.2.md) for review** · [Replay](../docs/evidence/ed.1b.2/mixing.html) · [Performance](../docs/ED.1B.2-performance.md) · [Reproduce](../experiments/Environmental.Mixing/README.md). Ordinary width stabilized with thermal diffusion. Neutral extremes and signed heat need separate tests. See [current workflow and handoff](HANDOFF.md).
+
 **[Architecture Review.1D.2](../docs/Architecture-Review.1D.2.md) for review** · Private stepper link, separate quarter-metre formulas, [timing qualifications](../docs/Architecture-Review.1D.2-performance.md) and [two historical geometric failures](../docs/Architecture-Review.1D.2.md#geometric-counterexamples). Full verification now runs both material and mathematical regression clients.
 
 **[Architecture Review.1D.1](../docs/Architecture-Review.1D.1.md) accepted** · 1A–C accepted with qualifications. Installed RoomHeat now uses existing regional copy capability for mixed materials, retaining Lean's exact fallback. [Confirmed workshop reduction of 16.00%](../docs/Architecture-Review.1D.1-performance.md). Keep Core and Next independent. [Provisional sequence](FUTURE_RESEARCH.md#architecture-review).

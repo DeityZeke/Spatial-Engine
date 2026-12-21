@@ -1,0 +1,22 @@
+cosine h=150 dt=6 amp=0.9997430200041587 discreteError=5.218048215738236E-15 continuumError=7.925049505530524E-09
+Gaussian d=1 h=150 dt=6 Kx=25.00000000000121 Kz=-5.093170329928398E-12
+Gaussian d=2 h=150 dt=6 Kx=24.99999999999927 Kz=24.99874349245051
+cosine h=150 dt=3 amp=0.9997430201692554 discreteError=-5.995204332975845E-15 continuumError=8.09014621960813E-09
+Gaussian d=1 h=150 dt=3 Kx=25.00000000000115 Kz=4.850638409455617E-13
+Gaussian d=2 h=150 dt=3 Kx=25.00000000000006 Kz=24.998629482711614
+cosine h=75 dt=6 amp=0.999743013812731 discreteError=3.552713678800501E-15 continuumError=1.7336218016694716E-09
+Gaussian d=1 h=75 dt=6 Kx=24.9999999999943 Kz=4.850638409455617E-13
+Gaussian d=2 h=75 dt=6 Kx=24.999999999999577 Kz=24.999865907009188
+cosine h=75 dt=3 amp=0.9997430139778357 discreteError=-7.549516567451064E-15 continuumError=1.898726509352855E-09
+Gaussian d=1 h=75 dt=3 Kx=25.00000000000188 Kz=2.1827872842550277E-12
+Gaussian d=2 h=75 dt=3 Kx=25.000000000002306 Kz=24.999849968810032
+cosine h=50 dt=6 amp=0.9997430126661565 discreteError=-2.3314683517128287E-15 continuumError=5.870472996605258E-10
+Gaussian d=1 h=50 dt=6 Kx=24.99999999998854 Kz=-3.92901711165905E-11
+Gaussian d=2 h=50 dt=6 Kx=25.000000000002547 Kz=24.99993278314329
+cosine h=50 dt=3 amp=0.9997430128312631 discreteError=9.2148511043888E-15 continuumError=7.521538947230511E-10
+Gaussian d=1 h=50 dt=3 Kx=24.99999999999697 Kz=-1.697723443309466E-11
+Gaussian d=2 h=50 dt=3 Kx=25.000000000002547 Kz=24.999924486064703
+C=False CFL retries=1 accepted=6 identical work=-86.87036134784097
+Unhandled exception. System.IO.InvalidDataException: retry
+   at Program.OperatorChecks() in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ed1b2\experiments\Environmental.Mixing\Checks.cs:line 86
+   at Program.Main(String[] args) in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ed1b2\experiments\Environmental.Mixing\Program.cs:line 13
