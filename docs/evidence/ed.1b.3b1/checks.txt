@@ -1,0 +1,64 @@
+﻿bb9680a reproduction
+loaded external J/m2 1200
+at 12 s ArithmeticException budget 2.950794704859006E-19 2.950794704859006E-19 -1199.9999999999916 4.743384504624207E-20
+x=3187.5 z=300 ArgumentException solid
+x=4312.5 z=300 0
+x=11999.999999999998 z=300 IndexOutOfRangeException Index was outside the bounds of the array.
+x=-5E-324 z=300 1.125
+island last inside -1
+07b523c same probes
+loaded external J/m2 0
+at 12 s external=1200 error=8.412825991399586E-12 steps=1
+x=3187.5 z=300 1.125
+x=4312.5 z=300 ArgumentException solid
+x=11999.999999999998 z=300 1.125
+x=-5E-324 z=300 1.125
+island last inside 543
+Clean export and quick tests at 07b523c
+Exported 40 current files
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+Dynamics imports System.Runtime, System.Numerics.Vectors, System.Memory, System.Linq, System.Collections
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS live restart and rollback, uniform interval 1200 J/m², residual 8.4128E-12, B/C physical and accounting continuity
+PASS 1404 section and island axis probes, exact and adjacent faces, nonfinite inputs and translated origins
+PASS held terrain support across three ridge offsets, direct and supplied
+PASS wind axes, signed basis, translated double position and observed velocity
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+Independent comparison build with restart and observation fixes
+PASS 4104 exact WindSource observations
+PASS 1 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 2 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 4 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 8 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS T1 interleaved vs independent limiting
+PASS T2 interleaved vs independent limiting
+PASS pulse mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS independent flat and ridge projection, wall rejection
+PASS contracts
+Numerical parity
+cases=132 wall=114.5501693
+archive/recovered equal files 1283 including 0 after EOL normalization
+manufactured.csv identical 127 lines including headers if present. Exclusions (zero based) 25 26
+results.csv identical 133 lines including headers if present. Exclusions (zero based) 32
+planes.csv identical 12133 lines including headers if present. Exclusions (zero based)
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+regions.csv identical 9115 lines including headers if present. Exclusions (zero based)
+restricted.csv identical 11905 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency
+Island replay compared against ED.1B.3B
+D2379E3C5526B0B9C175DC7714A81190C768E30D0CF110329A447DC2997C36CB
+D2379E3C5526B0B9C175DC7714A81190C768E30D0CF110329A447DC2997C36CB
