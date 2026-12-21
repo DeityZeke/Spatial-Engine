@@ -53,7 +53,7 @@ class Measure
         double h=n==64?1:37.5;
         var scheme=n==64?Scheme.T0:Scheme.T2;
         long state=0,scratch=0,retained=0,checks=0;
-        InventoryProfile? profile=job.Trace&&events?new():null;
+        InventoryProfile? profile=job.Trace&&(events||job.Name=="audit")?new():null;
         double sum=0,storage=0;
         int g0=GC.CollectionCount(0),g1=GC.CollectionCount(1),g2=GC.CollectionCount(2);
         double pause=GC.GetTotalPauseDuration().TotalMilliseconds,cpu=Self.TotalProcessorTime.TotalMilliseconds;
@@ -154,13 +154,13 @@ class Measure
         Console.WriteLine($"{Environment.OSVersion} {Environment.Version} server={GCSettings.IsServerGC} latency={GCSettings.LatencyMode} limit={GC.GetGCMemoryInfo().TotalAvailableMemoryBytes}");
         log.WriteLine("worker,rep,order,job,lane,n,fields,steps,motions,events,reads,totalMs,cpuMs,setupMs,motionMs,hotMs,integrationMs,releaseMs,collectionMs,transportMs,auditMs,publishMs,readMs,loadMs,allocB,setupB,motionB,hotB,publishB,stateB,scratchB,movementB,heldB,planEventB,g0,g1,g2,pauseMs,checksum,stored");
         micro.WriteLine("worker,rep,adapted,ms,checksum");
-        var jobs=Jobs().ToArray();
+        var jobs=args.Length>2&&args[2]=="audit"?new[]{new Job("audit",64,1,Trace:true)}:Jobs().ToArray();
         for(int rep=-1;rep<=3;rep++)
         {
             for(int index=0;index<jobs.Length;index++)
             {
                 var job=jobs[(index+w+rep)%jobs.Length];var input=Inputs(job);
-                string[] lanes=job.Name=="signed"?["Previous","Bare"]:job.Reads>0||job.Activity>0?
+                string[] lanes=job.Name=="audit"?["Bare","Inventory"]:job.Name=="signed"?["Previous","Bare"]:job.Reads>0||job.Activity>0?
                     ["Inventory","Events"]:["Previous","Bare","Inventory","Events"];
                 double? answer=null;
                 for(int i=0;i<lanes.Length;i++)

@@ -1,4 +1,4 @@
-param([string]$Output='artifacts/ed13c/measure',[string]$Revision='HEAD',[switch]$BuildOnly)
+param([string]$Output='artifacts/ed13c/measure',[string]$Revision='HEAD',[switch]$BuildOnly,[switch]$Audit)
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/../.."
 $run=(New-Item -ItemType Directory $Output).FullName
@@ -50,7 +50,8 @@ for($i=1;$i -le 4;$i++){
     $log="$run/w$i.txt"
     "CPU=$((Get-CimInstance Win32_Processor).Name.Trim())"|Set-Content $log -Encoding ascii
     Get-ChildItem Env:|Where-Object Name -Match '^(DOTNET|COMPlus)_(Tiered|ReadyToRun|GC|Jit)'|ForEach-Object {"$($_.Name)=$($_.Value)"}|Add-Content $log -Encoding ascii
-    dotnet "$run/bin/Release/net11.0/Comparison.dll" $i "$run/w$i.csv" |Add-Content $log -Encoding ascii
+    $mode=if($Audit){'audit'}else{'full'}
+    dotnet "$run/bin/Release/net11.0/Comparison.dll" $i "$run/w$i.csv" $mode |Add-Content $log -Encoding ascii
     if($LASTEXITCODE){throw "worker $i"}
     $elapsed=$clock.Elapsed.TotalSeconds-$start
     $after=Get-EDActivity
