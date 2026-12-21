@@ -1,0 +1,8 @@
+Coast first=36 above1e-12=24012 above0.01=36096 early=4.938272013532696E-13 seconds=1.9606785
+Repeat first=36 above1e-12=24012 above0.01=36096 early=0 seconds=2.054355
+CoastB first=36 above1e-12=18468 above0.01=24636 early=3.823560856819341E-08 seconds=4.1424278
+Perturb first=0 above1e-12=0 above0.01=27936 early=0 seconds=1.9443958
+Mirror first=0 above1e-12=0 above0.01=27984 early=0 seconds=1.9303166
+Tiny first=0 above1e-12=0 above0.01=29004 early=0 seconds=1.8999866
+Fine first=36 above1e-12=16032 above0.01=29172 early=0 seconds=4.3584479
+Order first=36 above1e-12=23952 above0.01=35964 early=0 seconds=1.9601338

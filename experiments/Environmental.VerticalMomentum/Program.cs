@@ -3,6 +3,7 @@ static partial class Program
     static void Main(string[] args)
     {
         if(args[0]=="test")Test();
+        else if(args[0]=="symmetry")Symmetry(Directory.CreateDirectory(args[1]).FullName);
         else throw new ArgumentException();
     }
 }
