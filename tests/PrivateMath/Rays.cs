@@ -25,6 +25,11 @@ static partial class Checks
 
     static int Main(string[] args)
     {
+        if(args.Contains("--inventory"))
+        {
+            Inventory();
+            return 0;
+        }
         // Freeze comparison to the independently built original, including known failures.
         // A future boundary fix must intentionally update this characterization.
         Record("steps","A439B966C70DB5611B2C3FE29982CCC36BAC66486A8ED91A8F5732A64BDB7BA2",Steps);
