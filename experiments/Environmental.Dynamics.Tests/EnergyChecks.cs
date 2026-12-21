@@ -5,11 +5,11 @@ static partial class Program
     static void EnergyChecks()
     {
         var pair=new HeatPair(10,30,2,0,0);
-        Balance equal=new(300,300);
+        HeatBalance equal=new(300,300);
         Require(pair.Step(equal,.1,0,0,0)==equal,"no forcing");
         double Run(double dt)
         {
-            Balance s=new(270,310);
+            HeatBalance s=new(270,310);
             for(int i=0;i<5/dt;i++)s=pair.Step(s,dt,0,0,0);
             Require(Abs(pair.StoredJ(s)-12000)<1e-8&&Abs(s.IntoAJ-10*(s.A-270))<1e-8,"paired");
             double error=Abs(s.A-(300-30*Exp(-2*(1d/10+1d/30)*5)));
@@ -31,7 +31,7 @@ static partial class Program
         }
         const double c=234*1.2*1005;
         var room=new HeatPair(c,c,160,105,135);
-        Balance state=new(283.15,283.15);
+        HeatBalance state=new(283.15,283.15);
         double start=room.StoredJ(state),x=state.A,y=state.B;
         // Independent analytic exponential of the symmetric 2x2 matrix about
         // each segment's equilibrium. No stepping, interpolation or subcycling.
