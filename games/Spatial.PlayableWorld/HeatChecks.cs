@@ -58,6 +58,8 @@ public partial class Island
         Need(h.Run.State.Milliseconds>state.Milliseconds,"cursor clock");
         Press(Key.F7);Press(Key.I);
         h.Run.Reset();Need(h.Lifetime!=lifetime&&h.Current!.Read(p).Value==283.15,"new lifetime");
+        ReplayChecks();
+        h.Run.Reset();
         var current=h.Current;long builds=h.Builds;
         int remote=w.Pieces.Values.First(a=>a.Data.Kind==Part.Door&&a.Data.X>0).Data.Id;
         Accept(w.Toggle(remote,motor.Position));
@@ -82,6 +84,51 @@ public partial class Island
         JournalChecks();
         GD.Print("HEAT independent time, structure, persistence, collision and observation checks passed");
     }
+    void ReplayChecks()
+    {
+        var b=bench!;var w=b.World;var h=b.Heat!;var s=survey!;var m=b.Map!;
+        int floor=w.Pieces.Values.Single(x=>x.Data.Kind==FloorTile&&x.Data.Y==0&&x.Data.X==-7000&&x.Data.Z==-11000).Data.Id;
+        int door=w.Pieces.Values.Single(x=>x.Data.Kind==Door&&x.Data.X==-9000&&x.Data.Z==-4000).Data.Id;
+        foreach(float face in new[]{-.5f,0f,.5f})
+        {
+            int index=(int)(2*face);
+            Need(SurveyMap.Cell(new(float.BitDecrement(face),0,0)).X==index-1&&
+                SurveyMap.Cell(new(face,0,0)).X==index&&SurveyMap.Cell(new(float.BitIncrement(face),0,0)).X==index,"adjacent faces");
+        }
+        void Construct(SourceReplay.Edit edit)
+        {
+            long prior=h.Geometry;
+            Accept(edit switch{
+                SourceReplay.Edit.RemoveFloor=>w.Remove(floor),
+                SourceReplay.Edit.Hinge=>w.Toggle(door,motor.Position),
+                _=>w.History(true,motor.Position)});
+            Need(h.Geometry>prior,"synchronous support");
+        }
+        var empty=new EnvironmentRun(true,true,new(true,true));
+        string reference=SourceReplay.History(empty);
+        var independent=Settlement.New(island);
+        var space=new SettlementSpace(independent);
+        var quiet=new EnvironmentRun(true,true,new(true,true));
+        var channel=new RoomChannel(space,quiet);
+        string unseen=SourceReplay.History(quiet,edit=>Accept(edit switch{
+            SourceReplay.Edit.RemoveFloor=>independent.Remove(floor),
+            SourceReplay.Edit.Hinge=>independent.Toggle(door,Motor.Spawn),
+            _=>independent.History(true,Motor.Spawn)}));
+        Need(unseen==reference&&channel.Validations==0&&channel.Reads==0&&quiet.WindReads==0,"no inspection layer");
+        GD.Print($"UNSEEN {unseen} real edits, no Survey or requests");
+        channel.Detach();space.Detach();
+        foreach(int pins in new[]{0,1,256})
+        {
+            if(pins==1){s.Toggle();s.ShowHeat(true);s.Markers=true;}
+            while(m.Probes.Count<pins)m.AddProbe(new(-8,1,-8),"Replay");
+            long reads=h.Reads,requests=h.Validations;
+            string digest=SourceReplay.History(h.Run,Construct,()=>s.Update(.1f));
+            Need(digest==reference&&(pins==0?h.Validations==requests:h.Reads>reads),"survey independence");
+            GD.Print($"PHYSICAL {digest} pins={pins} reads={h.Reads-reads} requests={h.Validations-requests}");
+        }
+        s.Toggle();
+    }
+
     void JournalChecks()
     {
         var world=Settlement.New(island);
@@ -116,6 +163,14 @@ public partial class Island
         Need(source.Current!.Revision==peer.Current!.Revision&&
             source.Current.Check(twin.View,peer.Current,RoomChannel.Temperature,run.State.Milliseconds,500)==Status.Incompatible,"fork");
         source.Detach();peer.Detach();other.Detach();twin.Detach();
+        var partial=world.Pieces.Values.Where(m=>m.Data.Kind!=UpperBay||m.Data.X!=-13000||m.Data.Z!=-4000);
+        Need(!RoomChannel.Check(partial).Valid,"missing anchor despite remaining panels");
+        Need(RoomChannel.Check(world.Pieces.Values.Append(new Member(Piece.At(Wall,IronStove.Foot))))==
+            new Support(true,false),"appliance conflict");
+        var absent=new EnvironmentRun(true,false,new(true,true));
+        absent.Switch();absent.Tick(.5);var before=absent.State.Energy;
+        absent.Edit(default);absent.Tick(10);
+        Need(absent.State.Energy==before&&!absent.State.Lit,"suspension");
     }
 
     IEnumerable<int> RestoreHeat(bool damaged)

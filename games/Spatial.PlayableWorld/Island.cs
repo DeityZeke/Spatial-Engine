@@ -44,7 +44,7 @@ public partial class Island : Node3D
         // Scripted replays drive the same input handler explicitly. Ignore
         // unrelated desktop clicks and wheel events while a route is running.
         if(mode!="")SetProcessInput(false);
-        if(BuildTest&&(string.IsNullOrWhiteSpace(output)||!Path.IsPathFullyQualified(output)||
+        if(mode!=""&&(string.IsNullOrWhiteSpace(output)||!Path.IsPathFullyQualified(output)||
             Path.GetFullPath(output).StartsWith(ProjectSettings.GlobalizePath("user://").TrimEnd('/','\\'),StringComparison.OrdinalIgnoreCase)))
         {
             GD.PrintErr("Use a separate absolute PW_DIR outside user data");GetTree().Quit(1);return;

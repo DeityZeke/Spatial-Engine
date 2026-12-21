@@ -1,6 +1,6 @@
 param(
     [string]$Godot='D:\Program Files\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe',
-    [string]$Output='artifacts/bridge/replay',
+    [string]$Output='artifacts/pwed0a/replay',
     [switch]$Film,
     [switch]$Timing,
     [switch]$EditOnly,
@@ -34,7 +34,12 @@ try{
         Invoke-SurveyCheck buildSurveyHeatEdit edit0 '--max-fps 0'
         Invoke-SurveyCheck buildSurveyHeatShort short '--max-fps 60'
     }elseif(!$MeasureOnly){
+        $replay=dotnet run -c Release --project "$PSScriptRoot/../../tests/Windward.Replay" -- "$PSScriptRoot/.godot/mono/temp/bin/Debug"
+        if($LASTEXITCODE){throw 'Standalone replay failed'}
+        $digest=($replay | Select-String '^PHYSICAL ').Line.Split(' ')[1]
         Invoke-SurveyCheck buildSurveyHeatChecks checks '--headless --fixed-fps 60'
+        $replay | Set-Content "$dest/console.log"
+        if(!$digest -or (Select-String "$dest/checks/buildSurveyHeatChecks.log" -Pattern "^PHYSICAL $digest ").Count -ne 3){throw 'Replay mismatch'}
         Invoke-SurveyCheck buildSurveyHeat small '--fixed-fps 60' '1280x720'
         Invoke-SurveyCheck buildSurveyHeat walkthrough '--fixed-fps 60'
         Invoke-SurveyCheck buildSurveyHeatRestore walkthrough '--fixed-fps 60'

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <InternalsVisibleTo Include="Spatial.PlayableWorld"/>
+    <InternalsVisibleTo Include="Windward.Replay"/>
     <InternalsVisibleTo Include="Dynamics.Sample"/>
     <InternalsVisibleTo Include="Dynamics.Next"/>
     <InternalsVisibleTo Include="Comparison"/>

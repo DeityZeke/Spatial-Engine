@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../experiments/Environmental.Dynamics/Dynamics.csproj" />
+    <Compile Include="../../games/Spatial.PlayableWorld/EnvironmentRun.cs" Link="EnvironmentRun.cs" />
+    <Compile Include="../../games/Spatial.PlayableWorld/SourceReplay.cs" Link="SourceReplay.cs" />
+  </ItemGroup>
+</Project>
