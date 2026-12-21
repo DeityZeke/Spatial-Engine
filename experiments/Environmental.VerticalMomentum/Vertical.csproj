@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DefineConstants Condition="'$(Order)'=='reverse'">$(DefineConstants);REVERSE</DefineConstants>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PreserveCompilationContext>false</PreserveCompilationContext>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Environmental.Island/Lid.cs"/>
+    <Compile Include="../Environmental.IslandFidelity/Atmosphere.cs;../Environmental.IslandFidelity/Terrain.cs;../Environmental.IslandFidelity/Physics.cs;../Environmental.IslandFidelity/Stats.cs"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+# ED.1A · Frozen depth and persistence tests
+
+20 December 2026. Clean architecture-review-1c c7cff42, tracked origin at the same commit, 1B 138b5e3. Local and tracked main c5a0135 contain ED.0. Created environmental-dynamics-1a directly from main. One attached checkout, 33 detached historical worktrees, no other attached session or applicable AGENTS.md. Windows PowerShell, pinned SDK 11.0.101, .NET 11 Release, Edge. Follow [experiment method](../SpatialLab-Experiment-Method.md), [ED.0](ED.0-plan.md) and independent environmental ownership. No shared engine changes, merges or game work. Keep ED.0 executable and evidence intact.
+
+## Questions and prior decisions
+
+* Does cloud remain in the same physical band when raising the lid? Fail practical independence if hourly mass-weighted cloud or formation centre changes by over 300 m or fraction below 1500 m changes by over 20 percentage points. Flag ceiling dependence if the highest 300 m still holds over half and the centroid follows over half the imposed rise. Record highest layer and highest 10% by volume overlap separately. Use cloud ≥0.01 g/kg for wet extent and persistence. Exclude zero-mass times from altitude inference. Track formation and deposition independently.
+* Compare hours 1–72 of A–D. Flag >25% change in window mean gross upward flow at 1200 m ASL, absolute peak updraft, integrated vapour transfer or peak low onshore flow. Also flag >1 K RMS in hourly near-surface anomaly differences at common sites. Use equal-thickness lowest 300 m averages and direct faces on common planes. No convergence claim from one refinement. Report sign, active area above 0.01 m/s and gross versus net flux separately. Sample hourly inventories and step-integrated phase rates, track plane transfers using actual donors. Nine ED.0 stations. Compare straight coast and island west shore at centre row, positive east. A natural reversal requires at least two consecutive nighttime hourly samples below −0.05 m/s after daylight onshore above +0.05, on at least two nights. Report weaker excursions separately.
+* Practical periodicity requires seven consecutive daily changes under 0.1 K for land, sea and air means, 0.05 mm atmospheric total and absolute net energy under 5 W/m² each day, with seven-day endpoint drift under 0.2 K and 0.1 mm. A failed screen does not establish indefinite drift. Distinguish thermal forcing from ledger error. No gameplay or forecasting validation from conservation.
+
+## Matrix
+
+Original 24 km, 32², 12 s, 06:00 start, from rest. Preserve [ED.0 laws](ED.0.md), materials, closed sides and lid, 76% RH at local background temperature, dry static temperature advection, depth-integrated pressure constraint, liquid saturation and optional column fallout above 0.25 g/kg over 1800 s. No wind input. Assume supercooled liquid in subzero layers, record affected inventory, independent dry hydrostatic ideal-gas column as validity diagnostic. No ice claims.
+
+| Case | Height m | Layers | Pitch m | Duration |
+|---|---:|---:|---:|---|
+| A original | 1800 | 6 | 300 | continuous 3, 7, 14, 30 days |
+| B | 1800 | 12 | 150 | 72 h |
+| C | 3600 | 12 | 300 | 72 h then 7 days if affordable |
+| D | 3600 | 24 | 150 | 72 h |
+| E formulation stress | 6000 | 20 | 300 | 48–72 h if initial gates pass |
+
+Fix terrain by rounding to 300 m independent of layer pitch. Compare B with native resampling, also B with the drag, sampled surface state and atmospheric heat and vapour increments spread over a common 300 m depth. Retain integrated flux, no coefficient fitting. Compare C to a matched rigid lid with extra horizontal linear drag in upper 600 m (600 s timescale, no moisture or heat sink). Keep the pressure constraint. F and cloud shading deferred if high clouds remain sensitive or the column assumptions fail.
+
+Controls at A unless specified, typically 24–72 h. ED.0 neutral, uniform ocean and land, mirrored and disabled coast, slab, pulse, phase and historical checks. Fresh unmodified three-day baseline and exact adapted comparison. Dry straight coast over ≥3 days with separate opposite initial slab contrasts ±2 K. Dry flat and elevated island, wet no lift, flat wet and no rain, RH 60% and 90% sensitivity, wet 6 s and a 48² fixed-width wet diagnostic if affordable. Use B spacing on a coast and flat wet control. Isolate geometry changes from numerical changes. Inexpensive scalar slab reference before long runs, daily equilibrium from the linear law and independent periodic integration. Alternative sky flux uses an illustrative linearization with intercept set by reference daily island absorption, same 6 W/m²/K slope. No state restoration. Compare over ≥7 days if affordable.
+
+## Admission and resources
+
+No comparative acceptance before fresh ED.0 controls and exact same-order state and station comparison through hour 72. Test translated queries ±2³² m and active wet observer cadence against unobserved continuation. Keep historical frames and reject invalid support. Preserve ED.0 pulse, phase, finite and positivity gates, 230–355 K and 50 m/s stop limits (6000 m starts above 250 K), zero blocked flow, CFL ≤0.85, step floor 0.25 s, continuity <1e−8, normalized energy <1e−7 and water <1e−8. Report absolute discrepancies too. Stop a trajectory at validity failure. Do not tune weather or silently discard failures.
+
+Single-thread trajectories, 2 GiB managed per process, 900 s per extended case, 3600 s cumulative numerical cap. Estimate from fresh early and late windows before extension. Reduce secondary duration first. No 90 days planned. Three fresh warmed workers, rotated same-state one-hour windows early, established, condensing, precipitating and late where observed. Validate restarts against continuous state first. Charge initialization separately. Separate nested work attribution from ordinary timing and publication. Require >5% directional difference in all workers and ≤15% max/min median spread for performance comparisons, otherwise descriptive. Record concurrent activity. At most two corrections per issue with originals retained. Selected compressed spatial frames, compact hourly profiles and daily summaries. Offline replay target under 100 MiB. Stop after ED.1A for independent review.

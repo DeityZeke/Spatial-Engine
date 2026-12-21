@@ -1,0 +1,12 @@
+﻿●  Local data verified   /   33 matched cases   /   8 historical coast runs
+True
+2386 frames, max W error 7.313659544649909e-7
+True
+True
+True
+True
+True
+True
+520 coast frames
+True
+PASS offline atmosphere

@@ -1,0 +1,7 @@
+Round 1. Original Warm6 diagnostic, frozen build 58bb47f, stopped at t=36 s.
+System.ArithmeticException: Ledger at 36 continuity 8.449537120487531E-20 energy 4.4517219066619873E-07 water 0
+Preserve Warm.csv and Warm.json. No opposite run with that invalid normalization.
+With no external forcing, the 1 J/m² denominator tests 1e-7 J/m² absolute after summing thousands of terms at MJ/m² scale.
+Retain 1e-7 relative to the known initial absolute thermal contrast of the slabs (2 K × mean capacity = 13.45 MJ/m²).
+Additionally require absolute discrepancy below 0.001 J/m² on each step for Positive and Negative.
+All other configurations retain the original denominator. No physical law or forcing changes.

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><InvariantGlobalization>true</InvariantGlobalization></PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Control/**/*.cs"/>
+    <Compile Include="../Environmental.Island/Lid.cs"/>
+  </ItemGroup>
+</Project>

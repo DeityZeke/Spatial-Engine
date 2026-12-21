@@ -1,0 +1,21 @@
+slab 12000000 J/m2/K, +1.8MJ/m2 rise=0.1500000 K
+slab 850000 J/m2/K, +1.8MJ/m2 rise=2.1176471 K
+slab 1450000 J/m2/K, +1.8MJ/m2 rise=1.2413793 K
+slab 1900000 J/m2/K, +1.8MJ/m2 rise=0.9473684 K
+slab 1100000 J/m2/K, +1.8MJ/m2 rise=1.6363636 K
+slab 6000000 J/m2/K, +1.8MJ/m2 rise=0.3000000 K
+tracer mass, centroid, sigma, min (0.9999999999999999, 22, 3.0983866769659327, 0)
+neutral start 293.15 noon 293.15 dusk 293.15 end 293.15 peak 0 E 0.000E+000
+land start 293.15 noon 297.18797920801245 dusk 300.1845693404773 end 295.5224773028089 peak 0 E 2.398E-011
+ocean start 293.15 noon 293.7962694590137 dusk 294.41965065757535 end 293.91982860656697 peak 0 E 8.987E-011
+noon mirror error 3.9790E-013, west low 0.2537457846817852, high -0.0006184217266244245, peak 0.22574081087905715, no buoyancy 0 residual 3.6082E-018
+dry ridge blocked 0 speed 0.006265319627482227 cfl 0.0002379429472495108
+PASS dry wall=3.698s
+evap 0.0012531459027044218 kg/m2, condense 0.00129112575436011 kg/kg, RH residual -4.3191E-013, reevap 0.001, fall 6.917753562568303E-06
+wet ridge blocked 0, evaporation 0.03442020441834572 kg/m2 water residual 8.7940E-014
+PASS water wall=0.251s
+observer cadence 1 steps publications 300 held 1 initial unchanged
+observer cadence 10 steps publications 30 held 1 initial unchanged
+observer cadence 50 steps publications 6 held 4 initial unchanged
+translation +/- 2^32 m and sample availability passed
+PASS readers wall=0.957s

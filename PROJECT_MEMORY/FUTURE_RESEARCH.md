@@ -2,18 +2,31 @@
 
 ## Environmental Dynamics
 
-Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) is for review. Later steps are provisional and may be reorganized.
+Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) and [ED.1A](../docs/ED.1A.md) accepted with qualifications. [ED.1B.1](../docs/ED.1B.1.md) accepted as experimental research. See [The Storm and the Hearth and provisional sequence](ENVIRONMENTAL_DYNAMICS.md). Future stages may be consolidated, reordered or rejected.
 
 | Stage | Main question |
 |---|---|
 | ED.0 | How much regional weather evolves on a calm island from solar forcing, terrain and material properties? [Replay](../docs/evidence/ed.0/island.html) · [Cost](../docs/ED.0-performance.md) |
-| ED.1 | Test regional fidelity, resolution and performance. Separate rigid-lid height, vertical spacing and wet refinement before trusting cloud or rain. |
+| ED.1A | [Atmospheric height, vertical resolution, boundaries and persistence](../docs/ED.1A.md). The 30-day island did not settle. |
+| ED.1B.1 | [Independent vertical movement and symmetry](../docs/ED.1B.1.md). Strong cores stayed two cells wide in the horizontal pulse sweep. |
+| ED.1B.2 | Stability, physical mixing, entrainment and boundary sensitivity. Start with the smallest dry width test. |
+| ED.1B.3 | Three-dimensional island movement comparison if the section evidence warrants it. |
+| ED.1C.1 | Sustainable thermal and moisture balance. |
+| ED.1C.2 | Clouds, precipitation and atmospheric feedback. |
+| ED.1C.3 | Surface hydrology, drainage and groundwater. |
+| ED.1D | Test regional scalability, pressure alternatives, numerical cost and optimization. |
 | ED.2 | Local wind, pressure, wakes and terrain. Coordinate with EF.6 and [adaptive wind](../docs/ADAPTIVE_DOWNSTREAM_WIND.md). |
 | ED.3 | Couple local air, heat, smoke and combustion using [thermal](../docs/THERMAL_REVISIT.md), [smoke](../docs/ENVIRONMENTAL_SMOKE_RESEARCH.md) and [fluid](../docs/ENVIRONMENTAL_FLUID_METHODS.md) controls. |
 | ED.4 | Conservative regional and local boundary exchange. Reuse [transport network](../docs/ENVIRONMENTAL_TRANSPORT_NETWORK.md) evidence and preserve independent ownership. |
 | ED.5 | Adaptive resolution, persistent activity and scaling. Coordinate with EF.4D dependencies and [weather](../docs/ENVIRONMENTAL_WEATHER_RESEARCH.md) fronts and moving regions. |
 
 Use existing experiments as controls where their assumptions match. Preserve EF, Architecture Review and Windward sequences independently. No shared solver or production integration selected.
+
+### Environmental history during world generation
+
+Future research only. Start with geology and terrain, then assign ocean, land and surface properties. Accelerate atmospheric evolution, collect seasonal temperature and moisture statistics and estimate precipitation geography. Follow runoff and infiltration into lakes, rivers, groundwater and persistent springs. Test vegetation suitability and how vegetation and water bodies change local conditions. Derive ecological regions and descriptive biome labels. Hand the evolved state into gameplay so the player can experience the history that shaped the world.
+
+Approximate or multirate history may be sufficient without tracking every tree or geological second. Require persistence across numerical resolution, ordering, boundaries and small perturbations before letting a pattern determine permanent geography or ecology. The [historical coast sensitivity](../docs/ED.1B.1.md#why-the-original-3d-coast-loses-symmetry) illustrates this risk.
 
 ## Architecture review
 
@@ -24,7 +37,7 @@ Independent of the playable track. The following is provisional. [Architecture R
 | 1A · accepted | Current ownership, dependencies, contracts, activity and alignment. [Original qualification](../docs/Architecture-Review.1A-contracts.md) resolved in 6488ff2. |
 | 1B · accepted | [Mathematics and packaging](../docs/Architecture-Review.1B.md). Separate deployment, explicit scale and coverage. Test the repeated stepper and quarter-metre formulas before sharing private source. |
 | 1C · accepted | [RoomHeat.MaterialMask](../docs/Architecture-Review.1C.md). Compact word and public enumeration improved editable replays. Keep single-owner controls, airflow identity and the [complete costs](../docs/Architecture-Review.1C-performance.md). |
-| 1D.1 · for review | [Supported material acquisition](../docs/Architecture-Review.1D.1.md). Keep public mixed enumeration plus capability fallback. Revisit direct words only with incremental benefit. Reproduce historical transforms at c7cff42. |
+| 1D.1 · accepted | [Supported material acquisition](../docs/Architecture-Review.1D.1.md). Keep public mixed enumeration plus capability fallback. Revisit direct words only with incremental benefit. Reproduce historical transforms at c7cff42. |
 | 1D.2 · proposed | Demonstrate duplicated arithmetic and test independent private source sharing. Begin with Core and Next ray stepping and quarter-metre alignment. Consider child indexing, neighbours and repeated coordinate reconstruction only where independently proven. Preserve public semantics, constructor assumptions, signed boundaries, floating-point behavior, budgets and proof logic. No mandatory mathematics DLL without evidence. |
 | 1D.3 · proposed | Inventory supported, optional, experimental, historical and superseded implementations. Assess isolating experimental dispatch, instrumentation wrappers, WSVT and other research paths in supported projects. Require preserved behavior, reproducibility and a maintenance benefit. Separate enduring principles, checkpoint status and evidence indexes. No deletion without explicit disposition and reproduction checks. |
 

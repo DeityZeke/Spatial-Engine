@@ -1,0 +1,11 @@
+Wet 59-60h every=0 frames=0 exact 98ADC9745E220E36FBACDFFB207FF940CE3D6EE28E7D7664D3AC4DB15C6E5786
+Wet 59-60h every=1 frames=300 exact 98ADC9745E220E36FBACDFFB207FF940CE3D6EE28E7D7664D3AC4DB15C6E5786
+Wet 59-60h every=10 frames=30 exact 98ADC9745E220E36FBACDFFB207FF940CE3D6EE28E7D7664D3AC4DB15C6E5786
+Wet 59-60h every=100 frames=3 exact 98ADC9745E220E36FBACDFFB207FF940CE3D6EE28E7D7664D3AC4DB15C6E5786
+A wet restart and translated samples pass. Frame 499712 B
+B wet restart and translated samples pass. Frame 942080 B
+C wet restart and translated samples pass. Frame 942080 B
+D wet restart and translated samples pass. Frame 1826816 B
+E wet restart and translated samples pass. Frame 1531904 B
+E stopped at step 3616 after 3640 solves. Air at 43263 cell 10830 speed 50.71265833476274 K 272.90320944908603 vapor 0.005408690326039303 liquid 0.0018688302305123878
+B native terrain changed columns 73

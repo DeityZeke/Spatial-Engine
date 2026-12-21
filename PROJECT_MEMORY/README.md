@@ -1,10 +1,14 @@
 # SpatialLab project memory
 
-**[Architecture Review.1D.1](../docs/Architecture-Review.1D.1.md) for review** · 1A–C accepted with qualifications. Installed RoomHeat now uses existing regional copy capability for mixed materials, retaining Lean's exact fallback. [Confirmed workshop reduction of 16.00%](../docs/Architecture-Review.1D.1-performance.md). Keep Core and Next independent. [Provisional sequence](FUTURE_RESEARCH.md#architecture-review).
+**[Architecture Review.1D.1](../docs/Architecture-Review.1D.1.md) accepted** · 1A–C accepted with qualifications. Installed RoomHeat now uses existing regional copy capability for mixed materials, retaining Lean's exact fallback. [Confirmed workshop reduction of 16.00%](../docs/Architecture-Review.1D.1-performance.md). Keep Core and Next independent. [Provisional sequence](FUTURE_RESEARCH.md#architecture-review).
 
 **[Architecture Review.1C](../docs/Architecture-Review.1C.md) accepted** · [Room inspection](../docs/evidence/architecture.1c/room.html) and [performance](../docs/Architecture-Review.1C-performance.md). Keep ownership independent. Compact word access recovered most of the measured thermal gain.
 
 **[Architecture Review.1B](../docs/Architecture-Review.1B.md)** · [Interoperability](../docs/Architecture-Review.1B-mathematics.md), [DLL and source inventory](../docs/Architecture-Review.1B-assemblies.md) and [acquisition costs](../docs/Architecture-Review.1B-performance.md). 1A accepted, full build corrected, 1B accepted.
+
+**[Environmental Dynamics status and owner direction](ENVIRONMENTAL_DYNAMICS.md)** · [ED.1B.1](../docs/ED.1B.1.md) accepted as experimental research · [Compare dry sections and coast symmetry](../docs/evidence/ed.1b.1/atmosphere.html) · [Costs](../docs/ED.1B.1-performance.md).
+
+ED.0 and [ED.1A](../docs/ED.1A.md) accepted with qualifications · [Compare island atmospheres](../docs/evidence/ed.1a/island.html) · [Cost](../docs/ED.1A-performance.md).
 
 **[Environmental Dynamics](FUTURE_RESEARCH.md#environmental-dynamics)** · Independent [ED.0 island](../docs/ED.0.md), [recorded atmosphere](../docs/evidence/ed.0/island.html) and [costs](../docs/ED.0-performance.md).
 
