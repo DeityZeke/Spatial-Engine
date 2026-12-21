@@ -16,6 +16,7 @@ static partial class Program
         ObservationBoundaries();
         WindCoordinates();
         InventoryChecks.Run();
+        EnergyChecks();
         Manufactured(args[0]);
         if(!args.Contains("--quick"))Run(args[0]);
     }
