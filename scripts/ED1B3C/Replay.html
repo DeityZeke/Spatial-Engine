@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Closed circulation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1eb;color:#132e35;font:15px/1.5 system-ui,sans-serif;--ink:#132e35;--a:#007869}main{max-width:1150px;margin:auto;padding:24px}
+header,.row,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:normal clamp(30px,4vw,48px)/1.1 Georgia;margin:6px 0 18px;letter-spacing:-1px}
+small,.label{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px}
+button,select{font:inherit;font-size:14px;cursor:pointer;border-radius:7px;border:1px solid #bccac4;padding:7px 12px;background:#fff;color:var(--ink)}
+button:hover{border-color:var(--a)}button[aria-pressed=true],#play{background:var(--ink);color:white}section{display:grid;grid-template-columns:2.35fr 1fr;gap:18px;margin-top:12px}
+article,aside,footer{background:white;border-radius:14px;padding:16px;border:1px solid #d8dcd5;min-width:0}
+article{background:#102b36;color:#e7f0ed}svg{width:100%;display:block;touch-action:manipulation}#map{cursor:crosshair}
+.key{font-size:12px;color:#b6d0d6;justify-content:flex-start;gap:13px}.key b{color:#fff}
+p{margin:8px 0;color:#475e64;font-size:13px}h2{margin:4px 0;font:normal 26px Georgia}#mass{font-size:34px;font-weight:600;letter-spacing:-1px}output,b{font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;font-size:14px}dt,dd{margin:0;padding:6px 0;border-bottom:1px solid #e5e9e3}dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#probe{font:13px monospace;color:#aff1dd;padding-top:12px}#note{background:#edf4ef;padding:10px;border-radius:8px}
+footer{margin:14px 0}#scrub{width:100%;accent-color:var(--a);margin:14px 0 0}#clock{font:600 24px monospace}#status{color:var(--a)}#flow{color:#bfdbdf}
+#timeline{background:#edf0eb;height:10px;position:relative;border-radius:2px;margin-bottom:14px}#mark{position:absolute;height:100%;background:var(--a);min-width:3px}
+@media(max-width:780px){section{grid-template-columns:1fr}main{padding:10px}article{padding:10px}}
+</style>
+<main>
+<header><div><small>SpatialLab &nbsp; / &nbsp; Environmental Dynamics &nbsp; · &nbsp; 1B.3C</small><h1>Closed circulation</h1></div>
+<nav><button id="smoke">Smoke · T2</button><button id="dust">Mineral dust · T0</button></nav></header>
+<div class="row"><span>18 × 11 m &nbsp; · &nbsp; 1 m³ cells &nbsp; · &nbsp; 1 s steps</span><label><input id="arrows" type="checkbox" checked> Shared motion</label>
+<select id="mode" aria-label="Runs"><option>Both owners</option><option>Single owner</option></select></div>
+<section><article>
+<div class="row"><small>Section &nbsp; / &nbsp; Z up · X east</small><span id="flow"></span></div>
+<svg id="map" role="img" aria-label="Recorded concentration grid. Select a cell to probe." viewBox="-16 -6 740 467"></svg>
+<div class="key"><b>g/m³</b><span id="scale"></span><span>▧ Solid</span><span>＋ Release</span><span>□ Collector</span><span id="exit">× Loss</span></div>
+<div id="probe" aria-live="polite"></div>
+</article><aside><small id="substance"></small><h2>Airborne inventory</h2>
+<output id="mass"></output><div class="row"><small>Source at this instant</small><b id="status"></b></div>
+<dl id="ledger"></dl><p id="compare"></p><p id="note"></p>
+</aside></section>
+<footer><div class="row"><nav><button id="prev" aria-label="Back a second">−1 s</button><button id="play">Play</button><button id="next" aria-label="Forward a second">+1 s</button></nav><output id="clock"></output>
+<nav><button id="pulse">Missed pulse</button><button id="full">Full filter</button><button id="turn">Reversal</button></nav></div>
+<input id="scrub" aria-label="Accepted time in seconds" type="range" min="0" max="88" value="14">
+<div id="timeline"><div id="mark"></div></div>
+<div class="row"><small id="window"></small><span id="cross"></span></div>
+<p>Each marked interval contributes its overlap before transport. The smoke emitter is off at both 0 and 1 s. The sealed pocket starts with 0.5 g of each substance. Single-owner fields matched the combined run exactly, so both views share one recorded grid per substance.</p></footer>
+<small>Recorded accepted states &nbsp; · &nbsp; prescribed motion &nbsp; · &nbsp; no settling or erosion model</small>
+</main>
+<script>
+const data=__STATES__, el=id=>document.getElementById(id), {X,Z,Turn,path,solids,frames}=data;
+let key='smoke',time=14,probe=46,timer=0;
+const fmt=n=>n.toFixed(4)+' g',err=x=>x.toExponential(2)+' g';
+const cell=i=>[40*Math.floor(i/Z)+20,40*(Z-1-i%Z)+20];
+const colors={dust:[255,174,68],smoke:[75,239,199]};
+function color(c){let f=Math.min(1,Math.sqrt(c/.6));return 'rgb('+colors[key].map((v,j)=>Math.round([28,57,69][j]*(1-f)+v*f)).join(',')+')'}
+function draw(){
+ const f=frames[time],q=f[key],b=q.Budget,s=key==='smoke',m=Object.fromEntries(q.Cells),single=s?f.singleSmoke:f.singleDust;
+ const start=s?.35:2,stop=s?.55:16,dir=time<Turn?1:-1;
+ el('smoke').ariaPressed=String(s);el('dust').ariaPressed=String(!s);
+ el('scrub').value=time;el('clock').value=String(time).padStart(2,'0')+' / 88 s';
+ el('flow').textContent=(dir===1?'Forward':'Reversed')+' · 0.75 m/s';
+ el('mass').value=fmt(el('mode').selectedIndex?single:q.AirMass);
+ el('status').textContent=time>=start&&time<stop?(s||q.Stores[0]>0?'On':'Exhausted'):'Off';
+ el('substance').textContent=s?'Smoke / external source':'Dust / finite surface';
+ el('compare').textContent='Single '+fmt(single)+' · Together '+fmt(q.AirMass)+' · Δ '+fmt(single-q.AirMass);
+ const fields=[['Released',fmt(b.Released)],s?['Permanent loss',fmt(b.Lost)]:['Ground left',fmt(q.Stores[0])],
+ [s?'Filter · 0.4 g max':'Deposited on surface',fmt(q.Stores[1])],['Collector unmet',fmt(q.Transfers[1].Unmet)],
+ ['Air balance',err(b.AirError)],['System balance',err(b.SystemError)]];
+ el('ledger').innerHTML=fields.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+ el('note').textContent=s?(q.Stores[1]===.4?'Filter full. Further demand leaves material in the air.':'A 0.20 s pulse at 10 g/s supplies 2 g between endpoint probes.'):'Pickup runs at 0.75 g/s until the 9 g supply runs out. Deposition accepts up to 0.24 g/s.';
+ el('mark').style.cssText='left:'+100*start/88+'%;width:'+100*(stop-start)/88+'%';
+ el('window').textContent='Scheduled release · '+start+' to '+stop+' s';
+ el('cross').textContent=s?'Flow reverses at 54 s':'x = 9 m   → '+fmt(f.east)+'   ← '+fmt(f.west)+'   net '+fmt(f.east-f.west);
+ el('exit').hidden=!s;
+ el('scale').innerHTML=[0,.01,.05,.2,.6].map(v=>'<i style="display:inline-block;width:18px;height:12px;background:'+color(v)+'"></i> '+v+(v===.6?'+':'')+' &nbsp;').join('');
+ let html='<defs><pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#80929a"/><path d="M0 8L8 0" stroke="#405962" stroke-width="3"/></pattern></defs>';
+ for(let i=0;i<X*Z;i++){let [x,y]=cell(i);html+='<rect x="'+(x-19)+'" y="'+(y-19)+'" width="38" height="38" rx="3" fill="'+(solids.includes(i)?'url(#wall)':color(m[i]||0))+'"/>'}
+ if(!s)html+='<path d="M360 0 V440" stroke="#fbc778" stroke-dasharray="6 4"/>';
+ if(el('arrows').checked)path.forEach((i,k)=>{
+ let [x,y]=cell(i),[a,b]=cell(path[(k+dir+path.length)%path.length]);
+ html+='<path d="M-9 0H9 M3 -5L9 0L3 5" transform="translate('+x+' '+y+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')" fill="none" stroke="'+((m[i]||0)>.16?'#123139':'white')+'" stroke-width="2" opacity=".8"/>'});
+ for(const [i,symbol] of (s?[[24,'+'],[116,'□'],[75,'×']]:[[46,'+'],[171,'□']])){
+ let [x,y]=cell(i);html+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fff"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" fill="#153843" font-size="24" font-weight="bold">'+symbol+'</text>'}
+ let [x,y]=cell(probe);
+ el('map').innerHTML=html+'<rect x="'+(x-18)+'" y="'+(y-18)+'" width="36" height="36" stroke="#ffdd73" fill="none" stroke-width="3"/><text x="500" y="406" fill="#c6dce0" font-size="12" text-anchor="middle">Sealed</text><text x="360" y="454" fill="#c6dce0" text-anchor="middle" font-size="12">Barrier</text>';
+ el('probe').textContent='Probe  x '+(Math.floor(probe/Z)+.5)+' m   z '+(probe%Z+.5)+' m   ·   '+(solids.includes(probe)?'solid':(m[probe]||0).toPrecision(5)+' g/m³');
+}
+function stop(){clearInterval(timer);timer=0;el('play').textContent='Play'}
+function seek(n){stop();time=Math.max(0,Math.min(88,n));draw()}
+el('play').onclick=()=>{if(timer)return stop();if(time===88)time=0;draw();el('play').textContent='Pause';timer=setInterval(()=>{time++;draw();if(time===88)stop()},220)};
+el('prev').onclick=()=>seek(time-1);el('next').onclick=()=>seek(time+1);
+el('scrub').oninput=e=>seek(+e.target.value);
+for(const k of ['smoke','dust'])el(k).onclick=()=>{key=k;draw()};
+el('arrows').onchange=el('mode').onchange=draw;
+el('pulse').onclick=()=>{key='smoke';probe=24;seek(1)};
+el('full').onclick=()=>{key='smoke';probe=116;seek(frames.findIndex(f=>f.smoke.Stores[1]===.4))};
+el('turn').onclick=()=>seek(Turn);
+el('map').onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(el('map').getScreenCTM().inverse());if(p.x>=0&&p.y>=0&&p.x<720&&p.y<440){probe=Math.floor(p.x/40)*Z+Z-1-Math.floor(p.y/40);draw()}};
+draw();
+</script></html>
