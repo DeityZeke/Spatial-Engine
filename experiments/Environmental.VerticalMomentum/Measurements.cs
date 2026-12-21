@@ -1,14 +1,15 @@
 struct Plane
 {
     // Per metre alongshore. Positive up, down recorded as a positive magnitude.
-    public double Rise,Sink,HeatUp,HeatDown,AnomalyUp,AnomalyDown;
+    public double Rise,Sink,HeatUp,HeatDown,AnomalyUp,AnomalyDown,AbsoluteTransfer;
     public void Add(double q,double theta,double anomaly)
     {
+        AbsoluteTransfer+=Abs(q*theta);
         if(q>=0){Rise+=q;HeatUp+=q*theta;AnomalyUp+=q*anomaly;}
         else{Sink-=q;HeatDown-=q*theta;AnomalyDown-=q*anomaly;}
     }
     public double Net=>Rise-Sink;
-    public double GrossHeat=>(HeatUp+HeatDown)*Slice.Rho*Slice.Cp;
+    public double GrossHeat=>AbsoluteTransfer*Slice.Rho*Slice.Cp;
     public double NetHeat=>(HeatUp-HeatDown)*Slice.Rho*Slice.Cp;
     public double NetAnomaly=>(AnomalyUp-AnomalyDown)*Slice.Rho*Slice.Cp;
 }
@@ -98,6 +99,29 @@ sealed partial class Slice
         for(int z=(int)(300/Dz);z<Z;z++)ret=Min(ret,U[(X/2-1)*Z+z]);
         return new {Time,max=W[m],min=W.Min(),z=(m%Z+1)*Dz,centre,width=count*Dx,lo,ret,
             KE,HeatError,EnergyError,WorstDiv,Lower,Upper,Work,External};
+    }
+    public void Track(TextWriter file)
+    {
+        double mx=0,mxx=0,weight=0,q300=0,q600=0,q900=0,anomaly=0,ret=0;
+        int rising=0;
+        for(int x=0;x<X;x++)
+        {
+            int i=x*Z;
+            double At(int height)=>W[i+(int)(height/Dz)-1];
+            q300+=Max(At(300),0)*Dx;q600+=Max(At(600),0)*Dx;q900+=Max(At(900),0)*Dx;
+            if(At(600)>.01)rising++;
+            for(int z=Floor[x];z<Floor[x]+300/Dz;z++)
+                anomaly+=(T[i+z]-Base(z))*Dz/300/X;
+            for(int z=Floor[x];z<Z;z++)if(W[i+z]>.01)
+            {
+                double w=W[i+z];mx+=Local(x)*w;mxx+=Local(x)*Local(x)*w;weight+=w;
+            }
+        }
+        for(int z=(int)(300/Dz);z<Z;z++)ret=Min(ret,U[(X/2-1)*Z+z]);
+        int mid=X/2*Z;
+        string centre=weight>0?(mx/weight).ToString():"";
+        string rms=weight>0?Sqrt(Max(0,mxx/weight-Pow(mx/weight,2))).ToString():"";
+        file.WriteLine($"{S.Id},{(Vertical?"C":"B")},{Time},{centre},{rms},{q300},{q600},{q900},{anomaly},{P[mid]-P[mid-Z]},{W.Max()},{Low(X/2-1)},{ret},{(double)rising/X}");
     }
     public void Profiles(TextWriter file)
     {

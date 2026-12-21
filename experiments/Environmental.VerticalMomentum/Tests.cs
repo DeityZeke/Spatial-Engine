@@ -69,6 +69,9 @@ static partial class Program
     static void Test()
     {
         Projection();
+        Plane plane=new();
+        plane.Add(2,-3,0);plane.Add(-2,-1,0);
+        Require(plane.GrossHeat==8*Slice.Rho*Slice.Cp&&plane.NetHeat==-4*Slice.Rho*Slice.Cp,"signed donors");
         new Slice(new("test"),true).MomentumTest();
         double[] t=[3,7],d=[0,0];
         Slice.Move(t,d,0,1,-.25);

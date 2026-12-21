@@ -29,6 +29,8 @@ static partial class Program
         Directory.CreateDirectory(dir);
         using var summary=new StreamWriter(dir+"/summary.csv");
         using var sections=new StreamWriter(dir+"/profiles.csv");
+        using var tracks=new StreamWriter(dir+"/tracks.csv");
+        tracks.WriteLine("id,model,t,xCentre,positiveRmsWidth,positiveQ300,positiveQ600,positiveQ900,nearGroundAnomaly,pressureEastMinusWest,peakW,uAxisLow,upperMin,upFraction600");
         using var intervals=new StreamWriter(dir+"/series.jsonl");
         using var work=new StreamWriter(dir+"/ledgers.jsonl");
         using var frames=File.Create(dir+"/frames.gz");
@@ -45,6 +47,7 @@ static partial class Program
             void Record()
             {
                 a.Profiles(sections);
+                a.Track(tracks);
                 series.Add(a.Snapshot());
                 foreach(var field in new[]{a.U,a.W,a.T,a.P})
                     foreach(double f in field)writer.Write((float)f);
