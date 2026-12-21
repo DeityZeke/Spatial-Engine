@@ -1,4 +1,9 @@
+// Linked into both occupancy libraries. Each compilation uses its own ray and grid types.
+#if SPATIAL_NEXT_STEPPER
+namespace Spatial.Next;
+#else
 namespace SpatialLab;
+#endif
 
 /// <summary>Traverses regular, globally aligned boxes over an already clipped parameter interval.</summary>
 internal struct CellRayStepper
@@ -29,6 +34,7 @@ internal struct CellRayStepper
         _tz = Exit(_z, _sz, _shift, ray.Origin.Z, ray.Direction.Z);
     }
 
+#if !SPATIAL_NEXT_STEPPER
     public CellRayStepper(VoxelRay ray, GridBounds alignedBounds, int shift, RayInterval interval, int sx, int sy, int sz)
     {
         _ray = ray;
@@ -77,6 +83,7 @@ internal struct CellRayStepper
         // The caller has already clipped to this volume. Its exit dominates the outer plane.
         return (index, index == far ? interval.Exit : Exit(index, step, shift, origin, direction));
     }
+#endif
 
     public bool MoveNext(out GridPoint key, out RayInterval interval)
     {

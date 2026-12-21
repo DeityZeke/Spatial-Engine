@@ -1,0 +1,5 @@
+Unhandled exception. System.Exception: Oracle 102710:0 VoxelRay { Origin = DomainPoint { X = -5E-324, Y = -5E-324, Z = -5E-324 }, Direction = DomainPoint { X = -1, Y = -1, Z = 0 }, MaxParameter = 5E-324 } GridPoint { X = -1, Y = -1, Z = 0 } RayInterval { Enter = 0, Exit = 5E-324 } Visit { Cell = GridPoint { X = -1, Y = -1, Z = -1 }, In = 0, Out = 5E-324 }
+   at Checks.<Steps>g__Test|14_0(VoxelRay r, Int32 shift, Int64 center, Int32 half, <>c__DisplayClass14_0&) in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Rays.cs:line 112
+   at Checks.Steps(BinaryWriter log) in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Rays.cs:line 141
+   at Checks.Record(String label, Action`1 run) in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Rays.cs:line 19
+   at Checks.Main() in D:\MEGA\Godot Projects\Spatial Engine\artifacts\ar1d2\tests\PrivateMath\Rays.cs:line 26

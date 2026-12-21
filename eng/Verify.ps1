@@ -9,6 +9,8 @@ try{
     }
     if($Full){
         & ./scripts/Consolidation2E/Verify.ps1 -Output $dest
+        Invoke-RequiredDotnet @('run','--project','tests/RoomHeat.Materials','-c','Release')
+        Invoke-RequiredDotnet @('run','--project','tests/PrivateMath','-c','Release')
         & ./scripts/Consolidation2E/Report.ps1 -Dest "$dest/offline" -Verify
         Invoke-RequiredDotnet @('run','--project','experiments/Detail.Sample','-c','Release')
     }else{
