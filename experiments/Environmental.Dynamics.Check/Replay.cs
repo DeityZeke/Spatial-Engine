@@ -16,7 +16,7 @@ static partial class Compare
     static void Same(double[] a,double[] b,string label)=>
         Need(MemoryMarshal.AsBytes(a.AsSpan()).SequenceEqual(MemoryMarshal.AsBytes(b.AsSpan())),label);
     static frozen::Case Historical(Case s)=>JsonSerializer.Deserialize<frozen::Case>(JsonSerializer.Serialize(s))!;
-    static OccupancyWorld Register(Grid g,int[] heights,int remote=0)
+    static OccupancyWorld Register(Grid g,ReadOnlySpan<int> heights,int remote=0)
     {
         g.Dimensions();
         var world=new OccupancyWorld();
@@ -40,7 +40,7 @@ static partial class Compare
             bool mask=count++%2==0;
             var compiled=new Columns().Acquire(Register(g,old.Floor).Publish(),g,mask);
             var a=new Slice(s,c,true,compiled);
-            Need(a.Floor.SequenceEqual(old.Floor),s.Id);
+            Need(a.Heights.SequenceEqual(old.Floor),s.Id);
             using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             void Field(double[] x,double[] y)
             {

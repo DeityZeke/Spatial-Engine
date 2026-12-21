@@ -13,6 +13,7 @@ static partial class Program
         Directory.CreateDirectory(args[0]);
         Operations();
         RestartInterval();
+        ObservationBoundaries();
         Manufactured(args[0]);
         if(!args.Contains("--quick"))Run(args[0]);
     }

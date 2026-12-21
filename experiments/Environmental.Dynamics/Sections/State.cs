@@ -33,7 +33,8 @@ sealed partial class Slice
     public readonly Case S;
     public readonly bool Vertical,Trace;
     public readonly int X,Z,N,Layers,Active;
-    public readonly int[] Floor;
+    readonly int[] Floor;
+    public ReadOnlySpan<int> Heights=>Floor;
     public readonly double Dx,Dz;
     public readonly double[] U,W,T,P,Ground,Input;
     readonly double[] u,w,du,dw,tu,tw,delta,head,phi;

@@ -97,7 +97,7 @@ static partial class Compare
             Case s=new("check",kind,Method:2,Mode:3);
             var direct=new Slice(s,true,true);
             Grid g=new(new(shift-1,-shift+3,7),64,1,12,375,150,2,1,2);
-            var world=Register(g,direct.Floor);
+            var world=Register(g,direct.Heights);
             var v=world.Publish();
             var cache=new Columns();
             var shape=cache.Acquire(v,g,mask);
@@ -127,7 +127,7 @@ static partial class Compare
             fresh.Advance(600);old.Advance(1200);direct.Advance(1200);
             Same(old.T,direct.T,"retained domain");
             Need(held.Time==600&&held.Read(s,-11000,10)==held.T[24],"held observation");
-            var other=Register(g,direct.Floor).Publish();
+            var other=Register(g,direct.Heights).Publish();
             Need(cache.Acquire(other,g,mask).Height(2)==0,"independent world");
             Console.WriteLine($"PASS {kind} mask={mask} translation={shift} refinement, gaps, mixed, overhang, edit, discard, held, restart rejection");
         }

@@ -54,8 +54,10 @@ sealed class Frame
     public Reading? Sample(double x,double y,double z,double at)
     {
         int j=S.Index(x,y);
-        if(at!=Time || j<0 || !(z>=bottom[j]*S.Dz && z<S.Ceiling)) return null;
-        int k=(int)(z/S.Dz), p=j*Stride, h=p+6+k*9;
+        if(at!=Time || j<0) return null;
+        int k=ObservationAxis.Cell(z,0,S.Ceiling,S.Dz,S.Layers);
+        if(k<bottom[j])return null;
+        int p=j*Stride, h=p+6+k*9;
         double? Moist(int i) => S.Moist?values[i]:null;
         return new(type[j],bottom[j]*S.Dz,(k+.5)*S.Dz,values[p],values[p+1],Moist(p+2),
             S.Rain?values[p+3]:null,S.Rain?values[p+4]:null,values[p+5],values[h],

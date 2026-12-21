@@ -18,22 +18,25 @@ record Frame(double Time,double[] U,double[] W,double[] T,double[] P,double[] Gr
     internal required Case Owner {get;init;}
     internal required bool Vertical {get;init;}
     internal ColumnGeometry? Geometry {get;init;}
+    internal required SectionGrid Support {get;init;}
     public double Read(Case s,double east,double asl)
     {
         if(s!=Owner) throw new ArgumentException("Frame mapping");
-        double x=east-s.Origin;
-        if(!double.IsFinite(x+asl)||x< -s.Extent*.5||x>=s.Extent*.5||x< -s.Width*.5||x>=s.Width*.5||asl<0||asl>=s.Lid)
-            throw new ArgumentOutOfRangeException();
-        int i=(int)((x+s.Width*.5)/s.Dx)*(int)(s.Lid/s.Dz)+(int)(asl/s.Dz);
-        if(Geometry!=null ? asl<Geometry.Height(i/(int)(s.Lid/s.Dz))*s.Dz : s.Kind=="ridge"&&asl<s.Dz*Round(Max(0,600*(1-Abs(((int)((x+s.Width*.5)/s.Dx)+.5)*s.Dx-s.Width*.5-3000)/1500))/s.Dz,MidpointRounding.AwayFromZero))
-            throw new ArgumentException("solid");
-        return T[i];
+        // Slice requires Extent >= Width. Retain its actual immutable terrain,
+        // independent of the procedure or occupancy publication that supplied it.
+        double half=s.Width*.5;
+        int x=ObservationAxis.Cell(east,s.Origin-half,s.Origin+half,Support.Dx,Support.X);
+        int z=ObservationAxis.Cell(asl,0,s.Lid,Support.Dz,Support.Z);
+        if(x<0||z<0)throw new ArgumentOutOfRangeException();
+        if(z<Support.Floor(x))throw new ArgumentException("solid");
+        return T[x*Support.Z+z];
     }
 }
 sealed partial class Slice
 {
     readonly ColumnGeometry? acquired;
-    public Frame Publish()=>new(Time,[..U],[..W],[..T],[..P],[..Ground]){Geometry=acquired,Owner=S,Vertical=Vertical};
+    public Frame Publish()=>new(Time,[..U],[..W],[..T],[..P],[..Ground])
+        {Support=grid,Geometry=acquired,Owner=S,Vertical=Vertical};
     public void Load(Frame f)
     {
         if(f.Owner!=S||f.Vertical!=Vertical||f.Geometry!=acquired||f.U.Length!=N||f.W.Length!=N||f.T.Length!=N||f.P.Length!=N||f.Ground.Length!=X)

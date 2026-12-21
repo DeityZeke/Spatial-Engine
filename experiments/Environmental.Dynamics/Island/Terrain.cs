@@ -17,9 +17,10 @@ record Scene(string Name, string Land = "island", int N = 32, int Layers = 6, in
     public double Dz => (double)Ceiling / Layers;
     public int Index(double x, double y)
     {
-        int i = (int)Math.Floor((x - East + Width / 2) / Dx);
-        int j = (int)Math.Floor((y - North + Width / 2) / Dx);
-        return i >= 0 && i < N && j >= 0 && j < N ? j * N + i : -1;
+        double half=Width*.5;
+        int i=ObservationAxis.Cell(x,East-half,East+half,Dx,N);
+        int j=ObservationAxis.Cell(y,North-half,North+half,Dx,N);
+        return i<0||j<0 ? -1 : j*N+i;
     }
 }
 

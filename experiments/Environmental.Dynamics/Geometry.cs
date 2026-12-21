@@ -20,6 +20,21 @@ sealed class ColumnGeometry
     public long Bytes=>4L*levels.Length;
 }
 
+// Regular observation axes have distinct representable boundaries in world metres.
+static class ObservationAxis
+{
+    public static int Cell(double point,double lower,double upper,double pitch,int count)
+    {
+        if(!(point>=lower&&point<upper))return -1;
+        // Subtracting the origin or dividing by pitch can round onto the next
+        // face. Classify against the original world coordinate, including at zero.
+        int i=Min((int)((point-lower)/pitch),count-1);
+        if(i>0&&point<lower+i*pitch)return i-1;
+        if(i+1<count&&point>=lower+(i+1)*pitch)return i+1;
+        return i;
+    }
+}
+
 static class PairFlux
 {
     // Upwind derivative on collocated components. This is NOT a conservative scalar update.
