@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <HistoryRoot Condition="'$(HistoryRoot)'==''">../..</HistoryRoot>
-  </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(HistoryRoot)/Environmental.Mixing/Slice.cs;$(HistoryRoot)/Environmental.Mixing/Mixing.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Pressure.cs;$(HistoryRoot)/Environmental.VerticalMomentum/Measurements.cs"/>
-    <InternalsVisibleTo Include="Transport"/>
-  </ItemGroup>
-</Project>

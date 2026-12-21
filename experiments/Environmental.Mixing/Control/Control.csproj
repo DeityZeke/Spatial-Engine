@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <Compile Include="../../Environmental.VerticalMomentum/Slice.cs;../../Environmental.VerticalMomentum/Pressure.cs;../../Environmental.VerticalMomentum/Measurements.cs"/>
-    <InternalsVisibleTo Include="Mixing"/>
-  </ItemGroup>
-</Project>
