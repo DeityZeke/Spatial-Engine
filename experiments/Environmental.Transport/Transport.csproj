@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Environmental.Mixing/Slice.cs;../Environmental.Mixing/Mixing.cs"/>
+    <Compile Remove="Reference/**/*.cs"/>
+    <Compile Include="../Environmental.VerticalMomentum/Pressure.cs;../Environmental.VerticalMomentum/Measurements.cs;../Environmental.VerticalMomentum/Tests.cs;../Environmental.Mixing/Widths.cs"/>
+    <ProjectReference Include="Reference/History.csproj" Aliases="history"/>
+  </ItemGroup>
+</Project>
