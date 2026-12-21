@@ -165,9 +165,48 @@ static class InventoryChecks
             catch(Exception ex){throw new InvalidDataException($"seed={seed} first step={step} time={t}",ex);}
         }
     }
+    static void MotionHistory()
+    {
+        // One closed square next to two solid cells. The application records motion
+        // boundaries and submits each segment to the unseen owner when it catches up.
+        var grid=new SectionGrid(3,2,1,1,[7,3,5,1,0,0]);
+        var plan=new InventoryPlan("pollen",grid,Scheme.T0,new(1,Emit,0,.1,.3,10),
+            new(2,Pickup,1,.4,.6,5,2),new(3,Collect,2,.6,1,2,0,1));
+        Reject(()=>new InventoryPlan("solid",grid,Scheme.T0,new Episode(0,Emit,4,0,1,1)));
+        Reject(()=>new Inventory(plan,[0,0,0,0,1,0]));
+        Inventory live=new(plan,new double[6]),slow=new(plan,new double[6]);
+        Movement Segment(double s)=>new(grid,[s,-s,0,0,0,0],[-s,0,s,0,0,0],.25);
+        var motions=new[]{Segment(.75),Segment(.5),Segment(-.25),Segment(-.75)};
+        var history=new List<Inventory.Snapshot>();
+        for(int i=0;i<4;i++)
+        {
+            history.Add(live.Publish());
+            live.Advance(i*.25,(i+1)*.25,motions[i]);
+            Audit(live);
+        }
+        Reject(()=>slow.Advance(0,1,motions[0]));
+        for(int i=0;i<4;i++)slow.Advance(i*.25,(i+1)*.25,motions[i]);
+        Same(live,slow);
+        var resumed=new Inventory(plan,new double[6]);
+        foreach(var checkpoint in history)
+        {
+            live.Load(checkpoint);resumed.Load(checkpoint);
+            for(int i=(int)(checkpoint.Time*4);i<4;i++)
+            {
+                live.Advance(i*.25,(i+1)*.25,motions[i]);
+                resumed.Advance(i*.25,(i+1)*.25,motions[i]);
+                Audit(live);Audit(resumed);
+            }
+            Same(live,slow);Same(resumed,slow);
+        }
+        Near(history[0].AirMass,0);Near(history[1].AirMass,1.5);Near(history[2].Stores[1],1.5);
+        Reject(()=>history[2].Read(2,0));
+        Near(slow.Budget.Added,2);Near(slow.Stores[1],1);
+        Console.WriteLine("PASS unseen pollen, four motion intervals, four retained checkpoints and every continuation");
+    }
     public static void Run()
     {
-        Pulses();Competition();
+        Pulses();Competition();MotionHistory();
         // Longer stencils than the tiny oracle squares. Exercise a nonzero T2 correction.
         var g=SectionGrid.Flat(10,2,1,1);
         double[] u=new double[20],w=new double[20],initial=new double[20];
