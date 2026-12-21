@@ -1,0 +1,4 @@
+Revision 1: Occupied, Unresolved (Nonresident)
+Verified occupied cell GridPoint { X = 0, Y = 1, Z = 1 }. Earlier coverage is unresolved.
+Known occupied: 1, exact: True. Written: 1.
+Revision 2: Empty, held revision 1: Occupied

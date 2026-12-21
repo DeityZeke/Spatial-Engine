@@ -1,0 +1,32 @@
+; Assembly listing for method SpatialLab.CellRayStepper:.ctor(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval):this (FullOpts)
+; Total bytes of code 572
+; Assembly listing for method SpatialLab.CellRayStepper:Initial(long,long,double,double,int,double):long (FullOpts)
+; Total bytes of code 433
+; Assembly listing for method SpatialLab.CellRayStepper:MoveNext(byref,byref):bool:this (FullOpts)
+; Total bytes of code 481
+; Assembly listing for method SpatialLab.CellRayStepper:.ctor(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval,int,int,int):this (FullOpts)
+; Total bytes of code 545
+; Assembly listing for method SpatialLab.CellRayStepper:.ctor(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval,SpatialLab.RaySigns):this (FullOpts)
+; Total bytes of code 440
+; Assembly listing for method SpatialLab.CellRayStepper:BeginAxis(long,long,double,double,int,int,SpatialLab.RayInterval):System.ValueTuple`2[long,double] (FullOpts)
+; Total bytes of code 277
+; Assembly listing for method Spatial.Next.CellRayStepper:.ctor(Spatial.Next.VoxelRay,Spatial.Next.GridBounds,int,Spatial.Next.RayInterval):this (FullOpts)
+; Total bytes of code 572
+; Assembly listing for method Spatial.Next.CellRayStepper:Initial(long,long,double,double,int,double):long (FullOpts)
+; Total bytes of code 433
+; Assembly listing for method Spatial.Next.CellRayStepper:MoveNext(byref,byref):bool:this (FullOpts)
+; Total bytes of code 481
+; Assembly listing for method SpatialLab.CellRayStepper:Clip(SpatialLab.VoxelRay,SpatialLab.GridBounds,byref):bool (FullOpts)
+; Total bytes of code 710
+; Assembly listing for method SpatialLab.CellRayStepper:ClipAxis(long,long,double,double,byref,byref):bool (FullOpts)
+; Total bytes of code 234
+; Assembly listing for method SpatialLab.BlockRayTraversal:InitialCell(double,double,double,long):int (FullOpts)
+; Total bytes of code 262
+; Assembly listing for method Spatial.Next.CellRayStepper:Clip(Spatial.Next.VoxelRay,Spatial.Next.GridBounds,byref):bool (FullOpts)
+; Total bytes of code 710
+; Assembly listing for method Spatial.Next.CellRayStepper:ClipAxis(long,long,double,double,byref,byref):bool (FullOpts)
+; Total bytes of code 234
+; Assembly listing for method SpatialLab.BrickRayTraversal:InitialBrick(long,long,double,double,double):long (FullOpts)
+; Total bytes of code 400
+; Assembly listing for method SpatialLab.TreeRayTraversal+RootLine:TryCreate(SpatialLab.VoxelRay,SpatialLab.GridBounds,int,SpatialLab.RayInterval,byref):bool (FullOpts)
+; Total bytes of code 944

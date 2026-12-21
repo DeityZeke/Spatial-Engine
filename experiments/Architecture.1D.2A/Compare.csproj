@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Spatial.Benchmarks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Architecture.1D.2/Consumers.cs" />
+    <ProjectReference Include="../../src/Spatial.Core/Spatial.Core.csproj" />
+    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+    <ProjectReference Include="../../src/Spatial.Thermal/Spatial.Thermal.csproj" />
+    <ProjectReference Include="../../src/Spatial.Smoke/Spatial.Smoke.csproj" />
+  </ItemGroup>
+</Project>

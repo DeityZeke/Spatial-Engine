@@ -1,0 +1,1566 @@
+library Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 372224 bytes 268 types
+needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Runtime.InteropServices, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Runtime.Numerics, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+friend Spatial.Benchmarks
+friend Spatial.Tests
+friend Spatial.Viewer
+type SpatialLab.CellAddress System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.CellAddress)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.CellAddress, SpatialLab.CellAddress)
+Method Boolean op_Inequality(SpatialLab.CellAddress, SpatialLab.CellAddress)
+Property Int32 Depth
+Method Int32 get_Depth()
+Method Int32 GetHashCode()
+Method SpatialLab.GridPoint get_Local()
+Method SpatialLab.GridPoint get_Root()
+Property SpatialLab.GridPoint Local
+Property SpatialLab.GridPoint Root
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.GridPoint, SpatialLab.GridPoint, Int32)
+Method Void Deconstruct(SpatialLab.GridPoint ByRef, SpatialLab.GridPoint ByRef, Int32 ByRef)
+Method Void set_Depth(Int32)
+Method Void set_Local(SpatialLab.GridPoint)
+Method Void set_Root(SpatialLab.GridPoint)
+type SpatialLab.DomainBounds System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.DomainBounds)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.DomainBounds, SpatialLab.DomainBounds)
+Method Boolean op_Inequality(SpatialLab.DomainBounds, SpatialLab.DomainBounds)
+Method Int32 GetHashCode()
+Method SpatialLab.DomainPoint get_Max()
+Method SpatialLab.DomainPoint get_Min()
+Property SpatialLab.DomainPoint Max
+Property SpatialLab.DomainPoint Min
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.DomainPoint, SpatialLab.DomainPoint)
+Method Void Deconstruct(SpatialLab.DomainPoint ByRef, SpatialLab.DomainPoint ByRef)
+Method Void set_Max(SpatialLab.DomainPoint)
+Method Void set_Min(SpatialLab.DomainPoint)
+type SpatialLab.DomainLattice System.Object Public, Sealed, BeforeFieldInit
+Method Boolean TryGetParent(SpatialLab.CellAddress, SpatialLab.CellAddress ByRef)
+Method Boolean TrySelectDepth(Double, SpatialLab.SizeRounding, Int32 ByRef)
+Method Int32 get_MaxDepth()
+Property Int32 MaxDepth
+Field Int32 MaximumDepth
+Field Int64 MaxFinestCoordinateExclusive
+Field Int64 MinFinestCoordinate
+Method SpatialLab.CellAddress GetChild(SpatialLab.CellAddress, Int32)
+Method SpatialLab.CellAddress Resolve(SpatialLab.DomainPoint, Int32)
+Method SpatialLab.CellAddress ResolveFinest(SpatialLab.GridPoint, Int32)
+Method SpatialLab.DomainBounds GetBounds(SpatialLab.CellAddress)
+Method SpatialLab.DomainPoint GetCellSize(Int32)
+Method SpatialLab.DomainPoint GetCenter(SpatialLab.CellAddress)
+Method SpatialLab.DomainPoint QuantizeToCenter(SpatialLab.DomainPoint, Int32)
+Method SpatialLab.GridBounds GetFinestBounds(SpatialLab.CellAddress)
+Method SpatialLab.LatticeQuantizer PrepareQuantization(Int32)
+Method SpatialLab.VoxelRay ToFinestRay(SpatialLab.VoxelRay)
+Constructor Void .ctor(Int32, Int32, Int32, Int32)
+type SpatialLab.DomainPoint System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.DomainPoint)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.DomainPoint, SpatialLab.DomainPoint)
+Method Boolean op_Inequality(SpatialLab.DomainPoint, SpatialLab.DomainPoint)
+Method Double get_X()
+Method Double get_Y()
+Method Double get_Z()
+Property Double X
+Property Double Y
+Property Double Z
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef)
+Method Void set_X(Double)
+Method Void set_Y(Double)
+Method Void set_Z(Double)
+type SpatialLab.GridBounds System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.GridBounds)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.GridBounds, SpatialLab.GridBounds)
+Method Boolean op_Inequality(SpatialLab.GridBounds, SpatialLab.GridBounds)
+Method Int32 GetHashCode()
+Method SpatialLab.GridPoint get_Max()
+Method SpatialLab.GridPoint get_Min()
+Property SpatialLab.GridPoint Max
+Property SpatialLab.GridPoint Min
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.GridPoint, SpatialLab.GridPoint)
+Method Void Deconstruct(SpatialLab.GridPoint ByRef, SpatialLab.GridPoint ByRef)
+Method Void set_Max(SpatialLab.GridPoint)
+Method Void set_Min(SpatialLab.GridPoint)
+type SpatialLab.GridPoint System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.GridPoint)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.GridPoint, SpatialLab.GridPoint)
+Method Boolean op_Inequality(SpatialLab.GridPoint, SpatialLab.GridPoint)
+Method Int32 GetHashCode()
+Method Int64 get_X()
+Method Int64 get_Y()
+Method Int64 get_Z()
+Property Int64 X
+Property Int64 Y
+Property Int64 Z
+Method System.String ToString()
+Constructor Void .ctor(Int64, Int64, Int64)
+Method Void Deconstruct(Int64 ByRef, Int64 ByRef, Int64 ByRef)
+Method Void set_X(Int64)
+Method Void set_Y(Int64)
+Method Void set_Z(Int64)
+type SpatialLab.LatticeQuantizer System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Property Int32 Depth
+Method Int32 get_Depth()
+Method SpatialLab.DomainLattice get_Lattice()
+Property SpatialLab.DomainLattice Lattice
+Method SpatialLab.DomainPoint GetCenter(SpatialLab.GridPoint)
+Method SpatialLab.DomainPoint QuantizeHorizontalToCenter(SpatialLab.DomainPoint)
+Method SpatialLab.DomainPoint QuantizeToCenter(SpatialLab.DomainPoint)
+Method SpatialLab.GridPoint GetCellIndices(SpatialLab.DomainPoint)
+Method SpatialLab.GridPoint GetHorizontalIndices(SpatialLab.DomainPoint)
+Method Void ValidatePosition(SpatialLab.DomainPoint)
+type SpatialLab.OccupancyAuthority System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.OccupancyAuthority Empty
+Field SpatialLab.OccupancyAuthority Occupied
+Field SpatialLab.OccupancyAuthority Unavailable
+type SpatialLab.OccupancyProfile System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.OccupancyProfile Compact
+Field SpatialLab.OccupancyProfile Lean
+Field SpatialLab.OccupancyProfile Uniform
+type SpatialLab.OccupancyRayResult System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Property SpatialLab.QueryStop EarlierGap
+Method SpatialLab.QueryStop get_EarlierGap()
+Method SpatialLab.QueryStop get_Stop()
+Property SpatialLab.QueryStop Stop
+Method SpatialLab.RayProof get_Proof()
+Property SpatialLab.RayProof Proof
+Property System.Nullable`1[SpatialLab.WorldVoxelHit] Candidate
+Method System.Nullable`1[SpatialLab.WorldVoxelHit] get_Candidate()
+type SpatialLab.OccupancyRegionStop System.Enum Public, Sealed
+Field Byte value__
+Field SpatialLab.OccupancyRegionStop Complete
+Field SpatialLab.OccupancyRegionStop EvidenceSatisfied
+Field SpatialLab.OccupancyRegionStop OutputCapacity
+Field SpatialLab.OccupancyRegionStop WorkBudget
+type SpatialLab.OccupancyView System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean get_SupportsRegionalCells()
+Method Boolean SharesPublicationWith(SpatialLab.OccupancyView)
+Property Boolean SupportsRegionalCells
+Method Int64 get_Revision()
+Property Int64 Revision
+Method SpatialLab.DomainLattice get_Lattice()
+Property SpatialLab.DomainLattice Lattice
+Method SpatialLab.OccupancyProfile get_Profile()
+Property SpatialLab.OccupancyProfile Profile
+Method SpatialLab.OccupancyRayResult Cast(SpatialLab.VoxelRay, SpatialLab.RayQuery, System.Nullable`1[System.Int32], Int32)
+Method SpatialLab.OccupiedCells CopyOccupied(SpatialLab.CellAddress, System.Span`1[SpatialLab.GridPoint], Int32)
+Method SpatialLab.OccupiedCount CountOccupied(SpatialLab.CellAddress, Int32)
+Method SpatialLab.OccupiedPresence HasOccupied(SpatialLab.CellAddress, Int32)
+Method SpatialLab.PointOccupancy GetCell(SpatialLab.GridPoint)
+Method SpatialLab.RegionResult Classify(SpatialLab.CellAddress, System.Nullable`1[System.Int32], Int32)
+type SpatialLab.OccupancyWorld System.Object Public, Sealed, BeforeFieldInit
+Method Boolean SupportsRegionEdit(Int32, SpatialLab.OccupancyAuthority)
+Method SpatialLab.DomainLattice get_Lattice()
+Property SpatialLab.DomainLattice Lattice
+Method SpatialLab.OccupancyProfile get_Profile()
+Property SpatialLab.OccupancyProfile Profile
+Method SpatialLab.OccupancyView Acquire()
+Method SpatialLab.OccupancyView Publish()
+Constructor Void .ctor(SpatialLab.DomainLattice, SpatialLab.OccupancyProfile)
+Method Void Discard()
+Method Void StageCell(SpatialLab.GridPoint, Boolean)
+Method Void StageRegion(SpatialLab.CellAddress, SpatialLab.OccupancyAuthority)
+type SpatialLab.OccupiedCells System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.OccupiedCells)
+Method Boolean Equals(System.Object)
+Method Boolean get_IsExact()
+Method Boolean get_SawUnavailable()
+Property Boolean IsExact
+Method Boolean op_Equality(SpatialLab.OccupiedCells, SpatialLab.OccupiedCells)
+Method Boolean op_Inequality(SpatialLab.OccupiedCells, SpatialLab.OccupiedCells)
+Property Boolean SawUnavailable
+Method Int32 get_Written()
+Method Int32 GetHashCode()
+Property Int32 Written
+Method SpatialLab.OccupancyRegionStop get_Stop()
+Property SpatialLab.OccupancyRegionStop Stop
+Method System.String ToString()
+Constructor Void .ctor(Int32, SpatialLab.OccupancyRegionStop, Boolean)
+Method Void Deconstruct(Int32 ByRef, SpatialLab.OccupancyRegionStop ByRef, Boolean ByRef)
+Method Void set_SawUnavailable(Boolean)
+Method Void set_Stop(SpatialLab.OccupancyRegionStop)
+Method Void set_Written(Int32)
+type SpatialLab.OccupiedCount System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.OccupiedCount)
+Method Boolean Equals(System.Object)
+Method Boolean get_IsExact()
+Method Boolean get_SawUnavailable()
+Property Boolean IsExact
+Method Boolean op_Equality(SpatialLab.OccupiedCount, SpatialLab.OccupiedCount)
+Method Boolean op_Inequality(SpatialLab.OccupiedCount, SpatialLab.OccupiedCount)
+Property Boolean SawUnavailable
+Method Int32 GetHashCode()
+Method SpatialLab.OccupancyRegionStop get_Stop()
+Property SpatialLab.OccupancyRegionStop Stop
+Method System.String ToString()
+Method System.UInt128 get_KnownOccupied()
+Property System.UInt128 KnownOccupied
+Constructor Void .ctor(System.UInt128, SpatialLab.OccupancyRegionStop, Boolean)
+Method Void Deconstruct(System.UInt128 ByRef, SpatialLab.OccupancyRegionStop ByRef, Boolean ByRef)
+Method Void set_KnownOccupied(System.UInt128)
+Method Void set_SawUnavailable(Boolean)
+Method Void set_Stop(SpatialLab.OccupancyRegionStop)
+type SpatialLab.OccupiedPresence System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.OccupiedPresence)
+Method Boolean Equals(System.Object)
+Property Boolean Found
+Method Boolean get_Found()
+Method Boolean get_IsExact()
+Method Boolean get_SawUnavailable()
+Property Boolean IsExact
+Method Boolean op_Equality(SpatialLab.OccupiedPresence, SpatialLab.OccupiedPresence)
+Method Boolean op_Inequality(SpatialLab.OccupiedPresence, SpatialLab.OccupiedPresence)
+Property Boolean SawUnavailable
+Method Int32 GetHashCode()
+Method SpatialLab.OccupancyRegionStop get_Stop()
+Property SpatialLab.OccupancyRegionStop Stop
+Method System.String ToString()
+Constructor Void .ctor(Boolean, SpatialLab.OccupancyRegionStop, Boolean)
+Method Void Deconstruct(Boolean ByRef, SpatialLab.OccupancyRegionStop ByRef, Boolean ByRef)
+Method Void set_Found(Boolean)
+Method Void set_SawUnavailable(Boolean)
+Method Void set_Stop(SpatialLab.OccupancyRegionStop)
+type SpatialLab.PointOccupancy System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.PointOccupancy Empty
+Field SpatialLab.PointOccupancy Nonresident
+Field SpatialLab.PointOccupancy Occupied
+type SpatialLab.QueryStop System.Enum Public, Sealed
+Field Byte value__
+Field SpatialLab.QueryStop Complete
+Field SpatialLab.QueryStop InspectionDepth
+Field SpatialLab.QueryStop Nonresident
+Field SpatialLab.QueryStop WorkBudget
+type SpatialLab.RayInterval System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.RayInterval)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.RayInterval, SpatialLab.RayInterval)
+Method Boolean op_Inequality(SpatialLab.RayInterval, SpatialLab.RayInterval)
+Property Double Enter
+Property Double Exit
+Method Double get_Enter()
+Method Double get_Exit()
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef)
+Method Void set_Enter(Double)
+Method Void set_Exit(Double)
+type SpatialLab.RayProof System.Enum Public, Sealed
+Field Byte value__
+Field SpatialLab.RayProof Hit
+Field SpatialLab.RayProof Miss
+Field SpatialLab.RayProof Unresolved
+type SpatialLab.RayQuery System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.RayQuery Any
+Field SpatialLab.RayQuery Closest
+type SpatialLab.RegionOccupancy System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.RegionOccupancy Empty
+Field SpatialLab.RegionOccupancy Full
+Field SpatialLab.RegionOccupancy Mixed
+Field SpatialLab.RegionOccupancy Unresolved
+type SpatialLab.RegionResult System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.RegionResult)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.RegionResult, SpatialLab.RegionResult)
+Method Boolean op_Inequality(SpatialLab.RegionResult, SpatialLab.RegionResult)
+Method Int32 GetHashCode()
+Method SpatialLab.QueryStop get_Stop()
+Property SpatialLab.QueryStop Stop
+Method SpatialLab.RegionOccupancy get_Occupancy()
+Property SpatialLab.RegionOccupancy Occupancy
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.RegionOccupancy, SpatialLab.QueryStop)
+Method Void Deconstruct(SpatialLab.RegionOccupancy ByRef, SpatialLab.QueryStop ByRef)
+Method Void set_Occupancy(SpatialLab.RegionOccupancy)
+Method Void set_Stop(SpatialLab.QueryStop)
+type SpatialLab.SizeRounding System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.SizeRounding Nearest
+Field SpatialLab.SizeRounding NoCoarser
+Field SpatialLab.SizeRounding NoFiner
+type SpatialLab.VoxelCell System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.VoxelCell)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.VoxelCell, SpatialLab.VoxelCell)
+Method Boolean op_Inequality(SpatialLab.VoxelCell, SpatialLab.VoxelCell)
+Method Int32 get_X()
+Method Int32 get_Y()
+Method Int32 get_Z()
+Method Int32 GetHashCode()
+Property Int32 X
+Property Int32 Y
+Property Int32 Z
+Method System.String ToString()
+Constructor Void .ctor(Int32, Int32, Int32)
+Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Int32 ByRef)
+Method Void set_X(Int32)
+Method Void set_Y(Int32)
+Method Void set_Z(Int32)
+type SpatialLab.VoxelHit System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.VoxelHit)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.VoxelHit, SpatialLab.VoxelHit)
+Method Boolean op_Inequality(SpatialLab.VoxelHit, SpatialLab.VoxelHit)
+Method Int32 GetHashCode()
+Method SpatialLab.RayInterval get_Interval()
+Property SpatialLab.RayInterval Interval
+Property SpatialLab.VoxelCell Cell
+Method SpatialLab.VoxelCell get_Cell()
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.VoxelCell, SpatialLab.RayInterval)
+Method Void Deconstruct(SpatialLab.VoxelCell ByRef, SpatialLab.RayInterval ByRef)
+Method Void set_Cell(SpatialLab.VoxelCell)
+Method Void set_Interval(SpatialLab.RayInterval)
+type SpatialLab.VoxelRay System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.VoxelRay)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.VoxelRay, SpatialLab.VoxelRay)
+Method Boolean op_Inequality(SpatialLab.VoxelRay, SpatialLab.VoxelRay)
+Method Double get_MaxParameter()
+Field Double MaxOriginMagnitude
+Property Double MaxParameter
+Method Int32 GetHashCode()
+Method SpatialLab.DomainPoint At(Double)
+Property SpatialLab.DomainPoint Direction
+Method SpatialLab.DomainPoint get_Direction()
+Method SpatialLab.DomainPoint get_Origin()
+Property SpatialLab.DomainPoint Origin
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.DomainPoint, SpatialLab.DomainPoint, Double)
+Method Void Deconstruct(SpatialLab.DomainPoint ByRef, SpatialLab.DomainPoint ByRef, Double ByRef)
+Method Void set_Direction(SpatialLab.DomainPoint)
+Method Void set_MaxParameter(Double)
+Method Void set_Origin(SpatialLab.DomainPoint)
+type SpatialLab.WorldVoxelHit System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.WorldVoxelHit)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.WorldVoxelHit, SpatialLab.WorldVoxelHit)
+Method Boolean op_Inequality(SpatialLab.WorldVoxelHit, SpatialLab.WorldVoxelHit)
+Method Int32 GetHashCode()
+Property SpatialLab.GridPoint Cell
+Method SpatialLab.GridPoint get_Cell()
+Method SpatialLab.RayInterval get_Interval()
+Property SpatialLab.RayInterval Interval
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.GridPoint, SpatialLab.RayInterval)
+Method Void Deconstruct(SpatialLab.GridPoint ByRef, SpatialLab.RayInterval ByRef)
+Method Void set_Cell(SpatialLab.GridPoint)
+Method Void set_Interval(SpatialLab.RayInterval)
+library Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032 bytes 31 types
+needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+type Spatial.Next.Census System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.Census)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.Census, Spatial.Next.Census)
+Method Boolean op_Inequality(Spatial.Next.Census, Spatial.Next.Census)
+Property Int32 EntryBytes
+Method Int32 get_EntryBytes()
+Method Int32 get_Regions()
+Method Int32 get_SummarySlots()
+Method Int32 GetHashCode()
+Property Int32 Regions
+Property Int32 SummarySlots
+Method Int32[] get_Population()
+Property Int32[] Population
+Property Int64 Coverage
+Property Int64 DirectoryBytes
+Method Int64 get_Coverage()
+Method Int64 get_DirectoryBytes()
+Method Int64 get_Payload()
+Property Int64 Payload
+Property System.Collections.Generic.Dictionary`2[System.String,System.Int32] Forms
+Method System.Collections.Generic.Dictionary`2[System.String,System.Int32] get_Forms()
+Method System.String ToString()
+Constructor Void .ctor(Int32, Int32, Int64, Int64, Int64, Int32, Int32[], System.Collections.Generic.Dictionary`2[System.String,System.Int32])
+Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Int64 ByRef, Int64 ByRef, Int64 ByRef, Int32 ByRef, Int32[] ByRef, System.Collections.Generic.Dictionary`2[System.String,System.Int32] ByRef)
+Method Void set_Coverage(Int64)
+Method Void set_DirectoryBytes(Int64)
+Method Void set_EntryBytes(Int32)
+Method Void set_Forms(System.Collections.Generic.Dictionary`2[System.String,System.Int32])
+Method Void set_Payload(Int64)
+Method Void set_Population(Int32[])
+Method Void set_Regions(Int32)
+Method Void set_SummarySlots(Int32)
+type Spatial.Next.DomainPoint System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.DomainPoint)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.DomainPoint, Spatial.Next.DomainPoint)
+Method Boolean op_Inequality(Spatial.Next.DomainPoint, Spatial.Next.DomainPoint)
+Method Double get_X()
+Method Double get_Y()
+Method Double get_Z()
+Property Double X
+Property Double Y
+Property Double Z
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef)
+Method Void set_X(Double)
+Method Void set_Y(Double)
+Method Void set_Z(Double)
+type Spatial.Next.GridBounds System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.GridBounds)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.GridBounds, Spatial.Next.GridBounds)
+Method Boolean op_Inequality(Spatial.Next.GridBounds, Spatial.Next.GridBounds)
+Method Int32 GetHashCode()
+Method Spatial.Next.GridPoint get_Max()
+Method Spatial.Next.GridPoint get_Min()
+Property Spatial.Next.GridPoint Max
+Property Spatial.Next.GridPoint Min
+Method System.String ToString()
+Constructor Void .ctor(Spatial.Next.GridPoint, Spatial.Next.GridPoint)
+Method Void Deconstruct(Spatial.Next.GridPoint ByRef, Spatial.Next.GridPoint ByRef)
+Method Void set_Max(Spatial.Next.GridPoint)
+Method Void set_Min(Spatial.Next.GridPoint)
+type Spatial.Next.GridPoint System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.GridPoint)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.GridPoint, Spatial.Next.GridPoint)
+Method Boolean op_Inequality(Spatial.Next.GridPoint, Spatial.Next.GridPoint)
+Method Int32 GetHashCode()
+Method Int64 get_X()
+Method Int64 get_Y()
+Method Int64 get_Z()
+Field Int64 Limit
+Property Int64 X
+Property Int64 Y
+Property Int64 Z
+Method System.String ToString()
+Constructor Void .ctor(Int64, Int64, Int64)
+Method Void Deconstruct(Int64 ByRef, Int64 ByRef, Int64 ByRef)
+Method Void set_X(Int64)
+Method Void set_Y(Int64)
+Method Void set_Z(Int64)
+type Spatial.Next.OccupancyRegionStop System.Enum Public, Sealed
+Field Byte value__
+Field Spatial.Next.OccupancyRegionStop Complete
+Field Spatial.Next.OccupancyRegionStop OutputCapacity
+type Spatial.Next.OccupancyView System.Object Public, Sealed, BeforeFieldInit
+Method Int64 get_Revision()
+Property Int64 Revision
+Method Local Resolve(Spatial.Next.GridPoint)
+Method Spatial.Next.Census Measure()
+NestedType Spatial.Next.OccupancyView+Local
+Method Spatial.Next.OccupiedCells Copy(Spatial.Next.GridPoint, System.Span`1[Spatial.Next.GridPoint], Int32)
+Method Spatial.Next.PointOccupancy GetCell(Spatial.Next.GridPoint)
+Method Spatial.Next.PointOccupancy Presence(Spatial.Next.GridPoint, Int32)
+Method Spatial.Next.RayResult Cast(Spatial.Next.GridBounds, Spatial.Next.VoxelRay, Spatial.Next.RayQuery, Int64, Int32)
+Method Spatial.Next.RegionResult Classify(Spatial.Next.GridPoint, Int32)
+Method System.ValueTuple`2[System.Int32,System.Boolean] Count(Spatial.Next.GridPoint, Int32)
+Method System.ValueTuple`2[System.UInt64,System.UInt64] Mask(Spatial.Next.GridPoint)
+Method System.ValueTuple`3[System.String,System.Int32,System.Int32] Describe(Spatial.Next.GridPoint)
+type Spatial.Next.OccupancyView+Local System.ValueType NestedPublic, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Contains(Spatial.Next.GridPoint)
+Method Spatial.Next.PointOccupancy GetCell(Spatial.Next.GridPoint)
+type Spatial.Next.OccupancyWorld System.Object Public, Sealed, BeforeFieldInit
+Property Int32 Capacity
+Method Int32 get_Capacity()
+Method Int32 get_Pending()
+Property Int32 Pending
+Method Spatial.Next.OccupancyView Acquire()
+Method Spatial.Next.OccupancyView Publish()
+Method Spatial.Next.PublicationWork get_Last()
+Property Spatial.Next.PublicationWork Last
+Constructor Void .ctor(Spatial.Next.Travel)
+Method Void Discard()
+Method Void Replace(Spatial.Next.GridPoint, Int32, Spatial.Next.PointOccupancy)
+Method Void Set(Spatial.Next.GridPoint, Spatial.Next.PointOccupancy)
+Method Void SetCells(System.ReadOnlySpan`1[Spatial.Next.GridPoint], Spatial.Next.PointOccupancy)
+type Spatial.Next.OccupiedCells System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.OccupiedCells)
+Method Boolean Equals(System.Object)
+Method Boolean get_IsExact()
+Method Boolean get_SawUnavailable()
+Property Boolean IsExact
+Method Boolean op_Equality(Spatial.Next.OccupiedCells, Spatial.Next.OccupiedCells)
+Method Boolean op_Inequality(Spatial.Next.OccupiedCells, Spatial.Next.OccupiedCells)
+Property Boolean SawUnavailable
+Method Int32 get_Written()
+Method Int32 GetHashCode()
+Property Int32 Written
+Method Spatial.Next.OccupancyRegionStop get_Stop()
+Property Spatial.Next.OccupancyRegionStop Stop
+Method System.String ToString()
+Constructor Void .ctor(Int32, Spatial.Next.OccupancyRegionStop, Boolean)
+Method Void Deconstruct(Int32 ByRef, Spatial.Next.OccupancyRegionStop ByRef, Boolean ByRef)
+Method Void set_SawUnavailable(Boolean)
+Method Void set_Stop(Spatial.Next.OccupancyRegionStop)
+Method Void set_Written(Int32)
+type Spatial.Next.PointOccupancy System.Enum Public, Sealed
+Field Int32 value__
+Field Spatial.Next.PointOccupancy Empty
+Field Spatial.Next.PointOccupancy Nonresident
+Field Spatial.Next.PointOccupancy Occupied
+type Spatial.Next.PublicationWork System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.PublicationWork)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.PublicationWork, Spatial.Next.PublicationWork)
+Method Boolean op_Inequality(Spatial.Next.PublicationWork, Spatial.Next.PublicationWork)
+Property Int32 Copied
+Method Int32 get_Copied()
+Method Int32 get_Partitions()
+Method Int32 get_Rescanned()
+Method Int32 get_Roots()
+Method Int32 GetHashCode()
+Property Int32 Partitions
+Property Int32 Rescanned
+Property Int32 Roots
+Method Int64 get_NewPayload()
+Method Int64 get_OldPayload()
+Property Int64 NewPayload
+Property Int64 OldPayload
+Method System.String ToString()
+Constructor Void .ctor(Int32, Int32, Int64, Int64, Int32, Int32)
+Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Int64 ByRef, Int64 ByRef, Int32 ByRef, Int32 ByRef)
+Method Void set_Copied(Int32)
+Method Void set_NewPayload(Int64)
+Method Void set_OldPayload(Int64)
+Method Void set_Partitions(Int32)
+Method Void set_Rescanned(Int32)
+Method Void set_Roots(Int32)
+type Spatial.Next.QueryStop System.Enum Public, Sealed
+Field Byte value__
+Field Spatial.Next.QueryStop Complete
+Field Spatial.Next.QueryStop InspectionDepth
+Field Spatial.Next.QueryStop Nonresident
+Field Spatial.Next.QueryStop WorkBudget
+type Spatial.Next.RayInterval System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.RayInterval)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.RayInterval, Spatial.Next.RayInterval)
+Method Boolean op_Inequality(Spatial.Next.RayInterval, Spatial.Next.RayInterval)
+Property Double Enter
+Property Double Exit
+Method Double get_Enter()
+Method Double get_Exit()
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef)
+Method Void set_Enter(Double)
+Method Void set_Exit(Double)
+type Spatial.Next.RayProof System.Enum Public, Sealed
+Field Byte value__
+Field Spatial.Next.RayProof Hit
+Field Spatial.Next.RayProof Miss
+Field Spatial.Next.RayProof Unresolved
+type Spatial.Next.RayQuery System.Enum Public, Sealed
+Field Int32 value__
+Field Spatial.Next.RayQuery Any
+Field Spatial.Next.RayQuery Closest
+type Spatial.Next.RayResult System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.RayResult)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.RayResult, Spatial.Next.RayResult)
+Method Boolean op_Inequality(Spatial.Next.RayResult, Spatial.Next.RayResult)
+Method Int32 GetHashCode()
+Property Spatial.Next.QueryStop EarlierGap
+Method Spatial.Next.QueryStop get_EarlierGap()
+Method Spatial.Next.QueryStop get_Stop()
+Property Spatial.Next.QueryStop Stop
+Method Spatial.Next.RayProof get_Proof()
+Property Spatial.Next.RayProof Proof
+Property System.Nullable`1[Spatial.Next.WorldVoxelHit] Candidate
+Method System.Nullable`1[Spatial.Next.WorldVoxelHit] get_Candidate()
+Method System.String ToString()
+Constructor Void .ctor(Spatial.Next.RayProof, Spatial.Next.QueryStop, System.Nullable`1[Spatial.Next.WorldVoxelHit], Spatial.Next.QueryStop)
+Method Void Deconstruct(Spatial.Next.RayProof ByRef, Spatial.Next.QueryStop ByRef, System.Nullable`1[Spatial.Next.WorldVoxelHit] ByRef, Spatial.Next.QueryStop ByRef)
+Method Void set_Candidate(System.Nullable`1[Spatial.Next.WorldVoxelHit])
+Method Void set_EarlierGap(Spatial.Next.QueryStop)
+Method Void set_Proof(Spatial.Next.RayProof)
+Method Void set_Stop(Spatial.Next.QueryStop)
+type Spatial.Next.RegionOccupancy System.Enum Public, Sealed
+Field Int32 value__
+Field Spatial.Next.RegionOccupancy Empty
+Field Spatial.Next.RegionOccupancy Full
+Field Spatial.Next.RegionOccupancy Mixed
+Field Spatial.Next.RegionOccupancy Unresolved
+type Spatial.Next.RegionResult System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.RegionResult)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.RegionResult, Spatial.Next.RegionResult)
+Method Boolean op_Inequality(Spatial.Next.RegionResult, Spatial.Next.RegionResult)
+Method Int32 GetHashCode()
+Method Spatial.Next.QueryStop get_Stop()
+Property Spatial.Next.QueryStop Stop
+Method Spatial.Next.RegionOccupancy get_Occupancy()
+Property Spatial.Next.RegionOccupancy Occupancy
+Method System.String ToString()
+Constructor Void .ctor(Spatial.Next.RegionOccupancy, Spatial.Next.QueryStop)
+Method Void Deconstruct(Spatial.Next.RegionOccupancy ByRef, Spatial.Next.QueryStop ByRef)
+Method Void set_Occupancy(Spatial.Next.RegionOccupancy)
+Method Void set_Stop(Spatial.Next.QueryStop)
+type Spatial.Next.Travel System.Enum Public, Sealed
+Field Int32 value__
+Field Spatial.Next.Travel Clip
+Field Spatial.Next.Travel Coarse
+Field Spatial.Next.Travel Direct
+type Spatial.Next.VoxelRay System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.VoxelRay)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.VoxelRay, Spatial.Next.VoxelRay)
+Method Boolean op_Inequality(Spatial.Next.VoxelRay, Spatial.Next.VoxelRay)
+Method Double get_MaxParameter()
+Property Double MaxParameter
+Method Int32 GetHashCode()
+Property Spatial.Next.DomainPoint Direction
+Method Spatial.Next.DomainPoint get_Direction()
+Method Spatial.Next.DomainPoint get_Origin()
+Property Spatial.Next.DomainPoint Origin
+Method System.String ToString()
+Constructor Void .ctor(Spatial.Next.DomainPoint, Spatial.Next.DomainPoint, Double)
+Method Void Deconstruct(Spatial.Next.DomainPoint ByRef, Spatial.Next.DomainPoint ByRef, Double ByRef)
+Method Void set_Direction(Spatial.Next.DomainPoint)
+Method Void set_MaxParameter(Double)
+Method Void set_Origin(Spatial.Next.DomainPoint)
+type Spatial.Next.WorldVoxelHit System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Spatial.Next.WorldVoxelHit)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Spatial.Next.WorldVoxelHit, Spatial.Next.WorldVoxelHit)
+Method Boolean op_Inequality(Spatial.Next.WorldVoxelHit, Spatial.Next.WorldVoxelHit)
+Method Int32 GetHashCode()
+Property Spatial.Next.GridPoint Cell
+Method Spatial.Next.GridPoint get_Cell()
+Method Spatial.Next.RayInterval get_Interval()
+Property Spatial.Next.RayInterval Interval
+Method System.String ToString()
+Constructor Void .ctor(Spatial.Next.GridPoint, Spatial.Next.RayInterval)
+Method Void Deconstruct(Spatial.Next.GridPoint ByRef, Spatial.Next.RayInterval ByRef)
+Method Void set_Cell(Spatial.Next.GridPoint)
+Method Void set_Interval(Spatial.Next.RayInterval)
+library Spatial.Thermal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 113152 bytes 57 types
+needs Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+friend Spatial.Benchmarks
+friend Spatial.Scaling.Sample
+friend Spatial.Viewer
+type SpatialLab.Thermal.AirParameters System.Object Public, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Thermal.AirParameters)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.AirParameters, SpatialLab.Thermal.AirParameters)
+Method Boolean op_Inequality(SpatialLab.Thermal.AirParameters, SpatialLab.Thermal.AirParameters)
+Property Double AmbientK
+Property Double Between
+Property Double Density
+Method Double get_AmbientK()
+Method Double get_Between()
+Method Double get_Density()
+Method Double get_LowerCapacity()
+Method Double get_LowerLoss()
+Method Double get_LowerM3()
+Method Double get_SpecificHeat()
+Method Double get_UpperCapacity()
+Method Double get_UpperFraction()
+Method Double get_UpperLoss()
+Method Double get_UpperM3()
+Property Double LowerCapacity
+Property Double LowerLoss
+Property Double LowerM3
+Property Double SpecificHeat
+Property Double UpperCapacity
+Property Double UpperFraction
+Property Double UpperLoss
+Property Double UpperM3
+Method Int32 GetHashCode()
+Method SpatialLab.Thermal.AirParameters <Clone>$()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double, Double, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_AmbientK(Double)
+Method Void set_Between(Double)
+Method Void set_Density(Double)
+Method Void set_LowerLoss(Double)
+Method Void set_LowerM3(Double)
+Method Void set_SpecificHeat(Double)
+Method Void set_UpperFraction(Double)
+Method Void set_UpperLoss(Double)
+Method Void set_UpperM3(Double)
+type SpatialLab.Thermal.AirState System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Thermal.AirState)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.AirState, SpatialLab.Thermal.AirState)
+Method Boolean op_Inequality(SpatialLab.Thermal.AirState, SpatialLab.Thermal.AirState)
+Property Double AmbientJ
+Method Double get_AmbientJ()
+Method Double get_LowerK()
+Method Double get_SuppliedJ()
+Method Double get_ToLowerJ()
+Method Double get_UpperK()
+Property Double LowerK
+Property Double SuppliedJ
+Property Double ToLowerJ
+Property Double UpperK
+Method Int32 GetHashCode()
+Method Int64 get_Milliseconds()
+Method Int64 get_Steps()
+Property Int64 Milliseconds
+Property Int64 Steps
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Int64, Int64, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Int64 ByRef, Int64 ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_AmbientJ(Double)
+Method Void set_LowerK(Double)
+Method Void set_Milliseconds(Int64)
+Method Void set_Steps(Int64)
+Method Void set_SuppliedJ(Double)
+Method Void set_ToLowerJ(Double)
+Method Void set_UpperK(Double)
+type SpatialLab.Thermal.LayeredAir System.Object Public, Sealed, BeforeFieldInit
+Method Double get_InitialJ()
+Method Double get_ResidualJ()
+Method Double get_StoredJ()
+Property Double InitialJ
+Property Double ResidualJ
+Property Double StoredJ
+Method Int64 get_Revision()
+Property Int64 Revision
+Method SpatialLab.Thermal.AirParameters get_Parameters()
+Property SpatialLab.Thermal.AirParameters Parameters
+Method SpatialLab.Thermal.AirState get_Published()
+Method SpatialLab.Thermal.AirState get_State()
+Method SpatialLab.Thermal.AirState Publish()
+Property SpatialLab.Thermal.AirState Published
+Property SpatialLab.Thermal.AirState State
+Constructor Void .ctor(SpatialLab.Thermal.AirParameters, SpatialLab.Thermal.AirState, Int64, System.Nullable`1[System.Double])
+Method Void Advance(Int32, Double)
+type SpatialLab.Thermal.RefinedThermalField System.Object Public, Sealed, BeforeFieldInit
+Property Double ExportedJ
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_MaxMergeChangeK()
+Method Double get_MergeResidualJ()
+Method Double get_SeamAbsoluteJ()
+Method Double get_SeamToFineJ()
+Method Double get_SimulationSeconds()
+Method Double get_SplitResidualJ()
+Method Double get_StableSeconds()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Property Double MaxMergeChangeK
+Property Double MergeResidualJ
+Field Double MergeSpanK
+Property Double SeamAbsoluteJ
+Property Double SeamToFineJ
+Property Double SimulationSeconds
+Property Double SplitResidualJ
+Property Double StableSeconds
+Method Int32 Advance(Double)
+Property Int32 DeferredBlocks
+Property Int32 FaceCount
+Property Int32 FineBlocks
+Method Int32 get_DeferredBlocks()
+Method Int32 get_FaceCount()
+Method Int32 get_FineBlocks()
+Method Int32 get_LeafCount()
+Method Int32 get_SeamSubfaces()
+Method Int32 get_SourceCount()
+Property Int32 LeafCount
+Property Int32 SeamSubfaces
+Property Int32 SourceCount
+Property Int64 Deferrals
+Property Int64 GeometryRevision
+Method Int64 get_Deferrals()
+Method Int64 get_GeometryRevision()
+Method Int64 get_Merges()
+Method Int64 get_ProcessedFaces()
+Method Int64 get_ProcessedLeaves()
+Method Int64 get_Splits()
+Method Int64 get_Substeps()
+Property Int64 Merges
+Property Int64 ProcessedFaces
+Property Int64 ProcessedLeaves
+Property Int64 Splits
+Property Int64 Substeps
+Method SpatialLab.Thermal.RefinedThermalView Acquire()
+Method SpatialLab.Thermal.RefinedThermalView Publish()
+Method SpatialLab.Thermal.RefinementWork get_LastWork()
+Property SpatialLab.Thermal.RefinementWork LastWork
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Constructor Void .ctor(SpatialLab.Thermal.ThermalGrid, SpatialLab.OccupancyView, SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial, System.Func`2[SpatialLab.DomainPoint,System.Double], System.Collections.Generic.IEnumerable`1[SpatialLab.DomainPoint])
+Method Void BindGeometry(SpatialLab.OccupancyView)
+Method Void BindGeometry(SpatialLab.Thermal.ThermalChange)
+Method Void MoveSource(Int64, SpatialLab.DomainPoint)
+Method Void RegisterSource(Int64, SpatialLab.DomainPoint, Double)
+Method Void RemoveSource(Int64)
+Method Void SetPower(Int64, Double)
+Method Void SetRefined(SpatialLab.DomainPoint, Boolean)
+type SpatialLab.Thermal.RefinedThermalView System.Object Public, Sealed, BeforeFieldInit
+Method Boolean IsOccupied(SpatialLab.DomainPoint)
+Method Double Average(SpatialLab.DomainBounds)
+Method Double CapacityAt(SpatialLab.DomainPoint)
+Property Double ExportedJ
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_SimulationSeconds()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Method Double Sample(SpatialLab.DomainPoint)
+Property Double SimulationSeconds
+Method Int32 CellMetresAt(SpatialLab.DomainPoint)
+Property Int32 DeferredBlocks
+Property Int32 FineBlocks
+Method Int32 get_DeferredBlocks()
+Method Int32 get_FineBlocks()
+Method Int32 get_LeafCount()
+Property Int32 LeafCount
+Property Int64 GeometryRevision
+Method Int64 get_GeometryRevision()
+Method Int64 get_PayloadBytes()
+Method Int64 get_Revision()
+Method Int64 get_Substeps()
+Property Int64 PayloadBytes
+Property Int64 Revision
+Property Int64 Substeps
+Method SpatialLab.Thermal.ThermalBalance Measure()
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Method Void SamplePositions(System.ReadOnlySpan`1[SpatialLab.DomainPoint], System.Span`1[System.Double])
+type SpatialLab.Thermal.RefinementWork System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Field Int32 Classifications
+Field Int32 Created
+Field Int32 Deferred
+Field Int32 FaceRecords
+Field Int32 FineInspections
+Field Int32 FullFallbacks
+Field Int32 Parents
+Field Int32 Points
+Field Int32 Replacements
+Field Int32 Retired
+Field Int32 StabilityLeaves
+Field Int32 StabilityParents
+Field Int64 FaceTicks
+Field Int64 MappingTicks
+Field Int64 StabilityTicks
+Field Int64 TransitionTicks
+type SpatialLab.Thermal.ThermalBalance System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Thermal.ThermalBalance)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalBalance, SpatialLab.Thermal.ThermalBalance)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalBalance, SpatialLab.Thermal.ThermalBalance)
+Property Double AbsoluteErrorJ
+Property Double BoundaryJ
+Property Double CurrentJ
+Property Double ExpectedJ
+Property Double ExportedJ
+Method Double get_AbsoluteErrorJ()
+Method Double get_BoundaryJ()
+Method Double get_CurrentJ()
+Method Double get_ExpectedJ()
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_MaxCelsius()
+Method Double get_MinCelsius()
+Method Double get_ResidualJ()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Property Double MaxCelsius
+Property Double MinCelsius
+Property Double ResidualJ
+Method Int32 GetHashCode()
+Method System.Nullable`1[System.Double] get_RelativeError()
+Property System.Nullable`1[System.Double] RelativeError
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_BoundaryJ(Double)
+Method Void set_CurrentJ(Double)
+Method Void set_ExportedJ(Double)
+Method Void set_ImportedJ(Double)
+Method Void set_InitialJ(Double)
+Method Void set_InjectedJ(Double)
+Method Void set_MaxCelsius(Double)
+Method Void set_MinCelsius(Double)
+type SpatialLab.Thermal.ThermalChange System.Object Public, Sealed, BeforeFieldInit
+Property SpatialLab.OccupancyView After
+Method SpatialLab.OccupancyView get_After()
+type SpatialLab.Thermal.ThermalEdit System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Thermal.ThermalEdit)
+Method Boolean Equals(System.Object)
+Method Boolean get_Occupied()
+Property Boolean Occupied
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalEdit, SpatialLab.Thermal.ThermalEdit)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalEdit, SpatialLab.Thermal.ThermalEdit)
+Method Int32 GetHashCode()
+Property SpatialLab.GridPoint Cell
+Method SpatialLab.GridPoint get_Cell()
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.GridPoint, Boolean)
+Method Void Deconstruct(SpatialLab.GridPoint ByRef, Boolean ByRef)
+Method Void set_Cell(SpatialLab.GridPoint)
+Method Void set_Occupied(Boolean)
+type SpatialLab.Thermal.ThermalField System.Object Public, Sealed, BeforeFieldInit
+Method Double get_SimulationSeconds()
+Method Double get_StableSeconds()
+Property Double SimulationSeconds
+Property Double StableSeconds
+Method Int32 Advance(Double)
+Method Int32 get_SourceCount()
+Field Int32 MaxSubsteps
+Property Int32 SourceCount
+Method Int64 get_Substeps()
+Property Int64 Substeps
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Method SpatialLab.Thermal.ThermalView Acquire()
+Method SpatialLab.Thermal.ThermalView Publish()
+Constructor Void .ctor(SpatialLab.Thermal.ThermalGrid, SpatialLab.OccupancyView, SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial, System.Func`2[SpatialLab.DomainPoint,System.Double], System.Nullable`1[SpatialLab.Thermal.ThermalPartition])
+Constructor Void .ctor(SpatialLab.Thermal.ThermalGrid, System.Func`2[SpatialLab.DomainPoint,System.Double])
+Method Void BindGeometry(SpatialLab.OccupancyView, System.Nullable`1[SpatialLab.Thermal.ThermalPartition])
+Method Void MoveSource(Int64, SpatialLab.DomainPoint)
+Method Void RegisterSource(Int64, SpatialLab.DomainPoint, Double)
+Method Void RemoveSource(Int64)
+Method Void SetPower(Int64, Double)
+type SpatialLab.Thermal.ThermalGeometry System.Object Public, Sealed, BeforeFieldInit
+Method SpatialLab.OccupancyView Acquire()
+Method SpatialLab.Thermal.ThermalChange Apply(System.ReadOnlySpan`1[SpatialLab.Thermal.ThermalEdit])
+Constructor Void .ctor()
+type SpatialLab.Thermal.ThermalGrid System.Object Public, Sealed, BeforeFieldInit
+Property Double Capacity
+Property Double Conductance
+Method Double get_Capacity()
+Method Double get_Conductance()
+Method Double get_StableSeconds()
+Field Double ReferenceCelsius
+Property Double StableSeconds
+Property Int32 CellMetres
+Property Int32 Count
+Property Int32 Depth
+Method Int32 get_CellMetres()
+Method Int32 get_Count()
+Method Int32 get_Depth()
+Method Int32 get_Height()
+Method Int32 get_Width()
+Property Int32 Height
+Property Int32 Width
+Property Int64 Faces
+Method Int64 get_Faces()
+Property SpatialLab.DomainBounds Bounds
+Method SpatialLab.DomainBounds get_Bounds()
+Method SpatialLab.DomainPoint Center(Int32, Int32, Int32)
+Method SpatialLab.GridPoint get_Origin()
+Property SpatialLab.GridPoint Origin
+Constructor Void .ctor(SpatialLab.GridPoint, Int32, Int32, Int32, Int32, Double, Double)
+type SpatialLab.Thermal.ThermalMaterial System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Thermal.ThermalMaterial)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalMaterial, SpatialLab.Thermal.ThermalMaterial)
+Property Double Conductivity
+Method Double get_Conductivity()
+Method Double get_IntroducedCelsius()
+Method Double get_VolumetricCapacity()
+Property Double IntroducedCelsius
+Property Double VolumetricCapacity
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef)
+Method Void set_Conductivity(Double)
+Method Void set_IntroducedCelsius(Double)
+Method Void set_VolumetricCapacity(Double)
+type SpatialLab.Thermal.ThermalPartition System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Thermal.ThermalPartition)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Thermal.ThermalPartition, SpatialLab.Thermal.ThermalPartition)
+Method Boolean op_Inequality(SpatialLab.Thermal.ThermalPartition, SpatialLab.Thermal.ThermalPartition)
+Method Int32 GetHashCode()
+Method Int64 get_MaxY()
+Method Int64 get_MaxZ()
+Method Int64 get_MinY()
+Method Int64 get_MinZ()
+Method Int64 get_X()
+Property Int64 MaxY
+Property Int64 MaxZ
+Property Int64 MinY
+Property Int64 MinZ
+Property Int64 X
+Method System.String ToString()
+Constructor Void .ctor(Int64, Int64, Int64, Int64, Int64)
+Method Void Deconstruct(Int64 ByRef, Int64 ByRef, Int64 ByRef, Int64 ByRef, Int64 ByRef)
+Method Void set_MaxY(Int64)
+Method Void set_MaxZ(Int64)
+Method Void set_MinY(Int64)
+Method Void set_MinZ(Int64)
+Method Void set_X(Int64)
+type SpatialLab.Thermal.ThermalView System.Object Public, Sealed, BeforeFieldInit
+Method Double Average(SpatialLab.DomainBounds)
+Method Double CapacityAt(SpatialLab.DomainPoint)
+Property Double ExportedJ
+Method Double get_ExportedJ()
+Method Double get_ImportedJ()
+Method Double get_InitialJ()
+Method Double get_InjectedJ()
+Method Double get_SimulationSeconds()
+Property Double ImportedJ
+Property Double InitialJ
+Property Double InjectedJ
+Method Double Sample(SpatialLab.DomainPoint)
+Property Double SimulationSeconds
+Method Int64 get_Revision()
+Method Int64 get_Substeps()
+Property Int64 Revision
+Property Int64 Substeps
+Method SpatialLab.Thermal.ThermalBalance Measure()
+Method SpatialLab.Thermal.ThermalGrid get_Grid()
+Property SpatialLab.Thermal.ThermalGrid Grid
+Method System.Nullable`1[SpatialLab.Thermal.ThermalPartition] get_Partition()
+Property System.Nullable`1[SpatialLab.Thermal.ThermalPartition] Partition
+Property System.Nullable`1[System.Int64] GeometryRevision
+Method System.Nullable`1[System.Int64] get_GeometryRevision()
+Method Void SamplePositions(System.ReadOnlySpan`1[SpatialLab.DomainPoint], System.Span`1[System.Double])
+library Spatial.Smoke, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 82432 bytes 37 types
+needs Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.IO.Compression, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+needs System.IO.Compression.Brotli, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+friend Activity.Bench
+friend Spatial.Draft.Sample
+friend Spatial.Smoke.Sample
+friend Spatial.Viewer
+type SpatialLab.Smoke.Aperture System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Smoke.Aperture)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Smoke.Aperture, SpatialLab.Smoke.Aperture)
+Method Boolean op_Inequality(SpatialLab.Smoke.Aperture, SpatialLab.Smoke.Aperture)
+Property Double Area
+Method Double get_Area()
+Method Int32 get_Id()
+Method Int32 get_Size()
+Method Int32 get_U()
+Method Int32 get_V()
+Method Int32 GetHashCode()
+Property Int32 Id
+Property Int32 Size
+Property Int32 U
+Property Int32 V
+Method SpatialLab.Smoke.Site Tile(Int32, Int32)
+Property SpatialLab.Smoke.Surface Face
+Method SpatialLab.Smoke.Surface get_Face()
+Method System.String ToString()
+Constructor Void .ctor(Int32, SpatialLab.Smoke.Surface, Int32, Int32, Int32)
+Method Void Deconstruct(Int32 ByRef, SpatialLab.Smoke.Surface ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef)
+Method Void set_Face(SpatialLab.Smoke.Surface)
+Method Void set_Id(Int32)
+Method Void set_Size(Int32)
+Method Void set_U(Int32)
+Method Void set_V(Int32)
+type SpatialLab.Smoke.Balance System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Smoke.Balance)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Smoke.Balance, SpatialLab.Smoke.Balance)
+Method Boolean op_Inequality(SpatialLab.Smoke.Balance, SpatialLab.Smoke.Balance)
+Property Double Current
+Property Double Displaced
+Property Double Dissipated
+Property Double Emitted
+Property Double Escaped
+Method Double get_Current()
+Method Double get_Displaced()
+Method Double get_Dissipated()
+Method Double get_Emitted()
+Method Double get_Escaped()
+Method Double get_Imported()
+Method Double get_Initial()
+Method Double get_Residual()
+Method Double get_Retired()
+Property Double Imported
+Property Double Initial
+Property Double Residual
+Property Double Retired
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_Current(Double)
+Method Void set_Displaced(Double)
+Method Void set_Dissipated(Double)
+Method Void set_Emitted(Double)
+Method Void set_Escaped(Double)
+Method Void set_Imported(Double)
+Method Void set_Initial(Double)
+Method Void set_Retired(Double)
+type SpatialLab.Smoke.Condensation System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.Smoke.Condensation Cubic
+Field SpatialLab.Smoke.Condensation Interior
+Field SpatialLab.Smoke.Condensation Profile
+type SpatialLab.Smoke.Connectivity System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.Smoke.Connectivity Full
+Field SpatialLab.Smoke.Connectivity Hybrid
+Field SpatialLab.Smoke.Connectivity Patch
+type SpatialLab.Smoke.Coverage System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.Smoke.Coverage Air
+Field SpatialLab.Smoke.Coverage Outside
+Field SpatialLab.Smoke.Coverage Solid
+type SpatialLab.Smoke.Discharge System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.Smoke.Discharge Local
+Field SpatialLab.Smoke.Discharge Passive
+Field SpatialLab.Smoke.Discharge Sealed
+type SpatialLab.Smoke.Outlet System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Smoke.Outlet)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Smoke.Outlet, SpatialLab.Smoke.Outlet)
+Method Boolean op_Inequality(SpatialLab.Smoke.Outlet, SpatialLab.Smoke.Outlet)
+Method Double get_Mean()
+Method Double get_Rate()
+Property Double Mean
+Property Double Rate
+Method Int32 GetHashCode()
+Method SpatialLab.Smoke.Aperture get_Opening()
+Property SpatialLab.Smoke.Aperture Opening
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.Smoke.Aperture, Double, Double)
+Method Void Deconstruct(SpatialLab.Smoke.Aperture ByRef, Double ByRef, Double ByRef)
+Method Void set_Mean(Double)
+Method Void set_Opening(SpatialLab.Smoke.Aperture)
+Method Void set_Rate(Double)
+type SpatialLab.Smoke.Site System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Smoke.Site)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Smoke.Site, SpatialLab.Smoke.Site)
+Method Boolean op_Inequality(SpatialLab.Smoke.Site, SpatialLab.Smoke.Site)
+Method Int32 get_X()
+Method Int32 get_Y()
+Method Int32 get_Z()
+Method Int32 GetHashCode()
+Property Int32 X
+Property Int32 Y
+Property Int32 Z
+Method SpatialLab.Smoke.Site Align(Int32)
+Method SpatialLab.Smoke.Site Shift(Int32, Int32)
+Method System.String ToString()
+Constructor Void .ctor(Int32, Int32, Int32)
+Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Int32 ByRef)
+Method Void set_X(Int32)
+Method Void set_Y(Int32)
+Method Void set_Z(Int32)
+type SpatialLab.Smoke.SmokeCell System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Property Boolean Active
+Property Boolean Eligible
+Method Boolean Equals(SpatialLab.Smoke.SmokeCell)
+Method Boolean Equals(System.Object)
+Method Boolean get_Active()
+Method Boolean get_Eligible()
+Method Boolean get_New()
+Method Boolean get_Slab()
+Property Boolean New
+Method Boolean op_Equality(SpatialLab.Smoke.SmokeCell, SpatialLab.Smoke.SmokeCell)
+Method Boolean op_Inequality(SpatialLab.Smoke.SmokeCell, SpatialLab.Smoke.SmokeCell)
+Property Boolean Slab
+Property Double Concentration
+Method Double get_Concentration()
+Method Double get_Mass()
+Method Double get_Volume()
+Property Double Mass
+Property Double Volume
+Method Int32 get_H()
+Method Int32 get_Height()
+Method Int32 GetHashCode()
+Property Int32 H
+Property Int32 Height
+Method SpatialLab.Smoke.Site get_P()
+Property SpatialLab.Smoke.Site P
+Method System.String ToString()
+Constructor Void .ctor(SpatialLab.Smoke.Site, Int32, Double, Boolean, Boolean, Boolean, Boolean)
+Method Void Deconstruct(SpatialLab.Smoke.Site ByRef, Int32 ByRef, Double ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef)
+Method Void set_Active(Boolean)
+Method Void set_Eligible(Boolean)
+Method Void set_H(Int32)
+Method Void set_Mass(Double)
+Method Void set_New(Boolean)
+Method Void set_P(SpatialLab.Smoke.Site)
+Method Void set_Slab(Boolean)
+type SpatialLab.Smoke.SmokeDrift System.Object Public, Abstract, BeforeFieldInit
+Method Double get_Inlet()
+Method Double get_OutgoingBound()
+Property Double Inlet
+Method Double Normal(SpatialLab.Smoke.Site, Int32, Int32, Int32)
+Property Double OutgoingBound
+Method System.Object get_Support()
+Property System.Object Support
+type SpatialLab.Smoke.SmokeField System.Object Public, Sealed, BeforeFieldInit
+Method Boolean Acquire(SpatialLab.Smoke.SmokeDrift, Boolean)
+Property Boolean AuditEnabled
+Property Boolean AwaitingDrift
+Method Boolean get_AuditEnabled()
+Method Boolean get_AwaitingDrift()
+Method Boolean get_LazyExterior()
+Method Boolean get_ShearMixing()
+Method Boolean get_SkipEmptyExterior()
+Property Boolean LazyExterior
+Method Boolean Remove(Int32)
+Property Boolean ShearMixing
+Property Boolean SkipEmptyExterior
+Property Double Across
+Property Double CurrentRate
+Property Double Decay
+Property Double EastExport
+Field Double FirstLoaded
+Method Double get_Across()
+Method Double get_CurrentRate()
+Method Double get_Decay()
+Method Double get_EastExport()
+Method Double get_InteriorArea()
+Method Double get_LastStep()
+Method Double get_OuterExit()
+Method Double get_Rise()
+Method Double get_RoofNet()
+Method Double get_Seconds()
+Method Double get_Spread()
+Method Double get_UpAtLayer()
+Method Double get_UpAtStream()
+Method Double get_WallExit()
+Method Double get_WestExport()
+Method Double Influence(Double)
+Property Double InteriorArea
+Property Double LastStep
+Field Double MergedMass
+Property Double OuterExit
+Property Double Rise
+Property Double RoofNet
+Property Double Seconds
+Property Double Spread
+Property Double UpAtLayer
+Property Double UpAtStream
+Property Double WallExit
+Property Double WestExport
+Property Int32 Derived
+Field Int32 EmptyMerges
+Property Int32 ExteriorCells
+Property Int32 Finest
+Method Int32 get_Derived()
+Method Int32 get_ExteriorCells()
+Method Int32 get_Finest()
+Method Int32 get_LastConstructed()
+Method Int32 get_Links()
+Method Int32 get_Merges()
+Method Int32 get_PeakEdges()
+Method Int32 get_PeakRecords()
+Method Int32 get_PeakSites()
+Method Int32 get_Records()
+Method Int32 get_RequestedTiles()
+Method Int32 get_Sites()
+Method Int32 get_Sources()
+Method Int32 get_Splits()
+Method Int32 get_StoredContacts()
+Property Int32 LastConstructed
+Property Int32 Links
+Field Int32 LoadedMerges
+Property Int32 Merges
+Property Int32 PeakEdges
+Property Int32 PeakRecords
+Property Int32 PeakSites
+Field Int32 Rebuilds
+Property Int32 Records
+Field Int32 Reopened
+Property Int32 RequestedTiles
+Field Int32 RootLoaded
+Property Int32 Sites
+Property Int32 Sources
+Property Int32 Splits
+Property Int32 StoredContacts
+Property Int64 Driven
+Property Int64 EdgeCapacityBytes
+Property Int64 EstimatedBytes
+Property Int64 Evaluations
+Property Int64 ExteriorCellsChecked
+Property Int64 ExteriorContacts
+Property Int64 ExteriorStarts
+Property Int64 ExteriorStepsSkipped
+Property Int64 ExteriorStops
+Property Int64 ExteriorTicks
+Method Int64 get_Driven()
+Method Int64 get_EdgeCapacityBytes()
+Method Int64 get_EstimatedBytes()
+Method Int64 get_Evaluations()
+Method Int64 get_ExteriorCellsChecked()
+Method Int64 get_ExteriorContacts()
+Method Int64 get_ExteriorStarts()
+Method Int64 get_ExteriorStepsSkipped()
+Method Int64 get_ExteriorStops()
+Method Int64 get_ExteriorTicks()
+Method Int64 get_MissingTemperatures()
+Method Int64 get_NeighborSearches()
+Method Int64 get_Samples()
+Method Int64 get_ScratchBytes()
+Method Int64 get_ShearReads()
+Method Int64 get_Steps()
+Method Int64 get_TemperatureReads()
+Method Int64 get_Transfers()
+Property Int64 MissingTemperatures
+Property Int64 NeighborSearches
+Field Int64 Rebuilt
+Property Int64 Samples
+Property Int64 ScratchBytes
+Property Int64 ShearReads
+Property Int64 Steps
+Property Int64 TemperatureReads
+Property Int64 Transfers
+Field Int64[] Ticks
+Method Rejections get_Groups()
+Property Rejections Groups
+Method SpatialLab.Smoke.Condensation get_Policy()
+Property SpatialLab.Smoke.Condensation Policy
+Property SpatialLab.Smoke.SmokeDrift Drift
+Method SpatialLab.Smoke.SmokeDrift get_Drift()
+NestedType SpatialLab.Smoke.SmokeField+Loss
+NestedType SpatialLab.Smoke.SmokeField+Phase
+NestedType SpatialLab.Smoke.SmokeField+Rejections
+NestedType SpatialLab.Smoke.SmokeField+Work
+Method SpatialLab.Smoke.SmokeTemperature get_Temperature()
+Property SpatialLab.Smoke.SmokeTemperature Temperature
+Method SpatialLab.Smoke.SmokeView Publish()
+Method SpatialLab.Smoke.SupplyRates get_Supply()
+Property SpatialLab.Smoke.SupplyRates Supply
+Method System.Collections.Generic.List`1[SpatialLab.Smoke.SmokeField+Loss] get_Losses()
+Property System.Collections.Generic.List`1[SpatialLab.Smoke.SmokeField+Loss] Losses
+Method System.Nullable`1[System.Int32] get_ObserveHatch()
+Method System.Nullable`1[System.Int32] get_ProbeY()
+Property System.Nullable`1[System.Int32] ObserveHatch
+Property System.Nullable`1[System.Int32] ProbeY
+Method System.Object get_Support()
+Property System.Object Support
+Method System.ValueTuple`3[System.Int32,System.Int32,System.Double] ContactAudit()
+Constructor Void .ctor(SpatialLab.Smoke.SmokeMode, Boolean, Int32, System.Nullable`1[SpatialLab.OccupancyView], Boolean, SpatialLab.Smoke.Condensation)
+Method Void Advance(Double)
+Method Void Bind(SpatialLab.Smoke.Discharge, System.ReadOnlySpan`1[SpatialLab.Smoke.Aperture], Int32)
+Method Void ObserveTemperature(SpatialLab.Smoke.SmokeTemperature)
+Method Void Replace(SpatialLab.OccupancyView)
+Method Void set_AuditEnabled(Boolean)
+Method Void set_Decay(Double)
+Method Void set_LazyExterior(Boolean)
+Method Void set_ObserveHatch(System.Nullable`1[System.Int32])
+Method Void set_ProbeY(System.Nullable`1[System.Int32])
+Method Void set_Rise(Double)
+Method Void set_ShearMixing(Boolean)
+Method Void set_SkipEmptyExterior(Boolean)
+Method Void set_Spread(Double)
+Method Void Set(Int32, SpatialLab.Smoke.Site, Double)
+Method Void UseConnectivity(SpatialLab.Smoke.Connectivity)
+Method Work Inspect(SpatialLab.Smoke.Site)
+type SpatialLab.Smoke.SmokeField+Loss System.ValueType NestedPublic, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(Loss)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(Loss, Loss)
+Method Boolean op_Inequality(Loss, Loss)
+Method Double get_Mass()
+Method Double get_MaxChange()
+Method Double get_MomentShift()
+Method Double get_Opacity()
+Method Double get_Reassigned()
+Method Double get_Time()
+Property Double Mass
+Property Double MaxChange
+Property Double MomentShift
+Property Double Opacity
+Property Double Reassigned
+Property Double Time
+Method Int32 GetHashCode()
+Method SpatialLab.Smoke.Site get_Origin()
+Property SpatialLab.Smoke.Site Origin
+Method System.String ToString()
+Constructor Void .ctor(Double, SpatialLab.Smoke.Site, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, SpatialLab.Smoke.Site ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_Mass(Double)
+Method Void set_MaxChange(Double)
+Method Void set_MomentShift(Double)
+Method Void set_Opacity(Double)
+Method Void set_Origin(SpatialLab.Smoke.Site)
+Method Void set_Reassigned(Double)
+Method Void set_Time(Double)
+type SpatialLab.Smoke.SmokeField+Phase System.Enum NestedPublic, Sealed
+Field Int32 value__
+Field Phase Commit
+Field Phase Connect
+Field Phase Decay
+Field Phase Inspect
+Field Phase Merge
+Field Phase Source
+Field Phase Split
+Field Phase Transport
+type SpatialLab.Smoke.SmokeField+Rejections System.Object NestedPublic, Sealed, BeforeFieldInit
+Field Int32 Compatible
+Field Int32 Direct
+Field Int32 Eligible
+Field Int32 Geometry
+Field Int32 Gradient
+Field Int32 Horizontal
+Field Int32 Incoming
+Field Int32 LoadedSpan
+Field Int32 Nested
+Field Int32 Source
+Field Int32 Span
+Field Int32 Vertical
+Field Int32 Young
+Constructor Void .ctor()
+type SpatialLab.Smoke.SmokeField+Work System.ValueType NestedPublic, SequentialLayout, Sealed, BeforeFieldInit
+Property Boolean Blocked
+Method Boolean Equals(System.Object)
+Method Boolean Equals(Work)
+Method Boolean get_Blocked()
+Method Boolean get_RecentMerge()
+Method Boolean get_RecentSplit()
+Method Boolean get_Request()
+Method Boolean op_Equality(Work, Work)
+Method Boolean op_Inequality(Work, Work)
+Property Boolean RecentMerge
+Property Boolean RecentSplit
+Property Boolean Request
+Method Double get_Net()
+Method Double get_Received()
+Property Double Net
+Property Double Received
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Boolean, Boolean, Boolean, Boolean, Double, Double)
+Method Void Deconstruct(Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Double ByRef, Double ByRef)
+Method Void set_Blocked(Boolean)
+Method Void set_Net(Double)
+Method Void set_Received(Double)
+Method Void set_RecentMerge(Boolean)
+Method Void set_RecentSplit(Boolean)
+Method Void set_Request(Boolean)
+type SpatialLab.Smoke.SmokeMode System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.Smoke.SmokeMode Adaptive
+Field SpatialLab.Smoke.SmokeMode Fine
+Field SpatialLab.Smoke.SmokeMode Halo
+Field SpatialLab.Smoke.SmokeMode Meter
+type SpatialLab.Smoke.SmokeTemperature System.Object Public, Abstract, BeforeFieldInit
+Method Double get_MaximumCelsius()
+Property Double MaximumCelsius
+Method System.Nullable`1[System.Double] Sample(Double, Double, Double)
+type SpatialLab.Smoke.SmokeView System.Object Public, Sealed, BeforeFieldInit
+Method Double get_RoomQuantity()
+Method Double Quantity(SpatialLab.Smoke.Site, SpatialLab.Smoke.Site)
+Property Double RoomQuantity
+Field Double Seconds
+Field SpatialLab.Smoke.Balance Ledger
+Method SpatialLab.Smoke.Coverage Read(SpatialLab.Smoke.Site, SpatialLab.Smoke.SmokeCell ByRef)
+Field SpatialLab.Smoke.VentObservation Ventilation
+Field System.Nullable`1[SpatialLab.OccupancyView] Geometry
+Property System.ReadOnlySpan`1[SpatialLab.Smoke.SmokeCell] Cells
+Method System.ReadOnlySpan`1[SpatialLab.Smoke.SmokeCell] get_Cells()
+type SpatialLab.Smoke.SupplyRates System.ValueType Public, SequentialLayout, Sealed, BeforeFieldInit
+Method Boolean Equals(SpatialLab.Smoke.SupplyRates)
+Method Boolean Equals(System.Object)
+Method Boolean op_Equality(SpatialLab.Smoke.SupplyRates, SpatialLab.Smoke.SupplyRates)
+Method Boolean op_Inequality(SpatialLab.Smoke.SupplyRates, SpatialLab.Smoke.SupplyRates)
+Property Double Back
+Property Double Below
+Property Double East
+Method Double get_Back()
+Method Double get_Below()
+Method Double get_East()
+Method Double get_Incoming()
+Method Double get_Mean()
+Method Double get_North()
+Method Double get_Returning()
+Method Double get_South()
+Method Double get_Through()
+Method Double get_West()
+Property Double Incoming
+Property Double Mean
+Property Double North
+Property Double Returning
+Property Double South
+Property Double Through
+Property Double West
+Method Int32 GetHashCode()
+Method System.String ToString()
+Constructor Void .ctor(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+Method Void set_Back(Double)
+Method Void set_Below(Double)
+Method Void set_East(Double)
+Method Void set_Incoming(Double)
+Method Void set_Mean(Double)
+Method Void set_North(Double)
+Method Void set_Returning(Double)
+Method Void set_South(Double)
+Method Void set_Through(Double)
+Method Void set_West(Double)
+type SpatialLab.Smoke.Surface System.Enum Public, Sealed
+Field Int32 value__
+Field SpatialLab.Smoke.Surface Ceiling
+Field SpatialLab.Smoke.Surface East
+Field SpatialLab.Smoke.Surface West
+type SpatialLab.Smoke.VentObservation System.Object Public, Sealed, BeforeFieldInit
+Method Double Concentration(SpatialLab.Smoke.Site)
+Field Double Inventory
+Field Double OuterExit
+Field Double RoofNet
+Field Double WallExit
+Method Int32 get_Height()
+Method Int32 get_StoredCells()
+Property Int32 Height
+Property Int32 StoredCells
+Field Int64 Revision
+Field SpatialLab.Smoke.Discharge Law
+Method System.ReadOnlySpan`1[SpatialLab.Smoke.Outlet] get_Outlets()
+Property System.ReadOnlySpan`1[SpatialLab.Smoke.Outlet] Outlets
+Property System.ReadOnlySpan`1[System.Double] ExteriorMass
+Method System.ReadOnlySpan`1[System.Double] get_ExteriorMass()
+stepper SpatialLab.CellRayStepper Boolean Clip(SpatialLab.VoxelRay, SpatialLab.GridBounds, SpatialLab.RayInterval ByRef) 68C388F19041B4A5B61D33E8A77703B7E38B1A6429D6416CF6F19FAE6CAE15B4
+stepper SpatialLab.CellRayStepper Boolean ClipAxis(Int64, Int64, Double, Double, Double ByRef, Double ByRef) 757BF15A0E90E5CC233B879992DBF842E1A7FCBE99DAA59C99C7D13BB54176F3
+stepper SpatialLab.CellRayStepper Boolean MoveNext(SpatialLab.GridPoint ByRef, SpatialLab.RayInterval ByRef) 9A1705F4B541456CAD1B597B323CD2E9D65C13743C151D494377CF9824794AA3
+stepper SpatialLab.CellRayStepper Double Exit(Int64, Int32, Int32, Double, Double) 78B52E732C6E3D35A5F27E79A9CEF355ACD8EA2716D4BB36A99896D1CAC00187
+stepper SpatialLab.CellRayStepper Int64 Initial(Int64, Int64, Double, Double, Int32, Double) 19024091EA1254FAD4717828DC9E78156EC13E034B891A65B331A160B4921556
+stepper SpatialLab.CellRayStepper Int64 Stationary(Double, Int32) 3CEC761500438C855DAB7D7D4FFF44C67F25F4DD48DCD038C74FE68AD80D1EB5
+stepper SpatialLab.CellRayStepper SpatialLab.CellRayStepper AlongAxis(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval, SpatialLab.RaySigns) E9FC9A6DAF93365CE5714841C24D5405C11F59FED775AC2807568D852FFDFBE8
+stepper SpatialLab.CellRayStepper System.ValueTuple`2[System.Int64,System.Double] BeginAxis(Int64, Int64, Double, Double, Int32, Int32, SpatialLab.RayInterval) DA7D97A6E8001816E275B2B7456DAFDA0EC43F3EED570128B1400D2FC79D7819
+stepper SpatialLab.CellRayStepper Void .ctor(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval, Int32, Int32, Int32) 4D8B9E6FB70D9A633C95617704CE515E2FF6ADEC9928128513B6BF26A04EE689
+stepper SpatialLab.CellRayStepper Void .ctor(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval, SpatialLab.RaySigns) F68F1DC0798392160FB80BFBE00FA9F779D28014904ADA4848F8ADC32B01675C
+stepper SpatialLab.CellRayStepper Void .ctor(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval) 35C7072B39F93EF7135571A20C4944A059236F888C9B7808ACD06E5B736F7A3A
+stepper Spatial.Next.CellRayStepper Boolean Clip(Spatial.Next.VoxelRay, Spatial.Next.GridBounds, Spatial.Next.RayInterval ByRef) C0289161A3CA4CB1DD37D03A05C3D1598A5960810FEE57DBCB7BDFF494750D7B
+stepper Spatial.Next.CellRayStepper Boolean ClipAxis(Int64, Int64, Double, Double, Double ByRef, Double ByRef) 757BF15A0E90E5CC233B879992DBF842E1A7FCBE99DAA59C99C7D13BB54176F3
+stepper Spatial.Next.CellRayStepper Boolean MoveNext(Spatial.Next.GridPoint ByRef, Spatial.Next.RayInterval ByRef) 607FE3FA6BC1BB35A8069EB50D424453D0406E00A50D37EF1DC2EBC795CE848A
+stepper Spatial.Next.CellRayStepper Double Exit(Int64, Int32, Int32, Double, Double) 78B52E732C6E3D35A5F27E79A9CEF355ACD8EA2716D4BB36A99896D1CAC00187
+stepper Spatial.Next.CellRayStepper Int64 Initial(Int64, Int64, Double, Double, Int32, Double) 6B8FE833EA81AEC27E240C46DCA9BC027D11AE24EFC26AED8C42C6182899DBAD
+stepper Spatial.Next.CellRayStepper Int64 Stationary(Double, Int32) 3CEC761500438C855DAB7D7D4FFF44C67F25F4DD48DCD038C74FE68AD80D1EB5
+stepper Spatial.Next.CellRayStepper Void .ctor(Spatial.Next.VoxelRay, Spatial.Next.GridBounds, Int32, Spatial.Next.RayInterval) 48E8BB412008E70E060D012C0D4B8B2E514A3BC2A4A05588BF20A97CA28BA9E4
