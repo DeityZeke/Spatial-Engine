@@ -1,0 +1,8 @@
+archive/current equal files 1283 including 95 after EOL normalization
+manufactured.csv identical 127 lines including headers if present. Exclusions (zero based) 25 26
+results.csv identical 133 lines including headers if present. Exclusions (zero based) 32
+planes.csv identical 12133 lines including headers if present. Exclusions (zero based)
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+regions.csv identical 9115 lines including headers if present. Exclusions (zero based)
+restricted.csv identical 11905 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency

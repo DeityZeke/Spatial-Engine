@@ -1,0 +1,19 @@
+PASS 1 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 2 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 4 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 8 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS T1 interleaved vs independent limiting
+PASS T2 interleaved vs independent limiting
+PASS pulse mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS contracts
