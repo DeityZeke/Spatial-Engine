@@ -10,6 +10,9 @@ static partial class Program
         {
             case "control": Test(); Compare(); break;
             case "run": Run(args[1],args[2]=="mixed"); break;
+            case "test": OperatorChecks(); break;
+            case "passive": Passive(args[1]); break;
+            case "timing": Timing(int.Parse(args[1]),args[2]); break;
             default: throw new ArgumentException();
         }
     }

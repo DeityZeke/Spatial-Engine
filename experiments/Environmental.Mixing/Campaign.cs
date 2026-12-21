@@ -131,7 +131,7 @@ static partial class Program
             catch(ArithmeticException e){stop=e.Message.Replace(',',' ');}
             double wall=GetElapsedTime(clock).TotalSeconds;
             summary.WriteLine($"{key},{s.Id},{model},{mode},{s.Dx},{s.Dz},{s.Dt},{s.Slope},{a.Time},{a.Steps},{a.Retries},{a.Peak},{a.PeakAt},{a.PeakX},{a.PeakZ},{a.Onset},{a.Reach},{a.AfterPeak},{a.AfterTime},{integral/a.Time},{a.PeakReturn},{a.KE},{a.Lower.Rise/a.Time},{a.Lower.Net/a.Time},{a.Upper.Rise/a.Time},{a.Upper.Net/a.Time},{a.Lower.NetHeat/a.Time},{a.Lower.NetAnomaly/a.Time},{a.Lower.GrossHeat/a.Time},{a.External*s.Width},{a.PeakHeatError},{a.PeakEnergyError},{a.MaxImpulseError},{a.WorstDiv},{a.WorstPressure},{a.MaxCfl},{wall},{stop},{peak?.Csv()}");
-            work.WriteLine(JsonSerializer.Serialize(new{key,a.Work,a.External,a.Lower,a.Upper,a.GrossWork,a.HeatError,a.EnergyError,a.Active,a.Logical,Frequency,a.PredictTicks,a.SolveTicks,a.CorrectTicks,a.BoundaryTicks,a.TransportTicks,a.SurfaceTicks,a.AuditTicks},Options));
+            work.WriteLine(JsonSerializer.Serialize(new{key,a.Work,a.External,a.Lower,a.Upper,a.GrossWork,a.InternalHeat,a.InternalMix,a.Diff600,a.Diff1200,a.ViscousTicks,a.ThermalTicks,a.RetryTicks,a.HeatError,a.EnergyError,a.Active,a.Logical,Frequency,a.PredictTicks,a.SolveTicks,a.CorrectTicks,a.BoundaryTicks,a.TransportTicks,a.SurfaceTicks,a.AuditTicks},Options));
             if(show&&stop=="")display.WriteLine(JsonSerializer.Serialize(new{key,s,model,a.X,a.Z,a.Peak,a.PeakAt,a.PeakZ,peak,frames},Options));
             Console.WriteLine($"{key} {wall:F3}s {stop}");
             summary.Flush();

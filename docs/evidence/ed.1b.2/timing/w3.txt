@@ -1,0 +1,2 @@
+DOTNET_GCHeapHardLimit=80000000
+worker 3 11.0.1 server=False Interactive limit=2147483648 frequency=10000000

@@ -12,10 +12,12 @@ struct Ledger
 {
     public double Advection,Forcing,Drag,Sponge,Projection,Diagnosis,HorizontalImpulse,VerticalImpulse;
     public double AdvX,AdvZ,ForceX,ForceZ,FrictionX,FrictionZ,ConstraintX,ConstraintZ;
-    public double Work=>Advection+Forcing+Drag+Sponge+Projection+Diagnosis;
-    public double Gross=>Abs(Advection)+Abs(Forcing)+Abs(Drag)+Abs(Sponge)+Abs(Projection)+Abs(Diagnosis);
+    public double Viscous,MixX,MixZ;
+    public double Work=>Viscous+Advection+Forcing+Drag+Sponge+Projection+Diagnosis;
+    public double Gross=>Abs(Viscous)+Abs(Advection)+Abs(Forcing)+Abs(Drag)+Abs(Sponge)+Abs(Projection)+Abs(Diagnosis);
     public void Add(Ledger t,double c)
     {
+        Viscous+=c*t.Viscous;MixX+=c*t.MixX;MixZ+=c*t.MixZ;
         Advection+=c*t.Advection;Forcing+=c*t.Forcing;Drag+=c*t.Drag;Sponge+=c*t.Sponge;
         Projection+=c*t.Projection;Diagnosis+=c*t.Diagnosis;
         HorizontalImpulse+=c*t.HorizontalImpulse;VerticalImpulse+=c*t.VerticalImpulse;
@@ -248,6 +250,8 @@ sealed partial class Slice
             {
                 l.HorizontalImpulse+=tu[i]-U[i];l.VerticalImpulse+=tw[i]-W[i];
                 ObserveFlux(i,dt);
+                if(tu[i]!=0)InternalHeat+=Abs(tu[i]*dt*Dz*Rho*Cp*T[tu[i]>0?i:i+Z]);
+                if(tw[i]!=0)InternalHeat+=Abs(tw[i]*dt*Dx*Rho*Cp*T[tw[i]>0?i:i+1]);
             }
             U[i]=tu[i];W[i]=tw[i];
             if(U[i]!=0)Move(T,delta,i,i+Z,U[i]*(dt/Dx));
@@ -291,8 +295,8 @@ sealed partial class Slice
         {
             EnergyError=KE-initialKE-Work.Work;
             PeakEnergyError=Max(PeakEnergyError,Abs(EnergyError));
-            MaxImpulseError=Max(MaxImpulseError,Max(Abs(Scale*su-initialU-Work.AdvX-Work.ForceX-Work.FrictionX-Work.ConstraintX),
-                Abs(Scale*sw-initialW-Work.AdvZ-Work.ForceZ-Work.FrictionZ-Work.ConstraintZ)));
+            MaxImpulseError=Max(MaxImpulseError,Max(Abs(Scale*su-initialU-Work.AdvX-Work.ForceX-Work.FrictionX-Work.MixX-Work.ConstraintX),
+                Abs(Scale*sw-initialW-Work.AdvZ-Work.ForceZ-Work.FrictionZ-Work.MixZ-Work.ConstraintZ)));
         }
         if(!(WorstDiv<=1e-8&&WorstPressure<=1e-8&&Abs(HeatError)<=.001+1e-8*GrossInput&&
             Abs(EnergyError)<=1e-6+1e-8*GrossWork))throw new ArithmeticException($"budget {WorstDiv} {WorstPressure} {HeatError} {EnergyError}");
@@ -305,15 +309,34 @@ sealed partial class Slice
         long t=Now();
         while(true)
         {
+            if(S.Mode!=0&&Weight(dt)>.85)
+            {
+                Retries++;dt/=2;if(dt<.25)throw new ArithmeticException("diffusion CFL");
+                RetryTicks+=Now()-t;t=Now();
+                continue;
+            }
             l=new();Predict(dt,ref l);
             long a=Now();PredictTicks+=a-t;
+            if(S.Mode is 2 or 3)
+            {
+                Diffuse(tu,Field.Horizontal,dt,ref l);
+                if(Vertical)Diffuse(tw,Field.Vertical,dt,ref l);
+                long mixed=Now();ViscousTicks+=mixed-a;a=mixed;
+            }
             Solve();long b=Now();SolveTicks+=b-a;
             Correct(dt,ref l);long c=Now();CorrectTicks+=c-b;
+            long trial=t;
             double cfl=Boundary(dt);t=Now();BoundaryTicks+=t-c;
             if(cfl<=.85){MaxCfl=Max(MaxCfl,cfl);break;}
+            RetryTicks+=t-trial;
             Retries++;dt/=2;if(dt<.25)throw new ArithmeticException("CFL");
         }
         Transport(dt,ref l);long end=Now();TransportTicks+=end-t;
+        if(S.Mode is 1 or 3)
+        {
+            Diffuse(T,Field.Thermal,dt,ref l);
+            long mixed=Now();ThermalTicks+=mixed-end;end=mixed;
+        }
         if(Trace){Work.Add(l,Scale);GrossWork+=l.Gross*Scale;}
         HeatSurface(dt);t=Now();SurfaceTicks+=t-end;
         Time+=dt;Steps++;Audit();AuditTicks+=Now()-t;
