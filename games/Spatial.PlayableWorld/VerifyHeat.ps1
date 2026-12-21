@@ -39,8 +39,9 @@ try{
         Invoke-SurveyCheck buildSurveyHeat walkthrough '--fixed-fps 60'
         Invoke-SurveyCheck buildSurveyHeatRestore walkthrough '--fixed-fps 60'
         $broken=(New-Item -ItemType Directory (Join-Path $dest 'broken')).FullName
-        Copy-Item -Path "$dest/walkthrough/exercise.bin*" -Destination $broken
-        Set-Content -LiteralPath "$broken/exercise.bin.air.json" -Value '{'
+        Get-ChildItem "$dest/walkthrough/exercise.bin*" | Where-Object Name -NotMatch 'inspection' | Copy-Item -Destination $broken
+        $newest=Get-ChildItem "$broken/exercise.bin.run?" | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+        Set-Content -LiteralPath $newest.FullName -Value '{'
         Invoke-SurveyCheck buildSurveyHeatDamaged broken '--headless --fixed-fps 60'
     }
     if($Timing -or $MeasureOnly){

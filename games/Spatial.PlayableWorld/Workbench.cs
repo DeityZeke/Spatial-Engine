@@ -17,15 +17,38 @@ internal sealed class Workbench
     readonly string path;
     public readonly Yard View;
     public SurveyMap? Map {get;private set;}
-    public WorkshopHeat? Heat=>Map?.Heat;
-    public long ConstructionSaveTicks;
+    public RoomChannel? Heat {get;private set;}
+    public EnvironmentRun? Run {get;private set;}
+    public WorldJournal? Journal {get;private set;}
+    public CourtyardVane? Vane {get;private set;}
+    IronStove? stove;
+    public long ConstructionSaveTicks,AdvanceTicks,SaveTicks;
     internal bool StoveTarget;
-    public void EnableMap(bool thermal=true)
+    void StartSite(bool heat,bool wind,bool restore)
     {
-        Map=new(World,path,!blocked);
-        if(!thermal)return;
-        var air=new WorkshopHeat(World,Map,new IronStove(root),path,!blocked);
-        if(!blocked&&(air.Recovery!=""||air.Issue!=""))Tell(air.Recovery!=""?air.Recovery:air.Issue,10);
+        var site=new SettlementSpace(World);
+        Map=new(site,path,restore,Journal?.CurrentPath);
+        if(!heat&&!wind)return;
+        Run=new(heat,wind,heat?RoomChannel.Check(World.Pieces.Values):default);
+        if(restore&&Journal?.Head is {} head)Run.Restore(head.Run);
+        if(wind)Vane??=new(root);
+        if(heat)
+        {
+            stove??=new(root);
+            Heat=new(site,Run);
+            stove.Show(Heat.Installed,Run.State.Lit,0);
+            if(Heat.Issue!="")Tell(Heat.Issue,10);
+        }
+        if(Journal?.Recovered==true&&!blocked)Tell("Recovered previous complete generation",10);
+    }
+    public void Advance(double seconds)
+    {
+        if(Run==null)return;
+        long before=Heat?.PublishTicks??0,start=GetTimestamp();
+        Run.Tick(seconds);
+        AdvanceTicks+=GetTimestamp()-start-((Heat?.PublishTicks??0)-before);
+        stove?.Show(Heat!.Installed,Run.State.Lit,seconds);
+        Vane?.Display(Run.SampleStation());
     }
     public readonly Joinery Tool=new();
     public Building World{get;private set;}
@@ -60,7 +83,7 @@ internal sealed class Workbench
     Status? lastStatus;
     int lastSlot=-1;
 
-    public Workbench(Node3D owner,Motor player,Camera3D cam,Landscape terrain,string file,bool demo)
+    public Workbench(Node3D owner,Motor player,Camera3D cam,Landscape terrain,string file,bool demo,bool register=false,bool heat=false,bool wind=false)
     {
         root=owner;motor=player;camera=cam;land=terrain;path=file;View=new(owner);
         owner.AddChild(hud);
@@ -86,13 +109,14 @@ internal sealed class Workbench
         World=new(land);
         try
         {
-            if(File.Exists(path))World=Building.Load(path,land,true);
+            if(heat||wind){Journal=new(path);World=Journal.Open(land,heat,wind)??Settlement.New(land);}
+            else if(File.Exists(path))World=Building.Load(path,land,true);
             else if(demo)World=Settlement.New(land);
         }
         catch(Exception ex) when(ex is IOException or InvalidDataException or UnauthorizedAccessException)
         {
             blocked=true;World=new(land);
-            try{World=Building.Load(path+".bak",land);}
+            try{if(Journal==null)World=Building.Load(path+".bak",land);}
             catch(Exception fail) when(fail is IOException or InvalidDataException or UnauthorizedAccessException){}
             Tell("Save unavailable · recovery view · F10 twice for new world",12);
             GD.PushWarning(ex.Message);
@@ -101,6 +125,7 @@ internal sealed class Workbench
         View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
         if(demo&&!blocked)Tell(World.Conflicts.Count==0?"B   Build    ·    Meadow beyond the east fence    ·    E   Use":
             $"Your builds kept   ·   {World.Conflicts.Count} settlement placements skipped   ·   See save folder",9);
+        if(register)StartSite(heat,wind,!blocked);
     }
     static void Style(Label l,int size,string color)
     {
@@ -136,11 +161,19 @@ internal sealed class Workbench
     {
         if(blocked){if(force)Tell("Original file protected · F10 twice to start fresh");return;}
         bool write=force||World.Dirty;
-        if(!write&&Map?.Dirty!=true&&Heat==null)return;
+        if(!write&&Map?.Dirty!=true&&Run==null)return;
         try
         {
-            if(write){long start=GetTimestamp();World.Save(path);ConstructionSaveTicks+=GetTimestamp()-start;}
-            Map?.Save(path,write);
+            if(Journal!=null)
+            {
+                long start=GetTimestamp(),prior=Journal.ConstructionTicks;
+                Journal.Commit(World,Run!,write);
+                long construction=Journal.ConstructionTicks-prior;
+                ConstructionSaveTicks+=construction;
+                SaveTicks+=GetTimestamp()-start-construction;
+            }
+            else if(write){long start=GetTimestamp();World.Save(path);ConstructionSaveTicks+=GetTimestamp()-start;}
+            Map?.Save(Journal?.CurrentPath??path,write);
             if(force)Tell(Map?.Dirty==true?"Construction saved · inspection save failed":"Saved   ·   "+World.Pieces.Count+" pieces");
         }
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){Tell("Save failed · "+e.Message,6);}
@@ -158,23 +191,30 @@ internal sealed class Workbench
         confirm=0;
         try
         {
-            if(!blocked){World.Save(path);Map?.Save(path,true);}
+            if(!blocked)
+            {
+                if(Journal!=null)Journal.Commit(World,Run!,World.Dirty);
+                else World.Save(path);
+                Map?.Save(Journal?.CurrentPath??path,true);
+            }
             var archive=path+"."+DateTime.UtcNow.Ticks;
-            if(File.Exists(path))File.Copy(path,archive);
+            if(Journal!=null)Journal.Archive(archive);
+            else if(File.Exists(path))File.Copy(path,archive);
             if(Map!=null&&File.Exists(path+".inspection.json"))
                 File.Copy(path+".inspection.json",archive+".inspection.json");
-            if(File.Exists(path+".air.json"))File.Copy(path+".air.json",archive+".air.json");
             var next=settlement?Settlement.New(land):new Building(land);
-            next.Save(path);
+            bool heat=Heat!=null,wind=Vane!=null;
+            if(Journal!=null)Journal.Commit(next,new(heat,wind,heat?RoomChannel.Check(next.Pieces.Values):default),true,true);
+            else next.Save(path);
             View.Clear();World=next;blocked=false;Tool.Origin=null;Target=0;previous=null;
             World.Refresh=View.Refresh;
             View.Refresh(new([],World.Pieces.Values.Select(m=>m.Data).ToArray()));
             if(Map!=null)
             {
-                var stove=Heat?.Stove;
-                Heat?.Detach();Map.Detach();Map=new(World,path,false);
-                _=new WorkshopHeat(World,Map,stove??new IronStove(root),path,false);
-                Map.Save(path,true);StoveTarget=false;
+                Heat?.Detach();Map.Detach();
+                StartSite(heat,wind,false);
+                if(Journal!=null){Run!.Restore(Journal.Head!.Run);Run.Edit(Run.State.Support);}
+                Map!.Save(Journal?.CurrentPath??path,true);StoveTarget=false;
             }
             if(settlement)motor.Place(Motor.Spawn);
             Tell(settlement?"Settlement restored · prior file archived":"Construction cleared · prior file archived");
@@ -218,8 +258,8 @@ internal sealed class Workbench
         {
             if(StoveTarget&&Heat is {Installed:true} heat&&!Flying)
             {
-                heat.Switch();lastRevision=-1;
-                Tell(heat.Lit?$"Stove lit   ·   {heat.Power/1000d:0.#} kW":"Stove extinguished");
+                heat.Run.Switch();lastRevision=-1;
+                Tell(heat.Run.State.Lit?$"Stove lit   ·   {heat.Run.State.Power/1000d:0.#} kW":"Stove extinguished");
                 return true;
             }
             if(Target!=0&&World.Pieces.TryGetValue(Target,out var m)&&m.Data.Leaf&&distance<=3.4f)
@@ -308,15 +348,15 @@ internal sealed class Workbench
         var chest=flight?ray.From:motor.Position+Up*1.33f;
         if(Target!=0&&!Clear(chest,point,Target))Target=0;
         StoveTarget=false;
-        if(!flight&&Heat is {Installed:true} air&&distance<=3.4f&&hit.Count>0&&hit["collider"].AsGodotObject()==air.Stove.Body)
+        if(!flight&&Heat is {Installed:true} air&&distance<=3.4f&&hit.Count>0&&hit["collider"].AsGodotObject()==stove!.Body)
         {
             sight.From=chest;sight.To=point+(point-chest).Normalized()*.02f;
             using var line=root.GetWorld3D().DirectSpaceState.IntersectRay(sight);
-            StoveTarget=line.Count>0&&line["collider"].AsGodotObject()==air.Stove.Body;
+            StoveTarget=line.Count>0&&line["collider"].AsGodotObject()==stove!.Body;
         }
         var target=Target!=0?World.Pieces[Target].Data:default;
         string use=target.Leaf&&distance<=3.4f?"E   "+(target.Open?"Close":"Open")+"   ·   ":"";
-        if(StoveTarget)use=Heat!.Lit?"E   Extinguish stove":"E   Light stove";
+        if(StoveTarget)use=Run!.State.Lit?"E   Extinguish stove":"E   Light stove";
         string Info()=>StoveTarget?use+"   ·   Foundry 01":Target!=0?$"{use}{Title(target.Kind)} #{Target}   {target.Stock}   {target.Life-target.Wear}/{target.Life}":"";
         if(!Active)
         {

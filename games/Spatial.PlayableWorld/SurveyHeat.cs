@@ -12,7 +12,9 @@ internal sealed partial class Survey
     readonly Label ribbon=new(),legend=new();
     readonly Control plot=new(){CustomMinimumSize=new(330,185)};
     readonly Color[] series=[new("75e0fc"),new("ffcc78"),new("ff8c94"),new("c3f287")];
-    WorkshopHeat Heat=>map.Heat!;
+    RoomChannel Heat=>bench.Heat!;
+    EnvironmentRun Run=>bench.Run!;
+    RunState Clock=>Run.State;
     internal int SectionMm=>Plane==1?Altitude:Section;
     internal void ShowHeat(bool on)
     {
@@ -29,6 +31,7 @@ internal sealed partial class Survey
         },()=>Thermal);
         ButtonIn(tools,"heatPage","›","Air controls",()=>Open(Drawer==11?-1:11),()=>Drawer is 11 or 12)
             .SizeFlagsHorizontal=Control.SizeFlags.ShrinkEnd;
+        tools.Visible=bench.Heat!=null;
         foreach(var field in new[]{ribbon,legend})
         {
             hud.AddChild(field);field.MouseFilter=Control.MouseFilterEnum.Ignore;
@@ -68,24 +71,31 @@ internal sealed partial class Survey
         LabelIn(page,"FOUNDRY 01    /    Power  kW",16,Dawn);
         r=Row(page);
         foreach(int kw in new[]{0,1,3,5,8,10})
-            ButtonIn(r,"kw"+kw,kw==0?"Off":kw.ToString(),"Set power · light with E",()=>Heat.SetPower(kw*1000),
-                ()=>map.Heat!=null&&(kw==0?!Heat.Lit:Heat.Power==kw*1000));
-        LabelIn(page,"THERMAL CLOCK    /    multiplier",16,Sea);
+            ButtonIn(r,"kw"+kw,kw==0?"Off":kw.ToString(),"Set power · light with E",()=>Run.SetPower(kw*1000),
+                ()=>bench.Heat!=null&&(kw==0?!Clock.Lit:Clock.Power==kw*1000));
+        LabelIn(page,"ENVIRONMENT    /    multiplier",16,Sea);
         r=Row(page);
         foreach(int x in new[]{1,5,10,30,60})
-            ButtonIn(r,"speed"+x,x+"×","Only advances thermal time",()=>Heat.Speed=x,()=>map.Heat?.Speed==x);
+            ButtonIn(r,"speed"+x,x+"×","Advance heat and wind together",()=>Run.Accelerate(x),()=>bench.Run?.State.Speed==x);
         r=Row(page);
-        ButtonIn(r,"airPause","Pause","Pause air only",()=>Heat.Paused=!Heat.Paused,()=>map.Heat?.Paused==true);
-        ButtonIn(r,"airRate","Step","Simulation interval",()=>Heat.StepMs=Heat.StepMs==100?200:100);
-        ButtonIn(r,"airPub","Publish","Observation interval",()=>Heat.PublishMs=Heat.PublishMs switch{200=>500,500=>1000,_=>200});
+        ButtonIn(r,"airPause","Pause","Pause heat and wind",()=>Run.Pause(!Clock.Paused),()=>bench.Run?.State.Paused==true);
+        ButtonIn(r,"airRate","Step","Simulation interval",()=>Run.Rates(Clock.StepMs==100?200:100,Clock.PublishMs));
+        ButtonIn(r,"airPub","Publish","Observation interval",()=>Run.Rates(Clock.StepMs,Clock.PublishMs switch{200=>500,500=>1000,_=>200}));
         sync.Add(()=>{
-            if(map.Heat==null)return;
-            Buttons["airRate"].Text=$"Step {1000/Heat.StepMs} Hz";
-            Buttons["airPub"].Text=$"Out {1000/Heat.PublishMs} Hz";
+            if(bench.Heat==null)return;
+            Buttons["airRate"].Text=$"Step {1000/Clock.StepMs} Hz";
+            Buttons["airPub"].Text=$"Out {1000/Clock.PublishMs} Hz";
         });
+        LabelIn(page,"FREE STREAM    /    Outside °C",16,Sea);
+        r=Row(page);
+        foreach(int temp in new[]{-5,10,30})
+            ButtonIn(r,"out"+temp,temp+"°","Set exterior reservoir",()=>
+                Run.Prescribe(Clock.Weather with{ExteriorK=temp+273.15}),()=>bench.Run?.State.Weather.ExteriorK==temp+273.15);
+        if(bench.Vane!=null)ButtonIn(r,"wind","Wind","Variable or steady westward",()=>
+            Run.Prescribe(Clock.Weather with{Variable=!Clock.Weather.Variable}),()=>Clock.Weather.Variable);
         ButtonIn(page,"history","History & measurements","Compare pinned temperatures",()=>Open(12));
-        ButtonIn(page,"resetAir","Reset air experiment","Cold start · clear thermal history only",()=>{
-            Heat.Reset();heldAir=null;foreach(var v in map.Readings.Values)v.AirCount=v.AirNext=0;
+        ButtonIn(page,"resetAir","Reset environment","Cold start · reset environment and clear thermal history",()=>{
+            Run.Reset();heldAir=null;foreach(var v in map.Readings.Values)v.AirCount=v.AirNext=0;
         });
         var history=pages[12];
         ButtonIn(history,"backAir","‹  Temperature","Back to settings",()=>Open(11));
@@ -148,16 +158,17 @@ internal sealed partial class Survey
 
     string ThermalInfo()
     {
-        var h=Heat;var a=h.Model.Published;
+        var h=Heat;var a=h.Published.Energy!.Value;
         string txt=Title("WORKSHOP    /    AIR  #"+h.Room.Value)+
             $"\nTwo layers   ·   split at {h.Split*.001:0.00} m"+
-            $"\nAmbient reference   10 °C\n{h.Speed}×   ·   {h.Now*.001:0.0} s   {(h.Paused?"PAUSED":"")}";
+            $"\nOutside {Clock.Weather.ExteriorK-273.15:0} °C   ·   {a.ReservoirJ/1e6:+0.00;-0.00;0} MJ\n{Clock.Speed}×   ·   {h.Now*.001:0.0} s   {(Clock.Paused?"PAUSED":"")}";
         if(h.Current is {} o)txt+=$"\nSource {o.Resource}   r{o.Revision}   ·   {h.Now-o.SourceMs} ms old"+
-            $"\nUpper   {a.UpperK-273.15:0.00} °C     Lower   {a.LowerK-273.15:0.00} °C";
-        if(h.Recovery!="")txt+="\n"+Ink(Dawn,h.Recovery);
+            $"\nUpper   {a.B-273.15:0.00} °C     Lower   {a.A-273.15:0.00} °C";
+        if(bench.Vane!=null)txt+="\n"+Ink(Sea,"Courtyard · free stream  "+(Clock.Weather.Variable?"variable":"steady"))+
+            "\n"+Run.SampleStation().Label;
         if(h.Issue!="")txt+="\n"+Ink(Dawn,h.Issue);
-        txt+="\n\n"+Ink(Dawn,"[b]FOUNDRY 01[/b]   ·   "+(h.Installed?h.Lit?"Burning":"Off":"Unavailable"))+
-            $"\n{h.Delivered*.001:0.#} kW now   ·   {h.Power*.001:0.#} kW set   ·   {a.SuppliedJ/1e6:0.00} MJ"+
+        txt+="\n\n"+Ink(Dawn,"[b]FOUNDRY 01[/b]   ·   "+(h.Installed?Clock.Lit?"Burning":"Off":"Unavailable"))+
+            $"\n{Run.Delivered*.001:0.#} kW now   ·   {Clock.Power*.001:0.#} kW set   ·   {a.SuppliedJ/1e6:0.00} MJ"+
             "\nAim near stove   ·   E to toggle\n\n"+BodyHeat();
         var point=Locked?Point:HitId==0?Aim:Face+Normal*.1f;
         txt+="\n\n"+Title(Locked?"LOCKED POINT":"AIM   /   "+(HitId==0?"FREE":"100 mm OUT"))+
@@ -170,15 +181,15 @@ internal sealed partial class Survey
 
     void ThermalHud(Vector2 size,bool build)
     {
-        ribbon.Visible=Thermal||Drawer is 11 or 12||Heat.Speed!=1||Heat.Paused;
+        ribbon.Visible=Thermal||Drawer is 11 or 12||Clock.Speed!=1||Clock.Paused;
         legend.Visible=Thermal&&!Minimal&&!build;
-        var h=Heat;var a=h.Model.Published;
-        ribbon.Text=$"AIR    {(h.Paused?"PAUSED":h.Speed+"×")}   ·   "+(h.Current==null?"Unavailable":
-            $"Low {a.LowerK-273.15:0.0}°   High {a.UpperK-273.15:0.0}°   ·   {h.Delivered*.001:0.#} kW");
+        var h=Heat;var a=h.Published.Energy!.Value;
+        ribbon.Text=$"AIR    {(Clock.Paused?"PAUSED":Clock.Speed+"×")}   ·   "+(h.Current==null?"Unavailable":
+            $"Low {a.A-273.15:0.0}°   High {a.B-273.15:0.0}°   ·   {Run.Delivered*.001:0.#} kW");
         ribbon.ResetSize();ribbon.Position=new((size.X-ribbon.Size.X)/2,build?103:26);
         if(legend.Visible)
         {
-            legend.Text=$"{HeatMin}°       {(.5*(HeatMin+HeatMax)):0.#}°        {HeatMax}°C    ·    Gaps excluded";
+            legend.Text=$"{HeatMin}°       {(.5*(HeatMin+HeatMax)):0.#}°        {HeatMax}°C    ·    {(a.A-273.15<HeatMin||a.B-273.15<HeatMin||a.A-273.15>HeatMax||a.B-273.15>HeatMax?"SATURATED":"Gaps excluded")}";
             legend.ResetSize();legend.Position=new((size.X-legend.Size.X)/2,size.Y-65);
             legend.QueueRedraw();
         }

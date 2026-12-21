@@ -293,8 +293,8 @@ internal sealed partial class Survey
             heldAir=null;Open(-1);map=bench.Map!;Area=3;Probe=0;Isolate=Locked=false;corner=chimney=null;Bore="";
             ClearExtras();comparison.Clear();listSignature="";painted.Clear();cut.Clear();Release();Dirty();
         }
-        if(!Active)return;
         time+=dt;
+        if(!Active)return;
         hud.Visible=!Hidden;
         bool changed=lastConstruction!=world.Revision||lastMap!=map.View.Revision;
         bool physicalChanged=ActionId!=Physical||inBuild!=bench.Active;
@@ -313,7 +313,7 @@ internal sealed partial class Survey
         if(Markers)
         {
             long version=map.MarkerVersion;
-            map.Observe(time,true);
+            map.Observe(time,bench.Heat);
             if(version!=map.MarkerVersion)MarkerChangedAt=GetTimestamp();
         }
         if(Thermal)heatMesh.Update(Heat,Heat.Acquire(out _),Plane,SectionMm,HeatMin,HeatMax,Alpha,Through,AirLayer);

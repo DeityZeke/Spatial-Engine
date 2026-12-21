@@ -34,7 +34,7 @@ internal sealed class FieldGuide
     public FieldGuide(Node owner,Tune tune,Action home,string testDirectory)
     {
         this.tune=tune;this.home=home;
-        file=testDirectory==""?"user://trail.cfg":testDirectory+"/trial.cfg";
+        file=testDirectory==""?"user://ed01-trail.cfg":testDirectory+"/trial.cfg";
         if(testDirectory=="")Load();
         owner.AddChild(layer);
         layer.AddChild(panel);layer.AddChild(stats);

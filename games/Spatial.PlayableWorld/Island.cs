@@ -9,9 +9,9 @@ public partial class Island : Node3D
     Survey? survey;
     Label? heatClock;
     int shownSpeed=-1;
-    void AirClock(WorkshopHeat heat)
+    void AirClock(RoomChannel heat)
     {
-        int value=survey?.Active==true&&!survey.Hidden||guide.Showing||desk.Open?1:heat.Paused?0:heat.Speed;
+        int value=survey?.Active==true&&!survey.Hidden||guide.Showing||desk.Open?1:heat.Run.State.Paused?0:heat.Run.State.Speed;
         if(value==shownSpeed)return;
         shownSpeed=value;
         if(value==1&&heatClock==null)return;
@@ -25,7 +25,7 @@ public partial class Island : Node3D
             layer.AddChild(heatClock);
         }
         heatClock.Visible=value!=1;
-        heatClock.Text=value==0?"THERMAL TIME   PAUSED":$"THERMAL TIME   {value}×";
+        heatClock.Text=value==0?"ENVIRONMENT   PAUSED":$"ENVIRONMENT   {value}×";
     }
     FieldGuide guide=null!;
     LightDesk desk=null!;
@@ -97,11 +97,13 @@ public partial class Island : Node3D
         }
         if(mode==""||BuildTest)
         {
-            string path=mode==""?ProjectSettings.GlobalizePath("user://windward.bin"):
+            string path=mode==""?ProjectSettings.GlobalizePath("user://windward-ed01.bin"):
                 Path.Combine(output,"exercise.bin");
             bool inspect=mode==""||mode.StartsWith("buildSurvey",StringComparison.Ordinal);
-            bench=new Workbench(this,motor,orbit.Camera,island,path,inspect||mode=="buildVillage");
-            if(inspect){bench.EnableMap(mode!="buildSurveyBaseline");survey=new(this,orbit.Camera,bench,motor);}
+            bool heat=inspect&&mode is not ("buildSurveyBaseline" or "buildSurveyWind");
+            bool wind=inspect&&mode is not ("buildSurveyBaseline" or "buildSurveyIsolated");
+            bench=new Workbench(this,motor,orbit.Camera,island,path,inspect||mode=="buildVillage",inspect,heat,wind);
+            if(inspect)survey=new(this,orbit.Camera,bench,motor);
             if(mode=="buildChecks")
             {
                 try{BuildChecks();GetTree().Quit();}
@@ -200,11 +202,8 @@ public partial class Island : Node3D
     }
     public override void _Process(double delta)
     {
-        if(bench?.Heat is {} heat)
-        {
-            if(!guide.Showing&&!desk.Open)heat.Tick(delta);
-            AirClock(heat);
-        }
+        if(!guide.Showing&&!desk.Open)bench?.Advance(delta);
+        if(bench?.Heat is {} heat)AirClock(heat);
         bool building=bench?.Active==true;
         if(survey?.Active==true)survey.Suspend(desk.Open||guide.Showing);
         if(survey?.Editing==true)return;

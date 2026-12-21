@@ -29,7 +29,7 @@ internal sealed class LightDesk
     {
         this.world=world;this.scout=scout;
         viewport=owner.GetViewport();
-        file=testDirectory==""?"user://atmosphere.cfg":testDirectory+"/lighting.cfg";
+        file=testDirectory==""?"user://ed01-atmosphere.cfg":testDirectory+"/lighting.cfg";
         var canvas=new CanvasLayer{Layer=2};owner.AddChild(canvas);canvas.AddChild(panel);
         panel.Visible=false;
         panel.SetAnchorsAndOffsetsPreset(LayoutPreset.RightWide);

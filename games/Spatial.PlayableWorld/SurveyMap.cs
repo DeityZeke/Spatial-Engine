@@ -47,25 +47,25 @@ internal sealed class Measurements
 
 internal sealed class SurveyMap
 {
-    internal static readonly Box MainBounds=new(-14000,180,-16000,-4000,4080,-4000);
-    internal WorkshopHeat? Heat;
-    internal Guid AirSave;
+    internal static readonly Box MainBounds=SettlementSpace.MainBounds;
     internal long SaveTicks;
+    readonly SettlementSpace site;
     readonly Building world;
     readonly string file;
-    internal VolumeRegistry Registry {get;private set;}=new();
-    internal VolumeView View=>Registry.Acquire();
-    internal readonly List<Designation> Areas=[];
+    internal VolumeRegistry Registry=>site.Registry;
+    internal VolumeView View=>site.View;
+    internal List<Designation> Areas=>site.Areas;
     internal readonly List<Marker> Probes=[];
     internal readonly Dictionary<int,Measurements> Readings=[];
-    readonly Dictionary<int,long> stamps=[];
-    long stamp;
     int nextProbe=1;
-    public bool Dirty {get;private set;}
+    public bool Dirty {get=>site.Dirty;private set=>site.Dirty=value;}
     public string Notice="";
     public string RecoveryWarning="";
-    public long Examined,Copied,MeasureTicks,MarkerVersion;
-    public long PublicationTicks,QueryTicks,Queries,SampleCount,RevisedAreas;
+    public long Examined=>site.Examined;
+    public long Copied=>site.Copied;
+    public long PublicationTicks=>site.PublicationTicks;
+    public long RevisedAreas=>site.RevisedAreas;
+    public long MeasureTicks,MarkerVersion,QueryTicks,Queries,SampleCount;
     public const int MaxProbes=256,MaxAreas=128;
     public static readonly string[] Palette=["68d9ff","ffb568","86e1bd","e897ca","a99dff","ffdc74","75aaff","d8ef8c"];
     public static Box PointBox(Vector3 p)
@@ -84,76 +84,14 @@ internal sealed class SurveyMap
     public static Vector3 Origin(GridPoint c)=>new(c.X*.5f,c.Y*.5f,c.Z*.5f);
     public static Aabb Bounds(Box b)=>new(new Vector3(b.X,b.Y,b.Z)*.001f,new Vector3(b.EndX-b.X,b.EndY-b.Y,b.EndZ-b.Z)*.001f);
 
-    public SurveyMap(Building building,string path,bool restore)
+    public SurveyMap(Building building,string path,bool restore):this(new SettlementSpace(building),path,restore){}
+    public SurveyMap(SettlementSpace space,string path,bool restore,string? construction=null)
     {
-        world=building;file=path+".inspection.json";
-        if(!restore||!TryLoad(path))
-        {
-            foreach(int id in world.Pieces.Keys)stamps[id]=++stamp;
-            Author();
-        }
-        world.Refresh+=Changed;
+        site=space;world=space.World;file=path+".inspection.json";
+        if(restore)TryLoad(construction??path);
     }
-    public void Detach()=>world.Refresh-=Changed;
-
-    void Author()
-    {
-        void Area(string name,Box box,int hue,bool visible=true)
-        {
-            var id=Registry.Register(1,box,References(box));
-            Areas.Add(new(id.Value,name,hue,visible));
-        }
-        Area("Island",new(-40000,-5000,-40000,40000,36000,40000),0,false);
-        Area("Settlement",new(-17000,-4000,-24000,25000,22000,16000),1,false);
-        Area("Workshop",new(-15000,-3180,-16000,-3000,7180,-4000),2);
-        Area("Main room",MainBounds,0);
-        Area("Cellar",new(-14000,-3000,-14000,-4000,0,-6000),4);
-        Area("Roof space",new(-14000,4080,-16000,-4000,6800,-4000),1);
-        Area("Workshop flue",new(-6440,180,-11440,-5560,7180,-10560),5);
-        Area("Cottage",new(2000,-360,-4000,6000,4300,0),3);
-        Area("Pump house",new(6000,0,-13000,14000,6300,-7000),6);
-        int top=world.Pieces.Values.FirstOrDefault(m=>m.Data.Kind==Part.TowerFoot&&m.Data.X==21000&&m.Data.Z==-20000)?.Data.Y
-            ??Mathf.RoundToInt(world.BaseY(Piece.At(Part.TowerFoot,new(21,0,-20)))*1000);
-        Area("Lighthouse",new(18200,top-4000,-22800,23800,top+15800,-17200),5);
-        Area("Courtyard",new(-12000,0,-5000,11500,3200,6000),7);
-        Registry.Publish();Dirty=true;
-    }
-
-    // Touching a face counts for contributors, never for point membership.
-    public static bool Meets(Member member,Box box,bool boundary=true)
-    {
-        var region=Bounds(box);
-        float tolerance=boundary?.0001f:-.0001f;
-        if(!region.Grow(tolerance).Intersects(member.Bounds))return false;
-        var body=new Solid(new(Basis.Identity,region.GetCenter()),region.Size);
-        foreach(var part in member.Parts)if(part.Overlaps(body,tolerance))return true;
-        return false;
-    }
-    GeometryRef[] References(Box bounds)=>world.Pieces.Values.Where(m=>Meets(m,bounds))
-        .Select(m=>new GeometryRef(m.Data.Id,stamps[m.Data.Id])).ToArray();
-
-    void Changed(Change edit)
-    {
-        Dirty=true; // wear also changes the construction file fingerprint
-        if(edit.Before.Length==1&&edit.After.Length==1&&
-            edit.Before[0] with{Wear=edit.After[0].Wear}==edit.After[0])return;
-        long start=Stopwatch.GetTimestamp();
-        var old=edit.Before.Select(p=>new Member(p)).ToArray();
-        foreach(var p in edit.Before)stamps.Remove(p.Id);
-        foreach(var p in edit.After)stamps[p.Id]=++stamp;
-        var removed=edit.Before.Select(p=>(long)p.Id).ToHashSet();
-        foreach(var v in View.Volumes)
-        {
-            if(!old.Any(m=>Meets(m,v.Bounds))&&!edit.After.Any(p=>Meets(world.Pieces[p.Id],v.Bounds)))continue;
-            Examined+=v.Geometry.Length;
-            var refs=v.Geometry.Where(r=>!removed.Contains(r.PieceId)).ToList();
-            foreach(var p in edit.After)if(Meets(world.Pieces[p.Id],v.Bounds))refs.Add(new(p.Id,stamps[p.Id]));
-            Copied+=refs.Count;
-            if(Registry.SetGeometry(v.Id,refs.ToArray()))RevisedAreas++;
-        }
-        Registry.Publish();
-        PublicationTicks+=Stopwatch.GetTimestamp()-start;
-    }
+    public void Detach()=>site.Detach();
+    public static bool Meets(Member member,Box box,bool boundary=true)=>SettlementSpace.Meets(member,box,boundary);
 
     public int Query(Vector3 p,Span<VolumeId> hits)
     {
@@ -192,11 +130,11 @@ internal sealed class SurveyMap
         }
         return new(time,cell,view.GetCell(cell),boxes,Query(p,[]),view.Revision,hit,pieces,world.Revision);
     }
-    public void Observe(double time,bool temperature=false)
+    public void Observe(double time,RoomChannel? heat=null)
     {
         long start=Stopwatch.GetTimestamp();
         Spatial.Observations.Status status=default;
-        var source=temperature?Heat?.Acquire(out status):null;
+        var source=heat?.Acquire(out status);
         foreach(var p in Probes)
         {
             var h=Readings[p.Id];
@@ -204,7 +142,7 @@ internal sealed class SurveyMap
             var next=Sample(p.Point,time,h);
             if(h.Count==0||next.State!=h.Last.State)MarkerVersion++;
             h.Record(next,p.Interval);
-            if(temperature&&Heat!=null)h.RecordAir(Heat.Sample(source,p.Point,time,status));
+            if(heat!=null)h.RecordAir(heat.Sample(source,p.Point,time,status));
         }
         MeasureTicks+=Stopwatch.GetTimestamp()-start;
     }
@@ -214,7 +152,7 @@ internal sealed class SurveyMap
     public int AddArea(Box b,string name)
     {
         if(!Valid(b)||Areas.Count>=MaxAreas)return -1;
-        var id=Registry.Register(2,b,References(b));
+        var id=Registry.Register(2,b,site.References(b));
         Areas.Add(new(id.Value,name,Areas.Count%Palette.Length,User:true));
         Registry.Publish();Dirty=true;return Areas.Count-1;
     }
@@ -223,7 +161,7 @@ internal sealed class SurveyMap
         if(!Valid(b)||!Areas[index].User)return;
         VolumeId id=new(Areas[index].Id);
         if(!Registry.SetBounds(id,b))return;
-        Registry.SetGeometry(id,References(b));
+        Registry.SetGeometry(id,site.References(b));
         Registry.Publish();Dirty=true;
     }
     public void DropArea(int index)
@@ -259,7 +197,7 @@ internal sealed class SurveyMap
     }
 
     sealed record Archive(int Format,string Construction,long WrittenUtc,int MillimetresPerMetre,
-        byte[] Registry,Designation[] Areas,Marker[] Probes,int NextProbe,long Stamp,Dictionary<int,long> Pieces) { public Guid AirSave {get;init;} }
+        byte[] Registry,Designation[] Areas,Marker[] Probes,int NextProbe,long Stamp,Dictionary<int,long> Pieces);
     static string Fingerprint(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
     static readonly JsonSerializerOptions options=new(){RespectRequiredConstructorParameters=true};
     bool TryLoad(string path)
@@ -287,20 +225,21 @@ internal sealed class SurveyMap
             foreach(var probe in a.Probes)
                 if(probe.Id<=0||probe.Id>=a.NextProbe||probe.Interval is <100 or >60000||
                     probe.Name.Length is 0 or >32||!Valid(probe.Point)||!Readings.TryAdd(probe.Id,new()))throw new InvalidDataException();
-            if(a.Areas[3].User||!view.TryGet(new(a.Areas[3].Id),out var room)||room.Bounds!=MainBounds)
-                throw new InvalidDataException("Workshop designation mismatch");
-            AirSave=a.AirSave;
-            stamp=a.Stamp;
+            foreach(var authored in View.Volumes)
+                if(!view.TryGet(authored.Id,out var item)||item.OwnerId!=1||item.Bounds!=authored.Bounds)
+                    throw new InvalidDataException("Authored support mismatch");
+            site.Stamp=a.Stamp;
             foreach(int id in world.Pieces.Keys)
-                stamps[id]=a.Pieces.TryGetValue(id,out var r)&&r>0&&r<=a.Stamp?r:++stamp;
-            foreach(var v in view.Volumes)Dirty|=loaded.SetGeometry(v.Id,References(v.Bounds));
+                site.Stamps[id]=a.Pieces.TryGetValue(id,out var r)&&r>0&&r<=a.Stamp?r:++site.Stamp;
+            Dirty=false;
+            foreach(var v in view.Volumes)Dirty|=loaded.SetGeometry(v.Id,site.References(v.Bounds));
             loaded.Publish();
-            Registry=loaded;Areas.AddRange(a.Areas);Probes.AddRange(a.Probes);nextProbe=a.NextProbe;
+            site.Registry=loaded;Areas.Clear();Areas.AddRange(a.Areas);Probes.AddRange(a.Probes);nextProbe=a.NextProbe;
             return true;
         }
         catch(Exception ex)
         {
-            Readings.Clear();stamps.Clear();stamp=0;
+            Readings.Clear();
             Notice=RecoveryWarning=ex.Message=="Construction time changed"?"Save time changed. Previous survey preserved. New survey history.":"Inspection save mismatch or damage. Previous survey preserved. New history.";
             GD.PushWarning(Notice+" "+ex.Message);
             return false;
@@ -309,13 +248,12 @@ internal sealed class SurveyMap
 
     public void Save(string path,bool constructionChanged)
     {
-        if(!Dirty&&!constructionChanged&&Heat==null)return;
+        if(!Dirty&&!constructionChanged)return;
         long started=Stopwatch.GetTimestamp();
         try
         {
-            if(Heat!=null)AirSave=Heat.Stage();
             var a=new Archive(1,Fingerprint(path),File.GetLastWriteTimeUtc(path).Ticks,1000,VolumeRegistry.Save(View),
-                Areas.ToArray(),Probes.ToArray(),nextProbe,stamp,stamps){AirSave=AirSave};
+                Areas.ToArray(),Probes.ToArray(),nextProbe,site.Stamp,site.Stamps);
             string temp=file+".tmp";
             File.WriteAllBytes(temp,JsonSerializer.SerializeToUtf8Bytes(a));
             if(File.Exists(file))

@@ -164,7 +164,7 @@ internal sealed partial class Survey
             $"\n[b]{Safe(tag.Name)}[/b]    #{tag.Id}    {(tag.Visible?"Visible":"Hidden")}"+
             $"\nStructure {v.StructuralRevision}   ·   Membership {v.MembershipRevision}"+
             $"\nSize   {PositionText(b.Size)}\n{v.Geometry.Length} contributors   ·   {overlaps} overlaps"+
-            $"\nChannels   {channels}    ·    {(v.Id==Heat.Room?"Workshop air":"No air binding")}"+
+            $"\nChannels   {channels}    ·    {(v.Id==bench.Heat?.Room?"Workshop air":"No air binding")}"+
             (Detail?"\n"+Dim("IDs  ")+ListIds(v.Geometry.Select(g=>(int)g.PieceId)):"");
     }
     string AirText(Marker p)
@@ -178,7 +178,7 @@ internal sealed partial class Survey
         if(a.Geometry!=Heat.Geometry||a.Lifetime!=Heat.Lifetime)
             return Dim("Changed · waiting");
         if(time-a.At>p.Interval*.001+.25)return Dim("Stale");
-        return a.Label+$"   {time-a.At:0.0}s";
+        return a.Label+$"   {a.SourceMs*.001:0.0}s · read {time-a.At:0.0}s ago";
     }
     string ReadingText(Marker p)
     {
@@ -194,7 +194,7 @@ internal sealed partial class Survey
         {
             if(PlacementMode!=Placement.Free)
                 text+=$"\nHit {(HitId>0?"#"+HitId:"terrain / prop")}   {PositionText(Face)}\nNormal   {Normal.X:0.00}   {Normal.Y:0.00}   {Normal.Z:0.00}";
-            text+="\n"+PointInfo(ProposedReading)+"\nAir   "+Heat.Read(Proposed,time).Label;
+            text+="\n"+PointInfo(ProposedReading)+"\nAir   "+(bench.Heat?.Read(Proposed,time).Label??"No provider");
         }
         if(map.Probes.Count>0)
         {
@@ -215,7 +215,7 @@ internal sealed partial class Survey
         foreach(var (name,y) in new[]{("Feet",.04f),("Knees",.48f),("Torso",player.Low?.76f:1.03f),("Eyes",player.Low?1.29f:1.64f)})
         {
             var r=map.Sample(player.Position+Vector3.Up*y,time);
-            text+=$"\n{name}  +{y:0.00} m   {r.State}   ·   {Heat.Read(player.Position+Vector3.Up*y,time).Label}";
+            text+=$"\n{name}  +{y:0.00} m   {r.State}   ·   {bench.Heat?.Read(player.Position+Vector3.Up*y,time).Label??"No provider"}";
         }
         return text;
     }

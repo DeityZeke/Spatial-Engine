@@ -1,7 +1,7 @@
 using Godot;
 using Spatial.Observations;
 using Spatial.Volumes;
-using SpatialLab.Thermal;
+using Dynamics.Energy;
 using static System.Diagnostics.Stopwatch;
 using Point=Spatial.Observations.Point;
 using Status=Spatial.Observations.Status;
@@ -53,10 +53,10 @@ internal sealed class AirSpace(IEnumerable<Solid> parts)
     }
 }
 
-internal sealed record AirField(AirState State,long Split,AirSpace Space):IField<double>
+internal sealed record AirField(HeatBalance State,long Split,AirSpace Space):IField<double>
 {
     public Reading<double> Read(Point p)=>!Space.Clear(p)?Reading<double>.Absent(Status.Unsupported):
-        new(p.Y<Split?State.LowerK:State.UpperK);
+        new(p.Y<Split?State.A:State.B);
 }
 
 internal readonly record struct AirSample(Status Status,double Celsius,bool Upper,long Revision,long SourceMs,
@@ -68,122 +68,77 @@ internal readonly record struct AirSample(Status Status,double Celsius,bool Uppe
         Status.Missing=>"No provider",Status.Expired=>"Stale",_=>Status.ToString()};
 }
 
-internal sealed partial class WorkshopHeat
+internal sealed class RoomChannel
 {
     public static readonly Quantity<double> Temperature=new(new(201),"Air temperature","K");
     public const long Resource=1001;
-    public const string Source="Foundry 01";
-    readonly Building world;
-    readonly SurveyMap map;
-    public readonly IronStove Stove;
+    readonly SettlementSpace site;
+    public readonly EnvironmentRun Run;
     public readonly VolumeId Room;
-    public readonly Spatial.Objects.Box Bounds;
+    public readonly Spatial.Objects.Box Bounds=SettlementSpace.MainBounds;
     public long Split=>(Bounds.Y+Bounds.EndY)/2;
-    public LayeredAir Model {get;private set;}
-    public Guid Lifetime {get;private set;}=Guid.NewGuid();
+    public Guid Lifetime=>Run.State.Lifetime;
+    public RunState Published {get;private set;}
     public Observation<double>? Current {get;private set;}
     Observation<double>? reader;
     AirSpace? space;
-    long geometry=-1;
-    public bool Installed {get;private set;}
-    public bool Lit {get;private set;}
-    public int Power {get;private set;}=8000;
-    public int Delivered=>Installed&&Lit?Power:0;
-    public int Speed=1,StepMs=100,PublishMs=200;
-    public bool Paused;
-    double pending;
-    public long Now=>Model.State.Milliseconds+(long)pending;
-    public string Issue="",Recovery="";
-    public long Builds,Pubs,Reads,Validations,Resolutions,AdvanceTicks,PublishTicks,SupportTicks,ValidationTicks,ReadTicks,SaveTicks,EditAt;
-    public long Geometry=>geometry;
+    public bool Installed=>Run.State.Support.Appliance;
+    public long Now=>Run.State.Milliseconds+(long)Run.State.Pending;
+    public string Issue="";
+    public long Builds,Pubs,Reads,Validations,Resolutions,PublishTicks,SupportTicks,ValidationTicks,ReadTicks,EditAt;
+    public long Geometry {get;private set;}=-1;
 
-    public WorkshopHeat(Building building,SurveyMap survey,IronStove stove,string path,bool restore)
+    public RoomChannel(SettlementSpace space,EnvironmentRun run)
     {
-        world=building;map=survey;Stove=stove;file=path+".air.json";
-        Room=new(map.Areas[3].Id);
-        if(!map.View.TryGet(Room,out var room)||map.Areas[3].User||room.Bounds!=SurveyMap.MainBounds)
-            throw new InvalidDataException("Missing workshop registration");
-        Bounds=room.Bounds;
-        Model=Initial();
-        bool paired=room.TryGetChannel(Temperature.Channel,out long key)&&key==Resource;
-        if(restore)Load(paired);
-        if(!paired){map.Registry.SetChannel(Room,Temperature.Channel,Resource);map.Registry.Publish();}
-        map.Heat=this;
-        world.Refresh+=Edited;
+        site=space;Run=run;Room=site.Room;
+        if(site.Registry.SetChannel(Room,Temperature.Channel,Resource))site.Registry.Publish();
+        site.World.Refresh+=Edited;
+        Run.Published+=Publish;
         Refresh();
     }
-
-    LayeredAir Initial()
-    {
-        double area=(Bounds.EndX-Bounds.X)*(Bounds.EndZ-Bounds.Z)*1e-6;
-        var c=new AirParameters(area*(Split-Bounds.Y)*.001,area*(Bounds.EndY-Split)*.001);
-        return new(c,new(c.AmbientK,c.AmbientK));
-    }
-    public void Detach(){world.Refresh-=Edited;Current=reader=null;map.Heat=null;}
-    public void Reset()
-    {
-        Model=Initial();Lifetime=Guid.NewGuid();pending=0;Lit=Paused=false;Speed=1;Power=8000;
-        StepMs=100;PublishMs=200;Publish();
-    }
+    public void Detach(){site.World.Refresh-=Edited;Run.Published-=Publish;Current=reader=null;}
     void Edited(Change change)=>Refresh();
+
+    // Eligibility for this authored volume only. Openings and editable infill
+    // affect exact point support, never the assumed heat-transfer coefficients.
+    internal static Support Check(IEnumerable<Member> members)
+    {
+        var anchors=new HashSet<(int,int)>();
+        bool floor=false,conflict=false;
+        foreach(var member in members)
+        {
+            var p=member.Data;
+            if(p.Kind==Part.UpperBay&&p.Y==2780)anchors.Add((p.X,p.Z));
+            if(p.Kind==Part.FloorTile&&p.Y==0&&p.X==-7000&&p.Z==-11000)floor=true;
+            conflict|=IronStove.Conflicts(member);
+        }
+        bool valid=anchors.Contains((-13000,-4000))&&anchors.Contains((-5000,-4000))&&
+            anchors.Contains((-13000,-16000))&&anchors.Contains((-5000,-16000));
+        return new(valid,valid&&floor&&!conflict);
+    }
     void Refresh()
     {
-        if(!map.View.TryGet(Room,out var room)||geometry==room.StructuralRevision)return;
+        if(!site.View.TryGet(Room,out var room)||Geometry==room.StructuralRevision)return;
         EditAt=GetTimestamp();
-        geometry=room.StructuralRevision;
-        var members=room.Geometry.Select(g=>world.Pieces[(int)g.PieceId]).ToArray();
-        var count=members.Count(m=>m.Data.Kind==Part.FloorTile&&m.Data.Y==0);
-        bool support=members.Any(m=>m.Data.Kind==Part.FloorTile&&m.Data.X==-7000&&m.Data.Y==0&&m.Data.Z==-11000);
-        bool shell=count>=12&&members.Count(m=>m.Data.Kind==Part.UpperBay)>=12;
-        Issue=!shell?"Workshop incomplete · model suspended":!support?"Restore floor at −7, −11 m":
-            members.Any(IronStove.Conflicts)?"Clear stove footprint at −7, −11 m":"";
-        Installed=Issue=="";
-        if(!Installed)Lit=false;
-        Stove.Show(Installed,Lit,0);
+        Geometry=room.StructuralRevision;
+        var members=room.Geometry.Select(g=>site.World.Pieces[(int)g.PieceId]).ToArray();
+        var support=Check(members);
+        Issue=!support.Valid?"Missing room anchors · heat suspended":!support.Appliance?
+            "Restore floor and clear stove at −7, −11 m":"";
         var parts=members.SelectMany(m=>m.Parts);
-        space=shell?new(Installed?parts.Concat(IronStove.Parts):parts):null;
+        space=support.Valid?new(support.Appliance?parts.Concat(IronStove.Parts):parts):null;
         Builds++;SupportTicks+=GetTimestamp()-EditAt;
-        Publish();
+        Run.Edit(support);
     }
     void Publish()
     {
         long start=GetTimestamp();
-        var snapshot=Model.Publish();
-        Current=space==null?null:new(map.View,Room,Temperature,Resource,Lifetime,Model.Revision,
-            snapshot.Milliseconds,new AirField(snapshot,Split,space));
+        Published=Run.State;
+        Current=space==null?null:new(site.View,Room,Temperature,Resource,Lifetime,++revision,
+            Published.Milliseconds,new AirField(Published.Energy!.Value,Split,space));
         Pubs++;PublishTicks+=GetTimestamp()-start;
     }
-    public void SetPower(int watts)
-    {
-        if(watts is <0 or >10000)throw new ArgumentOutOfRangeException();
-        if(watts>0)Power=watts;
-        else Lit=false;
-    }
-    public void Switch()
-    {
-        if(!Installed)return;
-        Lit=!Lit;
-        Stove.Show(true,Lit,0);
-    }
-    public void Tick(double seconds)
-    {
-        Stove.Show(Installed,Lit,seconds);
-        if(Paused||space==null)return;
-        pending+=seconds*Speed*1000;
-        long start=GetTimestamp();
-        while(pending+1e-8>=StepMs)
-        {
-            Model.Advance(StepMs,Delivered);
-            pending=Math.Max(0,pending-StepMs);
-            if(Model.State.Milliseconds-Model.Published.Milliseconds>=PublishMs)
-            {
-                AdvanceTicks+=GetTimestamp()-start;
-                Publish();
-                start=GetTimestamp();
-            }
-        }
-        AdvanceTicks+=GetTimestamp()-start;
-    }
+    long revision; // Per provider, independent of structural revision.
     public static Point Location(Vector3 v)
     {
         var b=SurveyMap.PointBox(v);
@@ -193,13 +148,13 @@ internal sealed partial class WorkshopHeat
     {
         long t=GetTimestamp();
         var latest=Current;
-        var view=map.View;
-        status=reader?.Check(view,latest,Temperature,Now,PublishMs+StepMs)??Status.Missing;
+        var view=site.View;
+        status=reader?.Check(view,latest,Temperature,Now,Run.State.PublishMs+Run.State.StepMs)??Status.Missing;
         if(status!=Status.Available)
         {
             Resolutions++;
             reader=latest;
-            status=reader?.Check(view,latest,Temperature,Now,PublishMs+StepMs)??Status.Missing;
+            status=reader?.Check(view,latest,Temperature,Now,Run.State.PublishMs+Run.State.StepMs)??Status.Missing;
         }
         Validations++;ValidationTicks+=GetTimestamp()-t;
         return status==Status.Available?reader:null;

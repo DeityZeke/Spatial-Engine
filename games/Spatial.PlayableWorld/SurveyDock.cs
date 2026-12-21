@@ -395,7 +395,7 @@ internal sealed partial class Survey
             if(map.RecoveryWarning!="")info+="\n"+Ink(Dawn,map.RecoveryWarning);
             card.Text=info;card.ResetSize();card.Position=new(size.X-442,build?26:97);
         }
-        if(map.Heat!=null)ThermalHud(size,build);
+        if(bench.Heat!=null)ThermalHud(size,build);
         watch.Visible=comparison.Count!=0;
         if(watch.Visible)
         {

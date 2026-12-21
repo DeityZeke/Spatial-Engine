@@ -19,6 +19,11 @@ public partial class Island
         b.Tell("",0);
         foreach(int f in Go(-9,3))yield return f;
         yield return 65;Snapshot("outside");
+        LookFrom(new(-7,2.1f,4.4f),new(-6.8f,2,.5f));yield return 25;Snapshot("vane");
+        Need(b.Vane!.Reading==h.Run.SampleStation(),"vane station");
+        Press(Key.I);Press(Key.F7);yield return 12;Tap(s.Buttons["heatPage"]);yield return 20;
+        Snapshot("station");
+        Press(Key.F7);Press(Key.I);if(orbit.Free)Press(Key.F4);yield return 8;
         foreach(var p in new Vector2[]{new(-9,0),new(-9,-5.15f),new(-8,-7)})
             foreach(int f in Go(p.X,p.Y))yield return f;
         foreach(int f in Aim(IronStove.Foot+Vector3.Up))yield return f;
@@ -30,12 +35,16 @@ public partial class Island
         Press(Key.I);Press(Key.F7);yield return 15;
         void Button(string id)=>Tap(s.Buttons[id]);
         Button("thermal");yield return 112;Snapshot("controls");
+        Button("wind");yield return 12;Button("out-5");yield return 24;
+        Need(h.Run.State.Weather==new Weather(268.15,false,43)&&b.Vane!.Reading==h.Run.SampleStation(),"changed weather");
+        Snapshot("winter");
+        Button("out10");yield return 10;
         Button("history");yield return 8;Button("retain");yield return 18;
         Button("backAir");yield return 8;Button("speed30");yield return 54;
         Button("dismiss");yield return 10;Press(Key.F7);Press(Key.I);
         if(pointer!=null)pointer.Visible=false;
         Press(Key.E);yield return 100;Snapshot("lit");
-        Need(h.Lit&&h.Model.State.SuppliedJ>0,"stove ignition");
+        Need(h.Run.State.Lit&&h.Run.State.Energy!.Value.SuppliedJ>0,"stove ignition");
         LookFrom(new(-7.95f,1.47f,-8.75f),new(-7,.97f,-11));yield return 110;Snapshot("stove");
         Press(Key.I);Press(Key.Key1);yield return 15;
         LookFrom(new(-8.9f,1.9f,-5.9f),new(-7.7f,1.6f,-12));
@@ -68,10 +77,10 @@ public partial class Island
         var panel=s.HitId;
         Need(panel>0,"wall selection");
         var saved=h.Current!;
-        var point=WorkshopHeat.Location(m.Probes[3].Point);
+        var point=RoomChannel.Location(m.Probes[3].Point);
         Accept(b.World.Remove(panel));yield return 88;Snapshot("removed");
         Need(saved.Read(point).Status==Status.Unsupported&&h.Current!.Read(point).Status==Status.Available&&
-            saved.Check(m.View,saved,WorkshopHeat.Temperature,h.Now,9999999)==Status.Incompatible,"old structure");
+            saved.Check(m.View,saved,RoomChannel.Temperature,h.Now,9999999)==Status.Incompatible,"old structure");
         Accept(b.World.History(true,motor.Position));yield return 61;Snapshot("repaired");
         Need(h.Current!.Read(point).Status==Status.Unsupported,"wall restored");
         Button("plot");yield return 20;
@@ -87,25 +96,26 @@ public partial class Island
         foreach(int f in Go(-9,-2))yield return f;
         yield return 30;Snapshot("away");
         Press(Key.I);
-        var start=h.Model.State;long reads=h.Reads;
+        var start=h.Run.State;long reads=h.Reads;
         foreach(int f in Go(-9,4))yield return f;
         yield return 120;
         foreach(int f in Go(-9,-5.15f))yield return f;
         foreach(int f in Go(-7,-8.7f))yield return f;
-        Need(h.Model.State.UpperK>start.UpperK&&h.Reads==reads,"unobserved evolution");
-        GD.Print($"AWAY start={start} end={h.Model.State} reads={h.Reads-reads}");
+        Need(h.Run.State.Energy!.Value.B>start.Energy!.Value.B&&h.Reads==reads,"unobserved evolution");
+        GD.Print($"AWAY start={start} end={h.Run.State} reads={h.Reads-reads}");
         foreach(int f in Aim(IronStove.Foot+Vector3.Up*.8f))yield return f;
         Press(Key.I);yield return 35;Snapshot("return");
         Press(Key.F7);yield return 10;Button("heatPage");yield return 14;
         Button("vision");yield return 126;Snapshot("warm");
+        Button("out-5");yield return 18;
         Button("dismiss");yield return 8;Press(Key.F7);if(pointer!=null)pointer.Visible=false;Press(Key.B);yield return 60;Snapshot("build");Press(Key.B);
         yield return 12;
         Need(b.StoveTarget,"returned to stove");
         Press(Key.E);yield return 20;
-        double hot=h.Model.State.UpperK;
+        double hot=h.Run.State.Energy!.Value.B;
         yield return 275;Snapshot("cool");
-        Need(!h.Lit&&h.Model.State.UpperK<hot,"cooling");
-        Press(Key.E);yield return 8;Need(h.Lit,"relit");b.Save(true);
-        GD.Print($"HEAT END {h.Model.State} {h.Lifetime} room={h.Room.Value} view={m.View.Revision}");
+        Need(!h.Run.State.Lit&&h.Run.State.Energy!.Value.B<hot,"cooling");
+        Press(Key.E);yield return 8;Need(h.Run.State.Lit,"relit");b.Save(true);
+        GD.Print($"HEAT END {h.Run.State} {h.Lifetime} room={h.Room.Value} view={m.View.Revision}");
     }
 }

@@ -138,11 +138,11 @@ internal sealed partial class Building
         return result;
     }
     const int Magic=0x42444E57;
-    public void Save(string path)
+    internal void MarkSaved()=>Dirty=false;
+    internal byte[] Encode()
     {
         if(Pieces.Count>100000||NextId>2000000000)throw new IOException("Construction save capacity exceeded");
-        string temp=path+".tmp";
-        using(var stream=new FileStream(temp,FileMode.Create,System.IO.FileAccess.Write,FileShare.None))
+        using var stream=new MemoryStream(16+23*Pieces.Count);
         {
             using var w=new BinaryWriter(stream);
             w.Write(Magic);w.Write(2);w.Write(NextId);w.Write(Pieces.Count);
@@ -152,7 +152,17 @@ internal sealed partial class Building
                 w.Write(p.Id);w.Write((byte)p.Kind);w.Write(p.X);w.Write(p.Y);w.Write(p.Z);
                 w.Write((ushort)p.Angle);w.Write((byte)p.Stock);w.Write((ushort)p.Wear);w.Write(p.Open);
             }
-            w.Flush();stream.Flush(true);
+            w.Flush();
+            return stream.ToArray();
+        }
+    }
+    public void Save(string path)
+    {
+        var data=Encode();
+        string temp=path+".tmp";
+        using(var stream=new FileStream(temp,FileMode.Create,System.IO.FileAccess.Write,FileShare.None))
+        {
+            stream.Write(data);stream.Flush(true);
         }
         if(File.Exists(path))File.Replace(temp,path,path+".bak");
         else File.Move(temp,path);

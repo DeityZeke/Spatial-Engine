@@ -34,7 +34,7 @@ internal sealed class ThermalSurface
         int i=Math.Min(5,(int)f);
         return palette[i].Lerp(palette[i+1],f-i);
     }
-    public void Update(WorkshopHeat heat,Observation<double>? obs,int plane,int mm,int min,int max,int opacity,bool through,int layer)
+    public void Update(RoomChannel heat,Observation<double>? obs,int plane,int mm,int min,int max,int opacity,bool through,int layer)
     {
         if(obs?.Field is not AirField field){Hide();return;}
         bool changed=previous!=(field.Space,plane,mm);
@@ -58,7 +58,7 @@ internal sealed class ThermalSurface
         }
         for(int i=0;i<2;i++)nodes[i].Visible=nodes[i].Mesh!=null&&(layer==0||layer==i+1);
     }
-    void Build(int index,WorkshopHeat h,Observation<double> obs,int plane,int mm)
+    void Build(int index,RoomChannel h,Observation<double> obs,int plane,int mm)
     {
         long t=GetTimestamp();
         var b=h.Bounds;
@@ -81,7 +81,7 @@ internal sealed class ThermalSurface
                     int right=Math.Min(a1,x+125);
                     Vector3 centre=V((x+right)/2,(j+end)/2);
                     bool air=!excluded[slot++];
-                    if(VerifyMask&&air!=(obs.Read(WorkshopHeat.Location(centre)).Status==Status.Available))
+                    if(VerifyMask&&air!=(obs.Read(RoomChannel.Location(centre)).Status==Status.Available))
                         throw new InvalidDataException($"Air mask mismatch {centre}");
                     if(air&&run==int.MinValue){run=x;samples[index]=centre;}
                     if(run==int.MinValue||air&&right!=a1)continue;
