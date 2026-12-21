@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><InvariantGlobalization>true</InvariantGlobalization></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Frozen/Mixing/Mixing.csproj" Aliases="mix"/>
+    <ProjectReference Include="Frozen/VerticalMomentum/VerticalMomentum.csproj" Aliases="vert"/>
+    <Compile Remove="Frozen/**/*.cs"/>
+    <ProjectReference Include="Frozen/Frozen.csproj" Aliases="frozen"/>
+    <ProjectReference Include="../Environmental.Dynamics.Tests/Dynamics.Tests.csproj;../Environmental.Dynamics.Next/Dynamics.Next.csproj"/>
+  </ItemGroup>
+</Project>

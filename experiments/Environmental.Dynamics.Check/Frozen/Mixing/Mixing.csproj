@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <HistoryRoot Condition="'$(HistoryRoot)'==''">$(MSBuildThisFileDirectory)../../../../artifacts/ed13a/frozen/experiments</HistoryRoot>
+    <V>$(HistoryRoot)/Environmental.VerticalMomentum</V>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Comparison"/>
+    <Compile Include="$(V)/Measurements.cs;$(V)/Pressure.cs;$(HistoryRoot)/Environmental.Mixing/Slice.cs;$(HistoryRoot)/Environmental.Mixing/Mixing.cs"/>
+  </ItemGroup>
+</Project>

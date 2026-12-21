@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ED.1B.3A · Before and after</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#142e31;font:15px/1.5 system-ui}
+header{background:#12373b;color:#ebf7ed;padding:28px 5vw 24px}small{letter-spacing:.16em;font-weight:700;color:#9cdfcb}
+h1{font-size:clamp(25px,4vw,40px);margin:8px 0;letter-spacing:-.04em}p{max-width:950px;margin:.5em 0}
+main{margin:20px 5vw}section{display:flex;flex-wrap:wrap;gap:14px}label{font-size:13px;font-weight:600}
+select{display:block;background:white;color:inherit;border:1px solid #b3c7c0;border-radius:6px;padding:9px;font:inherit;font-size:15px;margin:5px 0}
+div{overflow:auto;max-height:61vh;border:1px solid #ccdbd5;background:white;border-radius:8px;margin:14px 0}
+table{font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse;font-size:14px;width:100%}
+th,td{white-space:nowrap;padding:9px 12px;border-bottom:1px solid #ebeeeb}
+thead th{background:#e4eeea;position:sticky;top:0}th:first-child{text-align:left}
+tr:hover{background:#f0f7f5}td:last-child{text-align:left}
+.slower,.faster{font-weight:650}.slower{color:#a33218}.faster{color:#087357}
+a{color:#136766}footer{font-size:13px;padding-bottom:2em}
+</style>
+<header><small>SPATIALLAB &nbsp; / &nbsp; ED.1B.3A</small>
+<h1>Environmental Dynamics · Before and after</h1>
+<p>Compare a complete run, isolate a stage or inspect the storage and numerical counters. Three ordinary workers and a separate pinned runtime used matched physical inputs.</p></header>
+<main><section>
+<label>Compare<select id="pair"></select></label>
+<label>Metric<select id="metric"></select></label>
+<label>Focus on a workload<select id="job"></select></label></section>
+<p id="summary" aria-live="polite"></p>
+<div><table><thead><tr id="head"></tr></thead><tbody id="data"></tbody></table></div>
+<footer>
+<p>Values are medians of three ordinary worker medians. W1–W3 and pinned show individual percentage changes. Lower time or storage is cheaper. An empty percentage has no nonzero baseline. Zero may indicate an inactive measurement. Only Point → Mask compares two edit workflows.</p>
+<p>Slower and faster require agreement beyond 5% across all four workers. Mixed signs or unstable spreads are inconclusive. Trace rows include instrumentation. CellStepNs covers all active fields together. Stage counters can overlap.</p>
+<a href="pairs.csv">All paired changes</a> · <a href="medians.csv">Worker medians</a> · <a href="../../../ED.1B.3A-performance.md">Method and interpretation</a>
+</footer></main>
+<script>
+const rows=`@@DATA@@`.split(/\r?\n/).slice(1).map(x=>x.split(','));
+const get=id=>document.getElementById(id), pair=get('pair'), metric=get('metric'), job=get('job');
+const key=r=>r[1]+' → '+r[2];
+function fill(control,values,first){
+  control.replaceChildren(...Array.from(new Set([first,...values])).map(x=>new Option(x,x)));
+}
+fill(pair,rows.map(key),'Frozen → Mask');fill(metric,rows.map(r=>r[3]),'TotalMs');
+function updateJobs(){
+  const prior=job.value;fill(job,rows.filter(r=>key(r)==pair.value).map(r=>r[0]),'All workloads');
+  if([...job.options].some(x=>x.value==prior))job.value=prior;
+  draw();
+}
+function draw(){
+  const all=job.selectedIndex===0;
+  const items=rows.filter(r=>key(r)==pair.value&&(all?r[3]==metric.value:r[0]==job.value));
+  metric.disabled=!all;
+  get('summary').textContent=all?metric.value+' across '+items.length+' workloads. Choose a workload to inspect all metrics.':job.value+' · '+items.length+' metrics including disabled stages.';
+  get('head').innerHTML=[all?'Workload':'Metric',...pair.value.split(' → '),'Change','%','W1 %','W2 %','W3 %','Pinned %','Reading'].map(x=>'<th>'+x+'</th>').join('');
+  get('data').replaceChildren(...items.map(r=>{
+    const tr=document.createElement('tr'), title=document.createElement('th');title.textContent=all?r[0]:r[3];tr.append(title);
+    r.slice(4).forEach((x,i)=>{
+      const td=tr.insertCell();td.title=x;
+      td.textContent=i===8?x:x===''?'—':Number(x).toLocaleString('en-US',{maximumSignificantDigits:i<3?7:4});
+      if(i===8)td.className=x;
+    });return tr;
+  }));
+}
+pair.onchange=updateJobs;metric.onchange=job.onchange=draw;updateJobs();
+</script></html>

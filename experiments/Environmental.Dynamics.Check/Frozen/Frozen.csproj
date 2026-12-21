@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <HistoryRoot Condition="'$(HistoryRoot)'==''">$(MSBuildThisFileDirectory)../../../artifacts/ed13a/frozen/experiments</HistoryRoot>
+    <I>$(HistoryRoot)/Environmental.IslandFidelity</I>
+    <V>$(HistoryRoot)/Environmental.VerticalMomentum</V>
+    <T>$(HistoryRoot)/Environmental.Transport</T>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Mixing/**/*.cs;VerticalMomentum/**/*.cs"/>
+    <InternalsVisibleTo Include="Comparison"/>
+    <Compile Include="$(I)/Atmosphere.cs;$(I)/Physics.cs;$(I)/Stats.cs;$(I)/Observation.cs;$(I)/Terrain.cs;$(I)/Fingerprint.cs;$(HistoryRoot)/Environmental.Island/Lid.cs"/>
+    <Compile Include="$(T)/obj/Release/net11.0/Section.g.cs;$(T)/Flux.cs;$(V)/Measurements.cs;$(V)/Pressure.cs"/>
+  </ItemGroup>
+</Project>
