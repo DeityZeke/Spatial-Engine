@@ -2,7 +2,9 @@ param([string]$Destination='artifacts/ed13b/baseline',[switch]$ExistingVerifiedB
 $ErrorActionPreference='Stop'
 $base="$PSScriptRoot/../Environmental"
 if(!$ExistingVerifiedBase){
-    & "$base/Recover.ps1" -Destination $Destination -Verify
+    # The historical script changes location and process-wide ED variables.
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$base/Recover.ps1" -Destination $Destination -Verify
+    if($LASTEXITCODE){throw 'historical recovery'}
 }
 $root=(Resolve-Path -LiteralPath $Destination).Path
 foreach($row in Import-Csv "$base/files.csv"){
