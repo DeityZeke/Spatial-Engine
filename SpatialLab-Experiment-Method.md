@@ -1,5 +1,11 @@
 # How to test a design claim
 
+## Drift across rounds
+
+In [1D.3B.1](docs/Architecture-Review.1D.3B.1-performance.md) the last measured round was slower than the first in 120/126 ordinary workload and implementation series (median about +2.5%). The separate pinned group had 20/42 slower (median about −0.07%). Cause unknown. Across 1,008 corrected windows only four of 21 workloads passed every stability screen.
+
+Freeze and verify slot balance and pairwise precedence per worker. Preserve actual order, per-round results, paired differences and first-to-last changes separately for ordinary and pinned execution. Calibrate after all warmups, enforce minimum duration on every measured window and preserve invalid runs. If material trends persist, bound identical-binary checks and runtime or interference diagnostics separately. Avoid assigning drift to compilation or the candidate by default.
+
 Describe the physical scenario and requested observation independently of the candidate representation. Declare indexing, storage, simulation and sampling resolution and timing where relevant. Charge for discovery, preparation, reuse, translation, publication and retention as exercised. Separate observation from conservation and coupled constraints. [Design principle](SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence).
 
 Write down the claim, the comparison and the failure condition before implementing the experiment.

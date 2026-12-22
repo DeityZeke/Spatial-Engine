@@ -1,5 +1,7 @@
 # Environmental Dynamics
 
+**[Architecture Review.1D.3B.2](../docs/Architecture-Review.1D.3B.2.md)** · PrescribedVelocity and Axes in Dynamics.Motion, HeatPair and HeatBalance in Dynamics.Energy. Use the [public guide](../docs/ENVIRONMENTAL_DYNAMICS.md) and eng/Verify-Dynamics.ps1. Keep history and six grants intact. Separate public support from experiments. ED.1B.3C.3 must address the full-depletion example below. Keep changing movement, ED.Local.0, 3D feasibility and dry qualification in the [research queue](FUTURE_RESEARCH.md#foundation-sequence).
+
 **Accepted experimental 3C.2, bounded by [1D.3A](../docs/Architecture-Review.1D.3A-environmental.md).** Full 64² withdrawal at 1,024 m³ per cell fails T0 and T2 by one representable spacing (1.862645149×10⁻⁹ g) before commit. Unit cells pass. Keep strict gates. Before expanding inventory claims, compare represented local deltas, bounded regional reductions and independent high-precision controls through depletion, large reservoirs, tiny exchanges and restart. Pause capability expansion through independent foundation review.
 
 [ED.1B.3C.2](../docs/ED.1B.3C.2.md) resolves the 3C.1 depletion rejection on all four tested decimal populations. A physically empty trial could disagree with the starting aggregate by 3.18e−9 g. Keep the original gates, local authorization and strict interval contract. Compare serialized cells and transfers independently of recomputed mass totals. Follow the [foundation sequence](FUTURE_RESEARCH.md#foundation-sequence) before 3D capability composition.

@@ -1,6 +1,8 @@
 # Environmental implementation map
 
-**[1D.3B.1](../docs/Architecture-Review.1D.3B.1.md).** The spatial foundation has no environmental dependency. Next and compatibility Core compile the private stepper from src/Shared. Windward deployment still uses Next, Objects, Volumes, Observations and Dynamics. Use the [current bundle](../docs/SPATIAL_FOUNDATION.md) for new exports. The historical game timing export retains its original path. Dynamics public support remains deferred.
+**[1D.3B.2](../docs/Architecture-Review.1D.3B.2.md).** Use [four public numerical types](../docs/ENVIRONMENTAL_DYNAMICS.md). No mandatory spatial, host or scheduler dependency. Dynamics owns one implementation. Independent consumers own time, exchange policy and retained states. The experimental atmosphere, transport and inventory remain hidden. Windward still has friend access.
+
+**[1D.3B.1](../docs/Architecture-Review.1D.3B.1.md).** The spatial foundation has no environmental dependency. Next and compatibility Core compile the private stepper from src/Shared. Windward deployment still uses Next, Objects, Volumes, Observations and Dynamics. Use the [current bundle](../docs/SPATIAL_FOUNDATION.md) for new exports. The historical game timing export retains its original path. At that revision all Dynamics types were internal.
 
 **[1D.3A inspection](../docs/Architecture-Review.1D.3A-inventory.md).** Dynamics runs without spatial dependencies but exports zero named types. Windward consumes it by friend access. Next needs the shared stepper source at build time. [Recovery candidates](../docs/Architecture-Review.1D.3A-environmental.md) include shelter, material contacts, staged ventilation and guarded preparation. Keep historical controls independent. Proposed EF.4D work starts with ordered interval and restart tests before activation and grouping.
 

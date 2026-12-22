@@ -1,5 +1,7 @@
 # Design decisions
 
+**22 December 2026 · [1D.3B.2](../docs/Architecture-Review.1D.3B.2.md)**. Owner accepted 3B.1 with performance qualifications. Preserve global friend types privately, use a readonly prescribed-field handle and expose the existing Energy records and step operation with interval preflight. Keep one framework-only DLL and pin the member surface. Revisit separation of research only with deployment evidence. Preserve 7908e72 for deferred ESC and the [CDST sequence](FUTURE_RESEARCH.md#proposed-external-spatial-comparison-and-content-driven-compaction).
+
 **22 December 2026 · [1D.3B.1](../docs/Architecture-Review.1D.3B.1.md)**. Owner accepted 3A. Preserve one private stepper at src/Shared, two assembly-local types, existing identities and full verification. Document source closures as well as DLLs. Direct remains ordinary. Every shallow one- or two-root-high removal hits an envelope face. Require budget proof before changing envelope maintenance. [Corrected comparison](../docs/Architecture-Review.1D.3B.1-performance.md) leaves timing parity open.
 
 **21 December 2026 · [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md)**. Accept ED.1B.3C.2 for experimental use only. Preserve the failing 1,024 m³ depletion witness. Separate binary from source independence and dirty roots from actual publication work. The [destination](../docs/Architecture-Review.1D.3A-destination.md) and all retirement choices await independent review.

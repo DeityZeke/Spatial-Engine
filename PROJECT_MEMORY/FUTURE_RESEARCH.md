@@ -3,14 +3,41 @@
 
 The owner accepted [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md) and selective consolidation. [ED.1B.3C.2](../docs/ED.1B.3C.2.md) remains experimental with [precision and timing limits](ENVIRONMENTAL_DYNAMICS.md). Later work is subject to independent review and consumer requirements.
 
-1. [Architecture Review.1D.3B.1](../docs/Architecture-Review.1D.3B.1.md) · source independence and ordinary spatial foundation, ready for review. Stop here.
-2. Architecture Review.1D.3B.2 · narrow Dynamics public contracts for prescribed velocity and two-capacity thermal exchange.
+1. [Architecture Review.1D.3B.1](../docs/Architecture-Review.1D.3B.1.md) · source independence and ordinary spatial foundation, accepted with timing qualifications. Preserve 7908e72 as the first ordinary spatial comparison baseline.
+2. [Architecture Review.1D.3B.2](../docs/Architecture-Review.1D.3B.2.md) · current checkpoint. Prescribed velocity and two-capacity thermal exchange only. Stop for independent review.
 3. Architecture Review.1D.3B.3 · active workspace consolidation, compatibility separation, recovery manifests and qualified archival.
 4. Architecture Review.1D.3B.4 · structural scalability, shallow terrain, concentrated populations, streaming and retained history. Preserve the [publication fixtures](../docs/Architecture-Review.1D.3B.1-performance.md).
 5. Architecture Review.1D.3C · independent foundation acceptance and verification.
 6. ED.1B.3C.3 · numerical operating ranges and conservation architecture before general finite inventory promotion.
 7. ED.1B.3D · environmental capability composition and headless exchange.
-8. ED.1B.4A · three-dimensional pressure feasibility.
+8. ED.1B.3E · changing movement, reusable preparation and lifecycle.
+9. ED.1B.4A · three-dimensional pressure feasibility.
+10. ED.1B.4B · three-dimensional dry atmospheric qualification.
+
+ED.Local.0 preserves a parallel local geometry-responsive experiment with prescribed exterior. Environmental work may proceed alongside external spatial comparisons when boundaries and measurement schedules permit. Each later checkpoint requires explicit authorization.
+
+### Open qualification questions
+
+* [Timing drift](../SpatialLab-Experiment-Method.md#drift-across-rounds) affected 120/126 ordinary 3B.1 series (+2.5% median) versus 20/42 pinned (−0.07%). Investigate independently before attributing a cause.
+* In 3B.4 vary primary directory partition copying, shallow-world envelope reconstruction and Coarse summary rebuilding and retention independently. With 4,096 sparse roots the central removal copied 15 directory rows and caused zero envelope rescans in Direct, Clip and Coarse. Publication allocated 3,000 B, 3,000 B and 217,016 B respectively (72.3× Direct). The first root-presence change copies the summary dictionary. Include interior removals, sparse summaries, shallow terrain, concentrated and mixed residency, streaming and held observations.
+
+### Proposed external spatial comparison and content-driven compaction
+
+After 3C, [ESC.0–7](../docs/EXTERNAL_SPATIAL_COMPARISON.md) would qualify pinned native OpenVDB and NanoVDB, construction, acquisition, traversal, publication and streaming, applications, general fields and optional GPU execution, then architectural disposition. Measure matched operations and equivalent application guarantees separately. Keep the ordinary build independent.
+
+After the first applicable ESC baseline, reuse its geometry, traces, oracles and external controls for the [owner's CDST proposal](../docs/SPATIALLAB_CONTENT_DRIVEN_SPATIAL_COMPACTION_AND_TRAVERSAL.md). Start at the largest useful evidence and refine only where needed. Preserve one answer per owner and revision. Overlapping indexes confer no duplicate physical authority.
+
+| Proposed checkpoint | Question |
+|---|---|
+| CDST.0 | Qualify shared contracts, slab, crossing walls and tunnels, independent oracles, cost inventory and blocked lanes. |
+| CDST.1 | Compare A, an index over unchanged Next blocks, against N on W1 visibility, local controls, mutation and the R1.7D boundary. |
+| CDST.2 | Compare B disjoint and C overlapping exact cuboids with N, flat and indexed, authored and discovered, charging union and repair on W2 settlements and W3 destruction. |
+| CDST.3 | Test D bottom-up hierarchy on fixed leaves with independent arity and maintenance controls on W1, W2, W5 local consumers and W6 streaming. |
+| CDST.4 | Test E certified emptiness and ordered exceptions on W4 enclosed travel, including unavailable gaps and history. |
+| CDST.5 | Only if fixed winners vary, test F local adaptation on held-out W1–6 and matched external lifecycles. |
+| CDST.6 | Independently reproduce and decide per mechanism on default, optional, local, third-party, archive or reject. |
+
+Include discovery, construction, edit, temporary duplication, publication, retained history and fallback. Keep acceleration and lossless replacement separate. No ESC or CDST implementation authorized.
 
 Use the [capability map](../docs/ED.1B.3C.1-capabilities.md) and [engine goals](ENGINE_DIRECTION.md). Establish capabilities headlessly before corresponding Windward simulation expansion. Preserve the proposed signed aperture heat proof and separate movement reuse research. Windward is an independent active consumer excluded from general archival or retirement.
 Keep movement reuse under changing conditions and ED.Local.0 with a prescribed exterior as independent research. The [proposal](../docs/Architecture-Review.1D.3A-migration.md) does not authorize implementation.
