@@ -23,3 +23,17 @@
 Preserve the [ten-project solution](../eng/SpatialLab.Runtime.slnx). Wind, Flow, Thermal and Smoke require original Core. Flow also compiles Wind's HorizontalShelter.cs, without a binary Wind edge. Carrier is independent. Reference remains a research control on Core. See [assembly references](evidence/architecture.1d.3b.1/references.txt) and [compile lists](evidence/architecture.1d.3b.1/inputs.jsonl).
 
 Keep all assembly names, namespaces, enum values, persisted identities and existing client paths. Future naming changes need separate consumer, serialization and deployment review. No forced conversion, automatic universal adapter or retirement is authorized.
+
+## Environmental obligations
+
+Build SpatialLab.Runtime and run the [Compatibility and Full checks](WORKSPACE.md#verification). Keep current paths and the matching revision of shared sources, profiles, fixtures and independent client tests. Run the named examples and compare stored traces before replacing a mechanism. Recover frozen EF experiments through the [source index](../archive/README.md). That archive covers a historical subset of these inputs. It cannot substitute for maintaining today's clients.
+
+| Library | Purpose and consumers to preserve | Missing equivalent and retirement test |
+|---|---|---|
+| Spatial.Wind | Wind.Sample, Viewer and shelter controls use geometry-aware steering and prepared fields | Dynamics supplies prescribed inputs only. Match exposed, sealed and opening cases, sampling and preparation costs |
+| Spatial.Flow | Flow.Sample, Observations.Sample and the EF reference use hierarchical, factorized and locally active flow | Preserve inherited values, guarded reuse, invalidation, historical views and update cost in active and idle cases. Verify the linked shelter source |
+| Spatial.Thermal | Thermal.Sample, Scaling.Sample, Viewer and benchmark controls need geometry-dependent exchange | HeatPair covers two capacities. Require material, connectivity, refinement, regional edit and energy ledger parity for the rest |
+| Spatial.Smoke | Smoke.Sample and accumulation and ventilation controls need persistent distribution | No supported successor. Match replenishment, hatch discharge, ledger, obstacle and long-run retention tests |
+| Spatial.Carrier | Viewer and conservative transport controls and original EF bridge use shared face exchange | Preserve direction, finite supply, conservation, boundary and timestep checks without pulling in an atmospheric solver |
+
+Retire a component only after identifying and migrating every consumer, qualifying recovery and proving the named contracts, costs and failure behavior. Extract a useful operator into the appropriate owner when a current need or matched measurement justifies it. Preserve attribution, negative cases and differential tests. Keep historical dependency graphs out of current libraries.

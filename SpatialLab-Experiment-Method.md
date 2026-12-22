@@ -1,5 +1,11 @@
 # How to test a design claim
 
+## Experiment lifetime
+
+Record the question, living owner, candidate, independent controls, dependencies, acceptance and failure criteria, reproduction inputs and intended disposition before a substantial experiment. Prefer a bounded operator variant when independence permits. Compare valid historical outcomes and explain gaps.
+
+At close classify each implementation as promoted, active research, compatibility, permanent control, recoverable history or redundant generated output. Link evidence, adverse cases, owner and revisit trigger. Keep permanent gates in maintained tooling. Before retiring unique paths verify hashes and dependencies, independent clean replay including failures, rollback and a second recovery from the committed archive. Keep unqualified inputs live. Reuse proven operations with provenance and tests without restoring archived couplings.
+
 ## Drift across rounds
 
 In [1D.3B.1](docs/Architecture-Review.1D.3B.1-performance.md) the last measured round was slower than the first in 120/126 ordinary workload and implementation series (median about +2.5%). The separate pinned group had 20/42 slower (median about −0.07%). Cause unknown. Across 1,008 corrected windows only four of 21 workloads passed every stability screen.

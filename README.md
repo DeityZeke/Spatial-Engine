@@ -1,5 +1,7 @@
 # SpatialLab
 
+**[Start developing](docs/WORKSPACE.md)** · Open [SpatialLab.Current.slnx](eng/SpatialLab.Current.slnx) for the five libraries, examples and checks. [Export a standalone workspace](eng/Current.md) · [Inspect dependencies offline](docs/evidence/architecture.1d.3b.3/index.html) · [Recover historical implementations](archive/README.md) · [Research and evidence](docs/RESEARCH.md)
+
 **[Spatial Core quick start](docs/SPATIAL_FOUNDATION.md)** · Use `Spatial.Core.Next` for ordinary occupancy. Objects, Volumes and Observations are optional. [Compatibility register](docs/SPATIAL_COMPATIBILITY.md) · [Engine direction](PROJECT_MEMORY/ENGINE_DIRECTION.md)
 
 **[Environmental Dynamics quick start](docs/ENVIRONMENTAL_DYNAMICS.md)** · Sample prescribed velocity or advance two thermal capacities independently. [Offline demonstration](docs/evidence/architecture.1d.3b.2/index.html) · [Qualification](docs/Architecture-Review.1D.3B.2.md) · [Experimental capabilities](PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md)
@@ -18,14 +20,14 @@ Use [.NET SDK 11.0.101](global.json) from the repository root.
 dotnet build eng/SpatialLab.Foundation.slnx -c Release
 # Include independent environmental operations
 dotnet build eng/SpatialLab.Supported.slnx -c Release
-powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify-Dynamics.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1 -Selection Supported
 dotnet run -c Release --project examples/Spatial.Voxel.Sample
 dotnet run -c Release --project examples/Spatial.Panels.Sample
 ```
 
 [Export source](eng/Export-Spatial.ps1) · [Publication inspector](docs/evidence/architecture.1d.3b.1/index.html) · [Qualification report](docs/Architecture-Review.1D.3B.1.md)
 
-For the ten-library compatibility build use `dotnet build eng/SpatialLab.Runtime.slnx -c Release`. [Original occupancy quick start](docs/SpatialKernel-QuickStart.md). Run `powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1` for ordinary cross-generation verification. Add `-Full` for research controls, isolated binary clients and viewer verification.
+For the ten-library compatibility build use `dotnet build eng/SpatialLab.Runtime.slnx -c Release`. [Original occupancy quick start](docs/SpatialKernel-QuickStart.md). Run `powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1` for compatibility and cross-generation verification. Add `-Full` for research controls, isolated binary clients and viewer verification.
 
 ## Where to go
 
