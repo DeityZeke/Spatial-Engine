@@ -1,0 +1,135 @@
+Voxel-Project assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Voxel-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Voxel-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project assembly Spatial.Voxel.Sample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 10240
+Voxel-Project needs Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Voxel-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project needs System.Console, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Voxel-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Voxel-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll assembly Spatial.Voxel.Sample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 10240
+Voxel-Dll needs Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Voxel-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll needs System.Console, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Voxel-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Voxel-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap assembly Spatial.Voxel.Sample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 10240
+Voxel-Swap needs Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Voxel-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap needs System.Console, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Voxel-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Panels-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Panels-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project assembly Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 13824
+Panels-Project needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project assembly Spatial.Panels.Sample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 11264
+Panels-Project needs Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Console, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48640
+Panels-Project needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Project needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Project needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Project needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Project needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Panels-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Panels-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll assembly Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 13824
+Panels-Dll needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll assembly Spatial.Panels.Sample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 11264
+Panels-Dll needs Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Console, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48640
+Panels-Dll needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Dll needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Dll needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Dll needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Dll needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Panels-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Panels-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap assembly Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 13824
+Panels-Swap needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap assembly Spatial.Panels.Sample, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 11264
+Panels-Swap needs Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Console, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48640
+Panels-Swap needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Panels-Swap needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Swap needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Panels-Swap needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Panels-Swap needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a

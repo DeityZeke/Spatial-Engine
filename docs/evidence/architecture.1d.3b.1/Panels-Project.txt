@@ -1,0 +1,1 @@
+PASS offset 40 mm panels, overlapping volumes, one-way path, retained observation, 560 mm chimney

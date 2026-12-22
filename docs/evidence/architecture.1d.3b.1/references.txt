@@ -1,0 +1,160 @@
+Occupancy assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Occupancy needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Occupancy needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Occupancy needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Occupancy needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Occupancy needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Core assembly Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 372224
+Core needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Core needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Core needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Core needs System.Runtime.InteropServices, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Core needs System.Runtime.Numerics, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Core needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Core friend Spatial.Benchmarks
+Core friend Spatial.Tests
+Core friend Spatial.Viewer
+Objects assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Objects needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Objects needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Objects needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Objects needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Volumes needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48128
+Volumes needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Volumes needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Volumes needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Volumes needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Volumes needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Observations needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations assembly Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 13824
+Observations needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Observations needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Observations needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48640
+Observations needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Observations needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Observations needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Observations needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Observations needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Foundation needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Foundation needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Foundation needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation assembly Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 13824
+Foundation needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Foundation needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Foundation needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48640
+Foundation needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Foundation needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Foundation needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Foundation needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Foundation needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility assembly Spatial.Carrier, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 9728
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility assembly Spatial.Core.Next, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 44032
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility assembly Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 372224
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime.InteropServices, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime.Numerics, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility friend Spatial.Benchmarks
+Compatibility friend Spatial.Tests
+Compatibility friend Spatial.Viewer
+Compatibility assembly Spatial.Flow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 175616
+Compatibility needs Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Numerics.Vectors, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime.InteropServices, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility friend Spatial.Benchmarks
+Compatibility friend Spatial.Scaling.Sample
+Compatibility friend Spatial.Tests
+Compatibility friend Spatial.Viewer
+Compatibility assembly Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 8192
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility assembly Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 13824
+Compatibility needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility assembly Spatial.Smoke, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 82432
+Compatibility needs Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.IO.Compression, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Compatibility needs System.IO.Compression.Brotli, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+Compatibility needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility friend Activity.Bench
+Compatibility friend Spatial.Draft.Sample
+Compatibility friend Spatial.Smoke.Sample
+Compatibility friend Spatial.Viewer
+Compatibility assembly Spatial.Thermal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 113152
+Compatibility needs Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility friend Spatial.Benchmarks
+Compatibility friend Spatial.Scaling.Sample
+Compatibility friend Spatial.Viewer
+Compatibility assembly Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 48640
+Compatibility needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Collections.Immutable, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Threading, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility assembly Spatial.Wind, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 76800
+Compatibility needs Spatial.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Compatibility needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+Compatibility needs System.Numerics.Vectors, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Compatibility friend Spatial.Benchmarks
