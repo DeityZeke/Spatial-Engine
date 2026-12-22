@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Spatial.Core.Next" HintPath="$(Library)/Spatial.Core.Next.dll" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+stepper SpatialLab.CellRayStepper Boolean Clip(SpatialLab.VoxelRay, SpatialLab.GridBounds, SpatialLab.RayInterval ByRef) 68C388F19041B4A5B61D33E8A77703B7E38B1A6429D6416CF6F19FAE6CAE15B4
+stepper SpatialLab.CellRayStepper Boolean ClipAxis(Int64, Int64, Double, Double, Double ByRef, Double ByRef) 757BF15A0E90E5CC233B879992DBF842E1A7FCBE99DAA59C99C7D13BB54176F3
+stepper SpatialLab.CellRayStepper Boolean MoveNext(SpatialLab.GridPoint ByRef, SpatialLab.RayInterval ByRef) 9A1705F4B541456CAD1B597B323CD2E9D65C13743C151D494377CF9824794AA3
+stepper SpatialLab.CellRayStepper Double Exit(Int64, Int32, Int32, Double, Double) 78B52E732C6E3D35A5F27E79A9CEF355ACD8EA2716D4BB36A99896D1CAC00187
+stepper SpatialLab.CellRayStepper Int64 Initial(Int64, Int64, Double, Double, Int32, Double) 19024091EA1254FAD4717828DC9E78156EC13E034B891A65B331A160B4921556
+stepper SpatialLab.CellRayStepper Int64 Stationary(Double, Int32) 3CEC761500438C855DAB7D7D4FFF44C67F25F4DD48DCD038C74FE68AD80D1EB5
+stepper SpatialLab.CellRayStepper SpatialLab.CellRayStepper AlongAxis(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval, SpatialLab.RaySigns) E9FC9A6DAF93365CE5714841C24D5405C11F59FED775AC2807568D852FFDFBE8
+stepper SpatialLab.CellRayStepper System.ValueTuple`2[System.Int64,System.Double] BeginAxis(Int64, Int64, Double, Double, Int32, Int32, SpatialLab.RayInterval) DA7D97A6E8001816E275B2B7456DAFDA0EC43F3EED570128B1400D2FC79D7819
+stepper SpatialLab.CellRayStepper Void .ctor(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval, Int32, Int32, Int32) 4D8B9E6FB70D9A633C95617704CE515E2FF6ADEC9928128513B6BF26A04EE689
+stepper SpatialLab.CellRayStepper Void .ctor(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval, SpatialLab.RaySigns) F68F1DC0798392160FB80BFBE00FA9F779D28014904ADA4848F8ADC32B01675C
+stepper SpatialLab.CellRayStepper Void .ctor(SpatialLab.VoxelRay, SpatialLab.GridBounds, Int32, SpatialLab.RayInterval) 35C7072B39F93EF7135571A20C4944A059236F888C9B7808ACD06E5B736F7A3A
+stepper Spatial.Next.CellRayStepper Boolean Clip(Spatial.Next.VoxelRay, Spatial.Next.GridBounds, Spatial.Next.RayInterval ByRef) C0289161A3CA4CB1DD37D03A05C3D1598A5960810FEE57DBCB7BDFF494750D7B
+stepper Spatial.Next.CellRayStepper Boolean ClipAxis(Int64, Int64, Double, Double, Double ByRef, Double ByRef) 757BF15A0E90E5CC233B879992DBF842E1A7FCBE99DAA59C99C7D13BB54176F3
+stepper Spatial.Next.CellRayStepper Boolean MoveNext(Spatial.Next.GridPoint ByRef, Spatial.Next.RayInterval ByRef) 607FE3FA6BC1BB35A8069EB50D424453D0406E00A50D37EF1DC2EBC795CE848A
+stepper Spatial.Next.CellRayStepper Double Exit(Int64, Int32, Int32, Double, Double) 78B52E732C6E3D35A5F27E79A9CEF355ACD8EA2716D4BB36A99896D1CAC00187
+stepper Spatial.Next.CellRayStepper Int64 Initial(Int64, Int64, Double, Double, Int32, Double) 6B8FE833EA81AEC27E240C46DCA9BC027D11AE24EFC26AED8C42C6182899DBAD
+stepper Spatial.Next.CellRayStepper Int64 Stationary(Double, Int32) 3CEC761500438C855DAB7D7D4FFF44C67F25F4DD48DCD038C74FE68AD80D1EB5
+stepper Spatial.Next.CellRayStepper Void .ctor(Spatial.Next.VoxelRay, Spatial.Next.GridBounds, Int32, Spatial.Next.RayInterval) 48E8BB412008E70E060D012C0D4B8B2E514A3BC2A4A05588BF20A97CA28BA9E4
