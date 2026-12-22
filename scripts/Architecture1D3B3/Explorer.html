@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpatialLab · Workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f4ee;color:#18352d;font:16px/1.5 system-ui;max-width:1180px;padding:3vw}h1,h2,p{margin:0 0 .6rem}h1{letter-spacing:-.04em;font-size:clamp(30px,5vw,52px)}h2{font-size:21px}h3{font-size:15px;margin:14px 0 4px}
+small,code{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}header{border-top:5px solid #14664e;padding-top:12px}a{color:#006052;text-underline-offset:3px}nav{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 22px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #b6c8ba;padding:8px;cursor:pointer;border-radius:5px;max-width:100%}button:hover{background:#dcece4}button[aria-pressed=true]{background:#13533f;color:white}section{display:grid;grid-template-columns:36% 1fr;border:1px solid #ccd6cc;background:white;margin:12px 0}
+aside{background:#edf2ec;padding:10px;min-width:0}article{padding:22px;overflow-wrap:anywhere}#list{overflow:auto;height:420px;margin-top:5px}#list button{width:100%;text-align:left;border:0;margin:1px 0;overflow-wrap:anywhere}article button{padding:3px 7px;font-size:14px;margin:2px;overflow-wrap:anywhere}
+summary{font-weight:650;cursor:pointer;padding:10px 0}details{border-bottom:1px solid #bbc9be;overflow:auto;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:5px;text-align:right;border-top:1px solid #dce3de}td:first-child,th:first-child{text-align:left}#bar{display:flex;gap:8px;flex-wrap:wrap}#search{flex:1;min-width:160px}#path{display:block;margin-bottom:10px}article p{font-size:15px}#title{color:#14664e}a:focus,button:focus{outline:2px solid #ae7112}
+@media(max-width:690px){section{display:block}#list{height:175px}article{padding:12px}}
+</style>
+<header><small>SPATIALLAB &nbsp; / &nbsp; ARCHITECTURE REVIEW 1D.3B.3</small>
+<h1>Workspace inspector</h1>
+<p>104 → 91 projects · 13 Foundation hosts recovered independently · 5 supported libraries</p>
+<nav><a href="../../WORKSPACE.md">Build guide</a><a href="../../Architecture-Review.1D.3B.3.md">Decision report</a><a href="../../SPATIAL_COMPATIBILITY.md">Compatibility</a><a href="../../../archive/README.md">Recovery</a><a href="../../../PROJECT_MEMORY/FUTURE_RESEARCH.md">Roadmap</a></nav></header>
+<div id="bar"><select id="lane" aria-label="Revision"><option value="post">After · 852cff7</option><option value="pre">Before · af6ce69</option></select><select id="group" aria-label="Role"></select><input id="search" type="search" placeholder="Find by path or assembly" aria-label="Find by path or assembly"></div>
+<section><aside><small id="total" aria-live="polite"></small><div id="list"></div></aside>
+<article><small id="role"></small><h2 id="title"></h2><code id="path"></code><div id="body"></div></article></section>
+<details open><summary>Deploy and verify</summary>
+<p>Choose Occupancy (44,032 B), Objects (8,192 B), Volumes with Objects (56,320 B), Observations with both (70,656 B), Foundation (114,688 B), Dynamics (113,664 B) or Supported (228,352 B). Totals cover Release library DLLs. Compatibility includes ten libraries (944,640 B).</p>
+<p><code>dotnet build eng/SpatialLab.Current.slnx -c Release</code><br><code>powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify.ps1 -Selection Supported</code></p>
+<p>Other selections include Spatial, Research, Compatibility, Archive and Complete. <a href="../../../eng/Current.md">Examples</a> · <a href="../../ENVIRONMENTAL_DYNAMICS.md">Public numerical contract</a> · <a href="../architecture.1d.3b.2/index.html">Velocity and heat demo</a></p></details>
+<details><summary>Tracked bytes by role</summary><table><thead><tr><th>Path group</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody id="storage"></tbody></table><p>Implementation snapshots before report additions. Includes evidence. Role filters above separate individual controls within broader storage groups.</p></details>
+<details><summary>Recovery and remaining work</summary><p>Select Before and Archived to inspect the retired source graph. Both clean replays passed. Use <code>archive/Foundation/Recover.ps1 -Destination artifacts/ef-history</code> with the retained evidence. <a href="../../../archive/Foundation/README.md">Witnesses and rollback</a> · <a href="../../../archive/Environmental.3A/README.md">Atmospheric controls</a></p>
+<p>Preserve large-domain and inherited Core semantics, unresolved timing differences, depletion precision and private atmospheric limitations. Next review proposals cover spatial publication scaling and numerical operating ranges. <a href="../../EXTERNAL_SPATIAL_COMPARISON.md">External comparisons</a> precede applicable <a href="../../SPATIALLAB_CONTENT_DRIVEN_SPATIAL_COMPACTION_AND_TRAVERSAL.md">CDST</a> claims.</p></details>
+<script>
+const {rows,counts}=/*INVENTORY*/;
+const el=id=>document.getElementById(id),lane=el('lane'),group=el('group'),query=el('search');
+const lookup=new Map(rows.map(r=>[r.id,r])),active=new Set(counts['post-ids']);
+const notes={
+'Engine':'Next handles ordinary occupancy. Optional spatial contracts can be deployed separately. Dynamics supports prescribed movement and two-capacity heat. Its remaining numerical operators are experimental.',
+'Examples and tests':'Current development and verification. Next.Sample uses a built DLL. The API inspector moved into eng.',
+'Experimental':'Research on transport, inventory, atmosphere and observation independence. Preserve independent historical checks. No additional public numerical API.',
+'Compatibility':'Original Core and environmental capabilities remain required for lattice, regional, geometry or transport behavior. Require matched consumer and history proofs before retirement.',
+'Controls and tools':'Retain comparison clients, research tooling and full verification inputs pending individual review and reproducible isolation.',
+'Application':'Independent game and replay. Preserve paths, grants and application ownership.',
+'Archived':'EF.0–3C research. Restore all linked projects from the verified Foundation unit. Keep the original measurements and negative results.'};
+function role(r){
+ const p=r.id;
+ if(p.includes('/Inspect/'))return 'Examples and tests';
+ if(!active.has(p))return 'Archived';
+ if(/^(src\/Spatial\.(Core\.Next|Objects|Volumes|Observations)\/|experiments\/Environmental\.Dynamics\/)/.test(p))return 'Engine';
+ if(/^(games\/|tests\/Windward)/.test(p))return 'Application';
+ if(/^(examples\/(Dynamics\.|Next\.|Spatial\.(Panels|Voxel|Volumes))|tests\/(Next\.|Dynamics\.Public))/.test(p))return 'Examples and tests';
+ if(p.includes('/Environmental.Dynamics')&&!p.includes('/Frozen/'))return 'Experimental';
+ if(/^(src\/Spatial\.(Core|Wind|Flow|Thermal|Smoke|Carrier)\/|examples\/Spatial\.|tools\/Spatial.Viewer|tests\/Spatial.Tests)/.test(p))return 'Compatibility';
+ return 'Controls and tools';
+}
+for(const name of ['All roles',...Object.keys(notes)])group.add(new Option(name,name));
+let current,selected;
+function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+function show(r){
+ selected=r?.id;
+ for(const b of el('list').children)b.setAttribute('aria-pressed',b.dataset.id===selected);
+ el('title').textContent=r?.name||'No matching projects';el('path').textContent=selected||'';el('role').textContent=r?role(r):'';
+ const box=el('body');box.replaceChildren();
+ if(!r){add(box,'p','Clear the filter or choose Before to inspect archived hosts.');return}
+ add(box,'p',notes[role(r)]);
+ const graph=new Set();function visit(p){for(const id of p.refs)if(!graph.has(id)){graph.add(id);visit(lookup.get(id))}}visit(r);
+ add(box,'small',r.inputs+' compilation inputs · '+r.linked+' linked · '+graph.size+' reachable projects');
+ function chips(label,ids){
+   add(box,'h3',label+' · '+ids.length);
+   for(const id of ids){const item=lookup.get(id),b=add(box,'button',item.name);b.title=id;b.onclick=()=>{query.value='';group.selectedIndex=0;render(id);el('list').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest'})}}
+ }
+ chips('References',r.refs);chips('Used directly by',current.filter(p=>p.refs.includes(r.id)).map(p=>p.id));
+ for(const [label,list] of [['Binary inputs',r.dll],['Packages',r.packages],['Friend grants',r.friends]])if(list.length){add(box,'h3',label);add(box,'p',list.join(' · '))}
+ if(active.has(r.id)){const a=add(box,'a','Open project file');a.href='../../../'+r.id}
+}
+function render(id){
+ current=counts[lane.value+'-ids'].map(k=>lookup.get(k));
+ const list=el('list');list.replaceChildren();
+ const result=current.filter(r=>(!group.selectedIndex||role(r)===group.value)&&(r.id+' '+r.name).toLowerCase().includes(query.value.toLowerCase().trim()));
+ el('total').textContent=result.length+' of '+current.length+' projects';
+ for(const r of result){const b=add(list,'button',r.name);b.title=b.dataset.id=r.id;b.onclick=()=>show(r)}
+ show(result.find(r=>r.id===id)||result[0]);
+}
+for(const c of counts.post){
+ const row=add(el('storage'),'tr',''),n=+c.bytes,old=+counts.pre.find(p=>p.category===c.category).bytes;
+ add(row,'td',c.category);for(const v of [old,n,n-old])add(row,'td',v.toLocaleString('en-US'));
+}
+lane.onchange=group.onchange=query.oninput=()=>render();
+if(location.search==='?check'){
+ for(const rev of ['pre','post']){
+   lane.value=rev;render();if(current.length!==(rev==='pre'?104:91))throw Error(rev);
+   for(const r of current)show(r);
+   group.value='Archived';render();if(el('list').children.length!==(rev==='pre'?13:0))throw Error('archive');
+   group.selectedIndex=0;
+ }
+ query.value='Dynamics.csproj';render();if(el('title').textContent!=='Dynamics')throw Error('query');
+ el('body').querySelector('button').click();if(el('title').textContent==='Dynamics')throw Error('navigation');
+ document.documentElement.dataset.checked='passed';
+}
+group.value='Engine';render('src/Spatial.Core.Next/Spatial.Core.Next.csproj');
+</script></html>

@@ -1,5 +1,7 @@
 # Environmental Dynamics
 
+[3B.3 workspace and ownership](../docs/WORKSPACE.md) · [Supported build](../eng/Current.md) · [Compatibility requirements](../docs/SPATIAL_COMPATIBILITY.md) · [EF and atmospheric recovery](../archive/README.md). The accepted 3B.2 public scope continues. Retain experimental owners and historical controls separately.
+
 **[Architecture Review.1D.3B.2](../docs/Architecture-Review.1D.3B.2.md)** · PrescribedVelocity and Axes in Dynamics.Motion, HeatPair and HeatBalance in Dynamics.Energy. Use the [public guide](../docs/ENVIRONMENTAL_DYNAMICS.md) and eng/Verify-Dynamics.ps1. Keep history and six grants intact. Separate public support from experiments. ED.1B.3C.3 must address the full-depletion example below. Keep changing movement, ED.Local.0, 3D feasibility and dry qualification in the [research queue](FUTURE_RESEARCH.md#foundation-sequence).
 
 **Accepted experimental 3C.2, bounded by [1D.3A](../docs/Architecture-Review.1D.3A-environmental.md).** Full 64² withdrawal at 1,024 m³ per cell fails T0 and T2 by one representable spacing (1.862645149×10⁻⁹ g) before commit. Unit cells pass. Keep strict gates. Before expanding inventory claims, compare represented local deltas, bounded regional reductions and independent high-precision controls through depletion, large reservoirs, tiny exchanges and restart. Pause capability expansion through independent foundation review.

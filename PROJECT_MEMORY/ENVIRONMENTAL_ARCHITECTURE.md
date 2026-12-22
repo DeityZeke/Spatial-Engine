@@ -1,5 +1,7 @@
 # Environmental implementation map
 
+[3B.3 workspace and ownership](../docs/WORKSPACE.md) · [Supported build](../eng/Current.md) · [Compatibility requirements](../docs/SPATIAL_COMPATIBILITY.md) · [EF and atmospheric recovery](../archive/README.md). The accepted 3B.2 public scope continues. Retain experimental owners and historical controls separately.
+
 **[1D.3B.2](../docs/Architecture-Review.1D.3B.2.md).** Use [four public numerical types](../docs/ENVIRONMENTAL_DYNAMICS.md). No mandatory spatial, host or scheduler dependency. Dynamics owns one implementation. Independent consumers own time, exchange policy and retained states. The experimental atmosphere, transport and inventory remain hidden. Windward still has friend access.
 
 **[1D.3B.1](../docs/Architecture-Review.1D.3B.1.md).** The spatial foundation has no environmental dependency. Next and compatibility Core compile the private stepper from src/Shared. Windward deployment still uses Next, Objects, Volumes, Observations and Dynamics. Use the [current bundle](../docs/SPATIAL_FOUNDATION.md) for new exports. The historical game timing export retains its original path. At that revision all Dynamics types were internal.

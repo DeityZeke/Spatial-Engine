@@ -1,5 +1,13 @@
 # SpatialLab project memory
 
+Start with the [current handoff](HANDOFF.md), [developer guide](../docs/WORKSPACE.md) and [offline workspace inspector](../docs/evidence/architecture.1d.3b.3/index.html). [Current support](../docs/SPATIAL_COMPATIBILITY.md) · [Historical recovery](../archive/README.md) · [Decisions](DECISIONS.md) · [Roadmap](FUTURE_RESEARCH.md#foundation-sequence).
+
+Keep enduring principles in the design reference. Record current implementation ownership and experiment disposition under the [lifetime rules](../SpatialLab-Experiment-Method.md#experiment-lifetime). Preserve historical measurements and unresolved failures.
+
+<details>
+<summary>Earlier checkpoint notes and reference links</summary>
+
+
 **[Owner direction](ENGINE_DIRECTION.md)** · One eventual ordinary engine. Preserve capability by requirement and independent deployment where useful. Existing environmental consumers remain supported while alternatives are evaluated.
 
 **[Environmental implementation map](ENVIRONMENTAL_ARCHITECTURE.md)** · [Current code and verification](../experiments/Environmental.Dynamics/README.md) · [ED.1B.3C for review](../docs/ED.1B.3C.md) · [Research sequence](ENVIRONMENTAL_DYNAMICS.md).
@@ -32,6 +40,8 @@ Start with the handoff when resuming work. Project memory records the current im
 
 Sandbox.0 and Sandbox.0-D are accepted. Sandbox.1A completed camera-local terrain preparation for review. WSVT.0 retained Compact. The Design Reference governs the enduring architecture, and the Adaptive Operating Band describes consumer-specific physical specialization. [Development sequence](HANDOFF.md#next-development-sequence) · [Sandbox.1A results](../docs/Sandbox.1A.md) · [Sandbox.0-D results](../docs/Sandbox.0-D.md) · [WSVT.0 results](../docs/WSVT.0.md) · [WSVT specification](../docs/SPATIALLAB_WSVT_RESEARCH_SPEC.md)
 
+</details>
+
 | Note | Purpose |
 |---|---|
 | [Current state and handoff](HANDOFF.md) | Current checkpoint, verified setup and where to resume |
@@ -47,4 +57,4 @@ Sandbox.0 and Sandbox.0-D are accepted. Sandbox.1A completed camera-local terrai
 
 Update these notes after a material decision, completed checkpoint, useful experiment or change in local setup. Preserve the rationale and link to the relevant proposal, fixture, report or commit when available. Label estimates and ideas separately from measurements. If a decision changes, record the reason so the next review can recover the history.
 
-Last updated 2026-12-19.
+Last updated 2026-12-22.

@@ -4,8 +4,8 @@
 The owner accepted [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md) and selective consolidation. [ED.1B.3C.2](../docs/ED.1B.3C.2.md) remains experimental with [precision and timing limits](ENVIRONMENTAL_DYNAMICS.md). Later work is subject to independent review and consumer requirements.
 
 1. [Architecture Review.1D.3B.1](../docs/Architecture-Review.1D.3B.1.md) · source independence and ordinary spatial foundation, accepted with timing qualifications. Preserve 7908e72 as the first ordinary spatial comparison baseline.
-2. [Architecture Review.1D.3B.2](../docs/Architecture-Review.1D.3B.2.md) · current checkpoint. Prescribed velocity and two-capacity thermal exchange only. Stop for independent review.
-3. Architecture Review.1D.3B.3 · active workspace consolidation, compatibility separation, recovery manifests and qualified archival.
+2. [Architecture Review.1D.3B.2](../docs/Architecture-Review.1D.3B.2.md) · accepted with timing qualifications. Prescribed velocity and two-capacity thermal exchange only.
+3. [Architecture Review.1D.3B.3](../docs/Architecture-Review.1D.3B.3.md) · workspace, compatibility and qualified recovery. Stop for independent review.
 4. Architecture Review.1D.3B.4 · structural scalability, shallow terrain, concentrated populations, streaming and retained history. Preserve the [publication fixtures](../docs/Architecture-Review.1D.3B.1-performance.md).
 5. Architecture Review.1D.3C · independent foundation acceptance and verification.
 6. ED.1B.3C.3 · numerical operating ranges and conservation architecture before general finite inventory promotion.
@@ -17,6 +17,10 @@ The owner accepted [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A
 ED.Local.0 preserves a parallel local geometry-responsive experiment with prescribed exterior. Environmental work may proceed alongside external spatial comparisons when boundaries and measurement schedules permit. Each later checkpoint requires explicit authorization.
 
 ### Open qualification questions
+
+* Spatial controls must cover long empty traversals, linear volume and object discovery, changed volume publication, historical retention, and exact geometry versus conservative occupancy. Keep [existing proofs and client gates](../docs/WORKSPACE.md#verification).
+* [3B.2](../docs/Architecture-Review.1D.3B.2.md) ordinary shuffled procedural velocity regressed about 8–9%. It disappeared under pinned settings. Attribution remains unresolved.
+* [ED controls](ENVIRONMENTAL_DYNAMICS.md) must retain the 8,528,486.4 g complete-depletion failure, dense-source and T0 inventory costs, ceiling sensitivity, moisture and energy equilibrium limits, resolution-sensitive updrafts, momentum transport and mixing closure limitations. Qualify 3D pressure scaling separately. Observation must remain independent of numerical evolution.
 
 * [Timing drift](../SpatialLab-Experiment-Method.md#drift-across-rounds) affected 120/126 ordinary 3B.1 series (+2.5% median) versus 20/42 pinned (−0.07%). Investigate independently before attributing a cause.
 * In 3B.4 vary primary directory partition copying, shallow-world envelope reconstruction and Coarse summary rebuilding and retention independently. With 4,096 sparse roots the central removal copied 15 directory rows and caused zero envelope rescans in Direct, Clip and Coarse. Publication allocated 3,000 B, 3,000 B and 217,016 B respectively (72.3× Direct). The first root-presence change copies the summary dictionary. Include interior removals, sparse summaries, shallow terrain, concentrated and mixed residency, streaming and held observations.

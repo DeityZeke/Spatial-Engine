@@ -1,5 +1,7 @@
 # One spatial engine, selectable environmental capabilities
 
+[3B.3 workspace and ownership](../docs/WORKSPACE.md) · [Supported build](../eng/Current.md) · [Compatibility requirements](../docs/SPATIAL_COMPATIBILITY.md) · [EF and atmospheric recovery](../archive/README.md). The accepted 3B.2 public scope continues. Retain experimental owners and historical controls separately.
+
 **Current selection at [1D.3B.2](../docs/Architecture-Review.1D.3B.2.md).** Use Spatial.Core.Next for ordinary occupancy. Keep Objects, Volumes and Observations optional, original Core in supported compatibility maintenance and [Dynamics](../docs/ENVIRONMENTAL_DYNAMICS.md) independent with only prescribed velocity and two-capacity heat public. Games exercise and inform common engine capabilities. Identify missing general environmental mechanics and implement them in their engine owners before substantial game simulation expansion. Games own interpretation, construction, presentation, controls and gameplay policy.
 
 Environmental simulation is one important use of the engine. The broader objective is efficient storage, discovery, traversal, filtering, retrieval and processing of independently owned spatial information. Keep ordinary spatial use free of environmental costs and assumptions. Different workloads can justify different storage, traversal and acceleration. Preserve [ESC and CDST](FUTURE_RESEARCH.md#proposed-external-spatial-comparison-and-content-driven-compaction) as proposed comparisons.
