@@ -3,6 +3,6 @@
     <DefineConstants>$(DefineConstants);SPATIAL_NEXT_STEPPER</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../Spatial.Core/CellRayStepper.cs" Link="CellRayStepper.cs" />
+    <Compile Include="../Shared/CellRayStepper.cs" Link="CellRayStepper.cs" />
   </ItemGroup>
 </Project>

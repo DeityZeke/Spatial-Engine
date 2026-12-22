@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <Compile Include="../Shared/CellRayStepper.cs" Link="CellRayStepper.cs" />
     <InternalsVisibleTo Include="Spatial.Tests" />
     <InternalsVisibleTo Include="Spatial.Benchmarks" />
     <InternalsVisibleTo Include="Spatial.Viewer" />
