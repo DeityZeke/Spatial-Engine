@@ -17,6 +17,8 @@ git diff --exit-code 8d61ad7 -- scripts/Architecture1D3B4A scripts/Architecture1
 if($LASTEXITCODE){throw 'generator changed'}
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Architecture1D3B4B/Prepare.ps1 -Root "$dest/priorBuild" > "$dest/build.log"
 if($LASTEXITCODE){throw '4B rebuild'}
-foreach($line in Get-Content "$base/docs/evidence/architecture.1d.3b.4b/freeze.txt"){
+$manifest=git show 8d61ad7:docs/evidence/architecture.1d.3b.4b/freeze.txt
+if($LASTEXITCODE -or !$manifest){throw 'manifest'}
+foreach($line in $manifest){
     if($line -match '^(Next|S64Six)/' -and $line -notin (Get-Content "$dest/priorBuild/canonical/hashes.txt")){throw $line}
 }
