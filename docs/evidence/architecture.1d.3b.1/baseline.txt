@@ -1,0 +1,6 @@
+CSC : error CS2001: Source file '<export>\src\Spatial.Core.Next\../Spatial.Core/CellRayStepper.cs' could not be found. [<export>\src\Spatial.Core.Next\Spatial.Core.Next.csproj]
+8b67212:experiments/Architecture.1B/Inventory.ps1:23:$original=Get-Content src/Spatial.Core/CellRayStepper.cs
+8b67212:games/Spatial.PlayableWorld/MeasureWorld.ps1:8:if($Candidate){$paths+=@('src/Spatial.Core/CellRayStepper.cs','experiments/Environmental.Dynamics')}
+8b67212:scripts/Architecture1D3A/Probes.ps1:15:    if(!$LASTEXITCODE -or !(Select-String 'CS2001.*CellRayStepper.cs' missing.log)){throw 'unexpected Next build result'}
+8b67212:scripts/Architecture1D3A/Probes.ps1:16:    git -C "$PSScriptRoot/../.." archive --format zip -o "$dest/stepper.zip" ddd5f93 -- src/Spatial.Core/CellRayStepper.cs
+8b67212:src/Spatial.Core.Next/Spatial.Core.Next.csproj:6:    <Compile Include="../Spatial.Core/CellRayStepper.cs" Link="CellRayStepper.cs" />
