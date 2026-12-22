@@ -1,0 +1,5 @@
+# 1D.3B.1 · Single measurement correction
+
+The [initial run](evidence/architecture.1d.3b.1/measure/) at e8efa09 balanced all windows but calibrated too early. Against 10 MHz ticks, 149, 170, 148 and zero measured windows on workers 1…4 ran less than the planned 12 ms. Worker 1 point A calibrated 524,288 calls at 17.31 ms and later ran 1,004,990 in 5.17 ms. Retain that campaign and its identical-binary diagnostic for context only.
+
+Use the single corrective run. Freeze the same workload, paired per-worker schedule, controls, acceptance gates and limits. Add calibration after all jobs have warmed. Use a common even call count per block aimed at 3 ms. Include every block until the window covers at least 32 ms, logging total operations and checking each block against the first and across lanes. Fast lanes can now do more repetitions in their allocated window. Audit all actual durations. No trimming, selection of fast runs, further rerun or second sensitivity study. Preserve the original cap of 180 seconds per worker and 1,800 total. No change to the tested libraries or payload.

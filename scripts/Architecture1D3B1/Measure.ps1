@@ -15,7 +15,10 @@ if($Prepare){
         $which=if($lane -eq 'A'){'before'}else{'after'}
         $dir=(New-Item -ItemType Directory "$dest/$lane").FullName
         foreach($lib in 'Core','Core.Next','Thermal','Smoke'){Copy-Item "$base/$which/dll/Spatial.$lib.dll" $dir}
-        foreach($lib in 'Spatial.Benchmarks','Voxel'){Copy-Item "$PSScriptRoot/Payload/$bin/$lib.dll" $dir}
+        foreach($lib in 'Spatial.Benchmarks','Voxel'){
+            $source=if($Name -eq 'corrected'){"$base/measure/$lane/$lib.dll"}else{"$PSScriptRoot/Payload/$bin/$lib.dll"}
+            Copy-Item $source $dir
+        }
     }
     dotnet $exe $dest 0
     if($LASTEXITCODE){throw 'preflight'}

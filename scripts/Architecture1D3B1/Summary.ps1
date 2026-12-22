@@ -11,6 +11,7 @@ function Get-Spread($values){
 }
 $medians=foreach($i in 1..4){
     $rows=Import-Csv "$InputPath/worker$i.csv"|Where-Object phase -eq run
+    if($InputPath -match 'corrected' -and @($rows|Where-Object {[long]$_.ticks -lt 120000}).Count){throw 'short window'}
     $plan=Get-Content "$InputPath/worker$i.plan"
     $order=$rows|ForEach-Object {"$($_.round),$($_.slot),$($_.job),$($_.lane)"}
     if($rows.Count -ne 252 -or (Compare-Object $plan $order -SyncWindow 0)){throw 'schedule'}

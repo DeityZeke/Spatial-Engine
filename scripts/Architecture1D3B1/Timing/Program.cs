@@ -56,6 +56,15 @@ csv.WriteLine("round,slot,job,lane,phase,n,ticks,cpu100ns,bytes,g0,g1,g2,answer"
     long bytes=GC.GetAllocatedBytesForCurrentThread();
     long start=GetTimestamp();
     var sum=Repeat(run,n);
+    // Capture every block in the window. Use equal block sizes and compare block
+    // checksums even when the faster lane completes more blocks in the same time.
+    int block=n;
+    if(phase=="run"){
+        while(GetTimestamp()-start < Frequency*32/1000){
+            if(Repeat(run,block)!=sum)throw new Exception("non-repeatable block "+job);
+            n=checked(n+block);
+        }
+    }
     var ticks=GetTimestamp()-start;
     bytes=GC.GetAllocatedBytesForCurrentThread()-bytes;
     cpu=process.TotalProcessorTime.Ticks-cpu;
@@ -74,8 +83,18 @@ foreach(var name in names){
             elapsed=Measure(name,id,n,"warm").ticks;
             if(elapsed<Frequency/80)n*=2;
         }while(elapsed<Frequency/80);
-        for(int pass=0;pass<3;pass++)elapsed=Measure(name,id,n,"calibrate").ticks;
+        for(int pass=0;pass<3;pass++)elapsed=Measure(name,id,n,"pilot").ticks;
         count=Math.Max(count,checked((int)(n*0.032*Frequency/Math.Max(elapsed,1)))&~1);
+    }
+    loops[name]=count;
+}
+// Recalibrate only after both lanes of every workload have warmed up.
+foreach(var name in names){
+    int count=2;
+    foreach(string id in lanes.Keys){
+        int n=loops[name];
+        var fastest=Enumerable.Range(0,3).Min(_=>Measure(name,id,n,"calibrate").ticks);
+        count=Math.Max(count,checked((int)(n*0.003*Frequency/Math.Max(fastest,1)))&~1);
     }
     loops[name]=count;
 }
