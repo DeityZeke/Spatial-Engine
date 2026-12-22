@@ -22,6 +22,8 @@ For comparative timing, balance both position and pairwise precedence within eac
 
 Report pass, failure or inconclusive evidence for each claim. Preserve the input, build revision and raw results. A faster query can still lose after cache maintenance. A smaller error can still violate a structural requirement.
 
+Audit achieved window durations against the frozen plan. Calibration can become obsolete after a runtime tier change. When using elapsed blocks, retain every timed repetition, compare equal-work checksums, record total operations and keep startup separate. Preserve invalidated measurements alongside any authorized correction. See [1D.3B.1](docs/Architecture-Review.1D.3B.1-correction.md).
+
 ## 5   Isolate the cost of world extent
 
 Double the uniform volume while keeping content, queries, resolution and update rate fixed. Require interior time and retained memory to stay flat within predeclared tolerances. Measure boundary work separately and also report the full cost. A fixed camera window alone cannot establish that the underlying solver scales.

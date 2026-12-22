@@ -1,6 +1,8 @@
 # SpatialLab — Project Vision and Architectural Design Reference
 
-**Revision:** 1.23 · 2026-12-20
+**Revision:** 1.24 · 2026-12-22
+
+**[Current spatial foundation](docs/SPATIAL_FOUNDATION.md)** · Spatial.Core.Next is the ordinary occupancy implementation. [Original Core](docs/SPATIAL_COMPATIBILITY.md) retains supported compatibility responsibilities. The [1D.3B.1 report](docs/Architecture-Review.1D.3B.1.md) supersedes earlier candidate wording.
 
 **One ordinary spatial foundation.** Support applications with different ownership, resolution and representation requirements through a coherent engine. Keep deployment small and capabilities selectable. Independent implementations can coexist during evaluation. Preserve demonstrated requirements through measured transitions. The [owner direction](PROJECT_MEMORY/ENGINE_DIRECTION.md) distinguishes this objective from the current selection of implementations.
 

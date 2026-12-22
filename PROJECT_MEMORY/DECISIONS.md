@@ -1,5 +1,7 @@
 # Design decisions
 
+**22 December 2026 · [1D.3B.1](../docs/Architecture-Review.1D.3B.1.md)**. Owner accepted 3A. Preserve one private stepper at src/Shared, two assembly-local types, existing identities and full verification. Document source closures as well as DLLs. Direct remains ordinary. Every shallow one- or two-root-high removal hits an envelope face. Require budget proof before changing envelope maintenance. [Corrected comparison](../docs/Architecture-Review.1D.3B.1-performance.md) leaves timing parity open.
+
 **21 December 2026 · [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md)**. Accept ED.1B.3C.2 for experimental use only. Preserve the failing 1,024 m³ depletion witness. Separate binary from source independence and dirty roots from actual publication work. The [destination](../docs/Architecture-Review.1D.3A-destination.md) and all retirement choices await independent review.
 
 **21 December 2026 · [ED.1B.3C.2](../docs/ED.1B.3C.2.md)**. Reduce represented air consistently before and after transport. Preserve the independent endpoint, air and combined checks even when dense workloads cost more. Verify every position and pairwise order per worker before timing and reconcile the executed schedule. A balanced first position alone allowed a 9/3 split. The [foundation assessment](FUTURE_RESEARCH.md#foundation-sequence) comes before further composition. Windward stays active and independent.

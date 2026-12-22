@@ -1,14 +1,16 @@
 # Future SpatialLab research
 ## Foundation sequence
 
-The owner’s sequence supersedes earlier ordering recommendations. Stop after the assessment for independent review.
+The owner accepted [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md) and selective consolidation. [ED.1B.3C.2](../docs/ED.1B.3C.2.md) remains experimental with [precision and timing limits](ENVIRONMENTAL_DYNAMICS.md). Later work is subject to independent review and consumer requirements.
 
-1. [ED.1B.3C.2](../docs/ED.1B.3C.2.md) · accepted experimentally with [precision and timing limits](ENVIRONMENTAL_DYNAMICS.md).
-2. [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md) · assessed, pending independent review.
-3. Architecture Review.1D.3B · evidence-based consolidation, migration and archival only where justified by assessment.
-4. Architecture Review.1D.3C · foundation acceptance and verification, contingent on prior findings.
-5. ED.1B.3D · environmental capability composition.
-6. ED.1B.4A · three-dimensional pressure feasibility.
+1. [Architecture Review.1D.3B.1](../docs/Architecture-Review.1D.3B.1.md) · source independence and ordinary spatial foundation, ready for review. Stop here.
+2. Architecture Review.1D.3B.2 · narrow Dynamics public contracts for prescribed velocity and two-capacity thermal exchange.
+3. Architecture Review.1D.3B.3 · active workspace consolidation, compatibility separation, recovery manifests and qualified archival.
+4. Architecture Review.1D.3B.4 · structural scalability, shallow terrain, concentrated populations, streaming and retained history. Preserve the [publication fixtures](../docs/Architecture-Review.1D.3B.1-performance.md).
+5. Architecture Review.1D.3C · independent foundation acceptance and verification.
+6. ED.1B.3C.3 · numerical operating ranges and conservation architecture before general finite inventory promotion.
+7. ED.1B.3D · environmental capability composition and headless exchange.
+8. ED.1B.4A · three-dimensional pressure feasibility.
 
 Use the [capability map](../docs/ED.1B.3C.1-capabilities.md) and [engine goals](ENGINE_DIRECTION.md). Establish capabilities headlessly before corresponding Windward simulation expansion. Preserve the proposed signed aperture heat proof and separate movement reuse research. Windward is an independent active consumer excluded from general archival or retirement.
 Keep movement reuse under changing conditions and ED.Local.0 with a prescribed exterior as independent research. The [proposal](../docs/Architecture-Review.1D.3A-migration.md) does not authorize implementation.
@@ -59,8 +61,8 @@ Independent of the playable track. The following is provisional. [Architecture R
 | 1C · accepted | [RoomHeat.MaterialMask](../docs/Architecture-Review.1C.md). Compact word and public enumeration improved editable replays. Keep single-owner controls, airflow identity and the [complete costs](../docs/Architecture-Review.1C-performance.md). |
 | 1D.1 · accepted | [Supported material acquisition](../docs/Architecture-Review.1D.1.md). Keep public mixed enumeration plus capability fallback. Revisit direct words only with incremental benefit. Reproduce historical transforms at c7cff42. |
 | 1D.2 and 1D.2A | [Private stepper](../docs/Architecture-Review.1D.2.md) and [corrected ray ownership](../docs/Architecture-Review.1D.2A.md). Preserve signed boundary regressions. |
-| 1D.3A · for review | [Assessment](../docs/Architecture-Review.1D.3A.md). Resolve source distribution, regional proofs, publication scaling, numerical access and compatibility obligations before migration. |
-| 1D.3B · conditional | Consolidate, migrate or archive only where findings justify it. Compare capability, complete cost, deployment and maintenance. Evaluate isolation of research dispatch, instrumentation and WSVT without losing recoverability. |
+| 1D.3A · accepted | [Assessment](../docs/Architecture-Review.1D.3A.md). Selective consolidation with independent owners. |
+| 1D.3B · staged | [Approved order](#foundation-sequence). Keep performance controls, independent contracts and archive recovery. |
 | 1D.3C · conditional | Verify foundation acceptance, consumers, independent capabilities, supported paths and historical recovery. Require organized documentation, evidence policy and explicit disposition before any deletion. |
 
 For 1D.3 audit public surface and dependency closure, deliberate implementation duplication, source packaging and historical revision obligations against the original design principles. Include recording paths, documentation organization and an explicit storage policy for accumulated evidence and large replays. Preserve reproducibility before any archival or isolation change.
