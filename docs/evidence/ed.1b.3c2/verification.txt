@@ -1,0 +1,59 @@
+﻿Final Release clean export, b8a8c74
+Exported 49 current files
+Build succeeded.
+Build succeeded.
+PASS matched T0/T2 circulation and competition over 120 intervals, heavy probes and alternating restores
+DRAINS accepted advances=40 rejected=0
+DECIMAL advances=16 turnover=457312.4 peakAirErrorG=0 addedErrorG=0 residualG=0
+LIFE seeds=3200..3215 advances=1024 expectedRejects=128 worstPhysicalG=0 worstLedgerG=0
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+ED History (numerical implementation 99140e8)
+PASS 1283 archived file hashes
+PASS 73 frozen island fingerprints
+PASS 3A executable baseline
+manufactured.csv identical 127 lines including headers if present. Exclusions (zero based) 25 26
+results.csv identical 133 lines including headers if present. Exclusions (zero based) 32
+planes.csv identical 12133 lines including headers if present. Exclusions (zero based)
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+regions.csv identical 9115 lines including headers if present. Exclusions (zero based)
+restricted.csv identical 11905 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency
+manufactured.csv identical 127 lines including headers if present. Exclusions (zero based) 25 26
+results.csv identical 133 lines including headers if present. Exclusions (zero based) 32
+planes.csv identical 12133 lines including headers if present. Exclusions (zero based)
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+regions.csv identical 9115 lines including headers if present. Exclusions (zero based)
+restricted.csv identical 11905 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency
+PASS contracts
+PASS historical parity
+C3-Pulse identical 24 frames and archived peak=0.1643587511532371, time=1878, Q600=25.389057581769485, KE=0.04613156824206159
+C3-Both identical 24 frames and archived peak=0.1846612160842824, time=1902, Q600=25.20921962618297, KE=0.03548060810467077
+C3-Fine identical 24 frames and archived peak=0.19107463279756848, time=1914, Q600=25.288039099905983, KE=0.03134754986924385
+C3-Wide identical 24 frames and archived peak=0.041028483941070094, time=1968, Q600=21.493594966646533, KE=0.04157723960606132
+C3-Neutral identical 24 frames and archived peak=1.684929366936659, time=2322, Q600=453.7974706172253, KE=7.3289495126431285
+C3-Stable identical 24 frames and archived peak=0.06274023296097057, time=1830, Q600=8.668396878798209, KE=0.004406856642917993
+C3-Step3 identical 24 frames and archived peak=0.16439889561096707, time=1875, Q600=25.37423797669376, KE=0.04605356722049512
+C3-High identical 24 frames and archived peak=0.16422391319535093, time=1872, Q600=25.488334273532956, KE=0.04326545398438133
+C3-Coast identical 48 frames and archived peak=0.03097715048631038, time=840, Q600=60.79113079044118, KE=1.3294720540183245
+PASS sections 132 rows equal 3A trajectories and hashes
+PASS islands 80 rows equal 3A trajectories and hashes
+repository
+Public integration passed on all three profiles.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+full
+PASS inherited 4096 m, 64 fine gaps, WSVT recording, bounds and index semantics
+Public integration passed on all three profiles.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 639646 acquisitions, 5994 transitions
+Isolated Windward
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:02.05
+PHYSICAL EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B steps=50 observers=0 windReads=0
+PASS rates, transactional rejection, basis, independent capabilities

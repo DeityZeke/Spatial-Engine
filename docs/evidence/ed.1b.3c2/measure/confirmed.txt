@@ -1,0 +1,10 @@
+PASS execution matches all 2240 planned positions
+PASS worker 1 all 20 jobs, each position twice per lane, every ordered pair 3/3 or 4/4, cold and warm excluded
+PASS worker 2 all 20 jobs, each position twice per lane, every ordered pair 3/3 or 4/4, cold and warm excluded
+PASS worker 3 all 20 jobs, each position twice per lane, every ordered pair 3/3 or 4/4, cold and warm excluded
+PASS worker 4 all 20 jobs, each position twice per lane, every ordered pair 3/3 or 4/4, cold and warm excluded
+PASS isolated diagnostics, every position twice per mode, every pair 4/4 per worker
+fixed1 measured first counts 0 0 12 0 Old before New 12/12
+fixed1 patched first counts 3 3 3 3 Old before New 9/12
+3C.1 stored fixed1 Old before New 12/12
+3C.1 stored dense Old before New 0/12
