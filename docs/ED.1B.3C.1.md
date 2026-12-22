@@ -101,6 +101,12 @@ Seven diagnostic doubles add 56 B per owner. Two peak rates add 16 B per constru
 
 [Carrier](../src/Spatial.Carrier/Carrier.cs) verifies network balance, [Smoke](../src/Spatial.Smoke/SmokeField.cs) stages deposits and decay. D2 partitioned workloads and the 40,960-step Regression.1 smoke run have different units of work. The earlier zero-decay adaptation had mixed evidence. Retain finite supply, staged debits and rate × overlap. Preserve 3B.1 physical restart and Windward's external integer deadlines. No archived implementation or dependency imported.
 
+## Verification
+
+[Selected output](evidence/ed.1b.3c1/verification.txt) · [Game binary references](evidence/ed.1b.3c1/windward.txt)
+
+Clean ED exports passed, including the final 6742963 continuation tests. The historical run used the same numerical sources and passed all archive, manufactured and replay checks. All 132 section rows (4,044 frames) and 80 island rows matched 3A outside timing. Ordinary and full repository verification exited successfully including 190/190 groups and Next proof and concurrency. The isolated Godot C# Debug build and Release headless Windward replay passed. Deployment contained Next, Objects, Volumes, Observations and Dynamics, with no original Core or legacy environmental assemblies. No interactive game, player saves or GPU tests were involved. No gameplay or supported core changes. No concurrent changes observed. Stop here for independent review.
+
 ## Reproduction
 
 From primary project root in PowerShell using a fresh ignored output tree. The clean export builds current Dynamics, tests and sample in Release without archived dependencies. Its quick run contains the entire inventory suite. History additionally reconstructs the pinned atmospheric control. Keep timing separate. No game launch or player data required.
