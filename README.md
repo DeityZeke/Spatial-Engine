@@ -2,7 +2,7 @@
 
 **[Spatial Core quick start](docs/SPATIAL_FOUNDATION.md)** · Use `Spatial.Core.Next` for ordinary occupancy. Objects, Volumes and Observations are optional. [Compatibility register](docs/SPATIAL_COMPATIBILITY.md) · [Engine direction](PROJECT_MEMORY/ENGINE_DIRECTION.md)
 
-**[Environmental Dynamics](experiments/Environmental.Dynamics/README.md)** · Current standalone numerical research, [implementation map](PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md) and [ED.1B.3B results](docs/ED.1B.3B.md).
+**[Environmental Dynamics quick start](docs/ENVIRONMENTAL_DYNAMICS.md)** · Sample prescribed velocity or advance two thermal capacities independently. [Offline demonstration](docs/evidence/architecture.1d.3b.2/index.html) · [Qualification](docs/Architecture-Review.1D.3B.2.md) · [Experimental capabilities](PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md)
 
 **[Windward on Next and Dynamics](docs/PWED.0A.md)** · Check the courtyard vane, light the stove with E and change the outside temperature in Survey (I, F7, Temperature). See [controls and separate saves](games/Spatial.PlayableWorld/README.md).
 
@@ -16,6 +16,9 @@ Use [.NET SDK 11.0.101](global.json) from the repository root.
 
 ```powershell
 dotnet build eng/SpatialLab.Foundation.slnx -c Release
+# Include independent environmental operations
+dotnet build eng/SpatialLab.Supported.slnx -c Release
+powershell -NoProfile -ExecutionPolicy Bypass -File eng/Verify-Dynamics.ps1
 dotnet run -c Release --project examples/Spatial.Voxel.Sample
 dotnet run -c Release --project examples/Spatial.Panels.Sample
 ```

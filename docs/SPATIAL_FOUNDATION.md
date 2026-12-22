@@ -1,5 +1,7 @@
 # Spatial Core · current developer guide
 
+For optional [Environmental Dynamics](ENVIRONMENTAL_DYNAMICS.md), use the independent Dynamics export or the Supported selection and eng/SpatialLab.Supported.slnx. Foundation stays spatial-only. Neither owner references the other.
+
 Choose [Spatial.Core.Next](../src/Spatial.Core.Next/Spatial.Core.Next.csproj) for ordinary occupancy. Its namespace is `Spatial.Next`. Use [Spatial.Core](SPATIAL_COMPATIBILITY.md) when you need its lattice, inherited regions or specialized proofs. Both are supported.
 
 ## Build and run

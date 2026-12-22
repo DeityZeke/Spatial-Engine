@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Two thermal bodies · SpatialLab</title>
+<style>
+*{box-sizing:border-box}body{background:#101c29;color:#ecf2f6;max-width:920px;padding:3vw;margin:auto;font:16px/1.5 system-ui}
+header{letter-spacing:3px;font:14px monospace;color:#8bc9cf}h1{font-size:clamp(24px,4vw,38px);margin:.5em 0}
+section,nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}section{background:#192c3e;border-radius:12px;padding:16px;margin-top:12px}
+svg{display:block;width:100%;font:14px monospace}select{padding:6px;background:#233a4e;color:white;border:1px solid #719abb;border-radius:4px}
+b{color:#ffbe79}i{color:#61e0db;font-style:normal}small,p{color:#b9cddd}input{width:100%;accent-color:#ffbe79}
+output{font:16px/1.75 monospace;white-space:pre-wrap}#dial{width:92px}label{cursor:pointer}
+</style>
+<header>SPATIALLAB / DYNAMICS &nbsp; 01</header>
+<h1>Heat exchange over two minutes</h1>
+<p>Heat A for 40 seconds, let both bodies cool, then raise the reservoir from 280 to 320 K at 80 seconds. Change the read interval to see what a slower observer misses.</p>
+<nav><label>Heater <select id="power"><option>0 W</option><option>250 W</option><option selected>500 W</option></select></label>
+<label>Read every <select id="period"><option>1</option><option>5</option><option>20</option></select> s</label>
+<b>A · 100 J/K</b> <i>B · 200 J/K</i> Reservoir ┄</nav>
+<svg viewBox="0 0 800 270" id="plot" role="img" aria-label="Kelvin readings versus elapsed seconds"></svg>
+<label>Elapsed time <strong id="now"></strong><input type="range" min="0" max="120" value="60" id="time"></label>
+<section><output id="temperatures"></output><output id="energy"></output></section>
+<section><svg id="dial" viewBox="-50 -50 100 100"><circle r="47" fill="none" stroke="#5687ac"/><text x="-4" y="-31" fill="white">N</text>
+<path id="arrow" fill="#61e0db" d="M0 -28L9 13L0 7L-9 13Z"/></svg><div>Independent vane<br><output id="speed"></output><br><small>Downstream at (3, 2, −4) m. No wind coupling.</small></div></section>
+<p>Recorded C# samples. Heat advances every 0.25 s. Links A–B, A–reservoir and B–reservoir conduct 15, 10 and 5 W/K. Positive reservoir energy enters the pair. Internal transfer cancels across the pair.</p>
+<script>
+const data=DATA_HERE, el=id=>document.getElementById(id), x=t=>64+6*t, y=k=>240-(k-275)*4;
+function draw(){
+ const rows=data[el('power').selectedIndex], step=+el('period').value, t=+el('time').value;
+ el('time').step=step;
+ let html='';
+ for(let k=280;k<=330;k+=10)html+='<path stroke="#32495c" d="M64 '+y(k)+'h720"/><text fill="#a9c2da" x="4" y="'+(y(k)+4)+'">'+k+' K</text>';
+ for(let j=0;j<=120;j+=20)html+='<text fill="#a9c2da" x="'+(x(j)-14)+'" y="260">'+j+'s</text>';
+ for(let col of [2,1,0]){
+ let path='';
+ for(let j=0;j<=120;j+=step)path+=(j?' L':'M')+x(j)+' '+y(rows[j][col]);
+ html+='<path fill="none" stroke-width="3" stroke="'+['#ffbe79','#61e0db','#acbfd2'][col]+'" '+(col==2?'stroke-dasharray="6 6"':'')+' d="'+path+'"/>';
+ }
+ el('plot').innerHTML=html+'<path d="M'+x(t)+' 8v232" stroke="white"/>';
+ const [a,b,r,s,e,i,d,v,n]=rows[t], angle=Math.atan2(v,n)*180/Math.PI;
+ el('now').textContent=t+' s';
+ el('temperatures').textContent='A  '+a.toFixed(2)+' K    B  '+b.toFixed(2)+' K\nReservoir  '+r+' K\nInternal B → A  '+i.toFixed(2)+' J';
+ el('energy').textContent='Supplied   '+s+' J\nReservoir  '+e.toFixed(2)+' J\nStored Δ   '+d.toFixed(2)+' J';
+ el('arrow').setAttribute('transform','rotate('+angle+')');
+ el('speed').textContent=Math.hypot(v,n).toFixed(2)+' m/s   '+((angle+360)%360).toFixed(1)+'°';
+}
+function refresh(){const step=+el('period').value;el('time').value=Math.round(+el('time').value/step)*step;draw()}
+document.oninput=refresh;refresh();
+if(location.search==='?check'){
+ for(let p=0;p<3;p++)for(let i=0;i<3;i++){
+ el('power').selectedIndex=p;el('period').selectedIndex=i;el('time').value=120;refresh();
+ if(!el('energy').textContent.includes('Supplied   '+p*10000+' J')||el('plot').innerHTML.includes('NaN'))throw Error();
+ }
+ document.title='PASS 9 histories and cadences';
+}
+</script></html>

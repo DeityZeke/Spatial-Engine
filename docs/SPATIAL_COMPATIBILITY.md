@@ -2,7 +2,9 @@
 
 [Current build guide](SPATIAL_FOUNDATION.md) · [Detailed semantic matrix](Architecture-Review.1D.3A-spatial.md) · [Original quick start](SpatialKernel-QuickStart.md)
 
-**CURRENT** covers Spatial.Core.Next and the independent Objects, Volumes and Observations contracts. **COMPATIBILITY** retains supported capabilities and existing consumers, including the original Spatial.Core in namespace SpatialLab. **EXPERIMENTAL** covers Dynamics, research hosts and unqualified extensions. **HISTORICAL** covers frozen controls, results and [recovery](../archive/Environmental/README.md). Archival status of an experiment does not determine runtime support.
+**CURRENT** covers Spatial.Core.Next and the independent Objects, Volumes and Observations contracts. **COMPATIBILITY** retains supported capabilities and existing consumers, including the original Spatial.Core in namespace SpatialLab. **EXPERIMENTAL** covers private Dynamics research, research hosts and unqualified extensions. **HISTORICAL** covers frozen controls, results and [recovery](../archive/Environmental/README.md). Archival status of an experiment does not determine runtime support.
+
+[1D.3B.2](Architecture-Review.1D.3B.2.md) adds a separate [numerical selection](ENVIRONMENTAL_DYNAMICS.md). Dynamics 1.0.0.0 exports Motion.PrescribedVelocity, Motion.Axes, Energy.HeatPair and Energy.HeatBalance under Dynamics. Check signatures, dependencies and the six retained grants with eng/Verify-Dynamics.ps1. Windward and historical verification still have privileged access. Keep the existing ten-project compatibility selection.
 
 ## Original Core obligations
 
