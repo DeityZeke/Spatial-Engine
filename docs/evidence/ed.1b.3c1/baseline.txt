@@ -1,0 +1,38 @@
+﻿5ab4c61195032f31aef3e787db0a89755a607df5
+OLD alone step=10 ArithmeticException mass balance before=Balance { InitialAir = 0, InitialSystem = 0, Released = 2764.8000000002157, Removed = 2764.7999999993117, Added = 2764.8000000002157, Lost = 1843.200000000282, Roundoff = 0, AirError = -9.040377335622907E-10, SystemError = 5.0590642786119133E-11 } time=9 store=0.8999999999999999 tentativeStore=0.9999999999999999 trialAir=0 referenceStore=1 released=3072.000000000402 removed=3071.9999999990323 residual=-1.36969902087003E-09 referenceAir=0 reset=0
+OLD publish step=10 ArithmeticException mass balance before=Balance { InitialAir = 0, InitialSystem = 0, Released = 2764.8000000002157, Removed = 2764.7999999993117, Added = 2764.8000000002157, Lost = 1843.200000000282, Roundoff = 0, AirError = -9.040377335622907E-10, SystemError = 5.0590642786119133E-11 } time=9 store=0.8999999999999999 tentativeStore=0.9999999999999999 trialAir=0 referenceStore=1 released=3072.000000000402 removed=3071.9999999990323 residual=-1.36969902087003E-09 referenceAir=0 reset=0
+OLD probes step=10 ArithmeticException mass balance before=Balance { InitialAir = 0, InitialSystem = 0, Released = 2764.8000000002157, Removed = 2764.7999999993117, Added = 2764.8000000002157, Lost = 1843.200000000282, Roundoff = 0, AirError = -9.040377335622907E-10, SystemError = 5.0590642786119133E-11 } time=9 store=0.8999999999999999 tentativeStore=0.9999999999999999 trialAir=0 referenceStore=1 released=3072.000000000402 removed=3071.9999999990323 residual=-1.36969902087003E-09 referenceAir=0 reset=0
+DENSE same t=10 reset=5 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 512, Released = 1535.9999999998586, Removed = 1536.0000000000412, Added = 1535.9999999998586, Lost = 1024.0000000000957, Roundoff = 0, AirError = 1.8258106138091534E-10, SystemError = 2.370370566495694E-10 }
+OLD same step=15 ArithmeticException mass balance before=Balance { InitialAir = 0, InitialSystem = 512, Released = 2764.8000000002157, Removed = 2764.7999999993117, Added = 2764.8000000002157, Lost = 1843.200000000282, Roundoff = 0, AirError = -9.040377335622907E-10, SystemError = 8.117240213323385E-11 } time=14 store=1.4000000000000001 tentativeStore=1.5000000000000002 trialAir=0 referenceStore=1.5 released=3072.000000000402 removed=3071.9999999990323 residual=-1.36969902087003E-09 referenceAir=0 reset=5
+DENSE fresh t=10 reset=5 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 512, Released = 1535.9999999998586, Removed = 1536.0000000000412, Added = 1535.9999999998586, Lost = 1024.0000000000957, Roundoff = 0, AirError = 1.8258106138091534E-10, SystemError = 2.370370566495694E-10 }
+OLD fresh step=15 ArithmeticException mass balance before=Balance { InitialAir = 0, InitialSystem = 512, Released = 2764.8000000002157, Removed = 2764.7999999993117, Added = 2764.8000000002157, Lost = 1843.200000000282, Roundoff = 0, AirError = -9.040377335622907E-10, SystemError = 8.117240213323385E-11 } time=14 store=1.4000000000000001 tentativeStore=1.5000000000000002 trialAir=0 referenceStore=1.5 released=3072.000000000402 removed=3071.9999999990323 residual=-1.36969902087003E-09 referenceAir=0 reset=5
+OLD add v=0 step=3 dt=0.1 start=0.2 end=0.30000000000000004 actual=0.10000000000000003 preAir=0 referenceAir=0 motion interval or support before staging
+OLD add v=0.5 step=3 dt=0.1 start=0.2 end=0.30000000000000004 actual=0.10000000000000003 preAir=0 referenceAir=0 motion interval or support before staging
+OLD index v=0 step=3 dt=0.1 start=0.2 end=0.30000000000000004 actual=0.10000000000000003 preAir=0 referenceAir=0 motion interval or support before staging
+OLD index v=0.5 step=3 dt=0.1 start=0.2 end=0.30000000000000004 actual=0.10000000000000003 preAir=0 referenceAir=0 motion interval or support before staging
+OLD ms v=0 step=3 dt=0.1 start=0.2 end=0.3 actual=0.09999999999999998 preAir=0 referenceAir=0 motion interval or support before staging
+OLD ms v=0.5 step=3 dt=0.1 start=0.2 end=0.3 actual=0.09999999999999998 preAir=0 referenceAir=0 motion interval or support before staging
+OLD add v=0 step=3 dt=0.2 start=0.4 end=0.6000000000000001 actual=0.20000000000000007 preAir=0.5000000000000004 referenceAir=2.000000000000001 motion interval or support before staging
+OLD add v=0.5 step=3 dt=0.2 start=0.4 end=0.6000000000000001 actual=0.20000000000000007 preAir=0.5000000000000004 referenceAir=2.000000000000001 motion interval or support before staging
+OLD index v=0 step=3 dt=0.2 start=0.4 end=0.6000000000000001 actual=0.20000000000000007 preAir=0.5000000000000004 referenceAir=2.000000000000001 motion interval or support before staging
+OLD index v=0.5 step=3 dt=0.2 start=0.4 end=0.6000000000000001 actual=0.20000000000000007 preAir=0.5000000000000004 referenceAir=2.000000000000001 motion interval or support before staging
+OLD ms v=0 step=3 dt=0.2 start=0.4 end=0.6 actual=0.19999999999999996 preAir=0.5000000000000004 referenceAir=2.000000000000001 motion interval or support before staging
+OLD ms v=0.5 step=3 dt=0.2 start=0.4 end=0.6 actual=0.19999999999999996 preAir=0.5000000000000004 referenceAir=2.000000000000001 motion interval or support before staging
+OLD add v=0 step=3 dt=0.03333333333333333 start=0.06666666666666667 end=0.1 actual=0.03333333333333334 preAir=0 referenceAir=0 motion interval or support before staging
+OLD add v=0.5 step=3 dt=0.03333333333333333 start=0.06666666666666667 end=0.1 actual=0.03333333333333334 preAir=0 referenceAir=0 motion interval or support before staging
+OLD index v=0 step=3 dt=0.03333333333333333 start=0.06666666666666667 end=0.1 actual=0.03333333333333334 preAir=0 referenceAir=0 motion interval or support before staging
+OLD index v=0.5 step=3 dt=0.03333333333333333 start=0.06666666666666667 end=0.1 actual=0.03333333333333334 preAir=0 referenceAir=0 motion interval or support before staging
+OLD add v=0 step=3 dt=0.016666666666666666 start=0.03333333333333333 end=0.05 actual=0.01666666666666667 preAir=0 referenceAir=0 motion interval or support before staging
+OLD add v=0.5 step=3 dt=0.016666666666666666 start=0.03333333333333333 end=0.05 actual=0.01666666666666667 preAir=0 referenceAir=0 motion interval or support before staging
+OLD index v=0 step=3 dt=0.016666666666666666 start=0.03333333333333333 end=0.05 actual=0.01666666666666667 preAir=0 referenceAir=0 motion interval or support before staging
+OLD index v=0.5 step=3 dt=0.016666666666666666 start=0.03333333333333333 end=0.05 actual=0.01666666666666667 preAir=0 referenceAir=0 motion interval or support before staging
+CLOCK add v=0 dt=0.25 end=16 mass=2.000000000000001
+CLOCK add v=0.5 dt=0.25 end=16 mass=2
+CLOCK index v=0 dt=0.25 end=16 mass=2.000000000000001
+CLOCK index v=0.5 dt=0.25 end=16 mass=2
+Smoke air 1.4229970258481177 g, captured 0.4, lost 0.6770029741518833. Dust air 1.6984204699897856, ground 0, deposited 7.801579530010218 g
+Dust cross x=9 m east 13.729314213069705, west 5.010319433793715, net 8.71899477927599, gross 18.739633646863417 g
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+Velocity at 5 s <2.6685903, 0, 0.9881821> m/s
+10 s, 30.000000 mg, peak 6.7772 mg/m³, release 20 mg/m³
+T0 scratch 512 B, T2 scratch 2560 B, shared movement 1024 B
