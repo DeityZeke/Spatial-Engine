@@ -1,0 +1,3862 @@
+﻿[
+    {
+        "id":  "benchmarks/Spatial.Benchmarks/Spatial.Benchmarks.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "benchmarks/Spatial.Benchmarks/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "benchmarks/Spatial.Benchmarks/ActiveFlowBench.cs",
+                        "benchmarks/Spatial.Benchmarks/ActiveFlowCrossover.cs",
+                        "benchmarks/Spatial.Benchmarks/ActiveFlowEvidence.cs",
+                        "benchmarks/Spatial.Benchmarks/ActiveFlowEvidenceFixture.cs",
+                        "benchmarks/Spatial.Benchmarks/ApplicationCampaign.cs",
+                        "benchmarks/Spatial.Benchmarks/ApplicationCollision.cs",
+                        "benchmarks/Spatial.Benchmarks/ApplicationEvaluation.cs",
+                        "benchmarks/Spatial.Benchmarks/ApplicationVoxels.cs",
+                        "benchmarks/Spatial.Benchmarks/AssociationConcurrent.cs",
+                        "benchmarks/Spatial.Benchmarks/AssociationDiagnostics.cs",
+                        "benchmarks/Spatial.Benchmarks/AssociationMovement.cs",
+                        "benchmarks/Spatial.Benchmarks/BrickGridBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/Campaign.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignAggregate.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignColumns.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignCompactNative.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignComposition.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignCompressedColumns.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignCompressedPages.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignDirectory.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignEdits.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignMutationScale.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignNativeComposition.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignNativeQueries.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignPaths.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignPrecompute.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignPreparedBlocks.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignQueries.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignRoots.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignSubtreeAwareness.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignTraversal.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignTraversalReuse.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignUniform.cs",
+                        "benchmarks/Spatial.Benchmarks/CampaignUniformBatch.cs",
+                        "benchmarks/Spatial.Benchmarks/CoherentObjectStudy.cs",
+                        "benchmarks/Spatial.Benchmarks/CompressionFootprint.cs",
+                        "benchmarks/Spatial.Benchmarks/DirectFlowBench.cs",
+                        "benchmarks/Spatial.Benchmarks/DistanceDiagnostics.cs",
+                        "benchmarks/Spatial.Benchmarks/DistanceStudy.cs",
+                        "benchmarks/Spatial.Benchmarks/ExpandedWorker.cs",
+                        "benchmarks/Spatial.Benchmarks/KernelWorkload.cs",
+                        "benchmarks/Spatial.Benchmarks/LocalFlowBench.cs",
+                        "benchmarks/Spatial.Benchmarks/MaterialWorker.cs",
+                        "benchmarks/Spatial.Benchmarks/NativeDirectoryBaseline.cs",
+                        "benchmarks/Spatial.Benchmarks/NativeDirectoryConcurrency.cs",
+                        "benchmarks/Spatial.Benchmarks/NativeDirectoryStudy.cs",
+                        "benchmarks/Spatial.Benchmarks/OccupancyApiBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/OccupancyApiIntegration.cs",
+                        "benchmarks/Spatial.Benchmarks/PrevailingFlowBench.cs",
+                        "benchmarks/Spatial.Benchmarks/PrimitiveRayBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/Program.cs",
+                        "benchmarks/Spatial.Benchmarks/RefinementWorker.cs",
+                        "benchmarks/Spatial.Benchmarks/RegionApplicationDiagnostics.cs",
+                        "benchmarks/Spatial.Benchmarks/RegionStudy.cs",
+                        "benchmarks/Spatial.Benchmarks/ResponseQueries.cs",
+                        "benchmarks/Spatial.Benchmarks/ResponseWorker.cs",
+                        "benchmarks/Spatial.Benchmarks/RoutingFlowBench.cs",
+                        "benchmarks/Spatial.Benchmarks/SandboxRecovery.cs",
+                        "benchmarks/Spatial.Benchmarks/SandboxRuntimeDiagnostic.cs",
+                        "benchmarks/Spatial.Benchmarks/ScenarioBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/StorageMemory.cs",
+                        "benchmarks/Spatial.Benchmarks/StorageWorker.cs",
+                        "benchmarks/Spatial.Benchmarks/ThermalWorker.cs",
+                        "benchmarks/Spatial.Benchmarks/TreeComparisonBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/WindBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/WindCadenceBench.cs",
+                        "benchmarks/Spatial.Benchmarks/WindConsumerBenchmarks.cs",
+                        "benchmarks/Spatial.Benchmarks/WindDirectionalBench.cs",
+                        "benchmarks/Spatial.Benchmarks/WindIntegratedBench.cs",
+                        "benchmarks/Spatial.Benchmarks/WindPreparationBench.cs",
+                        "benchmarks/Spatial.Benchmarks/WindQuantizationBench.cs",
+                        "benchmarks/Spatial.Benchmarks/WindShelterBench.cs",
+                        "benchmarks/Spatial.Benchmarks/WsvtEvidence.cs",
+                        "benchmarks/Spatial.Benchmarks/WsvtMesh.cs",
+                        "benchmarks/Spatial.Benchmarks/WsvtQueries.cs",
+                        "benchmarks/Spatial.Benchmarks/WsvtSustained.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "tools/Spatial.Viewer/SandboxSurface.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Activity.Sample/Activity.Sample.csproj",
+        "assembly":  "Activity.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Activity.Sample/bin/Release/net11.0/Activity.Sample.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+                             "Spatial.Core.Next ../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll",
+                             "Spatial.Activity ../../experiments/Spatial.Activity/bin/Release/net11.0/Spatial.Activity.dll"
+                         ],
+        "sources":  [
+                        "examples/Activity.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Environmental.Dynamics.Sample/Dynamics.Sample.csproj",
+        "assembly":  "Dynamics.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Environmental.Dynamics.Sample/bin/Release/net11.0/Dynamics.Sample.dll",
+        "refs":  [
+                     "experiments/Environmental.Dynamics/Dynamics.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Environmental.Dynamics.Sample/InventoryDemo.cs",
+                        "examples/Environmental.Dynamics.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Modules.Sample/Modules.Sample.csproj",
+        "assembly":  "Client.Next",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;Next;RELEASE",
+        "target":  "examples/Modules.Sample/bin/Release/net11.0/Client.Next.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+                             "Spatial.Core.Next ../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll"
+                         ],
+        "sources":  [
+                        "examples/Modules.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Next.Sample/Next.Sample.csproj",
+        "assembly":  "Next.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Next.Sample/bin/Release/net11.0/Next.Sample.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+                             "Spatial.Core.Next ../../src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll"
+                         ],
+        "sources":  [
+                        "examples/Next.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Downstream.Sample/Spatial.Downstream.Sample.csproj",
+        "assembly":  "Spatial.Downstream.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Downstream.Sample/bin/Release/net11.0/Spatial.Downstream.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Flow/Spatial.Flow.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Downstream.Sample/Checks.cs",
+                        "examples/Spatial.Downstream.Sample/ContinuityWorker.cs",
+                        "examples/Spatial.Downstream.Sample/LocalChecks.cs",
+                        "examples/Spatial.Downstream.Sample/LocalStalls.cs",
+                        "examples/Spatial.Downstream.Sample/Program.cs",
+                        "examples/Spatial.Downstream.Sample/Recovery.cs",
+                        "examples/Spatial.Downstream.Sample/Workers.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Draft.Sample/Spatial.Draft.Sample.csproj",
+        "assembly":  "Spatial.Draft.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Draft.Sample/bin/Release/net11.0/Spatial.Draft.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Draft.Sample/FireCost.cs",
+                        "examples/Spatial.Draft.Sample/FireReport.cs",
+                        "examples/Spatial.Draft.Sample/Influence.cs",
+                        "examples/Spatial.Draft.Sample/Pricing.cs",
+                        "examples/Spatial.Draft.Sample/Program.cs",
+                        "examples/Spatial.Draft.Sample/Report.cs",
+                        "examples/Spatial.Draft.Sample/RiseProbe.cs",
+                        "examples/Spatial.Draft.Sample/Roles.cs",
+                        "examples/Spatial.Draft.Sample/Sensitivity.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Fire.Sample/Spatial.Fire.Sample.csproj",
+        "assembly":  "Spatial.Fire.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Fire.Sample/bin/Release/net11.0/Spatial.Fire.Sample.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+                             "Spatial.Core ../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll",
+                             "Spatial.Smoke ../../src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll",
+                             "Spatial.Thermal ../../src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll"
+                         ],
+        "sources":  [
+                        "examples/Spatial.Fire.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Flow.Sample/Spatial.Flow.Sample.csproj",
+        "assembly":  "Spatial.Flow.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Flow.Sample/bin/Release/net11.0/Spatial.Flow.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Flow/Spatial.Flow.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Flow.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Observations.Sample/Spatial.Observations.Sample.csproj",
+        "assembly":  "Spatial.Observations.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Observations.Sample/bin/Release/net11.0/Spatial.Observations.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Observations.Sample/Check.cs",
+                        "examples/Spatial.Observations.Sample/Fields.cs",
+                        "examples/Spatial.Observations.Sample/Measurements.cs",
+                        "examples/Spatial.Observations.Sample/Openings.cs",
+                        "examples/Spatial.Observations.Sample/Program.cs",
+                        "examples/Spatial.Observations.Sample/QuickStart.cs",
+                        "examples/Spatial.Observations.Sample/Survey.cs",
+                        "examples/Spatial.Observations.Sample/Tiles.cs",
+                        "examples/Spatial.Observations.Sample/Workloads.cs",
+                        "examples/Spatial.Observations.Sample/Workshop.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Occupancy.Sample/Spatial.Occupancy.Sample.csproj",
+        "assembly":  "Spatial.Occupancy.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Occupancy.Sample/bin/Release/net11.0/Spatial.Occupancy.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Occupancy.Sample/Program.cs",
+                        "examples/Spatial.Occupancy.Sample/QuickStart.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Refinement.Sample/Spatial.Refinement.Sample.csproj",
+        "assembly":  "Spatial.Refinement.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Refinement.Sample/bin/Release/net11.0/Spatial.Refinement.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Refinement.Sample/Bench.cs",
+                        "examples/Spatial.Refinement.Sample/Checks.cs",
+                        "examples/Spatial.Refinement.Sample/Diagnostics.cs",
+                        "examples/Spatial.Refinement.Sample/Directions.cs",
+                        "examples/Spatial.Refinement.Sample/Repeated.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Scaling.Sample/Spatial.Scaling.Sample.csproj",
+        "assembly":  "Spatial.Scaling.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Scaling.Sample/bin/Release/net11.0/Spatial.Scaling.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj"
+                 ],
+        "friends":  [
+                        "Spatial.Draft.Sample"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Scaling.Sample/AccuracyD.cs",
+                        "examples/Spatial.Scaling.Sample/AuthorityCost.cs",
+                        "examples/Spatial.Scaling.Sample/AuthorityFields.cs",
+                        "examples/Spatial.Scaling.Sample/AuthorityPaths.cs",
+                        "examples/Spatial.Scaling.Sample/AuthorityPerturb.cs",
+                        "examples/Spatial.Scaling.Sample/AuthorityReport.cs",
+                        "examples/Spatial.Scaling.Sample/AuthorityThreshold.cs",
+                        "examples/Spatial.Scaling.Sample/CostD.cs",
+                        "examples/Spatial.Scaling.Sample/Fidelity.cs",
+                        "examples/Spatial.Scaling.Sample/FilterChecks.cs",
+                        "examples/Spatial.Scaling.Sample/GeometryD.cs",
+                        "examples/Spatial.Scaling.Sample/HeatChecks.cs",
+                        "examples/Spatial.Scaling.Sample/HeatCost.cs",
+                        "examples/Spatial.Scaling.Sample/HeatProfile.cs",
+                        "examples/Spatial.Scaling.Sample/HeatReport.cs",
+                        "examples/Spatial.Scaling.Sample/HeatShop.cs",
+                        "examples/Spatial.Scaling.Sample/HeatStress.cs",
+                        "examples/Spatial.Scaling.Sample/HeatUniform.cs",
+                        "examples/Spatial.Scaling.Sample/LocalAir.cs",
+                        "examples/Spatial.Scaling.Sample/LocalChecks.cs",
+                        "examples/Spatial.Scaling.Sample/LocalPolicy.cs",
+                        "examples/Spatial.Scaling.Sample/LocalReport.cs",
+                        "examples/Spatial.Scaling.Sample/LocalScale.cs",
+                        "examples/Spatial.Scaling.Sample/LocalTiming.cs",
+                        "examples/Spatial.Scaling.Sample/Matrix.cs",
+                        "examples/Spatial.Scaling.Sample/MotionD.cs",
+                        "examples/Spatial.Scaling.Sample/PortAccuracy.cs",
+                        "examples/Spatial.Scaling.Sample/PortChecks.cs",
+                        "examples/Spatial.Scaling.Sample/PortCost.cs",
+                        "examples/Spatial.Scaling.Sample/PortFinal.cs",
+                        "examples/Spatial.Scaling.Sample/PortReport.cs",
+                        "examples/Spatial.Scaling.Sample/Program.cs",
+                        "examples/Spatial.Scaling.Sample/Report.cs",
+                        "examples/Spatial.Scaling.Sample/ReportD.cs",
+                        "examples/Spatial.Scaling.Sample/RoomAccuracy.cs",
+                        "examples/Spatial.Scaling.Sample/RoomChecks.cs",
+                        "examples/Spatial.Scaling.Sample/RoomFaces.cs",
+                        "examples/Spatial.Scaling.Sample/RoomIntegration.cs",
+                        "examples/Spatial.Scaling.Sample/RoomReport.cs",
+                        "examples/Spatial.Scaling.Sample/RoomTiming.cs",
+                        "examples/Spatial.Scaling.Sample/ScalarBaseline.cs",
+                        "examples/Spatial.Scaling.Sample/ScalarMatrix.cs",
+                        "examples/Spatial.Scaling.Sample/ScalarReport.cs",
+                        "examples/Spatial.Scaling.Sample/ScalarScreen.cs",
+                        "examples/Spatial.Scaling.Sample/Screen.cs",
+                        "examples/Spatial.Scaling.Sample/Timing.cs",
+                        "examples/Spatial.Scaling.Sample/TransferChecks.cs",
+                        "examples/Spatial.Scaling.Sample/TransferIntegrated.cs",
+                        "examples/Spatial.Scaling.Sample/TransferMemory.cs",
+                        "examples/Spatial.Scaling.Sample/TransferReader.cs",
+                        "examples/Spatial.Scaling.Sample/TransferReport.cs",
+                        "examples/Spatial.Scaling.Sample/TransferShop.cs",
+                        "examples/Spatial.Scaling.Sample/TransferTiming.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherChecks.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherEdits.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherExpiry.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherPaths.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherReport.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherStorage.cs",
+                        "examples/Spatial.Scaling.Sample/WeatherTiming.cs",
+                        "examples/Spatial.Scaling.Sample/WebAudit.cs",
+                        "examples/Spatial.Scaling.Sample/WebBench.cs",
+                        "examples/Spatial.Scaling.Sample/WebChecks.cs",
+                        "examples/Spatial.Scaling.Sample/WebMemory.cs",
+                        "examples/Spatial.Scaling.Sample/WebReport.cs",
+                        "examples/Spatial.Scaling.Sample/WindowChecks.cs",
+                        "examples/Spatial.Scaling.Sample/WindowsMatrix.cs",
+                        "examples/Spatial.Scaling.Sample/WindowsReport.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/Refinement/Footprints.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Smoke.Sample/Spatial.Smoke.Sample.csproj",
+        "assembly":  "Spatial.Smoke.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Smoke.Sample/bin/Release/net11.0/Spatial.Smoke.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Smoke.Sample/Accumulation.cs",
+                        "examples/Spatial.Smoke.Sample/AccumulationChecks.cs",
+                        "examples/Spatial.Smoke.Sample/AccumulationReport.cs",
+                        "examples/Spatial.Smoke.Sample/AccumulationTiming.cs",
+                        "examples/Spatial.Smoke.Sample/Independent.cs",
+                        "examples/Spatial.Smoke.Sample/Program.cs",
+                        "examples/Spatial.Smoke.Sample/Report.cs",
+                        "examples/Spatial.Smoke.Sample/SmokeReplay.cs",
+                        "examples/Spatial.Smoke.Sample/SmokeScale.cs",
+                        "examples/Spatial.Smoke.Sample/SmokeSymmetry.cs",
+                        "examples/Spatial.Smoke.Sample/SmokeTiming.cs",
+                        "examples/Spatial.Smoke.Sample/VentChecks.cs",
+                        "examples/Spatial.Smoke.Sample/VentCost.cs",
+                        "examples/Spatial.Smoke.Sample/VentReplays.cs",
+                        "examples/Spatial.Smoke.Sample/VentReport.cs",
+                        "examples/Spatial.Smoke.Sample/VentStarts.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Thermal.Sample/Spatial.Thermal.Sample.csproj",
+        "assembly":  "Spatial.Thermal.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Thermal.Sample/bin/Release/net11.0/Spatial.Thermal.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Thermal.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Volumes.Sample/Spatial.Volumes.Sample.csproj",
+        "assembly":  "Spatial.Volumes.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Volumes.Sample/bin/Release/net11.0/Spatial.Volumes.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Volumes.Sample/Discovery.cs",
+                        "examples/Spatial.Volumes.Sample/Measurements.cs",
+                        "examples/Spatial.Volumes.Sample/Program.cs",
+                        "examples/Spatial.Volumes.Sample/QuickStart.cs",
+                        "examples/Spatial.Volumes.Sample/Workshop.cs"
+                    ]
+    },
+    {
+        "id":  "examples/Spatial.Wind.Sample/Spatial.Wind.Sample.csproj",
+        "assembly":  "Spatial.Wind.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "examples/Spatial.Wind.Sample/bin/Release/net11.0/Spatial.Wind.Sample.dll",
+        "refs":  [
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "examples/Spatial.Wind.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Architecture.1B/Check/Check.csproj",
+        "assembly":  "Check",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Architecture.1B/Check/bin/Release/net11.0/Check.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Architecture.1B/Check/Program.cs",
+                        "experiments/Architecture.1B/Math.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Architecture.1D.1/Compare.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Architecture.1D.1/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Architecture.1D.1/Cases.cs",
+                        "experiments/Architecture.1C/Compact.cs",
+                        "experiments/Architecture.1C/Diagnostics.cs",
+                        "experiments/Architecture.1C/Fixtures.cs",
+                        "experiments/Architecture.1C/Lifetime.cs",
+                        "experiments/Architecture.1C/Log.cs",
+                        "experiments/Architecture.1C/Masks.cs",
+                        "experiments/Architecture.1C/Measure.cs",
+                        "experiments/Architecture.1C/Page.cs",
+                        "experiments/Architecture.1C/Preparation.cs",
+                        "experiments/Architecture.1C/Program.cs",
+                        "experiments/Architecture.1C/Scan.cs",
+                        "experiments/Architecture.1C/Shadow.cs",
+                        "experiments/Architecture.1C/Tape.cs",
+                        "experiments/Architecture.1C/Trial.cs",
+                        "experiments/Architecture.1B/Math.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Architecture.1D.2/Compare.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Architecture.1D.2/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Architecture.1D.2/Consumers.cs",
+                        "experiments/Architecture.1D.2/Program.cs",
+                        "experiments/Architecture.1D.2/Work.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Architecture.1D.2A/Compare.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Architecture.1D.2A/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Architecture.1D.2A/Program.cs",
+                        "experiments/Architecture.1D.2A/Work.cs",
+                        "experiments/Architecture.1D.2/Consumers.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Detail.Sample/Detail.Sample.csproj",
+        "assembly":  "Detail.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Detail.Sample/bin/Release/net11.0/Detail.Sample.dll",
+        "refs":  [
+                     "experiments/Spatial.Detail/Spatial.Detail.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Detail.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Condensation/Condensation.csproj",
+        "assembly":  "Condensation",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Condensation/bin/Release/net11.0/Condensation.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Condensation/Checkpoint.cs",
+                        "experiments/Environmental.Condensation/Pipes.cs",
+                        "experiments/Environmental.Condensation/Rooms.cs",
+                        "experiments/Environmental.Condensation/Timing.cs",
+                        "experiments/Environmental.Transit/Duct.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Pressure/Pressure.cs",
+                        "experiments/Environmental.Pressure/Model.cs",
+                        "experiments/Environmental.Pressure/Case.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Convergence/Convergence.csproj",
+        "assembly":  "Convergence",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Convergence/bin/Release/net11.0/Convergence.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Convergence/Audit.cs",
+                        "experiments/Environmental.Convergence/Program.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Convergence/Solve.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Coupling/Zone.cs",
+                        "experiments/Environmental.Coupling/Door.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Coupling/Coupling.csproj",
+        "assembly":  "Coupling",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Coupling/bin/Release/net11.0/Coupling.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Coupling/Audit.cs",
+                        "experiments/Environmental.Coupling/Campaign.cs",
+                        "experiments/Environmental.Coupling/Door.cs",
+                        "experiments/Environmental.Coupling/Network.cs",
+                        "experiments/Environmental.Coupling/Program.cs",
+                        "experiments/Environmental.Coupling/Timing.cs",
+                        "experiments/Environmental.Coupling/Zone.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Check/Comparison.csproj",
+        "assembly":  "Comparison",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Check/bin/Release/net11.0/Comparison.dll",
+        "refs":  [
+                     "experiments/Environmental.Dynamics.Check/Frozen/Immediate/Immediate.csproj",
+                     "experiments/Environmental.Dynamics.Check/Frozen/Mixing/Mixing.csproj",
+                     "experiments/Environmental.Dynamics.Check/Frozen/VerticalMomentum/VerticalMomentum.csproj",
+                     "experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj",
+                     "experiments/Environmental.Dynamics.Tests/Dynamics.Tests.csproj",
+                     "experiments/Environmental.Dynamics.Next/Dynamics.Next.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+                             "Spatial.Wind @recovery/../src/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll",
+                             "Spatial.Core @recovery/../src/Spatial.Wind/bin/Release/net11.0/Spatial.Core.dll"
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Dynamics.Check/Analysis.cs",
+                        "experiments/Environmental.Dynamics.Check/Attribution.cs",
+                        "experiments/Environmental.Dynamics.Check/Contracts.cs",
+                        "experiments/Environmental.Dynamics.Check/OperatorTiming.cs",
+                        "experiments/Environmental.Dynamics.Check/Prior.cs",
+                        "experiments/Environmental.Dynamics.Check/Replay.cs",
+                        "experiments/Environmental.Dynamics.Check/Timing.cs",
+                        "experiments/Environmental.Dynamics.Check/Wind.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Check/Frozen/Frozen.csproj",
+        "assembly":  "Frozen",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Check/Frozen/bin/Release/net11.0/Frozen.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+                        "Comparison"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "@recovery/Environmental.IslandFidelity/Atmosphere.cs",
+                        "@recovery/Environmental.IslandFidelity/Physics.cs",
+                        "@recovery/Environmental.IslandFidelity/Stats.cs",
+                        "@recovery/Environmental.IslandFidelity/Observation.cs",
+                        "@recovery/Environmental.IslandFidelity/Terrain.cs",
+                        "@recovery/Environmental.IslandFidelity/Fingerprint.cs",
+                        "@recovery/Environmental.Island/Lid.cs",
+                        "@recovery/Environmental.Transport/obj/Release/net11.0/Section.g.cs",
+                        "@recovery/Environmental.Transport/Flux.cs",
+                        "@recovery/Environmental.VerticalMomentum/Measurements.cs",
+                        "@recovery/Environmental.VerticalMomentum/Pressure.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Check/Frozen/Immediate/Immediate.csproj",
+        "assembly":  "Immediate",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Check/Frozen/Immediate/bin/Release/net11.0/Immediate.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+                        "Comparison"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "@recovery/Environmental.Dynamics/Geometry.cs",
+                        "@recovery/Environmental.Dynamics/Transport.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Advance.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Continuity.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Flux.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Measurements.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Mixing.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Momentum.cs",
+                        "@recovery/Environmental.Dynamics/Sections/Pressure.cs",
+                        "@recovery/Environmental.Dynamics/Sections/State.cs",
+                        "@recovery/Environmental.Dynamics/Island/Atmosphere.cs",
+                        "@recovery/Environmental.Dynamics/Island/Lid.cs",
+                        "@recovery/Environmental.Dynamics/Island/Observation.cs",
+                        "@recovery/Environmental.Dynamics/Island/Physics.cs",
+                        "@recovery/Environmental.Dynamics/Island/Restart.cs",
+                        "@recovery/Environmental.Dynamics/Island/Stats.cs",
+                        "@recovery/Environmental.Dynamics/Island/Terrain.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Check/Frozen/Mixing/Mixing.csproj",
+        "assembly":  "Mixing",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Check/Frozen/Mixing/bin/Release/net11.0/Mixing.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+                        "Comparison"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "@recovery/Environmental.VerticalMomentum/Measurements.cs",
+                        "@recovery/Environmental.VerticalMomentum/Pressure.cs",
+                        "@recovery/Environmental.Mixing/Slice.cs",
+                        "@recovery/Environmental.Mixing/Mixing.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Check/Frozen/VerticalMomentum/VerticalMomentum.csproj",
+        "assembly":  "VerticalMomentum",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Check/Frozen/VerticalMomentum/bin/Release/net11.0/VerticalMomentum.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+                        "Comparison"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "@recovery/Environmental.VerticalMomentum/Measurements.cs",
+                        "@recovery/Environmental.VerticalMomentum/Pressure.cs",
+                        "@recovery/Environmental.VerticalMomentum/Slice.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Next/Dynamics.Next.csproj",
+        "assembly":  "Dynamics.Next",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Next/bin/Release/net11.0/Dynamics.Next.dll",
+        "refs":  [
+                     "experiments/Environmental.Dynamics/Dynamics.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                 ],
+        "friends":  [
+                        "Comparison"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Dynamics.Next/Columns.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics.Tests/Dynamics.Tests.csproj",
+        "assembly":  "Dynamics.Tests",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics.Tests/bin/Release/net11.0/Dynamics.Tests.dll",
+        "refs":  [
+                     "experiments/Environmental.Dynamics/Dynamics.csproj"
+                 ],
+        "friends":  [
+                        "Comparison"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Dynamics.Tests/Depletion.cs",
+                        "experiments/Environmental.Dynamics.Tests/DepletionCycles.cs",
+                        "experiments/Environmental.Dynamics.Tests/EnergyChecks.cs",
+                        "experiments/Environmental.Dynamics.Tests/IntervalChecks.cs",
+                        "experiments/Environmental.Dynamics.Tests/InventoryChecks.cs",
+                        "experiments/Environmental.Dynamics.Tests/InventoryRegression.cs",
+                        "experiments/Environmental.Dynamics.Tests/Observations.cs",
+                        "experiments/Environmental.Dynamics.Tests/Operations.cs",
+                        "experiments/Environmental.Dynamics.Tests/Program.cs",
+                        "experiments/Environmental.Dynamics.Tests/Reference/Campaign.cs",
+                        "experiments/Environmental.Dynamics.Tests/Reference/Fingerprint.cs",
+                        "experiments/Environmental.Dynamics.Tests/Reference/Manufactured.cs",
+                        "experiments/Environmental.Dynamics.Tests/Reference/Observations.cs",
+                        "experiments/Environmental.Dynamics.Tests/Reference/Widths.cs",
+                        "experiments/Environmental.Dynamics.Tests/Restart.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Dynamics/Dynamics.csproj",
+        "assembly":  "Dynamics",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Dynamics/bin/Release/net11.0/Dynamics.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+                        "Spatial.PlayableWorld",
+                        "Windward.Replay",
+                        "Dynamics.Sample",
+                        "Dynamics.Next",
+                        "Comparison",
+                        "Dynamics.Tests"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Dynamics/Diffusion.cs",
+                        "experiments/Environmental.Dynamics/Forcing.cs",
+                        "experiments/Environmental.Dynamics/Geometry.cs",
+                        "experiments/Environmental.Dynamics/HeatPair.cs",
+                        "experiments/Environmental.Dynamics/Inventory.cs",
+                        "experiments/Environmental.Dynamics/Island/Atmosphere.cs",
+                        "experiments/Environmental.Dynamics/Island/Exchange.cs",
+                        "experiments/Environmental.Dynamics/Island/Lid.cs",
+                        "experiments/Environmental.Dynamics/Island/Observation.cs",
+                        "experiments/Environmental.Dynamics/Island/Physics.cs",
+                        "experiments/Environmental.Dynamics/Island/Restart.cs",
+                        "experiments/Environmental.Dynamics/Island/Stats.cs",
+                        "experiments/Environmental.Dynamics/Island/Terrain.cs",
+                        "experiments/Environmental.Dynamics/ScalarFlux.cs",
+                        "experiments/Environmental.Dynamics/SectionGrid.cs",
+                        "experiments/Environmental.Dynamics/Sections/Advance.cs",
+                        "experiments/Environmental.Dynamics/Sections/Continuity.cs",
+                        "experiments/Environmental.Dynamics/Sections/Flux.cs",
+                        "experiments/Environmental.Dynamics/Sections/Measurements.cs",
+                        "experiments/Environmental.Dynamics/Sections/Mixing.cs",
+                        "experiments/Environmental.Dynamics/Sections/Momentum.cs",
+                        "experiments/Environmental.Dynamics/Sections/Pressure.cs",
+                        "experiments/Environmental.Dynamics/Sections/State.cs",
+                        "experiments/Environmental.Dynamics/Transport.cs",
+                        "experiments/Environmental.Dynamics/Velocity.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Features/Features.csproj",
+        "assembly":  "Features",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Features/bin/Release/net11.0/Features.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Features/Diagnostics.cs",
+                        "experiments/Environmental.Features/Economics.cs",
+                        "experiments/Environmental.Features/Observation.cs",
+                        "experiments/Environmental.Features/Patch.cs",
+                        "experiments/Environmental.Features/Scenario.cs",
+                        "experiments/Environmental.Features/Sections.cs",
+                        "experiments/Environmental.Features/Study.cs",
+                        "experiments/HeatRoom/Simulation/Room.cs",
+                        "experiments/HeatRoom/Simulation/Flow.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Rooms/Simple.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Pressure/Pressure.cs",
+                        "experiments/Environmental.Pressure/Model.cs",
+                        "experiments/Environmental.Pressure/Case.cs",
+                        "experiments/Environmental.Hierarchy/Level.cs",
+                        "experiments/Environmental.Hierarchy/Advance.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Foundation/EF.csproj",
+        "assembly":  "EF",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Foundation/bin/Release/net11.0/EF.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Foundation/Activity.cs",
+                        "experiments/Environmental.Foundation/Circulation.cs",
+                        "experiments/Environmental.Foundation/Exchange.cs",
+                        "experiments/Environmental.Foundation/Loop.cs",
+                        "experiments/Environmental.Foundation/Obstacle.cs",
+                        "experiments/Environmental.Foundation/Program.cs",
+                        "experiments/Environmental.Foundation/Storage.cs",
+                        "experiments/HeatRoom/Simulation/Room.cs",
+                        "experiments/HeatRoom/Simulation/Flow.cs",
+                        "fixtures/Downstream/WindScene.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Grouping/Grouping.csproj",
+        "assembly":  "Grouping",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Grouping/bin/Release/net11.0/Grouping.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Grouping/Audit.cs",
+                        "experiments/Environmental.Grouping/Gauges.cs",
+                        "experiments/Environmental.Grouping/Group.cs",
+                        "experiments/Environmental.Grouping/Program.cs",
+                        "experiments/Environmental.Grouping/Timing.cs",
+                        "experiments/Environmental.Grouping/Topology.cs",
+                        "experiments/Environmental.Grouping/World.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Coupling/Zone.cs",
+                        "experiments/Environmental.Coupling/Door.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Convergence/Solve.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Hierarchy/Hierarchy.csproj",
+        "assembly":  "Hierarchy",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Hierarchy/bin/Release/net11.0/Hierarchy.dll",
+        "refs":  [
+                     "src/Spatial.Flow/Spatial.Flow.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Hierarchy/Advance.cs",
+                        "experiments/Environmental.Hierarchy/Audit.cs",
+                        "experiments/Environmental.Hierarchy/Level.cs",
+                        "experiments/Environmental.Hierarchy/Observation.cs",
+                        "experiments/Environmental.Hierarchy/Probe.cs",
+                        "experiments/Environmental.Hierarchy/ReplayLab.cs",
+                        "experiments/Environmental.Hierarchy/Supplement.cs",
+                        "experiments/Environmental.Hierarchy/Tests.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Pressure/Pressure.cs",
+                        "experiments/Environmental.Pressure/Model.cs",
+                        "experiments/Environmental.Pressure/Case.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.MovementReuse/MovementReuse.csproj",
+        "assembly":  "MovementReuse",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.MovementReuse/bin/Release/net11.0/MovementReuse.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.MovementReuse/Audit.cs",
+                        "experiments/Environmental.MovementReuse/Engine.cs",
+                        "experiments/Environmental.MovementReuse/Feedback.cs",
+                        "experiments/Environmental.MovementReuse/Program.cs",
+                        "experiments/Environmental.MovementReuse/Schedule.cs",
+                        "experiments/Environmental.MovementReuse/Timing.cs",
+                        "experiments/Environmental.MovementReuse/Transport.cs",
+                        "experiments/Environmental.ThroughFlow/Cases.cs",
+                        "experiments/Environmental.ThroughFlow/Projection.cs",
+                        "experiments/Environmental.ThroughFlow/Replay.cs",
+                        "experiments/Environmental.Grouping/World.cs",
+                        "experiments/Environmental.Grouping/Group.cs",
+                        "experiments/Environmental.Grouping/Topology.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Coupling/Zone.cs",
+                        "experiments/Environmental.Coupling/Door.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Convergence/Solve.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Observations/Observations.csproj",
+        "assembly":  "Observations",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Observations/bin/Release/net11.0/Observations.dll",
+        "refs":  [
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Observations/Bench.cs",
+                        "experiments/Environmental.Observations/Integrity.cs",
+                        "experiments/Environmental.Observations/Palette.cs",
+                        "experiments/Environmental.Observations/Publication.cs",
+                        "experiments/Environmental.Observations/Replay.cs",
+                        "experiments/Environmental.Observations/Sources.cs",
+                        "experiments/Environmental.Features/Diagnostics.cs",
+                        "experiments/Environmental.Features/Economics.cs",
+                        "experiments/Environmental.Features/Observation.cs",
+                        "experiments/Environmental.Features/Patch.cs",
+                        "experiments/Environmental.Features/Scenario.cs",
+                        "experiments/Environmental.Features/Sections.cs",
+                        "experiments/Environmental.Features/Study.cs",
+                        "experiments/HeatRoom/Simulation/Room.cs",
+                        "experiments/HeatRoom/Simulation/Flow.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Rooms/Simple.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Pressure/Pressure.cs",
+                        "experiments/Environmental.Pressure/Model.cs",
+                        "experiments/Environmental.Pressure/Case.cs",
+                        "experiments/Environmental.Hierarchy/Level.cs",
+                        "experiments/Environmental.Hierarchy/Advance.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Pressure/Pressure.csproj",
+        "assembly":  "Pressure",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Pressure/bin/Release/net11.0/Pressure.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Pressure/Audit.cs",
+                        "experiments/Environmental.Pressure/Case.cs",
+                        "experiments/Environmental.Pressure/Model.cs",
+                        "experiments/Environmental.Pressure/Pressure.cs",
+                        "experiments/Environmental.Pressure/Program.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Rooms/Rooms.csproj",
+        "assembly":  "Rooms",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Rooms/bin/Release/net11.0/Rooms.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Program.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Rooms/Simple.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.ThroughFlow/ThroughFlow.csproj",
+        "assembly":  "ThroughFlow",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.ThroughFlow/bin/Release/net11.0/ThroughFlow.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.ThroughFlow/Audit.cs",
+                        "experiments/Environmental.ThroughFlow/Cases.cs",
+                        "experiments/Environmental.ThroughFlow/Program.cs",
+                        "experiments/Environmental.ThroughFlow/Projection.cs",
+                        "experiments/Environmental.ThroughFlow/Replay.cs",
+                        "experiments/Environmental.ThroughFlow/Timing.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Environmental.Transit/Transit.csproj",
+        "assembly":  "Transit",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Environmental.Transit/bin/Release/net11.0/Transit.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Environmental.Transit/Attribution.cs",
+                        "experiments/Environmental.Transit/Duct.cs",
+                        "experiments/Environmental.Transit/Persistence.cs",
+                        "experiments/Environmental.Transit/Rooms.cs",
+                        "experiments/Environmental.Transit/Timing.cs",
+                        "experiments/Environmental.Features/Diagnostics.cs",
+                        "experiments/Environmental.Features/Economics.cs",
+                        "experiments/Environmental.Features/Observation.cs",
+                        "experiments/Environmental.Features/Patch.cs",
+                        "experiments/Environmental.Features/Scenario.cs",
+                        "experiments/Environmental.Features/Sections.cs",
+                        "experiments/Environmental.Features/Study.cs",
+                        "experiments/HeatRoom/Simulation/Room.cs",
+                        "experiments/HeatRoom/Simulation/Flow.cs",
+                        "experiments/Environmental.Rooms/Block.cs",
+                        "experiments/Environmental.Rooms/Resolved.cs",
+                        "experiments/Environmental.Rooms/Simple.cs",
+                        "experiments/Environmental.Convergence/Schedules.cs",
+                        "experiments/Environmental.Pressure/Pressure.cs",
+                        "experiments/Environmental.Pressure/Model.cs",
+                        "experiments/Environmental.Pressure/Case.cs",
+                        "experiments/Environmental.Hierarchy/Level.cs",
+                        "experiments/Environmental.Hierarchy/Advance.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/HeatRoom/Simulation/HeatRoom.csproj",
+        "assembly":  "HeatRoom",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/HeatRoom/Simulation/bin/Release/net11.0/HeatRoom.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/HeatRoom/Simulation/Chart.cs",
+                        "experiments/HeatRoom/Simulation/Experiment.cs",
+                        "experiments/HeatRoom/Simulation/Flow.cs",
+                        "experiments/HeatRoom/Simulation/Program.cs",
+                        "experiments/HeatRoom/Simulation/Report.cs",
+                        "experiments/HeatRoom/Simulation/Room.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Hybrid.Sample/Hybrid.Sample.csproj",
+        "assembly":  "Hybrid.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Hybrid.Sample/bin/Release/net11.0/Hybrid.Sample.dll",
+        "refs":  [
+                     "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Hybrid.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Micro.Sample/Micro.Sample.csproj",
+        "assembly":  "Micro.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Micro.Sample/bin/Release/net11.0/Micro.Sample.dll",
+        "refs":  [
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Micro.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Ordinary.Sample/Ordinary.Sample.csproj",
+        "assembly":  "Ordinary.Sample",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Ordinary.Sample/bin/Release/net11.0/Ordinary.Sample.dll",
+        "refs":  [
+                     "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Ordinary.Sample/Program.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Spatial.Activity/Spatial.Activity.csproj",
+        "assembly":  "Spatial.Activity",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Spatial.Activity/bin/Release/net11.0/Spatial.Activity.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Spatial.Activity/Acquisition.cs",
+                        "experiments/Spatial.Activity/Application.cs",
+                        "experiments/Spatial.Activity/Inventory.cs",
+                        "experiments/Spatial.Activity/Plume.cs",
+                        "experiments/Spatial.Activity/Shelter.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Spatial.Detail/Spatial.Detail.csproj",
+        "assembly":  "Spatial.Detail",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Spatial.Detail/bin/Release/net11.0/Spatial.Detail.dll",
+        "refs":  [
+                     "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Spatial.Detail/Inspection.cs",
+                        "experiments/Spatial.Detail/Local.cs",
+                        "experiments/Spatial.Detail/Traversal.cs",
+                        "experiments/Spatial.Detail/View.cs",
+                        "experiments/Spatial.Detail/Writer.cs",
+                        "experiments/Spatial.Detail/obj/Stepper.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+        "assembly":  "Spatial.Hybrids",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Spatial.Hybrids/bin/Release/net11.0/Spatial.Hybrids.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+                        "Spatial.Benchmarks"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Spatial.Hybrids/Attribution.cs",
+                        "experiments/Spatial.Hybrids/Diagnostics.cs",
+                        "experiments/Spatial.Hybrids/FineCast.cs",
+                        "experiments/Spatial.Hybrids/Local.cs",
+                        "experiments/Spatial.Hybrids/Pairs.cs",
+                        "experiments/Spatial.Hybrids/Single.cs",
+                        "experiments/Spatial.Hybrids/obj/Release/Parent.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Spatial.Micro/Spatial.Micro.csproj",
+        "assembly":  "Spatial.Micro",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "experiments/Spatial.Micro/bin/Release/net11.0/Spatial.Micro.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Spatial.Micro/Inspection.cs",
+                        "experiments/Spatial.Micro/Publication.cs",
+                        "experiments/Spatial.Micro/Queries.cs",
+                        "experiments/Spatial.Micro/Refinement.cs",
+                        "experiments/Spatial.Micro/Region.cs",
+                        "experiments/Spatial.Micro/Scalar.cs",
+                        "experiments/Spatial.Micro/Stepper.cs",
+                        "experiments/Spatial.Micro/Traversal.cs"
+                    ]
+    },
+    {
+        "id":  "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+        "assembly":  "Spatial.Ordinary",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;LOCAL_LAYOUTS;RELEASE",
+        "target":  "experiments/Spatial.Ordinary/bin/Release/net11.0/Spatial.Ordinary.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+                        "Spatial.Benchmarks"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "experiments/Spatial.Ordinary/Snapshot.cs",
+                        "experiments/Spatial.Ordinary/Writer.cs",
+                        "experiments/Spatial.Ordinary/obj/Release/Shared.cs"
+                    ]
+    },
+    {
+        "id":  "games/Spatial.PlayableWorld/Spatial.PlayableWorld.csproj",
+        "assembly":  "Spatial.PlayableWorld",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Debug",
+        "defines":  "GODOT;GODOT_WINDOWS;GODOT_PC;GODOT4;GODOT4_7;GODOT4_7_2;GODOT4_OR_GREATER;GODOT4_0_OR_GREATER;GODOT4_1_OR_GREATER;GODOT4_2_OR_GREATER;GODOT4_3_OR_GREATER;GODOT4_4_OR_GREATER;GODOT4_5_OR_GREATER;GODOT4_6_OR_GREATER;GODOT4_7_OR_GREATER;GODOT4_7_0_OR_GREATER;GODOT4_7_1_OR_GREATER;GODOT4_7_2_OR_GREATER;TRACE;DEBUG;TOOLS",
+        "target":  "games/Spatial.PlayableWorld/.godot/mono/temp/bin/Debug/Spatial.PlayableWorld.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "experiments/Environmental.Dynamics/Dynamics.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+                         "Godot.SourceGenerators 4.7.2",
+                         "GodotSharp 4.7.2",
+                         "GodotSharpEditor 4.7.2"
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "games/Spatial.PlayableWorld/ActionLayer.cs",
+                        "games/Spatial.PlayableWorld/Atmosphere.cs",
+                        "games/Spatial.PlayableWorld/BuildChecks.cs",
+                        "games/Spatial.PlayableWorld/Building.cs",
+                        "games/Spatial.PlayableWorld/BuildMetrics.cs",
+                        "games/Spatial.PlayableWorld/BuildRoute.cs",
+                        "games/Spatial.PlayableWorld/CourtyardVane.cs",
+                        "games/Spatial.PlayableWorld/Edits.cs",
+                        "games/Spatial.PlayableWorld/EnvironmentRun.cs",
+                        "games/Spatial.PlayableWorld/FieldGuide.cs",
+                        "games/Spatial.PlayableWorld/HeatChecks.cs",
+                        "games/Spatial.PlayableWorld/HeatMetrics.cs",
+                        "games/Spatial.PlayableWorld/HeatRoute.cs",
+                        "games/Spatial.PlayableWorld/IronStove.cs",
+                        "games/Spatial.PlayableWorld/Island.cs",
+                        "games/Spatial.PlayableWorld/Joinery.cs",
+                        "games/Spatial.PlayableWorld/Kit.cs",
+                        "games/Spatial.PlayableWorld/Landscape.cs",
+                        "games/Spatial.PlayableWorld/LightDesk.cs",
+                        "games/Spatial.PlayableWorld/Motor.cs",
+                        "games/Spatial.PlayableWorld/Orbit.cs",
+                        "games/Spatial.PlayableWorld/Orchard.cs",
+                        "games/Spatial.PlayableWorld/Outfitter.cs",
+                        "games/Spatial.PlayableWorld/PolishRoute.cs",
+                        "games/Spatial.PlayableWorld/RoomChannel.cs",
+                        "games/Spatial.PlayableWorld/Route.cs",
+                        "games/Spatial.PlayableWorld/Settlement.cs",
+                        "games/Spatial.PlayableWorld/SettlementChecks.cs",
+                        "games/Spatial.PlayableWorld/SettlementSpace.cs",
+                        "games/Spatial.PlayableWorld/SourceReplay.cs",
+                        "games/Spatial.PlayableWorld/StairTrial.cs",
+                        "games/Spatial.PlayableWorld/Survey.cs",
+                        "games/Spatial.PlayableWorld/SurveyChecks.cs",
+                        "games/Spatial.PlayableWorld/SurveyDock.cs",
+                        "games/Spatial.PlayableWorld/SurveyHeat.cs",
+                        "games/Spatial.PlayableWorld/SurveyLayers.cs",
+                        "games/Spatial.PlayableWorld/SurveyLoad.cs",
+                        "games/Spatial.PlayableWorld/SurveyMap.cs",
+                        "games/Spatial.PlayableWorld/SurveyMesh.cs",
+                        "games/Spatial.PlayableWorld/SurveyMetrics.cs",
+                        "games/Spatial.PlayableWorld/SurveyPanel.cs",
+                        "games/Spatial.PlayableWorld/SurveyPoints.cs",
+                        "games/Spatial.PlayableWorld/SurveyTrail.cs",
+                        "games/Spatial.PlayableWorld/SurveyUx.cs",
+                        "games/Spatial.PlayableWorld/ThermalSurface.cs",
+                        "games/Spatial.PlayableWorld/Village.cs",
+                        "games/Spatial.PlayableWorld/Workbench.cs",
+                        "games/Spatial.PlayableWorld/WorldJournal.cs",
+                        "games/Spatial.PlayableWorld/Yard.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1A/Client/Client.csproj",
+        "assembly":  "Client",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;;RELEASE",
+        "target":  "scripts/Consolidation1A/Client/bin/Release/net11.0/Client.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+                             "Spatial.Core ../../../src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll"
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1A/Client/Program.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1A/Inventory/Inventory.csproj",
+        "assembly":  "Inventory",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation1A/Inventory/bin/Release/net11.0/Inventory.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1A/Inventory/Program.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1B/Baseline.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation1B/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1B/Baseline.cs",
+                        "scripts/Consolidation1B/Consumers.cs",
+                        "scripts/Consolidation1B/Diagnostics.cs",
+                        "scripts/Consolidation1B/Ownership.cs",
+                        "scripts/Consolidation1B/Spatial.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxSurface.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1BReport/Report.csproj",
+        "assembly":  "Report",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation1BReport/bin/Release/net11.0/Report.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1BReport/Program.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1C/Chunks.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation1C/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1C/Checks.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Density.cs",
+                        "scripts/Consolidation1C/Edits.cs",
+                        "scripts/Consolidation1C/Integration.cs",
+                        "scripts/Consolidation1C/Local.cs",
+                        "scripts/Consolidation1C/Memory.cs",
+                        "scripts/Consolidation1C/Owners.cs",
+                        "scripts/Consolidation1C/Rays.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "scripts/Consolidation1C/obj/Host.cs",
+                        "scripts/Consolidation1C/obj/Surface.cs",
+                        "scripts/Consolidation1C/obj/Shapes.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1CL/Layout.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;LOCAL_LAYOUTS;RELEASE",
+        "target":  "scripts/Consolidation1CL/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1CL/Edits.cs",
+                        "scripts/Consolidation1CL/Integration.cs",
+                        "scripts/Consolidation1CL/Layouts.cs",
+                        "scripts/Consolidation1CL/Memory.cs",
+                        "scripts/Consolidation1CL/Operations.cs",
+                        "scripts/Consolidation1CL/Owners.cs",
+                        "scripts/Consolidation1CL/RayCases.cs",
+                        "scripts/Consolidation1CL/Verify.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "scripts/Consolidation1C/Checks.cs",
+                        "scripts/Consolidation1C/Local.cs",
+                        "scripts/Consolidation1CL/obj/Host.cs",
+                        "scripts/Consolidation1CL/obj/Surface.cs",
+                        "scripts/Consolidation1CL/obj/Shapes.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1D/Experiment.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;LOCAL_LAYOUTS;RELEASE",
+        "target":  "scripts/Consolidation1D/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj",
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1D/Adapters.cs",
+                        "scripts/Consolidation1D/Audit.cs",
+                        "scripts/Consolidation1D/Changes.cs",
+                        "scripts/Consolidation1D/Differential.cs",
+                        "scripts/Consolidation1D/FineChecks.cs",
+                        "scripts/Consolidation1D/Memory.cs",
+                        "scripts/Consolidation1D/Owners.cs",
+                        "scripts/Consolidation1D/Queries.cs",
+                        "scripts/Consolidation1D/Rays.cs",
+                        "scripts/Consolidation1D/StateChecks.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "scripts/Consolidation1CL/Layouts.cs",
+                        "scripts/Consolidation1CL/Integration.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "scripts/Consolidation1C/Checks.cs",
+                        "scripts/Consolidation1D/obj/Host.cs",
+                        "scripts/Consolidation1D/obj/Surface.cs",
+                        "scripts/Consolidation1D/obj/Shapes.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1E/Experiment.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;LOCAL_LAYOUTS;RELEASE",
+        "target":  "scripts/Consolidation1E/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj",
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1E/Adapters.cs",
+                        "scripts/Consolidation1E/Audit.cs",
+                        "scripts/Consolidation1E/Detail.cs",
+                        "scripts/Consolidation1E/Differential.cs",
+                        "scripts/Consolidation1E/Integration.cs",
+                        "scripts/Consolidation1E/Matrix.cs",
+                        "scripts/Consolidation1E/Memory.cs",
+                        "scripts/Consolidation1E/Owners.cs",
+                        "scripts/Consolidation1E/Parts.cs",
+                        "scripts/Consolidation1E/Play.cs",
+                        "scripts/Consolidation1E/Queries.cs",
+                        "scripts/Consolidation1E/Rays.cs",
+                        "scripts/Consolidation1E/Regional.cs",
+                        "scripts/Consolidation1E/Single.cs",
+                        "scripts/Consolidation1E/StateChecks.cs",
+                        "scripts/Consolidation1E/Thermal.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "scripts/Consolidation1CL/Layouts.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "scripts/Consolidation1C/Checks.cs",
+                        "scripts/Consolidation1E/obj/Host.cs",
+                        "scripts/Consolidation1E/obj/Surface.cs",
+                        "scripts/Consolidation1E/obj/Shapes.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1F/Experiment.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;LOCAL_LAYOUTS;RELEASE",
+        "target":  "scripts/Consolidation1F/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+                     "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj",
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1F/Checks.cs",
+                        "scripts/Consolidation1F/Integration.cs",
+                        "scripts/Consolidation1F/Lifetimes.cs",
+                        "scripts/Consolidation1F/Memory.cs",
+                        "scripts/Consolidation1F/Original.cs",
+                        "scripts/Consolidation1F/Owners.cs",
+                        "scripts/Consolidation1F/Play.cs",
+                        "scripts/Consolidation1F/Queries.cs",
+                        "scripts/Consolidation1F/Rays.cs",
+                        "scripts/Consolidation1F/Scratch.cs",
+                        "scripts/Consolidation1F/Shapes.cs",
+                        "scripts/Consolidation1F/Thermal.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "scripts/Consolidation1CL/Layouts.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "scripts/Consolidation1C/Checks.cs",
+                        "scripts/Consolidation1F/obj/Host.cs",
+                        "scripts/Consolidation1F/obj/Surface.cs",
+                        "scripts/Consolidation1F/obj/Shapes.cs",
+                        "scripts/Consolidation1F/obj/Correction.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation1G/Experiment.csproj",
+        "assembly":  "Experiment",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation1G/bin/Release/net11.0/Experiment.dll",
+        "refs":  [
+                     "experiments/Spatial.Detail/Spatial.Detail.csproj",
+                     "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation1G/Changes.cs",
+                        "scripts/Consolidation1G/Checks.cs",
+                        "scripts/Consolidation1G/Distributions.cs",
+                        "scripts/Consolidation1G/Play.cs",
+                        "scripts/Consolidation1G/RayChecks.cs",
+                        "scripts/Consolidation1G/Reads.cs",
+                        "scripts/Consolidation1G/Travel.cs",
+                        "scripts/Consolidation1G/obj/Host.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2A/Experiment.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;LOCAL_LAYOUTS;RELEASE",
+        "target":  "scripts/Consolidation2A/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+                     "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj",
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2A/Bulk.cs",
+                        "scripts/Consolidation2A/Edits.cs",
+                        "scripts/Consolidation2A/Environmental.cs",
+                        "scripts/Consolidation2A/ExceptionOwnership.cs",
+                        "scripts/Consolidation2A/Memory.cs",
+                        "scripts/Consolidation2A/Owners.cs",
+                        "scripts/Consolidation2A/Patterns.cs",
+                        "scripts/Consolidation2A/Play.cs",
+                        "scripts/Consolidation2A/Queries.cs",
+                        "scripts/Consolidation2A/Setup.cs",
+                        "scripts/Consolidation2A/Sustained.cs",
+                        "scripts/Consolidation2A/Terrain.cs",
+                        "scripts/Consolidation2A/Thermal.cs",
+                        "scripts/Consolidation2A/Travel.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "scripts/Consolidation1CL/Layouts.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "scripts/Consolidation1C/Checks.cs",
+                        "scripts/Consolidation2A/obj/Host.cs",
+                        "scripts/Consolidation2A/obj/Surface.cs",
+                        "scripts/Consolidation2A/obj/Shapes.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2B/Experiment.csproj",
+        "assembly":  "Modules.Bench",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2B/bin/Release/net11.0/Modules.Bench.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2B/Checks.cs",
+                        "scripts/Consolidation2B/Costs.cs",
+                        "scripts/Consolidation2B/Exposure.cs",
+                        "scripts/Consolidation2B/Lifetime.cs",
+                        "examples/Modules.Sample/Room.cs",
+                        "scripts/Consolidation2B/obj/Original.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2C/Experiment.csproj",
+        "assembly":  "Activity.Bench",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2C/bin/Release/net11.0/Activity.Bench.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj",
+                     "experiments/Spatial.Activity/Spatial.Activity.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2C/Checks.cs",
+                        "scripts/Consolidation2C/Ownership.cs",
+                        "scripts/Consolidation2C/Steady.cs",
+                        "scripts/Consolidation2C/Support.cs",
+                        "scripts/Consolidation2C/Trials.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2D/Experiment.csproj",
+        "assembly":  "Activity.Bench",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2D/bin/Release/net11.0/Activity.Bench.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj",
+                     "experiments/Spatial.Activity/Spatial.Activity.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2D/Checks.cs",
+                        "scripts/Consolidation2D/Comparisons.cs",
+                        "scripts/Consolidation2D/Diagnostics.cs",
+                        "scripts/Consolidation2D/Host.cs",
+                        "scripts/Consolidation2D/PublicationChecks.cs",
+                        "scripts/Consolidation2D/Review.cs",
+                        "examples/Modules.Sample/Room.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2E/Batch/Batch.csproj",
+        "assembly":  "Batch",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2E/Batch/bin/Release/net11.0/Batch.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2E/Batch/Program.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2E/Cases/Cases.csproj",
+        "assembly":  "Cases",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2E/Cases/bin/Release/net11.0/Cases.dll",
+        "refs":  [
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Objects/Spatial.Objects.csproj",
+                     "experiments/Spatial.Activity/Spatial.Activity.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2E/Cases/Dense.cs",
+                        "scripts/Consolidation2E/Cases/Objects.cs",
+                        "scripts/Consolidation2E/Cases/Options.cs"
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2E/Report/Report.csproj",
+        "assembly":  "Report",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2E/Report/bin/Release/net11.0/Report.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+
+                    ]
+    },
+    {
+        "id":  "scripts/Consolidation2E/Room/Probe.csproj",
+        "assembly":  "Probe",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "scripts/Consolidation2E/Room/bin/Release/net11.0/Probe.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "scripts/Consolidation2E/Room/Program.cs",
+                        "experiments/HeatRoom/Simulation/Room.cs",
+                        "experiments/HeatRoom/Simulation/Flow.cs",
+                        "experiments/HeatRoom/Simulation/Experiment.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Carrier/Spatial.Carrier.csproj",
+        "assembly":  "Spatial.Carrier",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Carrier/bin/Release/net11.0/Spatial.Carrier.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Carrier/Carrier.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+        "assembly":  "Spatial.Core.Next",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;SPATIAL_NEXT_STEPPER;RELEASE",
+        "target":  "src/Spatial.Core.Next/bin/Release/net11.0/Spatial.Core.Next.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Core.Next/Block.cs",
+                        "src/Spatial.Core.Next/Contracts.cs",
+                        "src/Spatial.Core.Next/OccupancyView.cs",
+                        "src/Spatial.Core.Next/OccupancyWorld.cs",
+                        "src/Spatial.Core.Next/Traversal.cs",
+                        "src/Spatial.Core/CellRayStepper.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Core/Spatial.Core.csproj",
+        "assembly":  "Spatial.Core",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Core/bin/Release/net11.0/Spatial.Core.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+                        "Spatial.Tests",
+                        "Spatial.Benchmarks",
+                        "Spatial.Viewer"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Core/AggregateExperiment.cs",
+                        "src/Spatial.Core/AggregateMaintenance.cs",
+                        "src/Spatial.Core/AggregateReader.cs",
+                        "src/Spatial.Core/BatchedUniformBrickGrid.cs",
+                        "src/Spatial.Core/BlockRayExperiment.cs",
+                        "src/Spatial.Core/BlockRayTraversal.cs",
+                        "src/Spatial.Core/BrickGridSnapshot.cs",
+                        "src/Spatial.Core/BrickRayTraversal.cs",
+                        "src/Spatial.Core/CellRayStepper.cs",
+                        "src/Spatial.Core/ChainStatistics.cs",
+                        "src/Spatial.Core/CompactUniformStorage.cs",
+                        "src/Spatial.Core/CompressedColumns.cs",
+                        "src/Spatial.Core/CompressedPages.cs",
+                        "src/Spatial.Core/CompressedPath.cs",
+                        "src/Spatial.Core/DistanceBounds.cs",
+                        "src/Spatial.Core/DistanceTreeStorage.cs",
+                        "src/Spatial.Core/DomainLattice.cs",
+                        "src/Spatial.Core/HierarchicalBrickGrid.cs",
+                        "src/Spatial.Core/LatticeQuantizer.cs",
+                        "src/Spatial.Core/NearestOccupied.cs",
+                        "src/Spatial.Core/OccupancyView.cs",
+                        "src/Spatial.Core/OccupancyWorld.cs",
+                        "src/Spatial.Core/PackedBrickTree.cs",
+                        "src/Spatial.Core/ParentColumns.cs",
+                        "src/Spatial.Core/PartitionedRootDirectory.cs",
+                        "src/Spatial.Core/PreparedComponents.cs",
+                        "src/Spatial.Core/PreparedConsumption.cs",
+                        "src/Spatial.Core/RayPreparation.cs",
+                        "src/Spatial.Core/RegionBaselineTrace.cs",
+                        "src/Spatial.Core/RegionLod.cs",
+                        "src/Spatial.Core/RegionTraversal.cs",
+                        "src/Spatial.Core/RootAcceleration.cs",
+                        "src/Spatial.Core/SiblingTreeRoot.cs",
+                        "src/Spatial.Core/SnapshotAccounting.cs",
+                        "src/Spatial.Core/SparseBrickGrid.cs",
+                        "src/Spatial.Core/SpatialBlock64.cs",
+                        "src/Spatial.Core/SpatialCoordinates.cs",
+                        "src/Spatial.Core/SpatialInspection.cs",
+                        "src/Spatial.Core/TreeDistanceReader.cs",
+                        "src/Spatial.Core/TreePage.cs",
+                        "src/Spatial.Core/TreeRayRefinements.cs",
+                        "src/Spatial.Core/TreeRayTraversal.cs",
+                        "src/Spatial.Core/TreeReadStorage.cs",
+                        "src/Spatial.Core/TreeRegionReader.cs",
+                        "src/Spatial.Core/TreeRootTraversal.cs",
+                        "src/Spatial.Core/TreeSnapshot.cs",
+                        "src/Spatial.Core/UniformBrickGrid.cs",
+                        "src/Spatial.Core/UniformInspection.cs",
+                        "src/Spatial.Core/UniformQueries.cs",
+                        "src/Spatial.Core/UniformRegionReader.cs",
+                        "src/Spatial.Core/UniformRootDirectory.cs",
+                        "src/Spatial.Core/UniformStorage.cs",
+                        "src/Spatial.Core/UniformTerminalRuns.cs",
+                        "src/Spatial.Core/VoxelRay.cs",
+                        "src/Spatial.Core/WsvtRay.cs",
+                        "src/Spatial.Core/WsvtSnapshot.cs",
+                        "src/Spatial.Core/WsvtWorld.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Flow/Spatial.Flow.csproj",
+        "assembly":  "Spatial.Flow",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Flow/bin/Release/net11.0/Spatial.Flow.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+                        "Spatial.Benchmarks",
+                        "Spatial.Viewer",
+                        "Spatial.Scaling.Sample",
+                        "Spatial.Tests"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Flow/ActiveFlowObservation.cs",
+                        "src/Spatial.Flow/ActiveFlowValidation.cs",
+                        "src/Spatial.Flow/ActiveLocalFlow.cs",
+                        "src/Spatial.Flow/DirectFlowField.cs",
+                        "src/Spatial.Flow/DirectFlowRecords.cs",
+                        "src/Spatial.Flow/DownstreamWind.cs",
+                        "src/Spatial.Flow/FlowField.cs",
+                        "src/Spatial.Flow/FlowSource.cs",
+                        "src/Spatial.Flow/FlowVectorCodec.cs",
+                        "src/Spatial.Flow/InfluenceAudit.cs",
+                        "src/Spatial.Flow/LocalFlowDirectory.cs",
+                        "src/Spatial.Flow/LocalFlowField.cs",
+                        "src/Spatial.Flow/LocalFlowRecords.cs",
+                        "src/Spatial.Flow/ResponsiveFlow.cs",
+                        "src/Spatial.Flow/WindAnticipation.cs",
+                        "src/Spatial.Flow/WindCapture.cs",
+                        "src/Spatial.Flow/WindExpansion.cs",
+                        "src/Spatial.Flow/WindFiltering.cs",
+                        "src/Spatial.Flow/WindLocal.cs",
+                        "src/Spatial.Flow/WindowStats.cs",
+                        "src/Spatial.Flow/WindScaling.cs",
+                        "src/Spatial.Flow/WindSweep.cs",
+                        "src/Spatial.Flow/WindWindows.cs",
+                        "src/Spatial.Wind/HorizontalShelter.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Objects/Spatial.Objects.csproj",
+        "assembly":  "Spatial.Objects",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Objects/bin/Release/net11.0/Spatial.Objects.dll",
+        "refs":  [
+
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Objects/ObjectIndex.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Observations/Spatial.Observations.csproj",
+        "assembly":  "Spatial.Observations",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Observations/bin/Release/net11.0/Spatial.Observations.dll",
+        "refs":  [
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Observations/Observation.cs",
+                        "src/Spatial.Observations/Region.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Reference/Spatial.Reference.csproj",
+        "assembly":  "Spatial.Reference",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Reference/bin/Release/net11.0/Spatial.Reference.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Reference/DenseVoxelGrid.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Smoke/Spatial.Smoke.csproj",
+        "assembly":  "Spatial.Smoke",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Smoke/bin/Release/net11.0/Spatial.Smoke.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Smoke/Adaptive.cs",
+                        "src/Spatial.Smoke/Connectivity.cs",
+                        "src/Spatial.Smoke/Dense.cs",
+                        "src/Spatial.Smoke/Profiles.cs",
+                        "src/Spatial.Smoke/Replenishment.cs",
+                        "src/Spatial.Smoke/SmokeAudit.cs",
+                        "src/Spatial.Smoke/SmokeDrift.cs",
+                        "src/Spatial.Smoke/SmokeField.cs",
+                        "src/Spatial.Smoke/SmokeFixtures.cs",
+                        "src/Spatial.Smoke/SmokeStart.cs",
+                        "src/Spatial.Smoke/SmokeTemperature.cs",
+                        "src/Spatial.Smoke/SmokeView.cs",
+                        "src/Spatial.Smoke/Ventilation.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Thermal/Spatial.Thermal.csproj",
+        "assembly":  "Spatial.Thermal",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Thermal/bin/Release/net11.0/Spatial.Thermal.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+                        "Spatial.Benchmarks",
+                        "Spatial.Scaling.Sample",
+                        "Spatial.Viewer"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Thermal/LayeredAir.cs",
+                        "src/Spatial.Thermal/PortPatch.cs",
+                        "src/Spatial.Thermal/RefinedExchange.cs",
+                        "src/Spatial.Thermal/RefinedThermalField.cs",
+                        "src/Spatial.Thermal/RefinedThermalView.cs",
+                        "src/Spatial.Thermal/RoomAdvance.cs",
+                        "src/Spatial.Thermal/RoomAudit.cs",
+                        "src/Spatial.Thermal/RoomHeat.cs",
+                        "src/Spatial.Thermal/RoomInspection.cs",
+                        "src/Spatial.Thermal/RoomInterfaces.cs",
+                        "src/Spatial.Thermal/RoomLocal.cs",
+                        "src/Spatial.Thermal/RoomObservation.cs",
+                        "src/Spatial.Thermal/RoomSupply.cs",
+                        "src/Spatial.Thermal/SeamTransport.cs",
+                        "src/Spatial.Thermal/ThermalField.cs",
+                        "src/Spatial.Thermal/ThermalGeometry.cs",
+                        "src/Spatial.Thermal/ThermalGrid.cs",
+                        "src/Spatial.Thermal/ThermalMaterials.cs",
+                        "src/Spatial.Thermal/ThermalTransport.cs",
+                        "src/Spatial.Thermal/ThermalView.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Volumes/Spatial.Volumes.csproj",
+        "assembly":  "Spatial.Volumes",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Volumes/bin/Release/net11.0/Spatial.Volumes.dll",
+        "refs":  [
+                     "src/Spatial.Objects/Spatial.Objects.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Volumes/Connectivity.cs",
+                        "src/Spatial.Volumes/ConnectivityView.cs",
+                        "src/Spatial.Volumes/VolumePersistence.cs",
+                        "src/Spatial.Volumes/VolumeRegistry.cs",
+                        "src/Spatial.Volumes/VolumeView.cs"
+                    ]
+    },
+    {
+        "id":  "src/Spatial.Wind/Spatial.Wind.csproj",
+        "assembly":  "Spatial.Wind",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "src/Spatial.Wind/bin/Release/net11.0/Spatial.Wind.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj"
+                 ],
+        "friends":  [
+                        "Spatial.Benchmarks"
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "src/Spatial.Wind/HorizontalShelter.cs",
+                        "src/Spatial.Wind/WindAdvection.cs",
+                        "src/Spatial.Wind/WindDirectional.cs",
+                        "src/Spatial.Wind/WindDirectionalRegion.cs",
+                        "src/Spatial.Wind/WindField.cs",
+                        "src/Spatial.Wind/WindRefreshCadence.cs",
+                        "src/Spatial.Wind/WindRegionSampler.cs",
+                        "src/Spatial.Wind/WindShelter.cs",
+                        "src/Spatial.Wind/WindShelterLayer.cs",
+                        "src/Spatial.Wind/WindSource.cs",
+                        "src/Spatial.Wind/WindTexture.cs"
+                    ]
+    },
+    {
+        "id":  "tests/Architecture.Review/Architecture.Review.csproj",
+        "assembly":  "Architecture.Review",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "tests/Architecture.Review/bin/Release/net11.0/Architecture.Review.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Observations/Spatial.Observations.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tests/Architecture.Review/Program.cs",
+                        "src/Spatial.Core/SpatialBlock64.cs"
+                    ]
+    },
+    {
+        "id":  "tests/Next.Tests/Next.Tests.csproj",
+        "assembly":  "Next.Tests",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "tests/Next.Tests/bin/Release/net11.0/Next.Tests.dll",
+        "refs":  [
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tests/Next.Tests/Program.cs"
+                    ]
+    },
+    {
+        "id":  "tests/PrivateMath/PrivateMath.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "tests/PrivateMath/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tests/PrivateMath/Boundaries.cs",
+                        "tests/PrivateMath/Inventory.cs",
+                        "tests/PrivateMath/Quarter.cs",
+                        "tests/PrivateMath/Queries.cs",
+                        "tests/PrivateMath/Rays.cs"
+                    ]
+    },
+    {
+        "id":  "tests/RoomHeat.Materials/RoomHeat.Materials.csproj",
+        "assembly":  "Spatial.Benchmarks",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "tests/RoomHeat.Materials/bin/Release/net11.0/Spatial.Benchmarks.dll",
+        "refs":  [
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tests/RoomHeat.Materials/Program.cs"
+                    ]
+    },
+    {
+        "id":  "tests/Spatial.Tests/Spatial.Tests.csproj",
+        "assembly":  "Spatial.Tests",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "tests/Spatial.Tests/bin/Release/net11.0/Spatial.Tests.dll",
+        "refs":  [
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Volumes/Spatial.Volumes.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tests/Spatial.Tests/ActiveFlowTests.cs",
+                        "tests/Spatial.Tests/AggregateExperimentTests.cs",
+                        "tests/Spatial.Tests/AirTests.cs",
+                        "tests/Spatial.Tests/ApplicationCompositionTests.cs",
+                        "tests/Spatial.Tests/BatchedUniformTests.cs",
+                        "tests/Spatial.Tests/BlockTests.cs",
+                        "tests/Spatial.Tests/BrickGridTests.cs",
+                        "tests/Spatial.Tests/CampaignDiagnosticsTests.cs",
+                        "tests/Spatial.Tests/CompactNativeTests.cs",
+                        "tests/Spatial.Tests/CompositionTests.cs",
+                        "tests/Spatial.Tests/CompressedColumnTests.cs",
+                        "tests/Spatial.Tests/CompressedPathTests.cs",
+                        "tests/Spatial.Tests/ConnectivityTests.cs",
+                        "tests/Spatial.Tests/ConventionalWorkloadTests.cs",
+                        "tests/Spatial.Tests/DirectFlowTests.cs",
+                        "tests/Spatial.Tests/DistanceReaderTests.cs",
+                        "tests/Spatial.Tests/ExpandedTests.cs",
+                        "tests/Spatial.Tests/HierarchyTests.cs",
+                        "tests/Spatial.Tests/IncrementalTreeTests.cs",
+                        "tests/Spatial.Tests/LatticeTests.cs",
+                        "tests/Spatial.Tests/LocalFlowCompressionTests.cs",
+                        "tests/Spatial.Tests/LocalFlowTests.cs",
+                        "tests/Spatial.Tests/NativeCompositionTests.cs",
+                        "tests/Spatial.Tests/NativePartitionTests.cs",
+                        "tests/Spatial.Tests/ObjectAssociationTests.cs",
+                        "tests/Spatial.Tests/OccupancyApiTests.cs",
+                        "tests/Spatial.Tests/PagedTreeTests.cs",
+                        "tests/Spatial.Tests/ParentColumnTests.cs",
+                        "tests/Spatial.Tests/PrevailingFlowTests.cs",
+                        "tests/Spatial.Tests/Program.cs",
+                        "tests/Spatial.Tests/RecordingTests.cs",
+                        "tests/Spatial.Tests/RefinementTests.cs",
+                        "tests/Spatial.Tests/RegionReaderTests.cs",
+                        "tests/Spatial.Tests/ResponsiveTests.cs",
+                        "tests/Spatial.Tests/RootAccelerationTests.cs",
+                        "tests/Spatial.Tests/RootDirectoryTests.cs",
+                        "tests/Spatial.Tests/SandboxDemandTests.cs",
+                        "tests/Spatial.Tests/ScenarioTests.cs",
+                        "tests/Spatial.Tests/StorageTests.cs",
+                        "tests/Spatial.Tests/SubtreeAwarenessTests.cs",
+                        "tests/Spatial.Tests/ThermalMaterialTests.cs",
+                        "tests/Spatial.Tests/ThermalTests.cs",
+                        "tests/Spatial.Tests/TraversalExperimentTests.cs",
+                        "tests/Spatial.Tests/TraversalReuseTests.cs",
+                        "tests/Spatial.Tests/UniformCoverageTests.cs",
+                        "tests/Spatial.Tests/UpperPageTests.cs",
+                        "tests/Spatial.Tests/VolumeTests.cs",
+                        "tests/Spatial.Tests/VoxelRayTests.cs",
+                        "tests/Spatial.Tests/WindDirectionalTests.cs",
+                        "tests/Spatial.Tests/WindIntegrationTests.cs",
+                        "tests/Spatial.Tests/WindPreparationTests.cs",
+                        "tests/Spatial.Tests/WindShelterTests.cs",
+                        "tests/Spatial.Tests/WindTests.cs",
+                        "tests/Spatial.Tests/WsvtTests.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "tools/Spatial.Viewer/SandboxSurface.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/SandboxStorage.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/ThermalSlab.cs",
+                        "fixtures/RefinementFixture.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs"
+                    ]
+    },
+    {
+        "id":  "tests/Windward.Replay/Windward.Replay.csproj",
+        "assembly":  "Windward.Replay",
+        "runtime":  "net11.0",
+        "kind":  "Exe",
+        "configuration":  "Release",
+        "defines":  "TRACE;RELEASE",
+        "target":  "tests/Windward.Replay/bin/Release/net11.0/Windward.Replay.dll",
+        "refs":  [
+                     "experiments/Environmental.Dynamics/Dynamics.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tests/Windward.Replay/Program.cs",
+                        "games/Spatial.PlayableWorld/EnvironmentRun.cs",
+                        "games/Spatial.PlayableWorld/SourceReplay.cs"
+                    ]
+    },
+    {
+        "id":  "tools/Spatial.Viewer/Spatial.Viewer.csproj",
+        "assembly":  "Spatial.Viewer",
+        "runtime":  "net11.0",
+        "kind":  "Library",
+        "configuration":  "Debug",
+        "defines":  "GODOT;GODOT_WINDOWS;GODOT_PC;GODOT4;GODOT4_7;GODOT4_7_2;GODOT4_OR_GREATER;GODOT4_0_OR_GREATER;GODOT4_1_OR_GREATER;GODOT4_2_OR_GREATER;GODOT4_3_OR_GREATER;GODOT4_4_OR_GREATER;GODOT4_5_OR_GREATER;GODOT4_6_OR_GREATER;GODOT4_7_OR_GREATER;GODOT4_7_0_OR_GREATER;GODOT4_7_1_OR_GREATER;GODOT4_7_2_OR_GREATER;TRACE;LOCAL_LAYOUTS;DEBUG;TOOLS",
+        "target":  "tools/Spatial.Viewer/.godot/mono/temp/bin/Debug/Spatial.Viewer.dll",
+        "refs":  [
+                     "src/Spatial.Carrier/Spatial.Carrier.csproj",
+                     "src/Spatial.Core.Next/Spatial.Core.Next.csproj",
+                     "experiments/Spatial.Ordinary/Spatial.Ordinary.csproj",
+                     "experiments/Spatial.Detail/Spatial.Detail.csproj",
+                     "experiments/Spatial.Activity/Spatial.Activity.csproj",
+                     "experiments/Spatial.Hybrids/Spatial.Hybrids.csproj",
+                     "experiments/Spatial.Micro/Spatial.Micro.csproj",
+                     "src/Spatial.Core/Spatial.Core.csproj",
+                     "src/Spatial.Smoke/Spatial.Smoke.csproj",
+                     "src/Spatial.Wind/Spatial.Wind.csproj",
+                     "src/Spatial.Flow/Spatial.Flow.csproj",
+                     "src/Spatial.Thermal/Spatial.Thermal.csproj",
+                     "src/Spatial.Reference/Spatial.Reference.csproj"
+                 ],
+        "friends":  [
+
+                    ],
+        "packages":  [
+                         "Godot.SourceGenerators 4.7.2",
+                         "GodotSharp 4.7.2",
+                         "GodotSharpEditor 4.7.2"
+                     ],
+        "assemblyRefs":  [
+
+                         ],
+        "sources":  [
+                        "tools/Spatial.Viewer/ActiveFlowLab.cs",
+                        "tools/Spatial.Viewer/ActivityLab.Consolidation.cs",
+                        "tools/Spatial.Viewer/ActivityLab.cs",
+                        "tools/Spatial.Viewer/AdvectionLab.cs",
+                        "tools/Spatial.Viewer/AggregateLab.cs",
+                        "tools/Spatial.Viewer/ChunkInspector.cs",
+                        "tools/Spatial.Viewer/ConsolidationLab.cs",
+                        "tools/Spatial.Viewer/ConsolidationSetup.cs",
+                        "tools/Spatial.Viewer/DetailLab.cs",
+                        "tools/Spatial.Viewer/DoorLab.cs",
+                        "tools/Spatial.Viewer/DownstreamLab.cs",
+                        "tools/Spatial.Viewer/FlowLab.cs",
+                        "tools/Spatial.Viewer/HeaterLab.cs",
+                        "tools/Spatial.Viewer/HybridLab.cs",
+                        "tools/Spatial.Viewer/InfluencePanel.cs",
+                        "tools/Spatial.Viewer/LatticeViewer.cs",
+                        "tools/Spatial.Viewer/LocalFlowLab.cs",
+                        "tools/Spatial.Viewer/LocalRounds.cs",
+                        "tools/Spatial.Viewer/LocalWorldChecks.cs",
+                        "tools/Spatial.Viewer/MicroInspector.cs",
+                        "tools/Spatial.Viewer/MixedApplicationLab.cs",
+                        "tools/Spatial.Viewer/ModuleLab.cs",
+                        "tools/Spatial.Viewer/NativeDirectoryLab.cs",
+                        "tools/Spatial.Viewer/ObjectPublicationLab.cs",
+                        "tools/Spatial.Viewer/OccupancyKernelLab.cs",
+                        "tools/Spatial.Viewer/OctreeWorkloadLab.cs",
+                        "tools/Spatial.Viewer/OpeningLab.cs",
+                        "tools/Spatial.Viewer/OpeningTransport.cs",
+                        "tools/Spatial.Viewer/OrdinaryAdapter.cs",
+                        "tools/Spatial.Viewer/OrdinaryLab.cs",
+                        "tools/Spatial.Viewer/RayLab.cs",
+                        "tools/Spatial.Viewer/RecordLayoutLab.cs",
+                        "tools/Spatial.Viewer/RefinementLab.cs",
+                        "tools/Spatial.Viewer/SandboxChunks.cs",
+                        "tools/Spatial.Viewer/SandboxDemand.cs",
+                        "tools/Spatial.Viewer/SandboxDirectional.cs",
+                        "tools/Spatial.Viewer/SandboxEnvironment.cs",
+                        "tools/Spatial.Viewer/SandboxExpanded.cs",
+                        "tools/Spatial.Viewer/SandboxExpandedVerification.cs",
+                        "tools/Spatial.Viewer/SandboxHostDiagnostic.cs",
+                        "tools/Spatial.Viewer/SandboxLab.cs",
+                        "tools/Spatial.Viewer/SandboxNavigation.cs",
+                        "tools/Spatial.Viewer/SandboxPauseTrace.cs",
+                        "tools/Spatial.Viewer/SandboxReplay.cs",
+                        "tools/Spatial.Viewer/SandboxResponseVerification.cs",
+                        "tools/Spatial.Viewer/SandboxRuntimeTrace.cs",
+                        "tools/Spatial.Viewer/SandboxSurface.cs",
+                        "tools/Spatial.Viewer/SandboxTerrain.cs",
+                        "tools/Spatial.Viewer/SandboxVerification.cs",
+                        "tools/Spatial.Viewer/SandboxWeather.cs",
+                        "tools/Spatial.Viewer/SandboxWindStudy.cs",
+                        "tools/Spatial.Viewer/SandboxWorld.cs",
+                        "tools/Spatial.Viewer/ScalarLab.cs",
+                        "tools/Spatial.Viewer/ScalarReplay.cs",
+                        "tools/Spatial.Viewer/ScalingLab.cs",
+                        "tools/Spatial.Viewer/ScenarioLab.cs",
+                        "tools/Spatial.Viewer/SmokeDraftLab.cs",
+                        "tools/Spatial.Viewer/SmokeFireLab.cs",
+                        "tools/Spatial.Viewer/SmokeLab.cs",
+                        "tools/Spatial.Viewer/SmokeVentLab.cs",
+                        "tools/Spatial.Viewer/ThermalLab.cs",
+                        "tools/Spatial.Viewer/ThermalVerification.cs",
+                        "tools/Spatial.Viewer/UniformLab.cs",
+                        "tools/Spatial.Viewer/VoxelSceneView.cs",
+                        "tools/Spatial.Viewer/WindDirections.cs",
+                        "tools/Spatial.Viewer/WindIsolation.cs",
+                        "tools/Spatial.Viewer/WindLab.cs",
+                        "tools/Spatial.Viewer/WindRecoveryLab.cs",
+                        "tools/Spatial.Viewer/WindShelterLab.cs",
+                        "tools/Spatial.Viewer/WindWeatherLab.cs",
+                        "tools/Spatial.Viewer/WindWebDraw.cs",
+                        "tools/Spatial.Viewer/WindWebLab.cs",
+                        "tools/Spatial.Viewer/WindWebPanel.cs",
+                        "examples/Modules.Sample/Room.cs",
+                        "scripts/Consolidation2A/Owners.cs",
+                        "scripts/Consolidation1C/Chunks.cs",
+                        "scripts/Consolidation1C/Travel.cs",
+                        "scripts/Consolidation1CL/Layouts.cs",
+                        "fixtures/Draft/Atmosphere.cs",
+                        "fixtures/Draft/Fire.cs",
+                        "scripts/Consolidation1F/Owners.cs",
+                        "fixtures/KickoffFixture.cs",
+                        "fixtures/DoorCorridorFixture.cs",
+                        "fixtures/ComparisonWorld.cs",
+                        "fixtures/LabScenario.cs",
+                        "fixtures/LabSession.cs",
+                        "fixtures/PreparedFixture.cs",
+                        "fixtures/SubtreeFixture.cs",
+                        "fixtures/Downstream/WindScene.cs",
+                        "fixtures/Downstream/WindTracks.cs",
+                        "fixtures/Refinement/Entry.cs",
+                        "fixtures/Refinement/Footprints.cs",
+                        "fixtures/Refinement/Scenarios.cs",
+                        "fixtures/Scaling/Directional.cs",
+                        "fixtures/Scaling/DirectionalScenes.cs",
+                        "fixtures/Scaling/Eligibility.cs",
+                        "fixtures/Scaling/HeaterRoom.cs",
+                        "fixtures/Scaling/HeatExperiment.cs",
+                        "fixtures/Scaling/HeatWorkshop.cs",
+                        "fixtures/Scaling/Oblique.cs",
+                        "fixtures/Scaling/Opening.cs",
+                        "fixtures/Scaling/PortAir.cs",
+                        "fixtures/Scaling/PortConsumer.cs",
+                        "fixtures/Scaling/PortMovement.cs",
+                        "fixtures/Scaling/PortProjection.cs",
+                        "fixtures/Scaling/Sampling.cs",
+                        "fixtures/Scaling/SandboxSeed.cs",
+                        "fixtures/Scaling/Solve.cs",
+                        "fixtures/Scaling/ThroughPort.cs",
+                        "fixtures/Scaling/Weather.cs",
+                        "fixtures/Scaling/WeatherRun.cs",
+                        "fixtures/Scaling/WebFields.cs",
+                        "fixtures/Scaling/WebFixtures.cs",
+                        "fixtures/Scaling/WindWeb.cs",
+                        "fixtures/Scaling/World.cs",
+                        "fixtures/ThermalSlice.cs",
+                        "fixtures/SandboxWindowsTiming.cs",
+                        "fixtures/OctreeWorkloads/AssociationBaseline.cs",
+                        "fixtures/OctreeWorkloads/AssociationItemIndex.cs",
+                        "fixtures/OctreeWorkloads/AssociationQueries.cs",
+                        "fixtures/OctreeWorkloads/AssociationSlots.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectView.cs",
+                        "fixtures/OctreeWorkloads/CoherentObjectWriter.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOccupancy.cs",
+                        "fixtures/OctreeWorkloads/ConventionalOctreeSnapshots.cs",
+                        "fixtures/OctreeWorkloads/ItemDiscoveryTrace.cs",
+                        "fixtures/OctreeWorkloads/ItemWorkload.cs",
+                        "fixtures/OctreeWorkloads/MixedVoxelFixture.cs",
+                        "fixtures/OctreeWorkloads/NearestBaseline.cs",
+                        "fixtures/OctreeWorkloads/ObjectSnapshotBacking.cs",
+                        "fixtures/OctreeWorkloads/OrderedItemBins.cs",
+                        "fixtures/OctreeWorkloads/RegionWorkloadVisitors.cs",
+                        "fixtures/OctreeWorkloads/RetainedItemBins.cs",
+                        "fixtures/OctreeWorkloads/VoxelWorkload.cs",
+                        "fixtures/OctreeWorkloads/WorkloadGeometry.cs",
+                        "fixtures/OctreeWorkloads/WorkloadItemIndex.cs"
+                    ]
+    }
+]

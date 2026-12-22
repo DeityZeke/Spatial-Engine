@@ -1,0 +1,4 @@
+T0 volume=1 decimal=8328.6 air=8328.5999999999985 withdrawn=8328.6000000000004 difference=1.8189894035458565E-12 ulp=1.8189894035458565E-12 trial=0 fullWithdrawals=4096 accepted acceptedTime=1
+T2 volume=1 decimal=8328.6 air=8328.5999999999985 withdrawn=8328.6000000000004 difference=1.8189894035458565E-12 ulp=1.8189894035458565E-12 trial=0 fullWithdrawals=4096 accepted acceptedTime=1
+T0 volume=1024 decimal=8528486.4 air=8528486.3999999985 withdrawn=8528486.4000000004 difference=1.862645149230957E-09 ulp=1.862645149230957E-09 trial=0 fullWithdrawals=4096 rejected mass balance acceptedTime=0
+T2 volume=1024 decimal=8528486.4 air=8528486.3999999985 withdrawn=8528486.4000000004 difference=1.862645149230957E-09 ulp=1.862645149230957E-09 trial=0 fullWithdrawals=4096 rejected mass balance acceptedTime=0

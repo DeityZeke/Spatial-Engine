@@ -1,0 +1,156 @@
+[
+  {
+    "category": "active numerical",
+    "files": 30,
+    "bytes": 106355,
+    "lines": 2400,
+    "docs": 39
+  },
+  {
+    "category": "activity prototype",
+    "files": 6,
+    "bytes": 21851,
+    "lines": 586,
+    "docs": 0
+  },
+  {
+    "category": "build/navigation",
+    "files": 5,
+    "bytes": 2191,
+    "lines": 0,
+    "docs": 0
+  },
+  {
+    "category": "documentation",
+    "files": 360,
+    "bytes": 5371478,
+    "lines": 0,
+    "docs": 34590
+  },
+  {
+    "category": "evidence data",
+    "files": 8108,
+    "bytes": 991900754,
+    "lines": 0,
+    "docs": 0
+  },
+  {
+    "category": "evidence notes",
+    "files": 5,
+    "bytes": 28025,
+    "lines": 0,
+    "docs": 313
+  },
+  {
+    "category": "examples",
+    "files": 151,
+    "bytes": 893339,
+    "lines": 16892,
+    "docs": 0
+  },
+  {
+    "category": "fixtures",
+    "files": 60,
+    "bytes": 311337,
+    "lines": 7624,
+    "docs": 0
+  },
+  {
+    "category": "game assets/config",
+    "files": 64,
+    "bytes": 3617545,
+    "lines": 0,
+    "docs": 163
+  },
+  {
+    "category": "game source",
+    "files": 56,
+    "bytes": 435777,
+    "lines": 8910,
+    "docs": 0
+  },
+  {
+    "category": "installed core",
+    "files": 58,
+    "bytes": 511827,
+    "lines": 11670,
+    "docs": 0
+  },
+  {
+    "category": "interactive evidence",
+    "files": 43,
+    "bytes": 247794730,
+    "lines": 0,
+    "docs": 0
+  },
+  {
+    "category": "other experiments",
+    "files": 268,
+    "bytes": 2238232,
+    "lines": 20425,
+    "docs": 530
+  },
+  {
+    "category": "recovery",
+    "files": 24,
+    "bytes": 3465566,
+    "lines": 112,
+    "docs": 76
+  },
+  {
+    "category": "reference",
+    "files": 2,
+    "bytes": 4991,
+    "lines": 129,
+    "docs": 0
+  },
+  {
+    "category": "research tooling",
+    "files": 496,
+    "bytes": 2872738,
+    "lines": 46505,
+    "docs": 538
+  },
+  {
+    "category": "spatial capabilities",
+    "files": 11,
+    "bytes": 43065,
+    "lines": 1015,
+    "docs": 0
+  },
+  {
+    "category": "successor",
+    "files": 7,
+    "bytes": 33865,
+    "lines": 687,
+    "docs": 34
+  },
+  {
+    "category": "supported environmental",
+    "files": 73,
+    "bytes": 435542,
+    "lines": 9991,
+    "docs": 0
+  },
+  {
+    "category": "tracked tmp",
+    "files": 58,
+    "bytes": 75486970,
+    "lines": 422,
+    "docs": 0
+  },
+  {
+    "category": "verification",
+    "files": 108,
+    "bytes": 856130,
+    "lines": 15847,
+    "docs": 0
+  },
+  {
+    "category": "viewer",
+    "files": 162,
+    "bytes": 1017124,
+    "lines": 20918,
+    "docs": 0
+  }
+]

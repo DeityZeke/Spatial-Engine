@@ -1,0 +1,1 @@
+CSC : error CS2001: Source file '<export>\src\Spatial.Core.Next\../Spatial.Core/CellRayStepper.cs' could not be found. [<export>\src\Spatial.Core.Next\Spatial.Core.Next.csproj]

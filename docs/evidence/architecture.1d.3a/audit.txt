@@ -1,0 +1,41 @@
+﻿Generated experiments/Spatial.Detail/obj/Stepper.cs exists=True
+Generated experiments/Spatial.Hybrids/obj/Release/Parent.cs exists=True
+Generated experiments/Spatial.Ordinary/obj/Release/Shared.cs exists=True
+Generated scripts/Consolidation1C/obj/Host.cs exists=False
+Generated scripts/Consolidation1C/obj/Surface.cs exists=False
+Generated scripts/Consolidation1C/obj/Shapes.cs exists=False
+Generated scripts/Consolidation1CL/obj/Host.cs exists=False
+Generated scripts/Consolidation1CL/obj/Surface.cs exists=False
+Generated scripts/Consolidation1CL/obj/Shapes.cs exists=False
+Generated scripts/Consolidation1D/obj/Host.cs exists=False
+Generated scripts/Consolidation1D/obj/Surface.cs exists=False
+Generated scripts/Consolidation1D/obj/Shapes.cs exists=False
+Generated scripts/Consolidation1E/obj/Host.cs exists=False
+Generated scripts/Consolidation1E/obj/Surface.cs exists=False
+Generated scripts/Consolidation1E/obj/Shapes.cs exists=False
+Generated scripts/Consolidation1F/obj/Host.cs exists=False
+Generated scripts/Consolidation1F/obj/Surface.cs exists=False
+Generated scripts/Consolidation1F/obj/Shapes.cs exists=False
+Generated scripts/Consolidation1F/obj/Correction.cs exists=False
+Generated scripts/Consolidation1G/obj/Host.cs exists=True
+Generated scripts/Consolidation2A/obj/Host.cs exists=True
+Generated scripts/Consolidation2A/obj/Surface.cs exists=True
+Generated scripts/Consolidation2A/obj/Shapes.cs exists=True
+Generated scripts/Consolidation2B/obj/Original.cs exists=True
+PASS 10155 ordered tracked paths, 89 evaluated projects and 1622 compile entries including repeated links
+project 233
+friend 26
+binary input 10
+package 6
+linked source 758
+recovered source 35
+PE 507
+PASS all 10 runtime PEs, direct project references and observed spatial edges within transitive closure
+Repeated compile inputs 112
+Spatial.Core.Next PE System.Runtime, System.Collections, System.Memory, System.Linq, System.Threading
+Dynamics PE System.Runtime, System.Collections, System.Numerics.Vectors, System.Memory, System.Linq
+Spatial.PlayableWorld PE System.Runtime, GodotSharp, Spatial.Core.Next, System.Collections, Dynamics, Spatial.Volumes, Spatial.Observations, System.Collections.Immutable, Spatial.Objects, System.Diagnostics.Process, System.Runtime.InteropServices, System.Numerics.Vectors, System.Security.Cryptography, System.Text.Json, System.Linq, System.Console, System.Threading, System.Memory
+Tracked C# paths outside evaluated Compile 29
+other experiments 8
+research tooling 13
+tracked tmp 8
