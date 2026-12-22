@@ -7,6 +7,7 @@ static class DepletionCycles
     static Movement Still(SectionGrid g)=>new(g,new double[g.N],new double[g.N],.25);
     public static void Run()
     {
+        DecimalCycles();
         Partial();
         double peak=0,ledger=0;
         int advances=0,rejects=0;
@@ -16,6 +17,48 @@ static class DepletionCycles
             catch(Exception e){throw new InvalidDataException($"failed seed={seed}",e);}
         }
         Console.WriteLine($"LIFE seeds=3200..3215 advances={advances} expectedRejects={rejects} worstPhysicalG={peak:R} worstLedgerG={ledger:R}");
+    }
+
+    // Revisit the failing scale repeatedly. Change ID priority across drains
+    // without changing the physical set of cells or the accepted schedule.
+    static void DecimalCycles()
+    {
+        var g=SectionGrid.Flat(64,64,1,1);
+        var still=new Movement(g,new double[g.N],new double[g.N],1);
+        var ids=Enumerable.Range(0,g.N).ToArray();
+        List<Episode> schedule=[];
+        decimal[] expected=new decimal[4];
+        for(int cycle=0;cycle<4;cycle++)
+        {
+            if(cycle==1)Array.Reverse(ids);
+            if(cycle==2)new Random(3233).Shuffle(ids);
+            for(int i=0;i<g.N;i++)
+            {
+                int time=cycle*2;
+                decimal v=cycle==0?10.1m:(i%3==0?100.1m:(i%3==1?.3m:1.1m));
+                expected[cycle]+=v;
+                schedule.Add(new(time*g.N+i,Emit,i,time,time+1,(double)v));
+                schedule.Add(new((time+1)*g.N+ids[i],Lose,i,time+1,time+2,(double)v));
+            }
+        }
+        var plan=new InventoryPlan("decimal",g,Scheme.T0,schedule.ToArray());
+        var q=new Inventory(plan,new double[g.N]);
+        var twin=new Inventory(plan,new double[g.N]);
+        double worst=0;
+        decimal total=0;
+        for(int i=0;i<8;i++)
+        {
+            q.Advance(i,i+1,still);twin.Advance(i,i+1,still);
+            twin.Load(twin.Publish());
+            Require(q.Values.SequenceEqual(twin.Values)&&q.AirMass==twin.AirMass,"decimal restore");
+            if(i%2==0)total+=expected[i/2];
+            else Require(q.Values.IndexOfAnyExcept(0d)<0,"decimal residue");
+            double error=Abs(q.AirMass-(i%2==0?(double)expected[i/2]:0));
+            Near(error,0);worst=Max(worst,error);
+            Near(q.Budget.Added,(double)total);
+            if(i%2==1)Near(q.Budget.Lost,(double)total);
+        }
+        Console.WriteLine($"DECIMAL advances=16 turnover={total} peakAirErrorG={worst:R} addedErrorG={q.Budget.Added-(double)total:R} residualG={q.Budget.SystemError:R}");
     }
 
     static void Partial()
