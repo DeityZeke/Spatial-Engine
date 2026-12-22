@@ -1,0 +1,27 @@
+﻿Pinned ddd5f93 | selected output from fresh exports, Windows | dotnet 11.0.101
+eng/Verify ordinary exit 0
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+eng/Verify -Full exit 0 after including Draft fixture
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 639604 acquisitions, 5967 transitions
+Godot C# Debug build and Release Windward.Replay exit 0 (see windward.txt)
+ED -CleanExport at 3423cad identical numerical inputs exit 0
+Exported 49 current files
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+ED -History through contracts, then resumed at prior after adding evidence inputs. Remaining commands and ReplayAudit exit 0
+PASS 1283 archived file hashes
+PASS 73 frozen island fingerprints
+PASS 3A executable baseline
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency
+PASS 100 seeds x 100 steps. Worst mass 1.9984014443252818E-14 g, concentration 9.992007221626409E-16 g/m³, air 4.263256414560601E-14 g, system 1.0033640585049852E-14 g, max interval roundoff 0 g
+DRAINS accepted advances=40 rejected=0
+DECIMAL advances=16 turnover=457312.4 peakAirErrorG=0 addedErrorG=0 residualG=0
+tracks.csv identical 4045 lines including headers if present. Exclusions (zero based)
+ledgers.jsonl identical 132 lines including headers if present. Exclusions (zero based)  ticks and frequency
+PASS contracts
+PASS historical parity
+PASS sections 132 rows equal 3A trajectories and hashes
+PASS islands 80 rows equal 3A trajectories and hashes
