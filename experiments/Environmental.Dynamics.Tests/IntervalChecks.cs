@@ -153,9 +153,53 @@ static class IntervalChecks
         }
         Console.WriteLine("PASS ±1e−7 g faults, paired endpoint rounding, retirement, diagnostic overflow, rollback and retry");
     }
+    static void MatchedContinuations()
+    {
+        var g=SectionGrid.Flat(2,2,1,1);
+        var motion=new Movement(g,[.5,-.5,0,0],[-.5,0,.5,0],.1);
+        foreach(var scheme in new[]{Scheme.T0,Scheme.T2})
+        {
+            var p=new InventoryPlan("matched",g,scheme,new(0,Emit,0,.35,.55,10),
+                new(1,Pickup,1,0,12,.5,1.25),new(2,Collect,3,0,12,.2,.1,.6),
+                new(3,Lose,3,0,12,.05));
+            Inventory Create()=>new(p,[0,0,0,0]);
+            var direct=Create();
+            var observed=Create();
+            var restored=Create();
+            foreach(var q in new[]{direct,observed,restored})q.Retire(3,4.25);
+            for(int i=0;i<120;i++)
+            {
+                var interval=StepInterval.Fixed(i,.1);
+                var prior=restored.Publish();
+                if(i%2==0)restored=Create();
+                restored.Load(prior);
+                for(int j=0;j<16;j++)Near(observed.Publish().Read(j%2,j/2%2),direct.Values[2*(j%2)+j/2%2],1e-10);
+                direct.Advance(interval,motion);
+                observed.Advance(interval,motion);
+                restored.Advance(interval,motion);
+                foreach(var q in new[]{observed,restored})
+                    Need(q.Time==direct.Time&&q.AirMass==direct.AirMass&&q.Values.SequenceEqual(direct.Values)&&
+                        q.Stores.SequenceEqual(direct.Stores)&&q.Publish().Ends.SequenceEqual(direct.Publish().Ends),"continuation");
+                Need(observed.Budget==direct.Budget&&observed.Transfers.SequenceEqual(direct.Transfers),"probe effects");
+                // Pulse overlaps in integer hundredths, pickup and collection
+                // from actual endpoint deltas. The loss stops at 4.25 s.
+                double pulse=Max(0,Min(55,10*i+10)-Max(35,10*i))/10d;
+                var t=restored.Transfers;
+                Near(t[0].Accepted,pulse);
+                Near(t[1].Accepted,prior.Stores[1]-restored.Stores[1]);
+                Near(t[2].Accepted,restored.Stores[2]-prior.Stores[2]);
+                Near(t[3].Requested,Clamp(425-10*i,0,10)*.0005);
+                Near(restored.AirMass-prior.AirMass,pulse+t[1].Accepted-t[2].Accepted-t[3].Accepted);
+                Near(restored.Budget.InitialAir,prior.AirMass);
+                Near(restored.Budget.Added,pulse);Near(restored.Budget.Lost,t[3].Accepted);
+            }
+            Near(direct.Budget.Added,2);Near(direct.Stores[1],0);
+        }
+        Console.WriteLine("PASS matched T0/T2 circulation and competition over 120 intervals, heavy probes and alternating restores");
+    }
     public static void Run()
     {
-        Clock();Transfers();
+        Clock();Transfers();MatchedContinuations();
         foreach(double dt in new[]{.1,.2,1d/30,1d/60,.25})Long(dt);
     }
 }
