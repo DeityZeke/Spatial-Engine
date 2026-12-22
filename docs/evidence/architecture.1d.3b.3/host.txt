@@ -1,0 +1,5 @@
+SDK 11.0.101
+OS Microsoft Windows NT 10.0.19045.0
+CPU AMD Ryzen 7 7800X3D 8-Core Processor
+A af6ce69 B 852cff7
+normal runtime, node reuse and compiler server off
