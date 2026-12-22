@@ -1,8 +1,10 @@
 # Environmental.Foundation.0 · Architecture decision and open tests
 
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
 **Current architectural note · EF.2D.** [Representation independence](../SPATIALLAB_DESIGN_REFERENCE.md#6210-representation-independence) applies to every channel. A volume may associate immutable results from an external model with existing geometry. Keep evaluation, conservative transfer and shared constraint solves distinct. The historical evidence below applies to the tested models.
 
-[Measured A–H results](EF.0.md) · [Review criteria](EF.0-plan.md) · [Reproduce](../experiments/Environmental.Foundation/README.md) · [Research index](RESEARCH.md)
+[Measured A–H results](EF.0.md) · [Review criteria](EF.0-plan.md) · [Reproduce](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Foundation/README.md) · [Research index](RESEARCH.md)
 
 **Keep the physical owners small.** A room ID, a reference to the right geometry revision and a few oriented contacts are enough to start. Allow each owner to choose its state and support. Where two owners want the same air motion, make one ordered, conservative movement observation available to both. Most of the useful new behaviour in C/D came from reading existing data. A mandatory global volume registry, common refinement tree and universal scheduler have no supporting result here.
 

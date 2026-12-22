@@ -1,6 +1,8 @@
 # EF.3B · Sustained environmental through-flow, connected-domain scaling and long-range transport
 
-[Replay all 26 fixtures](evidence/ef.3b/visual.html) · [Frozen plan](EF.3B-plan.md) · [Run and interpret the experiment](../experiments/Environmental.ThroughFlow/README.md) · [Numerical results](evidence/ef.3b/results.csv) · [Worker medians](evidence/ef.3b/summary.csv)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+[Replay all 26 fixtures](evidence/ef.3b/visual.html) · [Frozen plan](EF.3B-plan.md) · [Run and interpret the experiment](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.ThroughFlow/README.md) · [Numerical results](evidence/ef.3b/results.csv) · [Worker medians](evidence/ef.3b/summary.csv)
 
 **Stable motion still transports material.** A 64 m duct sustained 2 m³/s. After establishment, no face changed by more than 6.51 × 10⁻¹² m/s per step. The outlet nevertheless received the 0.4 m³ pulse with a mean delay of 128 s. Changing ownership alone preserved the entire measured cell and face history. A local disturbance reached distant cells even when their initial pressure residual was tiny.
 

@@ -1,6 +1,8 @@
 # EF.2F · Adaptive observation preparation
 
-18 December 2026 · [Interactive replay and 16 plots](evidence/ef.2f/visual.html) · [Frozen contracts and policy selection](EF.2F-plan.md) · [Reproduction and data dictionary](../experiments/Environmental.Observations/README.md) · [Raw workers and summaries](evidence/ef.2f/)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+18 December 2026 · [Interactive replay and 16 plots](evidence/ef.2f/visual.html) · [Frozen contracts and policy selection](EF.2F-plan.md) · [Reproduction and data dictionary](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Observations/README.md) · [Raw workers and summaries](evidence/ef.2f/)
 
 **Prefer direct access when the consumer already has a suitable source. Offer explicit preparation and reusable immutable pages for known demand.** In two changing wind workloads, a small batch estimator beat the tested caller hints in median time. It did not consistently beat simple lazy page preparation. Consumer demand can change the cost of supplying information substantially without changing the simulation.
 

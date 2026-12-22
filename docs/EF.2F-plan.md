@@ -1,6 +1,8 @@
 # EF.2F · Observation contracts before selection
 
-Clean main 96748c271d371e70710ecb1c805e1fa4d3090c26 matched origin on 18 December 2026. No intervening commits or tracked agent instructions. EF.2E accepted. Its [verifier](../experiments/Environmental.Features/Verify.ps1) passed. Preserve the five [advancement controls](evidence/ef.2e/cost-summary.csv), 100–1,000 knot crossover and repeated-position result as historical measurements. The 10.41 K restart discrepancy, wrong arrivals despite mean errors under 0.21 K and fine 0.2 s stop still apply.
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+Clean main 96748c271d371e70710ecb1c805e1fa4d3090c26 matched origin on 18 December 2026. No intervening commits or tracked agent instructions. EF.2E accepted. Its [verifier](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Features/Verify.ps1) passed. Preserve the five [advancement controls](evidence/ef.2e/cost-summary.csv), 100–1,000 knot crossover and repeated-position result as historical measurements. The 10.41 K restart discrepancy, wrong arrivals despite mean errors under 0.21 K and fine 0.2 s stop still apply.
 
 ## Evidence and constraints
 

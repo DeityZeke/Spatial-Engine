@@ -1,6 +1,8 @@
 # EF.2B · Independent convergence and adaptive synchronization
 
-18 December 2026 · [Frozen plan](EF.2B-plan.md) · [Interactive replay](evidence/ef.2b/visual.html) · [Reproduction and units](../experiments/Environmental.Convergence/README.md) · [Per-case summary](evidence/ef.2b/summary.csv)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+18 December 2026 · [Frozen plan](EF.2B-plan.md) · [Interactive replay](evidence/ef.2b/visual.html) · [Reproduction and units](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Convergence/README.md) · [Per-case summary](evidence/ef.2b/summary.csv)
 
 **Keep exact synchronization for small local pressure solves.** All 25 policy and workload combinations passed the numerical screen using their own stopping decisions. Reduced saved 254,991 two-way refreshes across five replays but visited 99,275,520 more pressure cells and took 167 ms longer. None of the fallback policies demonstrated a necessary rescue. Geometry changes alone missed a sharp pressure disturbance.
 

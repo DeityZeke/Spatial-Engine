@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
-  <ItemGroup>
-    <Compile Include="../Environmental.Rooms/Block.cs;../Environmental.Rooms/Resolved.cs" />
-    <Compile Include="../Environmental.Coupling/Zone.cs;../Environmental.Coupling/Door.cs" />
-    <Compile Include="../Environmental.Convergence/Schedules.cs;../Environmental.Convergence/Solve.cs" />
-  </ItemGroup>
-</Project>

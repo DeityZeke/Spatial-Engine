@@ -1,6 +1,8 @@
 # EF.3C · Stable movement-field reuse and prepared transport
 
-[Compare workloads interactively](evidence/ef.3c/visual.html) · [Frozen plan](EF.3C-plan.md) · [Reproduction and CSV definitions](../experiments/Environmental.MovementReuse/README.md) · [Numerical audit](evidence/ef.3c/quality.csv) · [Worker medians](evidence/ef.3c/summary.csv) · [Gain tests](evidence/ef.3c/comparisons.csv)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+[Compare workloads interactively](evidence/ef.3c/visual.html) · [Frozen plan](EF.3C-plan.md) · [Reproduction and CSV definitions](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.MovementReuse/README.md) · [Numerical audit](evidence/ef.3c/quality.csv) · [Worker medians](evidence/ef.3c/summary.csv) · [Gain tests](evidence/ef.3c/comparisons.csv)
 
 **Keep guarded movement reuse for the tested passive model.** Across three ordinary workers, the 32-room replay fell from 180–191 ms to 43–44 ms, then to 38–40 ms with prepared transfer weights. All 2,020 post-formation updates transported tracer and none needed another projection. About 808 m³ crossed the inlet. Prepared weights retained the same measured answers as movement reuse alone.
 

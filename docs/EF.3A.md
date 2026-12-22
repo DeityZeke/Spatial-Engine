@@ -1,6 +1,8 @@
 # EF.3A · Dynamic computational grouping and independent volume ownership
 
-18 December 2026 · [Plan](EF.3A-plan.md) · [Replay the edits](evidence/ef.3a/visual.html) · [Reproduce](../experiments/Environmental.Grouping/README.md) · [Measurements](evidence/ef.3a/summary.csv)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+18 December 2026 · [Plan](EF.3A-plan.md) · [Replay the edits](evidence/ef.3a/visual.html) · [Reproduce](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Grouping/README.md) · [Measurements](evidence/ef.3a/summary.csv)
 
 **Keep each room's numerical state in place. Let disconnected pressure systems converge independently.** This reduced the original 180 s replay from 379.50 to 334.26 ms against the historical solver. A newly opened route wakes all affected rooms before prediction. A closed door can leave the system connected through another route. The largest gains came from avoiding unrelated work. A continuously connected building offered no comparable saving.
 

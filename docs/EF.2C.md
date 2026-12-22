@@ -1,6 +1,8 @@
 # EF.2C · Interior pressure computation
 
-18 December 2026 · [Plan](EF.2C-plan.md) · [Interactive iteration history](evidence/ef.2c/visual.html) · [Reproduction and data dictionary](../experiments/Environmental.Pressure/README.md) · [All timing metrics](evidence/ef.2c/summary.csv)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+18 December 2026 · [Plan](EF.2C-plan.md) · [Interactive iteration history](evidence/ef.2c/visual.html) · [Reproduction and data dictionary](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Pressure/README.md) · [All timing metrics](evidence/ef.2c/summary.csv)
 
 **Keep the previous pressure as the initial guess. Use the resolution-specific SOR trial as the strongest fine-grid comparison for EF.2D.** On the 0.125 m grid it reduced complete elapsed time from 1,116.85 to 563.68 ms for 12 simulated seconds. Pressure still took 77% of the faster replay. No method cleared the speed requirement on every workload.
 

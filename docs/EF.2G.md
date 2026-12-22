@@ -1,6 +1,8 @@
 # EF.2G · Material in transit
 
-18 December 2026 · [Interactive dashboard](evidence/ef.2g/visual.html) · [Reproduction](../experiments/Environmental.Transit/README.md) · [Frozen plan and technical references](EF.2G-plan.md) · [Evidence](evidence/ef.2g)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+18 December 2026 · [Interactive dashboard](evidence/ef.2g/visual.html) · [Reproduction](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Transit/README.md) · [Frozen plan and technical references](EF.2G-plan.md) · [Evidence](evidence/ef.2g)
 
 **Keep ordered displacement for filled paths. Keep the detailed reference for local room decisions.** Feature sent smoke through the lower half of the opening too readily. Changing the entry profile recovered 9.2 seconds of a 33.9 second error. Four persistent stages recovered another 4.7 seconds on that profile. The result still arrived 20 seconds early, failed the consumer gates and overshot on a taller room. A blanket delay would hide a movement error.
 
@@ -55,7 +57,7 @@ Of Feature's 0.10018 at threshold, **0.09722** is cumulative direct injection be
 
 ## Environmental candidates and transfer
 
-[Freeze](EF.2G-plan.md#environmental-freeze-after-361f452-and-78fced2) · [Implementation](../experiments/Environmental.Transit/Rooms.cs) · [Held cases](evidence/ef.2g/held.csv) · [Held traces](evidence/ef.2g/heldTrace.csv)
+[Freeze](EF.2G-plan.md#environmental-freeze-after-361f452-and-78fced2) · [Implementation](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Transit/Rooms.cs) · [Held cases](evidence/ef.2g/held.csv) · [Held traces](evidence/ef.2g/heldTrace.csv)
 
 Profile preserves Feature's carrier driver and thermal state. For passive movement it shifts the neutral plane from 1 m to min(H/2, 1.5 m), integrating both doorway branches and adjacent vertical redistribution. Staged uses the same passive flow. Each section owns four equal serial inventories. Old final-stage concentration supplies all outgoing branches. New material enters stage one. A stage transfers the fraction Q Δt / (V/4), using local total outward volume rate including entrainment. Movement follows current links. There is no fitted travel clock. All stages count once toward section concentration. The published aggregate mirrors them. At 56 s, 2.458 units reside in terminal stages and 7.542 in earlier stages. A terminal stage only supplies its finite current outflow.
 
@@ -84,7 +86,7 @@ No refit. Both reduce absolute lower error against Feature on all five. Neither 
 
 ## Straight transport and independent cadence
 
-[Duct measurements](evidence/ef.2g/duct.csv) · [Pulse histories](evidence/ef.2g/pulse.csv) · [Column and controls](../experiments/Environmental.Transit/Duct.cs)
+[Duct measurements](evidence/ef.2g/duct.csv) · [Pulse histories](evidence/ef.2g/pulse.csv) · [Column and controls](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Transit/Duct.cs)
 
 For a filled, constant-area path with prescribed through-flow, V = A L, u = Q/A and nominal transit = V/Q. Interpret the 0.05/0.1/0.4/4 L tests as A = 0.001 m² and L = 0.05/0.1/0.4/4 m at 1 L/s. A 0.1 s tick covers 0.1 L. The independent Exact queue advances in 0.025 L quanta, reversing orientation on sign change. All test edges and displacements align to these quanta. Plug keeps ordered runs in volume coordinates, takes from the downstream end and fills from upstream. Excess beyond capacity passes through. Progress follows signed movement with boundary events in order. Net displacement alone cannot recover expelled contents.
 

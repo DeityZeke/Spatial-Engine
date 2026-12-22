@@ -1,6 +1,8 @@
 # EF.2D · Hierarchical pressure and representation independence
 
-18 December 2026 · [Interactive dashboard](evidence/ef.2d/visual.html) · [Frozen plan](EF.2D-plan.md) · [Implementation and reproduction](../experiments/Environmental.Hierarchy/README.md) · [Alternative models](EF.2D-Representations.md)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+18 December 2026 · [Interactive dashboard](evidence/ef.2d/visual.html) · [Frozen plan](EF.2D-plan.md) · [Implementation and reproduction](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Hierarchy/README.md) · [Alternative models](EF.2D-Representations.md)
 
 **Warm multigrid earned a role on the fine local grid.** Over 12 simulated seconds at 0.125 m it cut complete time from 580.86 to 395.98 ms (31.8%) and nested pressure time from 444.89 to 258.50 ms (41.9%). From 0.25 to 0.125 m the complete cost multiplier fell from 25.49× to 17.08×. The coarser and longer replays still favored tuned SOR by median. The observed crossover is bracketed by two grids. There is no measured universal threshold.
 

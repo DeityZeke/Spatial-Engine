@@ -1,6 +1,8 @@
 # EF.2H · What must survive a restart?
 
-[Interactive comparison](evidence/ef.2h/visual.html) · [Preregistered tests](EF.2H-plan.md) · [Reproduce](../experiments/Environmental.Condensation/README.md) · [Transport research](ENVIRONMENTAL_TRANSPORT_NETWORK.md)
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
+[Interactive comparison](evidence/ef.2h/visual.html) · [Preregistered tests](EF.2H-plan.md) · [Reproduce](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Condensation/README.md) · [Transport research](ENVIRONMENTAL_TRANSPORT_NETWORK.md)
 
 **Keep the stopped pipe intact. Choose lossless storage by measured composition when a checkpoint is required. Preserve motion as well as scalar fields for room exposure decisions.** A 600 B encoding sufficed for the isolated hot patch. The same exact selector needed 92,160 B after it spread. No tested physical simplification passed the original room screen. This is a bounded research result on two fixed geometries.
 

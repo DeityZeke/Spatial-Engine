@@ -1,10 +1,12 @@
 # EF.2A · Frozen controls and coupling screens
 
+> EF.0–3C source links use the frozen revision. [Recover all 13 hosts offline](../archive/Foundation/README.md).
+
 EF.1 accepted, clean main 595743e29dcc4a59707602dab5d332ce9ba1cbb5. [EF.1](EF.1.md) · [method](../SpatialLab-Experiment-Method.md). Isolated experiments only. No EF.2B, production architecture, distributed execution, adaptive scheduler or migration.
 
 ## A · Attribution before changing the algorithm
 
-[Resolved](../experiments/Environmental.Rooms/Resolved.cs) compiles aperture changes, initializes new/cleared normal slots, exchanges velocity halos, predicts momentum, shares tentative normal faces and assembles divergence. Warm-started red/black SOR (1.65, global max correction <2e−8 including constant shift, cap 400) refreshes pressure both ways before iteration and after each color. A computes mean tentative flux in speed units, B shifts its pressure and A shifts its cached B strip each sweep. Correct velocities, send A's authoritative normal speed, then stage equal and opposite heat and passive mass with current donors, diffuse heat and apply sources. Closed domains still share iteration count.
+[Resolved](https://github.com/DeityZeke/Spatial-Engine/blob/af6ce696b8f9512165c5a58599c152ea21932bfc/experiments/Environmental.Rooms/Resolved.cs) compiles aperture changes, initializes new/cleared normal slots, exchanges velocity halos, predicts momentum, shares tentative normal faces and assembles divergence. Warm-started red/black SOR (1.65, global max correction <2e−8 including constant shift, cap 400) refreshes pressure both ways before iteration and after each color. A computes mean tentative flux in speed units, B shifts its pressure and A shifts its cached B strip each sweep. Correct velocities, send A's authoritative normal speed, then stage equal and opposite heat and passive mass with current donors, diffuse heat and apply sources. Closed domains still share iteration count.
 
 [Recorded steps](evidence/ef.1/default0/updates.csv) are zero based. For N open faces and k sweeps one connected step performs 1+2k pressure halo calls, each N pairs, 2N double reads and 2N double writes. Logical copy bytes count each value once. Disconnected still calls the empty helper. The shift and stopping dependencies are distinct.
 
