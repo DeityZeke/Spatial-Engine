@@ -1,0 +1,241 @@
+﻿Candidate f62e62f0a25d05aaf82e4b384447094bd1b75451 | numerical source 10476b7 | baseline 7908e72
+Snapshot Release runtime
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Foundation, Supported, root Release and isolated Debug Windward
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Ordinary
+PASS Concurrent local flow readers retain their view and ownership during serialized replacement
+PASS Concurrent active flow readers acquire one coherent observation across owners
+190/190 groups passed.
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 5 volumes, 11 ports, 5 connections. Opposing paths, shutter, flue replacement, spare socket, atmosphere and 990 L retained by the owner.
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+Full
+END Next1 ok 0.1930812
+END Objects1 ok 0.1256256
+END Carrier1 ok 0.1432548
+END Wind1 ok 0.2507927
+END Flow1 ok 0.2462698
+END Thermal1 ok 0.2624276
+END Smoke1 ok 0.2626693
+2271 rows / 6813 workers x cases / 4068 pairs / 0 failed runs
+Verified summary.csv
+Verified workers.csv
+Verified pairs.csv
+Verified phases.csv
+Verified index.html
+Verified dashboard.json
+Verified latency.json
+Verified diagnostics.json
+Verified ownership.json
+PASS shared ticks, immutable opening, independent material resolution and traversal
+PASS material
+13 observation groups passed
+Architecture clients
+PASS 4104 exact public comparisons against compatibility Wind
+PASS named adapter subset and two unsupported reverse stops
+PASS all 64 positions at -16 and -17, 56 index differences, gaps and retained views
+PASS extent 64, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS extent 16777216, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS dyadic centres, signed edges, integer mm, translated seam and checked limits
+PASS 20000 x 4 policies, exact 5308, fractional 9628, truncated quotient beyond range 5064, 20000 intersections and enclosures
+PASS 64 + 64 one-hot, 4096 random and empty/full, polarity, invalid pairs, signed Next history and offsets
+PASS 125 mm support, -62.5 mm centre, representative -62 mm misses calm -63 mm, chimney 560 mm
+PASS native Wind and Flow edge, centre, translated slab and column, source-bound index
+PASS representative atmosphere at +150 m AGL (526, 3, 20.14, <0, 0, 0>, 14, 0.013000000000000001), ASL rejected
+PASS rotating box half-extents 3/sqrt(2), envelope [-3,3), relative velocity, stale frames, 10000 absolute transforms
+PASS signed edits, unknown evidence, budget, replacement, discard and history
+PASS tunnel 0 checksum 22165
+PASS tunnel 4398046511104 checksum 22165
+PASS tunnel -4398046511104 checksum 22165
+PASS offset 40 mm panels, overlapping volumes, one-way path, retained observation, 560 mm chimney
+Windward
+PHYSICAL EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B steps=50 observers=0 windReads=0
+CLOCK step=100 output=200 emitted=200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200,3400,3600,3800,4000,4200,4400,4600,4800,5000
+CLOCK step=100 output=500 emitted=500,1000,1500,2000,2500,3000,3500,4000,4500,5000
+CLOCK step=100 output=1000 emitted=1000,2000,3000,4000,5000
+CLOCK step=200 output=200 emitted=200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200,3400,3600,3800,4000,4200,4400,4600,4800,5000
+CLOCK step=200 output=500 emitted=600,1000,1600,2000,2600,3000,3600,4000,4600,5000
+CLOCK step=200 output=1000 emitted=1000,2000,3000,4000,5000
+PASS rates, transactional rejection, basis, independent capabilities
+PE Dynamics -> System.Runtime, System.Collections, System.Numerics.Vectors, System.Memory, System.Linq
+PE Spatial.Core.Next -> System.Runtime, System.Collections, System.Memory, System.Linq, System.Threading
+PE Spatial.Objects -> System.Runtime, System.Collections, System.Threading, System.Linq
+PE Spatial.Observations -> System.Runtime, Spatial.Objects, Spatial.Volumes, System.Collections
+PE Spatial.PlayableWorld -> System.Runtime, GodotSharp, Spatial.Core.Next, System.Collections, Dynamics, Spatial.Volumes, Spatial.Observations, System.Collections.Immutable, Spatial.Objects, System.Diagnostics.Process, System.Runtime.InteropServices, System.Numerics.Vectors, System.Security.Cryptography, System.Text.Json, System.Linq, System.Console, System.Threading, System.Memory
+PE Spatial.Volumes -> System.Runtime, System.Text.Json, Spatial.Objects, System.Collections.Immutable, System.Collections, System.Memory, System.Linq, System.Threading
+LIB Spatial.PlayableWorld/1.0.0
+LIB GodotSharp/4.7.2
+LIB GodotSharpEditor/4.7.2
+LIB Dynamics/1.0.0
+LIB Spatial.Core.Next/1.0.0
+LIB Spatial.Objects/1.0.0
+LIB Spatial.Observations/1.0.0
+LIB Spatial.Volumes/1.0.0
+Public
+PASS prescribed, ENU, phase boundaries and 32768 parallel comparisons
+PASS 0 and 1 s off, pulse [0.4,0.6) 1600 J
+C_b=10 dt=0.5 transient K error=0.042254961986998296 residual J=0
+C_b=10 dt=0.25 transient K error=0.0097434853094569 residual J=0
+C_b=10 dt=0.125 transient K error=0.002342876110162706 residual J=0
+C_b=30 dt=0.5 transient K error=0.03460618805405602 residual J=0
+C_b=30 dt=0.25 transient K error=0.008215460574717781 residual J=0
+C_b=30 dt=0.125 transient K error=0.002002289717268013 residual J=3.637978807091713E-12
+PASS equilibrium, reversal, conductance boundaries, preflight and failure atomicity
+PASS replay HeatBalance { A = 289.2318352682083, B = 289.042587152966, SuppliedJ = 11400000, ReservoirJ = -8020770.095055887, IntoAJ = 1984752.4111082198 } residual J=9.620562195777893E-07
+PASS 4 public types, 34 members
+(7, 2, -3) 0s  <2, 0, -3> m/s  to 33.7 degrees
+0 ms 290 K, 1000 ms 290.13312712765446 K
+Deployment
+Revision f62e62f0a25d05aaf82e4b384447094bd1b75451
+Dynamics files=29 bytes=98767 cs=26 lines=2313
+Dynamics.dll 113664
+PASS 4 public types, 34 members
+Dynamics.Public.Tests project needs Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Public.Tests dll needs Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+PASS Dynamics.Public.Tests project and binary agree
+Dynamics.Public.Sample project needs Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Public.Sample dll needs Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+PASS Dynamics.Public.Sample project and binary agree
+Diagnostic 3 source subset bytes=14336
+Supported files=48 bytes=179223 cs=40 lines=4191
+Dynamics.dll 113664
+Spatial.Core.Next.dll 44032
+Spatial.Objects.dll 8192
+Spatial.Observations.dll 13824
+Spatial.Volumes.dll 48640
+PASS 4 public types, 34 members
+Dynamics.Observation.Sample project needs Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample project needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample project needs Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample project needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample dll needs Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample dll needs Spatial.Objects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample dll needs Spatial.Observations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Dynamics.Observation.Sample dll needs Spatial.Volumes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+PASS Dynamics.Observation.Sample project and binary agree
+Clean ED
+Exported 50 current files
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS live restart and rollback, uniform interval 1200 J/m², residual 8.4128E-12, B/C physical and accounting continuity
+PASS 1404 section and island axis probes, exact and adjacent faces, nonfinite inputs and translated origins
+PASS held terrain support across three ridge offsets, direct and supplied
+PASS wind axes, signed basis, translated double position and observed velocity
+PASS pulse 2 g, five schedules, pre/mid saves, delayed input, cancellation, retirement and slow consumption
+PASS 3 g donor, 5 g demand, 1 g captured, 2 g retained. Priority, exhaustion, failure after staged debit and retry
+PASS unseen pollen, four motion intervals, four retained checkpoints and every continuation
+PASS 100 seeds x 100 steps. Worst mass 1.9984014443252818E-14 g, concentration 9.992007221626409E-16 g/m³, air 4.263256414560601E-14 g, system 1.0033640585049852E-14 g, max interval roundoff 0 g
+PASS 100/200/100 ms, short final, reversal, clock horizon, adjacent event endpoints, CFL and strict origin
+PASS ±1e−7 g faults, paired endpoint rounding, retirement, diagnostic overflow, rollback and retry
+PASS matched T0/T2 circulation and competition over 120 intervals, heavy probes and alternating restores
+ACCEPT n=64 T0 emit=False initial=41369.6 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.6 residual=0
+ACCEPT n=64 T2 emit=False initial=41369.6 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.6 residual=0
+ACCEPT n=64 T0 emit=True initial=41369.6 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.6 residual=0
+ACCEPT n=64 T2 emit=True initial=41369.6 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.6 residual=0
+ACCEPT n=32 T0 emit=False initial=102502.4 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.4 residual=0
+ACCEPT n=32 T2 emit=False initial=102502.4 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.4 residual=0
+ACCEPT n=32 T0 emit=True initial=102502.4 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.4 residual=0
+ACCEPT n=32 T2 emit=True initial=102502.4 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.4 residual=0
+ACCEPT n=96 T0 emit=False initial=10137.6 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.6 residual=0
+ACCEPT n=96 T2 emit=False initial=10137.6 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.6 residual=0
+ACCEPT n=96 T0 emit=True initial=10137.6 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.6 residual=0
+ACCEPT n=96 T2 emit=True initial=10137.6 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.6 residual=0
+ACCEPT n=128 T0 emit=False initial=4915.2 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.2 residual=0
+ACCEPT n=128 T2 emit=False initial=4915.2 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.2 residual=0
+ACCEPT n=128 T0 emit=True initial=4915.2 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.2 residual=0
+ACCEPT n=128 T2 emit=True initial=4915.2 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.2 residual=0
+DECIMAL advances=16 turnover=457312.4 peakAirErrorG=0 addedErrorG=0 residualG=0
+PAIR dt=60 exterior=283.15 C=10.385612130230925,11.29231330889803 errorK=1.5651266949134879E-09,-2.224112449766835E-09 residualJ=-2.103324732161127E-07 input=480000 reservoir=-6482.729375837517
+PAIR dt=240 exterior=283.15 C=12.102656875030448,15.850745225515823 errorK=5.108859113533981E-09,-7.890548658906482E-09 residualJ=-1.8096761777997017E-07 input=2400000 reservoir=-155518.11361723923
+PAIR dt=900 exterior=283.15 C=19.134787706545637,27.225616667960594 errorK=3.021568772965111E-09,-9.554469215800054E-09 residualJ=-1.2242235243320465E-06 input=9600000 reservoir=-2160988.443895606
+PAIR dt=600 exterior=283.15 C=20.462139078973053,25.416969934466465 errorK=-3.6470169106905814E-09,-7.400444701488595E-10 residualJ=-4.5867636799812317E-07 input=11400000 reservoir=-4096811.9199708584
+PAIR dt=1800 exterior=283.15 C=16.081835268208295,15.89258715296603 errorK=-1.7753905012796167E-09,2.585125002951827E-09 residualJ=9.620562195777893E-07 input=11400000 reservoir=-8020770.095055887
+PAIR dt=60 exterior=303.15 C=16.384479376484535,16.29636103667997 errorK=-1.4560441741195973E-09,2.002650489885127E-09 residualJ=1.1511147022247314E-06 input=11400000 reservoir=-7821416.112044472
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+Precision
+T0 volume=1 decimal=8328.6 air=8328.5999999999985 withdrawn=8328.6000000000004 difference=1.8189894035458565E-12 ulp=1.8189894035458565E-12 trial=0 fullWithdrawals=4096 accepted acceptedTime=1
+T2 volume=1 decimal=8328.6 air=8328.5999999999985 withdrawn=8328.6000000000004 difference=1.8189894035458565E-12 ulp=1.8189894035458565E-12 trial=0 fullWithdrawals=4096 accepted acceptedTime=1
+T0 volume=1024 decimal=8528486.4 air=8528486.3999999985 withdrawn=8528486.4000000004 difference=1.862645149230957E-09 ulp=1.862645149230957E-09 trial=0 fullWithdrawals=4096 rejected mass balance acceptedTime=0
+T2 volume=1024 decimal=8528486.4 air=8528486.3999999985 withdrawn=8528486.4000000004 difference=1.862645149230957E-09 ulp=1.862645149230957E-09 trial=0 fullWithdrawals=4096 rejected mass balance acceptedTime=0
+History
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+PASS 1283 archived file hashes
+PASS build 5.7841073 s
+PASS generated 3F48E0D6957157BC9399AA060CA251A063506FCCA8062A9C4A0188D18168F398
+PASS Wind 0.2578481 s
+PASS Thermal 0.2631525 s
+PASS Smoke 0.2777009 s
+PASS Flow 0.2038942 s
+PASS Carrier 0.097746 s
+PASS dry 3.7412873 s
+PASS water 0.2844639 s
+PASS readers 1.0620701 s
+PASS vertical 0.627426 s
+PASS mixing 7.1748242 s
+PASS operators 1.2177096 s
+PASS manufactured 2.2585079 s
+PASS transport 21.4560946 s
+PASS original 21.3047844 s
+PASS 73 frozen island fingerprints
+PASS scalar 0.0407538 s
+PASS 3A executable baseline
+PASS manufactured controls and observation, held frame, restart, retry, equilibrium
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS live restart and rollback, uniform interval 1200 J/m², residual 8.4128E-12, B/C physical and accounting continuity
+PASS 1404 section and island axis probes, exact and adjacent faces, nonfinite inputs and translated origins
+PASS held terrain support across three ridge offsets, direct and supplied
+PASS wind axes, signed basis, translated double position and observed velocity
+PASS pulse 2 g, five schedules, pre/mid saves, delayed input, cancellation, retirement and slow consumption
+PASS 3 g donor, 5 g demand, 1 g captured, 2 g retained. Priority, exhaustion, failure after staged debit and retry
+PASS unseen pollen, four motion intervals, four retained checkpoints and every continuation
+PASS 100 seeds x 100 steps. Worst mass 1.9984014443252818E-14 g, concentration 9.992007221626409E-16 g/m³, air 4.263256414560601E-14 g, system 1.0033640585049852E-14 g, max interval roundoff 0 g
+PASS 100/200/100 ms, short final, reversal, clock horizon, adjacent event endpoints, CFL and strict origin
+PASS ±1e−7 g faults, paired endpoint rounding, retirement, diagnostic overflow, rollback and retry
+PASS matched T0/T2 circulation and competition over 120 intervals, heavy probes and alternating restores
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+PASS 4104 exact WindSource observations
+PASS 1 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 2 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 4 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS 8 passive scalars, 64 steps x 4 paths, reversed motion, exact frozen donor
+PASS T1 interleaved vs independent limiting
+PASS T2 interleaved vs independent limiting
+PASS pulse mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS pulse mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=False translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=0 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS ridge mask=True translation=-17179869184 refinement, gaps, mixed, overhang, edit, discard, held, restart rejection
+PASS independent flat and ridge projection, wall rejection
+PASS contracts
+PASS historical parity
+PASS sections 132 rows equal 3A trajectories and hashes
+PASS islands 80 rows equal 3A trajectories and hashes
+Offline demo
+<title>PASS 9 histories and cadences</title>
+EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B
+EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B
+PASS old 51848 bytes E1982497D998858BD741F9D5BC9F4269B76CB7F068775CF842EF2C7697CB5A25
+PASS public 51848 bytes E1982497D998858BD741F9D5BC9F4269B76CB7F068775CF842EF2C7697CB5A25
+PASS swap 51848 bytes E1982497D998858BD741F9D5BC9F4269B76CB7F068775CF842EF2C7697CB5A25
