@@ -1,5 +1,7 @@
 # Environmental Dynamics
 
+[ED.1B.3C.2](../docs/ED.1B.3C.2.md) resolves the 3C.1 depletion rejection on all four tested decimal populations. A physically empty trial could disagree with the starting aggregate by 3.18e−9 g. Keep the original gates, local authorization and strict interval contract. Compare serialized cells and transfers independently of recomputed mass totals. Follow the [foundation sequence](FUTURE_RESEARCH.md#foundation-sequence) before 3D capability composition.
+
 [ED.1B.3C.1](../docs/ED.1B.3C.1.md) supersedes the 3C cumulative acceptance and exact duration checks. Both old failures reproduced. Preserve exact start identity, indexed deadlines or explicit endpoints, strict resolution and actual-duration CFL. Audit local represented changes. Physical load resets reporting. All 89 smoke and dust frames match outside budget diagnostics. Dense endpoint checks have measurable cost. See the [capability map](../docs/ED.1B.3C.1-capabilities.md) for proposed next steps. No promotion or doorway work.
 
 [Windward PW × ED.0A](../docs/PWED.0A.md) begins the local workshop direction independently of the regional research sequence. It consumes prescribed velocities and optional HeatPair in Dynamics. Exterior temperature drives signed reservoir exchange. Indoor airflow, doorway coupling and regional forcing remain open. Review and owner playtesting pending.
@@ -69,6 +71,8 @@ The owner may consolidate, reorder or reject any proposed stage on evidence. Imp
 | ED.1B.3B | Reusable mechanisms, first migration and retirement of five predecessors, accepted |
 | ED.1B.3B.1 | Restore accounting, observation boundaries and wind axes, reviewed |
 | ED.1B.3C | Independent quantity owners, finite release, collection, loss, retention and restore, for review. |
+| ED.1B.3C.1 | Local balance and accepted intervals, provisionally accepted pending depletion and ordering checks. |
+| ED.1B.3C.2 | Depletion and timing confirmation for independent review. Architecture Review.1D.3A–C precede further composition, subject to assessment. |
 | ED.1B.3D | Proposed selectable capability combinations. Evaluate material heat, rooms, layers, networks, low-cost velocity and observations by need. |
 | ED.1B.4A | Proposed 3D pressure feasibility. Small direct control, matrix-free preconditioned conjugate gradient, previous-solution initialization and alternatives informed by EF pressure evidence |
 | ED.1B.4B | Proposed extruded dry section preserving invariant pulse and coastline trajectories |
