@@ -1,0 +1,4 @@
+2026-12-22T06:46:34.1773663Z 11.0.1 frequency 10000000 server False limit 2147483648
+load and setup A 792444 ticks
+load and setup B 713875 ticks
+PASS 252 windows elapsed 8.074s

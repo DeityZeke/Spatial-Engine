@@ -1,0 +1,60 @@
+﻿Baseline 8b672126ce66ca3958302a30674fb6c82f92b04b
+Candidate 13ebe218e0bf8634c6001482413fdd087263233c
+Samples and standalone ED a4f12b2
+PASS original
+PASS runtime
+PASS solution
+PASS ordinary
+PASS full
+PASS contracts
+PASS math
+PASS core
+PASS old-inventory
+PASS old-proof rejected
+PASS old-client
+PASS old-pinned rejected
+PASS new-inventory
+PASS new-proof
+PASS new-client
+PASS new-pinned
+PASS binary crossover and independent rollback
+190/190 groups passed.
+PASS controls 38 1.30s
+PASS 2847 aligned groups, 3000 independent rays, 9216 offset masks, transitions and isolation
+PASS 6000 revisions, 620879 acquisitions, 5956 transitions
+PASS inherited 4096 m, 64 fine gaps, WSVT recording, bounds and index semantics
+Boundary step checks 5808, queries 32562, root index 18
+13 observation groups passed
+Survey probe populations, timing, history and replay passed
+PASS extent 64, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS extent 16777216, widths 1/2/4/8/16/32, offset operations and gap proofs
+PASS dyadic centres, signed edges, integer mm, translated seam and checked limits
+PASS representative atmosphere at +150 m AGL (526, 3, 20.14, <0, 0, 0>, 14, 0.013000000000000001), ASL rejected
+PASS rotating box half-extents 3/sqrt(2), envelope [-3,3), relative velocity, stale frames, 10000 absolute transforms
+Geometric and transcript failures 2669
+PASS 1283 archived file hashes
+PASS 73 frozen island fingerprints
+PASS 3A executable baseline
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium
+PHYSICAL EE96549026C93B734412B908966109815A6A9AC6BFCA646F8A0B0E2EC6309E7B steps=50 observers=0 windReads=0
+CLOCK step=100 output=200 emitted=200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200,3400,3600,3800,4000,4200,4400,4600,4800,5000
+CLOCK step=100 output=500 emitted=500,1000,1500,2000,2500,3000,3500,4000,4500,5000
+CLOCK step=100 output=1000 emitted=1000,2000,3000,4000,5000
+CLOCK step=200 output=200 emitted=200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200,3400,3600,3800,4000,4200,4400,4600,4800,5000
+CLOCK step=200 output=500 emitted=600,1000,1600,2000,2600,3000,3600,4000,4600,5000
+CLOCK step=200 output=1000 emitted=1000,2000,3000,4000,5000
+PASS rates, transactional rejection, basis, independent capabilities
+PE Dynamics -> System.Runtime, System.Collections, System.Numerics.Vectors, System.Memory, System.Linq
+PE Spatial.Core.Next -> System.Runtime, System.Collections, System.Memory, System.Linq, System.Threading
+PE Spatial.Objects -> System.Runtime, System.Collections, System.Threading, System.Linq
+PE Spatial.Observations -> System.Runtime, Spatial.Objects, Spatial.Volumes, System.Collections
+PE Spatial.PlayableWorld -> System.Runtime, GodotSharp, Spatial.Core.Next, System.Collections, Dynamics, Spatial.Volumes, Spatial.Observations, System.Collections.Immutable, Spatial.Objects, System.Diagnostics.Process, System.Runtime.InteropServices, System.Numerics.Vectors, System.Security.Cryptography, System.Text.Json, System.Linq, System.Console, System.Threading, System.Memory
+PE Spatial.Volumes -> System.Runtime, System.Text.Json, Spatial.Objects, System.Collections.Immutable, System.Collections, System.Memory, System.Linq, System.Threading
+LIB Spatial.PlayableWorld/1.0.0
+LIB GodotSharp/4.7.2
+LIB GodotSharpEditor/4.7.2
+LIB Dynamics/1.0.0
+LIB Spatial.Core.Next/1.0.0
+LIB Spatial.Objects/1.0.0
+LIB Spatial.Observations/1.0.0
+LIB Spatial.Volumes/1.0.0
