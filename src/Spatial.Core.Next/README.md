@@ -2,7 +2,7 @@
 
 For source packaging include [CellRayStepper.cs](../Shared/CellRayStepper.cs) at the sibling path used in the project. The project links that one source file and defines `SPATIAL_NEXT_STEPPER` to select Next's own types. A custom source build needs both settings. A binary client still needs only Spatial.Core.Next.dll. Run [PrivateMath](../../tests/PrivateMath/) and both occupancy suites after editing the shared file.
 
-Independent .NET 11 ordinary occupancy candidate. Reference Spatial.Core.Next.csproj or its compiled DLL. No initialization service or dependency on the installed core. [Executable binary client](../../examples/Next.Sample/Program.cs) · [Compatibility](../../docs/Consolidation.2A-Compatibility.md)
+[Current ordinary spatial occupancy](../../docs/SPATIAL_FOUNDATION.md) for .NET 11. Reference Spatial.Core.Next.csproj or its compiled DLL. No initialization service or dependency on the compatibility Core. [Executable binary client](../../examples/Next.Sample/Program.cs) · [Compatibility](../../docs/Consolidation.2A-Compatibility.md)
 
 ```csharp
 using Spatial.Next;

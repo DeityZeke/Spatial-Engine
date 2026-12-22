@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Core · publication inspector</title>
+<style>
+body{background:#f3f5ef;color:#193a38;max-width:1050px;margin:auto;font:16px/1.55 system-ui;padding:20px}
+h1,h2{margin:0 0 .5rem}small{letter-spacing:.08em}section{background:white;padding:18px;border-radius:8px;margin:16px 0;overflow:auto}
+select,button{font:inherit;color:inherit;background:#edf3f0;border:1px solid #b3c8bc;padding:5px 10px;border-radius:5px}
+nav{display:flex;flex-wrap:wrap;gap:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e1e8e6;padding:8px}th:first-child,td:first-child{text-align:left}
+#bars{display:flex;align-items:end;height:110px;gap:1px;background:#f1f6f3}#bars i{flex:1;background:#167768}
+#ray{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;margin:10px auto}#ray i{height:35px;background:#e7eeee}
+#ray .wall{background:#b55228}#ray .lit{background:#4ab6a1}#ray .seam{border-left:2px solid #173b3d}a{color:#146557}
+</style>
+<small>SPATIALLAB &nbsp; / &nbsp; 1D.3B.1 &nbsp; / &nbsp; LOCAL EVIDENCE</small>
+<h1>What did one edit cost?</h1>
+<a href="../../Architecture-Review.1D.3B.1.md">Assessment</a> · <a href="work.csv">Original work</a> · <a href="moved.csv">After move</a>
+<section>
+<nav><label>Root layout <select id="layout"></select></label><label>Action <select id="action"></select></label>
+<label><input id="held" type="checkbox" checked> Retain initial view</label></nav>
+<p id="overview"></p><div id="bars"></div>
+<p>Initial population of each of the 256 partitions. Scale follows the largest partition.</p>
+<table><thead><tr><th>Mode</th><th>Copied</th><th>Rescanned</th><th>Summary entries</th><th>Publish B</th><th>Extra held directory B</th><th>Zero budget</th></tr></thead><tbody id="result"></tbody></table>
+<p id="meaning"></p><small>Original binary · retained directory excludes payload, headers and summaries</small>
+</section>
+<section><h2>Through the tunnel</h2>
+<nav><select id="offset" aria-label="Translation"></select><select id="frame" aria-label="Replay stage"></select><button id="next">Next stage →</button></nav>
+<div id="ray"></div><div id="readout"></div>
+<p>The green path stops at occupied material in orange. Dark lines mark root boundaries. The unknown cell sits one row beside the ray.</p></section>
+<section><h2>Source selections</h2>
+<table><thead><tr><th>Bundle</th><th>Projects</th><th>C# files</th><th>Lines</th><th>Source B</th><th>DLL B</th></tr></thead><tbody id="bundles"></tbody></table></section>
+<script>
+const d=/*DATA*/, el=id=>document.getElementById(id), val=id=>el(id).value;
+const options=(id,items)=>[...new Set(items)].forEach(k=>el(id).add(new Option(k,k)));
+function row(a){return '<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+options('layout',d.layouts.map(x=>x.name));options('action',d.work.map(x=>x.action));
+el('action').value='central';
+function show(){
+ const l=d.layouts.find(x=>x.name===val('layout'));
+ const jobs=d.work.filter(x=>x.layout===l.name&&x.action===val('action')&&x.history=== (el('held').checked?'True':'False'));
+ if(jobs.length!==3)throw Error('missing modes');
+ el('overview').textContent=l.roots+' initial roots · '+Number(l.boundaryPct).toFixed(2)+'% touch the envelope · largest bucket '+l.max+' · mean seen by a resident edit '+Number(l.weightedMean).toFixed(2);
+ el('bars').innerHTML=l.populations.split(' ').map((n,i)=>'<i title="Partition '+i+' holds '+n+'" style="height:'+100*n/l.max+'%"></i>').join('');
+ el('result').innerHTML=jobs.map(x=>row([x.mode,x.copied,x.rescanned,x.summaryCount+(x.replaced==='True'?' (new)':''),x.publishB,x.extraHeldDirectoryB,x.zeroBudget])).join('');
+ el('meaning').textContent=jobs[0].roots+' remaining roots · '+jobs[0].partitions+' touched partitions. '+(jobs.some(x=>+x.rescanned)?'An accelerated view rebuilt its envelope from surviving roots.':'No surviving roots were rescanned.');
+}
+const frames=d.replay.map(s=>s.split(' '));
+options('offset',frames.map(a=>a[1]));options('frame',frames.map(a=>a[2]));
+function replay(){
+ const [_,x,stage,rev,proof,ray,side]=frames.find(a=>a[1]===val('offset')&&a[2]===val('frame'));
+ let lit=true;
+ el('ray').innerHTML=[...ray].map((v,i)=>{
+ const color=v==='#'?'wall':lit?'lit':'';
+ if(v==='#')lit=false;
+ return '<i title="x = '+(+x+i-20)+'" class="'+color+((i-20)%16?'':' seam')+'"></i>'}).join('');
+ el('readout').textContent=stage+' · revision '+rev+' · '+proof+' · '+side;
+}
+el('bundles').innerHTML=d.selections.map(x=>row([x.name,x.projects,x.sources,x.lines,x.bytes,x.dllBytes])).join('');
+for(const id of ['layout','action','held'])el(id).onchange=show;
+for(const id of ['offset','frame'])el(id).onchange=replay;
+el('next').onclick=()=>{el('frame').selectedIndex=(el('frame').selectedIndex+1)%5;replay()};
+show();replay();
+if(location.search==='?check'){
+ for(const h of [true,false])for(const a of el('action').options)for(const l of d.layouts){
+ el('layout').value=l.name;el('action').value=a.value;el('held').checked=h;show();
+ if(el('bars').children.length!==256)throw Error('bars')}
+ for(const f of frames){el('offset').value=f[1];el('frame').value=f[2];replay();if(el('ray').children.length!==40)throw Error('ray')}
+ if(frames.length===15&&d.work.length===960&&d.selections.length===7)document.title='PASS publication inspector';
+}
+</script></html>
