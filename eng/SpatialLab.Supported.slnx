@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+  <Project Path="../src/Spatial.Objects/Spatial.Objects.csproj" />
+  <Project Path="../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+  <Project Path="../src/Spatial.Observations/Spatial.Observations.csproj" />
+  <Project Path="../experiments/Environmental.Dynamics/Dynamics.csproj" />
+</Solution>

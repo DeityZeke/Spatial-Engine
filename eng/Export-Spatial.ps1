@@ -1,6 +1,6 @@
 # Export exactly one committed source selection into a fresh directory.
 param(
-    [ValidateSet('Occupancy','Core','Objects','Volumes','Observations','Foundation','Compatibility')]
+    [ValidateSet('Occupancy','Core','Objects','Volumes','Observations','Foundation','Dynamics','Supported','Compatibility')]
     [string]$Selection='Foundation',
     [Parameter(Mandatory)][string]$Output,
     [string]$Revision='HEAD'
@@ -10,6 +10,9 @@ $repo=(Resolve-Path "$PSScriptRoot/..").Path
 $rev=git -C $repo rev-parse --verify "$Revision^{commit}"
 if($LASTEXITCODE){throw 'Unknown revision'}
 $paths=@('global.json','Directory.Build.props')
+if($Selection -in 'Dynamics','Supported'){
+    $paths+='experiments/Environmental.Dynamics/Dynamics.csproj','experiments/Environmental.Dynamics/*.cs'
+}
 $names=switch($Selection){
     Occupancy {'Core.Next'}
     Core {'Core'}
@@ -18,6 +21,10 @@ $names=switch($Selection){
     Observations {'Objects','Volumes','Observations'}
     Foundation {
         $paths+='eng/SpatialLab.Foundation.slnx'
+        'Core.Next','Objects','Volumes','Observations'
+    }
+    Supported {
+        $paths+='eng/SpatialLab.Supported.slnx'
         'Core.Next','Objects','Volumes','Observations'
     }
     Compatibility {

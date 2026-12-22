@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../experiments/Environmental.Dynamics/Dynamics.csproj" />
+    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+  </ItemGroup>
+</Project>
