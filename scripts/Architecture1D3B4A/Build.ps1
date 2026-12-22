@@ -3,11 +3,11 @@ $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/../.."
 $out=(New-Item -ItemType Directory -Force $Root).FullName
 $base=(New-Item -ItemType Directory "$out/input" -Force).FullName
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $ref=git rev-parse fb6f075
 if(!(Test-Path "$base/src")){
     git archive -o "$out/input.zip" $ref -- global.json Directory.Build.props src/Spatial.Core.Next src/Shared tests/Next.Tests examples/Spatial.Voxel.Sample
     if($LASTEXITCODE){throw 'archive'}
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory("$out/input.zip",$base)
 }
 $src="$base/src/Spatial.Core.Next"

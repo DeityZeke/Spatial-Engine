@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Root publication</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:2.5vw;font:15px/1.5 system-ui;color:#152f36;background:#f2f2ea}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,4.3vw,58px);letter-spacing:-.05em;line-height:1.15}h2{font-size:21px}h3{font-size:16px}
+header{border-top:5px solid #204953;padding:14px 0}a{color:#135861}small,code,.num{font:13px/1.4 Consolas,monospace}small{color:#4b6065}
+section{margin:12px 0;padding:20px;background:white;border-radius:12px}nav,.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav{justify-content:space-between;margin-bottom:8px}
+button,select{cursor:pointer;border:1px solid #cedbdc;border-radius:6px;background:white;color:inherit;font:inherit;padding:6px;max-width:100%}button:hover{background:#edf5f2}input{accent-color:#11685d;min-width:80px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}
+.card{padding:14px;border:1px solid #dce5e0;border-top:4px solid var(--color);border-radius:6px;min-width:0}strong{font-weight:650}
+.bar{height:8px;border-radius:3px;background:#edf0ed;overflow:hidden;margin:3px 0 9px}.bar i{height:100%;display:block;background:var(--color)}
+.bars{display:flex;height:100px;align-items:end;background:#f4f6f3;gap:1px;margin:9px 0}.bars i{flex:1;background:#458779;min-width:0}.bars .change{background:#d55624}
+dl{display:grid;grid-template-columns:1fr auto;gap:3px;margin:8px 0}dd{margin:0;font-variant-numeric:tabular-nums}
+#step{min-width:186px}svg{width:100%;display:block;max-height:320px}svg text{font:13px system-ui;fill:#425553}
+label{display:inline-flex;gap:6px;align-items:center;max-width:100%}#selection{flex:1;max-width:100%}#charts{margin-bottom:0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.card{padding:10px}section{padding:12px}#selection{flex:auto}}
+</style>
+<header><nav><small>SPATIALLAB &nbsp; / &nbsp; 3B.4A &nbsp; / &nbsp; MEASURED ON .NET 11</small>
+<div><a href="../../Architecture-Review.1D.3B.4A.md">Report</a> · <a href="summary.csv">Timings</a> · <a href="raw.zip">Raw evidence</a></div></nav>
+<h1>What changes when a root changes?</h1>
+<p>Next copies one outer array and the affected leaves. S64 and S256 copy an outer array and affected segments. Compare the reference cost against shorter leaves.</p>
+<label>Show <select id="focus"><option value="all">All three directories</option><option>Next</option><option>S64</option><option>S256</option></select></label></header>
+<section><h2>01 &nbsp; Publication replay</h2><div class="controls">
+<select aria-label="Layout" id="layout"><option value="sheet">Sheet · 4,096 roots</option><option value="clusters">Clusters · 4,096</option><option value="collision">Hash256 concentration · 4,096</option></select>
+<button id="prev" aria-label="Previous step">←</button><input id="slider" aria-label="Publication" type="range" min="0" max="25" value="0"><button id="next" aria-label="Next step">→</button><strong id="step"></strong>
+</div><div id="pages" class="grid"></div>
+<small>Measured population in 64 consecutive groups of hash bins, scaled to each panel's peak. Orange marks groups containing a rebuilt or removed leaf. Green marks unchanged groups. Hover for counts. The path follows root (0, 0, 0). Each step compares with its immediate predecessor. The last two steps retire and restore the population.</small>
+</section>
+<section><h2>02 &nbsp; Publication cost as residency grows</h2>
+<div class="controls"><label>Remote roots and fixed local content <select id="size"></select></label><small>One replacement · Direct · structural sample</small></div>
+<div id="scale" class="grid"></div><small>Each chart compares the three directories at this population. Backing includes array headers. Publication excludes staging. The resident-weighted expectation uses the measured histogram. Actual writes depend on the edited key.</small></section>
+<section><h2>03 &nbsp; Retained observations</h2>
+<div class="controls"><label>History <select id="held"><option>0</option><option>1</option><option>8</option><option selected>32</option></select></label><label>Edits <select id="pattern"><option value="False">One hotspot</option><option value="True">Scattered with unavailable cells</option></select></label></div>
+<div id="history" class="grid"></div><small>65,536 roots after 64 publications. Unique directory and payload arrays counted once by identity. Overlapping views can share most of their storage.</small></section>
+<section><h2>04 &nbsp; Read and write trade-offs</h2>
+<div class="controls"><select id="mix" aria-label="Sheet size"><option>4096</option><option selected>65536</option></select>
+<select id="runtime" aria-label="Runtime"><option value="t">Ordinary median</option><option value="p">Pinned worker</option></select><small>ns per publication, log scale · discrete measurements</small></div>
+<div id="plot"></div><p id="legend"></p>
+<small>Zero uses the local edit with its first read. Other positions add shuffled point samples. Straight segments only connect observations. A change of order brackets a possible crossover.</small></section>
+<section><h2>05 &nbsp; All 93 workload comparisons</h2>
+<div class="controls"><select id="selection" aria-label="Workload"></select></div><small>Operation / roots / layout / demand / changed batch / history / order / travel. The voxel client owns a separate scene. A zero batch marks a read or whole workload.</small>
+<div class="grid" id="charts"></div><small>Ordinary and pinned are separate. Gain and loss require confirmation against Next. Open means the joint threshold was unmet. Drift means phase sensitivity exceeded the stability gate. No candidate has been promoted.</small></section>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),names=['Next','S64','S256'],colors=['#214a63','#11836b','#c25b1e'],fmt=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+const rows=items=>'<dl>'+items.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>';
+function cards(id,fn){
+ const keys=names.filter(k=>$('focus').value==='all'||k===$('focus').value);
+ $(id).style.gridTemplateColumns=keys.length===1?'1fr':'';
+ $(id).innerHTML=keys.map(k=>'<div class="card" style="--color:'+colors[names.indexOf(k)]+'"><h3>'+k+'</h3>'+fn(data[k],k)+'</div>').join('');
+}
+function bars(id,select,metrics){
+ const all=names.map(n=>select(data[n]));
+ cards(id,(d,k)=>metrics.map(([title,field])=>{
+ const value=+all[names.indexOf(k)][field],max=Math.max(1,...all.map(r=>+r[field]));
+ return title+' &nbsp;<strong>'+fmt(value)+'</strong><div class="bar"><i style="width:'+100*value/max+'%"></i></div>';
+ }).join(''));
+}
+function render(){
+ let step=+$('slider').value;
+ cards('pages',(d,k)=>{
+ const r=d.e.find(x=>x.layout===$('layout').value&&+x.step===step);
+ $('step').textContent=(step+1)+' / 26 · '+r.action+' × '+fmt(r.batch);
+ let bins=r.population.split(' ').map(Number),delta=r.changes.split(' ').map(Number),peak=Math.max(...bins,1);
+ const width=k==='S64'?64:256;
+ const route=k==='Next'?'bucket '+r.path:'segment '+Math.floor(r.path/width)+' → leaf '+r.path%width;
+ if(+r.shared + +r.written + +r.copied!==bins.reduce((a,b)=>a+b))throw Error('ledger');
+ return '<small>'+(k==='Next'?'256 bins':width+' × '+width+' bins')+' · max leaf '+r.max+'</small><div class="bars">'+bins.map((x,i)=>'<i title="Group '+i+' · '+x+' roots" class="'+(delta[i]?'change':'')+'" style="height:'+Math.max(delta[i]?4:0,100*x/peak)+'%"></i>').join('')+'</div><code>'+route+' · '+r.leaf+' rows</code>'+
+ rows([['Effective changes',r.dirty],['Rows shared',fmt(r.shared)],['Survivors copied',fmt(r.copied)],['New or replaced',fmt(r.written)],['Removed',r.deleted],['References copied',fmt(r.refs)],['Created slots',fmt(r.newRefs)],['Shared bytes',fmt(r.sharedBytes)],['Extra held bytes',fmt(r.retained)]]);
+ });
+ bars('scale',d=>d.s.find(x=>x.shape==='near'&&x.n===$('size').value),[['Expected rows','weighted'],['Written rows','rows'],['Publication B','pubB'],['Resident B','backing']]);
+ bars('history',d=>d.h.find(x=>x.hold===$('held').value&&x.scatter===$('pattern').value),[['Current B','current'],['Extra history B','extra'],['Unique B','unique']]);
+ let n=$('mix').value,points=[0,1,10,100,1000,4096],key=$('runtime').value;
+ let curves=names.map(k=>points.map(i=>data[k].t.find(r=>r.k===(i?'mix':'local')+'/'+n+'/sheet/'+i+'/1/0/random/Direct')[key]));
+ let lo=2,hi=6,X=j=>55+130*j,Y=v=>265-58*(Math.log10(v)-lo);
+ let svg='<svg viewBox="0 0 760 310" role="img" aria-label="Mixed elapsed time at six sample counts">';
+ for(let j=lo;j<=hi;j++)svg+='<path d="M50 '+Y(10**j)+' h660" stroke="#dde6e1"/><text x="6" y="'+(Y(10**j)+4)+'">10^'+j+'</text>';
+ points.forEach((p,j)=>svg+='<text text-anchor="middle" x="'+X(j)+'" y="292">'+fmt(p)+'</text>');
+ curves.forEach((vs,i)=>{
+ if($('focus').value!=='all'&&$('focus').value!==names[i])return;
+ svg+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.5" points="'+vs.map((v,j)=>X(j)+','+Y(v)).join(' ')+'"/>';
+ vs.forEach((v,j)=>svg+='<circle fill="'+colors[i]+'" cx="'+X(j)+'" cy="'+Y(v)+'" r="5"><title>'+names[i]+' · '+fmt(v)+' ns</title></circle>');
+ });
+ $('plot').innerHTML=svg+'</svg>';
+ $('legend').innerHTML=names.map((name,i)=>'<strong style="color:'+colors[i]+'">'+name+'</strong> '+curves[i].map(v=>fmt(v)).join(' / ')).join('<br>');
+ const index=$('selection').selectedIndex;
+ bars('charts',d=>d.t[index],[['Ordinary ns','t'],['Pinned ns','p'],['Allocation B','b']]);
+ [...$('charts').children].forEach(card=>card.append(data[card.firstChild.textContent].t[index].status));
+}
+data.Next.s.filter(x=>x.shape==='near').forEach(x=>$('size').add(new Option(fmt(x.n),x.n)));
+$('size').value='2097152';
+data.Next.t.forEach(r=>$('selection').add(new Option(r.k,r.k)));
+$('selection').value='local/65536/sheet/0/1/0/random/Direct';
+document.querySelectorAll('select,input').forEach(c=>c.oninput=render);
+$('prev').onclick=()=>{$('slider').stepDown();render()};$('next').onclick=()=>{$('slider').stepUp();render()};
+if(location.search==='?check'){
+ for(const opt of $('layout').options){$('layout').value=opt.value;for(let i=0;i<26;i++){$('slider').value=i;render()}}
+ for(const d of Object.values(data))if(d.t.some(r=>r.t<=0||r.p<=0)||d.s.length!==data.Next.s.length)throw Error('values');
+ $('slider').value=0;$('layout').selectedIndex=0;$('next').click();$('prev').click();
+ document.documentElement.dataset.checked='passed';
+}
+render();
+</script></html>

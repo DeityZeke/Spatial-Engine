@@ -34,5 +34,11 @@ foreach($inputFile in 'post/times.txt','post/game.csv','post/Replay.log','post/F
     $log=(Get-Content "$base/$inputFile" -Raw).Replace($pwd.Path,'<repo>').Replace($env:TEMP,'<temp>').Replace($env:USERPROFILE,'<user>')
     $log|Set-Content "$out/$(Split-Path $inputFile -Leaf)" -Encoding utf8
 }
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::CreateFromDirectory($out,"$dest/raw.zip")
+Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
+$zip=[IO.Compression.ZipFile]::Open("$dest/raw.zip",[IO.Compression.ZipArchiveMode]::Create)
+try{
+    foreach($p in Get-ChildItem $out -Recurse -File){
+        $entry=$p.FullName.Substring($out.Length+1).Replace('\','/')
+        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$p.FullName,$entry)
+    }
+}finally{$zip.Dispose()}
