@@ -1,5 +1,7 @@
 # Environmental Dynamics
 
+[ED.1B.3C.1](../docs/ED.1B.3C.1.md) supersedes the 3C cumulative acceptance and exact duration checks. Both old failures reproduced. Preserve exact start identity, indexed deadlines or explicit endpoints, strict resolution and actual-duration CFL. Audit local represented changes. Physical load resets reporting. All 89 smoke and dust frames match outside budget diagnostics. Dense endpoint checks have measurable cost. See the [capability map](../docs/ED.1B.3C.1-capabilities.md) for proposed next steps. No promotion or doorway work.
+
 [Windward PW × ED.0A](../docs/PWED.0A.md) begins the local workshop direction independently of the regional research sequence. It consumes prescribed velocities and optional HeatPair in Dynamics. Exterior temperature drives signed reservoir exchange. Indoor airflow, doorway coupling and regional forcing remain open. Review and owner playtesting pending.
 
 21 December 2026 · Independent research for persistent, spatially evolving, causally realistic game environments. Identify what the model imposes, what emerges and what breaks under changed support. Environmental processes continue while unobserved. Observations, visualization, saves and prepared data must preserve physical support, source time and ownership. Windward and the future voxel/destructible application remain independent consumers. They may use different geometry, storage, construction and presentation.

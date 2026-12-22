@@ -1,5 +1,7 @@
 # Environmental implementation map
 
+[ED.1B.3C.1](../docs/ED.1B.3C.1.md) defines StepInterval and independent staged balances. Inventory owns accepted time. Callers retain the motion schedule and split at changes. Keep cumulative diagnostics out of physical decisions. See the [capability map](../docs/ED.1B.3C.1-capabilities.md) for implemented behaviour, limits and next headless proofs.
+
 **Start in [Environmental.Dynamics](../experiments/Environmental.Dynamics/README.md)** for current numerical development, independent verification and the [small executable client](../examples/Environmental.Dynamics.Sample/Program.cs). It is active experimental, outside the supported solutions. There is one living numerical source tree. The [research handoff](ENVIRONMENTAL_DYNAMICS.md) owns the science and roadmap. [3B results](../docs/ED.1B.3B.md) and the [archive](../archive/Environmental.3A/README.md) own evidence and reproduction.
 
 ## Intended workspace

@@ -1,5 +1,7 @@
 # Future SpatialLab research
 
+Following [ED.1B.3C.1](../docs/ED.1B.3C.1.md), use the [capability map](../docs/ED.1B.3C.1-capabilities.md) for 1D.3A ownership review, then consider 3D capability composition and a headless signed aperture heat proof before gameplay. Validate movement reuse separately under changes. Keep 4A pressure feasibility independent. These remain proposals.
+
 ## Environmental Dynamics
 
 Independent game-oriented research. The owner wants causal realism, with the numerical evidence needed for each claim. [ED.0](../docs/ED.0.md) and [ED.1A](../docs/ED.1A.md) accepted with qualifications. [ED.1B.1](../docs/ED.1B.1.md) accepted as experimental research. See [The Storm and the Hearth and provisional sequence](ENVIRONMENTAL_DYNAMICS.md). Future stages may be consolidated, reordered or rejected.

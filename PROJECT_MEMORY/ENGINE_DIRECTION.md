@@ -1,5 +1,7 @@
 # One spatial engine, selectable environmental capabilities
 
+**Engine first.** Reusable spatial and physical behaviour belongs in its appropriate engine or optional module. Windward supplies authored geometry, material choices, appliance settings, controls, presentation and persistence. Record any missing contract and prove it headlessly in the intended owner before expanding gameplay. Explicitly prescribed inputs remain legitimate selectable capabilities. Distinguish them from simulated effects. A successful game demo alone cannot establish a general solver. Apply the [readiness criteria](../docs/ED.1B.3C.1-capabilities.md) to independent applications.
+
 Owner direction · 20 December 2026. This is the long-term purpose of the [design reference](../SPATIALLAB_DESIGN_REFERENCE.md). See the [handoff](HANDOFF.md) for what is implemented and the [roadmap](FUTURE_RESEARCH.md#architecture-review) for proposed work. No migration or retirement follows from this direction alone.
 
 21 December 2026 · Keep the active workspace focused on current implementations, real consumers, necessary tools and live comparisons. Preserve findings and independently reproducible controls. Retire a superseded copy once its dependencies, verification and recovery are secure. Change one mechanism inside its living owner where possible. Keep specialized alternatives when their semantics or demonstrated costs warrant them. See the [environmental implementation map](ENVIRONMENTAL_ARCHITECTURE.md).

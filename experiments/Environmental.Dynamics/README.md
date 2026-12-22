@@ -1,5 +1,7 @@
 # Environmental Dynamics · current experimental owner
 
+[Current interval and conservation contract](../../docs/ED.1B.3C.1.md) · [Engine capability map](../../docs/ED.1B.3C.1-capabilities.md). For fixed steps call `owner.Advance(StepInterval.Fixed(index, seconds), movement)` from index zero. For explicit schedules use exact accepted start and the next external deadline in seconds. Split at movement changes. A physical load resets the reporting interval.
+
 Develop environmental numerics here. This internal assembly is independent of occupancy, the five supported environmental libraries, Godot and the original experiments. See the [architecture and capability map](../../PROJECT_MEMORY/ENVIRONMENTAL_ARCHITECTURE.md), [checkpoint evidence](../../docs/ED.1B.3B.md), [restart and observation corrections](../../docs/ED.1B.3B.1.md) and [historical recovery index](../../archive/Environmental.3A/README.md). No stable public API.
 
 ## Current development
