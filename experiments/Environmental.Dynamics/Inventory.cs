@@ -99,11 +99,7 @@ sealed class Inventory
         Plan=plan;
         if(initial.Length!=plan.Grid.N)throw new ArgumentException("inventory shape");
         air=initial.ToArray();trial=new double[air.Length];
-        for(int i=0;i<air.Length;i++)
-        {
-            if(!(air[i]>=0)||!plan.Grid.Air(i)&&air[i]!=0)throw new ArgumentException("invalid concentration");
-            AirMass+=air[i]*plan.Volume;
-        }
+        AirMass=AirTotal(air,plan.Volume,plan.Grid,out _);
         flux=new(plan.Grid,trial,new double[air.Length],plan.Method,null);
         int n=plan.Events.Length;
         store=new double[n];next=new double[n];ends=new double[n];requests=new double[n];
@@ -116,9 +112,48 @@ sealed class Inventory
 
     static double Stored(double[] amounts)
     {
-        double sum=0;
-        foreach(double mass in amounts)sum+=mass;
+        double sum=0,carry=0;
+        foreach(double mass in amounts)sum=Accumulate(sum,mass,ref carry);
         return sum;
+    }
+
+    // Use the same reduction at construction and after transport. A complete
+    // withdrawal can otherwise expose all the rounding of a sequential sum.
+    // As in Audit, independent lanes avoid a long serial compensation chain.
+    static double AirTotal(double[] cells,double volume,SectionGrid? initial,out double roundoff)
+    {
+        double a=0,b=0,c=0,d=0,ca=0,cb=0,cc=0,cd=0;
+        roundoff=0;
+        int i=0;
+        for(;i<=cells.Length-4;i+=4)
+        {
+            a=Accumulate(a,CellMass(cells,i,volume,initial,ref roundoff),ref ca);
+            b=Accumulate(b,CellMass(cells,i+1,volume,initial,ref roundoff),ref cb);
+            c=Accumulate(c,CellMass(cells,i+2,volume,initial,ref roundoff),ref cc);
+            d=Accumulate(d,CellMass(cells,i+3,volume,initial,ref roundoff),ref cd);
+        }
+        a=Accumulate(a,b,ref ca);
+        a=Accumulate(a,c,ref ca);
+        a=Accumulate(a,d,ref ca);
+        for(;i<cells.Length;i++)
+            a=Accumulate(a,CellMass(cells,i,volume,initial,ref roundoff),ref ca);
+        return a;
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    static double CellMass(double[] cells,int i,double volume,SectionGrid? initial,ref double roundoff)
+    {
+        double c=cells[i];
+        if(initial!=null)
+        {
+            if(!(c>=0)||!initial.Air(i)&&c!=0)throw new ArgumentException("invalid concentration");
+        }
+        else if(c<0)
+        {
+            if(c< -1e-12)throw new ArithmeticException("negative concentration");
+            roundoff-=c*volume;cells[i]=c=0;
+        }
+        return c*volume;
     }
 
     // A dated cut can shorten an unconsumed window, never undo accepted work.
@@ -205,17 +240,7 @@ sealed class Inventory
         if(profile!=null){profile.Removal+=GetTimestamp()-stamp;stamp=GetTimestamp();}
         motion.Apply(flux,step);
         if(profile!=null){profile.Transport+=GetTimestamp()-stamp;stamp=GetTimestamp();}
-        double mass=0,roundoff=0;
-        for(int i=0;i<trial.Length;i++)
-        {
-            double c=trial[i];
-            if(c<0)
-            {
-                if(c< -1e-12)throw new ArithmeticException("negative concentration");
-                roundoff-=c*Plan.Volume;trial[i]=c=0;
-            }
-            mass+=c*Plan.Volume;
-        }
+        double mass=AirTotal(trial,Plan.Volume,null,out double roundoff);
         var (airError,systemError)=Audit(AirMass,mass,store,next,released-removed,added-lost);
 
         // No reading of cumulative diagnostics participates in authorization.

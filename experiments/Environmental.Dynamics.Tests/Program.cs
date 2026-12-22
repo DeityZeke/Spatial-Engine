@@ -18,6 +18,8 @@ static partial class Program
         InventoryChecks.Run();
         InventoryRegression.Run();
         IntervalChecks.Run();
+        Depletion.Run();
+        DepletionCycles.Run();
         EnergyChecks();
         Manufactured(args[0]);
         if(!args.Contains("--quick"))Run(args[0]);
