@@ -1,0 +1,18 @@
+6593d586627f88fec0bb05bcc32d85714ecd0265
+ACCEPT n=64 T0 emit=False initial=41369.59999999682 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.59999999682 residual=0
+ACCEPT n=64 T2 emit=False initial=41369.59999999682 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.59999999682 residual=0
+ACCEPT n=64 T0 emit=True initial=41369.59999999682 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.59999999682 residual=0
+ACCEPT n=64 T2 emit=True initial=41369.59999999682 reference=41369.6 sequential=41369.59999999682 compensated=41369.6 delta=3.179593477398157E-09 lost=41369.59999999682 residual=0
+ACCEPT n=32 T0 emit=False initial=102502.40000000148 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.40000000148 residual=0
+ACCEPT n=32 T2 emit=False initial=102502.40000000148 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.40000000148 residual=0
+ACCEPT n=32 T0 emit=True initial=102502.40000000148 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.40000000148 residual=0
+ACCEPT n=32 T2 emit=True initial=102502.40000000148 reference=102502.4 sequential=102502.40000000148 compensated=102502.4 delta=-1.4842953532934189E-09 lost=102502.40000000148 residual=0
+ACCEPT n=96 T0 emit=False initial=10137.60000000176 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.60000000176 residual=0
+ACCEPT n=96 T2 emit=False initial=10137.60000000176 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.60000000176 residual=0
+ACCEPT n=96 T0 emit=True initial=10137.60000000176 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.60000000176 residual=0
+ACCEPT n=96 T2 emit=True initial=10137.60000000176 reference=10137.6 sequential=10137.60000000176 compensated=10137.6 delta=-1.7589627532288432E-09 lost=10137.60000000176 residual=0
+ACCEPT n=128 T0 emit=False initial=4915.20000000152 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.20000000152 residual=0
+ACCEPT n=128 T2 emit=False initial=4915.20000000152 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.20000000152 residual=0
+ACCEPT n=128 T0 emit=True initial=4915.20000000152 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.20000000152 residual=0
+ACCEPT n=128 T2 emit=True initial=4915.20000000152 reference=4915.2 sequential=4915.20000000152 compensated=4915.2 delta=-1.519765646662563E-09 lost=4915.20000000152 residual=0
+DRAINS accepted advances=40 rejected=0
