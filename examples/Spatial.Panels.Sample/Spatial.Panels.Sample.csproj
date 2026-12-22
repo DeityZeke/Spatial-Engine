@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+    <ProjectReference Include="../../src/Spatial.Objects/Spatial.Objects.csproj" />
+    <ProjectReference Include="../../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+    <ProjectReference Include="../../src/Spatial.Observations/Spatial.Observations.csproj" />
+  </ItemGroup>
+</Project>
