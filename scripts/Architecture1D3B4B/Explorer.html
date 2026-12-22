@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Envelope inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141c;color:#dfeaf2;font:15px/1.48 system-ui,sans-serif;--lime:#b9ec8a;--sky:#67cce5;--rose:#ff947e;--gold:#f2c373}main{max-width:1190px;margin:auto;padding:28px 4%}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px}h2{font-size:18px}small,.note{color:#a6bac9;font-size:13px}header,.controls,.row,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #28404f;margin-bottom:19px;padding-bottom:9px}strong{color:var(--lime)}header b{color:var(--sky);letter-spacing:2px;font-size:12px}.controls{margin:16px 0}button,select{border:1px solid #436272;color:#edf6ff;border-radius:6px;background:#162938;padding:9px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--lime)}input{accent-color:var(--lime)}input[type=range]{flex:1;min-width:90px}article,section{border:1px solid #2c4354;border-radius:10px;padding:14px;background:#111f2b}article{flex:1;min-width:255px}section{margin-top:16px}svg{display:block;width:100%;background:#0c1721;border-radius:5px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 5px;border-bottom:1px solid #203849}th:first-child,td:first-child{text-align:left}th{color:#99b5c8;font-weight:500}output,code{font:14px monospace}.legend{margin:12px 0;font-size:13px}.scroll{overflow:auto}#risk{color:var(--rose)}#boxes{overflow-wrap:anywhere}a{color:var(--sky)}@media(max-width:600px){article{flex-basis:100%}section{padding:10px}main{padding:16px}table{font-size:13px}}
+</style></head>
+<body><main>
+<header><b>SPATIALLAB &nbsp; / &nbsp; 3B.4B</b><span class="note">Publication inspector &nbsp; · &nbsp; Offline replay</span></header>
+<h1>When does the world shrink?</h1>
+<p id="story"></p>
+<div class="controls"><select id="scene" aria-label="Scene"></select><select id="candidate" aria-label="Comparison"><option>Six</option><option>Index</option><option>Fast</option></select>
+<select id="projection" aria-label="Projection"><option value="Y">Front · XY</option><option value="Z">Top · XZ</option></select>
+<button id="prev" aria-label="Previous edit">←</button><input id="time" type="range" min="0" aria-label="Edit"><button id="next" aria-label="Next edit">→</button><output id="step"></output></div>
+<div class="row" id="panels"></div>
+<div class="legend"><span style="color:#67cce5">■ Resident</span><span style="color:#c8a3ee">◆ Unavailable</span><span style="color:#f2c373">● Supporting face</span><span style="color:#ff947e">× Removed</span><span style="color:#93ff95">+ Added</span><span>╱ Rescanned</span></div>
+<div class="controls"><label><input type="checkbox" checked id="prior"> Previous · dashed</label><label><input type="checkbox" checked id="held"> Held first view · violet</label><label><input type="checkbox" checked id="scans"> Show scans</label>
+<label>Supports <select id="face"><option>Any face</option><option>−X</option><option>+X</option><option>−Y</option><option>+Y</option><option>−Z</option><option>+Z</option></select></label></div>
+<p id="boxes"></p><p id="risk"></p><p class="note">Green outlines show current exact bounds. Overlapping roots share a tile in projection. Hover for root coordinates. Large gaps use compressed spacing. The panels reconstruct recorded edit sets and overlay recorded full scans.</p>
+<section><h2>Work on this publication</h2><div class="scroll"><table><thead><tr><th>Writer</th><th>Rows rescanned</th><th>Axis visits</th><th>Allocated B</th><th>Visible µs</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="support"></p><small>Single instrumented samples, including staging. Use the repeated workloads below for timing.</small></section>
+<section><h2>Repeated workloads</h2><select id="metric" aria-label="Measured workload"></select><div class="scroll"><table><thead><tr><th>Implementation</th><th>ns / unit</th><th>B / unit</th><th>Strict result</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p class="note">Median of three ordinary worker medians. Edit times include the return transition. Storage for the 4,096-root sheet was 197,144 B of current arrays after 160 removals and 290,232 B including 32 held versions, identical for these writers. Six adds 80 B per writer. Index used about 5.5 KB more live storage than Six in the separate 96-removal probe.</p>
+<a href="summary.csv">All comparisons</a> &nbsp; <a href="raw.zip">Recorded measurements</a></section>
+</main><script>
+const data=/*DATA*/, cases=/*CASES*/, $=id=>document.getElementById(id)
+const scenes={
+sheet:['Flat terrain','A central deletion touches both vertical faces. Sixty-three other roots still support each one.'],
+two:['Two layers','Watch the population on each side change while the outer limits stay fixed.'],
+cube:['Interior excavation','Removing an interior root leaves all six supports intact.'],
+tower:['Tallest structure','Removing the only high root forces replacement discovery. Index examines the remaining height coordinate.'],
+swap:['Replacement','In one publication a different root takes over the same maximum height.'],
+stream:['Moving window','Leading strips replace trailing strips. Follow the window across zero and back.'],
+detached:['Detached building','Removing the distant building changes two maxima.'],
+outlier:['Distant outlier','An isolated root controls three faces. Horizontal gaps are compressed.'],
+diagonal:['Sparse diagonal','Each axis coordinate is unique. Compare three coordinate scans with a single directory walk.'],
+stale:['Budget witness','After removal a +X ray from (−79.5, 0.5, 0.5) hits cell zero in two probes. Keeping the old box exhausts that budget and requires six probes to recover the hit.']}
+for(const [id,[name]] of Object.entries(scenes))$('scene').add(new Option(name,id))
+const menu={'center/65536/0/Clip':'Central edit · 65,536','tower/65536/0/Clip':'Tower · 65,536','diagonal/4096/0/Clip':'Streaming tick · 4,096','late/65536/0/Clip':'Exterior hit · 65,536','short/65536/0/Clip':'Interior hit · 65,536','build/65536/0/Clip':'Construction · 65,536'}
+for(const [k,v] of Object.entries(menu))$('metric').add(new Option(v,k))
+const coords=p=>[p.X,p.Y,p.Z].join(','), key=p=>coords(p), tint=['−X','+X','−Y','+Y','−Z','+Z']
+const frame=(id,n)=>data[id].filter(r=>r.name===n)
+function render(){
+ const name=$('scene').value,alt=$('candidate').value,all=frame('Next',name),i=+$('time').value,f=all[i],g=frame(alt,name)[i],axis=$('projection').value
+ $('step').textContent=(i+1)+' / '+all.length
+ $('prev').disabled=!i;$('next').disabled=i===all.length-1
+ $('story').textContent=scenes[name][1]
+ const active=new Map()
+ for(const e of all.slice(0,i+1)){for(const p of e.drop)active.delete(key(p));for(const p of e.add)active.set(key(p),p)}
+ const values=all.flatMap(e=>e.add)
+ function scale(k){
+  const vs=[...new Set(values.flatMap(p=>[p[k],p[k]+1]))].sort((a,b)=>a-b)
+  let m=new Map(),a=0,prior=vs[0]
+  for(const x of vs){a+=Math.min(3,x-prior);m.set(x,a);prior=x}
+  return {at:x=>m.get(x),size:a}
+ }
+ const X=scale('X'),Y=scale(axis),d=Math.min(430/X.size,223/Y.size),x=k=>245+(X.at(k)-X.size/2)*d,y=k=>130-(Y.at(k)-Y.size/2)*d
+ const box=(b,color,pad,dash)=>b?'<rect fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+dash+'" x="'+(x(b.Min.X/16)-pad)+'" y="'+(y(b.Max[axis]/16)-pad)+'" width="'+(x(b.Max.X/16)-x(b.Min.X/16)+pad*2)+'" height="'+(y(b.Min[axis]/16)-y(b.Max[axis]/16)+pad*2)+'"/>':''
+ const added=new Set(f.add.map(key)),sel=$('face').selectedIndex-1
+ const counts=[0,0,0,0,0,0],cells=new Map()
+ for(const p of active.values()){
+  const group=[p.X,p[axis]].join(',')
+  if(!cells.has(group))cells.set(group,{p,list:[],changed:false,support:false,gap:false})
+  const c=cells.get(group);c.list.push(coords(p));c.changed||=added.has(key(p));c.gap||=name!=='stale'&&key(p)==='0,0,0'
+  for(let j=0;j<6;j++){
+   const k='XYZ'[j>>1]
+   if((p[k]+(j%2))*16===f.box[j%2?'Max':'Min'][k]){counts[j]++;c.support||=sel===-1||sel===j}
+  }
+ }
+ if(String(counts)!==String(f.counts))throw Error('support mismatch')
+ function panel(id,r){
+  let svg='<svg viewBox="0 0 490 260" role="img" aria-label="'+id+' projection">'
+  for(const {p,list,changed,support,gap} of cells.values()){
+   svg+='<g transform="translate('+x(p.X)+' '+y(p[axis]+1)+') scale('+d/24+')"><title>'+list.join(' · ')+'</title><rect width="23" height="23" rx="2" fill="'+(gap?'#c8a3ee':'#438fa9')+'"/>'
+   if(r.scans&&$('scans').checked)svg+='<path d="M2 21L21 2" stroke="#fff" opacity=".75"/>'
+   if(support)svg+='<circle cx="5" cy="5" r="2.5" fill="#ffd583"/>'
+   if(changed)svg+='<path d="M8 12H16M12 8V16" stroke="#93ff95" stroke-width="2"/>'
+   svg+='</g>'
+  }
+  for(const p of f.drop)svg+='<path transform="translate('+x(p.X)+' '+y(p[axis]+1)+') scale('+d/24+')" d="M4 4L20 20M4 20L20 4" stroke="#ff947e" stroke-width="3"/>'
+  if($('held').checked)svg+=box(all[0].box,'#b692ed',10,'3 4')
+  if($('prior').checked&&i)svg+=box(all[i-1].box,'#ff947e',6,'6 3')
+  svg+=box(f.box,'#b9ec8a',2,'none')
+  return '<article><h2>'+id+' &nbsp; <small>'+active.size+' roots</small></h2>'+svg+'</svg><strong>'+r.scans+' rows rescanned</strong> · '+r.coords+' axis entries</article>'
+ }
+ $('panels').innerHTML=panel('Next',f)+panel(alt,g)
+ $('boxes').textContent=f.box?'Cell bounds ('+coords(f.box.Min)+') inclusive to ('+coords(f.box.Max)+') exclusive':'Empty world'
+ $('risk').textContent='Old faces touched by removals · '+(tint.filter((_,j)=>f.risk>>j&1).join(' ')||'none')
+ $('support').textContent='Final supports · '+tint.map((x,i)=>x+' '+counts[i]).join('   /   ')
+ const tr=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ $('metrics').innerHTML=[['Next',f],[alt,g]].map(([id,e])=>tr([id,e.scans,e.coords,e.alloc,(e.ns/1000).toFixed(2)])).join('')
+ const w=cases.filter(q=>q.case==='ordinary/'+$('metric').value)
+ $('bench').innerHTML=tr(['Next',(+w[0].baseNs).toFixed(1),Math.round(w[0].baseB),'control'])+w.map(q=>tr([q.id,(+q.ns).toFixed(1),Math.round(q.bytes),q.strict])).join('')
+}
+function setScene(){
+ const k=$('scene').value
+ $('time').max=frame('Next',k).length-1;$('time').value=1
+ $('projection').value=['sheet','stream','cube'].includes(k)?'Z':'Y'
+ render()
+}
+$('scene').onchange=setScene
+for(const id of ['candidate','projection','face','held','prior','scans','metric','time'])$(id).oninput=render
+for(const id of ['prev','next'])$(id).onclick=()=>{$('time').value=+$('time').value+(id==='next'?1:-1);render()}
+setScene()
+if(location.search==='?check'){
+ for(const scene in scenes){
+  $('scene').value=scene;setScene();$('prev').click()
+  for(let i=0;i<=+$('time').max;i++){
+   $('time').value=i
+   for(const id of ['Six','Index','Fast'])for(const axis of ['Y','Z']){
+    $('candidate').value=id;$('projection').value=axis;render()
+    if(/NaN|undefined/.test($('panels').innerHTML)||document.querySelectorAll('svg').length!==2)throw Error('projection')
+   }
+  }
+ }
+ for(const k in menu){$('metric').value=k;render()}
+ document.documentElement.dataset.checked='passed'
+}
+</script></body></html>

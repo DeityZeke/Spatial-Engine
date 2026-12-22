@@ -1,0 +1,11 @@
+revision bcdb9515095c280958b856f960bb13804a270ea9
+SDK 11.0.101
+CPU AMD Ryzen 7 7800X3D 8-Core Processor
+Windows Microsoft Windows NT 10.0.19045.0
+4 GiB managed heap cap
+default tiering and PGO except pinned off
+a 2026-12-22T13:44:33.7606546-06:00 GodotCPU 0.765625
+b 2026-12-22T13:45:33.4374805-06:00 GodotCPU 0.765625
+c 2026-12-22T13:46:32.9132806-06:00 GodotCPU 0.765625
+pinned 2026-12-22T13:47:32.5867390-06:00 GodotCPU 0.765625
+Total 240.507616 seconds
