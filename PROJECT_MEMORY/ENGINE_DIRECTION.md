@@ -1,5 +1,7 @@
 # One spatial engine, selectable environmental capabilities
 
+[3B.4B](../docs/Architecture-Review.1D.3B.4B.md) demonstrated a useful ownership boundary. Resolve final membership once per publication. Writer-only support metadata can maintain exact reader bounds without adding historical state. Budget-sensitive proofs require matching clipping intervals. Keep reader-visible summary membership independently available. Qualify each reuse against complete workflows and worst-case retirement.
+
 [3B.4A directory research](../docs/Architecture-Review.1D.3B.4A.md) leaves the supported directory intact. Evaluate current residency, historical sharing, lookup and complete publication together. Preserve signed identities, independent readers and unchanged observations. Wider hashing improves many distributions but provides neither spatial ordering nor a worst-case bound. See [review sequence](FUTURE_RESEARCH.md#foundation-sequence).
 
 [3B.3 workspace and ownership](../docs/WORKSPACE.md) · [Supported build](../eng/Current.md) · [Compatibility requirements](../docs/SPATIAL_COMPATIBILITY.md) · [EF and atmospheric recovery](../archive/README.md). The accepted 3B.2 public scope continues. Retain experimental owners and historical controls separately.

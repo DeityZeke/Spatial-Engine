@@ -8,6 +8,8 @@ At close classify each implementation as promoted, active research, compatibilit
 
 ## Drift across rounds
 
+Report each implementation’s first-to-last change, within-worker spread, paired ratio drift and cross-worker direction alongside group trends. Freeze the sensitivity rule before timing and keep unstable rows visible. In [3B.4B](docs/Architecture-Review.1D.3B.4B.md), switching from median group trend to individual and ratio checks flagged 115 comparisons instead of 67 at the same 15% threshold. A stable endpoint can still hide a wide range. Distinguish a fixed repeating subset from a complete sweep when varying residency.
+
 In [1D.3B.1](docs/Architecture-Review.1D.3B.1-performance.md) the last measured round was slower than the first in 120/126 ordinary workload and implementation series (median about +2.5%). The separate pinned group had 20/42 slower (median about −0.07%). Cause unknown. Across 1,008 corrected windows only four of 21 workloads passed every stability screen.
 
 Freeze and verify slot balance and pairwise precedence per worker. Preserve actual order, per-round results, paired differences and first-to-last changes separately for ordinary and pinned execution. Calibrate after all warmups, enforce minimum duration on every measured window and preserve invalid runs. If material trends persist, bound identical-binary checks and runtime or interference diagnostics separately. Avoid assigning drift to compilation or the candidate by default.
