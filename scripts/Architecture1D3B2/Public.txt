@@ -1,0 +1,51 @@
+﻿Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+needs System.Numerics.Vectors, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+friend Comparison
+friend Dynamics.Next
+friend Dynamics.Sample
+friend Dynamics.Tests
+friend Spatial.PlayableWorld
+friend Windward.Replay
+export Dynamics.Energy.HeatBalance Public, SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Dynamics.Energy.HeatBalance]
+  Method Boolean Equals(Dynamics.Energy.HeatBalance) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Dynamics.Energy.HeatBalance, Dynamics.Energy.HeatBalance) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Dynamics.Energy.HeatBalance, Dynamics.Energy.HeatBalance) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double A
+  Property Double B
+  Property Double IntoAJ
+  Property Double ReservoirJ
+  Property Double SuppliedJ
+  Method Double get_A() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_B() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_IntoAJ() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_ReservoirJ() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_SuppliedJ() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None A= ,None B= ,Optional, HasDefault SuppliedJ=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault ReservoirJ=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault IntoAJ=0 [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out A= [System.Runtime.InteropServices.OutAttribute()],Out B= [System.Runtime.InteropServices.OutAttribute()],Out SuppliedJ= [System.Runtime.InteropServices.OutAttribute()],Out ReservoirJ= [System.Runtime.InteropServices.OutAttribute()],Out IntoAJ= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_A(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_B(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_IntoAJ(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_ReservoirJ(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_SuppliedJ(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+export Dynamics.Energy.HeatPair Public, Sealed, BeforeFieldInit System.Object
+  Method Boolean SupportsStep(Double) Public, HideBySig None seconds=
+  Method Double StoredJ(Dynamics.Energy.HeatBalance) Public, HideBySig None s=
+  Method Dynamics.Energy.HeatBalance Step(Dynamics.Energy.HeatBalance, Double, Double, Double, Double) Public, HideBySig None s= ,None seconds= ,None wattsA= ,None wattsB= ,None reservoirK=
+  Constructor Void .ctor(Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None capacityA= ,None capacityB= ,None between= ,None exteriorA= ,None exteriorB=
+export Dynamics.Motion.Axes Public, Abstract, Sealed, BeforeFieldInit System.Object
+  Method System.Numerics.Vector3 WorldVelocity(Single, Single, Single) Public, Static, HideBySig None east= ,None north= ,None up=
+  Method System.ValueTuple`3[System.Double,System.Double,System.Double] DomainPosition(Double, Double, Double) Public, Static, HideBySig None x= ,None y= ,None z=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "East", "North", "Up" })]
+  Method System.ValueTuple`3[System.Double,System.Double,System.Double] WorldPosition(Double, Double, Double) Public, Static, HideBySig None east= ,None north= ,None up=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "X", "Y", "Z" })]
+  Method System.ValueTuple`3[System.Single,System.Single,System.Single] DomainVelocity(System.Numerics.Vector3) Public, Static, HideBySig None world=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "East", "North", "Up" })]
+export Dynamics.Motion.PrescribedVelocity Public, SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  Method Dynamics.Motion.PrescribedVelocity Constant(System.Numerics.Vector3) Public, Static, HideBySig None metresPerSecond=
+  Method Dynamics.Motion.PrescribedVelocity Procedural(System.Numerics.Vector3, System.Numerics.Vector3, Double, Double, Int32) Public, Static, HideBySig None mean= ,None amplitude= ,None spatialFrequency= ,None temporalFrequency= ,None seed=
+  Method System.Numerics.Vector3 Sample(Double, Double, Double, Double) Public, HideBySig None x= ,None y= ,None z= ,None seconds=
