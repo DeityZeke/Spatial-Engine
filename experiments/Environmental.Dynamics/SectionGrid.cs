@@ -48,12 +48,32 @@ sealed class SectionGrid
         (u[i]-(i<Z?0:u[i-Z]))/Dx+(w[i]-(i%Z==0?0:w[i-1]))/Dz;
 }
 
-// Physical m/s, immutable after validation. Each application advances exactly Dt seconds.
+// A caller may use indexed deadlines or explicit endpoints (e.g. whole ms / 1000d).
+// No snapping. The endpoint difference is the duration consumed by all operators.
+readonly record struct StepInterval(double Start,double End)
+{
+    public double Seconds=>End-Start;
+    public static StepInterval Fixed(long index,double seconds)=>
+        new(index*seconds,checked(index+1)*seconds);
+    internal void Check(double nominal)
+    {
+        // Each rounded indexed endpoint contributes <= half an ulp of the later
+        // endpoint. Beyond the first interval subtraction of nearby endpoints
+        // is exact. Require at least 2^20 clock quanta per nominal interval.
+        double spacing=BitIncrement(End)-End;
+        if(!(Start>=0&&End>Start&&double.IsFinite(End)&&
+            spacing<=nominal/1048576&&Abs(Seconds-nominal)<=spacing))
+            throw new ArgumentException("invalid or unresolved movement interval");
+    }
+}
+
+// Physical m/s, immutable after validation. Bare scalar consumes the nominal Dt.
 sealed class Movement
 {
     internal readonly SectionGrid Grid;
     readonly double[] u,w;
     public readonly double Dt;
+    readonly double peakOutflow,peakDivergence;
     public long Bytes=>16L*Grid.N;
     public Movement(SectionGrid grid,ReadOnlySpan<double> east,ReadOnlySpan<double> up,double seconds)
     {
@@ -65,10 +85,22 @@ sealed class Movement
         {
             double outflow=(Max(0,u[i])+Max(0,i<grid.Z?0:-u[i-grid.Z]))/grid.Dx+
                 (Max(0,w[i])+Max(0,i%grid.Z==0?0:-w[i-1]))/grid.Dz;
+            double divergence=Abs(grid.Div(u,w,i));
+            peakOutflow=Max(peakOutflow,outflow);
+            peakDivergence=Max(peakDivergence,divergence);
             if((!grid.East(i)&&u[i]!=0)||(!grid.Up(i)&&w[i]!=0)||
-                !(Abs(grid.Div(u,w,i))*seconds<=1e-10&&outflow*seconds<=.85))
+                !(divergence*seconds<=1e-10&&outflow*seconds<=.85))
                 throw new ArgumentException("wall, divergence or donor CFL");
         }
+    }
+    internal void Apply(ScalarFlux field,StepInterval step)
+    {
+        // Rounded endpoints may make this interval slightly longer. Never
+        // spend even one ulp beyond the original divergence or donor limits.
+        step.Check(Dt);
+        if(field.Grid!=Grid||peakDivergence*step.Seconds>1e-10||peakOutflow*step.Seconds>.85)
+            throw new ArgumentException("movement support or stability");
+        field.Advance(u,w,step.Seconds);
     }
     internal void Apply(ScalarFlux field)
     {

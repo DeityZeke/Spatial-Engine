@@ -8,6 +8,8 @@ readonly record struct Episode(int Id,ExchangeKind Kind,int Cell,double Start,do
 }
 readonly record struct Transfer(double Requested,double Accepted)
 {
+    // If a reporting interval exceeds double range, signal unavailable
+    // diagnostics. A historical counter cannot veto a physical step.
     public double Unmet=>Requested-Accepted;
 }
 readonly record struct Balance(double InitialAir,double InitialSystem,double Released=0,
@@ -62,6 +64,19 @@ sealed class Inventory
     readonly double[] air,trial,store,next,ends,requests;
     readonly Transfer[] totals,pending;
     readonly ScalarFlux flux;
+    // Kahan carry is diagnostic only. One per budget column, none per cell.
+    struct Carries
+    {
+        public double Released,Removed,Added,Lost,Roundoff,Air,System;
+    }
+    Carries carry;
+    static double Add(double sum,double amount,ref double correction)
+    {
+        double term=amount-correction;
+        double result=sum+term;
+        correction=double.IsFinite(result)?(result-sum)-term:0;
+        return result;
+    }
     public double Time {get;private set;}
     public double AirMass {get;private set;}
     public Balance Budget {get;private set;}
@@ -70,7 +85,7 @@ sealed class Inventory
     public ReadOnlySpan<Transfer> Transfers=>totals;
     public long StateBytes=>8L*(air.Length+2*store.Length);
     public long ScratchBytes=>16L*air.Length+flux.ExtraBytes+32L*store.Length;
-    public long DiagnosticBytes=>16L*store.Length;
+    public long DiagnosticBytes=>16L*store.Length+7*8;
 
     public Inventory(InventoryPlan plan,ReadOnlySpan<double> initial)
     {
@@ -109,10 +124,12 @@ sealed class Inventory
 
     void Exchange(int start,int stop,ref double gross,ref double external)
     {
+        double grossCarry=0,externalCarry=0;
         for(int i=start;i<stop;i++)
         {
             var e=Plan.Events[i];
             double request=requests[i],mass=trial[e.Cell]*Plan.Volume,amount=request;
+            if(!double.IsFinite(request))throw new ArithmeticException("demand overflow");
             double held=store[i];
             switch(e.Kind)
             {
@@ -139,14 +156,19 @@ sealed class Inventory
                 }
                 else
                 {
+                    // Audit represented endpoint changes against the accepted
+                    // amount. A large unrelated inventory must not mask a short debit.
+                    double change=c*Plan.Volume-mass;
+                    Residual(e.Release?change:-change,amount);
+                    if(finite)Residual(e.Release?store[i]-held:held-store[i],amount);
+                    else external=Add(external,amount,ref externalCarry);
                     trial[e.Cell]=c;
-                    if(!finite)external+=amount;
                 }
             }
             next[i]=held;
-            gross+=amount;
+            gross=Add(gross,amount,ref grossCarry);
             pending[i]=new(totals[i].Requested+request,totals[i].Accepted+amount);
-            if(!double.IsFinite(pending[i].Requested)||!double.IsFinite(held)||held<0)
+            if(!double.IsFinite(held)||held<0||e.Kind==ExchangeKind.Collect&&held>e.Capacity)
                 throw new ArithmeticException("invalid endpoint");
         }
     }
@@ -154,9 +176,13 @@ sealed class Inventory
     // The caller supplies exactly one validated movement for [start,end).
     // All physical writes before the commit point target reusable trial storage.
     public void Advance(double start,double end,Movement motion,InventoryProfile? profile=null)
+        =>Advance(new StepInterval(start,end),motion,profile);
+
+    public void Advance(StepInterval step,Movement motion,InventoryProfile? profile=null)
     {
-        if(start!=Time||!(end>start&&double.IsFinite(end))||motion==null||
-            motion.Grid!=Plan.Grid||motion.Dt!=end-start)throw new ArgumentException("motion interval or support");
+        var (start,end)=step;
+        if(start!=Time||!(end>start&&double.IsFinite(end))||motion==null||motion.Grid!=Plan.Grid)
+            throw new ArgumentException("motion interval or support");
         long stamp=profile==null?0:GetTimestamp();
         air.CopyTo(trial,0);
         for(int i=0;i<requests.Length;i++)
@@ -165,15 +191,14 @@ sealed class Inventory
             requests[i]=e.Rate*Max(0,Min(end,ends[i])-Max(start,e.Start));
         }
         if(profile!=null){profile.Integration+=GetTimestamp()-stamp;stamp=GetTimestamp();}
-        var b=Budget;
-        double released=b.Released,removed=b.Removed,added=b.Added,lost=b.Lost;
+        double released=0,removed=0,added=0,lost=0;
         Exchange(0,Plan.Releases,ref released,ref added);
         if(profile!=null){profile.Release+=GetTimestamp()-stamp;stamp=GetTimestamp();}
         Exchange(Plan.Releases,requests.Length,ref removed,ref lost);
         if(profile!=null){profile.Removal+=GetTimestamp()-stamp;stamp=GetTimestamp();}
-        motion.Apply(flux);
+        motion.Apply(flux,step);
         if(profile!=null){profile.Transport+=GetTimestamp()-stamp;stamp=GetTimestamp();}
-        double mass=0,roundoff=b.Roundoff;
+        double mass=0,roundoff=0;
         for(int i=0;i<trial.Length;i++)
         {
             double c=trial[i];
@@ -184,14 +209,37 @@ sealed class Inventory
             }
             mass+=c*Plan.Volume;
         }
-        double system=mass+Stored(next);
-        double airError=Residual(mass,b.InitialAir+released-removed);
-        double systemError=Residual(system,b.InitialSystem+added-lost);
+        var (airError,systemError)=Audit(AirMass,mass,store,next,released-removed,added-lost);
 
+        // No reading of cumulative diagnostics participates in authorization.
+        var b=Budget;
         trial.CopyTo(air,0);next.CopyTo(store,0);pending.CopyTo(totals,0);
-        Budget=new(b.InitialAir,b.InitialSystem,released,removed,added,lost,roundoff,airError,systemError);
+        Budget=new(b.InitialAir,b.InitialSystem,
+            Add(b.Released,released,ref carry.Released),Add(b.Removed,removed,ref carry.Removed),
+            Add(b.Added,added,ref carry.Added),Add(b.Lost,lost,ref carry.Lost),
+            Add(b.Roundoff,roundoff,ref carry.Roundoff),Add(b.AirError,airError,ref carry.Air),
+            Add(b.SystemError,systemError,ref carry.System));
         AirMass=mass;Time=end;
         if(profile!=null)profile.Audit+=GetTimestamp()-stamp;
+    }
+
+    // Independent of the proposed transfer ledger, reduce actual store changes
+    // directly from the two buffers. Never infer them from the air debit.
+    internal static (double Air,double System) Audit(double before,double after,
+        ReadOnlySpan<double> stores,ReadOnlySpan<double> staged,double airNet,double externalNet)
+    {
+        double change=0,stored=0,correction=0;
+        for(int i=0;i<staged.Length;i++)
+        {
+            change=Add(change,staged[i]-stores[i],ref correction);
+            stored+=staged[i];
+        }
+        if(!double.IsFinite(after+stored))throw new ArithmeticException("system overflow");
+        double air=Residual(after,before+airNet);
+        double system=(after-before)+change-externalNet;
+        if(!double.IsFinite(system)||Abs(system)>1e-9+1e-11*Max(after+stored,Abs(after+stored-system)))
+            throw new ArithmeticException("system balance");
+        return (air,system);
     }
 
     static double Residual(double actual,double expected)
@@ -231,6 +279,7 @@ sealed class Inventory
         snapshot.Values.CopyTo(air);snapshot.Stores.CopyTo(store);snapshot.Ends.CopyTo(ends);
         Time=snapshot.Time;AirMass=snapshot.AirMass;
         Budget=new(AirMass,AirMass+Stored(store));
+        carry=default;
         Array.Clear(totals);
     }
 }

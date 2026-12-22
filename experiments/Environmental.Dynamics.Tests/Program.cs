@@ -17,6 +17,7 @@ static partial class Program
         WindCoordinates();
         InventoryChecks.Run();
         InventoryRegression.Run();
+        IntervalChecks.Run();
         EnergyChecks();
         Manufactured(args[0]);
         if(!args.Contains("--quick"))Run(args[0]);
