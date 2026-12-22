@@ -1,5 +1,7 @@
 # Environmental implementation map
 
+**[1D.3A inspection](../docs/Architecture-Review.1D.3A-inventory.md).** Dynamics runs without spatial dependencies but exports zero named types. Windward consumes it by friend access. Next needs the shared stepper source at build time. [Recovery candidates](../docs/Architecture-Review.1D.3A-environmental.md) include shelter, material contacts, staged ventilation and guarded preparation. Keep historical controls independent. Proposed EF.4D work starts with ordered interval and restart tests before activation and grouping.
+
 [ED.1B.3C.2](../docs/ED.1B.3C.2.md) keeps independent optional inventory owners. Apply the same compensated air reduction during initialization and after transport, including every tail cell. Keep endpoint and actual store-change checks independent. Same-plan physical loads reuse accepted mass. Only derived totals and diagnostics changed in the 89-time comparison. See the [proposed foundation sequence](FUTURE_RESEARCH.md#foundation-sequence).
 
 [ED.1B.3C.1](../docs/ED.1B.3C.1.md) defines StepInterval and independent staged balances. Inventory owns accepted time. Callers retain the motion schedule and split at changes. Keep cumulative diagnostics out of physical decisions. See the [capability map](../docs/ED.1B.3C.1-capabilities.md) for implemented behaviour, limits and next headless proofs.

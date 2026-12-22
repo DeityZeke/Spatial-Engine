@@ -1,5 +1,7 @@
 # Environmental Dynamics
 
+**Accepted experimental 3C.2, bounded by [1D.3A](../docs/Architecture-Review.1D.3A-environmental.md).** Full 64² withdrawal at 1,024 m³ per cell fails T0 and T2 by one representable spacing (1.862645149×10⁻⁹ g) before commit. Unit cells pass. Keep strict gates. Before expanding inventory claims, compare represented local deltas, bounded regional reductions and independent high-precision controls through depletion, large reservoirs, tiny exchanges and restart. Pause capability expansion through independent foundation review.
+
 [ED.1B.3C.2](../docs/ED.1B.3C.2.md) resolves the 3C.1 depletion rejection on all four tested decimal populations. A physically empty trial could disagree with the starting aggregate by 3.18e−9 g. Keep the original gates, local authorization and strict interval contract. Compare serialized cells and transfers independently of recomputed mass totals. Follow the [foundation sequence](FUTURE_RESEARCH.md#foundation-sequence) before 3D capability composition.
 
 [ED.1B.3C.1](../docs/ED.1B.3C.1.md) supersedes the 3C cumulative acceptance and exact duration checks. Both old failures reproduced. Preserve exact start identity, indexed deadlines or explicit endpoints, strict resolution and actual-duration CFL. Audit local represented changes. Physical load resets reporting. All 89 smoke and dust frames match outside budget diagnostics. Dense endpoint checks have measurable cost. See the [capability map](../docs/ED.1B.3C.1-capabilities.md) for proposed next steps. No promotion or doorway work.

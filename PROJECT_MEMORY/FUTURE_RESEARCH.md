@@ -1,17 +1,17 @@
 # Future SpatialLab research
 ## Foundation sequence
 
-The owner’s sequence supersedes earlier ordering recommendations. Only the current corrective checkpoint is authorized here.
+The owner’s sequence supersedes earlier ordering recommendations. Stop after the assessment for independent review.
 
-1. [ED.1B.3C.2](../docs/ED.1B.3C.2.md) · inventory correctness and timing confirmation, for review.
-2. Architecture Review.1D.3A · comprehensive assessment of spatial and environmental foundations.
+1. [ED.1B.3C.2](../docs/ED.1B.3C.2.md) · accepted experimentally with [precision and timing limits](ENVIRONMENTAL_DYNAMICS.md).
+2. [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md) · assessed, pending independent review.
 3. Architecture Review.1D.3B · evidence-based consolidation, migration and archival only where justified by assessment.
 4. Architecture Review.1D.3C · foundation acceptance and verification, contingent on prior findings.
 5. ED.1B.3D · environmental capability composition.
 6. ED.1B.4A · three-dimensional pressure feasibility.
 
 Use the [capability map](../docs/ED.1B.3C.1-capabilities.md) and [engine goals](ENGINE_DIRECTION.md). Establish capabilities headlessly before corresponding Windward simulation expansion. Preserve the proposed signed aperture heat proof and separate movement reuse research. Windward is an independent active consumer excluded from general archival or retirement.
-Following [ED.1B.3C.1](../docs/ED.1B.3C.1.md), use the [capability map](../docs/ED.1B.3C.1-capabilities.md) for 1D.3A ownership review, then consider 3D capability composition and a headless signed aperture heat proof before gameplay. Validate movement reuse separately under changes. Keep 4A pressure feasibility independent. These remain proposals.
+Keep movement reuse under changing conditions and ED.Local.0 with a prescribed exterior as independent research. The [proposal](../docs/Architecture-Review.1D.3A-migration.md) does not authorize implementation.
 
 ## Environmental Dynamics
 
@@ -58,11 +58,10 @@ Independent of the playable track. The following is provisional. [Architecture R
 | 1B · accepted | [Mathematics and packaging](../docs/Architecture-Review.1B.md). Separate deployment, explicit scale and coverage. Test the repeated stepper and quarter-metre formulas before sharing private source. |
 | 1C · accepted | [RoomHeat.MaterialMask](../docs/Architecture-Review.1C.md). Compact word and public enumeration improved editable replays. Keep single-owner controls, airflow identity and the [complete costs](../docs/Architecture-Review.1C-performance.md). |
 | 1D.1 · accepted | [Supported material acquisition](../docs/Architecture-Review.1D.1.md). Keep public mixed enumeration plus capability fallback. Revisit direct words only with incremental benefit. Reproduce historical transforms at c7cff42. |
+| 1D.2 and 1D.2A | [Private stepper](../docs/Architecture-Review.1D.2.md) and [corrected ray ownership](../docs/Architecture-Review.1D.2A.md). Preserve signed boundary regressions. |
+| 1D.3A · for review | [Assessment](../docs/Architecture-Review.1D.3A.md). Resolve source distribution, regional proofs, publication scaling, numerical access and compatibility obligations before migration. |
 | 1D.3B · conditional | Consolidate, migrate or archive only where findings justify it. Compare capability, complete cost, deployment and maintenance. Evaluate isolation of research dispatch, instrumentation and WSVT without losing recoverability. |
 | 1D.3C · conditional | Verify foundation acceptance, consumers, independent capabilities, supported paths and historical recovery. Require organized documentation, evidence policy and explicit disposition before any deletion. |
-| 1D.3A · proposed | Inventory successor requirements, supported owners and actual dependencies. Classify unique capability, equivalent implementations, accidental duplication, deliberate numerical or semantic differences, live environmental dependencies, lightweight alternatives, candidate Dynamics modules, historical and superseded obligations, migration blockers and adapter opportunities. |
-| 1D.3B · proposed | Use consumer evidence to identify the smallest viable unified foundation and optional boundaries. Test capability, cost, deployment and maintenance before selecting a successor. |
-| 1D.3C · proposed | Assess isolating experimental dispatch, instrumentation wrappers, WSVT and other research paths. Require reproducible historical builds, simpler supported paths, measured maintenance benefit, organized documentation and evidence storage policy. No deletion without explicit disposition. |
 
 For 1D.3 audit public surface and dependency closure, deliberate implementation duplication, source packaging and historical revision obligations against the original design principles. Include recording paths, documentation organization and an explicit storage policy for accumulated evidence and large replays. Preserve reproducibility before any archival or isolation change.
 

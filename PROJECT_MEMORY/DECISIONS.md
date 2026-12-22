@@ -1,5 +1,7 @@
 # Design decisions
 
+**21 December 2026 · [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A.md)**. Accept ED.1B.3C.2 for experimental use only. Preserve the failing 1,024 m³ depletion witness. Separate binary from source independence and dirty roots from actual publication work. The [destination](../docs/Architecture-Review.1D.3A-destination.md) and all retirement choices await independent review.
+
 **21 December 2026 · [ED.1B.3C.2](../docs/ED.1B.3C.2.md)**. Reduce represented air consistently before and after transport. Preserve the independent endpoint, air and combined checks even when dense workloads cost more. Verify every position and pairwise order per worker before timing and reconcile the executed schedule. A balanced first position alone allowed a 9/3 split. The [foundation assessment](FUTURE_RESEARCH.md#foundation-sequence) comes before further composition. Windward stays active and independent.
 
 **21 December 2026 · [Windward PW × ED.0A](../docs/PWED.0A.md)** uses Next plus experimental Dynamics directly. Preserve editable game geometry and combine only its declared air support. Keep imposed exterior inputs independent of indoor ventilation. The game owns commands, time and generations. Survey has no numerical authority. Historical Bridge remains reproducible at 6593d58. This decision is local to Windward.

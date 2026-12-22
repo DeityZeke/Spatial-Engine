@@ -18,6 +18,8 @@ Include preparation, invalidation, publication and retained memory. Report time 
 
 ## 4   Record the limits
 
+For comparative timing, balance both position and pairwise precedence within each independent worker. Check the planned schedule before timing and reconcile actual execution afterwards. For example, pair cyclic offsets with their reversals. Record exceptions for fixed causal order or incomplete blocks. A balanced first position can still hide a strong bias, as [ED.1B.3C.2](docs/ED.1B.3C.2.md) demonstrated. Keep individual worker results and disclose carryover, warmup and inconclusive differences.
+
 Report pass, failure or inconclusive evidence for each claim. Preserve the input, build revision and raw results. A faster query can still lose after cache maintenance. A smaller error can still violate a structural requirement.
 
 ## 5   Isolate the cost of world extent
