@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/Engine/">
+    <Project Path="../src/Spatial.Core.Next/Spatial.Core.Next.csproj" />
+    <Project Path="../src/Spatial.Objects/Spatial.Objects.csproj" />
+    <Project Path="../src/Spatial.Volumes/Spatial.Volumes.csproj" />
+    <Project Path="../src/Spatial.Observations/Spatial.Observations.csproj" />
+    <Project Path="../experiments/Environmental.Dynamics/Dynamics.csproj" />
+  </Folder>
+  <Folder Name="/Examples/">
+    <Project Path="../examples/Spatial.Volumes.Sample/Spatial.Volumes.Sample.csproj" />
+    <Project Path="../examples/Spatial.Voxel.Sample/Spatial.Voxel.Sample.csproj" />
+    <Project Path="../examples/Spatial.Panels.Sample/Spatial.Panels.Sample.csproj" />
+    <Project Path="../examples/Dynamics.Public.Sample/Dynamics.Public.Sample.csproj" />
+    <Project Path="../examples/Dynamics.Observation.Sample/Dynamics.Observation.Sample.csproj" />
+  </Folder>
+  <Folder Name="/Verification/">
+    <Project Path="../tests/Next.Tests/Next.Tests.csproj" />
+    <Project Path="../tests/Dynamics.Public.Tests/Dynamics.Public.Tests.csproj" />
+    <Project Path="Dynamics/Inspect/Inspect.csproj" />
+  </Folder>
+</Solution>

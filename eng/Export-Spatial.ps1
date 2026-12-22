@@ -1,6 +1,6 @@
 # Export exactly one committed source selection into a fresh directory.
 param(
-    [ValidateSet('Occupancy','Core','Objects','Volumes','Observations','Foundation','Dynamics','Supported','Compatibility')]
+    [ValidateSet('Occupancy','Core','Objects','Volumes','Observations','Foundation','Dynamics','Supported','Current','Compatibility')]
     [string]$Selection='Foundation',
     [Parameter(Mandatory)][string]$Output,
     [string]$Revision='HEAD'
@@ -10,7 +10,7 @@ $repo=(Resolve-Path "$PSScriptRoot/..").Path
 $rev=git -C $repo rev-parse --verify "$Revision^{commit}"
 if($LASTEXITCODE){throw 'Unknown revision'}
 $paths=@('global.json','Directory.Build.props')
-if($Selection -in 'Dynamics','Supported'){
+if($Selection -in 'Dynamics','Supported','Current'){
     $paths+='experiments/Environmental.Dynamics/Dynamics.csproj','experiments/Environmental.Dynamics/*.cs'
 }
 $names=switch($Selection){
@@ -25,6 +25,16 @@ $names=switch($Selection){
     }
     Supported {
         $paths+='eng/SpatialLab.Supported.slnx'
+        'Core.Next','Objects','Volumes','Observations'
+    }
+    Current {
+        $paths+='eng/SpatialLab.Current.slnx','eng/SpatialLab.Foundation.slnx','eng/SpatialLab.Supported.slnx',
+            'eng/Verify.ps1','eng/Verify-Dynamics.ps1','eng/Dynamics','eng/Current.md'
+        foreach($app in 'Next.Sample','Spatial.Volumes.Sample','Spatial.Voxel.Sample','Spatial.Panels.Sample',
+            'Dynamics.Public.Sample','Dynamics.Observation.Sample'){
+            $paths+="examples/$app/*.cs","examples/$app/*.csproj"
+        }
+        $paths+='tests/Next.Tests','tests/Dynamics.Public.Tests'
         'Core.Next','Objects','Volumes','Observations'
     }
     Compatibility {

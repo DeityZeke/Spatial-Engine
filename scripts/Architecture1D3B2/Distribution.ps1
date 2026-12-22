@@ -7,8 +7,8 @@ if($LASTEXITCODE){throw 'revision'}
 $dest=(New-Item -ItemType Directory $Output).FullName
 $temp=(New-Item -ItemType Directory (Join-Path ([IO.Path]::GetTempPath()) ("Dynamics-"+[guid]::NewGuid()))).FullName
 $bin='bin/Release/net11.0'
-$inspect="$PSScriptRoot/Inspect/$bin/Inspect.dll"
-dotnet build "$PSScriptRoot/Inspect" -c Release > "$dest/inspect.log"
+$inspect="$repo/eng/Dynamics/Inspect/$bin/Inspect.dll"
+dotnet build "$repo/eng/Dynamics/Inspect" -c Release > "$dest/inspect.log"
 if($LASTEXITCODE){throw 'inspect'}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 function Test-Build($root,$path){
@@ -46,7 +46,7 @@ foreach($selection in 'Dynamics','Supported'){
     Test-Build $root $project
     $libs=Get-ChildItem $root -Recurse -File -Filter *.csproj|ForEach-Object {Get-Item "$($_.DirectoryName)/$bin/$($_.BaseName).dll"}
     foreach($lib in $libs){"$($lib.Name) $($lib.Length)"}
-    dotnet $inspect "$root/$ed/$bin/Dynamics.dll" "$PSScriptRoot/Public.txt"
+    dotnet $inspect "$root/$ed/$bin/Dynamics.dll" "$repo/eng/Dynamics/Public.txt"
     if($LASTEXITCODE){throw 'manifest'}
     $apps=if($selection -eq 'Dynamics'){'tests/Dynamics.Public.Tests','examples/Dynamics.Public.Sample'}else{'examples/Dynamics.Observation.Sample'}
     foreach($path in $apps){

@@ -1,6 +1,6 @@
 # Environmental Dynamics developer guide
 
-Use **Dynamics** directly for an immutable prescribed velocity field or a pair of thermal capacities. Either operation works in a plain .NET 11 program. No world, pressure grid, scheduler, publication service or game installation is required. [Offline demonstration](evidence/architecture.1d.3b.2/index.html) · [Qualification](Architecture-Review.1D.3B.2.md) · [Every declared public signature](../scripts/Architecture1D3B2/Public.txt)
+Use **Dynamics** directly for an immutable prescribed velocity field or a pair of thermal capacities. Either operation works in a plain .NET 11 program. No world, pressure grid, scheduler, publication service or game installation is required. [Offline demonstration](evidence/architecture.1d.3b.2/index.html) · [Qualification](Architecture-Review.1D.3B.2.md) · [Every declared public signature](../eng/Dynamics/Public.txt)
 
 ## Build or distribute
 
