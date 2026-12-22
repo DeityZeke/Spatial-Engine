@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpatialLab · Coarse groups</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1519;color:#e8f1eb;font:15px/1.5 system-ui,sans-serif;--a:#8ee5b8;--dim:#aabec0;--line:#32474e;--gold:#ffd27c}
+main{max-width:1260px;margin:auto;padding:24px 3% 55px}header,.row,.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid var(--line);justify-content:space-between;padding-bottom:12px}header b{color:var(--a);letter-spacing:2px;font-size:12px}h1{font:600 clamp(26px,4vw,42px)/1.1 system-ui;letter-spacing:-1px;margin:20px 0 10px}h2{margin:0 0 8px;font-size:18px}p{margin:8px 0}small,label,.legend,.note{font-size:13px;color:var(--dim)}button,select{font:inherit;cursor:pointer;background:#12272e;border:1px solid #47656e;border-radius:6px;color:#eff9f7;padding:7px 10px}button:disabled{opacity:.35}button:hover,select:hover{border-color:var(--a)}label{display:flex;align-items:center;gap:8px}input{accent-color:var(--a)}section,article{border:1px solid var(--line);border-radius:11px;background:#112329;padding:16px}section{margin-top:16px}article{flex:1;min-width:300px}.controls{margin:18px 0}.legend{margin:8px 0}output,code{font-family:ui-monospace,monospace}svg{width:100%;display:block;background:#0b1b20;border-radius:7px}strong,a{color:var(--a)}.warn{color:var(--gold)}.scroll{overflow:auto}.pills{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.pills button{min-width:36px;font:14px ui-monospace,monospace;padding:5px}.pills .on{color:#0b261f;background:var(--a)}.pills .lost{color:#ffa990;border-color:#b36350}.pills .chosen{outline:2px solid var(--gold)}.pills .change{border-bottom:4px solid #f2ae59}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);text-align:right;padding:6px}td:first-child,th:first-child{text-align:left}th{color:var(--dim);font-weight:500}.stats{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.stats output{text-align:right}#detail{min-height:3em}@media(max-width:700px){main{padding:18px 12px}article{min-width:100%}select{max-width:220px}table{font-size:13px}}
+</style></head><body><main>
+<header><b>SPATIALLAB &nbsp; / &nbsp; 3B.4C</b><small>Recorded experiments · Offline</small></header>
+<h1>What changed for the reader?</h1>
+<div class="controls"><select id="scene" aria-label="Scenario"></select><button id="back">←</button><input id="time" aria-label="Publication" type="range" min="0"><button id="next">→</button><output id="position"></output><label>Compare <select id="alt"></select></label><label>Probe budget <select id="budget"></select></label></div>
+<p id="story"></p>
+<section>
+<h2>Group membership <small>· Select a group to inspect its 64 roots</small></h2>
+<div id="groups" class="pills"></div>
+<div class="legend"><span style="color:#8ee5b8">■ Present</span><span style="color:#ffa990">□ Retired</span><span class="warn">━ Population changed</span><span>Four adjacent groups share a mask parent along X</span></div>
+<div id="detail"></div><div id="roots"></div>
+<p class="note">Each tile represents one root along X. Turquoise indicates an occupied first cell, violet indicates unavailable coverage. Orange outlines mark edited roots. The thin row underneath shows the first held observation.</p>
+</section>
+<div class="legend"><span>Ray from cell X = 1 toward +X</span><span style="color:#86dfb1">■ Entered group</span><span style="color:#749db7">■ Rejected group</span><span style="color:#bb9de2">■ Skipped parent</span><span class="warn">● Candidate</span></div>
+<div class="row" id="results"></div>
+<p class="note">Intervals, probes and publication data come from instrumented runs. The diagram reconstructs group visits from the recorded trace. Vertical lines separate 4³ parents. The bit display reconstructs the low X lane at Y = Z = 0. Counts come from independently verified root membership. The held proof has a generous budget.</p>
+<section><h2>Repeated workload measurements</h2>
+<select id="bench" aria-label="Timing comparison"></select><div class="scroll"><table><thead><tr><th>Writer / policy</th><th>ns per operation</th><th>Allocated B</th><th>Strict gate</th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p class="note">Median of three ordinary worker medians. Separate from the single publication samples above. Parent changes physical charging. The original S64Six summary uses a dictionary.</p><a href="summary.csv">Full comparisons</a> &nbsp; <a href="tails.csv">Streaming tails</a> &nbsp; <a href="raw.zip">Raw evidence</a></section>
+</main>
+<script>
+const raw=/*DATA*/,cases=/*CASES*/,el=id=>document.getElementById(id)
+const scenes={
+support:['Shared support','Change occupied to unavailable, then remove one of many supports. The group stays present through every edit.',0],
+last:['Last member','The last support leaves group 2. A reader holding the first publication still sees its hit.',2],
+swap:['Replace sole support','The only root in group 2 moves. The published presence bit can be reused even though the first hit moves.',2],
+gap:['Earlier unavailable','Unavailable coverage at X = 2,048 precedes an occupied cell. Check the earlier gap at a limited budget.',2],
+stream:['Streaming strip','Four leading roots arrive with every step. The window enters group 1 before it retires group 0.',1],
+late:['Sparse late hit','Compare physical parent rejection with visiting each empty group. The final target moves farther away.',12],
+dense:['Short interior hit','Every visited group needs refinement. The extra parent probe brings no rejection benefit.',0]}
+const labels={Next:'Next · original',S64Six:'S64Six · control',Set:'Private + set',Count:'Paged counts',Key:'Paged presence',Mask:'Mask',Policy:'Parent · physical'}
+const tests={'publish/shared/4096/0':'Remove shared support','publish/isolated/4096/0':'Remove sole support','publish/packed/4096/0':'One dense group','rays/late/32/0':'Late hit · 32 groups','rays/near/32/0':'Interior hit','demand/mixed/4096/10':'Edit + ten rays'}
+for(const [s,a] of Object.entries(scenes))el('scene').add(new Option(a[0],s))
+for(const id in labels)if(id!='Next')el('alt').add(new Option(labels[id],id))
+for(const [k,v] of Object.entries(tests))el('bench').add(new Option(v,k))
+for(const r of raw.Next[0].runs)el('budget').add(new Option(r.budget,r.budget))
+el('budget').value=4096
+let selected=0
+const svg=(body,h)=>'<svg viewBox="0 0 640 '+h+'">'+body+'</svg>'
+const box=(x,y,w,h,c,s='none')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1" fill="'+c+'" stroke="'+s+'"/>'
+const frames=id=>raw[id].filter(x=>x.name===el('scene').value)
+function show(){
+ const i=+el('time').value,alt=el('alt').value,all=frames('Next'),f=all[i],old=all[i-1],held=all[0],budget=+el('budget').value
+ el('back').disabled=i===0;el('next').disabled=i===all.length-1
+ el('position').value='Revision '+f.revision+' / '+all.length
+ const count=(a,k)=>a?.counts[k]||0
+ el('groups').innerHTML=''
+ for(let j=0;j<16;j++){
+  const b=document.createElement('button'),n=count(f,j),last=count(old,j)
+  b.textContent=j;b.title=n+' roots';b.onclick=()=>{selected=j;show()}
+  b.className=(n?'on':last?'lost':'')+(n!==last?' change':'')+(j===selected?' chosen':'')
+  if(j%4===3)b.style.marginRight='10px'
+  el('groups').append(b)
+ }
+ const off=selected*64,mask=Array.from({length:4},(_,j)=>+!!count(f,(selected>>2)*4+j)).reverse().join('')
+ el('detail').innerHTML='Group '+selected+' · X ['+(off*16)+', '+((off+64)*16)+') · Writer count <strong>'+count(old,selected)+' → '+count(f,selected)+'</strong> · Held '+count(held,selected)+' · Parent '+(selected>>2)+' · Bits 3…0 <code>'+mask+'</code>'
+ let roots=''
+ for(let j=0;j<64;j++){
+  const k=off+j,color=a=>a.cells[k]==1?'#5fc9bc':a.cells[k]==2?'#bc91e5':'#233d49'
+  roots+='<g><title>Root '+k+' · first cell '+(16*k)+'</title>'+box(j*10+1,3,8,15,color(f),old&&f.cells[k]!==old.cells[k]?'#ffac66':'none')+box(j*10+1,21,8,4,color(held))+'</g>'
+ }
+ el('roots').innerHTML=svg(roots,28)
+ function panel(id){
+  const o=frames(id)[i],r=o.runs.find(x=>x.budget===budget)
+  let walk=''
+  for(let j=0;j<16;j++)walk+=box(j*40+2,12,36,28,'#253940')
+  for(const a of r.trace){
+   const k=+a.slice(1)
+   if(a[0]==='S')walk+=box(k*160+2,12,156,28,'#845eb2')
+   if(a[0]==='P')walk+=box(k*160+2,4,156,4,'#bc91e5')
+   if(a[0]==='G'||a[0]==='E')walk+=box(k*40+2,12,36,28,a[0]==='G'?'#549f81':'#527f9a')
+  }
+  for(let j=0;j<16;j++){
+   if(j%4===0)walk+=box(j*40,0,1,64,'#bb9de2')
+   walk+='<text x="'+(j*40+20)+'" y="57" fill="#dfefef" font-size="15" text-anchor="middle">'+j+'</text>'
+  }
+  if(r.x!=null)walk+='<circle cx="'+r.x/1024*40+'" cy="26" r="7" fill="#ffd27c"/>'
+  const rows={'Summary':o.same?'Shared':'Replaced','Writer / published B':o.writer+' / '+o.published,'Allocated B':o.bytes,'Edit sample µs':(o.ns/1000).toFixed(2),'Parent / group probes':r.parents+' / '+r.groups,'Root / cell probes':r.Roots+' / '+r.Cells,'Charged':r.parents+r.groups+r.Roots+r.Cells,'Rejected distance':r.distance+' cells','Earlier gap':r.earlier,'Candidate X':r.x??'—','Ray interval':r.enter==null?'—':'['+r.enter+', '+r.exit+')','Held proof':o.history}
+  return '<article><h2>'+labels[id]+'</h2>'+svg(walk,66)+'<p><strong>'+r.proof+'</strong> · '+r.stop+'</p><div class="stats">'+Object.entries(rows).map(([k,v])=>'<span>'+k+'</span><output>'+v+'</output>').join('')+'</div></article>'
+ }
+ el('results').innerHTML=panel('Next')+panel(alt)
+ const list=cases.filter(x=>x.case===el('bench').value),base=list[0]
+ el('numbers').innerHTML=[{id:'S64Six',ns:base.baseNs,bytes:base.baseB,strict:'control'},...list].map(r=>'<tr><td>'+(labels[r.id]||r.id)+'</td><td>'+(+r.ns).toFixed(1)+'</td><td>'+Math.round(r.bytes)+'</td><td>'+r.strict+'</td></tr>').join('')
+}
+function change(){
+ const k=el('scene').value
+ el('time').max=frames('Next').length-1;el('time').value=1;el('story').textContent=scenes[k][1];selected=scenes[k][2]
+ el('alt').value=['late','dense'].includes(k)?'Policy':'Mask';show()
+}
+el('scene').onchange=change
+for(const id of ['alt','budget','time','bench'])el(id).oninput=show
+el('back').onclick=()=>{el('time').stepDown();show()}
+el('next').onclick=()=>{el('time').stepUp();show()}
+change()
+if(location.search==='?check'){
+ for(const name in scenes){
+  el('scene').value=name;change();el('back').click();el('next').click()
+  for(let j=0;j<=+el('time').max;j++)for(const alt of ['Key','Mask','Policy','Count','Set','S64Six']){
+   el('alt').value=alt;el('time').value=j;el('budget').value=j%2?4096:80;show()
+   if(document.querySelectorAll('svg').length!==3||/undefined|NaN/.test(el('results').innerHTML))throw Error('frame')
+  }
+ }
+ for(const k in tests){el('bench').value=k;show()}
+ document.documentElement.dataset.checked='passed'
+}
+</script></body></html>

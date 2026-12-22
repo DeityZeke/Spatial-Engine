@@ -15,7 +15,7 @@ using var log=new StreamWriter(root+"/paired.csv");
 log.WriteLine("case,control,id,worker,baseNs,ns,baseB,bytes,medianDeltaNs,pairedPct,baseDrift,drift,ratioDrift,groupTrend,baseSpread,spread,ratioSpread");
 summary.WriteLine("case,control,id,baseNs,ns,baseB,bytes,deltaNs,pairedPct,a,b,c,pinned,rangePct,direction,medianTrend,strict,maxDrift");
 foreach(var g in all.GroupBy(a=>a.spec)){
-    if(g.Count()!=2*g.DistinctBy(r=>r.id).Count()*g.DistinctBy(r=>r.id).Count()||g.Any(r=>r.ms<20)||g.DistinctBy(r=>r.checksum).Count()!=1)throw new Exception(g.Key);
+    if(g.Count()!=workers.Length*2*g.DistinctBy(r=>r.id).Count()*g.DistinctBy(r=>r.id).Count()||g.Any(r=>r.ms<20)||g.DistinctBy(r=>r.checksum).Count()!=1)throw new Exception(g.Key);
     var ids=g.Select(r=>r.id).Distinct().ToArray();
     foreach(string baseline in ids.Take(ids.Length-1))
     foreach(string id in ids.SkipWhile(k=>k!=baseline).Skip(1)){
