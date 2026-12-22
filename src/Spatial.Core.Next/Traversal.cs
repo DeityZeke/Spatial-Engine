@@ -1,6 +1,6 @@
 namespace Spatial.Next;
 
-// CellRayStepper is linked from Spatial.Core by this project.
+// Both occupancy projects compile the private stepper from src/Shared.
 internal static class BrickRayTraversal
 {
     internal static void ValidateRay(VoxelRay ray)
