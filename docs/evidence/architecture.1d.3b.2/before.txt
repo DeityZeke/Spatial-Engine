@@ -1,0 +1,1049 @@
+﻿Dynamics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+needs System.Collections, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Linq, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Memory, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+needs System.Numerics.Vectors, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+needs System.Runtime, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+friend Comparison
+friend Dynamics.Next
+friend Dynamics.Sample
+friend Dynamics.Tests
+friend Spatial.PlayableWorld
+friend Windward.Replay
+hidden Balance SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Balance]
+  Method Boolean Equals(Balance) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Balance, Balance) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Balance, Balance) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double Added
+  Property Double AirError
+  Property Double InitialAir
+  Property Double InitialSystem
+  Property Double Lost
+  Property Double Released
+  Property Double Removed
+  Property Double Roundoff
+  Property Double SystemError
+  Method Double get_Added() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_AirError() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_InitialAir() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_InitialSystem() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Lost() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Released() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Removed() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Roundoff() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_SystemError() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double, Double, Double, Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None InitialAir= ,None InitialSystem= ,Optional, HasDefault Released=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Removed=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Added=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Lost=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Roundoff=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault AirError=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault SystemError=0 [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out InitialAir= [System.Runtime.InteropServices.OutAttribute()],Out InitialSystem= [System.Runtime.InteropServices.OutAttribute()],Out Released= [System.Runtime.InteropServices.OutAttribute()],Out Removed= [System.Runtime.InteropServices.OutAttribute()],Out Added= [System.Runtime.InteropServices.OutAttribute()],Out Lost= [System.Runtime.InteropServices.OutAttribute()],Out Roundoff= [System.Runtime.InteropServices.OutAttribute()],Out AirError= [System.Runtime.InteropServices.OutAttribute()],Out SystemError= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Added(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_AirError(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_InitialAir(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_InitialSystem(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Lost(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Released(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Removed(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Roundoff(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_SystemError(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Case BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  implements System.IEquatable`1[Case]
+  Property Boolean Coast
+  Method Boolean Equals(Case) Public, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Property Boolean FixedLand
+  Property Boolean Lift
+  Property Boolean Mirror
+  Property Boolean Single
+  Property Boolean Solar
+  Property Boolean Sponge
+  Method Boolean get_Coast() Public, HideBySig, SpecialName
+  Method Boolean get_FixedLand() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Lift() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Mirror() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Single() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Solar() Public, HideBySig, SpecialName
+  Method Boolean get_Sponge() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Case, Case) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean op_Inequality(Case, Case) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Case <Clone>$() Public, Virtual, HideBySig, VtableLayoutMask    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double Coefficient
+  Property Double Dt
+  Property Double Dx
+  Property Double Dz
+  Property Double Flux
+  Property Double Offset
+  Property Double Seed
+  Property Double Slope
+  Method Double get_Coefficient() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Dt() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Dx() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Dz() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Flux() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Offset() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Seed() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Slope() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int32 Hours
+  Property Int32 Lid
+  Property Int32 Method
+  Property Int32 Mode
+  Property Int32 Off
+  Property Int32 Patch
+  Property Int32 Width
+  Method Int32 get_Hours() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Lid() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Method() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Mode() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Off() Public, HideBySig, SpecialName
+  Method Int32 get_Patch() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Width() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int64 Extent
+  Property Int64 Origin
+  Method Int64 get_Extent() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int64 get_Origin() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property System.String Id
+  Property System.String Kind
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String get_Id() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String get_Kind() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(System.String, System.String, Double, Double, Int32, Int32, Double, Double, Int32, Int32, Double, Boolean, Boolean, Boolean, Boolean, Int64, Int64, Double, Int32, Double, Int32, Double, Boolean) Public, HideBySig, SpecialName, RTSpecialName None Id= ,Optional, HasDefault Kind=pulse [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Dx=375 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Dz=150 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Lid=1800 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Width=24000 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Dt=6 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Slope=3 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Hours=2 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Patch=1500 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Flux=200 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Single=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Sponge=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Lift=True [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Mirror=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Origin=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Extent=24000 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Offset=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Mode=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Seed=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Method=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Coefficient=25 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault FixedLand=False [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, Double ByRef, Double ByRef, Int32 ByRef, Int32 ByRef, Double ByRef, Double ByRef, Int32 ByRef, Int32 ByRef, Double ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Int64 ByRef, Int64 ByRef, Double ByRef, Int32 ByRef, Double ByRef, Int32 ByRef, Double ByRef, Boolean ByRef) Public, HideBySig Out Id= [System.Runtime.InteropServices.OutAttribute()],Out Kind= [System.Runtime.InteropServices.OutAttribute()],Out Dx= [System.Runtime.InteropServices.OutAttribute()],Out Dz= [System.Runtime.InteropServices.OutAttribute()],Out Lid= [System.Runtime.InteropServices.OutAttribute()],Out Width= [System.Runtime.InteropServices.OutAttribute()],Out Dt= [System.Runtime.InteropServices.OutAttribute()],Out Slope= [System.Runtime.InteropServices.OutAttribute()],Out Hours= [System.Runtime.InteropServices.OutAttribute()],Out Patch= [System.Runtime.InteropServices.OutAttribute()],Out Flux= [System.Runtime.InteropServices.OutAttribute()],Out Single= [System.Runtime.InteropServices.OutAttribute()],Out Sponge= [System.Runtime.InteropServices.OutAttribute()],Out Lift= [System.Runtime.InteropServices.OutAttribute()],Out Mirror= [System.Runtime.InteropServices.OutAttribute()],Out Origin= [System.Runtime.InteropServices.OutAttribute()],Out Extent= [System.Runtime.InteropServices.OutAttribute()],Out Offset= [System.Runtime.InteropServices.OutAttribute()],Out Mode= [System.Runtime.InteropServices.OutAttribute()],Out Seed= [System.Runtime.InteropServices.OutAttribute()],Out Method= [System.Runtime.InteropServices.OutAttribute()],Out Coefficient= [System.Runtime.InteropServices.OutAttribute()],Out FixedLand= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Coefficient(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Dt(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Dx(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Dz(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Extent(Int64) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_FixedLand(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Flux(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Hours(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Id(System.String) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Kind(System.String) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Lid(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Lift(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Method(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Mirror(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Mode(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Offset(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Origin(Int64) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Patch(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Seed(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Single(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Slope(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Sponge(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Width(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden ColumnGeometry Sealed, BeforeFieldInit System.Object
+  Method Int32 Height(Int32) Public, HideBySig None column=
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Constructor Void .ctor(Int32, Int32, Int32, Double, Double, System.ReadOnlySpan`1[System.Int32]) Public, HideBySig, SpecialName, RTSpecialName None x= ,None y= ,None z= ,None dx= ,None dz= ,None heights=
+  Method Void Require(Int32, Int32, Int32, Double, Double, Int32) Public, HideBySig None x= ,None y= ,None z= ,None dx= ,None dz= ,None surfaceLayers=
+hidden Diffusion Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Field Double Diff1200 Public
+  Field Double Diff300 Public
+  Field Double Diff600 Public
+  Field Double InternalMix Public
+  Method Double Weight(Double) Public, HideBySig None dt=
+  Constructor Void .ctor(SectionGrid, Double, Double, Double[], Boolean, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None support= ,None coefficient= ,None slopePerKm= ,None scratch= ,Optional, HasDefault trace=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault density=1 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault capacity=1 [System.Runtime.InteropServices.OptionalAttribute()]
+hidden Diffusion+<>c__DisplayClass14_0 NestedPrivate, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field Boolean thermal Public
+  Field Diffusion <>4__this Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field Double Dx Public
+  Field Double Dz Public
+  Field Double[] values Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field Field field Public
+  Field Int32 Z Public
+hidden Dynamics.Energy.HeatBalance SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Dynamics.Energy.HeatBalance]
+  Method Boolean Equals(Dynamics.Energy.HeatBalance) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Dynamics.Energy.HeatBalance, Dynamics.Energy.HeatBalance) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Dynamics.Energy.HeatBalance, Dynamics.Energy.HeatBalance) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double A
+  Property Double B
+  Property Double IntoAJ
+  Property Double ReservoirJ
+  Property Double SuppliedJ
+  Method Double get_A() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_B() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_IntoAJ() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_ReservoirJ() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_SuppliedJ() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None A= ,None B= ,Optional, HasDefault SuppliedJ=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault ReservoirJ=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault IntoAJ=0 [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out A= [System.Runtime.InteropServices.OutAttribute()],Out B= [System.Runtime.InteropServices.OutAttribute()],Out SuppliedJ= [System.Runtime.InteropServices.OutAttribute()],Out ReservoirJ= [System.Runtime.InteropServices.OutAttribute()],Out IntoAJ= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_A(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_B(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_IntoAJ(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_ReservoirJ(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_SuppliedJ(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Dynamics.Energy.HeatPair Sealed, BeforeFieldInit System.Object
+  Method Double StoredJ(Dynamics.Energy.HeatBalance) Public, HideBySig None s=
+  Method Dynamics.Energy.HeatBalance Step(Dynamics.Energy.HeatBalance, Double, Double, Double, Double) Public, HideBySig None s= ,None seconds= ,None wattsA= ,None wattsB= ,None reservoirK=
+  Constructor Void .ctor(Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None capacityA= ,None capacityB= ,None between= ,None exteriorA= ,None exteriorB=
+hidden Episode SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Episode]
+  Method Boolean Equals(Episode) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Episode, Episode) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Episode, Episode) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double Capacity
+  Property Double End
+  Property Double Initial
+  Property Double Rate
+  Property Double Start
+  Method Double get_Capacity() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_End() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Initial() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Rate() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Start() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property ExchangeKind Kind
+  Method ExchangeKind get_Kind() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int32 Cell
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int32 Id
+  Method Int32 get_Cell() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Id() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Int32, ExchangeKind, Int32, Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None Id= ,None Kind= ,None Cell= ,None Start= ,None End= ,None Rate= ,Optional, HasDefault Initial=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Capacity=0 [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Deconstruct(Int32 ByRef, ExchangeKind ByRef, Int32 ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out Id= [System.Runtime.InteropServices.OutAttribute()],Out Kind= [System.Runtime.InteropServices.OutAttribute()],Out Cell= [System.Runtime.InteropServices.OutAttribute()],Out Start= [System.Runtime.InteropServices.OutAttribute()],Out End= [System.Runtime.InteropServices.OutAttribute()],Out Rate= [System.Runtime.InteropServices.OutAttribute()],Out Initial= [System.Runtime.InteropServices.OutAttribute()],Out Capacity= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Capacity(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Cell(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_End(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Id(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Initial(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Kind(ExchangeKind) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Rate(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Start(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden ExchangeKind Sealed System.Enum
+  implements System.IComparable
+  implements System.IConvertible
+  implements System.IFormattable
+  implements System.ISpanFormattable
+  Field ExchangeKind Collect Public, Static, Literal, HasDefault 2
+  Field ExchangeKind Emit Public, Static, Literal, HasDefault 0
+  Field ExchangeKind Lose Public, Static, Literal, HasDefault 3
+  Field ExchangeKind Pickup Public, Static, Literal, HasDefault 1
+  Field Int32 value__ Public, SpecialName, RTSpecialName
+hidden Field Sealed System.Enum
+  implements System.IComparable
+  implements System.IConvertible
+  implements System.IFormattable
+  implements System.ISpanFormattable
+  Field Field Horizontal Public, Static, Literal, HasDefault 1
+  Field Field Thermal Public, Static, Literal, HasDefault 0
+  Field Field Vertical Public, Static, Literal, HasDefault 2
+  Field Int32 value__ Public, SpecialName, RTSpecialName
+hidden Forcing Abstract, Sealed, BeforeFieldInit System.Object
+  Method Double Buoyancy(Double, Double, Double, Double) Public, Static, HideBySig None value= ,None background= ,None gravity= ,None reference=
+  Method Double Patch(Double, Double, Double, Double) Public, Static, HideBySig None flux= ,None centre= ,None pitch= ,None width=
+hidden Frame BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)],[System.Runtime.CompilerServices.RequiredMemberAttribute()]
+  implements System.IEquatable`1[Frame]
+  Method Boolean Equals(Frame) Public, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean op_Equality(Frame, Frame) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean op_Inequality(Frame, Frame) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Double Read(Case, Double, Double) Public, HideBySig None s= ,None east= ,None asl=
+  Property Double Time
+  Method Double get_Time() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double[] Ground
+  Property Double[] P
+  Property Double[] T
+  Property Double[] U
+  Property Double[] W
+  Method Double[] get_Ground() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double[] get_P() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double[] get_T() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double[] get_U() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double[] get_W() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Frame <Clone>$() Public, Virtual, HideBySig, VtableLayoutMask    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double[], Double[], Double[], Double[], Double[]) Public, HideBySig, SpecialName, RTSpecialName None Time= ,None U= ,None W= ,None T= ,None P= ,None Ground=  [System.ObsoleteAttribute("Constructors of types with required members are not supported in this version of your compiler.", (Boolean)True)],[System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute("RequiredMembers")]
+  Method Void Deconstruct(Double ByRef, Double[] ByRef, Double[] ByRef, Double[] ByRef, Double[] ByRef, Double[] ByRef) Public, HideBySig Out Time= [System.Runtime.InteropServices.OutAttribute()],Out U= [System.Runtime.InteropServices.OutAttribute()],Out W= [System.Runtime.InteropServices.OutAttribute()],Out T= [System.Runtime.InteropServices.OutAttribute()],Out P= [System.Runtime.InteropServices.OutAttribute()],Out Ground= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Ground(Double[]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_P(Double[]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_T(Double[]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Time(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_U(Double[]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_W(Double[]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Inventory Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Property Balance Budget
+  Method Balance get_Budget() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double AirMass
+  Property Double Time
+  Method Double get_AirMass() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Time() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int64 DiagnosticBytes
+  Property Int64 ScratchBytes
+  Property Int64 StateBytes
+  Method Int64 get_DiagnosticBytes() Public, HideBySig, SpecialName
+  Method Int64 get_ScratchBytes() Public, HideBySig, SpecialName
+  Method Int64 get_StateBytes() Public, HideBySig, SpecialName
+  NestedType Inventory+Snapshot  [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Field InventoryPlan Plan Public, InitOnly
+  Method Snapshot Publish() Public, HideBySig
+  Property System.ReadOnlySpan`1[System.Double] Stores  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Property System.ReadOnlySpan`1[System.Double] Values  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Method System.ReadOnlySpan`1[System.Double] get_Stores() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Method System.ReadOnlySpan`1[System.Double] get_Values() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Property System.ReadOnlySpan`1[Transfer] Transfers  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Method System.ReadOnlySpan`1[Transfer] get_Transfers() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Constructor Void .ctor(InventoryPlan, System.ReadOnlySpan`1[System.Double]) Public, HideBySig, SpecialName, RTSpecialName None plan= [System.Runtime.CompilerServices.NullableAttribute((Byte)1)],None initial=  [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Method Void Advance(Double, Double, Movement, InventoryProfile) Public, HideBySig None start= ,None end= ,None motion= ,Optional, HasDefault profile= [System.Runtime.CompilerServices.NullableAttribute((Byte)2)],[System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Advance(StepInterval, Movement, InventoryProfile) Public, HideBySig None step= ,None motion= ,Optional, HasDefault profile= [System.Runtime.CompilerServices.NullableAttribute((Byte)2)],[System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Load(Snapshot) Public, HideBySig None snapshot=
+  Method Void Retire(Int32, Double) Public, HideBySig None id= ,None at=
+hidden Inventory+Carries NestedPrivate, SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Field Double Added Public
+  Field Double Air Public
+  Field Double Lost Public
+  Field Double Released Public
+  Field Double Removed Public
+  Field Double Roundoff Public
+  Field Double System Public
+hidden Inventory+Snapshot NestedPublic, Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Field Double AirMass Public, InitOnly
+  Method Double Read(Int32, Int32) Public, HideBySig None x= ,None z=
+  Field Double Time Public, InitOnly
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Field InventoryPlan Plan Public, InitOnly  [System.Runtime.CompilerServices.NullableAttribute((Byte)1)]
+  Property System.ReadOnlySpan`1[System.Double] Ends
+  Property System.ReadOnlySpan`1[System.Double] Stores
+  Property System.ReadOnlySpan`1[System.Double] Values
+  Method System.ReadOnlySpan`1[System.Double] get_Ends() Public, HideBySig, SpecialName
+  Method System.ReadOnlySpan`1[System.Double] get_Stores() Public, HideBySig, SpecialName
+  Method System.ReadOnlySpan`1[System.Double] get_Values() Public, HideBySig, SpecialName
+hidden InventoryPlan Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Field Double Volume Public, InitOnly
+  Field Scheme Method Public, InitOnly
+  Field SectionGrid Grid Public, InitOnly
+  Property System.ReadOnlySpan`1[Episode] Events  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Method System.ReadOnlySpan`1[Episode] get_Events() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Field System.String Name Public, InitOnly
+  Constructor Void .ctor(System.String, SectionGrid, Scheme, Episode[]) Public, HideBySig, SpecialName, RTSpecialName None name= ,None grid= ,None method= ,None schedule= [System.ParamArrayAttribute()]
+hidden InventoryPlan+<>c NestedPrivate, Sealed, Serializable, BeforeFieldInit System.Object [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.SerializableAttribute()]
+  Field <>c <>9 Public, Static, InitOnly  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field System.Func`2[Episode,System.Boolean] <>9__8_0 Public, Static  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field System.Func`2[Episode,System.Int32] <>9__8_1 Public, Static  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Constructor Void .ctor() Public, HideBySig, SpecialName, RTSpecialName
+hidden InventoryProfile Sealed, BeforeFieldInit System.Object
+  Field Int64 Audit Public
+  Field Int64 Integration Public
+  Field Int64 Release Public
+  Field Int64 Removal Public
+  Field Int64 Transport Public
+  Constructor Void .ctor() Public, HideBySig, SpecialName, RTSpecialName
+hidden IslandLab.Atmosphere Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Method Double Air(Int32) Public, HideBySig None i=
+  Property Double AirMass
+  Method Double Blocked() Public, HideBySig
+  Field Double Condensed Public
+  Field Double Cp Public, Static, Literal, HasDefault 1005
+  Field Double Deposited Public
+  Method Double Divergence(Int32) Public, HideBySig None i=
+  Field Double DragEnergy Public
+  Field Double DragImpulse Public
+  Field Double Evaporated Public
+  Field Double Gravity Public, Static, Literal, HasDefault 9.81
+  Method Double Height(Int32) Public, HideBySig None k=
+  Field Double Latent Public, Static, Literal, HasDefault 2500000
+  Field Double Loss Public
+  Field Double MaxCfl Public
+  Field Double MaxEnergyError Public
+  Field Double MaxLeak Public
+  Field Double MaxSpeed Public
+  Field Double MaxWaterError Public
+  Field Double Recycled Public
+  Field Double Reference Public, Static, Literal, HasDefault 293.15
+  Field Double Reflected Public
+  Field Double Rho Public, Static, Literal, HasDefault 1.15
+  Field Double Sensible Public
+  Field Double Shortest Public
+  Field Double Solar Public
+  Field Double Time Public
+  Field Double WorstResidual Public
+  Method Double X(Int32) Public, HideBySig None i=
+  Method Double Y(Int32) Public, HideBySig None i=
+  Method Double Z(Int32) Public, HideBySig None i=
+  Method Double get_AirMass() Public, HideBySig, SpecialName
+  Field Double[] Cloud Public, InitOnly
+  Field Double[] Evap Public, InitOnly
+  Field Double[] Ground Public, InitOnly
+  Field Double[] Pressure Public, InitOnly
+  Field Double[] RainRate Public, InitOnly
+  Field Double[] Rainfall Public, InitOnly
+  Field Double[] Store Public, InitOnly
+  Field Double[] Sunlight Public, InitOnly
+  Field Double[] Tag Public, InitOnly
+  Field Double[] Theta Public, InitOnly
+  Field Double[] U Public, InitOnly
+  Field Double[] V Public, InitOnly
+  Field Double[] Vapour Public, InitOnly
+  Field Double[] W Public, InitOnly
+  Property Int32 Active
+  Method Int32 get_Active() Public, HideBySig, SpecialName
+  Field Int32[] Bottom Public, InitOnly
+  Field Int64 AuditTicks Public
+  Field Int64 BoundaryTicks Public
+  Field Int64 EvapTicks Public
+  Property Int64 FactorBytes
+  Field Int64 FactorTicks Public, InitOnly
+  Property Int64 MeshBytes
+  Field Int64 MoistureTicks Public
+  Field Int64 MomentumTicks Public
+  Field Int64 PressureTicks Public
+  Property Int64 ScratchBytes
+  Field Int64 Solves Public
+  Property Int64 StateBytes
+  Field Int64 Steps Public
+  Field Int64 SubTicks Public
+  Field Int64 ThermalTicks Public
+  Field Int64 TransportTicks Public
+  Method Int64 get_FactorBytes() Public, HideBySig, SpecialName
+  Method Int64 get_MeshBytes() Public, HideBySig, SpecialName
+  Method Int64 get_ScratchBytes() Public, HideBySig, SpecialName
+  Method Int64 get_StateBytes() Public, HideBySig, SpecialName
+  Method IslandLab.Atmosphere Fork() Public, HideBySig
+  Field IslandLab.Cover[] Type Public, InitOnly
+  Field IslandLab.Scene S Public, InitOnly
+  Property IslandLab.Stats Trace  [System.Runtime.CompilerServices.NullableAttribute((Byte)2)]
+  Method IslandLab.Stats get_Trace() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method System.ValueTuple`4[System.Double,System.Double,System.Double,System.Double] Balance() Public, HideBySig  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[4] { "DeltaJ", "DeltaWater", "EnergyError", "WaterError" })]  [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Constructor Void .ctor(IslandLab.Scene, ColumnGeometry, Boolean) Public, HideBySig, SpecialName, RTSpecialName None s= ,Optional, HasDefault geometry= [System.Runtime.CompilerServices.NullableAttribute((Byte)2)],[System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault minimal=False [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Advance(Double) Public, HideBySig None until=
+  Method Void Step(Double) Public, HideBySig None limit=
+  Method Void set_Trace(IslandLab.Stats) Public, HideBySig, SpecialName None value=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+hidden IslandLab.Atmosphere+<>c__DisplayClass84_0 NestedPrivate, Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field Int32 count Public
+  Field IslandLab.Atmosphere <>4__this Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Constructor Void .ctor() Public, HideBySig, SpecialName, RTSpecialName
+hidden IslandLab.Atmosphere+<>c__DisplayClass88_0 NestedPrivate, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field Double dt Public
+  Field IslandLab.Atmosphere <>4__this Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+hidden IslandLab.Cover Sealed System.Enum
+  implements System.IComparable
+  implements System.IConvertible
+  implements System.IFormattable
+  implements System.ISpanFormattable
+  Field Int32 value__ Public, SpecialName, RTSpecialName
+  Field IslandLab.Cover Grove Public, Static, Literal, HasDefault 3
+  Field IslandLab.Cover Lake Public, Static, Literal, HasDefault 5
+  Field IslandLab.Cover Ocean Public, Static, Literal, HasDefault 0
+  Field IslandLab.Cover Rock Public, Static, Literal, HasDefault 4
+  Field IslandLab.Cover Sand Public, Static, Literal, HasDefault 1
+  Field IslandLab.Cover Soil Public, Static, Literal, HasDefault 2
+hidden IslandLab.Exchange Abstract, Sealed, BeforeFieldInit System.Object
+  Method Double Adjust(Double, Double, Double, Double, IslandLab.Stats) Public, Static, HideBySig None temp= ,None z= ,None q= ,None liquid= ,Optional, HasDefault stats= [System.Runtime.InteropServices.OptionalAttribute()]   [System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Double Evaporate(IslandLab.Slab, Double, Double, Double, Double, Double, Double) Public, Static, HideBySig None slab= ,None store= ,None temp= ,None z= ,None q= ,None wind= ,None dt=
+  Method Double Fall(Double, Double) Public, Static, HideBySig None liquid= ,None dt=
+  Method Double Saturation(Double, Double) Public, Static, HideBySig None kelvin= ,None z=
+  Method Double Sensible(IslandLab.Slab, Double, Double, Double) Public, Static, HideBySig None slab= ,None ground= ,None reference= ,None anomaly=
+  Method System.ValueTuple`3[System.Double,System.Double,System.Double] SolarVector(Double) Public, Static, HideBySig None seconds=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "East", "North", "Up" })]
+hidden IslandLab.Frame Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Field Double Time Public, InitOnly
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Field IslandLab.Scene S Public, InitOnly
+  Method System.Nullable`1[IslandLab.Reading] Sample(Double, Double, Double, Double) Public, HideBySig None x= ,None y= ,None z= ,None at=
+  Constructor Void .ctor(IslandLab.Atmosphere) Public, HideBySig, SpecialName, RTSpecialName None a=
+  Method Void Write(System.IO.BinaryWriter) Public, HideBySig None writer=
+hidden IslandLab.Lid Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Constructor Void .ctor(IslandLab.Scene, Int32[]) Public, HideBySig, SpecialName, RTSpecialName None s= ,None bottom=
+  Method Void Solve(Double[]) Public, HideBySig None b=
+hidden IslandLab.Lid+<>c__DisplayClass5_0 NestedPrivate, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field Int32[] bottom Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field IslandLab.Lid <>4__this Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field IslandLab.Scene s Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+hidden IslandLab.Reading SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[IslandLab.Reading]
+  Method Boolean Equals(IslandLab.Reading) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(IslandLab.Reading, IslandLab.Reading) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(IslandLab.Reading, IslandLab.Reading) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double AirC
+  Property Double AnomalyPa
+  Property Double GroundHeight
+  Property Double LayerCentre
+  Property Double Solar
+  Property Double Speed
+  Property Double Store
+  Property Double SurfaceC
+  Property Double U
+  Property Double V
+  Property Double W
+  Method Double get_AirC() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_AnomalyPa() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_GroundHeight() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_LayerCentre() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Solar() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Speed() Public, HideBySig, SpecialName
+  Method Double get_Store() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_SurfaceC() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_U() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_V() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_W() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property IslandLab.Cover Material
+  Method IslandLab.Cover get_Material() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property System.Nullable`1[System.Double] Accumulation
+  Property System.Nullable`1[System.Double] Cloud
+  Property System.Nullable`1[System.Double] Evaporation
+  Property System.Nullable`1[System.Double] Humidity
+  Property System.Nullable`1[System.Double] Lake
+  Property System.Nullable`1[System.Double] Rain
+  Property System.Nullable`1[System.Double] Toward
+  Property System.Nullable`1[System.Double] Vapour
+  Method System.Nullable`1[System.Double] get_Accumulation() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Nullable`1[System.Double] get_Cloud() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Nullable`1[System.Double] get_Evaporation() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Nullable`1[System.Double] get_Humidity() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Nullable`1[System.Double] get_Lake() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Nullable`1[System.Double] get_Rain() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Nullable`1[System.Double] get_Toward() Public, HideBySig, SpecialName
+  Method System.Nullable`1[System.Double] get_Vapour() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(IslandLab.Cover, Double, Double, Double, Double, System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.Nullable`1[System.Double], Double, Double, Double, Double, Double, Double, System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.Nullable`1[System.Double]) Public, HideBySig, SpecialName, RTSpecialName None Material= ,None GroundHeight= ,None LayerCentre= ,None SurfaceC= ,None Solar= ,None Evaporation= ,None Rain= ,None Accumulation= ,None Store= ,None AirC= ,None U= ,None V= ,None W= ,None AnomalyPa= ,None Vapour= ,None Humidity= ,None Cloud= ,None Lake=
+  Method Void Deconstruct(IslandLab.Cover ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef) Public, HideBySig Out Material= [System.Runtime.InteropServices.OutAttribute()],Out GroundHeight= [System.Runtime.InteropServices.OutAttribute()],Out LayerCentre= [System.Runtime.InteropServices.OutAttribute()],Out SurfaceC= [System.Runtime.InteropServices.OutAttribute()],Out Solar= [System.Runtime.InteropServices.OutAttribute()],Out Evaporation= [System.Runtime.InteropServices.OutAttribute()],Out Rain= [System.Runtime.InteropServices.OutAttribute()],Out Accumulation= [System.Runtime.InteropServices.OutAttribute()],Out Store= [System.Runtime.InteropServices.OutAttribute()],Out AirC= [System.Runtime.InteropServices.OutAttribute()],Out U= [System.Runtime.InteropServices.OutAttribute()],Out V= [System.Runtime.InteropServices.OutAttribute()],Out W= [System.Runtime.InteropServices.OutAttribute()],Out AnomalyPa= [System.Runtime.InteropServices.OutAttribute()],Out Vapour= [System.Runtime.InteropServices.OutAttribute()],Out Humidity= [System.Runtime.InteropServices.OutAttribute()],Out Cloud= [System.Runtime.InteropServices.OutAttribute()],Out Lake= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Accumulation(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_AirC(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_AnomalyPa(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Cloud(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Evaporation(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_GroundHeight(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Humidity(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Lake(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_LayerCentre(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Material(IslandLab.Cover) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Rain(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Solar(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Store(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_SurfaceC(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_U(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_V(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Vapour(System.Nullable`1[System.Double]) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_W(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden IslandLab.Scene BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  implements System.IEquatable`1[IslandLab.Scene]
+  Method Boolean Equals(IslandLab.Scene) Public, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Property Boolean Lift
+  Property Boolean Moist
+  Property Boolean Rain
+  Property Boolean Resample
+  Property Boolean Sponge
+  Property Boolean Spread
+  Property Boolean Sun
+  Method Boolean get_Lift() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Moist() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Rain() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Resample() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Sponge() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Spread() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean get_Sun() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(IslandLab.Scene, IslandLab.Scene) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Method Boolean op_Inequality(IslandLab.Scene, IslandLab.Scene) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)2)]
+  Property Double Contrast
+  Property Double Dx
+  Property Double Dz
+  Property Double Offset
+  Property Double RH
+  Method Double get_Contrast() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Dx() Public, HideBySig, SpecialName
+  Method Double get_Dz() Public, HideBySig, SpecialName
+  Method Double get_Offset() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_RH() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int32 Area
+  Property Int32 Ceiling
+  Property Int32 Count
+  Property Int32 Dt
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 Index(Double, Double) Public, HideBySig None x= ,None y=
+  Property Int32 Layers
+  Property Int32 N
+  Property Int32 Width
+  Method Int32 get_Area() Public, HideBySig, SpecialName
+  Method Int32 get_Ceiling() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Count() Public, HideBySig, SpecialName
+  Method Int32 get_Dt() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Layers() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_N() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_Width() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int64 East
+  Property Int64 North
+  Method Int64 get_East() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int64 get_North() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method IslandLab.Scene <Clone>$() Public, Virtual, HideBySig, VtableLayoutMask    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property System.String Land
+  Property System.String Name
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String get_Land() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String get_Name() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(System.String, System.String, Int32, Int32, Int32, Int32, Boolean, Boolean, Boolean, Boolean, Int64, Int64, Int32, Boolean, Boolean, Boolean, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None Name= ,Optional, HasDefault Land=island [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault N=32 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Layers=6 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Width=24000 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Dt=12 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Moist=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Rain=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Lift=True [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Sun=True [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault East=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault North=0 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Ceiling=1800 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Resample=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Spread=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Sponge=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault RH=0.76 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Offset=132 [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault Contrast=0 [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Int64 ByRef, Int64 ByRef, Int32 ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out Name= [System.Runtime.InteropServices.OutAttribute()],Out Land= [System.Runtime.InteropServices.OutAttribute()],Out N= [System.Runtime.InteropServices.OutAttribute()],Out Layers= [System.Runtime.InteropServices.OutAttribute()],Out Width= [System.Runtime.InteropServices.OutAttribute()],Out Dt= [System.Runtime.InteropServices.OutAttribute()],Out Moist= [System.Runtime.InteropServices.OutAttribute()],Out Rain= [System.Runtime.InteropServices.OutAttribute()],Out Lift= [System.Runtime.InteropServices.OutAttribute()],Out Sun= [System.Runtime.InteropServices.OutAttribute()],Out East= [System.Runtime.InteropServices.OutAttribute()],Out North= [System.Runtime.InteropServices.OutAttribute()],Out Ceiling= [System.Runtime.InteropServices.OutAttribute()],Out Resample= [System.Runtime.InteropServices.OutAttribute()],Out Spread= [System.Runtime.InteropServices.OutAttribute()],Out Sponge= [System.Runtime.InteropServices.OutAttribute()],Out RH= [System.Runtime.InteropServices.OutAttribute()],Out Offset= [System.Runtime.InteropServices.OutAttribute()],Out Contrast= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Ceiling(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Contrast(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Dt(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_East(Int64) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Land(System.String) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Layers(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Lift(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Moist(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_N(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Name(System.String) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_North(Int64) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Offset(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_RH(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Rain(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Resample(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Sponge(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Spread(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Sun(Boolean) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Width(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden IslandLab.Slab SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[IslandLab.Slab]
+  Method Boolean Equals(IslandLab.Slab) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(IslandLab.Slab, IslandLab.Slab) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(IslandLab.Slab, IslandLab.Slab) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double Absorption
+  Property Double Capacity
+  Property Double Exchange
+  Method Double Flux(Double, Double, Double) Public, HideBySig None initial= ,None watts= ,None seconds=
+  Property Double Store
+  Property Double Wetness
+  Method Double get_Absorption() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Capacity() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Exchange() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Store() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Wetness() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double, Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None Capacity= ,None Absorption= ,None Exchange= ,None Wetness= ,None Store=
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out Capacity= [System.Runtime.InteropServices.OutAttribute()],Out Absorption= [System.Runtime.InteropServices.OutAttribute()],Out Exchange= [System.Runtime.InteropServices.OutAttribute()],Out Wetness= [System.Runtime.InteropServices.OutAttribute()],Out Store= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Absorption(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Capacity(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Exchange(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Store(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Wetness(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden IslandLab.Stats Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Field Boolean Detailed Public, InitOnly
+  Field Int64 AdjustTicks Public
+  Field Int64 Bisections Public
+  Field Int64 Cloudy Public
+  Field Int64 FallTicks Public
+  Field Int64 Falling Public
+  Field Int64 Negative Public
+  Field Int64 NegativeTicks Public
+  Field Int64 Positive Public
+  Field Int64 PositiveTicks Public
+  Field Int64 Saturated Public
+  Field IslandLab.SurfaceFlux[] Surface Public, InitOnly
+  Field IslandLab.Transfer[] Air Public, InitOnly
+  Constructor Void .ctor(IslandLab.Scene, Boolean) Public, HideBySig, SpecialName, RTSpecialName None s= ,Optional, HasDefault detailed=False [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Fall(Int32, Int32, Double, Double, Int64) Public, HideBySig None i= ,None j= ,None fall= ,None mass= ,None stamp=
+  Method Void Flux(IslandLab.Atmosphere, Int32[], Double) Public, HideBySig None a= ,None faces= ,None dt=
+  Method Void Phase(Int32, Double, Double, Int64) Public, HideBySig None i= ,None a= ,None old= ,None stamp=
+  Method Void Slab(Int32, Double, Double, Double, Double) Public, HideBySig None j= ,None dt= ,None absorbed= ,None cooling= ,None sensible=
+hidden IslandLab.SurfaceFlux SequentialLayout, Sealed, BeforeFieldInit System.ValueType
+  Field Double Evap Public
+  Field Double Loss Public
+  Field Double Rain Public
+  Field Double Sensible Public
+  Field Double Sun Public
+hidden IslandLab.Terrain Abstract, Sealed, BeforeFieldInit System.Object
+  Field IslandLab.Slab[] Surface Public, Static, InitOnly  [System.Runtime.CompilerServices.NullableAttribute((Byte)1)]
+  Method System.ValueTuple`2[IslandLab.Cover,System.Int32] At(IslandLab.Scene, Int32) Public, Static, HideBySig None s= [System.Runtime.CompilerServices.NullableAttribute((Byte)1)],None i=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[2] { "Type", "Bottom" })]
+  Field System.ValueTuple`3[System.String,System.Int32,System.Int32][] Sites Public, Static, InitOnly  [System.Runtime.CompilerServices.NullableAttribute(new Byte[3] { 1, 0, 1 })],[System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "Name", "X", "Y" })]
+hidden IslandLab.Transfer SequentialLayout, Sealed, BeforeFieldInit System.ValueType
+  Field Double Cloud Public
+  Field Double Form Public
+  Field Double Heat Public
+  Field Double Rain Public
+  Field Double Reverse Public
+  Field Double Rise Public
+  Field Double Sink Public
+  Field Double Vapour Public
+hidden Ledger SequentialLayout, Sealed, BeforeFieldInit System.ValueType
+  Field Double AdvX Public
+  Field Double AdvZ Public
+  Field Double Advection Public
+  Field Double ConstraintX Public
+  Field Double ConstraintZ Public
+  Field Double Diagnosis Public
+  Field Double Drag Public
+  Field Double ForceX Public
+  Field Double ForceZ Public
+  Field Double Forcing Public
+  Field Double FrictionX Public
+  Field Double FrictionZ Public
+  Property Double Gross
+  Field Double HorizontalImpulse Public
+  Field Double MixX Public
+  Field Double MixZ Public
+  Field Double Projection Public
+  Field Double Sponge Public
+  Field Double VerticalImpulse Public
+  Field Double Viscous Public
+  Property Double Work
+  Method Double get_Gross() Public, HideBySig, SpecialName
+  Method Double get_Work() Public, HideBySig, SpecialName
+  Method Void Add(Ledger, Double) Public, HideBySig None t= ,None c=
+hidden Movement Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Field Double Dt Public, InitOnly
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Constructor Void .ctor(SectionGrid, System.ReadOnlySpan`1[System.Double], System.ReadOnlySpan`1[System.Double], Double) Public, HideBySig, SpecialName, RTSpecialName None grid= [System.Runtime.CompilerServices.NullableAttribute((Byte)1)],None east= ,None up= ,None seconds=  [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+hidden ObservationAxis Abstract, Sealed, BeforeFieldInit System.Object
+  Method Int32 Cell(Double, Double, Double, Double, Int32) Public, Static, HideBySig None point= ,None lower= ,None upper= ,None pitch= ,None count=
+hidden PairFlux Abstract, Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+hidden Pass Sealed System.Enum
+  implements System.IComparable
+  implements System.IConvertible
+  implements System.IFormattable
+  implements System.ISpanFormattable
+  Field Int32 value__ Public, SpecialName, RTSpecialName
+  Field Pass Grouped Public, Static, Literal, HasDefault 3
+  Field Pass Independent Public, Static, Literal, HasDefault 0
+  Field Pass Prepared Public, Static, Literal, HasDefault 2
+  Field Pass Shared Public, Static, Literal, HasDefault 1
+hidden Passive Sealed, BeforeFieldInit System.Object
+  Property Int32 Preparations
+  Method Int32 get_Preparations() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int64 PreparedBytes
+  Property Int64 ScratchBytes
+  Property Int64 StateBytes
+  Method Int64 get_PreparedBytes() Public, HideBySig, SpecialName
+  Method Int64 get_ScratchBytes() Public, HideBySig, SpecialName
+  Method Int64 get_StateBytes() Public, HideBySig, SpecialName
+  Method System.ReadOnlySpan`1[System.Double] Field(Int32) Public, HideBySig None k=
+  Method System.ValueTuple`2[System.Double,System.Double] Read(Int32) Public, HideBySig None i=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[2] { "East", "Up" })]
+  Constructor Void .ctor(Int32, Int32, Double[][], Double[], Double[]) Public, HideBySig, SpecialName, RTSpecialName None width= ,None height= ,None initial= ,None u= ,None w=  [System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Method Void Advance(Pass) Public, HideBySig None pass=
+  Method Void Prepare() Public, HideBySig
+  Method Void Supply(System.ReadOnlySpan`1[System.Double], System.ReadOnlySpan`1[System.Double]) Public, HideBySig None u= ,None w=
+hidden Passive+<>O NestedPrivate, Abstract, Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field System.Func`2[System.Double,System.Boolean] <0>__IsFinite Public, Static
+hidden Passive+Face NestedPrivate, SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Passive+Face]
+  Method Boolean Equals(Face) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Face, Face) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Face, Face) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double Fraction
+  Method Double get_Fraction() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int32 I
+  Property Int32 J
+  Method Int32 get_I() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 get_J() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Int32, Int32, Double) Public, HideBySig, SpecialName, RTSpecialName None I= ,None J= ,None Fraction=
+  Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Double ByRef) Public, HideBySig Out I= [System.Runtime.InteropServices.OutAttribute()],Out J= [System.Runtime.InteropServices.OutAttribute()],Out Fraction= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Fraction(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_I(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_J(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Plane SequentialLayout, Sealed, BeforeFieldInit System.ValueType
+  Field Double AbsoluteTransfer Public
+  Field Double AnomalyDown Public
+  Field Double AnomalyUp Public
+  Property Double GrossHeat
+  Field Double HeatDown Public
+  Field Double HeatUp Public
+  Property Double Net
+  Property Double NetAnomaly
+  Property Double NetHeat
+  Field Double Rise Public
+  Field Double Sink Public
+  Method Double get_GrossHeat() Public, HideBySig, SpecialName
+  Method Double get_Net() Public, HideBySig, SpecialName
+  Method Double get_NetAnomaly() Public, HideBySig, SpecialName
+  Method Double get_NetHeat() Public, HideBySig, SpecialName
+  Method Void Add(Double, Double, Double) Public, HideBySig None q= ,None theta= ,None anomaly=
+hidden Position SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Position]
+  Method Boolean Equals(Position) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Position, Position) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Position, Position) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double X
+  Property Double Y
+  Property Double Z
+  Method Double get_X() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Y() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Z() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double, Double) Public, HideBySig, SpecialName, RTSpecialName None X= ,None Y= ,None Z=
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef) Public, HideBySig Out X= [System.Runtime.InteropServices.OutAttribute()],Out Y= [System.Runtime.InteropServices.OutAttribute()],Out Z= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_X(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Y(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Z(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Pressure Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Method Double Project(Double[], Double[], Double[], Double[]) Public, HideBySig None east= ,None up= ,None rhs= ,None phi=
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Constructor Void .ctor(SectionGrid) Public, HideBySig, SpecialName, RTSpecialName None a=
+hidden Scalar Sealed, BeforeFieldInit System.Object
+  Property Int64 ScratchBytes
+  Property Int64 StateBytes
+  Method Int64 get_ScratchBytes() Public, HideBySig, SpecialName
+  Method Int64 get_StateBytes() Public, HideBySig, SpecialName
+  Property System.ReadOnlySpan`1[System.Double] Values
+  Method System.ReadOnlySpan`1[System.Double] get_Values() Public, HideBySig, SpecialName
+  Constructor Void .ctor(SectionGrid, System.ReadOnlySpan`1[System.Double], Scheme, System.Nullable`1[System.Double]) Public, HideBySig, SpecialName, RTSpecialName None grid= [System.Runtime.CompilerServices.NullableAttribute((Byte)1)],None initial= ,None scheme= ,Optional, HasDefault referenceGradient= [System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Advance(Movement) Public, HideBySig None movement=    [System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+hidden ScalarFlux Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Field Double C1200 Public
+  Field Double C300 Public
+  Field Double C600 Public
+  Field Double GrossCorrection Public
+  Field Int64 ApplyTicks Public
+  Field Int64 Blocked Public
+  Field Int64 BuildTicks Public
+  Property Int64 ExtraBytes
+  Field Int64 Limited Public
+  Field Int64 Proposals Public
+  Method Int64 get_ExtraBytes() Public, HideBySig, SpecialName
+hidden ScalarFlux+<>c__DisplayClass35_0 NestedPrivate, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field Double hi Public
+  Field Double lo Public
+hidden Scheme Sealed System.Enum
+  implements System.IComparable
+  implements System.IConvertible
+  implements System.IFormattable
+  implements System.ISpanFormattable
+  Field Int32 value__ Public, SpecialName, RTSpecialName
+  Field Scheme T0 Public, Static, Literal, HasDefault 0
+  Field Scheme T1 Public, Static, Literal, HasDefault 1
+  Field Scheme T2 Public, Static, Literal, HasDefault 2
+hidden SectionGrid Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Method Boolean Air(Int32) Public, HideBySig None i=
+  Method Boolean East(Int32) Public, HideBySig None i=
+  Property Boolean Terrain
+  Method Boolean Up(Int32) Public, HideBySig None i=
+  Method Boolean get_Terrain() Public, HideBySig, SpecialName
+  Field Byte Active Public, Static, Literal, HasDefault 1
+  Field Byte Right Public, Static, Literal, HasDefault 2
+  Field Byte Top Public, Static, Literal, HasDefault 4
+  Method Double Div(Double[], Double[], Int32) Public, HideBySig None u= ,None w= ,None i=
+  Field Double Dx Public, InitOnly
+  Field Double Dz Public, InitOnly
+  Field Int32 N Public, InitOnly
+  Field Int32 X Public, InitOnly
+  Field Int32 Z Public, InitOnly
+  Property Int64 Bytes
+  Method Int64 get_Bytes() Public, HideBySig, SpecialName
+  Method SectionGrid Flat(Int32, Int32, Double, Double) Public, Static, HideBySig None x= ,None z= ,None dx= ,None dz=
+  Constructor Void .ctor(Int32, Int32, Double, Double, System.ReadOnlySpan`1[System.Byte]) Public, HideBySig, SpecialName, RTSpecialName None x= ,None z= ,None dx= ,None dz= ,None flags=  [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+hidden Slice Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Method Boolean Air(Int32) Public, HideBySig None i=
+  Method Boolean East(Int32) Public, HideBySig None i=
+  Field Boolean Trace Public, InitOnly
+  Method Boolean Up(Int32) Public, HideBySig None i=
+  Field Boolean Vertical Public, InitOnly
+  Field Case S Public, InitOnly
+  Field Double AfterPeak Public
+  Field Double AfterTime Public
+  Method Double Base(Int32) Public, HideBySig None z=
+  Method Double Below(Double[], Int32) Public, HideBySig None f= ,None i=
+  Method Double Buoy(Int32) Public, HideBySig None i=
+  Property Double C1200
+  Property Double C300
+  Property Double C600
+  Field Double Cp Public, Static, Literal, HasDefault 1005
+  Property Double Diff1200
+  Property Double Diff300
+  Property Double Diff600
+  Method Double Div(Double[], Double[], Int32) Public, HideBySig None a= ,None b= ,None i=
+  Field Double Dx Public, InitOnly
+  Field Double Dz Public, InitOnly
+  Field Double EnergyError Public
+  Field Double External Public
+  Field Double G Public, Static, Literal, HasDefault 9.81
+  Property Double GrossCorrection
+  Field Double GrossInput Public
+  Field Double GrossWork Public
+  Field Double HeatError Public
+  Field Double InternalHeat Public
+  Property Double InternalMix
+  Field Double KE Public
+  Field Double Lee Public
+  Method Double Left(Double[], Int32) Public, HideBySig None f= ,None i=
+  Method Double Local(Int32) Public, HideBySig None x=
+  Field Double LowMax Public
+  Field Double LowMin Public
+  Field Double MaxCfl Public
+  Field Double MaxImpulseError Public
+  Field Double MaxLow Public
+  Field Double MinW Public
+  Field Double MostInflow Public
+  Field Double Onset Public
+  Field Double Peak Public
+  Field Double PeakAcceleration Public
+  Field Double PeakAt Public
+  Field Double PeakCentre Public
+  Field Double PeakEnergyError Public
+  Field Double PeakHeatError Public
+  Field Double PeakReturn Public
+  Field Double PeakX Public
+  Field Double PeakZ Public
+  Field Double PriorMax Public
+  Field Double Reach Public
+  Field Double Ref Public, Static, Literal, HasDefault 293.15
+  Field Double Rho Public, Static, Literal, HasDefault 1.15
+  Method Double Temp(Int32) Public, HideBySig None i=
+  Field Double Time Public
+  Method Double Weight(Double) Public, HideBySig None dt=
+  Field Double Windward Public
+  Field Double WorstDiv Public
+  Field Double WorstPressure Public
+  Method Double get_C1200() Public, HideBySig, SpecialName
+  Method Double get_C300() Public, HideBySig, SpecialName
+  Method Double get_C600() Public, HideBySig, SpecialName
+  Method Double get_Diff1200() Public, HideBySig, SpecialName
+  Method Double get_Diff300() Public, HideBySig, SpecialName
+  Method Double get_Diff600() Public, HideBySig, SpecialName
+  Method Double get_GrossCorrection() Public, HideBySig, SpecialName
+  Method Double get_InternalMix() Public, HideBySig, SpecialName
+  Field Double[] Ground Public, InitOnly
+  Field Double[] Input Public, InitOnly
+  Field Double[] P Public, InitOnly
+  Field Double[] T Public, InitOnly
+  Field Double[] U Public, InitOnly
+  Field Double[] W Public, InitOnly
+  Method Frame Publish() Public, HideBySig
+  Field Int32 Active Public, InitOnly
+  Field Int32 Layers Public, InitOnly
+  Field Int32 N Public, InitOnly
+  Field Int32 PeakCells Public
+  Field Int32 Retries Public
+  Field Int32 Steps Public
+  Field Int32 X Public, InitOnly
+  Field Int32 Z Public, InitOnly
+  Property Int64 ApplyTicks
+  Field Int64 AuditTicks Public
+  Property Int64 Blocked
+  Field Int64 BoundaryTicks Public
+  Property Int64 BuildTicks
+  Field Int64 CorrectTicks Public
+  Property Int64 ExtraBytes
+  Property Int64 FactorBytes
+  Property Int64 Limited
+  Property Int64 Logical
+  Field Int64 PredictTicks Public
+  Property Int64 Proposals
+  Field Int64 RetryTicks Public
+  Field Int64 Setup Public, InitOnly
+  Field Int64 SolveTicks Public
+  Field Int64 SurfaceTicks Public
+  Field Int64 ThermalTicks Public
+  Field Int64 TransportTicks Public
+  Field Int64 ViscousTicks Public
+  Method Int64 get_ApplyTicks() Public, HideBySig, SpecialName
+  Method Int64 get_Blocked() Public, HideBySig, SpecialName
+  Method Int64 get_BuildTicks() Public, HideBySig, SpecialName
+  Method Int64 get_ExtraBytes() Public, HideBySig, SpecialName
+  Method Int64 get_FactorBytes() Public, HideBySig, SpecialName
+  Method Int64 get_Limited() Public, HideBySig, SpecialName
+  Method Int64 get_Logical() Public, HideBySig, SpecialName
+  Method Int64 get_Proposals() Public, HideBySig, SpecialName
+  Field Ledger Work Public
+  Field Plane LowPlane Public
+  Field Plane Lower Public
+  Field Plane Upper Public
+  Property System.ReadOnlySpan`1[System.Int32] Heights  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Method System.ReadOnlySpan`1[System.Int32] get_Heights() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.NullableContextAttribute((Byte)0)]
+  Constructor Void .ctor(Case, Boolean, Boolean, ColumnGeometry) Public, HideBySig, SpecialName, RTSpecialName None s= ,None vertical= ,Optional, HasDefault trace=False [System.Runtime.InteropServices.OptionalAttribute()],Optional, HasDefault geometry= [System.Runtime.CompilerServices.NullableAttribute((Byte)2)],[System.Runtime.InteropServices.OptionalAttribute()]
+  Method Void Advance(Double) Public, HideBySig None seconds=
+  Method Void Load(Frame) Public, HideBySig None f=
+  Method Void PeakCheck(Double) Public, HideBySig None dt=
+  Method Void Project(Double[], Double[]) Public, HideBySig None a= ,None b=
+  Method Void ResetBudget() Public, HideBySig
+  Method Void Step(Double) Public, HideBySig None limit=
+hidden Slice+<>c NestedPrivate, Sealed, Serializable, BeforeFieldInit System.Object [System.Runtime.CompilerServices.CompilerGeneratedAttribute()],[System.SerializableAttribute()]
+  Field <>c <>9 Public, Static, InitOnly  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field System.Func`2[System.Double,System.Double] <>9__164_0 Public, Static  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Field System.Func`2[System.Double,System.Double] <>9__164_1 Public, Static  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  Constructor Void .ctor() Public, HideBySig, SpecialName, RTSpecialName
+hidden Slice+<>c__DisplayClass63_0 NestedPrivate, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Field Double sum Public
+  Field Double weight Public
+  Field Int32 count Public
+  Field Slice <>4__this Public  [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+hidden StepInterval SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[StepInterval]
+  Method Boolean Equals(StepInterval) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(StepInterval, StepInterval) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(StepInterval, StepInterval) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double End
+  Property Double Seconds
+  Property Double Start
+  Method Double get_End() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Seconds() Public, HideBySig, SpecialName
+  Method Double get_Start() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method StepInterval Fixed(Int64, Double) Public, Static, HideBySig None index= ,None seconds=
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double) Public, HideBySig, SpecialName, RTSpecialName None Start= ,None End=
+  Method Void Deconstruct(Double ByRef, Double ByRef) Public, HideBySig Out Start= [System.Runtime.InteropServices.OutAttribute()],Out End= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_End(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Start(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Transfer SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Transfer]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(Transfer) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Transfer, Transfer) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Transfer, Transfer) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double Accepted
+  Property Double Requested
+  Property Double Unmet
+  Method Double get_Accepted() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Requested() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_Unmet() Public, HideBySig, SpecialName
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(Double, Double) Public, HideBySig, SpecialName, RTSpecialName None Requested= ,None Accepted=
+  Method Void Deconstruct(Double ByRef, Double ByRef) Public, HideBySig Out Requested= [System.Runtime.InteropServices.OutAttribute()],Out Accepted= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Accepted(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Requested(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden Velocity Sealed, BeforeFieldInit System.Object [System.Runtime.CompilerServices.NullableAttribute((Byte)0)],[System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  Method System.Numerics.Vector3 Sample(Position, Double) Public, HideBySig None position= ,None time=
+  Method Velocity Constant(System.Numerics.Vector3) Public, Static, HideBySig None velocity=
+  Method Velocity Procedural(Waves) Public, Static, HideBySig None waves=
+hidden Waves SequentialLayout, Sealed, BeforeFieldInit System.ValueType [System.Runtime.CompilerServices.IsReadOnlyAttribute()]
+  implements System.IEquatable`1[Waves]
+  Method Boolean Equals(System.Object) Public, Virtual, HideBySig None obj=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean Equals(Waves) Public, Final, Virtual, HideBySig, VtableLayoutMask None other=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Equality(Waves, Waves) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Boolean op_Inequality(Waves, Waves) Public, Static, HideBySig, SpecialName None left= ,None right=    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Double SpatialFrequency
+  Property Double TemporalFrequency
+  Method Double get_SpatialFrequency() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Double get_TemporalFrequency() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Int32 GetHashCode() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property Int32 Seed
+  Method Int32 get_Seed() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Property System.Numerics.Vector3 Amplitude
+  Property System.Numerics.Vector3 Mean
+  Method System.Numerics.Vector3 get_Amplitude() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.Numerics.Vector3 get_Mean() Public, HideBySig, SpecialName    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method System.String ToString() Public, Virtual, HideBySig    [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Constructor Void .ctor(System.Numerics.Vector3, System.Numerics.Vector3, Double, Double, Int32) Public, HideBySig, SpecialName, RTSpecialName None Mean= ,None Amplitude= ,None SpatialFrequency= ,None TemporalFrequency= ,None Seed=
+  Method Void Deconstruct(System.Numerics.Vector3 ByRef, System.Numerics.Vector3 ByRef, Double ByRef, Double ByRef, Int32 ByRef) Public, HideBySig Out Mean= [System.Runtime.InteropServices.OutAttribute()],Out Amplitude= [System.Runtime.InteropServices.OutAttribute()],Out SpatialFrequency= [System.Runtime.InteropServices.OutAttribute()],Out TemporalFrequency= [System.Runtime.InteropServices.OutAttribute()],Out Seed= [System.Runtime.InteropServices.OutAttribute()]   [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Amplitude(System.Numerics.Vector3) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Mean(System.Numerics.Vector3) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_Seed(Int32) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_SpatialFrequency(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+  Method Void set_TemporalFrequency(Double) Public, HideBySig, SpecialName None value=   IsExternalInit [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+hidden WindAxes Abstract, Sealed, BeforeFieldInit System.Object
+  Method Position WorldPosition(Double, Double, Double) Public, Static, HideBySig None east= ,None north= ,None up=
+  Method System.Numerics.Vector3 WorldVelocity(Single, Single, Single) Public, Static, HideBySig None east= ,None north= ,None up=
+  Method System.ValueTuple`3[System.Double,System.Double,System.Double] DomainPosition(Position) Public, Static, HideBySig None p=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "East", "North", "Up" })]
+  Method System.ValueTuple`3[System.Single,System.Single,System.Single] DomainVelocity(System.Numerics.Vector3) Public, Static, HideBySig None v=  [System.Runtime.CompilerServices.TupleElementNamesAttribute(new String[3] { "East", "North", "Up" })]
