@@ -72,9 +72,16 @@ sealed class Inventory
     Carries carry;
     static double Add(double sum,double amount,ref double correction)
     {
+        double result=Accumulate(sum,amount,ref correction);
+        if(!double.IsFinite(result))correction=0;
+        return result;
+    }
+    // Physical sums are checked for finiteness at the audit boundary.
+    static double Accumulate(double sum,double amount,ref double correction)
+    {
         double term=amount-correction;
         double result=sum+term;
-        correction=double.IsFinite(result)?(result-sum)-term:0;
+        correction=(result-sum)-term;
         return result;
     }
     public double Time {get;private set;}
@@ -161,12 +168,12 @@ sealed class Inventory
                     double change=c*Plan.Volume-mass;
                     Residual(e.Release?change:-change,amount);
                     if(finite)Residual(e.Release?store[i]-held:held-store[i],amount);
-                    else external=Add(external,amount,ref externalCarry);
+                    else external=Accumulate(external,amount,ref externalCarry);
                     trial[e.Cell]=c;
                 }
             }
             next[i]=held;
-            gross=Add(gross,amount,ref grossCarry);
+            gross=Accumulate(gross,amount,ref grossCarry);
             pending[i]=new(totals[i].Requested+request,totals[i].Accepted+amount);
             if(!double.IsFinite(held)||held<0||e.Kind==ExchangeKind.Collect&&held>e.Capacity)
                 throw new ArithmeticException("invalid endpoint");
@@ -229,15 +236,33 @@ sealed class Inventory
         ReadOnlySpan<double> stores,ReadOnlySpan<double> staged,double airNet,double externalNet)
     {
         double change=0,stored=0,correction=0;
-        for(int i=0;i<staged.Length;i++)
+        int i=0;
+        if(staged.Length>=4)
         {
-            change=Add(change,staged[i]-stores[i],ref correction);
+            // Independent compensated lanes shorten the dependency chain on
+            // dense schedules. Keep the stored-mass reduction in plan order.
+            double b=0,c=0,d=0,cb=0,cc=0,cd=0;
+            for(;i<=staged.Length-4;i+=4)
+            {
+                change=Accumulate(change,staged[i]-stores[i],ref correction);
+                b=Accumulate(b,staged[i+1]-stores[i+1],ref cb);
+                c=Accumulate(c,staged[i+2]-stores[i+2],ref cc);
+                d=Accumulate(d,staged[i+3]-stores[i+3],ref cd);
+                stored+=staged[i];stored+=staged[i+1];stored+=staged[i+2];stored+=staged[i+3];
+            }
+            change=Accumulate(change,b,ref correction);
+            change=Accumulate(change,c,ref correction);
+            change=Accumulate(change,d,ref correction);
+        }
+        for(;i<staged.Length;i++)
+        {
+            change=Accumulate(change,staged[i]-stores[i],ref correction);
             stored+=staged[i];
         }
         if(!double.IsFinite(after+stored))throw new ArithmeticException("system overflow");
         double air=Residual(after,before+airNet);
         double system=(after-before)+change-externalNet;
-        if(!double.IsFinite(system)||Abs(system)>1e-9+1e-11*Max(after+stored,Abs(after+stored-system)))
+        if(!double.IsFinite(after+stored-system)||Abs(system)>1e-9+1e-11*Max(after+stored,Abs(after+stored-system)))
             throw new ArithmeticException("system balance");
         return (air,system);
     }

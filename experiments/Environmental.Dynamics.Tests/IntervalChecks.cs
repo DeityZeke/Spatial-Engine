@@ -143,6 +143,13 @@ static class IntervalChecks
             Reject(()=>Inventory.Audit(1,1+defect,[],[],0,0));
             Reject(()=>Inventory.Audit(1,2,[1],[0],1,defect));
             Reject(()=>Inventory.Audit(1,2,[2],[1+defect],1,0));
+            double[] stores=Enumerable.Repeat(2d,11).ToArray();
+            for(int i=0;i<stores.Length;i++)
+            {
+                var staged=(double[])stores.Clone();
+                staged[i]=1+defect;
+                Reject(()=>Inventory.Audit(1,2,stores,staged,1,0));
+            }
         }
         Console.WriteLine("PASS ±1e−7 g faults, paired endpoint rounding, retirement, diagnostic overflow, rollback and retry");
     }
