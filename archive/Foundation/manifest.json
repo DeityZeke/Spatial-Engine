@@ -1,0 +1,147 @@
+{
+    "id":  "SpatialLab.EF.0-3C",
+    "revision":  "af6ce696b8f9512165c5a58599c152ea21932bfc",
+    "integrity":  {
+                      "sources.zip":  "ABE249CF6CF01801629473A50FC4725B0E19ECBE1BA09F3C2B4FE44FD9294869",
+                      "files.csv":  "03E39DB398A380FB04CDF5D790FC32FA497244F49437CD8349635359988B9D1A",
+                      "evidence.csv":  "06EFC0B1A4014137679416856671BA1EFFCD4644AC43BEF1D67279E80883F200"
+                  },
+    "hosts":  [
+                  {
+                      "id":  "ef.0",
+                      "host":  "Foundation",
+                      "options":  [
+                                      "check"
+                                  ],
+                      "witness":  "bridge.csv",
+                      "reference":  "reference/bridge.csv",
+                      "report":  "docs/EF.0.md"
+                  },
+                  {
+                      "id":  "ef.1",
+                      "host":  "Rooms",
+                      "options":  [
+                                      "check"
+                                  ],
+                      "witness":  "checks.csv",
+                      "reference":  "checks.csv",
+                      "report":  "docs/EF.1.md"
+                  },
+                  {
+                      "id":  "ef.2a",
+                      "host":  "Coupling",
+                      "options":  [
+                                      "check"
+                                  ],
+                      "witness":  "outcomes.csv",
+                      "reference":  "outcomes.csv",
+                      "report":  "docs/EF.2A.md"
+                  },
+                  {
+                      "id":  "ef.2b",
+                      "host":  "Convergence",
+                      "options":  [
+                                      "check"
+                                  ],
+                      "witness":  "exchange.csv",
+                      "reference":  "exchange.csv",
+                      "report":  "docs/EF.2B.md"
+                  },
+                  {
+                      "id":  "ef.2c",
+                      "host":  "Pressure",
+                      "options":  [
+                                      "check"
+                                  ],
+                      "witness":  "trace.csv",
+                      "reference":  "trace.csv",
+                      "report":  "docs/EF.2C.md"
+                  },
+                  {
+                      "id":  "ef.2d",
+                      "host":  "Hierarchy",
+                      "options":  [
+                                      "probe"
+                                  ],
+                      "witness":  "geometry.csv",
+                      "reference":  "geometry.csv",
+                      "report":  "docs/EF.2D.md"
+                  },
+                  {
+                      "id":  "ef.2e",
+                      "host":  "Features",
+                      "options":  [
+                                      "diagnostics"
+                                  ],
+                      "witness":  "knots.csv",
+                      "reference":  "knots.csv",
+                      "report":  "docs/EF.2E.md"
+                  },
+                  {
+                      "id":  "ef.2f",
+                      "host":  "Observations",
+                      "options":  [
+                                      "audit",
+                                      "0"
+                                  ],
+                      "witness":  "accuracy.csv",
+                      "reference":  "accuracy.csv",
+                      "report":  "docs/EF.2F.md"
+                  },
+                  {
+                      "id":  "ef.2g",
+                      "host":  "Transit",
+                      "options":  [
+                                      "persistence"
+                                  ],
+                      "witness":  "bridge.csv",
+                      "reference":  "bridge.csv",
+                      "report":  "docs/EF.2G.md"
+                  },
+                  {
+                      "id":  "ef.2h",
+                      "host":  "Condensation",
+                      "options":  [
+                                      "pipe"
+                                  ],
+                      "witness":  "pipe.csv",
+                      "reference":  "pipe.csv",
+                      "report":  "docs/EF.2H.md"
+                  },
+                  {
+                      "id":  "ef.3a",
+                      "host":  "Grouping",
+                      "options":  [
+                                      "graph"
+                                  ],
+                      "witness":  "topology.csv",
+                      "reference":  "topology.csv",
+                      "report":  "docs/EF.3A.md"
+                  },
+                  {
+                      "id":  "ef.3b",
+                      "host":  "ThroughFlow",
+                      "options":  [
+
+                                  ],
+                      "witness":  "arrival.csv",
+                      "reference":  "arrival.csv",
+                      "report":  "docs/EF.3B.md"
+                  },
+                  {
+                      "id":  "ef.3c",
+                      "host":  "MovementReuse",
+                      "options":  [
+
+                                  ],
+                      "witness":  "feedback.csv",
+                      "reference":  "feedback.csv",
+                      "report":  "docs/EF.3C.md"
+                  }
+              ],
+    "prerequisites":  "Windows PowerShell 5.1, .NET SDK 11.0.101, net11.0 Release, repository EF CSV, HTML and TXT evidence. No third-party packages.",
+    "build":  "dotnet build experiments/Environmental.\u003chost\u003e -c Release. SDK generates standard assembly metadata and global usings.",
+    "verification":  "Recover.ps1 -Destination \u003cfresh path\u003e. See README.md for controls, caveats, provenance, dependencies and rollback.",
+    "expected":  "All witness CSV contents match retained reference after normalizing line endings. EF.3C thermal stale error exceeds 10 K.",
+    "ownership":  "Original SpatialLab lab sources. No independent license grant. Restore only files.csv rows marked True."
+}
