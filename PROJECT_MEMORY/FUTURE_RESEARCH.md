@@ -5,8 +5,11 @@ The owner accepted [Architecture Review.1D.3A](../docs/Architecture-Review.1D.3A
 
 1. [Architecture Review.1D.3B.1](../docs/Architecture-Review.1D.3B.1.md) · source independence and ordinary spatial foundation, accepted with timing qualifications. Preserve 7908e72 as the first ordinary spatial comparison baseline.
 2. [Architecture Review.1D.3B.2](../docs/Architecture-Review.1D.3B.2.md) · accepted with timing qualifications. Prescribed velocity and two-capacity thermal exchange only.
-3. [Architecture Review.1D.3B.3](../docs/Architecture-Review.1D.3B.3.md) · workspace, compatibility and qualified recovery. Stop for independent review.
-4. Architecture Review.1D.3B.4 · structural scalability, shallow terrain, concentrated populations, streaming and retained history. Preserve the [publication fixtures](../docs/Architecture-Review.1D.3B.1-performance.md).
+3. [Architecture Review.1D.3B.3](../docs/Architecture-Review.1D.3B.3.md) · workspace, compatibility and qualified recovery. Accepted with qualifications.
+4. [Architecture Review.1D.3B.4A](../docs/Architecture-Review.1D.3B.4A.md) · primary directory alternatives ready for independent review. Stop here. Preserve the [3B.1 fixtures](../docs/Architecture-Review.1D.3B.1-performance.md) and [3B.4A comparisons](../scripts/Architecture1D3B4A/README.md).
+   * 3B.4B · envelope maintenance, shallow-world reconstruction and incremental per-axis boundary management.
+   * 3B.4C · coarse spatial summaries, incremental maintenance and traversal acceleration.
+   * 3B.4D · combined publication and realistic mixed use, streaming, concurrent readers, retained observations and possible supported selection. Compare unchanged Next against S64 and specialized S256. Include total retained bytes, sparse segment overhead, constructor and enumeration cost and small worlds. Repeat unstable cases with better convergence controls before drawing conclusions.
 5. Architecture Review.1D.3C · independent foundation acceptance and verification.
 6. ED.1B.3C.3 · numerical operating ranges and conservation architecture before general finite inventory promotion.
 7. ED.1B.3D · environmental capability composition and headless exchange.

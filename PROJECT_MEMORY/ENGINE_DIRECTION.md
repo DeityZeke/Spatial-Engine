@@ -1,5 +1,7 @@
 # One spatial engine, selectable environmental capabilities
 
+[3B.4A directory research](../docs/Architecture-Review.1D.3B.4A.md) leaves the supported directory intact. Evaluate current residency, historical sharing, lookup and complete publication together. Preserve signed identities, independent readers and unchanged observations. Wider hashing improves many distributions but provides neither spatial ordering nor a worst-case bound. See [review sequence](FUTURE_RESEARCH.md#foundation-sequence).
+
 [3B.3 workspace and ownership](../docs/WORKSPACE.md) · [Supported build](../eng/Current.md) · [Compatibility requirements](../docs/SPATIAL_COMPATIBILITY.md) · [EF and atmospheric recovery](../archive/README.md). The accepted 3B.2 public scope continues. Retain experimental owners and historical controls separately.
 
 **Current selection at [1D.3B.2](../docs/Architecture-Review.1D.3B.2.md).** Use Spatial.Core.Next for ordinary occupancy. Keep Objects, Volumes and Observations optional, original Core in supported compatibility maintenance and [Dynamics](../docs/ENVIRONMENTAL_DYNAMICS.md) independent with only prescribed velocity and two-capacity heat public. Games exercise and inform common engine capabilities. Identify missing general environmental mechanics and implement them in their engine owners before substantial game simulation expansion. Games own interpretation, construction, presentation, controls and gameplay policy.
