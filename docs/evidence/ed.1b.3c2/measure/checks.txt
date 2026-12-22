@@ -1,0 +1,22 @@
+Microsoft Windows NT 10.0.19045.0 11.0.1 server=False latency=Interactive limit=2147483648
+PASS fixed1 checksum=753672.026184926 stored=0
+PASS sparse1 checksum=753678.1609865985 stored=300
+PASS fixed2 checksum=1506686.8548851556 stored=0
+PASS sparse2 checksum=1506699.1826815798 stored=600
+PASS fixed4 checksum=3015977.4161776584 stored=0
+PASS sparse4 checksum=3016002.3431090396 stored=1200
+PASS fixed8 checksum=6080119.18373331 stored=0
+PASS sparse8 checksum=6080172.151349401 stored=2400
+PASS swap1 checksum=787655.5685134388 stored=300
+PASS dense checksum=865629.3595182594 stored=307200
+PASS observe checksum=784400.400986598 stored=300
+PASS retain checksum=784436.0095645003 stored=300
+PASS empty checksum=0 stored=0
+PASS near checksum=128.03125 stored=0
+PASS cycles checksum=0 stored=0
+PASS collect checksum=0 stored=10368
+PASS mixed checksum=0 stored=2048
+PASS coarse checksum=12225606.33380987 stored=0
+PASS profile checksum=898643.1195182595 stored=307200
+PASS audit checksum=12225606.33380987 stored=0
+peakWorkingSet=59355136 totalAlloc=57036992
