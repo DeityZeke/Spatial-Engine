@@ -7,7 +7,7 @@ $env:DOTNET_GCHeapHardLimit='100000000'
 foreach($id in 'Next','S64','S256','Phases'){
     if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 7340032){throw 'insufficient free memory'}
     $source=if($id -eq 'Phases'){'Next'}else{$id}
-    $work=(New-Item -ItemType Directory "$base/Report-$id").FullName
+    $work=(New-Item -ItemType Directory "$base/Report-$id-$([guid]::NewGuid())").FullName
     $src="$base/$source/tree/src"
     Copy-Item "$src/Spatial.Core.Next/*.cs","$src/Shared/CellRayStepper.cs","$PSScriptRoot/Layouts.cs","$base/input/Directory.Build.props","$base/input/global.json" $work
     $flags='SPATIAL_NEXT_STEPPER'
@@ -41,7 +41,7 @@ foreach($id in 'Next','S64','S256','Phases'){
     dotnet "$work/bin/Release/net11.0/Detail.dll" $arg
     if($LASTEXITCODE){throw "inspect $id"}
 }
-$work=(New-Item -ItemType Directory "$base/Reorganization").FullName
+$work=(New-Item -ItemType Directory "$base/Reorganization-$([guid]::NewGuid())").FullName
 Copy-Item "$base/input/src/Spatial.Core.Next/*.cs","$base/input/src/Shared/CellRayStepper.cs","$PSScriptRoot/Layouts.cs","$PSScriptRoot/Screen.cs","$PSScriptRoot/Reorganization.cs","$base/input/Directory.Build.props","$base/input/global.json" $work
 '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><StartupObject>Reorganization</StartupObject><OutputType>Exe</OutputType><DefineConstants>SPATIAL_NEXT_STEPPER</DefineConstants></PropertyGroup></Project>'|Set-Content "$work/Reorganization.csproj"
 dotnet run --project $work -c Release -- "$folder/reorganization.csv"

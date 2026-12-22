@@ -1,5 +1,6 @@
 using Spatial.Next;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using static Spatial.Next.PointOccupancy;
 
 static partial class Audit

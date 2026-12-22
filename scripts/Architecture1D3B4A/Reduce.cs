@@ -30,7 +30,7 @@ using var audit=new StreamWriter($"{root}/workers.csv");
 audit.WriteLine("case,id,worker,ns,bytes,deltaNs,pairedPct,firstLastPct,medianDriftPct");
 foreach(string spec in cases){
     var f=spec.Split('/');
-    bool small=f[0]=="build"||int.Parse(f[1])<4096;
+    bool small=f[0]=="build"||f[0]=="local"&&int.Parse(f[1])<4096;
     bool pub=f[0]=="local"&&f[4]=="1"&&(f[1]=="65536"||f[2]=="collision");
     bool read=f[4]=="0"&&f[0]!="voxel"&&!small;
     double guard=small?15:5,floor=small?100:read?2:50;
