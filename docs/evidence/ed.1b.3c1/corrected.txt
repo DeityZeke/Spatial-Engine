@@ -1,0 +1,64 @@
+﻿Smoke air 1.4229970258481177 g, captured 0.4, lost 0.6770029741518829. Dust air 1.6984204699897856, ground 0, deposited 7.801579530010218 g
+Dust cross x=9 m east 13.729314213069705, west 5.010319433793715, net 8.71899477927599, gross 18.739633646863417 g
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+Velocity at 5 s <2.6685903, 0, 0.9881821> m/s
+10 s, 30.000000 mg, peak 6.7772 mg/m³, release 20 mg/m³
+T0 scratch 512 B, T2 scratch 2560 B, shared movement 1024 B
+PASS owned scalar transport, isolated support, independent pressure, mixing and exchange
+PASS live restart and rollback, uniform interval 1200 J/m², residual 8.4128E-12, B/C physical and accounting continuity
+PASS 1404 section and island axis probes, exact and adjacent faces, nonfinite inputs and translated origins
+PASS held terrain support across three ridge offsets, direct and supplied
+PASS wind axes, signed basis, translated double position and observed velocity
+PASS pulse 2 g, five schedules, pre/mid saves, delayed input, cancellation, retirement and slow consumption
+PASS 3 g donor, 5 g demand, 1 g captured, 2 g retained. Priority, exhaustion, failure after staged debit and retry
+PASS unseen pollen, four motion intervals, four retained checkpoints and every continuation
+PASS 100 seeds x 100 steps. Worst mass 1.9984014443252818E-14 g, concentration 9.992007221626409E-16 g/m³, air 4.263256414560601E-14 g, system 9.2148511043888E-15 g, max interval roundoff 0 g
+DENSE alone t=10 reset=0 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 0, Released = 3072, Removed = 3072, Added = 3072, Lost = 2047.9999999999998, Roundoff = 0, AirError = 0, SystemError = -1.7053025658242404E-13 }
+DENSE alone t=20 reset=0 store=2.0000000000000004 air=0 Balance { InitialAir = 0, InitialSystem = 0, Released = 6144, Removed = 6144, Added = 6144, Lost = 4095.9999999999995, Roundoff = 0, AirError = 0, SystemError = 3.410605131648481E-13 }
+DENSE publish t=10 reset=0 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 0, Released = 3072, Removed = 3072, Added = 3072, Lost = 2047.9999999999998, Roundoff = 0, AirError = 0, SystemError = -1.7053025658242404E-13 }
+DENSE publish t=20 reset=0 store=2.0000000000000004 air=0 Balance { InitialAir = 0, InitialSystem = 0, Released = 6144, Removed = 6144, Added = 6144, Lost = 4095.9999999999995, Roundoff = 0, AirError = 0, SystemError = 3.410605131648481E-13 }
+DENSE probes t=10 reset=0 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 0, Released = 3072, Removed = 3072, Added = 3072, Lost = 2047.9999999999998, Roundoff = 0, AirError = 0, SystemError = -1.7053025658242404E-13 }
+DENSE probes t=20 reset=0 store=2.0000000000000004 air=0 Balance { InitialAir = 0, InitialSystem = 0, Released = 6144, Removed = 6144, Added = 6144, Lost = 4095.9999999999995, Roundoff = 0, AirError = 0, SystemError = 3.410605131648481E-13 }
+DENSE same t=10 reset=5 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 512, Released = 1536, Removed = 1536, Added = 1536, Lost = 1023.9999999999999, Roundoff = 0, AirError = 0, SystemError = -1.4210854715202004E-13 }
+DENSE same t=20 reset=5 store=2.0000000000000004 air=0 Balance { InitialAir = 0, InitialSystem = 512, Released = 4608, Removed = 4608, Added = 4608, Lost = 3071.9999999999995, Roundoff = 0, AirError = 0, SystemError = 3.694822225952521E-13 }
+DENSE fresh t=10 reset=5 store=0.9999999999999999 air=0 Balance { InitialAir = 0, InitialSystem = 512, Released = 1536, Removed = 1536, Added = 1536, Lost = 1023.9999999999999, Roundoff = 0, AirError = 0, SystemError = -1.4210854715202004E-13 }
+DENSE fresh t=20 reset=5 store=2.0000000000000004 air=0 Balance { InitialAir = 0, InitialSystem = 512, Released = 4608, Removed = 4608, Added = 4608, Lost = 3071.9999999999995, Roundoff = 0, AirError = 0, SystemError = 3.694822225952521E-13 }
+CLOCK add v=0 dt=0.1 end=6.399999999999993 mass=2.000000000000001
+CLOCK add v=0.5 dt=0.1 end=6.399999999999993 mass=2.000000000000001
+CLOCK index v=0 dt=0.1 end=6.4 mass=2.000000000000001
+CLOCK index v=0.5 dt=0.1 end=6.4 mass=2.000000000000001
+CLOCK ms v=0 dt=0.1 end=6.4 mass=2.000000000000001
+CLOCK ms v=0.5 dt=0.1 end=6.4 mass=2.0000000000000004
+CLOCK add v=0 dt=0.2 end=12.799999999999986 mass=2.000000000000001
+CLOCK add v=0.5 dt=0.2 end=12.799999999999986 mass=2.0000000000000013
+CLOCK index v=0 dt=0.2 end=12.8 mass=2.000000000000001
+CLOCK index v=0.5 dt=0.2 end=12.8 mass=2.0000000000000013
+CLOCK ms v=0 dt=0.2 end=12.8 mass=2.000000000000001
+CLOCK ms v=0.5 dt=0.2 end=12.8 mass=2.0000000000000004
+CLOCK add v=0 dt=0.03333333333333333 end=2.1333333333333355 mass=2.000000000000001
+CLOCK add v=0.5 dt=0.03333333333333333 end=2.1333333333333355 mass=2
+CLOCK index v=0 dt=0.03333333333333333 end=2.1333333333333333 mass=2.000000000000001
+CLOCK index v=0.5 dt=0.03333333333333333 end=2.1333333333333333 mass=2.0000000000000004
+CLOCK add v=0 dt=0.016666666666666666 end=1.0666666666666678 mass=2.0000000000000004
+CLOCK add v=0.5 dt=0.016666666666666666 end=1.0666666666666678 mass=2
+CLOCK index v=0 dt=0.016666666666666666 end=1.0666666666666667 mass=2.0000000000000004
+CLOCK index v=0.5 dt=0.016666666666666666 end=1.0666666666666667 mass=2.000000000000001
+CLOCK add v=0 dt=0.25 end=16 mass=2.000000000000001
+CLOCK add v=0.5 dt=0.25 end=16 mass=2
+CLOCK index v=0 dt=0.25 end=16 mass=2.000000000000001
+CLOCK index v=0.5 dt=0.25 end=16 mass=2
+PASS 100/200/100 ms, short final, reversal, clock horizon, adjacent event endpoints, CFL and strict origin
+PASS ±1e−7 g faults, paired endpoint rounding, retirement, diagnostic overflow, rollback and retry
+PASS matched T0/T2 circulation and competition over 120 intervals, heavy probes and alternating restores
+LONG steps=100000 dt=0.1 time=10000 peakAir=5.551115123125783E-17 peakStoreError=1.8189894035458565E-12 peakAddedError=7.275957614183426E-12 systemResidual=0
+LONG steps=100000 dt=0.2 time=20000 peakAir=1.1102230246251565E-16 peakStoreError=3.637978807091713E-12 peakAddedError=1.4551915228366852E-11 systemResidual=0
+LONG steps=100000 dt=0.03333333333333333 time=3333.3333333333335 peakAir=1.3877787807814457E-17 peakStoreError=4.547473508864641E-13 peakAddedError=1.8189894035458565E-12 systemResidual=-1.3877787807814457E-17
+LONG steps=100000 dt=0.016666666666666666 time=1666.6666666666667 peakAir=6.938893903907228E-18 peakStoreError=2.2737367544323206E-13 peakAddedError=9.094947017729282E-13 systemResidual=-6.938893903907228E-18
+LONG steps=100000 dt=0.25 time=25000 peakAir=0 peakStoreError=0 peakAddedError=0 systemResidual=0
+PAIR dt=60 exterior=283.15 C=10.385612130230925,11.29231330889803 errorK=1.5651266949134879E-09,-2.224112449766835E-09 residualJ=-2.103324732161127E-07 input=480000 reservoir=-6482.729375837517
+PAIR dt=240 exterior=283.15 C=12.102656875030448,15.850745225515823 errorK=5.108859113533981E-09,-7.890548658906482E-09 residualJ=-1.8096761777997017E-07 input=2400000 reservoir=-155518.11361723923
+PAIR dt=900 exterior=283.15 C=19.134787706545637,27.225616667960594 errorK=3.021568772965111E-09,-9.554469215800054E-09 residualJ=-1.2242235243320465E-06 input=9600000 reservoir=-2160988.443895606
+PAIR dt=600 exterior=283.15 C=20.462139078973053,25.416969934466465 errorK=-3.6470169106905814E-09,-7.400444701488595E-10 residualJ=-4.5867636799812317E-07 input=11400000 reservoir=-4096811.9199708584
+PAIR dt=1800 exterior=283.15 C=16.081835268208295,15.89258715296603 errorK=-1.7753905012796167E-09,2.585125002951827E-09 residualJ=9.620562195777893E-07 input=11400000 reservoir=-8020770.095055887
+PAIR dt=60 exterior=303.15 C=16.384479376484535,16.29636103667997 errorK=-1.4560441741195973E-09,2.002650489885127E-09 residualJ=1.1511147022247314E-06 input=11400000 reservoir=-7821416.112044472
+PASS standalone scalar replay and manufactured controls and observation, held frame, restart, retry, equilibrium

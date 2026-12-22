@@ -1,0 +1,11 @@
+﻿Smoke air 1.4229970258481177 g, captured 0.4, lost 0.6770029741518829. Dust air 1.6984204699897856, ground 0, deposited 7.801579530010218 g
+Dust cross x=9 m east 13.729314213069705, west 5.010319433793715, net 8.71899477927599, gross 18.739633646863417 g
+PASS alone, combined, reversed owners and swapped schemes. Peak component residual 3.552713678800501E-15 g
+Velocity at 5 s <2.6685903, 0, 0.9881821> m/s
+10 s, 30.000000 mg, peak 6.7772 mg/m³, release 20 mg/m³
+T0 scratch 512 B, T2 scratch 2560 B, shared movement 1024 B
+PASS smoke 89 exact serialized records outside Budget. Sealed 0.5 g. Final stores 0 0.4 0. Decimal re-sum peak residuals air 3.11448499E-16 system 3.11448499E-16 g
+Maximum absolute change (g) {"InitialAir":0,"InitialSystem":0,"Released":1E-15,"Removed":5.3E-15,"Added":1E-15,"Lost":7E-16,"Roundoff":0,"AirError":1.5543122344752192E-15,"SystemError":6.3941530792610411E-16}
+PASS dust 89 exact serialized records outside Budget. Sealed 0.5 g. Final stores 0 7.801579530010218. Decimal re-sum peak residuals air 1.2944844311387E-15 system 4.127378786136E-15 g
+Maximum absolute change (g) {"InitialAir":0,"InitialSystem":0,"Released":0,"Removed":8E-15,"Added":0,"Lost":0,"Roundoff":0,"AirError":2.6645352591003757E-15,"SystemError":8.8817841970012523E-16}
+PASS stored and rebuilt control identical. Final east 13.729314213069705 west 5.010319433793715
