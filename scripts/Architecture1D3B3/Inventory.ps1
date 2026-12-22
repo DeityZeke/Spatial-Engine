@@ -43,9 +43,9 @@ $files|Group-Object {
         '^docs/evidence/' {'evidence';break}
         '^archive/' {'recovery';break}
         '^games/' {'application';break}
-        '^(src/(Spatial\.(Core\.Next|Objects|Volumes|Observations)|Shared)/|experiments/Environmental\.Dynamics/|examples/(Next\.Sample|Spatial\.(Observations|Volumes|Voxel|Panels)\.Sample|Dynamics\.(Public|Observation)\.Sample)/|tests/(Next\.Tests|Dynamics\.Public\.Tests)/|eng/|scripts/Architecture1D3B2/(Inspect/|Public.txt)|Directory.Build.props|global.json)' {'current';break}
+        '^(src/(Spatial\.(Core\.Next|Objects|Volumes|Observations)|Shared)/|experiments/Environmental\.Dynamics/|examples/(Next\.Sample|Spatial\.(Volumes|Voxel|Panels)\.Sample|Dynamics\.(Public|Observation)\.Sample)/|tests/(Next\.Tests|Dynamics\.Public\.Tests)/|eng/|scripts/Architecture1D3B2/(Inspect/|Public.txt)|Directory.Build.props|global.json)' {'current';break}
         '^experiments/Environmental\.Dynamics\.' {'active research';break}
-        '^(src/|tests/|benchmarks/|examples/|tools/|fixtures/|scripts/Consolidation2E/|experiments/(Detail.Sample|Spatial.Detail)/)' {'compatibility and controls';break}
+        '^(src/|tests/|benchmarks/|examples/|tools/|fixtures/|scripts/Consolidation(1B|1G|2[A-E])/|experiments/(Detail.Sample|Spatial.Detail|HeatRoom|Spatial.Activity)/)' {'compatibility and controls';break}
         '^(experiments|scripts|tmp)/' {'reference research';break}
         default {'navigation and docs'}
     }
