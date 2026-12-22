@@ -73,8 +73,27 @@ class Measure
             log.WriteLine($"{w},{rep},{old},{ns},{allocated},{time}");
         }
     }
+    // Use a stable job number here. The rotated loop index cancels the
+    // worker offset for two-lane jobs and fixes their order across trials.
+    static int LaneIndex(int i,int worker,int rep,int jobNumber,int count)=>
+        (i+worker+rep+jobNumber)%count;
     static void Main(string[] args)
     {
+        if(args is ["--check-order"])
+        {
+            var cases=Jobs().ToArray();
+            for(int j=0;j<cases.Length;j++)
+            {
+                int count=cases[j].Activity==0&&!cases[j].Trace?4:2;
+                var positions=new int[count];
+                for(int worker=1;worker<=4;worker++)
+                for(int rep=1;rep<=3;rep++)
+                    positions[LaneIndex(0,worker,rep,j,count)]++;
+                if(positions.Any(n=>n!=12/count))throw new Exception(cases[j].Name);
+                Console.WriteLine($"{cases[j].Name} first position counts {string.Join(',',positions)}");
+            }
+            return;
+        }
         int w=int.Parse(args[0]);
         string path=args[1];
         using var log=File.CreateText(path);
@@ -87,12 +106,13 @@ class Measure
         {
             for(int index=0;index<jobs.Length;index++)
             {
-                var job=jobs[(index+w+rep)%jobs.Length];var input=Inputs(job);
+                int jobNumber=(index+w+rep)%jobs.Length;
+                var job=jobs[jobNumber];var input=Inputs(job);
                 string[] lanes=job.Activity==0&&!job.Trace?["BareOld","Bare","Old","New"]:["Old","New"];
                 (double sum,double store)? answer=null;
                 for(int i=0;i<lanes.Length;i++)
                 {
-                    string lane=lanes[(i+w+rep+index)%lanes.Length];
+                    string lane=lanes[LaneIndex(i,w,rep,jobNumber,lanes.Length)];
                     string prefix=$"{w},{rep},{i}";
                     var pair=lane.EndsWith("Old")?Control.Lane.Run(job,lane,input,prefix,log):
                         Candidate.Lane.Run(job,lane,input,prefix,log);

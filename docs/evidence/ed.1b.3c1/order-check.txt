@@ -1,0 +1,14 @@
+fixed1 first position counts 3,3,3,3
+sparse1 first position counts 6,6
+fixed2 first position counts 3,3,3,3
+sparse2 first position counts 6,6
+fixed4 first position counts 3,3,3,3
+sparse4 first position counts 6,6
+fixed8 first position counts 3,3,3,3
+sparse8 first position counts 6,6
+swap1 first position counts 6,6
+dense first position counts 6,6
+observe first position counts 6,6
+profile first position counts 6,6
+coarse first position counts 3,3,3,3
+audit first position counts 6,6

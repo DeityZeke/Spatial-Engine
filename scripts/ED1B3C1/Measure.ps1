@@ -40,6 +40,8 @@ Copy-Item "$run/current/global.json","$run/current/Directory.Build.props","$PSSc
 '@)
 dotnet build "$run/Comparison.csproj" -c Release
 if($LASTEXITCODE){throw 'build'}
+dotnet "$run/bin/Release/net11.0/Comparison.dll" --check-order |Set-Content "$run/order.txt" -Encoding ascii
+if($LASTEXITCODE){throw 'rotation'}
 if($BuildOnly){return}
 $env:DOTNET_GCHeapHardLimit='80000000'
 $clock=[Diagnostics.Stopwatch]::StartNew()
