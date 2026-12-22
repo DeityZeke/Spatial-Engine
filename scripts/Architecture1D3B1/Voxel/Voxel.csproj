@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../../examples/Spatial.Voxel.Sample/Tunnel.cs" />
+    <Reference Include="Spatial.Core.Next" HintPath="$(Library)/Spatial.Core.Next.dll" />
+  </ItemGroup>
+</Project>

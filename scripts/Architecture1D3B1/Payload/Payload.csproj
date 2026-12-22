@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>Spatial.Benchmarks</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../experiments/Architecture.1D.2A/Work.cs" />
+    <Compile Include="../../../experiments/Architecture.1D.2/Consumers.cs" />
+    <ProjectReference Include="../Voxel/Voxel.csproj" />
+    <Reference Include="Spatial.Core" HintPath="$(Library)/Spatial.Core.dll" />
+    <Reference Include="Spatial.Core.Next" HintPath="$(Library)/Spatial.Core.Next.dll" />
+    <Reference Include="Spatial.Thermal" HintPath="$(Library)/Spatial.Thermal.dll" />
+    <Reference Include="Spatial.Smoke" HintPath="$(Library)/Spatial.Smoke.dll" />
+  </ItemGroup>
+</Project>
