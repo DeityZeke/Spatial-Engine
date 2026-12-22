@@ -1,0 +1,17 @@
+# ED.1B.3C.2 · frozen corrective plan
+
+Clean primary main b5699e6bf59022757b8aef9a70f520ef2b1f93d9, no staged changes or observed parallel edits. Keep existing worktrees and game untouched. Preserve independently executable Git exports of 3C (6593d58), 3C.1 (b5699e6) and candidate. No historical source or evidence edits.
+
+## Falsification
+
+Run unchanged C# first. Expect false rejection from sequential air versus compensated release or loss in the 64² × 10.1 g uniform stationary case, both initial and emitted. Record first failure and trial, test 32² × 100.1, 96² × 1.1 and 128² × 0.3. Compare analytic decimal expectations and represented sums. If confirmed prefer consistent compensated reductions over a change ledger or pairwise alternative. Retain the existing per-endpoint, air and combined gates (1e−9 g + 1e−11 relative), negative correction reporting, concentration 1e−10 g/m³ + 1e−11 relative, no additional passes or persistent arrays. No mass floors. Distinguish computed drift from physical trajectory changes.
+
+Bounded matrix covers both schemes, three endpoint orders (ID remapped), rest and circulation, unit and non-unit volumes, partial, near and complete withdrawal, finite paired endpoints and mixed scales. Exercise two owners, before/after loads, retained views and disconnected support. Add 16 seeded lifecycle trials (seeds 3200–3215) on small sections with 8 cycles each. Require agreement across observation and restore, exact empty on representable drains, bounds and transactional rejection including partner faults. Retain every failure. Repeat existing random, diagnostic independence, interval, restart, sample, 89-time physical replay, historical numerical, clean recovery, repository and isolated Windward checks.
+
+## Timing
+
+Preserve 3C.1 inputs (160 updates, 32² T2 fixed and sparse × 1/2/4/8 quantities, change every step, dense, sparse observed, 64² T0). Include current bare where applicable. Keep trace-only dense with reads/loads and 64² audit separate. Add 64² complete and near loss, 32² alternating fill/drain, dense collection and mixed finite/external events using binary-exact matched inputs. Failures cannot earn speedups. Hold schedule, probes, storage, checksum and store totals matched. Use separate attribution diagnostics including isolated accounting operations if material. No runtime instrumentation required. Preserve raw times, CPU, allocation, work and retention, including cold rows.
+
+Three independent ordinary Release workers plus one tiering, PGO and ReadyToRun disabled. First encounter and warm-up separate. Each worker executes cyclic offsets paired with reversals for 2N measured runs per job with N lanes (three owners or three plus bare). Before timing verify full per-worker position and every pair order, then reconcile actual rows. Report ordinary median of worker medians and pinned separately. Same-direction >5% and >2 ns/owner step in all four is material. Within-worker max/min >1.25 or across ordinary medians >1.15 is unstable and inconclusive. Report smaller changes and mixed signs too. Compare both stored campaigns with the rebuilt controls, without treating the previous lane order as balanced.
+
+One campaign, at most one corrective rerun for identified invalidation only. 1,800 cumulative worker seconds, 2 GiB managed cap per worker. No concurrent heavy verification. Stop for review before architectural assessment.
